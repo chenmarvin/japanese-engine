@@ -17,9 +17,9 @@
 <section id="vocabView">
   <div class="hero"><h1 data-i18n="title">單字瀏覽器</h1><p data-i18n="subtitle">以辭書形為核心，變化形由規則產生。</p></div>
   <div class="controls">
-    <input id="search" type="search" placeholder="食べる / 学校 / たべる / school / 學校" />
+    <input id="search" type="search" placeholder="食べる / 学校 / 大きい / quiet / 安靜" />
     <select id="jlpt"><option value="all">JLPT: All</option><option value="N5">N5</option></select>
-    <select id="pos"><option value="all">POS: All</option><option>N</option><option>V1</option><option>V2</option><option>V3</option></select>
+    <select id="pos"><option value="all">POS: All</option><option>N</option><option>V1</option><option>V2</option><option>V3</option><option>A-i</option><option>A-na</option></select>
   </div>
   <p id="count" class="muted"></p><div id="list" class="cards"></div>
 </section>
@@ -28,6 +28,7 @@
 </main>
 <footer>Japanese Engine · JE-SRS-001 · v0.2 development</footer>
 <script src="data/vocabulary.js"></script>
+<script src="data/n5-adjectives.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
 </body>
