@@ -9,279 +9,102 @@
 
 ## How this log is maintained
 
-This is a living development record, not merely a release-note summary. Each meaningful implementation step should record:
-
-1. **Objective** — what we intended to accomplish.
-2. **Inputs / requirements** — requirement IDs, design decisions, data, or earlier work used.
-3. **Actions** — concrete engineering work performed.
-4. **Files / components affected** — repository paths or logical components.
-5. **Technical decisions** — why a particular approach was selected.
-6. **Verification** — what was checked or tested and the result.
-7. **Known limitations / open items** — unfinished or intentionally deferred work.
-8. **Git evidence** — branch, commit, issue, or pull request where applicable.
-9. **Result / next step** — resulting project state and what follows.
-
-Entries are chronological and should not silently rewrite development history. If an earlier decision changes, a later entry records the change and rationale.
+This is a living development record, not merely a release-note summary. Each meaningful implementation step records objective, inputs/requirements, actions, affected files/components, technical decisions, verification, limitations/open items, Git evidence, and result/next step. Entries are chronological; changed decisions are recorded in later entries rather than silently rewriting history.
 
 ---
 
 # Development History
 
 ## Step 001 — Establish project scope and learning architecture
-
 **Date:** 2026-09-16  
 **Status:** Completed
 
-### Objective
-Define a bounded Japanese-learning system before application implementation begins.
-
-### Inputs / requirements
-The learning objective is a structured path initially covering JLPT N5 through N2, with later extensibility to Professional Japanese and N1. The system must support English and Traditional Chinese.
-
-### Actions
-Defined the Japanese Engine as a rule-based system composed of:
-
-- Master Vocabulary Set
-- Conjugation Engine
-- Grammar Pattern Set / Grammar Engine
-- Particle Function Set
-- Sentence Engine
-- Practice Engine
-- Learning Progress records
-- bilingual web interface
-
-Defined the initial phased learning sequence:
-
-1. Phase 1 — Master Vocabulary
-2. Phase 2 — Conjugation Engine
-3. Phase 3 — Grammar Engine
-4. Phase 4 — Vocabulary × Grammar / Sentence Engine
-5. Phase 5 — Practice
-6. Phase 6 — Learning Progress
-
-### Technical decisions
-A finite Master Vocabulary Set is preferred over an open-ended dictionary for curriculum control. Inflected forms are generated from canonical base entries instead of being counted as separate vocabulary.
-
-### Verification
-Architecture was reviewed against the intended learning workflow and subsequently captured in controlled requirements.
-
-### Result / next step
-Proceed to formal requirements and data-model definition.
-
----
+Defined a bounded, rule-based Japanese-learning system initially covering JLPT N5–N2 with future Professional Japanese/N1 extensibility. Established the six-phase model: Master Vocabulary, Conjugation, Grammar, Sentence integration, Practice, and Learning Progress. English and Traditional Chinese support is a baseline requirement. Inflected forms are generated from canonical vocabulary rather than stored as independent vocabulary records.
 
 ## Step 002 — Define Master Vocabulary model and seed set
-
 **Date:** 2026-09-16  
 **Status:** Completed
 
-### Objective
-Define a stable vocabulary representation capable of supporting rule-based generation and multilingual presentation.
-
-### Actions
-Defined core vocabulary attributes including stable ID, JLPT classification, Japanese, kana, romaji, POS, English and Traditional Chinese meanings, base form, tags, learning status, source, and confidence.
-
-Established controlled POS codes:
-
-- `N` — noun
-- `V1` — Group 1 / Godan verb
-- `V2` — Group 2 / Ichidan verb
-- `V3` — irregular verb
-- `A-i` — い-adjective
-- `A-na` — な-adjective
-- `ADV` — adverb
-- `PRT` — particle
-- `CONJ` — conjunction
-- `EXP` — fixed expression
-
-Selected 20 N5 verbs as the initial engineering seed set to exercise V1, V2, V3, and important て-form branches.
-
-### Technical decisions
-Permanent IDs do **not** encode JLPT level. IDs such as `V000001` remain stable even if the project's JLPT classification changes later.
-
-Multiple meanings must eventually be modeled as senses rather than forcing every entry into one translation string.
-
-### Verification
-The 20-word seed set covers V1 endings う・く・ぐ・す・つ・ぬ・ぶ・む・る, V2, irregular する/来る, compound する verbs, and the 行く て-form exception.
-
-### Result / next step
-Use the seed set as the first executable dataset and conjugation test fixture.
-
----
+Defined stable vocabulary IDs, JLPT, Japanese, kana, romaji, POS, bilingual meanings, base form, tags, status, source, and confidence. Established POS codes N, V1, V2, V3, A-i, A-na, ADV, PRT, CONJ, and EXP. Selected 20 N5 verbs covering the main Godan endings, Ichidan, する/来る, compound する verbs, and the 行く exception. IDs are independent of JLPT classification.
 
 ## Step 003 — Establish Design Baseline v0.1 in GitHub
-
 **Date:** 2026-09-16  
 **Status:** Completed
 
-### Objective
-Move the project from chat-based planning into a controlled, versioned engineering repository.
-
-### Actions
-Established `chenmarvin/japanese-engine` as the canonical repository and created the initial controlled baseline on `main`.
-
-### Files established
-
-- `README.md`
-- `docs/requirements/JE-SRS-001-requirements.md`
-- `docs/architecture/system-architecture.md`
-- `docs/architecture/data-model.md`
-- `docs/design/learning-model.md`
-- `docs/design/i18n-design.md`
-- `docs/roadmap.md`
-- `data/seed/n5-verbs.json`
-- `.gitignore`
-
-### Technical decisions
-GitHub Markdown is the controlled, diff-friendly requirements source. A Word document can remain a formal/export representation but is not the only requirements record.
-
-The planned workflow is:
-
-`Requirement → Issue → branch → implementation → tests → Pull Request → review → merge → completeness update`
-
-### Git evidence
-Design-baseline commits were made to `main` on 2026-09-16.
-
-### Verification
-Repository accessibility and write permission were confirmed through the connected GitHub account.
-
-### Result / next step
-Begin an executable Web App v0.1 rather than continuing design-only work.
-
----
+Established `chenmarvin/japanese-engine` as the canonical repository. Added requirements, architecture, data model, learning model, i18n design, roadmap, N5 seed data, README, and repository controls to `main`. Adopted the intended traceability flow: Requirement → Issue → branch → implementation → tests → Pull Request → review → merge → completeness update.
 
 ## Step 004 — Create Web App v0.1 implementation branch
-
 **Date:** 2026-09-16  
 **Status:** Completed
 
-### Objective
-Isolate the first runnable application implementation from the controlled design baseline.
-
-### Actions
-Created branch:
-
-`feature/web-app-v0.1`
-
-An initial attempt to open a Pull Request correctly failed because the branch had no commits different from `main`.
-
-### Technical decisions
-The failed PR attempt was not treated as application progress. A PR should represent actual changed content.
-
-### Verification
-GitHub returned `No commits between main and feature/web-app-v0.1`, confirming branch state.
-
-### Result / next step
-Implement executable files on the feature branch before opening a PR.
-
----
+Created `feature/web-app-v0.1`. An initial PR attempt correctly failed because there were not yet commits different from `main`; this was not counted as implementation progress.
 
 ## Step 005 — Implement runnable Web App v0.1 shell
-
 **Date:** 2026-09-16  
-**Status:** Implemented; verification/deployment still in progress
+**Status:** Completed as testable pre-release
+
+Created `web/index.html`, `web/styles.css`, `web/app.js`, and `web/README.md`. Implemented a responsive Vocabulary Browser, 20 seed verbs, multilingual search, JLPT/POS filtering, Word Detail, zh-TW/English/bilingual modes, initial rule-based V1/V2/V3 forms, Project Status, and local execution instructions. The static dependency-free implementation was deliberately chosen to reach an executable milestone quickly; normalized persistence remains planned.
+
+Initial generated forms: dictionary, ます, ない, て, and past forms. Seed data remained temporarily embedded in the client.
+
+## Step 006 — Establish detailed implementation log
+**Date:** 2026-09-16  
+**Status:** Completed
+
+Created `docs/development/implementation-log.md` (JE-DEVLOG-001) so development decisions, verification, and remaining work are recorded alongside Git history and requirements.
+
+## Step 007 — Merge Web App v0.1 testable pre-release into main
+**Date:** 2026-09-16  
+**Status:** Completed
+
+At the user's request, changed the release strategy from “hold merge until hosted deployment” to “merge a testable pre-release so it can be pulled to Android and tested locally.” PR #1 was merged into `main`.
+
+**Merge commit:** `e6122f9ca26a132b3a3d204b7bb559ba965ba122`
+
+The user can now clone/pull `main` in Termux and serve `web/` locally. Hosted deployment and automated verification remain follow-up work; merging did not imply those items were complete.
+
+## Step 008 — Separate conjugation logic from UI
+**Date:** 2026-09-16  
+**Status:** Implemented on `feature/v0.1-verification`
 
 ### Objective
-Create the first application that a user can actually run and inspect rather than evaluating the project only through design documents.
+Improve architecture compliance and make conjugation behavior independently testable.
+
+### Actions
+Created `web/engine.js` containing pure conjugation functions and changed `web/index.html` to load the engine before the UI. Refactored `web/app.js` to call `JapaneseEngine.forms()` instead of containing conjugation algorithms itself.
+
+### Technical decisions
+Used a small dependency-free browser/Node-compatible module wrapper. This preserves simple Android/static-browser execution while allowing Node-based automated tests without adding a framework.
+
+Changed Project Status from unsupported arbitrary percentages to evidence-oriented states (`In progress` / `Not started`).
+
+### Verification
+The extracted engine was exercised independently under Node.js.
+
+## Step 009 — Add automated conjugation tests
+**Date:** 2026-09-16  
+**Status:** Implemented and locally verified
 
 ### Actions
 Created:
 
-- `web/index.html`
-- `web/styles.css`
-- `web/app.js`
-- `web/README.md`
+- `tests/engine.test.js`
+- `package.json` with `npm test`
 
-Implemented:
+The test set covers 14 representative verbs across V1, V2, and V3, including every major Godan て-form branch represented by the seed set, `行く`, `する`, compound `～する`, and `来る`. It also verifies rejection of an unsupported verb class.
 
-- mobile-responsive application layout
-- Vocabulary Browser
-- 20 N5 seed verbs with stable IDs
-- Japanese, kana, romaji, English, and Traditional Chinese search
-- JLPT filtering
-- POS filtering
-- Word Detail view
-- Traditional Chinese display
-- English display
-- bilingual Chinese/English display
-- initial V1/V2/V3 rule-based core conjugation display
-- Project Status view
-- local execution instructions
+### Verification result
+Executed with Node.js v22.16.0 in an independent runtime mirror of the committed engine/test content.
 
-### Technical decisions
-For this first executable milestone, the UI is deliberately implemented as a dependency-free static web application. This minimizes infrastructure work and allows the learning/data behavior and mobile layout to be validated quickly.
+Result:
 
-This is **not** a reversal of the longer-term architecture. The normalized relational data layer and fuller application framework remain planned. Seed data is temporarily embedded in the client for the executable prototype.
+`PASS: 14 conjugation cases + unsupported-input guard`
 
-### Conjugation behavior implemented
-Initial generated views include:
-
-- dictionary form
-- polite / ます form
-- negative / ない form
-- て-form
-- past / た form
-
-The implementation includes the primary V1 て-form ending groups and the special `行く → 行って` case, plus V2 and V3 handling needed by the seed set.
-
-### Verification performed so far
-Repository-level confirmation shows the implementation files were successfully committed to the feature branch and differ from `main`.
-
-Full browser behavior testing and automated tests are still required before the milestone is declared complete.
-
-### Known limitations / open items
-
-- automated tests not yet established
-- hosted/mobile deployment not yet established
-- seed data is temporarily embedded in the client
-- grammar engine not yet implemented
-- sentence engine not yet implemented
-- practice engine not yet implemented
-- persistent learner progress not yet implemented
-- conjugation inventory is intentionally incomplete beyond the first core forms
-
-### Git evidence
-Branch: `feature/web-app-v0.1`
-
-Implementation commits include:
-
-- `d84edaba...` — runnable app shell
-- `1aaf8b86...` — responsive styling
-- `ce530e8b...` — vocabulary, i18n, conjugation, and status UI
-- `1d8aa7af...` — run instructions
-
-Pull Request: **#1 — feat: implement runnable Web App v0.1**
+### Known limitations
+This verifies the pure conjugation engine, not full browser DOM interaction. Browser/mobile user verification and hosted deployment remain separate activities.
 
 ### Result / next step
-Add automated verification, perform browser/mobile validation, establish hosted deployment, correct defects found during testing, and only then consider Web App v0.1 ready to merge/release.
-
----
-
-## Step 006 — Establish this implementation log
-
-**Date:** 2026-09-16  
-**Status:** Completed
-
-### Objective
-Create a durable engineering narrative detailed enough to reconstruct how and why the application developed.
-
-### Actions
-Created this document at:
-
-`docs/development/implementation-log.md`
-
-The log is now part of the project itself and will be updated as meaningful development work occurs.
-
-### Technical decisions
-This log complements Git history rather than replacing it:
-
-- Git commits show exactly **what changed**.
-- requirements show **what must be achieved**.
-- architecture/design documents show **how the system is intended to work**.
-- this implementation log explains **what was done, in what order, why, how it was verified, and what remained afterward**.
-
-### Result / next step
-Continue Web App v0.1 verification and deployment, recording those actions as subsequent numbered steps.
+Open a verification PR, review the diff, merge the tested engine separation and tests, then continue toward hosted/mobile-accessible deployment and broader vocabulary/data separation.
 
 ---
 
@@ -289,12 +112,14 @@ Continue Web App v0.1 verification and deployment, recording those actions as su
 
 As of 2026-09-16:
 
-**Design Baseline v0.1:** established on `main`.  
-**Web App v0.1:** runnable implementation exists on `feature/web-app-v0.1`; PR #1 is open.  
-**Remaining before v0.1 completion:** automated verification and hosted/mobile-accessible deployment, plus correction of any defects discovered during those activities.
+- **Design Baseline v0.1:** on `main`.
+- **Web App v0.1 testable pre-release:** on `main` and available for Android `git pull` / clone.
+- **Automated conjugation verification:** implemented and passing on `feature/v0.1-verification`.
+- **Hosted deployment:** not yet completed.
+- **Grammar, sentence, practice, persistent progress:** future phases.
 
 ---
 
 # Logging rule for future work
 
-From this point forward, every material implementation activity should add or update a chronological step in this document in the same development change whenever practical. Release notes may summarize outcomes, but this document should preserve the detailed implementation narrative.
+Every material implementation activity should add or update a chronological step in this document in the same development change whenever practical. Release notes summarize outcomes; this document preserves the detailed implementation narrative.
