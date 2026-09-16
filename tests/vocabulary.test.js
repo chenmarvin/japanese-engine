@@ -1,7 +1,8 @@
 const assert=require('assert');
 const base=require('../web/data/vocabulary.js');
 const batch002=require('../web/data/n5-adjectives.js');
-const entries=[...base.entries,...batch002.entries];
+const batch003=require('../web/data/n5-lexical.js');
+const entries=[...base.entries,...batch002.entries,...batch003.entries];
 const allowedPos=new Set(['N','V1','V2','V3','A-i','A-na','ADV','PRT','CONJ','EXP']);
 const allowedJlpt=new Set(['N5','N4','N3','N2']);
 const allowedConfidence=new Set(['High','Medium','Low']);
@@ -10,6 +11,7 @@ const required=['id','jlpt','japanese','kana','romaji','pos','meanings','baseFor
 
 assert.strictEqual(base.schemaVersion,'0.2');
 assert.strictEqual(batch002.batchId,'N5-B002');
+assert.strictEqual(batch003.batch,'003');
 const ids=new Set(),keys=new Set();
 for(const v of entries){
   for(const field of required) assert.ok(v[field]!==undefined&&v[field]!==null,`${v.id||'?'} missing ${field}`);
@@ -25,9 +27,9 @@ for(const v of entries){
   const key=`${v.japanese}|${v.kana}`;
   assert.ok(!keys.has(key),`duplicate Japanese/reading key ${key}`); keys.add(key);
 }
-assert.strictEqual(entries.length,75,'Batch 002 checkpoint must contain 75 total records');
+assert.strictEqual(entries.length,100,'Batch 003 checkpoint must contain 100 total records');
 assert.deepStrictEqual(entries.slice(0,20).map(v=>v.id),Array.from({length:20},(_,i)=>`V${String(i+1).padStart(6,'0')}`),'v0.1 stable seed IDs changed');
-assert.deepStrictEqual(entries.map(v=>v.id),Array.from({length:75},(_,i)=>`V${String(i+1).padStart(6,'0')}`),'controlled IDs must remain contiguous through V000075');
+assert.deepStrictEqual(entries.map(v=>v.id),Array.from({length:100},(_,i)=>`V${String(i+1).padStart(6,'0')}`),'controlled IDs must remain contiguous through V000100');
 const nounBatch=entries.slice(20,50);
 assert.strictEqual(nounBatch.length,30);
 assert.ok(nounBatch.every(v=>v.pos==='N'&&v.jlpt==='N5'&&v.source.includes('Batch 001')),'Batch 001 regression');
@@ -35,4 +37,9 @@ assert.strictEqual(batch002.entries.length,25,'Batch 002 must contain 25 adjecti
 assert.strictEqual(batch002.entries.filter(v=>v.pos==='A-i').length,15,'Batch 002 must contain 15 i-adjectives');
 assert.strictEqual(batch002.entries.filter(v=>v.pos==='A-na').length,10,'Batch 002 must contain 10 na-adjectives');
 assert.ok(batch002.entries.every(v=>v.jlpt==='N5'&&v.source.includes('Batch 002')),'Batch 002 classification/provenance missing');
-console.log(`PASS: ${entries.length} Master Vocabulary records; Batch 001 nouns=${nounBatch.length}; Batch 002 adjectives=${batch002.entries.length}`);
+assert.strictEqual(batch003.entries.length,25,'Batch 003 must contain 25 lexical records');
+assert.strictEqual(batch003.entries.filter(v=>v.pos==='ADV').length,10,'Batch 003 must contain 10 adverbs');
+assert.strictEqual(batch003.entries.filter(v=>v.pos==='CONJ').length,5,'Batch 003 must contain 5 conjunctions');
+assert.strictEqual(batch003.entries.filter(v=>v.pos==='EXP').length,10,'Batch 003 must contain 10 expressions');
+assert.ok(batch003.entries.every(v=>v.jlpt==='N5'&&v.source.includes('Batch 003')),'Batch 003 classification/provenance missing');
+console.log(`PASS: ${entries.length} Master Vocabulary records; nouns=${nounBatch.length}; adjectives=${batch002.entries.length}; lexical Batch 003=${batch003.entries.length}`);
