@@ -1,7 +1,7 @@
 # JE-SRS-001 — Japanese Engine Product & System Requirements
 
-**Version:** 1.0  
-**Baseline:** Design v0.1  
+**Version:** 1.1-dev  
+**Baseline:** v0.2 evolving requirements  
 **Date:** 2026-09-16  
 **Repository:** `chenmarvin/japanese-engine`
 
@@ -71,6 +71,7 @@ Avoid unnecessary POS over-subdivision initially. Use tags unless engine behavio
 - **REQ-SENT-001** — Sentence Engine shall integrate vocabulary, conjugation, grammar, and particles into pedagogically valid sentences/examples.
 - **REQ-SENT-002** — Examples support English and Traditional Chinese translations.
 - **REQ-SENT-003** — Examples should trace to demonstrated vocabulary and grammar.
+- **REQ-SENT-004** — Each release-ready Master Vocabulary entry shall be linked to at least one controlled, level-appropriate core example sentence demonstrating natural and typical use. Core examples shall be separate stable-ID entities and provide Japanese text, reading, English and Traditional Chinese translations, target-expression identification, the target surface form where applicable, and extensible grammar linkage. Vocabulary-to-sentence relationships shall support multiple vocabulary links per sentence and distinguish a primary teaching target from supporting vocabulary.
 
 ## 6. Internationalization
 
@@ -147,4 +148,4 @@ Current implementation direction, not yet a locked technology requirement: Next.
 
 ## 14. Baseline status
 
-This document is the initial controlled requirements baseline. Requirements may evolve through version-controlled changes and documented design decisions.
+This document began as the v0.1 controlled baseline and is evolving through version-controlled v0.2 changes. REQ-SENT-004 was introduced during v0.2 before large-scale vocabulary expansion to prevent later sentence/grammar data-model rework.
