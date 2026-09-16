@@ -15,12 +15,16 @@ const cases=[
   ['行く','V1',['行く','行きます','行かない','行って','行った']],
   ['する','V3',['する','します','しない','して','した']],
   ['勉強する','V3',['勉強する','勉強します','勉強しない','勉強して','勉強した']],
-  ['来る','V3',['来る','来ます','来ない','来て','来た']]
+  ['来る','V3',['来る','来ます','来ない','来て','来た']],
+  ['ある','V1',['ある','あります','ない','あって','あった']],
+  ['言う','V1',['言う','言います','言わない','言って','言った']],
+  ['知る','V1',['知る','知ります','知らない','知って','知った']],
+  ['住む','V1',['住む','住みます','住まない','住んで','住んだ']],
+  ['貸す','V1',['貸す','貸します','貸さない','貸して','貸した']],
+  ['借りる','V2',['借りる','借ります','借りない','借りて','借りた']],
+  ['返す','V1',['返す','返します','返さない','返して','返した']]
 ];
 
-for(const [japanese,pos,expected] of cases){
-  assert.deepStrictEqual(forms({japanese,pos}),expected,`${japanese} conjugation mismatch`);
-}
-
+for(const [japanese,pos,expected] of cases){assert.deepStrictEqual(forms({japanese,pos}),expected,`${japanese} conjugation mismatch`)}
 assert.throws(()=>forms({japanese:'未知',pos:'V9'}),/Unsupported verb/);
 console.log(`PASS: ${cases.length} conjugation cases + unsupported-input guard`);
