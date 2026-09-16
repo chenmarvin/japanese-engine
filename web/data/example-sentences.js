@@ -24,7 +24,7 @@
     {sentenceId:'S000003',vocabularyId:'V000006',role:'primary',surfaceForm:'話します'},{sentenceId:'S000003',vocabularyId:'V000029',role:'support',surfaceForm:'先生'},
     {sentenceId:'S000004',vocabularyId:'V000016',role:'primary',surfaceForm:'行きます'},{sentenceId:'S000004',vocabularyId:'V000031',role:'support',surfaceForm:'学校'},
     {sentenceId:'S000005',vocabularyId:'V000020',role:'primary',surfaceForm:'勉強します'},{sentenceId:'S000005',vocabularyId:'V000041',role:'support',surfaceForm:'家'},
-    {sentenceId:'S000006',vocabularyId:'V000022',role:'primary',surfaceForm:'父'},{sentenceId:'S000006',vocabularyId:'V000033',role:'support',surfaceForm:'会社'},
+    {sentenceId:'S000006',vocabularyId:'V000023',role:'primary',surfaceForm:'父'},{sentenceId:'S000006',vocabularyId:'V000033',role:'support',surfaceForm:'会社'},
     {sentenceId:'S000007',vocabularyId:'V000051',role:'primary',surfaceForm:'大きい'},{sentenceId:'S000007',vocabularyId:'V000042',role:'support',surfaceForm:'部屋'},
     {sentenceId:'S000008',vocabularyId:'V000066',role:'primary',surfaceForm:'静か'},
     {sentenceId:'S000009',vocabularyId:'V000078',role:'primary',surfaceForm:'時々'},{sentenceId:'S000009',vocabularyId:'V000038',role:'support',surfaceForm:'自転車'},{sentenceId:'S000009',vocabularyId:'V000031',role:'support',surfaceForm:'学校'},{sentenceId:'S000009',vocabularyId:'V000016',role:'support',surfaceForm:'行きます'},
