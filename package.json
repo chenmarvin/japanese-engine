@@ -3,8 +3,9 @@
   "version": "0.2.0-dev",
   "private": true,
   "scripts": {
-    "test": "node tests/engine.test.js && node tests/vocabulary.test.js",
+    "test": "node tests/engine.test.js && node tests/vocabulary.test.js && node tests/examples.test.js",
     "test:engine": "node tests/engine.test.js",
-    "test:vocabulary": "node tests/vocabulary.test.js"
+    "test:vocabulary": "node tests/vocabulary.test.js",
+    "test:examples": "node tests/examples.test.js"
   }
 }
