@@ -87,51 +87,67 @@ A controlled JavaScript data module is intentionally used during v0.2 instead of
 **Date:** 2026-09-16  
 **Status:** Completed
 
-The user executed the combined test suite in the Android/Termux checkout and reported that both the conjugation and Master Vocabulary validation suites passed. This provides external execution evidence for the branch content. PR #4, `feat(v0.2): establish Master Vocabulary data foundation`, was opened from `feature/v0.2-master-vocabulary` to `main`.
-
-The PR remains an in-progress v0.2 integration PR; passing this first increment does not imply completion of the N5 Master Vocabulary scope.
+The user executed the combined test suite in the Android/Termux checkout and reported that both the conjugation and Master Vocabulary validation suites passed. PR #4, `feat(v0.2): establish Master Vocabulary data foundation`, was opened from `feature/v0.2-master-vocabulary` to `main`.
 
 ## Step 013 — Establish Master Vocabulary build and QA policy
 **Date:** 2026-09-16  
 **Status:** Completed
 
-Created `docs/data/master-vocabulary-build-policy.md` (JE-DATA-001). It defines canonical-entry rules, required fields, controlled values, candidate admission, deduplication, provenance/confidence, bilingual QA, N5 category build order, and release-readiness criteria.
-
-### Key decision
-Vocabulary expansion will be evidence-controlled rather than driven by an arbitrary target count. Each category batch must have provenance, bilingual content, duplicate screening, automated validation, and content review. JLPT classifications remain Japanese Engine curriculum classifications rather than claims of an official JLPT vocabulary list.
+Created `docs/data/master-vocabulary-build-policy.md` (JE-DATA-001). Vocabulary expansion is evidence-controlled rather than driven by an arbitrary target count. Each category batch requires provenance, bilingual content, duplicate screening, automated validation, and content review. JLPT classifications are Japanese Engine curriculum classifications rather than claims of an official JLPT vocabulary list.
 
 ## Step 014 — Define and implement N5 noun Batch 001
 **Date:** 2026-09-16  
-**Status:** Implemented; verification/user review pending
+**Status:** Completed
 
-Created Issue #5 (`VOC-002`) for the first controlled N5 noun expansion and Issue #7 (`VOC-003`) for POS-aware noun detail behavior. The batch adds 30 common nouns as stable IDs V000021–V000050 across people/family, education/work, place/transport, daily life/food, and basic animal/nature/body domains.
+Added 30 common N5 nouns as V000021–V000050, introduced POS-aware noun Word Detail, N filtering, and expanded validation. Git evidence: `1bfb7f9`, `54352f9`, `8f5fc03`, `eade82d`.
 
-### Data actions
-- Extended `web/data/vocabulary.js` from 20 to 50 controlled records.
-- Preserved V000001–V000020 unchanged in sequence.
-- Assigned all Batch 001 records POS `N`, JLPT curriculum level `N5`, bilingual meanings, tags, source provenance, status, and confidence.
-- Recorded the candidate-list cross-check basis without representing third-party study lists as official JLPT specifications.
+## Step 015 — User verification and acceptance of noun Batch 001
+**Date:** 2026-09-16  
+**Status:** Completed
+
+The user reviewed the noun batch, search/filter behavior, bilingual display, and noun-aware Word Detail and accepted them. A separate navigation issue was identified: returning from Word Detail should restore the prior vocabulary-list position rather than jump to the beginning.
+
+## Step 016 — Implement and user-verify vocabulary return-position restoration
+**Date:** 2026-09-16  
+**Status:** Completed
+
+Implemented APP-002 at commit `082a2f0d6a64f9dac54a0db5b12688665d9ad36a`. The UI records the selected vocabulary ID, prior scroll position, and card viewport offset before entering detail, then restores the selected card to approximately the prior viewport location on return. Search and filter state are preserved. The user subsequently confirmed that the location/return logic works.
+
+## Step 017 — Implement and accept N5 adjective Batch 002
+**Date:** 2026-09-16  
+**Status:** Completed
+
+Issue #9 (`VOC-004`) added V000051–V000075: 15 A-i and 10 A-na entries. Added a separate controlled Batch 002 data module, A-i/A-na browser filters, POS-aware adjective Word Detail, and validation through the 75-record checkpoint. Git evidence includes `e6e53c9`, `bdb2fc9`, `a87e1daf`, and `c70025b`. The user reviewed the checkpoint and accepted it. A suspected language-switching defect was investigated and determined to be browser automatic Japanese translation; after disabling browser translation, the user confirmed the language behavior is OK. Issue #9 was closed completed.
+
+## Step 018 — Implement N5 lexical Batch 003 and 100-record checkpoint
+**Date:** 2026-09-16  
+**Status:** Implemented; verification pending
+
+Created Issue #10 (`VOC-005`) and added V000076–V000100 as a controlled lexical batch: 10 adverbs (ADV), 5 conjunctions (CONJ), and 10 fixed expressions (EXP). Batch 003 is stored in `web/data/n5-lexical.js` and composed with the prior data modules at runtime.
 
 ### UI actions
-- Added `N` to the POS filter.
-- Made Word Detail POS-aware: nouns display lexical/base information and are not passed to the verb conjugation engine.
-- Explicitly defers noun/copula transformations such as だ/です to a later engine increment.
-- Updated the v0.2 Project Status evidence list.
+- Added ADV, CONJ, and EXP POS filters.
+- Added Batch 003 to the browser script load order and combined vocabulary collection.
+- Added POS-safe lexical Word Detail behavior so ADV/CONJ/EXP entries are never sent through the verb conjugation engine.
+- Updated Project Status to distinguish implemented work from pending Batch 003 verification.
 
 ### QA actions
-- Removed the old exact-20-record assumption from `tests/vocabulary.test.js`.
-- Preserved a regression assertion for the original V000001–V000020 stable IDs.
-- Added contiguous-ID, Batch 001 count, N5/POS, bilingual/schema, duplicate, and provenance checks.
-- Existing conjugation tests remain part of `npm test`; external execution of this new batch is still pending.
+- Extended `tests/vocabulary.test.js` to compose all three data sources.
+- Raised the controlled checkpoint to exactly 100 records with contiguous IDs V000001–V000100.
+- Added Batch 003 count assertions: 10 ADV, 5 CONJ, 10 EXP.
+- Preserved Batch 001/002 regression checks and original stable-ID checks.
+
+### Architectural decision
+Particles remain deferred to a dedicated Particle Function Set because particles such as は, が, を, に, and で require function-level modeling rather than one-to-one lexical translations.
 
 ### Git evidence
-- `1bfb7f9` — add first controlled N5 noun batch.
-- `54352f9` — make Word Detail POS-aware for nouns.
-- `8f5fc03` — expose noun filter in Vocabulary Browser.
-- `eade82d` — validate expandable Master Vocabulary batches.
+- `bf7ae60` — add controlled N5 lexical Batch 003.
+- `9d20b70` — wire Batch 003 and POS filters into browser.
+- `ad59d5c` — add POS-safe lexical detail behavior.
+- `e489f1e` — validate the 100-record checkpoint.
 
 ### Next step
-Run `npm test` and browser/Android review on the updated branch. Correct any content or UI issues before treating Batch 001 as accepted. Then continue N5 vocabulary expansion by controlled POS/category batches.
+Execute `npm test` and user spot-check the 100-entry browser checkpoint. After acceptance, continue systematic N5 coverage rather than treating 100 entries as complete N5 vocabulary.
 
 ---
 
@@ -143,8 +159,11 @@ As of 2026-09-16:
 - **v0.2.0:** active under Issue #3 / branch `feature/v0.2-master-vocabulary` / PR #4.
 - **Master Vocabulary separation:** implemented and user-tested.
 - **Vocabulary build/QA policy:** established as JE-DATA-001.
-- **N5 noun Batch 001:** V000021–V000050 implemented; verification/user review pending.
-- **Master Vocabulary total on v0.2 branch:** 50 records.
+- **N5 noun Batch 001:** V000021–V000050 accepted.
+- **N5 adjective Batch 002:** V000051–V000075 accepted.
+- **N5 lexical Batch 003:** V000076–V000100 implemented; verification pending.
+- **Master Vocabulary total on v0.2 branch:** 100 records at the current controlled checkpoint.
+- **Particles:** intentionally deferred to Particle Function Set modeling.
 - **Grammar, sentence, practice, persistent progress:** future phases.
 
 ---
