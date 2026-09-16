@@ -8,118 +8,105 @@
 ---
 
 ## How this log is maintained
-
-This is a living development record, not merely a release-note summary. Each meaningful implementation step records objective, inputs/requirements, actions, affected files/components, technical decisions, verification, limitations/open items, Git evidence, and result/next step. Entries are chronological; changed decisions are recorded in later entries rather than silently rewriting history.
-
----
+This is a living development record. Material implementation steps record objective, decisions, verification and release state. Git history and issues retain detailed commit-level evidence.
 
 # Development History
 
-## Step 001 — Establish project scope and learning architecture
+## Steps 001–010 — v0.1 foundation and verified prototype
 **Date:** 2026-09-16  
 **Status:** Completed
 
-Defined a bounded, rule-based Japanese-learning system initially covering JLPT N5–N2 with future Professional Japanese/N1 extensibility. Established the six-phase model: Master Vocabulary, Conjugation, Grammar, Sentence integration, Practice, and Learning Progress. English and Traditional Chinese support is a baseline requirement. Inflected forms are generated from canonical vocabulary rather than stored as independent vocabulary records.
+Established the bounded N5–N2 learning architecture, stable Master Vocabulary model, bilingual EN/zh-TW requirement, repository/design baseline, runnable static Web App, separated `web/engine.js`, and automated conjugation tests. PR #1 and PR #2 were merged after user testing. `v0.1.0` was tagged at merge commit `c2c1539ac80f6767b6b787aa248ad446b17a0d60`.
 
-## Step 002 — Define Master Vocabulary model and seed set
+## Steps 011–016 — v0.2 data foundation and noun batch
 **Date:** 2026-09-16  
 **Status:** Completed
 
-Defined stable vocabulary IDs, JLPT, Japanese, kana, romaji, POS, bilingual meanings, base form, tags, status, source, and confidence. Established POS codes N, V1, V2, V3, A-i, A-na, ADV, PRT, CONJ, and EXP. Selected 20 N5 verbs covering the main Godan endings, Ichidan, する/来る, compound する verbs, and the 行く exception. IDs are independent of JLPT classification.
+Created `feature/v0.2-master-vocabulary`, PR #4, JE-DATA-001, and `web/data/vocabulary.js`. Migrated vocabulary out of the UI, added controlled fields and vocabulary QA, expanded through noun Batch 001 V000021–V000050, and implemented/user-verified APP-002 return-position restoration.
 
-## Step 003 — Establish Design Baseline v0.1 in GitHub
+## Step 017 — N5 adjective Batch 002
+**Date:** 2026-09-16  
+**Status:** Completed / user accepted
+
+Added V000051–V000075 with A-i/A-na browser support and validation. Provenance was subsequently normalized during stabilization.
+
+## Step 018 — N5 lexical Batch 003
+**Date:** 2026-09-16  
+**Status:** Completed / user accepted
+
+Added V000076–V000100: 10 ADV, 5 CONJ and 10 EXP records. Added POS-safe Word Detail and corresponding filters. Particles remain intentionally separate for later Particle Function Set modeling. Provenance was normalized during stabilization.
+
+## Step 019 — Establish Core Example Sentence architecture
 **Date:** 2026-09-16  
 **Status:** Completed
 
-Established `chenmarvin/japanese-engine` as the canonical repository. Added requirements, architecture, data model, learning model, i18n design, roadmap, N5 seed data, README, and repository controls to `main`. Adopted the intended traceability flow: Requirement → Issue → branch → implementation → tests → Pull Request → review → merge → completeness update.
+Introduced stable `S######` example records and many-to-many vocabulary links with `primary` and `support` roles plus actual `surfaceForm`. Established JE-DATA-002. Release-ready vocabulary requires a primary Core Example; support occurrence alone does not satisfy coverage.
 
-## Step 004 — Create Web App v0.1 implementation branch
+## Step 020 — Complete first 100/100 Core Example checkpoint
+**Date:** 2026-09-16  
+**Status:** Completed / user accepted
+
+Created controlled examples for V000001–V000100 and automated primary-coverage validation. Corrected the father example link from V000022 to V000023 and strengthened regression checks. User verified the correction.
+
+## Step 021 — N5 Batch 004
+**Date:** 2026-09-16  
+**Status:** Completed / user accepted
+
+Added V000101–V000125 and S000101–S000125. From this batch onward, every new vocabulary entry is authored together with its primary Core Example.
+
+## Step 022 — N5 Batch 005
+**Date:** 2026-09-16  
+**Status:** Completed / user accepted
+
+Added V000126–V000150 and S000126–S000150, expanding core verbs and daily-life vocabulary.
+
+## Step 023 — N5 Batch 006
+**Date:** 2026-09-16  
+**Status:** Completed / user accepted
+
+Added V000151–V000175 and S000151–S000175. The user then clarified that the v0.2 release baseline should be exactly 200 rather than the lower end of the earlier planning range.
+
+## Step 024 — N5 Batch 007 / 200-entry baseline
+**Date:** 2026-09-16  
+**Status:** Completed / user accepted
+
+Added V000176–V000200 and S000176–S000200. Updated browser aggregation and QA to exactly 200 vocabulary records and 200 controlled examples. Issue #16 VOC-009 was closed after acceptance.
+
+## Step 025 — v0.2 linguistic stabilization
 **Date:** 2026-09-16  
 **Status:** Completed
 
-Created `feature/web-app-v0.1`. An initial PR attempt correctly failed because there were not yet commits different from `main`; this was not counted as implementation progress.
+Reviewed the conjugation engine. Confirmed generic Godan negative mapping correctly implements `う → わない`. Added the irregular `ある → ない` rule. Expanded regression coverage from 14 to 21 conjugation cases, including ある, 言う, 知る, 住む, 貸す, 借りる and 返す.
 
-## Step 005 — Implement runnable Web App v0.1 shell
+## Step 026 — v0.2 automated release verification
 **Date:** 2026-09-16  
-**Status:** Completed as testable pre-release
+**Status:** Passed / user verified
 
-Created `web/index.html`, `web/styles.css`, `web/app.js`, and `web/README.md`. Implemented a responsive Vocabulary Browser, 20 seed verbs, multilingual search, JLPT/POS filtering, Word Detail, zh-TW/English/bilingual modes, initial rule-based V1/V2/V3 forms, Project Status, and local execution instructions. The static dependency-free implementation was deliberately chosen to reach an executable milestone quickly; normalized persistence remains planned.
+The user ran `npm test` on the release-candidate branch and confirmed all three suites pass:
+- 21 conjugation cases plus unsupported-input guard
+- exactly 200 Master Vocabulary records with stable IDs V000001–V000200
+- Core Example coverage 200/200 (100%), exactly one primary Core Example per Master Vocabulary record
 
-Initial generated forms: dictionary, ます, ない, て, and past forms. Seed data remained temporarily embedded in the client.
-
-## Step 006 — Establish detailed implementation log
+## Step 027 — v0.2 release-candidate consistency review
 **Date:** 2026-09-16  
-**Status:** Completed
+**Status:** Completed; awaiting explicit merge authorization
 
-Created `docs/development/implementation-log.md` (JE-DEVLOG-001) so development decisions, verification, and remaining work are recorded alongside Git history and requirements.
-
-## Step 007 — Merge Web App v0.1 testable pre-release into main
-**Date:** 2026-09-16  
-**Status:** Completed
-
-At the user's request, changed the release strategy from “hold merge until hosted deployment” to “merge a testable pre-release so it can be pulled to Android and tested locally.” PR #1 was merged into `main`.
-
-**Merge commit:** `e6122f9ca26a132b3a3d204b7bb559ba965ba122`
-
-The user can now clone/pull `main` in Termux and serve `web/` locally. Hosted deployment and automated verification remain follow-up work; merging did not imply those items were complete.
-
-## Step 008 — Separate conjugation logic from UI
-**Date:** 2026-09-16  
-**Status:** Implemented on `feature/v0.1-verification`
-
-### Objective
-Improve architecture compliance and make conjugation behavior independently testable.
-
-### Actions
-Created `web/engine.js` containing pure conjugation functions and changed `web/index.html` to load the engine before the UI. Refactored `web/app.js` to call `JapaneseEngine.forms()` instead of containing conjugation algorithms itself.
-
-### Technical decisions
-Used a small dependency-free browser/Node-compatible module wrapper. This preserves simple Android/static-browser execution while allowing Node-based automated tests without adding a framework.
-
-Changed Project Status from unsupported arbitrary percentages to evidence-oriented states (`In progress` / `Not started`).
-
-### Verification
-The extracted engine was exercised independently under Node.js.
-
-## Step 009 — Add automated conjugation tests
-**Date:** 2026-09-16  
-**Status:** Implemented and locally verified
-
-### Actions
-Created:
-
-- `tests/engine.test.js`
-- `package.json` with `npm test`
-
-The test set covers 14 representative verbs across V1, V2, and V3, including every major Godan て-form branch represented by the seed set, `行く`, `する`, compound `～する`, and `来る`. It also verifies rejection of an unsupported verb class.
-
-### Verification result
-Executed with Node.js v22.16.0 in an independent runtime mirror of the committed engine/test content.
-
-Result:
-
-`PASS: 14 conjugation cases + unsupported-input guard`
-
-### Known limitations
-This verifies the pure conjugation engine, not full browser DOM interaction. Browser/mobile user verification and hosted deployment remain separate activities.
-
-### Result / next step
-Open a verification PR, review the diff, merge the tested engine separation and tests, then continue toward hosted/mobile-accessible deployment and broader vocabulary/data separation.
+Compared `feature/v0.2-master-vocabulary` against `main`: branch is ahead with no divergent commits from main. Synchronized the data-model and PR #4 description to the 200-entry release baseline and updated REL-002. Vocabulary expansion is frozen for v0.2. PR #4 remains intentionally unmerged until explicit user authorization.
 
 ---
 
 # Current Development State
 
 As of 2026-09-16:
+- **v0.1.0:** verified and tagged.
+- **v0.2.0 release candidate:** 200 Master Vocabulary records, V000001–V000200.
+- **Core Examples:** 200 records; 200/200 primary coverage.
+- **Conjugation regression:** 21 representative cases plus unsupported-input guard; user-verified passing.
+- **English + Traditional Chinese:** implemented for controlled vocabulary/examples and UI display modes.
+- **Search/filter/Word Detail/navigation:** incrementally user-verified.
+- **Generated forms:** remain separate from Master Vocabulary records.
+- **PR #4:** open and awaiting explicit merge authorization.
+- **Next major phase after release:** v0.3 Conjugation Engine expansion.
 
-- **Design Baseline v0.1:** on `main`.
-- **Web App v0.1 testable pre-release:** on `main` and available for Android `git pull` / clone.
-- **Automated conjugation verification:** implemented and passing on `feature/v0.1-verification`.
-- **Hosted deployment:** not yet completed.
-- **Grammar, sentence, practice, persistent progress:** future phases.
-
----
-
-# Logging rule for future work
-
-Every material implementation activity should add or update a chronological step in this document in the same development change whenever practical. Release notes summarize outcomes; this document preserves the detailed implementation narrative.
+# Release control
+A release is not merged merely because implementation is complete. Final merge/tag actions require the agreed release gate and explicit user authorization.

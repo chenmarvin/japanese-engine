@@ -8,6 +8,7 @@
     return w.slice(0,-1)+m[w.slice(-1)];
   }
   function nai(w){
+    if(w==='ある') return 'ない';
     const e=w.slice(-1),m={'う':'わ','く':'か','ぐ':'が','す':'さ','つ':'た','ぬ':'な','ぶ':'ば','む':'ま','る':'ら'};
     return w.slice(0,-1)+m[e]+'ない';
   }
