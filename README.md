@@ -1,0 +1,60 @@
+# Japanese Engine
+
+A structured, rule-based Japanese learning system and bilingual web application.
+
+## Scope
+
+Initial curriculum: **JLPT N5 → N4 → N3 → N2**, with an architecture that can later extend to Professional Japanese and N1.
+
+Japanese is the learning target. The application supports:
+
+- Traditional Chinese (`zh-TW`)
+- English (`en`)
+- Bilingual Chinese/English display
+
+## Core principles
+
+1. Maintain a finite, controlled Master Vocabulary Set.
+2. Store one canonical dictionary/base-form vocabulary entry; generate inflected forms by rules.
+3. Keep vocabulary, conjugation rules, grammar patterns, particle functions, examples, and learning records distinct but linkable.
+4. Use permanent IDs independent of JLPT classification.
+5. Treat Japanese Engine JLPT levels as project classifications, not an official JLPT-published vocabulary list.
+6. Make the relational database the application source of truth; spreadsheets remain import/export/QA tools.
+7. Keep linguistic engine logic separate from the UI.
+8. Measure implementation completeness from acceptance criteria and engineering evidence.
+
+## v0.1 design baseline
+
+This repository begins with the controlled design baseline before application coding:
+
+- `docs/requirements/JE-SRS-001-requirements.md`
+- `docs/architecture/system-architecture.md`
+- `docs/architecture/data-model.md`
+- `docs/design/learning-model.md`
+- `docs/design/i18n-design.md`
+- `docs/roadmap.md`
+- `data/seed/n5-verbs.json`
+
+## First usable application milestone
+
+Web App v0.1 will provide:
+
+- a running web application;
+- Traditional Chinese / English / bilingual display modes;
+- vocabulary browser and search;
+- JLPT and POS filters;
+- Word Detail using the initial seed vocabulary;
+- clear separation between canonical vocabulary and generated forms;
+- Project Status view based on defined acceptance criteria.
+
+## Project workflow
+
+Requirement → GitHub Issue → implementation branch → tests → Pull Request → review → merge → completeness update.
+
+An item counts as implemented only after its acceptance criteria and applicable tests/review are complete.
+
+## Status
+
+**Design Baseline v0.1 — established 2026-09-16.**
+
+Application implementation follows this baseline.
