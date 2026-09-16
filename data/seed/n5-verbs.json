@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "0.1",
+  "note": "Initial engineering seed/test set. JLPT levels are Japanese Engine curriculum classifications, not an official JLPT vocabulary list.",
+  "entries": [
+    {"id":"V000001","jlpt":"N5","japanese":"食べる","kana":"たべる","romaji":"taberu","pos":"V2","meaning_zh_tw":"吃","meaning_en":"eat","base_form":"食べる","tags":["action","food"],"confidence":"High"},
+    {"id":"V000002","jlpt":"N5","japanese":"見る","kana":"みる","romaji":"miru","pos":"V2","meaning_zh_tw":"看","meaning_en":"see; watch","base_form":"見る","tags":["action","perception"],"confidence":"High"},
+    {"id":"V000003","jlpt":"N5","japanese":"起きる","kana":"おきる","romaji":"okiru","pos":"V2","meaning_zh_tw":"起床","meaning_en":"wake up; get up","base_form":"起きる","tags":["daily-life"],"confidence":"High"},
+    {"id":"V000004","jlpt":"N5","japanese":"寝る","kana":"ねる","romaji":"neru","pos":"V2","meaning_zh_tw":"睡覺","meaning_en":"sleep; go to bed","base_form":"寝る","tags":["daily-life"],"confidence":"High"},
+    {"id":"V000005","jlpt":"N5","japanese":"飲む","kana":"のむ","romaji":"nomu","pos":"V1","meaning_zh_tw":"喝","meaning_en":"drink","base_form":"飲む","tags":["action","food"],"confidence":"High"},
+    {"id":"V000006","jlpt":"N5","japanese":"話す","kana":"はなす","romaji":"hanasu","pos":"V1","meaning_zh_tw":"說；說話","meaning_en":"speak; talk","base_form":"話す","tags":["communication"],"confidence":"High"},
+    {"id":"V000007","jlpt":"N5","japanese":"書く","kana":"かく","romaji":"kaku","pos":"V1","meaning_zh_tw":"寫","meaning_en":"write","base_form":"書く","tags":["communication"],"confidence":"High"},
+    {"id":"V000008","jlpt":"N5","japanese":"聞く","kana":"きく","romaji":"kiku","pos":"V1","meaning_zh_tw":"聽；詢問","meaning_en":"listen; hear; ask","base_form":"聞く","tags":["communication","perception"],"confidence":"High"},
+    {"id":"V000009","jlpt":"N5","japanese":"読む","kana":"よむ","romaji":"yomu","pos":"V1","meaning_zh_tw":"閱讀","meaning_en":"read","base_form":"読む","tags":["communication"],"confidence":"High"},
+    {"id":"V000010","jlpt":"N5","japanese":"買う","kana":"かう","romaji":"kau","pos":"V1","meaning_zh_tw":"買","meaning_en":"buy","base_form":"買う","tags":["shopping"],"confidence":"High"},
+    {"id":"V000011","jlpt":"N5","japanese":"待つ","kana":"まつ","romaji":"matsu","pos":"V1","meaning_zh_tw":"等待","meaning_en":"wait","base_form":"待つ","tags":["action"],"confidence":"High"},
+    {"id":"V000012","jlpt":"N5","japanese":"取る","kana":"とる","romaji":"toru","pos":"V1","meaning_zh_tw":"拿；取得","meaning_en":"take; get","base_form":"取る","tags":["action"],"confidence":"High"},
+    {"id":"V000013","jlpt":"N5","japanese":"遊ぶ","kana":"あそぶ","romaji":"asobu","pos":"V1","meaning_zh_tw":"玩；遊玩","meaning_en":"play","base_form":"遊ぶ","tags":["activity"],"confidence":"High"},
+    {"id":"V000014","jlpt":"N5","japanese":"死ぬ","kana":"しぬ","romaji":"shinu","pos":"V1","meaning_zh_tw":"死","meaning_en":"die","base_form":"死ぬ","tags":["life"],"confidence":"High"},
+    {"id":"V000015","jlpt":"N5","japanese":"泳ぐ","kana":"およぐ","romaji":"oyogu","pos":"V1","meaning_zh_tw":"游泳","meaning_en":"swim","base_form":"泳ぐ","tags":["activity"],"confidence":"High"},
+    {"id":"V000016","jlpt":"N5","japanese":"行く","kana":"いく","romaji":"iku","pos":"V1","meaning_zh_tw":"去","meaning_en":"go","base_form":"行く","tags":["movement"],"confidence":"High"},
+    {"id":"V000017","jlpt":"N5","japanese":"帰る","kana":"かえる","romaji":"kaeru","pos":"V1","meaning_zh_tw":"回去；回家","meaning_en":"return; go home","base_form":"帰る","tags":["movement"],"confidence":"High"},
+    {"id":"V000018","jlpt":"N5","japanese":"する","kana":"する","romaji":"suru","pos":"V3","meaning_zh_tw":"做","meaning_en":"do","base_form":"する","tags":["action","irregular"],"confidence":"High"},
+    {"id":"V000019","jlpt":"N5","japanese":"来る","kana":"くる","romaji":"kuru","pos":"V3","meaning_zh_tw":"來","meaning_en":"come","base_form":"来る","tags":["movement","irregular"],"confidence":"High"},
+    {"id":"V000020","jlpt":"N5","japanese":"勉強する","kana":"べんきょうする","romaji":"benkyou suru","pos":"V3","meaning_zh_tw":"學習","meaning_en":"study","base_form":"勉強する","tags":["education","suru-verb"],"confidence":"High"}
+  ]
+}
