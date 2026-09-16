@@ -45,8 +45,6 @@ Created `feature/web-app-v0.1`. An initial PR attempt correctly failed because t
 
 Created `web/index.html`, `web/styles.css`, `web/app.js`, and `web/README.md`. Implemented a responsive Vocabulary Browser, 20 seed verbs, multilingual search, JLPT/POS filtering, Word Detail, zh-TW/English/bilingual modes, initial rule-based V1/V2/V3 forms, Project Status, and local execution instructions. The static dependency-free implementation was deliberately chosen to reach an executable milestone quickly; normalized persistence remains planned.
 
-Initial generated forms: dictionary, ます, ない, て, and past forms. Seed data remained temporarily embedded in the client.
-
 ## Step 006 — Establish detailed implementation log
 **Date:** 2026-09-16  
 **Status:** Completed
@@ -57,54 +55,64 @@ Created `docs/development/implementation-log.md` (JE-DEVLOG-001) so development 
 **Date:** 2026-09-16  
 **Status:** Completed
 
-At the user's request, changed the release strategy from “hold merge until hosted deployment” to “merge a testable pre-release so it can be pulled to Android and tested locally.” PR #1 was merged into `main`.
-
-**Merge commit:** `e6122f9ca26a132b3a3d204b7bb559ba965ba122`
-
-The user can now clone/pull `main` in Termux and serve `web/` locally. Hosted deployment and automated verification remain follow-up work; merging did not imply those items were complete.
+PR #1 was merged into `main` so the user could clone/pull and test the application in Termux/Android. Merge commit: `e6122f9ca26a132b3a3d204b7bb559ba965ba122`.
 
 ## Step 008 — Separate conjugation logic from UI
 **Date:** 2026-09-16  
-**Status:** Implemented on `feature/v0.1-verification`
+**Status:** Completed
 
-### Objective
-Improve architecture compliance and make conjugation behavior independently testable.
-
-### Actions
-Created `web/engine.js` containing pure conjugation functions and changed `web/index.html` to load the engine before the UI. Refactored `web/app.js` to call `JapaneseEngine.forms()` instead of containing conjugation algorithms itself.
-
-### Technical decisions
-Used a small dependency-free browser/Node-compatible module wrapper. This preserves simple Android/static-browser execution while allowing Node-based automated tests without adding a framework.
-
-Changed Project Status from unsupported arbitrary percentages to evidence-oriented states (`In progress` / `Not started`).
-
-### Verification
-The extracted engine was exercised independently under Node.js.
+Created `web/engine.js`, refactored the UI to consume the pure engine, and replaced arbitrary Project Status percentages with evidence-oriented states. The dependency-free browser/Node-compatible design preserves simple Android execution and enables automated testing.
 
 ## Step 009 — Add automated conjugation tests
 **Date:** 2026-09-16  
-**Status:** Implemented and locally verified
+**Status:** Completed
+
+Created `tests/engine.test.js` and a dependency-free Node test command. Fourteen representative V1/V2/V3 cases plus an unsupported-input guard passed under Node.js v22.16.0: `PASS: 14 conjugation cases + unsupported-input guard`.
+
+## Step 010 — User review, merge PR #2, and freeze v0.1.0
+**Date:** 2026-09-16  
+**Status:** Completed
+
+The user checked out `feature/v0.1-verification` on Android, ran the app, and reported that it looked good. PR #2 was then merged into `main` with merge commit `c2c1539ac80f6767b6b787aa248ad446b17a0d60`.
+
+The user created and pushed annotated tag `v0.1.0` with message `Japanese Engine v0.1.0 - first verified runnable prototype`. GitHub verification confirmed that the tag points exactly to merge commit `c2c1539...`.
+
+This tag is the immutable baseline for the first verified runnable prototype.
+
+## Step 011 — Start v0.2.0 Master Vocabulary Foundation
+**Date:** 2026-09-16  
+**Status:** In progress
+
+### Objective
+Move from prototype vocabulary embedded in the UI to a controlled, independently testable Master Vocabulary data layer.
+
+### Traceability
+Created GitHub Issue #3: `VOC-001: Establish v0.2 Master Vocabulary data layer` and branch `feature/v0.2-master-vocabulary` from `main`.
+
+Relevant requirements include REQ-VOC-001/002/003, REQ-ARCH-002, and REQ-QA-001/002/003/005.
 
 ### Actions
-Created:
+- created `web/data/vocabulary.js` as a browser/Node-compatible controlled data module
+- migrated V000001–V000020 out of `web/app.js`
+- retained stable IDs and bilingual meanings
+- added `baseForm`, `tags`, `status`, `source`, and `confidence`
+- set vocabulary schema version to `0.2`
+- updated the web UI to consume `JapaneseVocabulary.entries`
+- changed the displayed application version to `v0.2-dev`
+- added `tests/vocabulary.test.js`
+- expanded `npm test` to run both conjugation and vocabulary validation suites
 
-- `tests/engine.test.js`
-- `package.json` with `npm test`
+### Data-quality rules introduced
+Validation checks required fields, ID format, allowed POS/JLPT/confidence/status values, bilingual meanings, tag-array structure, unique IDs, unique Japanese+reading keys, exact preservation of the first 20 stable IDs, and seed-record count.
 
-The test set covers 14 representative verbs across V1, V2, and V3, including every major Godan て-form branch represented by the seed set, `行く`, `する`, compound `～する`, and `来る`. It also verifies rejection of an unsupported verb class.
+### Technical decision
+A controlled JavaScript data module is used during v0.2 rather than introducing a database immediately. It works directly in the current static Android/browser environment and in Node tests. The data shape is designed to migrate later to normalized persistence after the vocabulary model stabilizes.
 
-### Verification result
-Executed with Node.js v22.16.0 in an independent runtime mirror of the committed engine/test content.
+### Verification status
+Automated validation code is committed, but execution of the combined v0.2 suite and Android/browser regression review are still required before this increment is merged.
 
-Result:
-
-`PASS: 14 conjugation cases + unsupported-input guard`
-
-### Known limitations
-This verifies the pure conjugation engine, not full browser DOM interaction. Browser/mobile user verification and hosted deployment remain separate activities.
-
-### Result / next step
-Open a verification PR, review the diff, merge the tested engine separation and tests, then continue toward hosted/mobile-accessible deployment and broader vocabulary/data separation.
+### Next step
+Execute/verify both test suites, review any defects, then open a v0.2 PR. After the foundation is stable, expand the Master Vocabulary beyond the 20 engineering verbs toward the controlled N5 set.
 
 ---
 
@@ -112,10 +120,9 @@ Open a verification PR, review the diff, merge the tested engine separation and 
 
 As of 2026-09-16:
 
-- **Design Baseline v0.1:** on `main`.
-- **Web App v0.1 testable pre-release:** on `main` and available for Android `git pull` / clone.
-- **Automated conjugation verification:** implemented and passing on `feature/v0.1-verification`.
-- **Hosted deployment:** not yet completed.
+- **v0.1.0:** verified and tagged at `c2c1539ac80f6767b6b787aa248ad446b17a0d60`.
+- **v0.2.0:** development started under Issue #3 / `feature/v0.2-master-vocabulary`.
+- **Master Vocabulary separation:** implemented on the v0.2 branch; validation execution pending.
 - **Grammar, sentence, practice, persistent progress:** future phases.
 
 ---
