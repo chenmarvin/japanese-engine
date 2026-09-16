@@ -37,82 +37,71 @@ Established `chenmarvin/japanese-engine` as the canonical repository. Added requ
 **Date:** 2026-09-16  
 **Status:** Completed
 
-Created `feature/web-app-v0.1`. An initial PR attempt correctly failed because there were not yet commits different from `main`; this was not counted as implementation progress.
+Created `feature/web-app-v0.1` and began implementation from the design baseline.
 
 ## Step 005 — Implement runnable Web App v0.1 shell
 **Date:** 2026-09-16  
 **Status:** Completed as testable pre-release
 
-Created `web/index.html`, `web/styles.css`, `web/app.js`, and `web/README.md`. Implemented a responsive Vocabulary Browser, 20 seed verbs, multilingual search, JLPT/POS filtering, Word Detail, zh-TW/English/bilingual modes, initial rule-based V1/V2/V3 forms, Project Status, and local execution instructions. The static dependency-free implementation was deliberately chosen to reach an executable milestone quickly; normalized persistence remains planned.
+Created the responsive static app with Vocabulary Browser, 20 seed verbs, multilingual search, filtering, Word Detail, zh-TW/English/bilingual modes, initial rule-based forms, Project Status, and local execution instructions.
 
 ## Step 006 — Establish detailed implementation log
 **Date:** 2026-09-16  
 **Status:** Completed
 
-Created `docs/development/implementation-log.md` (JE-DEVLOG-001) so development decisions, verification, and remaining work are recorded alongside Git history and requirements.
+Created JE-DEVLOG-001 so development decisions, verification, and remaining work are recorded alongside Git history and requirements.
 
 ## Step 007 — Merge Web App v0.1 testable pre-release into main
 **Date:** 2026-09-16  
 **Status:** Completed
 
-PR #1 was merged into `main` so the user could clone/pull and test the application in Termux/Android. Merge commit: `e6122f9ca26a132b3a3d204b7bb559ba965ba122`.
+PR #1 was merged into `main` for Android/Termux testing. Merge commit: `e6122f9ca26a132b3a3d204b7bb559ba965ba122`.
 
 ## Step 008 — Separate conjugation logic from UI
 **Date:** 2026-09-16  
 **Status:** Completed
 
-Created `web/engine.js`, refactored the UI to consume the pure engine, and replaced arbitrary Project Status percentages with evidence-oriented states. The dependency-free browser/Node-compatible design preserves simple Android execution and enables automated testing.
+Created `web/engine.js`, refactored the UI to consume the pure engine, and adopted evidence-oriented Project Status states.
 
 ## Step 009 — Add automated conjugation tests
 **Date:** 2026-09-16  
 **Status:** Completed
 
-Created `tests/engine.test.js` and a dependency-free Node test command. Fourteen representative V1/V2/V3 cases plus an unsupported-input guard passed under Node.js v22.16.0: `PASS: 14 conjugation cases + unsupported-input guard`.
+Created `tests/engine.test.js`. Fourteen representative V1/V2/V3 cases plus an unsupported-input guard passed under Node.js.
 
 ## Step 010 — User review, merge PR #2, and freeze v0.1.0
 **Date:** 2026-09-16  
 **Status:** Completed
 
-The user checked out `feature/v0.1-verification` on Android, ran the app, and reported that it looked good. PR #2 was then merged into `main` with merge commit `c2c1539ac80f6767b6b787aa248ad446b17a0d60`.
-
-The user created and pushed annotated tag `v0.1.0` with message `Japanese Engine v0.1.0 - first verified runnable prototype`. GitHub verification confirmed that the tag points exactly to merge commit `c2c1539...`.
-
-This tag is the immutable baseline for the first verified runnable prototype.
+The user tested the app successfully on Android. PR #2 was merged at `c2c1539ac80f6767b6b787aa248ad446b17a0d60`. Annotated tag `v0.1.0` was pushed and independently verified to point exactly to that merge commit.
 
 ## Step 011 — Start v0.2.0 Master Vocabulary Foundation
 **Date:** 2026-09-16  
 **Status:** In progress
 
-### Objective
-Move from prototype vocabulary embedded in the UI to a controlled, independently testable Master Vocabulary data layer.
+Created Issue #3 (`VOC-001`) and `feature/v0.2-master-vocabulary`. Added `web/data/vocabulary.js`, migrated V000001–V000020 out of `web/app.js`, added source/confidence/status and other controlled fields, updated the UI to consume the data module, introduced schema version 0.2, and added `tests/vocabulary.test.js`. `npm test` now runs both engine and vocabulary QA suites.
 
-### Traceability
-Created GitHub Issue #3: `VOC-001: Establish v0.2 Master Vocabulary data layer` and branch `feature/v0.2-master-vocabulary` from `main`.
+A controlled JavaScript data module is intentionally used during v0.2 instead of prematurely introducing a database. It remains browser/Android friendly while the vocabulary model stabilizes.
 
-Relevant requirements include REQ-VOC-001/002/003, REQ-ARCH-002, and REQ-QA-001/002/003/005.
+## Step 012 — Verify first v0.2 data-layer increment and open PR #4
+**Date:** 2026-09-16  
+**Status:** Completed
 
-### Actions
-- created `web/data/vocabulary.js` as a browser/Node-compatible controlled data module
-- migrated V000001–V000020 out of `web/app.js`
-- retained stable IDs and bilingual meanings
-- added `baseForm`, `tags`, `status`, `source`, and `confidence`
-- set vocabulary schema version to `0.2`
-- updated the web UI to consume `JapaneseVocabulary.entries`
-- changed the displayed application version to `v0.2-dev`
-- added `tests/vocabulary.test.js`
-- expanded `npm test` to run both conjugation and vocabulary validation suites
+The user executed the combined test suite in the Android/Termux checkout and reported that both the conjugation and Master Vocabulary validation suites passed. This provides external execution evidence for the branch content. PR #4, `feat(v0.2): establish Master Vocabulary data foundation`, was opened from `feature/v0.2-master-vocabulary` to `main`.
 
-### Data-quality rules introduced
-Validation checks required fields, ID format, allowed POS/JLPT/confidence/status values, bilingual meanings, tag-array structure, unique IDs, unique Japanese+reading keys, exact preservation of the first 20 stable IDs, and seed-record count.
+The PR remains an in-progress v0.2 integration PR; passing this first increment does not imply completion of the N5 Master Vocabulary scope.
 
-### Technical decision
-A controlled JavaScript data module is used during v0.2 rather than introducing a database immediately. It works directly in the current static Android/browser environment and in Node tests. The data shape is designed to migrate later to normalized persistence after the vocabulary model stabilizes.
+## Step 013 — Establish Master Vocabulary build and QA policy
+**Date:** 2026-09-16  
+**Status:** Completed
 
-### Verification status
-Automated validation code is committed, but execution of the combined v0.2 suite and Android/browser regression review are still required before this increment is merged.
+Created `docs/data/master-vocabulary-build-policy.md` (JE-DATA-001). It defines canonical-entry rules, required fields, controlled values, candidate admission, deduplication, provenance/confidence, bilingual QA, N5 category build order, and release-readiness criteria.
+
+### Key decision
+Vocabulary expansion will be evidence-controlled rather than driven by an arbitrary target count. Each category batch must have provenance, bilingual content, duplicate screening, automated validation, and content review. JLPT classifications remain Japanese Engine curriculum classifications rather than claims of an official JLPT vocabulary list.
 
 ### Next step
-Execute/verify both test suites, review any defects, then open a v0.2 PR. After the foundation is stable, expand the Master Vocabulary beyond the 20 engineering verbs toward the controlled N5 set.
+Define the first controlled N5 expansion batch and its source evidence, then add it with batch-specific QA. The first expansion should add common N5 nouns/adjectives/particles without weakening provenance requirements.
 
 ---
 
@@ -121,8 +110,10 @@ Execute/verify both test suites, review any defects, then open a v0.2 PR. After 
 As of 2026-09-16:
 
 - **v0.1.0:** verified and tagged at `c2c1539ac80f6767b6b787aa248ad446b17a0d60`.
-- **v0.2.0:** development started under Issue #3 / `feature/v0.2-master-vocabulary`.
-- **Master Vocabulary separation:** implemented on the v0.2 branch; validation execution pending.
+- **v0.2.0:** active under Issue #3 / branch `feature/v0.2-master-vocabulary` / PR #4.
+- **Master Vocabulary separation:** implemented and user-tested.
+- **Vocabulary build/QA policy:** established as JE-DATA-001.
+- **N5 vocabulary expansion:** next active work item.
 - **Grammar, sentence, practice, persistent progress:** future phases.
 
 ---
