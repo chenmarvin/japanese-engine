@@ -100,8 +100,38 @@ Created `docs/data/master-vocabulary-build-policy.md` (JE-DATA-001). It defines 
 ### Key decision
 Vocabulary expansion will be evidence-controlled rather than driven by an arbitrary target count. Each category batch must have provenance, bilingual content, duplicate screening, automated validation, and content review. JLPT classifications remain Japanese Engine curriculum classifications rather than claims of an official JLPT vocabulary list.
 
+## Step 014 — Define and implement N5 noun Batch 001
+**Date:** 2026-09-16  
+**Status:** Implemented; verification/user review pending
+
+Created Issue #5 (`VOC-002`) for the first controlled N5 noun expansion and Issue #7 (`VOC-003`) for POS-aware noun detail behavior. The batch adds 30 common nouns as stable IDs V000021–V000050 across people/family, education/work, place/transport, daily life/food, and basic animal/nature/body domains.
+
+### Data actions
+- Extended `web/data/vocabulary.js` from 20 to 50 controlled records.
+- Preserved V000001–V000020 unchanged in sequence.
+- Assigned all Batch 001 records POS `N`, JLPT curriculum level `N5`, bilingual meanings, tags, source provenance, status, and confidence.
+- Recorded the candidate-list cross-check basis without representing third-party study lists as official JLPT specifications.
+
+### UI actions
+- Added `N` to the POS filter.
+- Made Word Detail POS-aware: nouns display lexical/base information and are not passed to the verb conjugation engine.
+- Explicitly defers noun/copula transformations such as だ/です to a later engine increment.
+- Updated the v0.2 Project Status evidence list.
+
+### QA actions
+- Removed the old exact-20-record assumption from `tests/vocabulary.test.js`.
+- Preserved a regression assertion for the original V000001–V000020 stable IDs.
+- Added contiguous-ID, Batch 001 count, N5/POS, bilingual/schema, duplicate, and provenance checks.
+- Existing conjugation tests remain part of `npm test`; external execution of this new batch is still pending.
+
+### Git evidence
+- `1bfb7f9` — add first controlled N5 noun batch.
+- `54352f9` — make Word Detail POS-aware for nouns.
+- `8f5fc03` — expose noun filter in Vocabulary Browser.
+- `eade82d` — validate expandable Master Vocabulary batches.
+
 ### Next step
-Define the first controlled N5 expansion batch and its source evidence, then add it with batch-specific QA. The first expansion should add common N5 nouns/adjectives/particles without weakening provenance requirements.
+Run `npm test` and browser/Android review on the updated branch. Correct any content or UI issues before treating Batch 001 as accepted. Then continue N5 vocabulary expansion by controlled POS/category batches.
 
 ---
 
@@ -113,7 +143,8 @@ As of 2026-09-16:
 - **v0.2.0:** active under Issue #3 / branch `feature/v0.2-master-vocabulary` / PR #4.
 - **Master Vocabulary separation:** implemented and user-tested.
 - **Vocabulary build/QA policy:** established as JE-DATA-001.
-- **N5 vocabulary expansion:** next active work item.
+- **N5 noun Batch 001:** V000021–V000050 implemented; verification/user review pending.
+- **Master Vocabulary total on v0.2 branch:** 50 records.
 - **Grammar, sentence, practice, persistent progress:** future phases.
 
 ---
