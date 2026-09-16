@@ -15,7 +15,7 @@ The browser prototype currently uses controlled JS data modules while the schema
 
 `ID, JLPT, Japanese, Kana, Romaji, POS, Meaning_zh_TW, Meaning_EN, Base_Form, Tags, Status, Source, Confidence`
 
-The v0.2 release checkpoint contains **175 records (V000001–V000175)**. This flattened representation is an interchange/review model; a future relational database becomes authoritative after schema stabilization.
+The v0.2 release checkpoint contains **200 records (V000001–V000200)**. This flattened representation is an interchange/review model; a future relational database becomes authoritative after schema stabilization.
 
 ## Normalized target entities
 ### vocabulary_entries
@@ -53,7 +53,7 @@ Many-to-many link between examples and Master Vocabulary:
 - `role`: `primary` or `support`
 - `surface_form`: actual form occurring in the sentence
 
-Release-ready vocabulary must have **at least one primary Core Example**. The controlled v0.2 checkpoint uses exactly one primary target per Core Example and has **175/175 primary coverage**. A support link does not satisfy primary coverage.
+Release-ready vocabulary must have **at least one primary Core Example**. The controlled v0.2 checkpoint uses exactly one primary target per Core Example and has **200/200 primary coverage**. A support link does not satisfy primary coverage.
 
 ### example_grammar_links
 Reserved for traceability between controlled examples and grammar patterns as the Grammar Engine develops.
@@ -66,17 +66,10 @@ Future learner state (`New`, `Learning`, `Mastered`) and practice/review event h
 
 ## Generated forms
 Generated conjugations are engine results rather than persisted vocabulary. Example:
-
 ```json
-{
-  "vocabularyId": "V000001",
-  "form": "te",
-  "surface": "食べて",
-  "rule": "V2_TE_FORM"
-}
+{"vocabularyId":"V000001","form":"te","surface":"食べて","rule":"V2_TE_FORM"}
 ```
-
 This distinction is a release invariant: vocabulary records represent lexical knowledge; generated forms represent rule application.
 
 ## v0.2 integrity controls
-Automated tests verify the 175-record aggregation, contiguous stable IDs through V000175, controlled field values, bilingual meanings, duplicate prevention, 175 controlled examples, exactly one primary target per controlled Core Example, 175/175 primary coverage, and semantic compatibility between linked vocabulary and the example surface form.
+Automated tests verify the **200-record aggregation**, contiguous stable IDs through **V000200**, controlled field values, bilingual meanings, duplicate prevention, **200 controlled examples**, exactly one primary target per controlled Core Example, **200/200 primary coverage**, and semantic compatibility between linked vocabulary and the example surface form. Conjugation regression coverage includes representative V1/V2/V3 verbs plus irregular `行く` and the irregular negative `ある → ない`.
