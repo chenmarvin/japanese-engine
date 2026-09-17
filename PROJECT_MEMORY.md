@@ -76,6 +76,9 @@ Create **N5 Candidate Batch 002** as a new, non-overlapping candidate inventory,
 ## Help/Reference standing requirement
 Help is a Japanese-learning reference manual, not app instructions. Useful concepts/rules/exceptions/terminology/usage notes/contrasts/common errors arising from Vocabulary/CF/GP/SP/EP/examples/JLPT should be considered for Help. Preserve controlled terminology, stable IDs and cross-layer links.
 
+## Engineering quality rule
+User verification is not the discovery mechanism for foreseeable integration failures. Before handing a material slice to the user, inspect downstream tests/dependencies and close predictable invariant breaks. Preferred sequence: **inspect → derive → impact-map → design → implement complete atomic slice → focused regression → integration reasoning → user full-suite verification**. Historical/provenance tests must use an immutable release snapshot rather than a mutable current aggregate. When a failure occurs, capture its root cause and generalize the prevention rule instead of only patching the symptom.
+
 ## Workflow
 Requirement → decision → feature branch → tests → review → PR/merge → release verification → tag.
 
