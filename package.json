@@ -1,9 +1,9 @@
 {
   "name": "japanese-engine",
-  "version": "0.5.0-dev",
+  "version": "0.6.0-dev",
   "private": true,
   "scripts": {
-    "test": "node tests/engine.test.js && node tests/conjugation-forms.test.js && node tests/conjugation-engine.test.js && node tests/conjugation-applicability.test.js && node tests/vocabulary.test.js && node tests/examples.test.js && node tests/grammar-patterns.test.js && node tests/grammar-engine.test.js && node tests/help-topics.test.js && node tests/help-engine.test.js && node tests/help-ui.test.js && node tests/structured-readings.test.js",
+    "test": "node tests/engine.test.js && node tests/conjugation-forms.test.js && node tests/conjugation-engine.test.js && node tests/conjugation-applicability.test.js && node tests/vocabulary.test.js && node tests/examples.test.js && node tests/grammar-patterns.test.js && node tests/grammar-engine.test.js && node tests/help-topics.test.js && node tests/help-engine.test.js && node tests/help-ui.test.js && node tests/structured-readings.test.js && node tests/sentence-patterns.test.js",
     "test:engine": "node tests/engine.test.js",
     "test:conjugation-forms": "node tests/conjugation-forms.test.js",
     "test:conjugation-engine": "node tests/conjugation-engine.test.js",
@@ -15,6 +15,7 @@
     "test:help-topics": "node tests/help-topics.test.js",
     "test:help-engine": "node tests/help-engine.test.js",
     "test:help-ui": "node tests/help-ui.test.js",
-    "test:structured-readings": "node tests/structured-readings.test.js"
+    "test:structured-readings": "node tests/structured-readings.test.js",
+    "test:sentence-patterns": "node tests/sentence-patterns.test.js"
   }
 }
