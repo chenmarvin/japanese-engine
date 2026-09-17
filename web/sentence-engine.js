@@ -9,7 +9,7 @@
     const s=japanese.replace(/[。！？!?]$/,'');
     // Specific semantic/particle constructions must precede broad topic/verb patterns.
     if(/(?:あります|ありません|ありました|いません|います|いました)$/.test(s)&&/(?:に.+が|^.+が)/.test(s)) return patternRegistry.getById('SP000009');
-    if(/が.+(?:好き|嫌い|上手|下手)(?:です)?$/.test(s)||/が.+分かります$/.test(s)) return patternRegistry.getById('SP000010');
+    if(/が.*(?:好き|嫌い|上手|下手)(?:です)?$/.test(s)||/が.*分かります$/.test(s)) return patternRegistry.getById('SP000010');
     if(/(?:七時|十一時|五時|水曜日|朝|昼|夜)に.+/.test(s)&&new RegExp(verbEnd).test(s)) return patternRegistry.getById('SP000007');
     if(/に(?:会います|聞きます|入ります|立ちます|座ります)$/.test(s)) return patternRegistry.getById('SP000011');
     if(/は.+です$/.test(s)){const tail=s.slice(s.lastIndexOf('は')+1);if(/[い]です$/.test(tail))return patternRegistry.getById('SP000002');return patternRegistry.getById('SP000001');}
