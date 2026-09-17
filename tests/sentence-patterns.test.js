@@ -1,5 +1,5 @@
 const assert=require('assert'),sp=require('../web/sentence-patterns.js');
-assert.strictEqual(sp.patterns.length,11);
+assert.strictEqual(sp.patterns.length,12);
 const ids=new Set(),keys=new Set();
 for(const p of sp.patterns){
   assert.match(p.id,/^SP\d{6}$/);
@@ -15,4 +15,7 @@ assert.strictEqual(sp.getById('SP000003').key,'objectVerb');
 assert.strictEqual(sp.getByKey('locationAction').id,'SP000005');
 assert.strictEqual(sp.getByKey('existence').id,'SP000009');
 assert.strictEqual(sp.getByKey('gaPreferenceAbility').id,'SP000010');
-console.log('PASS: 11 controlled sentence patterns SP000001-SP000011; stable IDs, bilingual labels, slots and particle metadata verified');
+assert.strictEqual(sp.getByKey('meansInstrumentVerb').id,'SP000012');
+assert.strictEqual(sp.getById('SP000005').labelEn,'Action location + verb');
+assert.strictEqual(sp.getById('SP000012').labelEn,'Means/instrument + verb');
+console.log('PASS: 12 controlled sentence patterns SP000001-SP000012; location-で and means/instrument-で remain semantically distinct');
