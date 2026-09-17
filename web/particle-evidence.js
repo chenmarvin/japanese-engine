@@ -7,8 +7,8 @@
     const s=normalize(japanese);if(!s)return Object.freeze([]);
     const out=[];const add=(particle,role,matched)=>{if(!out.some(x=>x.particle===particle&&x.role===role&&x.matched===matched))out.push(freezeEvidence(particle,role,matched));};
     for(const segment of clauses(s)){
-      // 後で is a temporal construction, not action-location で. Mask only the 後で token so later material remains analyzable.
-      const deSegment=segment.replace(/後で/g,'後');
+      // Quote contents are not structural evidence for the surrounding clause. 後で is temporal, not action-location で.
+      const deSegment=segment.replace(/「[^」]*」/g,'「」').replace(/後で/g,'後');
       const de=deSegment.match(/([^、。「」！？!?]+)で(?!も|す$)(?=[^。！？!?]*(?:ます|ません|ました|ませんでした|ています|っていません|る|う|く|ぐ|す|つ|ぬ|ぶ|む)$)/);
       if(de){const before=de[1];const means=controlledMeans.find(noun=>before.endsWith(noun));add('で',means?'means-instrument':'action-location',de[0]);}
       const quote=segment.match(/」と(?=言(?:います|う)$)/);if(quote)add('と','quotation',quote[0]);
