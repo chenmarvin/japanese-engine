@@ -13,7 +13,8 @@
     {id:'GP000007',key:'amariNegative',patternJa:'あまり～ません',labelZhTW:'不太～',labelEn:'not much / not very ~',jlpt:'N5',category:'degree-negative',inputType:'clause-pattern',inputFormId:null,attachmentRule:'あまり+negative-predicate',politeness:'plain-or-polite'},
     {id:'GP000008',key:'mouCompleted',patternJa:'もう～ました',labelZhTW:'已經～了',labelEn:'already did ~',jlpt:'N5',category:'aspect-time',inputType:'clause-pattern',inputFormId:null,attachmentRule:'もう+completed-predicate',politeness:'plain-or-polite'},
     {id:'GP000009',key:'madaNotYet',patternJa:'まだ～ていません',labelZhTW:'還沒～',labelEn:'have not yet ~',jlpt:'N5',category:'aspect-time',inputType:'clause-pattern',inputFormId:null,attachmentRule:'まだ+negative-continuative/resultative',politeness:'plain-or-polite'},
-    {id:'GP000010',key:'keredomoContrast',patternJa:'～けれども、～',labelZhTW:'雖然～但是～',labelEn:'although ~ / but ~',jlpt:'N5',category:'clause-connector',inputType:'clause-pattern',inputFormId:null,attachmentRule:'clause+けれども+clause',politeness:'plain-or-polite'}
+    {id:'GP000010',key:'keredomoContrast',patternJa:'～けれども、～',labelZhTW:'雖然～但是～',labelEn:'although ~ / but ~',jlpt:'N5',category:'clause-connector',inputType:'clause-pattern',inputFormId:null,attachmentRule:'clause+けれども+clause',politeness:'plain-or-polite'},
+    {id:'GP000011',key:'taAtoDe',patternJa:'Vた後で～',labelZhTW:'做完～之後再～',labelEn:'after doing ~, ...',jlpt:'N5',category:'temporal-sequence',inputType:'clause-pattern',inputFormId:'CF005',attachmentRule:'plain-past-verb+後で+clause',politeness:'plain-or-polite'}
   ]);
   function getById(id){return patterns.find(p=>p.id===id)||null;}
   function getByKey(key){return patterns.find(p=>p.key===key)||null;}
