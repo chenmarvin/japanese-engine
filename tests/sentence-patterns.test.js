@@ -1,5 +1,5 @@
 const assert=require('assert'),sp=require('../web/sentence-patterns.js');
-assert.strictEqual(sp.patterns.length,13);
+assert.strictEqual(sp.patterns.length,15);
 const ids=new Set(),keys=new Set();
 for(const p of sp.patterns){
   assert.match(p.id,/^SP\d{6}$/);
@@ -20,4 +20,6 @@ assert.strictEqual(sp.getByKey('quotationSpeech').id,'SP000013');
 assert.strictEqual(sp.getById('SP000005').labelEn,'Action location + verb');
 assert.strictEqual(sp.getById('SP000012').labelEn,'Means/instrument + verb');
 assert.strictEqual(sp.getById('SP000013').labelZhTW,'引用＋發話動詞');
-console.log('PASS: 13 controlled sentence patterns SP000001-SP000013; location/means-で and companion/quotation-と remain semantically distinct');
+assert.strictEqual(sp.getByKey('attributiveNaNoun').id,'SP000014');
+assert.strictEqual(sp.getByKey('locationStay').id,'SP000015');
+console.log('PASS: 15 controlled sentence patterns SP000001-SP000015; distinct structural roles preserved');

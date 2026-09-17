@@ -120,6 +120,8 @@ Do NOT force 100% SP coverage. These expose future layers: attributive adjective
 SP000005 is currently labelled action-location `XでV`, but corpus evidence includes both true location (`図書館で本を読みます`) and means/instrument (`電車で学校へ行きます`, `飛行機で日本へ行きます`). These are distinct grammatical roles. Do not silently broaden or relabel stable SP000005. Next architectural work should separate location-で from means/instrument-で if the controlled corpus/evidence justifies a new stable SP.
 
 ## Next architectural step
+Sentence Engine Phase 2 development adds SP000014–SP000015 and a separate EP000001–EP000012 expression/discourse layer. The 200-Core-Example analytical audit passes 200/200 via SP/GP/EP; structural SP coverage is 190/200, GP surface coverage 3/200. Local 17-suite `npm test` passed. See `docs/design/sentence-phase2.md` and Step 049 of the implementation log. This is development work, not a release. The earlier 14-unmatched list and 16-suite baseline below are historical Phase 1 evidence.
+
 1. Separate location-で from means/instrument-で deliberately while preserving SP000005 semantics/stable ID.
 2. Represent quotation-と separately only if it belongs in the controlled sentence-pattern taxonomy; do not misclassify it as companion.
 3. Classify the 14 unmatched examples by SP, GP, syntax/reference and future expression/discourse layers rather than chasing a coverage percentage.

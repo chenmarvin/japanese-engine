@@ -116,6 +116,14 @@ Quotation と is also now explicitly distinguished from companion と. It may re
 ---
 
 # Current Development State
+## Step 049 — Sentence Engine Phase 2 controlled coverage
+**Date:** 2026-09-17  
+**Status:** Implemented / development branch; local automated verification
+
+Added SP000014 for evidenced な-adjective attributive noun phrases and SP000015 for controlled location + います／いました. Introduced EP000001–EP000012 as a separate Expression/Discourse registry for adverbial polarity/aspect contexts, causal/contrastive connectors, greetings, apology, leave-taking and a location question. `analyze` now exposes expression IDs and traceability while retaining existing SP/GP fields. Quoted greetings are not treated as uttered greetings. No canonical Core Example text or released CF/GP IDs changed. Design limits are recorded in `docs/design/sentence-phase2.md`.
+
+Local `npm test`: 17 suites PASS; 200/200 Core Examples have at least one evidenced SP/GP/EP classification. Structural coverage is 190/200 and GP coverage is 3/200, reported separately. This is not a v0.6 release or general-purpose parser claim.
+
 As of 2026-09-17:
 - v0.1.0 through v0.5.0 are released/tagged.
 - Current branch: `feature/v0.6-sentence-engine`.
