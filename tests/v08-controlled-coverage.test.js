@@ -10,7 +10,7 @@ const oldCovered=old.filter(x=>x.sp.length||x.gp.length||x.ep.length),oldGaps=ol
 assert.strictEqual(oldCovered.length,231);assert.deepStrictEqual(oldGaps.map(x=>x.id),['S000230','S000232']);
 const added=rows.slice(233),addedCovered=added.filter(x=>x.sp.length||x.gp.length||x.ep.length),addedGaps=added.filter(x=>!x.sp.length&&!x.gp.length&&!x.ep.length);
 const covered=rows.filter(x=>x.sp.length||x.gp.length||x.ep.length),gaps=rows.filter(x=>!x.sp.length&&!x.gp.length&&!x.ep.length);
-assert.strictEqual(added.length,43,'Batch009 analytical denominator must include all 43 new Core Examples');
+assert.strictEqual(added.length,43,'Batch009 analytical denominator must include all 43 new Core Examples');assert.strictEqual(addedCovered.length,42,'Batch009 accepted analytical coverage must be 42/43 after justified SP000009 expansion');assert.deepStrictEqual(addedGaps.map(x=>x.id),['S000246'],'only simple weather clause remains a reviewed Batch009 gap');assert.strictEqual(covered.length,273,'current accepted analytical coverage must be 273/276');assert.deepStrictEqual(gaps.map(x=>x.id),['S000230','S000232','S000246'],'current reviewed gaps must stay explicit');
 assert.strictEqual(covered.length,oldCovered.length+addedCovered.length,'current coverage must include every covered historical and new example');
 assert.deepStrictEqual(gaps.map(x=>x.id),[...oldGaps,...addedGaps].map(x=>x.id),'no example may disappear from the current coverage denominator');
 console.log(`PASS: v0.8 current controlled analytical audit ${covered.length}/276; released-v0.7 preserved=231/233; Batch009=${addedCovered.length}/43; total reviewed gaps=${gaps.length}`);
