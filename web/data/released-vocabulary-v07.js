@@ -1,8 +1,8 @@
 (function(root,factory){
  const data=factory(
   typeof module==='object'&&module.exports?require('./vocabulary.js'):root.JapaneseVocabulary,
-  typeof module==='object'&&module.exports?require('./n5-adjectives.js'):root.JapaneseVocabularyN5Adjectives,
-  typeof module==='object'&&module.exports?require('./n5-lexical.js'):root.JapaneseVocabularyN5Lexical,
+  typeof module==='object'&&module.exports?require('./n5-adjectives.js'):root.JapaneseVocabularyBatch002,
+  typeof module==='object'&&module.exports?require('./n5-lexical.js'):root.JapaneseVocabularyBatch003,
   typeof module==='object'&&module.exports?require('./n5-batch004.js'):root.JapaneseVocabularyBatch004,
   typeof module==='object'&&module.exports?require('./n5-batch005.js'):root.JapaneseVocabularyBatch005,
   typeof module==='object'&&module.exports?require('./n5-batch006.js'):root.JapaneseVocabularyBatch006,
