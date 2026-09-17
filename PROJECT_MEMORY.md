@@ -70,14 +70,16 @@ Continue building the finite controlled N5 curriculum beyond 233 vocabulary reco
 - analytically audit examples without inventing SP/GP/EP merely to increase coverage;
 - add Help content when genuinely new controlled Japanese-learning concepts arise.
 
-### v0.8 first planned slice
-Create **N5 Candidate Batch 002** as a new, non-overlapping candidate inventory, reconcile it against the v0.7 released 233-record corpus, then stop at the review gate before promotion. Candidate provenance and review evidence must be auditable and must distinguish public study-list evidence from project curriculum decisions.
+### v0.8 current verified slice
+Candidate Batch 002 contained 50 candidates: 7 canonically present and 43 missing against the immutable v0.7 233-record snapshot. All 43 missing records received explicit lexical review and were promoted append-only as N5-B009 V000234–V000276 with candidate/review traceability. Core Examples S000234–S000276 provide exactly one primary example per promoted record. Current corpus is **276 V / 276 Core Examples**. User-verified controlled analytical acceptance is **273/276**: released v0.7 remains 231/233 unchanged; Batch009 is 42/43. Reviewed current gaps are S000230 `左へ曲がります。`, S000232 `今、勉強します。`, and S000246 `明日は晴れます。`. SP000009 was legitimately extended for topic-first inanimate existence and quantity-existence questions while SP000015 precedence for `～にいます` location-stay is regression-protected.
+
+Browser aggregation must use the actual globals exported by the legacy-named modules: `n5-adjectives.js` → `JapaneseVocabularyBatch002`, `n5-lexical.js` → `JapaneseVocabularyBatch003`. A browser-context regression test protects both the immutable 233-record v0.7 aggregate and current 276-record aggregate.
 
 ## Help/Reference standing requirement
 Help is a Japanese-learning reference manual, not app instructions. Useful concepts/rules/exceptions/terminology/usage notes/contrasts/common errors arising from Vocabulary/CF/GP/SP/EP/examples/JLPT should be considered for Help. Preserve controlled terminology, stable IDs and cross-layer links.
 
 ## Engineering quality rule
-User verification is not the discovery mechanism for foreseeable integration failures. Before handing a material slice to the user, inspect downstream tests/dependencies and close predictable invariant breaks. Preferred sequence: **inspect → derive → impact-map → design → implement complete atomic slice → focused regression → integration reasoning → user full-suite verification**. Historical/provenance tests must use an immutable release snapshot rather than a mutable current aggregate. When a failure occurs, capture its root cause and generalize the prevention rule instead of only patching the symptom.
+User verification is not the discovery mechanism for foreseeable integration failures. Before handing a material slice to the user, inspect downstream tests/dependencies and close predictable invariant breaks. Preferred sequence: **inspect → derive → impact-map → design → implement complete atomic slice → focused regression → integration reasoning → user full-suite verification**. Historical/provenance tests must use an immutable release snapshot rather than a mutable current aggregate. When a failure occurs, capture its root cause and generalize the prevention rule instead of only patching the symptom. **Coverage preservation is a hard invariant:** current-corpus denominators grow with the corpus; historical 200/233 subsets never substitute for current acceptance; every current example remains in the analytical audit even when unmatched; unexplained coverage decreases block handoff. Pattern expansion requires collision/precedence regression against established patterns, not only positive tests for new examples.
 
 ## Workflow
 Requirement → decision → feature branch → tests → review → PR/merge → release verification → tag.
