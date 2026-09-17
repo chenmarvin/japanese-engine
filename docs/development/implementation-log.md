@@ -8,13 +8,16 @@
 ---
 
 ## How this log is maintained
-This is a living development record. Material implementation steps record objective, decisions, verification and release state. Git history and issues retain detailed commit-level evidence.
+
+This is a living development record. Material implementation steps record objective, inputs/decisions, implementation actions/files, rationale, verification, limitations/release state, Git evidence, and next step as appropriate. Git history, tags, issues and pull requests retain detailed commit-level evidence.
+
+For cross-session continuation, read `PROJECT_MEMORY.md` first and then the recent relevant portion of this log.
 
 # Development History
 
 ## Steps 001–010 — v0.1 foundation and verified prototype
 **Date:** 2026-09-16  
-**Status:** Completed
+**Status:** Completed / released
 
 Established the bounded N5–N2 learning architecture, stable Master Vocabulary model, bilingual EN/zh-TW requirement, repository/design baseline, runnable static Web App, separated `web/engine.js`, and automated conjugation tests. PR #1 and PR #2 were merged after user testing. `v0.1.0` was tagged at merge commit `c2c1539ac80f6767b6b787aa248ad446b17a0d60`.
 
@@ -56,25 +59,79 @@ User completed the requested manual acceptance matrix and reported **All checks 
 
 ## Step 033 — v0.3 release documentation synchronization
 **Date:** 2026-09-17  
-**Status:** In release review
+**Status:** Completed
 
-Synchronized JE-CONJ-001 to CF001–CF017 and documented generated-object metadata, morphological versus pedagogical validity, lexical overrides, UI behavior, verification baseline and deferred Grammar Engine constructions. CONJ-005 and CONJ-006 are closed completed. CONJ-007 tracks final release verification.
+Synchronized JE-CONJ-001 to CF001–CF017 and documented generated-object metadata, morphological versus pedagogical validity, lexical overrides, UI behavior, verification baseline and the Grammar Engine boundary.
+
+## Step 034 — v0.3 release
+**Date:** 2026-09-17  
+**Status:** Completed / released
+
+PR #23 released the verified Conjugation Engine. It was merged to `main` at commit `3dc9f25fc3e339b876daf01649321ad2964c021a`. Annotated tag `v0.3.0` points to that merge commit with message `Japanese Engine v0.3.0 — Conjugation Engine`.
+
+Release evidence includes CF001–CF017, V1/V2/V3 morphology, applicability/teaching-validity controls, bilingual Word Detail integration, systematic regression coverage and user-verified acceptance.
+
+## Step 035 — v0.4 controlled Grammar Pattern model
+**Date:** 2026-09-17  
+**Status:** Completed
+
+Created JE-GRAM-001 and a controlled grammar registry with stable IDs GP000001–GP000006. The initial patterns are ～てください, ～ている／～ています, ～たい／～たいです, ～てもいいです, ～てはいけません and ～なければなりません.
+
+The architecture explicitly separates grammar attachment from conjugation morphology. Grammar consumes controlled conjugation results where appropriate and generated grammar expressions remain derived learning records rather than Master Vocabulary entries.
+
+## Step 036 — v0.4 Grammar Engine and regression verification
+**Date:** 2026-09-17  
+**Status:** Completed
+
+Implemented deterministic grammar attachment logic and tests. Verification covers six controlled patterns across six representative V1/V2/V3 paradigms = 36 generated expressions, plus plain/polite variants, stable traceability and a non-verb guard. GP000002 ～ている retains multiple possible functions rather than being reduced to only a progressive translation.
+
+## Step 037 — v0.4 Word Detail integration
+**Date:** 2026-09-17  
+**Status:** Completed / user verified
+
+Loaded the Grammar Engine into Word Detail and displayed generated grammar patterns while retaining the distinction between canonical vocabulary, conjugated forms and generated grammar expressions. Representative manual checks included normal, irregular and exception verbs such as 食べる, 書く, 行く, 泳ぐ, 来る, する, 帰る and ある.
+
+A key follow-on requirement was identified: generated forms and grammar expressions should eventually carry structured readings in addition to orthographic surfaces, especially for 来る where readings change across forms.
+
+## Step 038 — v0.4 release
+**Date:** 2026-09-17  
+**Status:** Completed / released
+
+The v0.4 Grammar Engine was merged to `main` at `d880a768c0ecf76f7e5001dfde02fbbe3c3a5560` (`Merge v0.4.0 Grammar Engine`). The user ran the complete `npm test` suite after merge; all eight suites passed. Annotated tag `v0.4.0` points to the same merge commit with message `Japanese Engine v0.4.0 - Grammar Engine baseline`.
+
+The passing baseline includes: 21 engine cases; 17 CF definitions; 15 × 17 = 255 conjugation surfaces; applicability policy; 200 Master Vocabulary records; 200/200 Core Examples; 6 GP definitions; and 6 × 6 = 36 Grammar Engine expressions.
+
+## Step 039 — v0.5 branch and persistent project memory
+**Date:** 2026-09-17  
+**Status:** Completed / v0.5 foundation
+
+Created and pushed `feature/v0.5-help-reference` from the v0.4.0/main release point `d880a76`. GitHub access from ChatGPT was verified against the private repository and branch.
+
+Before v0.5 application code, repository-level cross-session memory was established:
+
+- `PROJECT_MEMORY.md` — concise current architecture, release baseline, invariants, Help/Reference philosophy, v0.5 plan, verification baseline and workflow rules;
+- `AGENTS.md` — instructs coding agents/sessions to read project memory and the recent implementation log before making changes.
+
+This was added because conversational memory alone is not a sufficient engineering source of truth for a multi-session project. The repository memory is intended to make ChatGPT/Codex/human handoffs reproducible.
+
+Repository inspection also identified documentation/status drift: older roadmap/README/UI text still describes earlier milestones as future/development work. Those items should be synchronized deliberately during v0.5 rather than treated as current truth.
 
 ---
 
 # Current Development State
 
 As of 2026-09-17:
-- **v0.1.0:** verified and tagged.
-- **v0.2.0:** released and tagged; 200 Master Vocabulary records and 200/200 primary Core Examples.
-- **v0.3.0:** release-candidate work on `feature/v0.3-conjugation-engine`; not merged/tagged.
-- **Conjugation:** stable CF001–CF017 inventory with systematic automated surface tests.
-- **Teaching validity:** applicability policy implemented and tested independently from morphology.
-- **UI:** representative normal, irregular and exception verbs user-verified; locale switching user-verified.
-- **English + Traditional Chinese:** controlled labels, learner notes and UI modes supported.
-- **Generated forms:** remain separate from Master Vocabulary records.
-- **Grammar boundary:** ～たい, ～ている and similar constructions remain deferred to the Grammar Engine.
-- **Open release gate:** CONJ-007 final consistency/release-readiness review.
+
+- **v0.1.0:** released and tagged at `c2c1539`.
+- **v0.2.0:** released and tagged at `99247a0`; 200 Master Vocabulary records and 200/200 primary Core Examples.
+- **v0.3.0:** released and tagged at merge commit `3dc9f25`; stable CF001–CF017 Conjugation Engine and applicability layer.
+- **v0.4.0:** released and tagged at merge commit `d880a76`; stable GP000001–GP000006 Grammar Engine baseline.
+- **v0.5 development branch:** `feature/v0.5-help-reference`.
+- **v0.5 primary objective:** controlled Japanese Learning Help/Reference with stable HT IDs, CF/GP traceability and automated integrity/retrieval tests.
+- **v0.5 follow-on objective:** structured generated readings for conjugation and grammar outputs.
+- **Current package version string:** still `0.4.0-dev`; update to `0.5.0-dev` with the first v0.5 implementation increment.
+- **Known drift:** roadmap, README/web README and Project Status/version UI contain stale milestone wording and require controlled synchronization.
 
 # Release control
+
 A release is not merged merely because implementation is complete. Final merge/tag actions require the agreed release gate and explicit user authorization.
