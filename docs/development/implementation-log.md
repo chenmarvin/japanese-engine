@@ -97,3 +97,6 @@ As of 2026-09-18:
 
 # Release control
 A release is not merged merely because implementation is complete. Final PR merge/tag actions require explicit user authorization.
+
+### Step 069 — Batch003 promotion / Batch010 atomic integration
+Promoted 44 reviewed candidates as V000277-V000320 and authored S000277-S000320. Advanced Master Vocabulary, browser aggregate, Core Example, and analytical denominators to 320. Corrected known semantic debt: 箸で now resolves as means/instrument SP000012; copular 母と一緒です no longer falsely resolves as companion+verb SP000006. Current analytical audit executes all 320 records and reports all gaps rather than narrowing the denominator. Awaiting user full-suite verification.
