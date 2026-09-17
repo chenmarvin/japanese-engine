@@ -9,7 +9,11 @@
     {id:'GP000003',key:'tai',patternJa:'～たい／～たいです',labelZhTW:'想要～',labelEn:'want to do ~',jlpt:'N5',category:'desire',inputType:'verb-stem',inputFormId:null,attachmentRule:'masu-stem+たい|たいです',politeness:'plain-or-polite'},
     {id:'GP000004',key:'teMoIi',patternJa:'～てもいいです',labelZhTW:'可以～',labelEn:'may do ~ / it is okay to do ~',jlpt:'N5',category:'permission',inputType:'conjugation-form',inputFormId:'CF009',attachmentRule:'append:もいいです',politeness:'polite'},
     {id:'GP000005',key:'teWaIkemasen',patternJa:'～てはいけません',labelZhTW:'不可以～',labelEn:'must not do ~',jlpt:'N5',category:'prohibition',inputType:'conjugation-form',inputFormId:'CF009',attachmentRule:'append:はいけません',politeness:'polite'},
-    {id:'GP000006',key:'nakerebaNarimasen',patternJa:'～なければなりません',labelZhTW:'必須～／不得不～',labelEn:'must do ~ / have to do ~',jlpt:'N5',category:'obligation',inputType:'conjugation-transform',inputFormId:'CF003',attachmentRule:'replace-final-ない:なければ+なりません',politeness:'polite'}
+    {id:'GP000006',key:'nakerebaNarimasen',patternJa:'～なければなりません',labelZhTW:'必須～／不得不～',labelEn:'must do ~ / have to do ~',jlpt:'N5',category:'obligation',inputType:'conjugation-transform',inputFormId:'CF003',attachmentRule:'replace-final-ない:なければ+なりません',politeness:'polite'},
+    {id:'GP000007',key:'amariNegative',patternJa:'あまり～ません',labelZhTW:'不太～',labelEn:'not much / not very ~',jlpt:'N5',category:'degree-negative',inputType:'clause-pattern',inputFormId:null,attachmentRule:'あまり+negative-predicate',politeness:'plain-or-polite'},
+    {id:'GP000008',key:'mouCompleted',patternJa:'もう～ました',labelZhTW:'已經～了',labelEn:'already did ~',jlpt:'N5',category:'aspect-time',inputType:'clause-pattern',inputFormId:null,attachmentRule:'もう+completed-predicate',politeness:'plain-or-polite'},
+    {id:'GP000009',key:'madaNotYet',patternJa:'まだ～ていません',labelZhTW:'還沒～',labelEn:'have not yet ~',jlpt:'N5',category:'aspect-time',inputType:'clause-pattern',inputFormId:null,attachmentRule:'まだ+negative-continuative/resultative',politeness:'plain-or-polite'},
+    {id:'GP000010',key:'keredomoContrast',patternJa:'～けれども、～',labelZhTW:'雖然～但是～',labelEn:'although ~ / but ~',jlpt:'N5',category:'clause-connector',inputType:'clause-pattern',inputFormId:null,attachmentRule:'clause+けれども+clause',politeness:'plain-or-polite'}
   ]);
   function getById(id){return patterns.find(p=>p.id===id)||null;}
   function getByKey(key){return patterns.find(p=>p.key===key)||null;}
