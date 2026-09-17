@@ -1,6 +1,6 @@
 const assert=require('assert'),engine=require('../web/sentence-engine.js');
 function s(id,japanese,kana='',grammarLinks=[]){return {id,japanese,kana,grammarLinks}}
-const cases=[['SP000003','パンを食べます。'],['SP000004','学校へ行きます。'],['SP000005','公園で遊びます。'],['SP000006','先生と話します。'],['SP000001','父は会社員です。'],['SP000002','この犬は大きいです。'],['SP000007','七時に起きます。'],['SP000008','魚が死にました。'],['SP000009','机の上に本があります。'],['SP000010','猫が好きです。'],['SP000010','日本語が少し分かります。'],['SP000011','先生に聞きます。'],['SP000011','明日友達に会います。'],['SP000011','部屋に入ります。'],['SP000011','ここに立ちます。'],['SP000011','椅子に座ります。'],['SP000012','電車で行きます。'],['SP000013','先生は「おはよう」と言います。'],['SP000015','午前は学校にいます。'],['SP000016','駅はどこですか。'],['SP000017','あなたは学生ですか。'],['SP000017','この言葉の意味は何ですか。']];
+const cases=[['SP000003','パンを食べます。'],['SP000004','学校へ行きます。'],['SP000005','公園で遊びます。'],['SP000006','先生と話します。'],['SP000001','父は会社員です。'],['SP000002','この犬は大きいです。'],['SP000007','七時に起きます。'],['SP000008','魚が死にました。'],['SP000009','机の上に本があります。'],['SP000009','本は本棚にあります。'],['SP000009','りんごは幾つありますか。'],['SP000010','猫が好きです。'],['SP000010','日本語が少し分かります。'],['SP000011','先生に聞きます。'],['SP000011','明日友達に会います。'],['SP000011','部屋に入ります。'],['SP000011','ここに立ちます。'],['SP000011','椅子に座ります。'],['SP000012','電車で行きます。'],['SP000013','先生は「おはよう」と言います。'],['SP000015','午前は学校にいます。'],['SP000016','駅はどこですか。'],['SP000017','あなたは学生ですか。'],['SP000017','この言葉の意味は何ですか。']];
 for(const [id,text] of cases)assert.strictEqual(engine.detectPattern(text)?.id,id,`${text} -> ${id}`);
 assert.deepStrictEqual(engine.extractParticles('私は家で日本語を勉強します。'),['は','を','で']);
 assert.deepStrictEqual(engine.detectStructuralPatterns('私は家で日本語を勉強します。').map(x=>x.id),['SP000003','SP000005']);
@@ -13,7 +13,7 @@ assert.deepStrictEqual(engine.detectStructuralPatterns('この本はとても高
 assert.deepStrictEqual(engine.detectStructuralPatterns('駅はどこですか。').map(x=>x.id),['SP000016'],'location question must not also create generic SP000017');
 assert.ok(engine.detectStructuralPatterns('授業は九時に始まります。').some(x=>x.id==='SP000007'),'clock-time に must be SP000007');
 assert.ok(!engine.detectStructuralPatterns('食べた後で勉強します。').some(x=>x.id==='SP000005'),'temporal 後で must not be action-location SP000005');
-assert.ok(engine.detectStructuralPatterns('公園で走ります。').some(x=>x.id==='SP000005'),'true action-location で remains SP000005');
+assert.ok(engine.detectStructuralPatterns('公園で走ります。').some(x=>x.id==='SP000005'),'true action-location で remains SP000005');assert.deepStrictEqual(engine.detectStructuralPatterns('本は本棚にあります。').map(x=>x.id),['SP000009'],'topic-first location existence must remain SP000009');assert.deepStrictEqual(engine.detectStructuralPatterns('りんごは幾つありますか。').map(x=>x.id),['SP000009'],'quantity existence question must remain SP000009');assert.strictEqual(engine.detectPattern('明日は晴れます。'),null,'simple weather clause remains an explicit analytical gap rather than an artificial SP');
 assert.strictEqual(engine.detectPattern('左へ曲がります。'),null,'lexical が inside 曲がります must not create SP000008');
 assert.ok(!engine.detectStructuralPatterns('左へ曲がります。').some(x=>x.id==='SP000008'),'lexical が inside 曲がります must not create structural SP000008');
 assert.deepStrictEqual(engine.detectGrammarPatterns('名前を書いてください。').map(x=>x.id),['GP000001']);
