@@ -14,6 +14,7 @@
   function hasEvidence(s,particle,role){return particleEvidence.hasRole(s,particle,role);}
   function detectPattern(japanese){
     const s=normalize(japanese); if(!s)return null;
+    if(hasEvidence(s,'と','quotation')) return patternRegistry.getById('SP000013');
     if(/(?:あります|ありません|ありました|いません|います|いました)$/.test(s)&&/(?:に.+が|^.+が)/.test(s)) return patternRegistry.getById('SP000009');
     if(/が.*(?:好き|嫌い|上手|下手)(?:です)?$/.test(s)||/が.*分かります$/.test(s)) return patternRegistry.getById('SP000010');
     if(/(?:七時|十一時|五時|水曜日|朝|昼|夜)に.+/.test(s)&&new RegExp(verbEnd).test(s)) return patternRegistry.getById('SP000007');
@@ -38,6 +39,7 @@
     if(hasEvidence(s,'で','action-location'))add('SP000005');
     if(hasEvidence(s,'で','means-instrument'))add('SP000012');
     if(hasEvidence(s,'と','companion'))add('SP000006');
+    if(hasEvidence(s,'と','quotation'))add('SP000013');
     if(/(?:七時|十一時|五時|水曜日|朝|昼|夜)に.+/.test(s)&&new RegExp(verbEnd).test(s))add('SP000007');
     if(/に(?:会います|聞きます|入ります|立ちます|座ります)$/.test(s))add('SP000011');
     return ids.map(id=>patternRegistry.getById(id));
