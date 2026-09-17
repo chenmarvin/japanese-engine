@@ -2,7 +2,8 @@
 
 **Purpose:** Current cross-session handoff context for humans and coding agents.  
 **Repository:** `chenmarvin/japanese-engine`  
-**Current development branch:** `feature/v0.6-sentence-engine`  
+**Current development branch:** `feature/v0.7-controlled-coverage`  
+**Current package:** `0.7.0-dev`  
 **Last synchronized:** 2026-09-17
 
 > Git commits/tags and verified tests are stronger evidence than stale prose. Read recent `docs/development/implementation-log.md` as well.
@@ -21,117 +22,100 @@ Japanese Engine is a finite-canonical-content + reusable-rule Japanese learning 
 Current conceptual pipeline:
 
 ```text
-Master Vocabulary → Conjugation (CF) → Grammar (GP) → Sentence Pattern (SP) / Sentence Engine → Core Examples / Practice
-                                      ↕ Help / Reference
+Master Vocabulary → Conjugation (CF) → Grammar (GP)
+        │                                │
+        └────────────→ Sentence Pattern (SP) / Expression (EP)
+                                         │
+                                  Core Examples / Practice
+CF / GP / SP / EP ←──────────────→ Help / Reference
 ```
 
-Layers are distinct but traceable. Generated forms are not vocabulary records. GP is a grammatical construction attached to a predicate; SP is sentence-level structural relation/pattern and must not duplicate GP merely to increase coverage. Linguistic logic stays separate from UI. Stable IDs must not be casually renumbered. JLPT level is project curriculum classification, not an official fixed vocabulary list.
+Layers are distinct but traceable. Generated forms are not vocabulary records. GP is a productive grammatical construction; SP is sentence-level structural relation/pattern; EP represents formulaic expressions and discourse markers. Do not duplicate layers merely to increase coverage. Linguistic logic stays separate from UI. Stable IDs must not be casually renumbered. JLPT level is project curriculum classification, not an official fixed vocabulary list.
 
-Stable ID families: `V######`, `S######`, `CF###`, `GP######`, `HT######`, `SP######`.
+Stable ID families: `V######`, `S######`, `CF###`, `GP######`, `HT######`, `SP######`, `EP######`.
 
 ## Released baselines
 - v0.1.0: first verified prototype.
 - v0.2.0: 200 Master Vocabulary `V000001–V000200` + exactly 200 Core Examples, one primary example per vocabulary.
 - v0.3.0: CF001–CF017 Conjugation Engine; 15 paradigms × 17 forms = 255 verified surfaces.
 - v0.4.0: GP000001–GP000006 Grammar Engine; 6 patterns × 6 representative paradigms = 36 generated expressions.
-- v0.5.0: merged to main at `9aa8ca43fcd4a9d43ccfaefd9c5377f1e29e397d`, annotated tag `v0.5.0`. Adds HT000001–HT000016 Help/Reference, Help Engine/UI and CF/GP cross-links, plus structured generated readings. User verified 12-suite release baseline.
+- v0.5.0: HT000001–HT000016 Help/Reference, Help Engine/UI and CF/GP cross-links, plus structured generated readings.
+- v0.6.0: Sentence Engine Phase 2 release at merge commit `ae414409cb5d05270419eac99be9f0121483ccbe`; annotated tag `v0.6.0`. Frozen controlled baseline: 200 V, 200 Core Examples, CF001–CF017, GP000001–GP000010, SP000001–SP000016, EP000001–EP000007 and HT000001–HT000016. User verified full automated suite before release. Analytical coverage is 200/200 with structural SP=191/200, detected GP=7/200 and EP=7/200.
 
-## Current v0.6 development — Sentence Engine
-Branch `feature/v0.6-sentence-engine` was created from frozen `v0.5.0`. `package.json` is `0.6.0-dev`.
+The v0.6.0 tag intentionally remains immutable even though some documentation in that tag contains earlier Phase 2 taxonomy/metrics. Correct documentation forward; do not rewrite the published tag.
 
-### Controlled Sentence Patterns
-SP000001–SP000011 currently exist:
-- SP000001 `XはYです` topic + nominal predicate
-- SP000002 `XはAです` topic + adjective predicate
-- SP000003 `XをV` object + verb
-- SP000004 `Xへ／にV` destination + motion verb
-- SP000005 `XでV` action location + verb
-- SP000006 `XとV` companion + verb
-- SP000007 `TにV` time point + verb
-- SP000008 `XがV／A` subject + predicate
-- SP000009 `(Lに)Xがあります／います` existence
-- SP000010 `Xが好き／嫌い／上手／下手／分かる` preference/ability/understanding
-- SP000011 `XにV` verb-governed target/endpoint
+## v0.6 final controlled taxonomy
+### Grammar Patterns
+GP000001–GP000006 remain the original generative-from-bare-verb Grammar Engine set. GP000007–GP000010 are controlled productive/context constructions detected in sentences but not generated from a bare verb:
+- GP000007 `あまり～ません`
+- GP000008 `もう～ました`
+- GP000009 `まだ～ていません`
+- GP000010 `～けれども、～`
 
-### Multi-layer Sentence analysis
-The Sentence Engine now retains backward-compatible `detectPattern` while also exposing multiple structural SP matches, surface-detected controlled GP matches, canonical `grammarLinks`, vocabulary traceability and structured `particleEvidence`. A sentence may legitimately contain multiple structural relations and a GP simultaneously; coverage is evidence, not a target to maximize.
+Grammar Engine `applyAll()` intentionally generates only GP000001–GP000006.
 
-Key commits:
-- `fb972b3` multi-layer Sentence analysis
-- `e4ce1b9` multi-layer SP/GP regression tests
-- `55971fb` 200-Core-Example multi-layer audit
+### Sentence Patterns
+SP000001–SP000016 are controlled structural patterns. Phase 2 additions include:
+- SP000014 な-adjective attributive noun relation (`AなNです`)
+- SP000015 location-state with `にいます／いました`
+- SP000016 location question `Xはどこですか`
 
-The initial multi-layer audit produced 192/200 structural coverage but was inflated by substring/regex false positives (especially raw `で`). This result is historical diagnostic evidence, not the accepted baseline.
+SP000005 remains action-location で. SP000012 separately represents means/instrument で. SP000006 remains companion と and SP000013 separately represents quotation と. These semantic distinctions must remain controlled.
 
-### Controlled particle evidence
-Raw kana occurrence must not be treated as proof of a particle. `web/particle-evidence.js` now supplies controlled evidence used by the Sentence Engine for structural `で` and `と` roles. It distinguishes known structural uses from lexical/discourse lookalikes and analyzes discourse segments independently.
+### Expression / Discourse Patterns
+EP000001–EP000007:
+- EP000001 `だから`
+- EP000002 `おはようございます`
+- EP000003 `こんにちは`
+- EP000004 `こんばんは`
+- EP000005 `すみません`
+- EP000006 `ごめんなさい`
+- EP000007 `また明日`
 
-Relevant commits:
-- `e031738` initial structural-relation hardening
-- `cd1638f` regression guards for lexical kana false positives
-- `fce377f` narrow `とても` companion false-positive fix
-- `2733144` secondary SP000005/SP000006 evidence audit
-- `07f19c0` controlled Particle Evidence layer
-- `e3e0697` Sentence Engine consumes Particle Evidence
-- `db70d91` Particle Evidence tests
-- `13a5a7f` 16th suite integration
-- `a1285ad` isolate discourse segments before particle evidence
-- `8debf2d` distinguish copula `です` from particle `で`
+Quoted greetings are excluded from utterance-level EP detection.
 
-`extractParticles` remains backward-compatible coarse substring metadata; new linguistic consumers should prefer `particleEvidence`.
-
-### Verified v0.6 evidence baseline — 2026-09-17
-After `8debf2d`, user locally ran `npm test` and verified all **16 suites PASS**.
-
-200 Core Example audit:
-- structural SP coverage: **186/200**
-- surface-detected GP coverage: **3/200**
-- multi-SP sentences: **24**
+### Verified v0.6 analytical baseline
+User-verified audit:
+- 200/200 Core Examples have at least one controlled SP, GP or EP analysis.
+- structural SP coverage: **191/200**
+- detected GP coverage: **7/200**
+- EP coverage: **7/200**
+- multi-SP sentences: **26**
 - SP+GP sentences: **3**
-- no controlled SP/GP layer match: **14**
+- no SP/GP but EP-covered: **5** — S000091, S000092, S000093, S000096, S000100.
 
-Primary SP counts:
-`SP000001=26, SP000002=29, SP000003=64, SP000004=21, SP000005=9, SP000006=2, SP000007=9, SP000008=3, SP000009=9, SP000010=8, SP000011=5`.
+Do not force these five formulaic examples into artificial SPs. Controlled analytical coverage is not a claim of complete syntactic parsing.
 
-Structural SP counts:
-`SP000001=26, SP000002=29, SP000003=69, SP000004=21, SP000005=25, SP000006=5, SP000007=9, SP000008=3, SP000009=9, SP000010=8, SP000011=6`.
+## Current v0.7 development
+Branch `feature/v0.7-controlled-coverage` was created from frozen `v0.6.0`. Package is `0.7.0-dev`.
 
-Secondary SP000005 evidence is now 16 corpus examples; false discourse `でも` is gone. Secondary SP000006 evidence is exactly three genuine companion examples: S000108 `友達と学校へ行きます。`, S000175 `友達と映画を見ます。`, S000183 `母と買い物に行きます。`. Quotation `と` and lexical `と` are no longer counted as companion evidence.
+### Phase 1 — Help/Reference integration
+Implemented and user verified on 2026-09-17:
+- Help registry expanded append-only from HT000001–HT000016 to **HT000001–HT000027**.
+- Existing Help IDs remain stable.
+- Help traceability now supports `cfRefs`, `gpRefs`, `spRefs`, `epRefs`.
+- Help Engine supports reverse retrieval from CF/GP/SP/EP and multilingual/reference search.
+- New Help topics cover GP000007–GP000010, SP000014–SP000016, EP000001–EP000007 and the CF/GP/SP/EP layer model.
+- User ran complete `npm test`; all suites passed with the new Help assertions and the existing 200/200 analytical audit unchanged.
 
-The 14 currently unmatched examples are:
-- S000049 `きれいな花です。`
-- S000079 `お茶はあまり飲みません。`
-- S000081 `ご飯はもう食べました。`
-- S000082 `父はまだ帰っていません。`
-- S000089 `今日は寒いです。だから、家にいます。`
-- S000090 `小さいけれども、便利です。`
-- S000091 `先生、おはようございます。`
-- S000092 `先生、こんにちは。`
-- S000093 `こんばんは。今日は寒いですね。`
-- S000095 `すみません。駅はどこですか。`
-- S000096 `遅くなって、ごめんなさい。`
-- S000100 `今日は帰ります。また明日。`
-- S000103 `昨日は家にいました。`
-- S000153 `先生は「おはよう」と言います。`
+Current controlled content: 200 V, 200 Core Examples, 17 CF, 10 GP, 16 SP, 7 EP, **27 HT**.
 
-Do NOT force 100% SP coverage. These expose future layers: attributive adjective syntax, adverb/negative/aspect grammar, clause/discourse connectors, quotation, greetings/formulaic expressions, questions and richer existence/location handling.
+## Next architectural step — v0.7 Phase 2 controlled N5 expansion
+Do not simply append an arbitrary number of words. First define a finite project-controlled N5 target set and explicit coverage rules. Then expand canonical Vocabulary, one primary Core Example per vocabulary, and only add CF/GP/SP/EP/Help concepts when the corpus demonstrates a real controlled need.
 
-### Important SP000005 semantic issue
-SP000005 is currently labelled action-location `XでV`, but corpus evidence includes both true location (`図書館で本を読みます`) and means/instrument (`電車で学校へ行きます`, `飛行機で日本へ行きます`). These are distinct grammatical roles. Do not silently broaden or relabel stable SP000005. Next architectural work should separate location-で from means/instrument-で if the controlled corpus/evidence justifies a new stable SP.
-
-## Next architectural step
-Sentence Engine Phase 2 development adds SP000014–SP000015 and a separate EP000001–EP000012 expression/discourse layer. The 200-Core-Example analytical audit passes 200/200 via SP/GP/EP; structural SP coverage is 190/200, GP surface coverage 3/200. Local 17-suite `npm test` passed. See `docs/design/sentence-phase2.md` and Step 049 of the implementation log. This is development work, not a release. The earlier 14-unmatched list and 16-suite baseline below are historical Phase 1 evidence.
-
-1. Separate location-で from means/instrument-で deliberately while preserving SP000005 semantics/stable ID.
-2. Represent quotation-と separately only if it belongs in the controlled sentence-pattern taxonomy; do not misclassify it as companion.
-3. Classify the 14 unmatched examples by SP, GP, syntax/reference and future expression/discourse layers rather than chasing a coverage percentage.
-4. Improve controlled predicate evidence over time; current Particle Evidence is an incremental controlled regex/evidence layer, not a full morphological tokenizer.
-5. Expand Help/Reference as these learning concepts stabilize.
+Key requirements:
+1. Preserve V000001–V000200 and all released stable IDs; append only.
+2. Define target-set provenance and inclusion rules. JLPT does not publish an official fixed vocabulary list, so project N5 membership must be explicit and reproducible.
+3. Maintain canonical vocabulary versus generated-form separation.
+4. Keep one primary Core Example per Master Vocabulary record unless the data model is deliberately revised and tested.
+5. Audit new examples through SP/GP/EP without inventing patterns solely to achieve a percentage.
+6. Expand Help whenever new learning rules, exceptions, contrasts or terminology stabilize.
+7. Add deterministic tests for target completeness, uniqueness, references and analytical coverage.
 
 ## Help/Reference standing requirement
-Help is a Japanese-learning reference manual, not app instructions. All useful concepts/rules/exceptions/terminology/usage notes/contrasts/common errors arising from Vocabulary/CF/GP/SP/examples/JLPT should be considered for Help. Preserve controlled terminology and links. Current Help registry is HT000001–HT000016 and should expand as v0.6 learning concepts stabilize.
+Help is a Japanese-learning reference manual, not app instructions. Useful concepts/rules/exceptions/terminology/usage notes/contrasts/common errors arising from Vocabulary/CF/GP/SP/EP/examples/JLPT should be considered for Help. Preserve controlled terminology, stable IDs and cross-layer links.
 
 ## Workflow
 Requirement → decision → feature branch → tests → review → PR/merge → release verification → tag.
 
-Work only on `feature/v0.6-sentence-engine` until explicit release authorization. Do not silently modify unrelated files. Avoid broad local `git add .` because untracked utility scripts/backups may exist. Connector writes cannot execute the user's local `npm test`; only claim tests passed when user supplies output or CI evidence exists.
+Work on `feature/v0.7-controlled-coverage` for v0.7 development. Do not silently modify unrelated files. Avoid broad local `git add .` because untracked utility scripts/backups may exist. Connector writes cannot execute the user's local `npm test`; only claim tests passed when user supplies output or CI evidence exists. Final merge/tag actions require explicit user authorization.
