@@ -18,95 +18,63 @@ This is a living development record. Material implementation steps record object
 
 Established the bounded N5–N2 learning architecture, stable Master Vocabulary model, bilingual EN/zh-TW requirement, repository/design baseline, runnable static Web App, separated `web/engine.js`, and automated conjugation tests. PR #1 and PR #2 were merged after user testing. `v0.1.0` was tagged at merge commit `c2c1539ac80f6767b6b787aa248ad446b17a0d60`.
 
-## Steps 011–016 — v0.2 data foundation and noun batch
+## Steps 011–027 — v0.2 Master Vocabulary Foundation
+**Date:** 2026-09-16  
+**Status:** Completed / released
+
+Built the controlled vocabulary/data foundation through V000200 with exactly 200 primary Core Examples, bilingual content, source/confidence controls, POS-safe Word Detail and automated QA. v0.2.0 was merged to main at `99247a0b5f6d22fb2f44883ba05421d5b71e3e6f` and tagged `v0.2.0`.
+
+## Step 028 — v0.3 controlled conjugation model
 **Date:** 2026-09-16  
 **Status:** Completed
 
-Created `feature/v0.2-master-vocabulary`, PR #4, JE-DATA-001, and `web/data/vocabulary.js`. Migrated vocabulary out of the UI, added controlled fields and vocabulary QA, expanded through noun Batch 001 V000021–V000050, and implemented/user-verified APP-002 return-position restoration.
+Created JE-CONJ-001 and stable form registry. CF001–CF009 established the initial dictionary/polite/negative/past/て-form baseline. Morphological logic was separated from UI.
 
-## Step 017 — N5 adjective Batch 002
+## Step 029 — v0.3 systematic nine-form verification
 **Date:** 2026-09-16  
-**Status:** Completed / user accepted
+**Status:** Completed / user verified
 
-Added V000051–V000075 with A-i/A-na browser support and validation. Provenance was subsequently normalized during stabilization.
+Added systematic coverage across all V1 ending classes, V2, V3, 行く and ある. Word Detail integration was visually verified and CONJ-003/CONJ-004 completed.
 
-## Step 018 — N5 lexical Batch 003
-**Date:** 2026-09-16  
-**Status:** Completed / user accepted
-
-Added V000076–V000100: 10 ADV, 5 CONJ and 10 EXP records. Added POS-safe Word Detail and corresponding filters. Particles remain intentionally separate for later Particle Function Set modeling. Provenance was normalized during stabilization.
-
-## Step 019 — Establish Core Example Sentence architecture
-**Date:** 2026-09-16  
+## Step 030 — v0.3 advanced controlled forms
+**Date:** 2026-09-16–17  
 **Status:** Completed
 
-Introduced stable `S######` example records and many-to-many vocabulary links with `primary` and `support` roles plus actual `surfaceForm`. Established JE-DATA-002. Release-ready vocabulary requires a primary Core Example; support occurrence alone does not satisfy coverage.
+Expanded the controlled registry to CF001–CF017 with potential, passive, causative, causative-passive, volitional, imperative, ば conditional and prohibitive forms. Added 17-form regression coverage: 15 representative paradigms × 17 forms = 255 expected surfaces. ～たい and ～ている remain intentionally outside pure conjugation.
 
-## Step 020 — Complete first 100/100 Core Example checkpoint
-**Date:** 2026-09-16  
-**Status:** Completed / user accepted
+## Step 031 — applicability / teaching-validity layer
+**Date:** 2026-09-17  
+**Status:** Completed / automated tests passed / user verified
 
-Created controlled examples for V000001–V000100 and automated primary-coverage validation. Corrected the father example link from V000022 to V000023 and strengthened regression checks. User verified the correction.
+Separated mechanical surface generation from learner-facing validity using `applicable`, `restricted` and `not-applicable`. Added lexical override handling, initially centered on ある, bilingual learner notes, dedicated applicability regression tests and Word Detail treatment. A browser module/cache mismatch discovered during manual verification was corrected; the user subsequently confirmed the UI looked good.
 
-## Step 021 — N5 Batch 004
-**Date:** 2026-09-16  
-**Status:** Completed / user accepted
+## Step 032 — v0.3 representative UI acceptance
+**Date:** 2026-09-17  
+**Status:** Passed
 
-Added V000101–V000125 and S000101–S000125. From this batch onward, every new vocabulary entry is authored together with its primary Core Example.
+User completed the requested manual acceptance matrix and reported **All checks pass**. Representative verbs: 書く, 行く, 食べる, 来る, する, 勉強する and ある. Verified English, Traditional Chinese and bilingual display modes, restricted/not-applicable presentation, and exclusion of non-verbs from the verb conjugation table.
 
-## Step 022 — N5 Batch 005
-**Date:** 2026-09-16  
-**Status:** Completed / user accepted
+## Step 033 — v0.3 release documentation synchronization
+**Date:** 2026-09-17  
+**Status:** In release review
 
-Added V000126–V000150 and S000126–S000150, expanding core verbs and daily-life vocabulary.
-
-## Step 023 — N5 Batch 006
-**Date:** 2026-09-16  
-**Status:** Completed / user accepted
-
-Added V000151–V000175 and S000151–S000175. The user then clarified that the v0.2 release baseline should be exactly 200 rather than the lower end of the earlier planning range.
-
-## Step 024 — N5 Batch 007 / 200-entry baseline
-**Date:** 2026-09-16  
-**Status:** Completed / user accepted
-
-Added V000176–V000200 and S000176–S000200. Updated browser aggregation and QA to exactly 200 vocabulary records and 200 controlled examples. Issue #16 VOC-009 was closed after acceptance.
-
-## Step 025 — v0.2 linguistic stabilization
-**Date:** 2026-09-16  
-**Status:** Completed
-
-Reviewed the conjugation engine. Confirmed generic Godan negative mapping correctly implements `う → わない`. Added the irregular `ある → ない` rule. Expanded regression coverage from 14 to 21 conjugation cases, including ある, 言う, 知る, 住む, 貸す, 借りる and 返す.
-
-## Step 026 — v0.2 automated release verification
-**Date:** 2026-09-16  
-**Status:** Passed / user verified
-
-The user ran `npm test` on the release-candidate branch and confirmed all three suites pass:
-- 21 conjugation cases plus unsupported-input guard
-- exactly 200 Master Vocabulary records with stable IDs V000001–V000200
-- Core Example coverage 200/200 (100%), exactly one primary Core Example per Master Vocabulary record
-
-## Step 027 — v0.2 release-candidate consistency review
-**Date:** 2026-09-16  
-**Status:** Completed; awaiting explicit merge authorization
-
-Compared `feature/v0.2-master-vocabulary` against `main`: branch is ahead with no divergent commits from main. Synchronized the data-model and PR #4 description to the 200-entry release baseline and updated REL-002. Vocabulary expansion is frozen for v0.2. PR #4 remains intentionally unmerged until explicit user authorization.
+Synchronized JE-CONJ-001 to CF001–CF017 and documented generated-object metadata, morphological versus pedagogical validity, lexical overrides, UI behavior, verification baseline and deferred Grammar Engine constructions. CONJ-005 and CONJ-006 are closed completed. CONJ-007 tracks final release verification.
 
 ---
 
 # Current Development State
 
-As of 2026-09-16:
+As of 2026-09-17:
 - **v0.1.0:** verified and tagged.
-- **v0.2.0 release candidate:** 200 Master Vocabulary records, V000001–V000200.
-- **Core Examples:** 200 records; 200/200 primary coverage.
-- **Conjugation regression:** 21 representative cases plus unsupported-input guard; user-verified passing.
-- **English + Traditional Chinese:** implemented for controlled vocabulary/examples and UI display modes.
-- **Search/filter/Word Detail/navigation:** incrementally user-verified.
+- **v0.2.0:** released and tagged; 200 Master Vocabulary records and 200/200 primary Core Examples.
+- **v0.3.0:** release-candidate work on `feature/v0.3-conjugation-engine`; not merged/tagged.
+- **Conjugation:** stable CF001–CF017 inventory with systematic automated surface tests.
+- **Teaching validity:** applicability policy implemented and tested independently from morphology.
+- **UI:** representative normal, irregular and exception verbs user-verified; locale switching user-verified.
+- **English + Traditional Chinese:** controlled labels, learner notes and UI modes supported.
 - **Generated forms:** remain separate from Master Vocabulary records.
-- **PR #4:** open and awaiting explicit merge authorization.
-- **Next major phase after release:** v0.3 Conjugation Engine expansion.
+- **Grammar boundary:** ～たい, ～ている and similar constructions remain deferred to the Grammar Engine.
+- **Open release gate:** CONJ-007 final consistency/release-readiness review.
 
 # Release control
 A release is not merged merely because implementation is complete. Final merge/tag actions require the agreed release gate and explicit user authorization.
