@@ -85,3 +85,6 @@ User verification is not the discovery mechanism for foreseeable integration fai
 Requirement → decision → feature branch → tests → review → PR/merge → release verification → tag.
 
 Work on `feature/v0.8-n5-curriculum-expansion` for v0.8 development. Do not silently modify unrelated files. Avoid broad local `git add .`. Connector writes cannot execute local `npm test`; only claim tests passed when user supplies output or CI evidence exists. Final merge/tag actions require explicit user authorization.
+
+- v0.8 Batch003 review/promotion: N5-REVIEW-003 accepted 44 exact-key-missing candidates; N5-B010 promotes them as V000277-V000320 with S000277-S000320 Core Examples. Current corpus denominator is 320 vocabulary / 320 examples. Analytical acceptance must audit all 320.
+- Semantic correction: 箸で is controlled instrument evidence (SP000012), not action-location SP000005. Copular 母と一緒です is not companion+verb SP000006; S000276 must remain an explicit reviewed gap unless a linguistically justified pattern is added later. Coverage numbers may decrease when removing a false positive; correctness outranks preserving a misleading percentage.
