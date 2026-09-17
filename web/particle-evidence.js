@@ -7,8 +7,9 @@
     const out=[];const add=(particle,role,matched)=>{if(!out.some(x=>x.particle===particle&&x.role===role&&x.matched===matched))out.push(freezeEvidence(particle,role,matched));};
     // Controlled v0.6 evidence only. Analyze sentence/discourse segments independently so evidence cannot leak across a boundary.
     for(const segment of clauses(s)){
-      // で: action location/means before a verbal predicate; discourse でも is not particle で.
-      const de=segment.match(/([^、。「」！？!?]+)で(?!も)(?=[^。！？!?]*(?:ます|ません|ました|ませんでした|ています|っていません|る|う|く|ぐ|す|つ|ぬ|ぶ|む)$)/);
+      // で: action location/means before a verbal predicate. Exclude discourse でも and sentence-final copula です.
+      // This still allows genuine plain で + する sequences such as 家でする because で is not followed by sentence-final す.
+      const de=segment.match(/([^、。「」！？!?]+)で(?!も|す$)(?=[^。！？!?]*(?:ます|ません|ました|ませんでした|ています|っていません|る|う|く|ぐ|す|つ|ぬ|ぶ|む)$)/);
       if(de)add('で','action-location-or-means',de[0]);
       // と: quotation before 言う is distinct from companion; lexical とても/ありがとうございます are not particle evidence.
       const quote=segment.match(/」と(?=言(?:います|う)$)/);if(quote)add('と','quotation',quote[0]);
