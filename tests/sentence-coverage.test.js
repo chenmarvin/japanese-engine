@@ -2,7 +2,7 @@ const assert=require('assert'),engine=require('../web/sentence-engine.js');
 const batches=[require('../web/data/core-examples-coverage.js'),require('../web/data/n5-batch004-examples.js'),require('../web/data/n5-batch005-examples.js'),require('../web/data/n5-batch006-examples.js'),require('../web/data/n5-batch007-examples.js')];
 const sentences=batches.flatMap(b=>b.sentences);
 assert.strictEqual(sentences.length,200,'coverage audit must use the complete 200-sentence Core Example baseline');
-const primaryCounts={},structuralCounts={},grammarCounts={},noPrimary=[],noLayer=[],secondaryEvidence={SP000005:[],SP000006:[]};
+const primaryCounts={},structuralCounts={},grammarCounts={},noPrimary=[],noLayer=[],secondaryEvidence={SP000005:[],SP000006:[],SP000012:[],SP000013:[]};
 let structuralSentenceCount=0,grammarSentenceCount=0,multiStructuralCount=0,layeredSpGpCount=0;
 for(const s of sentences){
   const primary=engine.detectPattern(s.japanese),sps=engine.detectStructuralPatterns(s.japanese),gps=engine.detectGrammarPatterns(s.japanese),spIds=sps.map(p=>p.id);
