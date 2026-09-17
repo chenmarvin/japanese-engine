@@ -7,15 +7,16 @@
   function detectPattern(japanese){
     if(typeof japanese!=='string'||!japanese.trim()) return null;
     const s=japanese.replace(/[。！？!?]$/,'');
+    // Specific semantic/particle constructions must precede broad topic/verb patterns.
     if(/(?:あります|ありません|ありました|いません|います|いました)$/.test(s)&&/(?:に.+が|^.+が)/.test(s)) return patternRegistry.getById('SP000009');
-    if(/が.+(?:好き|嫌い|上手|下手|分かり)(?:です|ます)?$/.test(s)) return patternRegistry.getById('SP000010');
+    if(/が.+(?:好き|嫌い|上手|下手)(?:です)?$/.test(s)||/が.+分かります$/.test(s)) return patternRegistry.getById('SP000010');
+    if(/(?:七時|十一時|五時|水曜日|朝|昼|夜)に.+/.test(s)&&new RegExp(verbEnd).test(s)) return patternRegistry.getById('SP000007');
+    if(/に(?:会います|聞きます|入ります|立ちます|座ります)$/.test(s)) return patternRegistry.getById('SP000011');
     if(/は.+です$/.test(s)){const tail=s.slice(s.lastIndexOf('は')+1);if(/[い]です$/.test(tail))return patternRegistry.getById('SP000002');return patternRegistry.getById('SP000001');}
     if(/[へに](?:[^。！？!?]*)(?:行きます|行く|来ます|来る|帰ります|帰る)$/.test(s)) return patternRegistry.getById('SP000004');
     if(/を.+(?:ます|ません|ました|ませんでした|る|う|く|ぐ|す|つ|ぬ|ぶ|む)$/.test(s)) return patternRegistry.getById('SP000003');
     if(/で.+(?:ます|ません|ました|ませんでした|る|う|く|ぐ|す|つ|ぬ|ぶ|む)$/.test(s)) return patternRegistry.getById('SP000005');
     if(/と.+(?:ます|ません|ました|ませんでした|る|う|く|ぐ|す|つ|ぬ|ぶ|む)$/.test(s)) return patternRegistry.getById('SP000006');
-    if(/(?:七時|十一時|五時|水曜日|朝|昼|夜)に.+/.test(s)&&new RegExp(verbEnd).test(s)) return patternRegistry.getById('SP000007');
-    if(/に.+(?:会います|聞きます|入ります|立ちます|座ります)$/.test(s)) return patternRegistry.getById('SP000011');
     if(/が.+(?:です|ます|ません|ました|ませんでした)$/.test(s)) return patternRegistry.getById('SP000008');
     return null;
   }
