@@ -21,7 +21,8 @@
     if(/は.+です$/.test(s)){const tail=s.slice(s.lastIndexOf('は')+1);if(/[い]です$/.test(tail))return patternRegistry.getById('SP000002');return patternRegistry.getById('SP000001');}
     if(/[へに](?:[^。！？!?]*)(?:行きます|行く|来ます|来る|帰ります|帰る)$/.test(s)) return patternRegistry.getById('SP000004');
     if(new RegExp(`を.+${verbEnd}`).test(s)) return patternRegistry.getById('SP000003');
-    if(hasEvidence(s,'で','action-location-or-means')) return patternRegistry.getById('SP000005');
+    if(hasEvidence(s,'で','means-instrument')) return patternRegistry.getById('SP000012');
+    if(hasEvidence(s,'で','action-location')) return patternRegistry.getById('SP000005');
     if(hasEvidence(s,'と','companion')) return patternRegistry.getById('SP000006');
     if(/が.+(?:です|ます|ません|ました|ませんでした)$/.test(s)) return patternRegistry.getById('SP000008');
     return null;
@@ -34,7 +35,8 @@
     const primary=detectPattern(s);if(primary)add(primary.id);
     if(hasObjectRelation(s))add('SP000003');
     if(/[へに](?:[^。！？!?]*)(?:行きます|行く|来ます|来る|帰ります|帰る)$/.test(s))add('SP000004');
-    if(hasEvidence(s,'で','action-location-or-means'))add('SP000005');
+    if(hasEvidence(s,'で','action-location'))add('SP000005');
+    if(hasEvidence(s,'で','means-instrument'))add('SP000012');
     if(hasEvidence(s,'と','companion'))add('SP000006');
     if(/(?:七時|十一時|五時|水曜日|朝|昼|夜)に.+/.test(s)&&new RegExp(verbEnd).test(s))add('SP000007');
     if(/に(?:会います|聞きます|入ります|立ちます|座ります)$/.test(s))add('SP000011');
