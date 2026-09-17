@@ -10,8 +10,14 @@ assert.strictEqual(new Set(batch.candidates.map(engine.keyOf)).size,100,'candida
 for(const c of batch.candidates){assert(c.japanese&&c.kana&&c.pos&&c.source&&c.confidence);assert.strictEqual(c.status,'candidate');}
 const report=engine.report(vocabulary,batch.candidates);
 assert.strictEqual(report.baselineCount,200);assert.strictEqual(report.candidateCount,100);
-assert.strictEqual(report.presentCount,50,'Batch 001 intentionally contains 50 released-baseline overlap probes');
-assert.strictEqual(report.missingCount,50,'Batch 001 intentionally introduces 50 real reconciliation candidates not in released baseline');
-for(const x of report.mapped.filter(x=>x.coverage==='present')) assert(/^V\d{6}$/.test(x.vocabularyId));
-for(const x of report.mapped.filter(x=>x.coverage==='missing')) assert.strictEqual(x.vocabularyId,null);
-console.log(`PASS: N5 Candidate Batch 001 reconciled; candidates=${report.candidateCount}, present=${report.presentCount}, missing=${report.missingCount}, Master Vocabulary unchanged=${vocabulary.length}`);
+assert.strictEqual(report.presentCount+report.missingCount,100,'every candidate must reconcile deterministically as present or missing');
+assert(report.presentCount>0,'Batch 001 must exercise existing-vocabulary mapping');
+assert(report.missingCount>0,'Batch 001 must exercise missing-candidate mapping');
+const vocabByKey=new Map(vocabulary.map(v=>[engine.keyOf(v),v]));
+for(const x of report.mapped){
+  const existing=vocabByKey.get(engine.keyOf(x));
+  assert.strictEqual(x.coverage,existing?'present':'missing',`${x.id}: coverage must be derived from released vocabulary, not a hand-authored expected count`);
+  assert.strictEqual(x.vocabularyId,existing?existing.id:null,`${x.id}: vocabulary link mismatch`);
+}
+assert.strictEqual(vocabulary.length,200,'candidate reconciliation must not create Master Vocabulary records');
+console.log(`PASS: N5 Candidate Batch 001 reconciled from canonical keys; candidates=${report.candidateCount}, present=${report.presentCount}, missing=${report.missingCount}, Master Vocabulary unchanged=${vocabulary.length}`);
