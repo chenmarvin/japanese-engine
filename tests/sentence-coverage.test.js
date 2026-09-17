@@ -12,7 +12,7 @@ for(const s of sentences){
   if(gps.length){grammarSentenceCount++;for(const p of gps)grammarCounts[p.id]=(grammarCounts[p.id]||0)+1;}
   if(sps.length>1)multiStructuralCount++;
   if(sps.length&&gps.length)layeredSpGpCount++;
-  if(!sps.length&&!gps.length)noLayer.push({id:s.id,japanese:s.japanese});
+  if(!sps.length&&!gps.length)noLayer.push({id:s.id,japanese:s.japanese,epIds:expressions.map(p=>p.id)});
   if(!sps.length&&!gps.length&&!expressions.length)noAnalysis.push({id:s.id,japanese:s.japanese});
   for(const id of Object.keys(secondaryEvidence))if(spIds.includes(id)&&primary?.id!==id)secondaryEvidence[id].push({id:s.id,japanese:s.japanese,primary:primary?.id||'-',all:spIds.join('+')});
 }
@@ -29,4 +29,4 @@ for(const id of Object.keys(secondaryEvidence)){
   console.log(`SECONDARY ${id} EVIDENCE (${secondaryEvidence[id].length}):`);
   for(const x of secondaryEvidence[id])console.log(`${x.id}\tprimary=${x.primary}\tall=${x.all}\t${x.japanese}`);
 }
-if(noLayer.length){console.log('NO CONTROLLED SP/GP LAYER MATCH:');for(const x of noLayer)console.log(`${x.id}\t${x.japanese}`);}
+if(noLayer.length){console.log('NO STRUCTURAL SP / PRODUCTIVE GP MATCH (EP-COVERED):');for(const x of noLayer)console.log(`${x.id}\tEP=${x.epIds.join('+')}\t${x.japanese}`);}
