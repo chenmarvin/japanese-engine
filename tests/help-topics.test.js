@@ -2,13 +2,15 @@ const assert=require('assert');
 const help=require('../web/help-topics.js');
 const cf=require('../web/conjugation-forms.js');
 const gp=require('../web/grammar-patterns.js');
+const sp=require('../web/sentence-patterns.js');
+const ep=require('../web/expression-patterns.js');
 
-assert(help.topics.length>=16,'expected initial Help baseline');
+assert.strictEqual(help.topics.length,27,'expected v0.7 Help integration baseline');
 const ids=help.topics.map(t=>t.id);
 assert.strictEqual(new Set(ids).size,ids.length,'Help IDs must be unique');
 const keys=help.topics.map(t=>t.key);
 assert.strictEqual(new Set(keys).size,keys.length,'Help keys must be unique');
-const allowedCategories=new Set(['verb-system','conjugation','register','tense-aspect','contrast','exception','reading','grammar','engine-concept']);
+const allowedCategories=new Set(['verb-system','conjugation','register','tense-aspect','contrast','exception','reading','grammar','sentence-pattern','expression','discourse','engine-concept']);
 const allowedJlpt=new Set(['N5','N4','N3','N2']);
 for(const t of help.topics){
   assert(/^HT\d{6}$/.test(t.id),`invalid Help ID ${t.id}`);
@@ -16,12 +18,16 @@ for(const t of help.topics){
   assert(t.summaryZhTW&&t.summaryEn,`${t.id}: bilingual summary missing`);
   assert(allowedCategories.has(t.category),`${t.id}: invalid category ${t.category}`);
   assert(allowedJlpt.has(t.jlpt),`${t.id}: invalid JLPT ${t.jlpt}`);
-  assert(Array.isArray(t.cfRefs)&&Array.isArray(t.gpRefs)&&Array.isArray(t.examples),`${t.id}: reference arrays required`);
-  assert.strictEqual(new Set(t.cfRefs).size,t.cfRefs.length,`${t.id}: duplicate CF reference`);
-  assert.strictEqual(new Set(t.gpRefs).size,t.gpRefs.length,`${t.id}: duplicate GP reference`);
+  for(const field of ['cfRefs','gpRefs','spRefs','epRefs','examples']) assert(Array.isArray(t[field]),`${t.id}: ${field} array required`);
+  for(const field of ['cfRefs','gpRefs','spRefs','epRefs']) assert.strictEqual(new Set(t[field]).size,t[field].length,`${t.id}: duplicate ${field} reference`);
   for(const id of t.cfRefs) assert(cf.getById(id),`${t.id}: unknown CF reference ${id}`);
   for(const id of t.gpRefs) assert(gp.getById(id),`${t.id}: unknown GP reference ${id}`);
+  for(const id of t.spRefs) assert(sp.getById(id),`${t.id}: unknown SP reference ${id}`);
+  for(const id of t.epRefs) assert(ep.getById(id),`${t.id}: unknown EP reference ${id}`);
 }
 assert.strictEqual(help.getById('HT000002').key,'teForm');
 assert.strictEqual(help.getByKey('teKudasai').id,'HT000010');
-console.log(`PASS: ${help.topics.length} controlled Help topics; stable IDs, bilingual content, categories and CF/GP references verified`);
+for(const id of ['GP000007','GP000008','GP000009','GP000010']) assert(help.topics.some(t=>t.gpRefs.includes(id)),`${id} must have Help coverage`);
+for(const id of ['SP000014','SP000015','SP000016']) assert(help.topics.some(t=>t.spRefs.includes(id)),`${id} must have Help coverage`);
+for(const id of ['EP000001','EP000002','EP000003','EP000004','EP000005','EP000006','EP000007']) assert(help.topics.some(t=>t.epRefs.includes(id)),`${id} must have Help coverage`);
+console.log('PASS: 27 controlled Help topics; stable IDs, bilingual content and CF/GP/SP/EP traceability verified');
