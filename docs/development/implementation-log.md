@@ -8,10 +8,7 @@
 ---
 
 ## How this log is maintained
-
-This is a living development record. Material implementation steps record objective, inputs/decisions, implementation actions/files, rationale, verification, limitations/release state, Git evidence, and next step as appropriate. Git history, tags, issues and pull requests retain detailed commit-level evidence.
-
-For cross-session continuation, read `PROJECT_MEMORY.md` first and then the recent relevant portion of this log.
+This is a living development record. Material implementation steps record objective, implementation, rationale, verification, limitations/release state and Git evidence. Git history/tags remain the detailed source of truth. For continuation, read `PROJECT_MEMORY.md` first.
 
 # Development History
 
@@ -19,153 +16,113 @@ For cross-session continuation, read `PROJECT_MEMORY.md` first and then the rece
 **Date:** 2026-09-16  
 **Status:** Completed / released
 
-Established the bounded N5–N2 learning architecture, stable Master Vocabulary model, bilingual EN/zh-TW requirement, repository/design baseline, runnable static Web App, separated `web/engine.js`, and automated conjugation tests. PR #1 and PR #2 were merged after user testing. `v0.1.0` was tagged at merge commit `c2c1539ac80f6767b6b787aa248ad446b17a0d60`.
+Established bounded N5–N2 architecture, stable vocabulary model, EN/zh-TW support, separated engine/UI and automated conjugation tests. v0.1.0 tagged at `c2c1539ac80f6767b6b787aa248ad446b17a0d60`.
 
 ## Steps 011–027 — v0.2 Master Vocabulary Foundation
 **Date:** 2026-09-16  
 **Status:** Completed / released
 
-Built the controlled vocabulary/data foundation through V000200 with exactly 200 primary Core Examples, bilingual content, source/confidence controls, POS-safe Word Detail and automated QA. v0.2.0 was merged to main at `99247a0b5f6d22fb2f44883ba05421d5b71e3e6f` and tagged `v0.2.0`.
+Built V000001–V000200 with exactly 200 primary Core Examples, bilingual content, POS-safe Word Detail and automated QA. v0.2.0 merged/tagged at `99247a0b5f6d22fb2f44883ba05421d5b71e3e6f`.
 
-## Step 028 — v0.3 controlled conjugation model
-**Date:** 2026-09-16  
-**Status:** Completed
-
-Created JE-CONJ-001 and stable form registry. CF001–CF009 established the initial dictionary/polite/negative/past/て-form baseline. Morphological logic was separated from UI.
-
-## Step 029 — v0.3 systematic nine-form verification
-**Date:** 2026-09-16  
-**Status:** Completed / user verified
-
-Added systematic coverage across all V1 ending classes, V2, V3, 行く and ある. Word Detail integration was visually verified and CONJ-003/CONJ-004 completed.
-
-## Step 030 — v0.3 advanced controlled forms
+## Steps 028–034 — v0.3 Conjugation Engine
 **Date:** 2026-09-16–17  
-**Status:** Completed
+**Status:** Completed / released
 
-Expanded the controlled registry to CF001–CF017 with potential, passive, causative, causative-passive, volitional, imperative, ば conditional and prohibitive forms. Added 17-form regression coverage: 15 representative paradigms × 17 forms = 255 expected surfaces. ～たい and ～ている remain intentionally outside pure conjugation.
+Established CF001–CF017, V1/V2/V3 morphology, 15 paradigms × 17 forms = 255 verified surfaces, applicability/teaching-validity controls and irregular/exception handling including 行く, ある, する, 来る and 帰る. User completed representative UI acceptance. v0.3.0 merged/tagged at `3dc9f25fc3e339b876daf01649321ad2964c021a`.
 
-## Step 031 — applicability / teaching-validity layer
-**Date:** 2026-09-17  
-**Status:** Completed / automated tests passed / user verified
-
-Separated mechanical surface generation from learner-facing validity using `applicable`, `restricted` and `not-applicable`. Added lexical override handling, initially centered on ある, bilingual learner notes, dedicated applicability regression tests and Word Detail treatment. A browser module/cache mismatch discovered during manual verification was corrected; the user subsequently confirmed the UI looked good.
-
-## Step 032 — v0.3 representative UI acceptance
-**Date:** 2026-09-17  
-**Status:** Passed
-
-User completed the requested manual acceptance matrix and reported **All checks pass**. Representative verbs: 書く, 行く, 食べる, 来る, する, 勉強する and ある. Verified English, Traditional Chinese and bilingual display modes, restricted/not-applicable presentation, and exclusion of non-verbs from the verb conjugation table.
-
-## Step 033 — v0.3 release documentation synchronization
-**Date:** 2026-09-17  
-**Status:** Completed
-
-Synchronized JE-CONJ-001 to CF001–CF017 and documented generated-object metadata, morphological versus pedagogical validity, lexical overrides, UI behavior, verification baseline and the Grammar Engine boundary.
-
-## Step 034 — v0.3 release
+## Steps 035–038 — v0.4 Grammar Engine
 **Date:** 2026-09-17  
 **Status:** Completed / released
 
-PR #23 released the verified Conjugation Engine. It was merged to `main` at commit `3dc9f25fc3e339b876daf01649321ad2964c021a`. Annotated tag `v0.3.0` points to that merge commit with message `Japanese Engine v0.3.0 — Conjugation Engine`.
+Created GP000001–GP000006: ～てください, ～ている／～ています, ～たい／～たいです, ～てもいいです, ～てはいけません, ～なければなりません. Grammar remains distinct from conjugation. Six patterns × six representative paradigms = 36 generated expressions verified. v0.4.0 merged/tagged at `d880a768c0ecf76f7e5001dfde02fbbe3c3a5560`.
 
-Release evidence includes CF001–CF017, V1/V2/V3 morphology, applicability/teaching-validity controls, bilingual Word Detail integration, systematic regression coverage and user-verified acceptance.
-
-## Step 035 — v0.4 controlled Grammar Pattern model
+## Steps 039–041 — v0.5 Help/Reference foundation
 **Date:** 2026-09-17  
 **Status:** Completed
 
-Created JE-GRAM-001 and a controlled grammar registry with stable IDs GP000001–GP000006. The initial patterns are ～てください, ～ている／～ています, ～たい／～たいです, ～てもいいです, ～てはいけません and ～なければなりません.
+Established repository-level `PROJECT_MEMORY.md`/`AGENTS.md`, HT000001–HT000016 Help topics, Help Engine/UI, multilingual search and CF/GP cross-links. User verified automated and manual Help acceptance.
 
-The architecture explicitly separates grammar attachment from conjugation morphology. Grammar consumes controlled conjugation results where appropriate and generated grammar expressions remain derived learning records rather than Master Vocabulary entries.
-
-## Step 036 — v0.4 Grammar Engine and regression verification
-**Date:** 2026-09-17  
-**Status:** Completed
-
-Implemented deterministic grammar attachment logic and tests. Verification covers six controlled patterns across six representative V1/V2/V3 paradigms = 36 generated expressions, plus plain/polite variants, stable traceability and a non-verb guard. GP000002 ～ている retains multiple possible functions rather than being reduced to only a progressive translation.
-
-## Step 037 — v0.4 Word Detail integration
+## Step 042 — v0.5 structured generated readings
 **Date:** 2026-09-17  
 **Status:** Completed / user verified
 
-Loaded the Grammar Engine into Word Detail and displayed generated grammar patterns while retaining the distinction between canonical vocabulary, conjugated forms and generated grammar expressions. Representative manual checks included normal, irregular and exception verbs such as 食べる, 書く, 行く, 泳ぐ, 来る, する, 帰る and ある.
+Integrated structured orthographic surface + kana reading into Conjugation Engine and propagated readings through Grammar Engine while retaining backward compatibility for legacy inputs without kana. Added explicit irregular 来る reading regression coverage and UI rendering only when reading differs from surface. User verified the complete 12-suite baseline and representative UI behavior.
 
-A key follow-on requirement was identified: generated forms and grammar expressions should eventually carry structured readings in addition to orthographic surfaces, especially for 来る where readings change across forms.
-
-## Step 038 — v0.4 release
+## Step 043 — v0.5.0 release
 **Date:** 2026-09-17  
 **Status:** Completed / released
 
-The v0.4 Grammar Engine was merged to `main` at `d880a768c0ecf76f7e5001dfde02fbbe3c3a5560` (`Merge v0.4.0 Grammar Engine`). The user ran the complete `npm test` suite after merge; all eight suites passed. Annotated tag `v0.4.0` points to the same merge commit with message `Japanese Engine v0.4.0 - Grammar Engine baseline`.
+PR #25 merged Help/Reference and structured readings to main at `9aa8ca43fcd4a9d43ccfaefd9c5377f1e29e397d`. Annotated tag `v0.5.0` points to the same release baseline. Frozen release content: 200 Vocabulary + 200 Core Examples + 17 CF + 6 GP + 16 HT + structured readings; 12 suites user verified.
 
-The passing baseline includes: 21 engine cases; 17 CF definitions; 15 × 17 = 255 conjugation surfaces; applicability policy; 200 Master Vocabulary records; 200/200 Core Examples; 6 GP definitions; and 6 × 6 = 36 Grammar Engine expressions.
-
-## Step 039 — v0.5 branch and persistent project memory
+## Step 044 — v0.6 Sentence Pattern foundation
 **Date:** 2026-09-17  
-**Status:** Completed / v0.5 foundation
+**Status:** Completed / development
 
-Created and pushed `feature/v0.5-help-reference` from the v0.4.0/main release point `d880a76`. GitHub access from ChatGPT was verified against the private repository and branch.
+Created `feature/v0.6-sentence-engine` directly from frozen `v0.5.0`. Added stable SP000001–SP000011 and Sentence Engine. Controlled patterns cover topic nominal/adjective predicates, object, motion destination, action-location で, companion と, time point に, subject が, existence, semantic が preference/ability and controlled target/endpoint に. Detector precedence and immediate particle→predicate adjacency were regression tested.
 
-Before v0.5 application code, repository-level cross-session memory was established:
-
-- `PROJECT_MEMORY.md` — concise current architecture, release baseline, invariants, Help/Reference philosophy, v0.5 plan, verification baseline and workflow rules;
-- `AGENTS.md` — instructs coding agents/sessions to read project memory and the recent implementation log before making changes.
-
-This was added because conversational memory alone is not a sufficient engineering source of truth for a multi-session project. The repository memory is intended to make ChatGPT/Codex/human handoffs reproducible.
-
-Repository inspection also identified documentation/status drift: older roadmap/README/UI text still describes earlier milestones as future/development work. Those items should be synchronized deliberately during v0.5 rather than treated as current truth.
-
-## Step 040 — v0.5 controlled Help/Reference foundation
+## Step 045 — v0.6 multi-layer Sentence analysis
 **Date:** 2026-09-17  
-**Status:** Completed / automated verification passed
+**Status:** Completed / development
 
-Implemented the first controlled Help/Reference data and retrieval layer on `feature/v0.5-help-reference`:
+Extended Sentence Engine beyond a single primary match. `analyze` now retains backward-compatible primary SP while exposing multiple structural SP IDs, surface-detected controlled GP IDs, canonical grammar links, vocabulary traceability and particle information. Added 200-Core-Example coverage audit.
 
-- `web/help-topics.js` with stable `HT000001`–`HT000016` topics;
-- `web/help-engine.js` with direct topic lookup, CF→Help and GP→Help retrieval, and multilingual search;
-- `tests/help-topics.test.js` for stable IDs, bilingual content, controlled categories/JLPT values, and CF/GP reference integrity;
-- `tests/help-engine.test.js` for retrieval, traceability and multilingual search;
-- package version advanced to `0.5.0-dev` and Help tests added to `npm test`.
+Initial multi-layer audit showed 192/200 structural matches, but evidence review demonstrated this was inflated by raw substring/regex matching—especially `で` appearing lexically or in `です`. This result was explicitly rejected as a linguistic-quality baseline.
 
-Initial topics cover the current high-value learning baseline: V1/V2/V3, て形, plain/polite, non-past/past, potential/passive contrast, 行く/ある/する/来る learning exceptions/reading behavior, all GP000001–GP000006 patterns, and Engine layer relationships.
+Git evidence includes `fb972b3`, `e4ce1b9`, `55971fb`.
 
-User ran the complete suite locally. All ten suites passed, including all inherited v0.4 regression tests and both new Help suites.
-
-## Step 041 — v0.5 Help UI and CF/GP cross-linking
+## Step 046 — structural relation hardening and evidence audit
 **Date:** 2026-09-17  
-**Status:** Completed / automated and manual acceptance passed
+**Status:** Completed / user verified
 
-Integrated Help/Reference into the static Web App without changing the authoritative CF/GP engine model:
+Replaced several raw independent particle checks with predicate-aware relation checks and added regression guards. A narrow `とても` correction was required after tests demonstrated that bare `す` in the generic predicate regex allowed `です` to masquerade as a verbal ending.
 
-- added a top-level `Help / Reference` view;
-- added searchable topic list and selected-topic learning panel;
-- retained Traditional Chinese, English and bilingual presentation modes;
-- made existing Word Detail CF cards resolve through CF IDs to relevant Help topics;
-- made existing Grammar cards resolve through GP IDs to relevant Help topics;
-- updated visible development version strings to v0.5;
-- added `tests/help-ui.test.js` as a static integration guard for module loading, Help view, tab coordination and CF/GP cross-link wiring.
+After `fce377f`, user verified all 15 suites. Audit was corrected to 188/200 structural matches, 28 multi-SP sentences and 12 with no controlled SP/GP layer match. A dedicated secondary-evidence report (`2733144`) then exposed exact SP000005/SP000006 candidates. It showed genuine location/means で examples but also a false discourse `でも`; and genuine companion と examples but false quotation と / lexical `ありがとうございます` cases.
 
-The user ran `npm test` locally and all **11 suites passed**. Manual browser acceptance then passed for the Help/Reference view, search including the 行く exception, CF009→て形 Help navigation, GP000001→～てください Help navigation, and zh-TW/English/bilingual switching. User reported **All pass**.
+This established that accumulating lexical masks is not a scalable parsing strategy.
 
-This establishes the verified v0.5 Help foundation and UI baseline. Help remains a Japanese-learning reference layer rather than ordinary application-operation documentation.
+## Step 047 — controlled Particle Evidence layer
+**Date:** 2026-09-17  
+**Status:** Completed / user verified
+
+Added `web/particle-evidence.js` and made Sentence Engine consume controlled evidence for structural で/と roles. Added a dedicated Particle Evidence regression suite and increased `npm test` to 16 suites.
+
+The first local run correctly failed on discourse `でも`, exposing sentence-boundary leakage. Commit `a1285ad` made evidence analysis segment-aware. The next run still exposed `で` inside copula `です`; commit `8debf2d` distinguished copular `です` from particle `で` evidence.
+
+After `8debf2d`, user ran the complete suite and **all 16 suites passed**.
+
+Verified 200-Core-Example audit:
+- structural SP = **186/200**
+- detected GP = **3/200**
+- multi-SP = **24**
+- SP+GP = **3**
+- no controlled SP/GP = **14**
+
+Primary counts: SP000001=26, SP000002=29, SP000003=64, SP000004=21, SP000005=9, SP000006=2, SP000007=9, SP000008=3, SP000009=9, SP000010=8, SP000011=5.
+
+Structural counts: SP000001=26, SP000002=29, SP000003=69, SP000004=21, SP000005=25, SP000006=5, SP000007=9, SP000008=3, SP000009=9, SP000010=8, SP000011=6.
+
+Secondary SP000006 evidence is now exactly the three genuine companion examples S000108, S000175 and S000183. False quotation/lexical/discourse matches are removed. The lower coverage is accepted as higher-quality evidence rather than a regression target.
+
+Current unmatched set: S000049, S000079, S000081, S000082, S000089, S000090, S000091, S000092, S000093, S000095, S000096, S000100, S000103, S000153. These should be classified by appropriate future layers rather than forced into SP.
+
+## Step 048 — v0.6 semantic decision point
+**Date:** 2026-09-17  
+**Status:** In progress
+
+The evidence audit identifies a real semantic distinction currently grouped under SP000005: location で (`図書館で本を読みます`) versus means/instrument で (`電車で学校へ行きます`, `飛行機で日本へ行きます`). SP000005 is already a stable action-location pattern, so its meaning should not be silently broadened. The next implementation step is to preserve SP000005 for location and evaluate a separate stable SP for means/instrument で.
+
+Quotation と is also now explicitly distinguished from companion と. It may receive a separate controlled sentence pattern only if taxonomy/corpus evidence supports it; coverage percentage alone is not justification.
 
 ---
 
 # Current Development State
-
 As of 2026-09-17:
-
-- **v0.1.0:** released and tagged at `c2c1539`.
-- **v0.2.0:** released and tagged at `99247a0`; 200 Master Vocabulary records and 200/200 primary Core Examples.
-- **v0.3.0:** released and tagged at merge commit `3dc9f25`; stable CF001–CF017 Conjugation Engine and applicability layer.
-- **v0.4.0:** released and tagged at merge commit `d880a76`; stable GP000001–GP000006 Grammar Engine baseline.
-- **v0.5 development branch:** `feature/v0.5-help-reference`.
-- **Current package version:** `0.5.0-dev`.
-- **Verified v0.5 Help baseline:** HT000001–HT000016, Help Engine, Help UI, CF/GP cross-linking; all 11 automated suites and requested manual UI checks passed.
-- **Next v0.5 objective:** structured generated readings for conjugation and grammar outputs, with explicit irregular-reading regression coverage such as 来る【くる】→来ます【きます】→来て【きて】.
-- **Known drift:** roadmap, README/web README and Project Status/version wording still require controlled synchronization where not already updated.
+- v0.1.0 through v0.5.0 are released/tagged.
+- Current branch: `feature/v0.6-sentence-engine`.
+- Current package: `0.6.0-dev`.
+- Controlled content: 200 V, 200 Core Examples, CF001–CF017, GP000001–GP000006, HT000001–HT000016, SP000001–SP000011.
+- Current verified development baseline: **16 automated suites PASS** after `8debf2d`; structural evidence 186/200.
+- Next objective: separate location-で from means/instrument-で without changing stable SP000005 semantics; then evaluate quotation/discourse and the 14 unmatched examples by proper layer.
 
 # Release control
-
-A release is not merged merely because implementation is complete. Final merge/tag actions require the agreed release gate and explicit user authorization.
+A release is not merged merely because implementation is complete. Final merge/tag actions require explicit user authorization.
