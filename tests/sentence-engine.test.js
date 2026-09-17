@@ -19,10 +19,11 @@ assert.ok(!engine.detectStructuralPatterns('左へ曲がります。').some(x=>x
 assert.deepStrictEqual(engine.detectGrammarPatterns('名前を書いてください。').map(x=>x.id),['GP000001']);
 assert.deepStrictEqual(engine.detectGrammarPatterns('ここで待ってもいいです。').map(x=>x.id),['GP000004']);
 assert.deepStrictEqual(engine.detectGrammarPatterns('ここで待ってはいけません。').map(x=>x.id),['GP000005']);
-assert.deepStrictEqual(engine.detectGrammarPatterns('食べた後で勉強します。').map(x=>x.id),['GP000011']);
+for(const text of ['食べた後で勉強します。','本を読んだ後で寝ます。','学校へ行った後で勉強します。','食べた後で「ごちそうさまでした」と言います。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000011'),`${text} must detect GP000011`);
+for(const text of ['授業の後で勉強します。','後で勉強します。','公園で走ります。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000011'),`${text} must not detect GP000011`);
 const sentence=s('S900001','パンを食べます。','ぱんを たべます。');const links=[{sentenceId:'S900001',vocabularyId:'V000001',role:'primary',surfaceForm:'食べます'},{sentenceId:'SOTHER',vocabularyId:'V999999',role:'primary',surfaceForm:'x'}];const a=engine.analyze(sentence,links);
 assert.strictEqual(a.sentenceId,'S900001');assert.strictEqual(a.sentencePatternId,'SP000003');assert.deepStrictEqual(a.sentencePatternIds,['SP000003']);assert.deepStrictEqual(a.grammarPatternIds,[]);assert.strictEqual(a.predicateType,'verb');assert.deepStrictEqual(a.vocabularyLinks,[{vocabularyId:'V000001',role:'primary',surfaceForm:'食べます'}]);assert.deepStrictEqual(a.traceability.vocabularyIds,['V000001']);
 const layered=engine.analyze(s('S000171','名前を書いてください。','なまえを かいてください。',['GP000001']));assert.strictEqual(layered.sentencePatternId,null,'legacy primary detector remains conservative for ～てください');assert.deepStrictEqual(layered.sentencePatternIds,['SP000003']);assert.deepStrictEqual(layered.grammarPatternIds,['GP000001']);assert.deepStrictEqual(layered.grammarLinks,['GP000001']);assert.deepStrictEqual(layered.traceability.sentencePatternIds,['SP000003']);assert.deepStrictEqual(layered.traceability.grammarPatternIds,['GP000001']);
 const quoted=engine.analyze(s('S000153','先生は「おはよう」と言います。'));assert.strictEqual(quoted.sentencePatternId,'SP000013');assert.deepStrictEqual(quoted.sentencePatternIds,['SP000013']);assert.ok(quoted.particleEvidence.some(x=>x.particle==='と'&&x.role==='quotation'));
 assert.strictEqual(engine.analyze(null),null);assert.strictEqual(engine.detectPattern(''),null);
-console.log('PASS: Sentence Engine controlled SP/GP detection, semantic particle roles, precedence and lexical-kana false-positive guards verified');
+console.log('PASS: Sentence Engine controlled SP/GP detection, GP000011 temporal-sequence guards, semantic particle roles, precedence and lexical-kana false-positive guards verified');
