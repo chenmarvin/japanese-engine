@@ -1,0 +1,13 @@
+const assert=require('assert'),engine=require('../web/sentence-engine.js');
+const batches=[require('../web/data/core-examples-coverage.js'),require('../web/data/n5-batch004-examples.js'),require('../web/data/n5-batch005-examples.js'),require('../web/data/n5-batch006-examples.js'),require('../web/data/n5-batch007-examples.js'),require('../web/data/n5-batch008-examples.js')];
+const sentences=batches.flatMap(b=>b.sentences),rows=sentences.map(s=>{const sp=engine.detectStructuralPatterns(s.japanese).map(x=>x.id),gp=engine.detectGrammarPatterns(s.japanese).map(x=>x.id),ep=engine.detectExpressions(s.japanese).map(x=>x.id);return{id:s.id,japanese:s.japanese,sp,gp,ep};});
+assert.strictEqual(rows.length,233,'v0.7 acceptance corpus must contain 233 Core Examples');
+assert.deepStrictEqual(rows.map(x=>x.id),Array.from({length:233},(_,i)=>`S${String(i+1).padStart(6,'0')}`),'v0.7 Core Example IDs must remain contiguous');
+const covered=rows.filter(x=>x.sp.length||x.gp.length||x.ep.length),gaps=rows.filter(x=>!x.sp.length&&!x.gp.length&&!x.ep.length);
+assert.strictEqual(covered.length,231,'v0.7 controlled analytical coverage is intentionally 231/233');
+assert.deepStrictEqual(gaps.map(x=>x.id),['S000230','S000232'],'only reviewed controlled gaps may remain');
+assert.deepStrictEqual(gaps.map(x=>x.japanese),['左へ曲がります。','今、勉強します。']);
+const s215=rows.find(x=>x.id==='S000215');assert.ok(s215.gp.includes('GP000011'),'S000215 must be covered by Vた後で GP000011');assert.ok(!s215.sp.includes('SP000005'),'temporal 後で must not be action-location SP000005');
+const s230=rows.find(x=>x.id==='S000230');assert.ok(!s230.sp.includes('SP000008'),'lexical が inside 曲がります must not create SP000008');
+const s233=rows.find(x=>x.id==='S000233');assert.deepStrictEqual(s233.sp,['SP000017'],'meaning question must use nominal-question SP000017');
+console.log(`PASS: v0.7 controlled analytical acceptance ${covered.length}/233; reviewed gaps=${gaps.map(x=>x.id).join(',')}; no artificial SP/GP/EP added for simple lexical clauses`);

@@ -5,7 +5,8 @@ assert.ok(!roles('駅で水を買います。').includes('で:means-instrument')
 assert.ok(roles('電車で学校へ行きます。').includes('で:means-instrument'));
 assert.ok(!roles('電車で学校へ行きます。').includes('で:action-location'));
 for(const text of ['自転車で学校へ行きます。','飛行機で日本へ行きます。','バスで学校へ行きます。','地下鉄で会社へ行きます。'])assert.ok(roles(text).includes('で:means-instrument'),text);
-assert.ok(!roles('この本は高いです。でも、好きです。').some(x=>x.startsWith('で:')),'discourse/copyla で lookalikes are not particle evidence');
+assert.ok(!roles('この本は高いです。でも、好きです。').some(x=>x.startsWith('で:')),'discourse/copula で lookalikes are not particle evidence');
+for(const text of ['食べた後で勉強します。','食べた後で「ごちそうさまでした」と言います。'])assert.ok(!roles(text).some(x=>x.startsWith('で:')),`temporal 後で is not location/means evidence: ${text}`);
 assert.ok(roles('友達と学校へ行きます。').includes('と:companion'));
 assert.ok(roles('「いただきます」と言います。').includes('と:quotation'));
 assert.ok(!roles('「いただきます」と言います。').includes('と:companion'),'quotation と is not companion と');
@@ -14,9 +15,11 @@ assert.ok(!roles('この本はとても高いです。').some(x=>x.startsWith('�
 assert.ok(!engine.detectStructuralPatterns('この本は高いです。でも、好きです。').some(x=>x.id==='SP000005'));
 assert.ok(!engine.detectStructuralPatterns('「いただきます」と言います。').some(x=>x.id==='SP000006'));
 assert.ok(!engine.detectStructuralPatterns('先生、ありがとうございます。').some(x=>x.id==='SP000006'));
+assert.ok(!engine.detectStructuralPatterns('食べた後で勉強します。').some(x=>x.id==='SP000005'));
+assert.ok(!engine.detectStructuralPatterns('食べた後で「ごちそうさまでした」と言います。').some(x=>x.id==='SP000005'));
 assert.ok(engine.detectStructuralPatterns('駅で水を買います。').some(x=>x.id==='SP000005'));
 assert.ok(!engine.detectStructuralPatterns('駅で水を買います。').some(x=>x.id==='SP000012'));
 assert.ok(engine.detectStructuralPatterns('電車で学校へ行きます。').some(x=>x.id==='SP000012'));
 assert.ok(!engine.detectStructuralPatterns('電車で学校へ行きます。').some(x=>x.id==='SP000005'));
 const a=engine.analyze({id:'S9',japanese:'友達と学校へ行きます。'});assert.ok(a.particleEvidence.some(x=>x.particle==='と'&&x.role==='companion'));
-console.log('PASS: controlled particle evidence distinguishes location-で, means/instrument-で, companion/quotation-と, and lexical/discourse lookalikes');
+console.log('PASS: controlled particle evidence distinguishes location-で, means/instrument-で, temporal 後で, companion/quotation-と, and lexical/discourse lookalikes');
