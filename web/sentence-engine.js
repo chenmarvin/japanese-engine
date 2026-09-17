@@ -18,6 +18,7 @@
     const s=normalize(japanese); if(!s)return null;
     if(hasEvidence(s,'と','quotation')) return patternRegistry.getById('SP000013');
     if(/きれいな[^。！？!?]+です$/.test(s)) return patternRegistry.getById('SP000014');
+    if(/(?:^|[。！？!?])[^。！？!?]+はどこですか?$/.test(s)) return patternRegistry.getById('SP000016');
     if(/(?:あります|ありません|ありました|いません|います|いました)$/.test(s)&&/(?:に.+が|^.+が)/.test(s)) return patternRegistry.getById('SP000009');
     if(/が.*(?:好き|嫌い|上手|下手)(?:です)?$/.test(s)||/が.*分かります$/.test(s)) return patternRegistry.getById('SP000010');
     if(/(?:七時|十一時|五時|水曜日|朝|昼|夜)に.+/.test(s)&&new RegExp(verbEnd).test(s)) return patternRegistry.getById('SP000007');
@@ -46,18 +47,23 @@
     if(hasEvidence(s,'と','quotation'))add('SP000013');
     if(/きれいな[^。！？!?]+です$/.test(s))add('SP000014');
     if(/(?:^|[。！？!?])(?:昨日は|だから、)?家に(?:います|いました)$/.test(s))add('SP000015');
+    if(/(?:^|[。！？!?])[^。！？!?]+はどこですか?$/.test(s))add('SP000016');
     if(/(?:七時|十一時|五時|水曜日|朝|昼|夜)に.+/.test(s)&&new RegExp(verbEnd).test(s))add('SP000007');
     if(/に(?:会います|聞きます|入ります|立ちます|座ります)$/.test(s))add('SP000011');
     return ids.map(id=>patternRegistry.getById(id));
   }
   function detectGrammarPatterns(japanese){
-    const s=normalize(japanese);if(!s||!grammarRegistry)return[];const ids=[];
-    if(/てください$/.test(s))ids.push('GP000001');
-    if(/て(?:いる|います)$/.test(s))ids.push('GP000002');
-    if(/たい(?:です)?$/.test(s))ids.push('GP000003');
-    if(/てもいいです$/.test(s))ids.push('GP000004');
-    if(/てはいけません$/.test(s))ids.push('GP000005');
-    if(/なければなりません$/.test(s))ids.push('GP000006');
+    const s=normalize(japanese);if(!s||!grammarRegistry)return[];const ids=[];const add=id=>{if(!ids.includes(id))ids.push(id);};
+    if(/てください$/.test(s))add('GP000001');
+    if(/て(?:いる|います)$/.test(s))add('GP000002');
+    if(/たい(?:です)?$/.test(s))add('GP000003');
+    if(/てもいいです$/.test(s))add('GP000004');
+    if(/てはいけません$/.test(s))add('GP000005');
+    if(/なければなりません$/.test(s))add('GP000006');
+    if(/あまり[^。！？!?]*ません(?:でした)?/.test(s))add('GP000007');
+    if(/もう[^。！？!?]*ました/.test(s))add('GP000008');
+    if(/まだ[^。！？!?]*ていません/.test(s))add('GP000009');
+    if(/けれども、?/.test(s))add('GP000010');
     return ids.map(id=>grammarRegistry.getById(id)).filter(Boolean);
   }
   function extractParticles(japanese){if(typeof japanese!=='string')return[];const controlled=['は','が','を','に','へ','で','と','も','の','から','まで'];return controlled.filter(p=>japanese.includes(p));}
