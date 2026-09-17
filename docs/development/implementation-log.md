@@ -116,6 +116,40 @@ This was added because conversational memory alone is not a sufficient engineeri
 
 Repository inspection also identified documentation/status drift: older roadmap/README/UI text still describes earlier milestones as future/development work. Those items should be synchronized deliberately during v0.5 rather than treated as current truth.
 
+## Step 040 — v0.5 controlled Help/Reference foundation
+**Date:** 2026-09-17  
+**Status:** Completed / automated verification passed
+
+Implemented the first controlled Help/Reference data and retrieval layer on `feature/v0.5-help-reference`:
+
+- `web/help-topics.js` with stable `HT000001`–`HT000016` topics;
+- `web/help-engine.js` with direct topic lookup, CF→Help and GP→Help retrieval, and multilingual search;
+- `tests/help-topics.test.js` for stable IDs, bilingual content, controlled categories/JLPT values, and CF/GP reference integrity;
+- `tests/help-engine.test.js` for retrieval, traceability and multilingual search;
+- package version advanced to `0.5.0-dev` and Help tests added to `npm test`.
+
+Initial topics cover the current high-value learning baseline: V1/V2/V3, て形, plain/polite, non-past/past, potential/passive contrast, 行く/ある/する/来る learning exceptions/reading behavior, all GP000001–GP000006 patterns, and Engine layer relationships.
+
+User ran the complete suite locally. All ten suites passed, including all inherited v0.4 regression tests and both new Help suites.
+
+## Step 041 — v0.5 Help UI and CF/GP cross-linking
+**Date:** 2026-09-17  
+**Status:** Completed / automated and manual acceptance passed
+
+Integrated Help/Reference into the static Web App without changing the authoritative CF/GP engine model:
+
+- added a top-level `Help / Reference` view;
+- added searchable topic list and selected-topic learning panel;
+- retained Traditional Chinese, English and bilingual presentation modes;
+- made existing Word Detail CF cards resolve through CF IDs to relevant Help topics;
+- made existing Grammar cards resolve through GP IDs to relevant Help topics;
+- updated visible development version strings to v0.5;
+- added `tests/help-ui.test.js` as a static integration guard for module loading, Help view, tab coordination and CF/GP cross-link wiring.
+
+The user ran `npm test` locally and all **11 suites passed**. Manual browser acceptance then passed for the Help/Reference view, search including the 行く exception, CF009→て形 Help navigation, GP000001→～てください Help navigation, and zh-TW/English/bilingual switching. User reported **All pass**.
+
+This establishes the verified v0.5 Help foundation and UI baseline. Help remains a Japanese-learning reference layer rather than ordinary application-operation documentation.
+
 ---
 
 # Current Development State
@@ -127,10 +161,10 @@ As of 2026-09-17:
 - **v0.3.0:** released and tagged at merge commit `3dc9f25`; stable CF001–CF017 Conjugation Engine and applicability layer.
 - **v0.4.0:** released and tagged at merge commit `d880a76`; stable GP000001–GP000006 Grammar Engine baseline.
 - **v0.5 development branch:** `feature/v0.5-help-reference`.
-- **v0.5 primary objective:** controlled Japanese Learning Help/Reference with stable HT IDs, CF/GP traceability and automated integrity/retrieval tests.
-- **v0.5 follow-on objective:** structured generated readings for conjugation and grammar outputs.
-- **Current package version string:** still `0.4.0-dev`; update to `0.5.0-dev` with the first v0.5 implementation increment.
-- **Known drift:** roadmap, README/web README and Project Status/version UI contain stale milestone wording and require controlled synchronization.
+- **Current package version:** `0.5.0-dev`.
+- **Verified v0.5 Help baseline:** HT000001–HT000016, Help Engine, Help UI, CF/GP cross-linking; all 11 automated suites and requested manual UI checks passed.
+- **Next v0.5 objective:** structured generated readings for conjugation and grammar outputs, with explicit irregular-reading regression coverage such as 来る【くる】→来ます【きます】→来て【きて】.
+- **Known drift:** roadmap, README/web README and Project Status/version wording still require controlled synchronization where not already updated.
 
 # Release control
 
