@@ -1,0 +1,16 @@
+const assert=require('assert');
+const fs=require('fs');
+const path=require('path');
+const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+const html=read('web/index.html'),app=read('web/app.js'),ui=read('web/help-ui.js');
+assert(html.includes('data-view="help"'),'Help tab missing');
+assert(html.includes('id="helpView"'),'Help view missing');
+assert(html.includes('help-topics.js?v=0501'),'Help topics module not loaded');
+assert(html.includes('help-engine.js?v=0501'),'Help engine module not loaded');
+assert(html.includes('help-ui.js?v=0501'),'Help UI module not loaded');
+assert(app.includes('data-form-id="${f.id}"'),'CF cards must expose form IDs');
+assert(app.includes('data-grammar-id="${g.grammarPatternId}"'),'GP cards must expose grammar IDs');
+assert(ui.includes('getTopicsForConjugation'),'Help UI must resolve CF references');
+assert(ui.includes('getTopicsForGrammar'),'Help UI must resolve GP references');
+assert(ui.includes("tab.dataset.view==='help'"),'Help UI must coordinate tab navigation');
+console.log('PASS: Help UI view, module loading, CF/GP cross-link wiring and tab coordination verified');
