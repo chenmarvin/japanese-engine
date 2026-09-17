@@ -1,13 +1,15 @@
 (function(root,factory){
-  const api=factory(typeof module==='object'&&module.exports?require('./sentence-patterns.js'):root.JapaneseSentencePatterns);
+  const api=factory(
+    typeof module==='object'&&module.exports?require('./sentence-patterns.js'):root.JapaneseSentencePatterns,
+    typeof module==='object'&&module.exports?require('./grammar-patterns.js'):root.JapaneseGrammarPatterns
+  );
   if(typeof module==='object'&&module.exports) module.exports=api; else root.JapaneseSentenceEngine=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(patternRegistry){
+})(typeof globalThis!=='undefined'?globalThis:this,function(patternRegistry,grammarRegistry){
   if(!patternRegistry) throw new Error('Sentence Pattern registry is required');
   const verbEnd='(?:ます|ません|ました|ませんでした|ています|っていません|る|う|く|ぐ|す|つ|ぬ|ぶ|む)$';
+  function normalize(japanese){return typeof japanese==='string'?japanese.trim().replace(/[。！？!?]$/,''):'';}
   function detectPattern(japanese){
-    if(typeof japanese!=='string'||!japanese.trim()) return null;
-    const s=japanese.replace(/[。！？!?]$/,'');
-    // Specific semantic/particle constructions must precede broad topic/verb patterns.
+    const s=normalize(japanese); if(!s)return null;
     if(/(?:あります|ありません|ありました|いません|います|いました)$/.test(s)&&/(?:に.+が|^.+が)/.test(s)) return patternRegistry.getById('SP000009');
     if(/が.*(?:好き|嫌い|上手|下手)(?:です)?$/.test(s)||/が.*分かります$/.test(s)) return patternRegistry.getById('SP000010');
     if(/(?:七時|十一時|五時|水曜日|朝|昼|夜)に.+/.test(s)&&new RegExp(verbEnd).test(s)) return patternRegistry.getById('SP000007');
@@ -20,7 +22,39 @@
     if(/が.+(?:です|ます|ません|ました|ませんでした)$/.test(s)) return patternRegistry.getById('SP000008');
     return null;
   }
+  function detectStructuralPatterns(japanese){
+    const s=normalize(japanese); if(!s)return[];
+    const ids=[];
+    const add=id=>{if(patternRegistry.getById(id)&&!ids.includes(id))ids.push(id);};
+    const primary=detectPattern(s); if(primary)add(primary.id);
+    // Independent structural relations can coexist in one sentence.
+    if(/を/.test(s))add('SP000003');
+    if(/[へに](?:[^。！？!?]*)(?:行きます|行く|来ます|来る|帰ります|帰る)$/.test(s))add('SP000004');
+    if(/で/.test(s))add('SP000005');
+    if(/と/.test(s))add('SP000006');
+    if(/(?:七時|十一時|五時|水曜日|朝|昼|夜)に/.test(s))add('SP000007');
+    if(/に(?:会います|聞きます|入ります|立ちます|座ります)$/.test(s))add('SP000011');
+    return ids.map(id=>patternRegistry.getById(id));
+  }
+  function detectGrammarPatterns(japanese){
+    const s=normalize(japanese); if(!s||!grammarRegistry)return[];
+    const ids=[];
+    if(/てください$/.test(s))ids.push('GP000001');
+    if(/て(?:いる|います)$/.test(s))ids.push('GP000002');
+    if(/たい(?:です)?$/.test(s))ids.push('GP000003');
+    if(/てもいいです$/.test(s))ids.push('GP000004');
+    if(/てはいけません$/.test(s))ids.push('GP000005');
+    if(/なければなりません$/.test(s))ids.push('GP000006');
+    return ids.map(id=>grammarRegistry.getById(id)).filter(Boolean);
+  }
   function extractParticles(japanese){if(typeof japanese!=='string')return[];const controlled=['は','が','を','に','へ','で','と','も','の','から','まで'];return controlled.filter(p=>japanese.includes(p));}
-  function analyze(sentence,links=[]){if(!sentence||typeof sentence!=='object'||!sentence.id||!sentence.japanese)return null;const pattern=detectPattern(sentence.japanese);const vocabularyLinks=Array.isArray(links)?links.filter(l=>l.sentenceId===sentence.id).map(l=>Object.freeze({vocabularyId:l.vocabularyId,role:l.role,surfaceForm:l.surfaceForm})):[];return Object.freeze({sentenceId:sentence.id,japanese:sentence.japanese,kana:sentence.kana||null,sentencePatternId:pattern?pattern.id:null,sentencePatternKey:pattern?pattern.key:null,predicateType:pattern?pattern.predicateType:null,particles:Object.freeze(extractParticles(sentence.japanese)),grammarLinks:Object.freeze(Array.isArray(sentence.grammarLinks)?[...sentence.grammarLinks]:[]),vocabularyLinks:Object.freeze(vocabularyLinks),traceability:Object.freeze({sentenceId:sentence.id,sentencePatternId:pattern?pattern.id:null,vocabularyIds:Object.freeze(vocabularyLinks.map(x=>x.vocabularyId))})});}
-  return Object.freeze({detectPattern,extractParticles,analyze});
+  function analyze(sentence,links=[]){
+    if(!sentence||typeof sentence!=='object'||!sentence.id||!sentence.japanese)return null;
+    const pattern=detectPattern(sentence.japanese),structuralPatterns=detectStructuralPatterns(sentence.japanese),detectedGrammarPatterns=detectGrammarPatterns(sentence.japanese);
+    const vocabularyLinks=Array.isArray(links)?links.filter(l=>l.sentenceId===sentence.id).map(l=>Object.freeze({vocabularyId:l.vocabularyId,role:l.role,surfaceForm:l.surfaceForm})):[];
+    const explicitGrammarLinks=Array.isArray(sentence.grammarLinks)?[...sentence.grammarLinks]:[];
+    const detectedGrammarPatternIds=detectedGrammarPatterns.map(x=>x.id);
+    return Object.freeze({sentenceId:sentence.id,japanese:sentence.japanese,kana:sentence.kana||null,sentencePatternId:pattern?pattern.id:null,sentencePatternKey:pattern?pattern.key:null,predicateType:pattern?pattern.predicateType:null,sentencePatternIds:Object.freeze(structuralPatterns.map(x=>x.id)),grammarPatternIds:Object.freeze(detectedGrammarPatternIds),particles:Object.freeze(extractParticles(sentence.japanese)),grammarLinks:Object.freeze(explicitGrammarLinks),vocabularyLinks:Object.freeze(vocabularyLinks),traceability:Object.freeze({sentenceId:sentence.id,sentencePatternId:pattern?pattern.id:null,sentencePatternIds:Object.freeze(structuralPatterns.map(x=>x.id)),grammarPatternIds:Object.freeze(detectedGrammarPatternIds),vocabularyIds:Object.freeze(vocabularyLinks.map(x=>x.vocabularyId))})});
+  }
+  return Object.freeze({detectPattern,detectStructuralPatterns,detectGrammarPatterns,extractParticles,analyze});
 });
