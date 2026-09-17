@@ -5,19 +5,15 @@
   const locale=()=>document.querySelector('#locale')?.value||'zh-TW';
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function title(t){const l=locale();return l==='en'?t.titleEn:l==='bi'?`${t.titleZhTW} / ${t.titleEn}`:t.titleZhTW;}
-  function summary(t){const l=locale();return l==='en'?t.summaryEn:l==='bi'?`${t.summaryZhTW}<hr>${t.summaryEn}`:t.summaryZhTW;}
+  function summary(t){const l=locale();return l==='en'?esc(t.summaryEn):l==='bi'?`${esc(t.summaryZhTW)}<hr>${esc(t.summaryEn)}`:esc(t.summaryZhTW);}
   function setActiveTab(view){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));}
   function showHelp(topicId){
     if(topicId&&engine.getTopic(topicId)) selectedId=topicId;
-    document.querySelector('#vocabView').hidden=true;
-    document.querySelector('#detailView').hidden=true;
-    document.querySelector('#statusView').hidden=true;
-    document.querySelector('#helpView').hidden=false;
+    document.querySelector('#vocabView').hidden=true;document.querySelector('#detailView').hidden=true;document.querySelector('#statusView').hidden=true;document.querySelector('#helpView').hidden=false;
     setActiveTab('help');renderHelp();window.scrollTo(0,0);
   }
   function renderHelp(){
-    const l=locale(),q=document.querySelector('#helpSearch').value.trim();
-    const rows=engine.search(q), selected=engine.getTopic(selectedId)||rows[0]||engine.topics[0];
+    const l=locale(),q=document.querySelector('#helpSearch').value.trim(),rows=engine.search(q),selected=engine.getTopic(selectedId)||rows[0]||engine.topics[0];
     document.querySelector('#helpTitle').textContent=l==='en'?'Japanese Learning Help / Reference':l==='bi'?'日語學習 Help / Reference / Japanese Learning Help':'日語學習 Help / Reference';
     document.querySelector('#helpIntro').textContent=l==='en'?'Traceable explanations of conjugation, grammar, exceptions, readings, and common contrasts.':l==='bi'?'動詞變化、文法、例外、讀音與常見混淆的可追溯學習參考。 / Traceable explanations of conjugation, grammar, exceptions, readings, and common contrasts.':'從動詞變化、文法、例外、讀音與常見混淆建立可追溯的日語學習參考。';
     document.querySelector('#helpCount').textContent=`${rows.length} ${l==='en'?'topics':'topics / 主題'}`;
@@ -28,11 +24,10 @@
   document.querySelector('#helpSearch').addEventListener('input',renderHelp);
   document.querySelector('#locale').addEventListener('change',()=>{if(!document.querySelector('#helpView').hidden)renderHelp();});
   document.addEventListener('click',e=>{
+    const tab=e.target.closest('.tabs button[data-view]');if(tab){if(tab.dataset.view==='help')showHelp(selectedId);else document.querySelector('#helpView').hidden=true;return;}
     const topic=e.target.closest('[data-help-id]');if(topic){selectedId=topic.dataset.helpId;renderHelp();return;}
     const form=e.target.closest('[data-form-id]');if(form){const hits=engine.getTopicsForConjugation(form.dataset.formId);if(hits.length)showHelp(hits.find(t=>t.category==='conjugation')?.id||hits[0].id);return;}
     const grammar=e.target.closest('[data-grammar-id]');if(grammar){const hits=engine.getTopicsForGrammar(grammar.dataset.grammarId);if(hits.length)showHelp(hits.find(t=>t.category==='grammar')?.id||hits[0].id);}
   });
-  const helpTab=document.querySelector('.tabs button[data-view="help"]');
-  helpTab.addEventListener('click',()=>showHelp(selectedId));
   renderHelp();
 })();
