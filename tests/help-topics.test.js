@@ -5,7 +5,7 @@ const gp=require('../web/grammar-patterns.js');
 const sp=require('../web/sentence-patterns.js');
 const ep=require('../web/expression-patterns.js');
 
-assert.strictEqual(help.topics.length,27,'expected v0.7 Help integration baseline');
+assert.strictEqual(help.topics.length,29,'expected v0.7 Help integration baseline');
 const ids=help.topics.map(t=>t.id);
 assert.strictEqual(new Set(ids).size,ids.length,'Help IDs must be unique');
 const keys=help.topics.map(t=>t.key);
@@ -27,7 +27,9 @@ for(const t of help.topics){
 }
 assert.strictEqual(help.getById('HT000002').key,'teForm');
 assert.strictEqual(help.getByKey('teKudasai').id,'HT000010');
-for(const id of ['GP000007','GP000008','GP000009','GP000010']) assert(help.topics.some(t=>t.gpRefs.includes(id)),`${id} must have Help coverage`);
-for(const id of ['SP000014','SP000015','SP000016']) assert(help.topics.some(t=>t.spRefs.includes(id)),`${id} must have Help coverage`);
+assert.strictEqual(help.getByKey('taAtoDe').id,'HT000028');
+assert.strictEqual(help.getByKey('nominalQuestion').id,'HT000029');
+for(const id of ['GP000007','GP000008','GP000009','GP000010','GP000011']) assert(help.topics.some(t=>t.gpRefs.includes(id)),`${id} must have Help coverage`);
+for(const id of ['SP000014','SP000015','SP000016','SP000017']) assert(help.topics.some(t=>t.spRefs.includes(id)),`${id} must have Help coverage`);
 for(const id of ['EP000001','EP000002','EP000003','EP000004','EP000005','EP000006','EP000007']) assert(help.topics.some(t=>t.epRefs.includes(id)),`${id} must have Help coverage`);
-console.log('PASS: 27 controlled Help topics; stable IDs, bilingual content and CF/GP/SP/EP traceability verified');
+console.log('PASS: 29 controlled Help topics; stable IDs, bilingual content and CF/GP/SP/EP traceability verified');
