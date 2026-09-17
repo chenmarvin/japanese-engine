@@ -4,7 +4,7 @@ const cases=[['SP000003','パンを食べます。'],['SP000004','学校へ行�
 for(const [id,text] of cases)assert.strictEqual(engine.detectPattern(text)?.id,id,`${text} -> ${id}`);
 assert.deepStrictEqual(engine.extractParticles('私は家で日本語を勉強します。'),['は','を','で']);
 assert.deepStrictEqual(engine.detectStructuralPatterns('私は家で日本語を勉強します。').map(x=>x.id),['SP000003','SP000005']);
-assert.deepStrictEqual(engine.detectStructuralPatterns('電車で学校へ行きます。').map(x=>x.id),['SP000004','SP000012']);
+assert.deepStrictEqual(engine.detectStructuralPatterns('電車で学校へ行きます。').map(x=>x.id),['SP000004','SP000012']);assert.deepStrictEqual(engine.detectStructuralPatterns('箸でご飯を食べます。').map(x=>x.id),['SP000003','SP000012'],'箸で is instrument, not action-location');assert.ok(!engine.detectStructuralPatterns('母と一緒です。').some(x=>x.id==='SP000006'),'copular と一緒です must not be misclassified as companion+verb');
 assert.deepStrictEqual(engine.detectStructuralPatterns('先生は「おはよう」と言います。').map(x=>x.id),['SP000013']);
 assert.deepStrictEqual(engine.detectStructuralPatterns('友達と学校へ行きます。').map(x=>x.id),['SP000004','SP000006'],'companion と must remain SP000006');
 assert.ok(!engine.detectStructuralPatterns('「いただきます」と言います。').some(x=>x.id==='SP000006'),'quotation と must not create companion SP000006');
