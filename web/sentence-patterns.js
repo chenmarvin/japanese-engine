@@ -1,0 +1,16 @@
+(function(root,factory){
+  const api=factory();
+  if(typeof module==='object'&&module.exports) module.exports=api;
+  else root.JapaneseSentencePatterns=api;
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  const patterns=[
+    {id:'SP000001',key:'topicPredicate',jlpt:'N5',patternJa:'XはYです',labelZhTW:'主題＋判斷／說明',labelEn:'Topic + nominal predicate',summaryZhTW:'用「は」提出主題，再用名詞＋です說明或判斷。',summaryEn:'Marks X as the topic with は and describes or identifies it with a nominal predicate.',slots:['topic','predicate'],particles:['は'],predicateType:'noun-copula'},
+    {id:'SP000002',key:'topicAdjective',jlpt:'N5',patternJa:'XはAです',labelZhTW:'主題＋形容詞敘述',labelEn:'Topic + adjective predicate',summaryZhTW:'用形容詞描述以「は」標示的主題。',summaryEn:'Describes a は-marked topic with an adjective predicate.',slots:['topic','predicate'],particles:['は'],predicateType:'adjective'},
+    {id:'SP000003',key:'objectVerb',jlpt:'N5',patternJa:'XをV',labelZhTW:'受詞＋動詞',labelEn:'Object + verb',summaryZhTW:'用「を」標示動作直接作用的對象。',summaryEn:'Marks the direct object of an action with を.',slots:['object','predicate'],particles:['を'],predicateType:'verb'},
+    {id:'SP000004',key:'destinationVerb',jlpt:'N5',patternJa:'Xへ／にV',labelZhTW:'目的地＋移動動詞',labelEn:'Destination + motion verb',summaryZhTW:'用「へ」或「に」標示移動的方向或目的地。',summaryEn:'Marks a destination or direction with へ or に before a motion verb.',slots:['destination','predicate'],particles:['へ','に'],predicateType:'verb'},
+    {id:'SP000005',key:'locationAction',jlpt:'N5',patternJa:'XでV',labelZhTW:'動作場所＋動詞',labelEn:'Action location + verb',summaryZhTW:'用「で」標示動作發生的場所。',summaryEn:'Marks the location where an action occurs with で.',slots:['location','predicate'],particles:['で'],predicateType:'verb'},
+    {id:'SP000006',key:'companionVerb',jlpt:'N5',patternJa:'XとV',labelZhTW:'共同對象＋動詞',labelEn:'Companion + verb',summaryZhTW:'用「と」標示一起進行動作的對象。',summaryEn:'Marks a companion or co-participant with と.',slots:['companion','predicate'],particles:['と'],predicateType:'verb'}
+  ].map(Object.freeze);
+  const byId=Object.freeze(Object.fromEntries(patterns.map(x=>[x.id,x]))),byKey=Object.freeze(Object.fromEntries(patterns.map(x=>[x.key,x])));
+  return Object.freeze({patterns:Object.freeze(patterns),getById:id=>byId[id]||null,getByKey:key=>byKey[key]||null});
+});
