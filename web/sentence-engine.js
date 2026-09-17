@@ -15,8 +15,8 @@
       if(/[い]です$/.test(tail)) return patternRegistry.getById('SP000002');
       return patternRegistry.getById('SP000001');
     }
+    if(/[へに](?:[^。！？!?]*)(?:行きます|行く|来ます|来る|帰ります|帰る)$/.test(s)) return patternRegistry.getById('SP000004');
     if(/を.+(?:ます|ません|ました|ませんでした|る|う|く|ぐ|す|つ|ぬ|ぶ|む)$/.test(s)) return patternRegistry.getById('SP000003');
-    if(/[へに].+(?:行きます|行く|来ます|来る|帰ります|帰る)$/.test(s)) return patternRegistry.getById('SP000004');
     if(/で.+(?:ます|ません|ました|ませんでした|る|う|く|ぐ|す|つ|ぬ|ぶ|む)$/.test(s)) return patternRegistry.getById('SP000005');
     if(/と.+(?:ます|ません|ました|ませんでした|る|う|く|ぐ|す|つ|ぬ|ぶ|む)$/.test(s)) return patternRegistry.getById('SP000006');
     return null;
