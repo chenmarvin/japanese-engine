@@ -70,13 +70,27 @@ Created `feature/v0.8-n5-curriculum-expansion` from released main/v0.7.0 and adv
 
 First planned slice is N5 Candidate Batch 002. It must reconcile against the released **233-record** corpus, preserve all released V/S IDs, avoid claims of an official JLPT vocabulary list, and stop at an explicit review gate before promotion.
 
+## Steps 063–068 — v0.8 Candidate Batch 002 through 276-record controlled corpus
+**Date:** 2026-09-18
+**Status:** In progress / integrated slice user-verified
+
+Candidate Batch 002 reconciled 50 candidates against an immutable v0.7 233-record vocabulary snapshot: 7 present / 43 missing, with four same-kana review flags. N5-REVIEW-002 made 43 explicit lexical decisions including homophone/orthographic/semantic relationships; N5-B009 promoted all 43 append-only as V000234–V000276. Core Examples S000234–S000276 restored the current one-primary-example-per-vocabulary invariant at **276/276**.
+
+A historical-test failure exposed an architecture error: provenance tests had depended on mutable current Master Vocabulary. The correction introduced immutable released-v0.7 aggregation and established the rule that historical acceptance must never freeze a mutable current aggregate.
+
+The current analytical denominator was expanded to all **276** examples rather than leaving acceptance at a historical 200/233 subset. SP000009 was extended for topic-first inanimate existence (e.g. 本は本棚にあります) and quantity-existence questions (e.g. りんごは幾つありますか). An initial broad form also captured ～にいます and regressed SP000015; user verification exposed the precedence collision. The fix restricted the extension and added an explicit SP000015 collision regression. User then verified the complete suite green at HEAD `1f47f82`: current acceptance **273/276**, v0.7 preserved **231/233**, Batch009 **42/43**. Current reviewed gaps remain S000230, S000232 and S000246; no artificial patterns are added merely for percentage.
+
+Engineering rules generalized from this slice: current coverage denominators must grow with the corpus and omissions stay visible; historical subsets cannot substitute for current acceptance; unexplained coverage loss blocks handoff; and any detector/pattern expansion requires collision/precedence tests against established patterns, not only new positive examples.
+
+A separate consolidation fix corrected browser-global aggregation: `n5-adjectives.js` actually exports `JapaneseVocabularyBatch002` and `n5-lexical.js` exports `JapaneseVocabularyBatch003`. Master and released-v0.7 wrappers now use those actual globals, with a VM/browser-script regression test protecting v0.7=233 and current v0.8=276. This browser-wiring consolidation awaits the next user full-suite verification.
+
 # Current Development State
 As of 2026-09-18:
 - v0.1.0 through **v0.7.0** are released/tagged and immutable.
 - v0.7.0 merge baseline: `6a3d6968b8ac9ffa0023dee3c95060c61768d535`.
 - Current branch: `feature/v0.8-n5-curriculum-expansion`.
 - Package: `0.8.0-dev`.
-- Released corpus baseline: 233 V / 233 Core Examples.
+- Released corpus baseline: 233 V / 233 Core Examples; current v0.8 development corpus: 276 V / 276 Core Examples.
 - Controlled registries: 17 CF / 11 GP / 17 SP / 7 EP / 29 HT.
 - Grammar generation remains GP000001–GP000006 = 36 generated expressions.
 - Released v0.7 formal analytical acceptance: 231/233; reviewed gaps S000230 and S000232.
