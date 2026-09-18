@@ -1,0 +1,40 @@
+(function(root,factory){const data=factory();if(typeof module==='object'&&module.exports)module.exports=data;else root.JapaneseExampleBatch011=data;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+const source='Japanese Engine controlled N5 Batch 011 core examples; authored for the Engine and subject to content review.';
+const raw=[
+['絵','この絵はきれいです。','この えは きれいです。','這幅畫很漂亮。','This picture is beautiful.'],
+['映画館','映画館は駅の近くです。','えいがかんは えきの ちかくです。','電影院在車站附近。','The movie theater is near the station.'],
+['鉛筆','鉛筆で名前を書きます。','えんぴつで なまえを かきます。','我用鉛筆寫名字。','I write my name with a pencil.'],
+['吹きます','風が吹きます。','かぜが ふきます。','風吹著。','The wind blows.'],
+['二日','二日休みます。','ふつか やすみます。','我休息兩天。','I rest for two days.'],
+['降ります','雨が降ります。','あめが ふります。','下雨。','It rains.'],
+['階段','階段はあそこです。','かいだんは あそこです。','樓梯在那裡。','The stairs are over there.'],
+['紙','紙に名前を書きます。','かみに なまえを かきます。','我在紙上寫名字。','I write my name on the paper.'],
+['漢字','漢字を書きます。','かんじを かきます。','我寫漢字。','I write kanji.'],
+['体','体が痛いです。','からだが いたいです。','我身體痛。','My body hurts.'],
+['辛い','この料理は辛いです。','この りょうりは からいです。','這道菜很辣。','This dish is spicy.'],
+['軽い','このかばんは軽いです。','この かばんは かるいです。','這個包包很輕。','This bag is light.'],
+['方','あの方は先生です。','あの かたは せんせいです。','那位是老師。','That person is a teacher.'],
+['風','今日は風が強いです。','きょうは かぜが つよいです。','今天風很強。','The wind is strong today.'],
+['風邪','風邪です。','かぜです。','我感冒了。','I have a cold.'],
+['警官','あの方は警官です。','あの かたは けいかんです。','那位是警察。','That person is a police officer.'],
+['結婚','姉は来月結婚します。','あねは らいげつ けっこんします。','姊姊下個月結婚。','My older sister will get married next month.'],
+['結構','私はこれで結構です。','わたしは これで けっこうです。','我這樣就可以了。','This is fine for me.'],
+['今朝','今朝、パンを食べました。','けさ、ぱんを たべました。','今天早上我吃了麵包。','I ate bread this morning.'],
+['木','庭に木があります。','にわに きが あります。','院子裡有樹。','There is a tree in the garden.'],
+['黄色い','この花は黄色いです。','この はなは きいろいです。','這朵花是黃色的。','This flower is yellow.'],
+['着ます','上着を着ます。','うわぎを きます。','我穿上外套。','I put on a jacket.'],
+['北','駅は学校の北です。','えきは がっこうの きたです。','車站在學校北邊。','The station is north of the school.'],
+['汚い','この部屋は汚いです。','この へやは きたないです。','這個房間很髒。','This room is dirty.'],
+['切手','切手を買います。','きってを かいます。','我買郵票。','I buy a stamp.'],
+['九','りんごが九つあります。','りんごが ここのつ あります。','有九顆蘋果。','There are nine apples.'],
+['声','先生の声を聞きます。','せんせいの こえを ききます。','我聽老師的聲音。','I listen to the teacher’s voice.'],
+['ここ','学校はここです。','がっこうは ここです。','學校在這裡。','The school is here.'],
+['九日','九日に学校へ行きます。','ここのかに がっこうへ いきます。','九號我去學校。','I go to school on the ninth.'],
+['困ります','お金がなくて困ります。','おかねが なくて こまります。','沒有錢讓我很困擾。','I am troubled because I have no money.'],
+['今晩','今晩、家にいます。','こんばん、いえに います。','今晚我待在家。','I will be at home tonight.'],
+['今週','今週は忙しいです。','こんしゅうは いそがしいです。','這星期很忙。','I am busy this week.'],
+['紅茶','紅茶を飲みます。','こうちゃを のみます。','我喝紅茶。','I drink black tea.'],
+['答えます','先生の質問に答えます。','せんせいの しつもんに こたえます。','我回答老師的問題。','I answer the teacher’s question.']
+];
+return{schemaVersion:'0.1',batchId:'N5-B011',sentences:raw.map((x,i)=>({id:`S${String(i+321).padStart(6,'0')}`,jlpt:'N5',japanese:x[1],kana:x[2],translations:{'zh-TW':x[3],en:x[4]},tags:['n5','batch011'],status:'New',source,confidence:'High',grammarLinks:[]})),links:raw.map((x,i)=>({sentenceId:`S${String(i+321).padStart(6,'0')}`,vocabularyId:`V${String(i+321).padStart(6,'0')}`,role:'primary',surfaceForm:x[0]}))};
+});
