@@ -126,3 +126,6 @@ User full-suite verification established Candidate005 reconciliation at 50 candi
 
 ### Step 077 — Batch012 promotion and 385/385 current-corpus audit
 After user verified Review005 in the full suite (18 present, 32 missing, 31 accepted, 1 deferred orthographic variant), promoted exactly the 31 accepted decisions as N5-B012 V000355-V000385 and authored exactly one Core Example S000355-S000385 per promoted item. Integrated Batch012 into Master Vocabulary, browser aggregate tests, example 1:1 coverage, explicit promotion traceability, and the current-corpus analytical audit. The v0.9 analytical denominator now grows from 354 to 385; Batch012 matches/gaps are derived at runtime, while the frozen 354-record prefix and historical v0.8 results remain protected. No SP/GP/EP was added merely to increase coverage.
+
+### Step 078 — Prevent blind count replacement in boundary assertions
+The first Batch012 handoff failed because a broad 354→385 replacement accidentally changed the preserved Batch011 boundary assertion at index 353 from V000354 to V000385. Corrected both Node and browser boundary tests to assert index 353=V000354, index 354=V000355, and index 384=V000385. Prevention rule: corpus-growth edits must distinguish total-count constants from historical boundary IDs; never use blind global numeric replacement across assertions.
