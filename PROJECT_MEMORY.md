@@ -2,8 +2,8 @@
 
 **Purpose:** Current cross-session handoff context for humans and coding agents.  
 **Repository:** `chenmarvin/japanese-engine`  
-**Current development branch:** `feature/v0.8-n5-curriculum-expansion`  
-**Current package:** `0.8.0-dev`  
+**Current development branch:** `feature/v0.9-n5-curriculum-expansion`  
+**Current package:** `0.9.0-dev`  
 **Last synchronized:** 2026-09-18
 
 > Git commits/tags and verified tests are stronger evidence than stale prose. Read recent `docs/development/implementation-log.md` as well.
@@ -39,6 +39,7 @@ Stable ID families: `V######`, `S######`, `CF###`, `GP######`, `HT######`, `SP##
 - v0.4.0: GP000001–GP000006 Grammar Engine; 6 × 6 = 36 generated expressions.
 - v0.5.0: HT000001–HT000016 Help/Reference plus structured readings.
 - v0.6.0: Sentence Engine Phase 2 at merge `ae414409cb5d05270419eac99be9f0121483ccbe`; 200 V / 200 S / 17 CF / 10 GP / 16 SP / 7 EP / 16 HT; frozen analytical baseline 200/200.
+- **v0.8.0:** N5 curriculum expansion merged to `main` at `69af9821395076448fe06a22f6ea0b436c6a2d4f`; user-verified pre-merge baseline **320 V / 320 Core Examples**, full analytical audit **311/320** with 9 explicit reviewed gaps. Tag creation was authorized; confirm remote tag independently when release metadata matters.
 - **v0.7.0:** controlled N5 corpus expansion at merge `6a3d6968b8ac9ffa0023dee3c95060c61768d535`; annotated tag `v0.7.0`, user verified. Released content: **233 V / 233 Core Examples / 17 CF / 11 GP / 17 SP / 7 EP / 29 HT**. Formal controlled analytical acceptance **231/233**, with deliberate gaps S000230 `左へ曲がります。` and S000232 `今、勉強します。`.
 
 Released tags are immutable. Correct documentation forward rather than rewriting published tags.
@@ -57,7 +58,7 @@ Candidate Batch 001 contained 100 records: 67 canonically present and 33 missing
 
 `web/data/master-vocabulary.js` is the current aggregate corpus entry point. The historical 200-record aggregate remains independently tested. Exactly one primary Core Example exists for each released vocabulary record through S000233.
 
-## Current v0.8 development
+## Released v0.8 development record
 Branch `feature/v0.8-n5-curriculum-expansion` starts from released v0.7.0/main. Package is `0.8.0-dev`.
 
 ### v0.8 objective
@@ -90,3 +91,6 @@ Work on `feature/v0.8-n5-curriculum-expansion` for v0.8 development. Do not sile
 - Semantic correction: 箸で is controlled instrument evidence (SP000012), not action-location SP000005. Copular 母と一緒です is not companion+verb SP000006; S000276 must remain an explicit reviewed gap unless a linguistically justified pattern is added later. Coverage numbers may decrease when removing a false positive; correctness outranks preserving a misleading percentage.
 
 - Semantic collision rule: lexical strings containing particle-looking kana must not create structural particle evidence. In particular, きっと contains lexical と and must not trigger companion SP000006. S000280 is therefore an explicit analytical gap; current 320-example denominator is preserved even when correctness lowers matched coverage.
+
+## Current v0.9 development
+Branch `feature/v0.9-n5-curriculum-expansion` starts from merged v0.8 main. Package is `0.9.0-dev`. Preserve V000001–V000320 and S000001–S000320 unchanged. Continue the controlled candidate → reconciliation → explicit review → promotion → Core Example → full analytical-audit pipeline. The v0.8 acceptance denominator is 320/320 with 9 explicit reviewed gaps; do not narrow it or manufacture SP/GP/EP to improve percentages.
