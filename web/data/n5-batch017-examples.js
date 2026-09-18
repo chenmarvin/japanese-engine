@@ -1,7 +1,7 @@
 (function(root,factory){const data=factory();if(typeof module==='object'&&module.exports)module.exports=data;else root.JapaneseExampleBatch017=data;})(typeof globalThis!=='undefined'?globalThis:this,function(){const source='Japanese Engine controlled N5 Batch 017 core examples; authored for the Engine and subject to content review.';const raw=[
 ["青","空は青です。","そらは あおです。","天空是藍色的。","The sky is blue."],
 ["赤","この花は赤です。","この はなは あかです。","這朵花是紅色的。","This flower is red."],
-["開く","ドアが開きます。","ドアが あきます。","門打開了。","The door opens."],
+["開きます","ドアが開きます。","ドアが あきます。","門打開了。","The door opens."],
 ["あちら","駅はあちらです。","えきは あちらです。","車站在那邊。","The station is over there."],
 ["あっち","学校はあっちです。","がっこうは あっちです。","學校在那邊。","The school is over there."],
 ["あの","あの人は先生です。","あの ひとは せんせいです。","那個人是老師。","That person is a teacher."],
