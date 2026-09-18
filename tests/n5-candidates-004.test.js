@@ -6,7 +6,7 @@ const batch=require('../web/data/n5-candidates-004.js');
 
 assert.strictEqual(baseline.entries.length,320,'Candidate Batch 004 reconciliation baseline is immutable released-v0.8 320-record corpus');
 assert.strictEqual(baseline.entries[0].id,'V000001');assert.strictEqual(baseline.entries[319].id,'V000320');
-assert.strictEqual(master.entries.length,320,'v0.9 starts from exactly the released v0.8 320-record corpus before promotion');
+assert.ok(master.entries.length>=320,'current corpus may append after Candidate004, but must preserve the released-v0.8 baseline');for(let i=0;i<320;i++)assert.strictEqual(master.entries[i],baseline.entries[i],`${baseline.entries[i].id}: Candidate004 historical baseline must remain unchanged`);
 assert.strictEqual(batch.batchId,'N5-CAND-004');assert.strictEqual(batch.candidates.length,50);
 assert.strictEqual(batch.officialListClaim,false);assert(batch.evidence.length>=2);assert(batch.evidence.every(e=>e.official===false&&e.role==='public-study-list'));
 const ids=batch.candidates.map(x=>x.id);assert.strictEqual(new Set(ids).size,50);assert.strictEqual(ids[0],'N5C000201');assert.strictEqual(ids[49],'N5C000250');
