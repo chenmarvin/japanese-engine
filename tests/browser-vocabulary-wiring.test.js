@@ -8,5 +8,5 @@ assert.ok(context.JapaneseVocabularyBatch003,'n5-lexical browser global must be 
 assert.strictEqual(context.JapaneseReleasedVocabularyV07.entries.length,233,'browser v0.7 snapshot must aggregate 233 records');
 assert.strictEqual(context.JapaneseMasterVocabulary.entries.length,385,'browser current Master Vocabulary must aggregate 385 records');
 assert.strictEqual(context.JapaneseReleasedVocabularyV07.entries[232].id,'V000233');
-assert.strictEqual(context.JapaneseMasterVocabulary.entries[319].id,'V000320');assert.strictEqual(context.JapaneseMasterVocabulary.entries[353].id,'V000354';assert.strictEqual(master.entries[354].id,'V000355');assert.strictEqual(master.entries[384].id,'V000385');
+assert.strictEqual(context.JapaneseMasterVocabulary.entries[319].id,'V000320');assert.strictEqual(context.JapaneseMasterVocabulary.entries[353].id,'V000354');assert.strictEqual(context.JapaneseMasterVocabulary.entries[354].id,'V000355');assert.strictEqual(context.JapaneseMasterVocabulary.entries[384].id,'V000385');
 console.log('PASS: browser-script vocabulary wiring uses actual Batch002/Batch003 globals; released v0.7=233 and current v0.9=385');
