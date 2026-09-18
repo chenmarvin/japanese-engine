@@ -1,0 +1,32 @@
+const assert=require('assert');
+const examples=require('../web/data/grammar-examples.js');
+const grammar=require('../web/grammar-engine.js');
+const patterns=require('../web/grammar-patterns.js');
+const base=require('../web/data/vocabulary.js');
+const batches=['n5-adjectives','n5-lexical','n5-batch004','n5-batch005','n5-batch006','n5-batch007'];
+const vocab=[...base.entries,...batches.flatMap(name=>require('../web/data/'+name+'.js').entries)];
+const byId=new Map(vocab.map(v=>[v.id,v]));
+const core=[require('../web/data/example-sentences.js'),...['core-examples-coverage','n5-batch004-examples','n5-batch005-examples','n5-batch006-examples','n5-batch007-examples'].map(name=>require('../web/data/'+name+'.js'))];
+const usedIds=new Set(core.flatMap(group=>group.sentences.map(s=>s.id)));
+const covered=new Set();
+assert.strictEqual(examples.sentences.length,patterns.patterns.length);
+for(const sentence of examples.sentences){
+  assert.match(sentence.id,/^S\d{6}$/);
+  assert.ok(!usedIds.has(sentence.id),`duplicate sentence ID ${sentence.id}`);
+  usedIds.add(sentence.id);
+  assert.ok(sentence.japanese&&sentence.kana&&sentence.translations['zh-TW']&&sentence.translations.en);
+  assert.ok(sentence.source&&sentence.status&&sentence.confidence);
+  assert.strictEqual(sentence.grammarLinks.length,1,'one controlled target per grammar example');
+  const link=sentence.grammarLinks[0],v=byId.get(link.vocabularyId);
+  assert.ok(v,`unknown vocabulary ID ${link.vocabularyId}`);
+  assert.ok(patterns.getById(link.grammarPatternId),`unknown grammar ID ${link.grammarPatternId}`);
+  assert.ok(!covered.has(link.grammarPatternId),`duplicate target for ${link.grammarPatternId}`);
+  covered.add(link.grammarPatternId);
+  const output=grammar.apply(v,link.grammarPatternId,{polite:link.variant!=='plain'});
+  assert.strictEqual(output.sourceVocabularyId,link.vocabularyId);
+  assert.strictEqual(output.variant,link.variant);
+  assert.strictEqual(output.surface,link.surfaceForm,`${sentence.id} generated surface`);
+  assert.ok(sentence.japanese.includes(link.surfaceForm),`${sentence.id} sentence must contain generated surface`);
+}
+assert.deepStrictEqual([...covered].sort(),patterns.patterns.map(p=>p.id).sort());
+console.log('PASS: 6 controlled grammar examples; unique sentence IDs, bilingual text, GP/V traceability and exact generated surfaces verified');

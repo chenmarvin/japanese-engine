@@ -103,10 +103,14 @@ Every release-ready grammar pattern must provide Traditional Chinese and English
 
 The first implementation should systematically verify representative V1/V2/V3 verbs and irregulars, including 書く, 行く, 食べる, する, 勉強する and 来る. It must also reject incompatible non-verbs.
 
-## 10. Architecture boundary
+## 10. Controlled grammar examples
+
+Six controlled grammar examples live in `web/data/grammar-examples.js` as sentences S000201–S000206. Each has one `grammarLinks` target with a GP ID, Master Vocabulary ID, exact generated surface and variant. They are distinct from the 200 primary Core Examples; adding them does not change the v0.2 one-primary-example-per-vocabulary invariant. Automated checks resolve every link against the registries and compare its surface with the Grammar Engine output.
+
+## 11. Architecture boundary
 
 Particles with multiple semantic functions (for example で as action location, means/instrument, language or transportation) belong to a separate Particle Function Set rather than being flattened into simple translations. Grammar patterns may reference particle functions later.
 
-## 11. v0.4 acceptance direction
+## 12. v0.4 acceptance direction
 
 Release readiness requires a stable controlled pattern registry, deterministic attachment logic, bilingual metadata, automated regression tests, controlled examples, UI integration and user acceptance. Merge/tag actions require explicit user authorization.
