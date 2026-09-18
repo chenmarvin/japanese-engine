@@ -103,3 +103,7 @@ SP000011 now includes the controlled `に止まります` stopping-point and `�
 
 ### Analytical gap classification rule (2026-09-19)
 Current v0.9 audit remains 479/479 with 466 analytically matched and 13 visible gaps. All 13 are explicitly classified: 8 intentional lexical/simple-clause gaps (S000230, S000232, S000246, S000276, S000280, S000335, S000467, S000469) and 5 capability-review cases (S000316, S000325, S000337, S000358, S000461). Classification does not itself justify adding a pattern or changing coverage. Before changing an expected gap, derive the exact S ID → sentence mapping from the authoritative corpus; the prior S000469/S000470 off-by-one error showed that a new analytical layer on an already-covered sentence does not change aggregate coverage.
+
+
+### Reviewed analytical capability implementations (2026-09-19)
+User-verified full npm suite is green after two constrained existing-SP extensions. S000316 `山に登ります。` is now SP000011 as a verb-governed に endpoint; collision guards keep `山を登ります。` / `山で登ります。` outside SP000011. S000358 `兄弟は二人います。` is now SP000009 as topic-first counted existence, parallel to S000319 `子供が二人います。`; non-existence lookalikes remain guarded. Current corpus remains **479/479** and controlled analytical coverage is **468/479**, with **11 explicit gaps = 8 intentional lexical/simple-clause + 3 review-capability**. No new SP/GP/EP IDs were created. The immutable 320-example v0.8 corpus analyzed by the current engine is 315/320 because S000316 legitimately gains current SP000011 coverage; this is not a historical corpus mutation.
