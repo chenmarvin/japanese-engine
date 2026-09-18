@@ -12,9 +12,10 @@ assert.deepStrictEqual(b9g.map(x=>x.id),['S000246','S000276'],'semantic correcti
 assert.deepStrictEqual(batch009.find(x=>x.id==='S000248').sp,['SP000003','SP000012'],'S248 箸で must be instrument SP000012');
 assert.deepStrictEqual(batch010.find(x=>x.id==='S000280').sp,[],'S280 lexical きっと must not create companion SP000006');
 for(const id of ['S000277','S000278','S000285'])assert.deepStrictEqual(batch010.find(x=>x.id===id).sp,['SP000004'],`${id}: past motion destination`);
-assert.deepStrictEqual(b10g.map(x=>x.id),['S000280','S000316'],'Batch010 gaps remain explicit after legitimate past-motion coverage');
-assert.strictEqual(covered.length,314,'current analytical coverage is 314/320: 6 explicit gaps remain in the full 320 denominator');
-assert.strictEqual(gaps.length,6,'current corpus has exactly 6 explicit reviewed gaps');
+assert.deepStrictEqual(b10g.map(x=>x.id),['S000280'],'Batch010 preserves S000280 while reviewed S000316→SP000011 endpoint coverage is applied');
+assert.deepStrictEqual(batch010.find(x=>x.id==='S000316').sp,['SP000011'],'S316 山に登ります must reflect the reviewed current SP000011 endpoint capability');
+assert.strictEqual(covered.length,315,'current-engine analysis over the immutable 320-example v0.8 corpus is 315/320 after reviewed S316→SP000011');
+assert.strictEqual(gaps.length,5,'immutable v0.8 corpus has five gaps under the current engine after reviewed S316 coverage');
 assert.strictEqual(covered.length+gaps.length,320,'every current example remains in analytical denominator');
 assert.strictEqual(gaps.length,oldGaps.length+b9g.length+b10g.length,'all current gaps must remain explicit');
 console.log(`PASS: v0.8 current analytical audit executed over 320/320 examples; covered=${covered.length}/320; released-v0.7=231/233; Batch009=${43-b9g.length}/43; Batch010=${44-b10g.length}/44; reviewed-gaps=${gaps.length}`);
