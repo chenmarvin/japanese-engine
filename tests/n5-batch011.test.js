@@ -1,0 +1,11 @@
+const assert=require('assert'),baseline=require('../web/data/released-vocabulary-v08.js'),review=require('../web/data/n5-review-004.js'),batch=require('../web/data/n5-batch011.js'),master=require('../web/data/master-vocabulary.js'),examples=require('../web/data/n5-batch011-examples.js');
+const accepted=review.decisions.filter(x=>x.decision==='accepted'),deferred=review.decisions.filter(x=>x.decision==='deferred');
+assert.strictEqual(baseline.entries.length,320);assert.strictEqual(accepted.length,34);assert.deepStrictEqual(deferred.map(x=>x.candidateId),['N5C000211']);
+assert.strictEqual(batch.batchId,'N5-B011');assert.strictEqual(batch.entries.length,34);assert.strictEqual(examples.sentences.length,34);assert.strictEqual(examples.links.length,34);
+assert.deepStrictEqual(batch.entries.map(x=>x.id),Array.from({length:34},(_,i)=>`V${String(321+i).padStart(6,'0')}`));assert.deepStrictEqual(examples.sentences.map(x=>x.id),Array.from({length:34},(_,i)=>`S${String(321+i).padStart(6,'0')}`));
+const acceptedById=new Map(accepted.map(x=>[x.candidateId,x]));
+for(let i=0;i<34;i++){const v=batch.entries[i],l=examples.links[i],s=examples.sentences[i],d=acceptedById.get(v.candidateRef);assert(d,`${v.id}: candidateRef must be an accepted Review004 decision`);assert.strictEqual(v.reviewRef,'N5-REVIEW-004');assert.strictEqual(v.japanese,d.japanese);assert.strictEqual(v.kana,d.kana);assert.strictEqual(v.pos,d.pos);assert.strictEqual(l.vocabularyId,v.id);assert.strictEqual(l.sentenceId,s.id);assert.strictEqual(l.role,'primary');assert(s.japanese.includes(l.surfaceForm),`${s.id}: primary surface must occur in sentence`);}
+assert(!batch.entries.some(x=>x.candidateRef==='N5C000211'),'deferred orthographic variant 買物 must not be promoted');
+assert.strictEqual(master.entries.length,354);for(let i=0;i<320;i++)assert.strictEqual(master.entries[i],baseline.entries[i],`${baseline.entries[i].id}: released v0.8 prefix must be reused unchanged`);
+assert.deepStrictEqual(master.entries.slice(320),batch.entries);assert.strictEqual(new Set(master.entries.map(x=>`${x.japanese}|${x.kana}`)).size,354);
+console.log('PASS: N5 Batch 011 promotes exactly 34/34 accepted Review004 decisions to V000321-V000354; deferred 買物 remains unpromoted; 34 Core Examples S000321-S000354 preserve 1:1 traceability; released v0.8 prefix unchanged');
