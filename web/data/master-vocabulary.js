@@ -11,7 +11,8 @@
     typeof module==='object'&&module.exports?require('./n5-batch009.js'):root.JapaneseVocabularyBatch009,
     typeof module==='object'&&module.exports?require('./n5-batch010.js'):root.JapaneseVocabularyBatch010,
     typeof module==='object'&&module.exports?require('./n5-batch011.js'):root.JapaneseVocabularyBatch011,
-    typeof module==='object'&&module.exports?require('./n5-batch012.js'):root.JapaneseVocabularyBatch012
+    typeof module==='object'&&module.exports?require('./n5-batch012.js'):root.JapaneseVocabularyBatch012,
+    typeof module==='object'&&module.exports?require('./n5-batch013.js'):root.JapaneseVocabularyBatch013
   );
   if(typeof module==='object'&&module.exports)module.exports=data;
   else root.JapaneseMasterVocabulary=data;
