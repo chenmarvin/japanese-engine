@@ -1,0 +1,8 @@
+const assert=require('assert'),baseline=require('../web/data/v09-pre-batch013-vocabulary.js'),current=require('../web/data/master-vocabulary.js'),cand=require('../web/data/n5-candidates-006.js'),review=require('../web/data/n5-review-006.js');
+const exact=new Map(baseline.entries.map(x=>[`${x.japanese}|${x.kana}`,x])),missing=cand.candidates.filter(x=>!exact.has(`${x.japanese}|${x.kana}`));
+assert.strictEqual(missing.length,31);assert.strictEqual(review.decisions.length,31);assert.strictEqual(review.officialListClaim,false);
+assert.deepStrictEqual(review.decisions.map(x=>x.candidateId).sort(),missing.map(x=>x.id).sort(),'Review006 must cover all and only derived missing Candidate006 items');
+const byId=new Map(cand.candidates.map(x=>[x.id,x]));for(const d of review.decisions){const c=byId.get(d.candidateId);assert(c);assert.strictEqual(d.japanese,c.japanese);assert.strictEqual(d.kana,c.kana);assert.strictEqual(d.pos,c.pos);assert.strictEqual(d.decision,'accepted');assert.deepStrictEqual(d.evidenceRefs,['N5-SRC-003']);}
+const shimeru=review.decisions.find(x=>x.candidateId==='N5C000332');assert(shimeru);assert.strictEqual(shimeru.relation,'same-kana-distinct-lexeme');assert.strictEqual(shimeru.relatedItem,'V000136 閉める|しめる');
+for(let i=0;i<385;i++)assert.strictEqual(current.entries[i],baseline.entries[i],`${baseline.entries[i].id}: Review006 must not mutate frozen baseline`);
+console.log(`PASS: N5 Candidate Batch 006 explicit lexical review; present=19, missing=31, accepted=31, deferred=0; 締める retained as distinct same-kana lexeme from V000136 閉める; current Master Vocabulary=${current.entries.length}`);
