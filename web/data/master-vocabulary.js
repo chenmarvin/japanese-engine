@@ -9,15 +9,16 @@
     typeof module==='object'&&module.exports?require('./n5-batch007.js'):root.JapaneseVocabularyBatch007,
     typeof module==='object'&&module.exports?require('./n5-batch008.js'):root.JapaneseVocabularyBatch008,
     typeof module==='object'&&module.exports?require('./n5-batch009.js'):root.JapaneseVocabularyBatch009,
-    typeof module==='object'&&module.exports?require('./n5-batch010.js'):root.JapaneseVocabularyBatch010
+    typeof module==='object'&&module.exports?require('./n5-batch010.js'):root.JapaneseVocabularyBatch010,
+    typeof module==='object'&&module.exports?require('./n5-batch011.js'):root.JapaneseVocabularyBatch011
   );
   if(typeof module==='object'&&module.exports)module.exports=data;
   else root.JapaneseMasterVocabulary=data;
 })(typeof globalThis!=='undefined'?globalThis:this,function(base,...batches){
   const entries=[...base.entries,...batches.flatMap(b=>b.entries)];
   return Object.freeze({
-    schemaVersion:'0.5',
-    corpusId:'JE-MASTER-VOCABULARY-V08-DEV',
+    schemaVersion:'0.6',
+    corpusId:'JE-MASTER-VOCABULARY-V09-DEV',
     curriculumNote:base.curriculumNote,
     releasedBaseline:Object.freeze({tag:'v0.7.0',firstId:'V000001',lastId:'V000233',count:233}),
     historicalBaseline:Object.freeze({tag:'v0.6.0',firstId:'V000001',lastId:'V000200',count:200}),
