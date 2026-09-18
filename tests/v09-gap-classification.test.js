@@ -11,7 +11,6 @@ const classification=Object.freeze({
  S000325:{kind:'review-capability',reason:'二日休む uses an unmarked duration expression requiring duration-pattern review'},
  S000335:{kind:'intentional-lexical',reason:'bare nominal predicate 風邪です has no explicit topic relation'},
  S000337:{kind:'review-capability',reason:'来月結婚する uses an unmarked temporal expression requiring temporal-adverbial review'},
- S000358:{kind:'review-capability',reason:'兄弟は二人います is topic-first animate quantity/existence requiring existence-pattern review'},
  S000461:{kind:'review-capability',reason:'日曜日は休む uses は-marked temporal topic requiring temporal-topic review'},
  S000467:{kind:'intentional-lexical',reason:'ゆっくり is an adverb modifying a verb without a controlled particle relation'},
  S000469:{kind:'intentional-lexical',reason:'全部 is an adverbial/quantificational modifier without a controlled particle relation'}
@@ -19,6 +18,6 @@ const classification=Object.freeze({
 assert.strictEqual(rows.length,479,'classification audit must preserve the full current denominator');
 assert.deepStrictEqual(Object.keys(classification),gaps.map(x=>x.id),'classification must cover exactly every current analytical gap, without skipping or inventing IDs');
 assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,8);
-assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,4);
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,3);
 for(const [id,x] of Object.entries(classification)){assert(x.reason&&x.reason.length>20,`${id} requires an explicit linguistic rationale`);}
-console.log('PASS: all 12/12 current analytical gaps explicitly classified; intentional-lexical=8; review-capability=4; denominator=479/479');
+console.log('PASS: all 11/11 current analytical gaps explicitly classified; intentional-lexical=8; review-capability=3; denominator=479/479');
