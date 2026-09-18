@@ -19,7 +19,7 @@ const classification=Object.freeze({
 });
 assert.strictEqual(rows.length,479,'classification audit must preserve the full current denominator');
 assert.deepStrictEqual(Object.keys(classification),gaps.map(x=>x.id),'classification must cover exactly every current analytical gap, without skipping or inventing IDs');
-assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,7);
-assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,6);
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,8);
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,5);
 for(const [id,x] of Object.entries(classification)){assert(x.reason&&x.reason.length>20,`${id} requires an explicit linguistic rationale`);}
-console.log('PASS: all 13/13 current analytical gaps explicitly classified; intentional-lexical=7; review-capability=6; denominator=479/479');
+console.log('PASS: all 13/13 current analytical gaps explicitly classified; intentional-lexical=8; review-capability=5; denominator=479/479');
