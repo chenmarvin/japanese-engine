@@ -19,6 +19,6 @@ const presentIds=report.mapped.filter(x=>x.coverage==='present').map(x=>x.id);
 assert.deepStrictEqual(presentIds,['N5C000202','N5C000204','N5C000206','N5C000216','N5C000218','N5C000219','N5C000223','N5C000228','N5C000231','N5C000232','N5C000233','N5C000234','N5C000235','N5C000248','N5C000249']);
 const byKana=new Map();for(const v of baseline.entries){if(!byKana.has(v.kana))byKana.set(v.kana,[]);byKana.get(v.kana).push(v);}
 const aliasWarnings=report.mapped.filter(x=>x.coverage==='missing'&&byKana.has(x.kana)).map(x=>({id:x.id,japanese:x.japanese,kana:x.kana,current:byKana.get(x.kana).map(v=>v.id)}));
-assert.deepStrictEqual(aliasWarnings.map(x=>x.id),['N5C000207','N5C000236'],'吹く|ふく and 着る|きる require explicit homophone review against existing canonical items');
+assert.deepStrictEqual(aliasWarnings.map(x=>x.id),['N5C000207','N5C000211','N5C000236'],'same-kana review must include 吹く|ふく, orthographic variant 買物|かいもの vs 買い物, and 着る|きる');
 console.log(`PASS: N5 Candidate Batch 004 reconciled against released v0.8 corpus; candidates=50, present=${report.presentCount}, missing=${report.missingCount}, same-kana-review=${aliasWarnings.length}; baseline=${baseline.entries.length}; current Master Vocabulary=${master.entries.length}`);
 if(aliasWarnings.length)console.log('REVIEW SAME-KANA:',aliasWarnings.map(x=>`${x.id} ${x.japanese}|${x.kana} -> ${x.current.join('+')}`).join('; '));
