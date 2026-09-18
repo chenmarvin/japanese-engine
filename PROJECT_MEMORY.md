@@ -92,3 +92,5 @@ Work on `feature/v0.8-n5-curriculum-expansion` for v0.8 development. Do not sile
 - Semantic collision rule: lexical strings containing particle-looking kana must not create structural particle evidence. In particular, きっと contains lexical と and must not trigger companion SP000006. S000280 is therefore an explicit analytical gap; current 320-example denominator is preserved even when correctness lowers matched coverage.
 
 - v0.8 Batch010 past-motion refinement: SP000004 recognizes destination-marked 行きました／来ました／帰りました as the same structural relation as present/plain motion. All 320 examples remain audited; current analytical acceptance is **314/320**, with six explicit gaps S000230, S000232, S000246, S000276, S000280, S000316. Released v0.7 stays 231/233; Batch009 is 41/43, Batch010 is 42/44.
+
+- Help/Reference extends append-only to **HT000030** (`destinationMotion`): bilingual へ／に destination distinction, polite past CF006 linkage, SP000004 destination relation, and contrast with SP000015 location-stay. Released HT000001–HT000029 retain IDs and ordering. The 320-example analytical denominator and 314/320 acceptance remain unchanged.

@@ -90,8 +90,8 @@ As of 2026-09-18:
 - v0.7.0 merge baseline: `6a3d6968b8ac9ffa0023dee3c95060c61768d535`.
 - Current branch: `feature/v0.8-n5-curriculum-expansion`.
 - Package: `0.8.0-dev`.
-- Released corpus baseline: 233 V / 233 Core Examples; current v0.8 development corpus: 276 V / 276 Core Examples.
-- Controlled registries: 17 CF / 11 GP / 17 SP / 7 EP / 29 HT.
+- Released corpus baseline: 233 V / 233 Core Examples; current v0.8 development corpus: 320 V / 320 Core Examples.
+- Controlled registries: 17 CF / 11 GP / 17 SP / 7 EP / 30 HT.
 - Grammar generation remains GP000001–GP000006 = 36 generated expressions.
 - Released v0.7 formal analytical acceptance: 231/233; reviewed gaps S000230 and S000232.
 
@@ -109,3 +109,6 @@ Full-suite execution exposed S000316 `山に登ります。` as a legitimate sim
 
 ### Step 072 — SP000004 past-motion destination forms
 Extended the existing destination-motion detector to 行きました／来ました／帰りました, shared by primary and structural matching. S000277, S000278 and S000285 now resolve to SP000004. Tests cover these examples and past 来る／帰る, while preserving non-motion 山に登ります, location-stay and unsupported negative forms. Full local `npm test` passes: 320/320 audited, 314/320 covered, six explicit gaps; released v0.7 remains 231/233. No new pattern IDs or vocabulary records were introduced.
+
+### Step 073 — Help for destination へ／に and polite past motion
+Added append-only HT000030 with aligned JA/zh-TW/EN labels and bilingual explanations of へ versus に with motion verbs, preservation of destination relation in polite past, and the contrast with location-stay にいます. Linked CF002/CF006 and SP000004/SP000015. Help lookup/search and registry tests verify links, stable released IDs and example retrieval. Full local `npm test` passes, including unchanged analytical acceptance 314/320 and released v0.7 231/233.
