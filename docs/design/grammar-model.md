@@ -107,10 +107,14 @@ The first implementation should systematically verify representative V1/V2/V3 ve
 
 Six controlled grammar examples live in `web/data/grammar-examples.js` as sentences S000201–S000206. Each has one `grammarLinks` target with a GP ID, Master Vocabulary ID, exact generated surface and variant. They are distinct from the 200 primary Core Examples; adding them does not change the v0.2 one-primary-example-per-vocabulary invariant. Automated checks resolve every link against the registries and compare its surface with the Grammar Engine output.
 
-## 11. Architecture boundary
+## 11. Grammar Explorer integration
+
+The v0.4 development UI exposes a Grammar Explorer with one controlled sentence per pattern. Each card displays the GP ID, Japanese expression, localized meaning, sentence and translation, sentence ID, and a link to the source verb's Word Detail. The explorer consumes the controlled registry and example dataset; it does not create new Master Vocabulary entries or replace primary Core Examples. Locale changes rerender the example translations.
+
+## 12. Architecture boundary
 
 Particles with multiple semantic functions (for example で as action location, means/instrument, language or transportation) belong to a separate Particle Function Set rather than being flattened into simple translations. Grammar patterns may reference particle functions later.
 
-## 12. v0.4 acceptance direction
+## 13. v0.4 acceptance direction
 
 Release readiness requires a stable controlled pattern registry, deterministic attachment logic, bilingual metadata, automated regression tests, controlled examples, UI integration and user acceptance. Merge/tag actions require explicit user authorization.
