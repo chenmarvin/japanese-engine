@@ -94,3 +94,6 @@ Work on `feature/v0.8-n5-curriculum-expansion` for v0.8 development. Do not sile
 
 ## Current v0.9 development
 Branch `feature/v0.9-n5-curriculum-expansion` starts from merged v0.8 main. Package is `0.9.0-dev`. Preserve V000001–V000320 and S000001–S000320 unchanged. Continue the controlled candidate → reconciliation → explicit review → promotion → Core Example → full analytical-audit pipeline. The v0.8 acceptance denominator is 320/320 with 9 explicit reviewed gaps; do not narrow it or manufacture SP/GP/EP to improve percentages.
+
+### Current integration state (2026-09-18)
+Released v0.8.1 is tagged at merge `9f2197761526ffc6a29f91de76f38e80390fee1a`: 320 V / 320 examples, analytical acceptance 314/320 with six reviewed gaps, past destination-motion detection and HT000030. The v0.9 branch now incorporates those fixes with append-only N5-B011–N5-B015: **479 V / 479 primary Core Examples / 30 HT**. Browser startup loads all 479 records and supports vocabulary ID search. Full analytical audit covers 464/479 and lists all 15 unmatched sentences; the v0.8.1 prefix stays 314/320. Keep the 15 gaps visible and review each linguistic case before adding any new pattern. v0.9 is in development; no v0.9 tag or main merge has been made by this integration.

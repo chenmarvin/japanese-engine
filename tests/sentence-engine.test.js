@@ -2,6 +2,11 @@ const assert=require('assert'),engine=require('../web/sentence-engine.js');
 function s(id,japanese,kana='',grammarLinks=[]){return {id,japanese,kana,grammarLinks}}
 const cases=[['SP000003','パンを食べます。'],['SP000004','学校へ行きます。'],['SP000005','公園で遊びます。'],['SP000006','先生と話します。'],['SP000001','父は会社員です。'],['SP000002','この犬は大きいです。'],['SP000007','七時に起きます。'],['SP000008','魚が死にました。'],['SP000009','机の上に本があります。'],['SP000009','本は本棚にあります。'],['SP000009','りんごは幾つありますか。'],['SP000010','猫が好きです。'],['SP000010','日本語が少し分かります。'],['SP000011','先生に聞きます。'],['SP000011','明日友達に会います。'],['SP000011','部屋に入ります。'],['SP000011','ここに立ちます。'],['SP000011','椅子に座ります。'],['SP000011','先生の質問に答えます。'],['SP000012','電車で行きます。'],['SP000013','先生は「おはよう」と言います。'],['SP000015','午前は学校にいます。'],['SP000016','駅はどこですか。'],['SP000017','あなたは学生ですか。'],['SP000017','この言葉の意味は何ですか。']];
 for(const [id,text] of cases)assert.strictEqual(engine.detectPattern(text)?.id,id,`${text} -> ${id}`);
+for(const text of ['一昨日、学校へ行きました。','一昨年、日本へ行きました。','先月、日本へ行きました。','東京に来ました。','家へ帰りました。']){
+  assert.strictEqual(engine.detectPattern(text)?.id,'SP000004',`${text}: past motion with destination`);
+  assert.deepStrictEqual(engine.detectStructuralPatterns(text).map(x=>x.id),['SP000004']);
+}
+for(const text of ['山に登ります。','学校にいます。','学校へ行きませんでした。'])assert.ok(!engine.detectStructuralPatterns(text).some(x=>x.id==='SP000004'),`${text}: outside the controlled motion forms`);
 assert.deepStrictEqual(engine.extractParticles('私は家で日本語を勉強します。'),['は','を','で']);
 assert.deepStrictEqual(engine.detectStructuralPatterns('私は家で日本語を勉強します。').map(x=>x.id),['SP000003','SP000005']);
 assert.deepStrictEqual(engine.detectStructuralPatterns('電車で学校へ行きます。').map(x=>x.id),['SP000004','SP000012']);assert.deepStrictEqual(engine.detectStructuralPatterns('箸でご飯を食べます。').map(x=>x.id),['SP000003','SP000012'],'箸で is instrument, not action-location');assert.deepStrictEqual(engine.detectStructuralPatterns('鉛筆で名前を書きます。').map(x=>x.id),['SP000003','SP000012'],'鉛筆で is instrument, not action-location');assert.deepStrictEqual(engine.detectStructuralPatterns('私はこれで結構です。').map(x=>x.id),['SP000001'],'これで結構です must not create action-location SP000005');assert.ok(!engine.detectStructuralPatterns('母と一緒です。').some(x=>x.id==='SP000006'),'copular と一緒です must not be misclassified as companion+verb');
