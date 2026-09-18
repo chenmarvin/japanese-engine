@@ -16,6 +16,6 @@ for(const v of batch.entries){
  const c=candidateById.get(v.candidateRef);assert(c,`${v.id}: missing candidate trace`);
  assert.strictEqual(v.japanese,c.japanese);assert.strictEqual(v.kana,c.kana);assert.strictEqual(v.pos,c.pos);
 }
-assert.strictEqual(master.entries.length,276);
-assert.deepStrictEqual(master.entries.slice(233).map(v=>v.candidateRef),batch.entries.map(v=>v.candidateRef));
-console.log('PASS: N5 Batch 009 promotes 43/43 explicitly accepted Batch 002 candidates to V000234-V000276 with candidate/review traceability; Master Vocabulary target=276');
+assert.ok(master.entries.length>=276);
+assert.deepStrictEqual(master.entries.slice(233,276).map(v=>v.candidateRef),batch.entries.map(v=>v.candidateRef));
+console.log('PASS: N5 Batch 009 promotes 43/43 explicitly accepted Batch 002 candidates to V000234-V000276 with candidate/review traceability; Master Vocabulary preserves Batch009 prefix through V000276');
