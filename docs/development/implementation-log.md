@@ -129,3 +129,6 @@ After user verified Review005 in the full suite (18 present, 32 missing, 31 acce
 
 ### Step 078 — Prevent blind count replacement in boundary assertions
 The first Batch012 handoff failed because a broad 354→385 replacement accidentally changed the preserved Batch011 boundary assertion at index 353 from V000354 to V000385. Corrected both Node and browser boundary tests to assert index 353=V000354, index 354=V000355, and index 384=V000385. Prevention rule: corpus-growth edits must distinguish total-count constants from historical boundary IDs; never use blind global numeric replacement across assertions.
+
+### Step 079 — v0.9 stabilization before further corpus growth
+After the user verified the 385/385 Batch012 baseline, hardened two semantic で classifications exposed by current-corpus auditing: 鉛筆で now resolves as SP000012 means/instrument rather than SP000005 action-location, while これで結構です no longer creates false で structural evidence and remains SP000001. Added positive/negative regression cases. Also made Batch012's promotion test append-safe by freezing only its owned V000001-V000385 prefix rather than requiring the mutable current Master to remain exactly 385. This is stabilization work; the 385 denominator and 14 explicit analytical gaps are unchanged.
