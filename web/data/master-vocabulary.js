@@ -13,7 +13,8 @@
     typeof module==='object'&&module.exports?require('./n5-batch011.js'):root.JapaneseVocabularyBatch011,
     typeof module==='object'&&module.exports?require('./n5-batch012.js'):root.JapaneseVocabularyBatch012,
     typeof module==='object'&&module.exports?require('./n5-batch013.js'):root.JapaneseVocabularyBatch013,
-    typeof module==='object'&&module.exports?require('./n5-batch014.js'):root.JapaneseVocabularyBatch014
+    typeof module==='object'&&module.exports?require('./n5-batch014.js'):root.JapaneseVocabularyBatch014,
+    typeof module==='object'&&module.exports?require('./n5-batch015.js'):root.JapaneseVocabularyBatch015
   );
   if(typeof module==='object'&&module.exports)module.exports=data; else root.JapaneseMasterVocabulary=data;
 })(typeof globalThis!=='undefined'?globalThis:this,function(base,...batches){
