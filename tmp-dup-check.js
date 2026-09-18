@@ -1,0 +1,1 @@
+const base=require('./web/data/v09-pre-batch018-vocabulary.js'),b=require('./web/data/n5-batch018.js');const m=new Map();for(const x of [...base.entries,...b.entries]){const k=x.japanese+'|'+x.kana;if(!m.has(k))m.set(k,[]);m.get(k).push(x.id)};console.log([...m].filter(([,v])=>v.length>1));
