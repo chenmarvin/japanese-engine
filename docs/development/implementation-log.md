@@ -118,3 +118,6 @@ The v0.8 Master Vocabulary was 320 in tests but the page loaded only through Bat
 
 ### Step 075 — stable-ID vocabulary lookup and newest-entry detail
 The browser showed V IDs but search indexed only surface/reading/meaning. Added ID to the existing search fields and an explicit V000320 placeholder. The actual page-script VM test now searches V000320, opens its card and verifies that S000320 and its Japanese Core Example appear in Word Detail. Full local `npm test` passes; 320-word and 320-example denominators and 314/320 analytical acceptance remain unchanged.
+
+### Step 076 — v0.8.1 release preparation
+Confirmed annotated v0.8.0 is already published at merge 69af982. Prepared a separate v0.8.1 release candidate for later SP000004, HT000030 and browser integration/search changes; package and page labels are 0.8.1. The original v0.8.0 tag remains immutable. Merge/tag verification is recorded separately after completion.
