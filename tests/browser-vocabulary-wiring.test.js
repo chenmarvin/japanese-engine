@@ -1,12 +1,12 @@
 const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm');
 const root=path.join(__dirname,'..','web','data');
-const files=['vocabulary.js','n5-adjectives.js','n5-lexical.js','n5-batch004.js','n5-batch005.js','n5-batch006.js','n5-batch007.js','n5-batch008.js','n5-batch009.js','n5-batch010.js','released-vocabulary-v07.js','master-vocabulary.js'];
+const files=['vocabulary.js','n5-adjectives.js','n5-lexical.js','n5-batch004.js','n5-batch005.js','n5-batch006.js','n5-batch007.js','n5-batch008.js','n5-batch009.js','n5-batch010.js','n5-batch011.js','released-vocabulary-v07.js','master-vocabulary.js'];
 const context=vm.createContext({});context.globalThis=context;
 for(const file of files)vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file});
 assert.ok(context.JapaneseVocabularyBatch002,'n5-adjectives browser global must be available');
 assert.ok(context.JapaneseVocabularyBatch003,'n5-lexical browser global must be available');
 assert.strictEqual(context.JapaneseReleasedVocabularyV07.entries.length,233,'browser v0.7 snapshot must aggregate 233 records');
-assert.strictEqual(context.JapaneseMasterVocabulary.entries.length,320,'browser current Master Vocabulary must aggregate 320 records');
+assert.strictEqual(context.JapaneseMasterVocabulary.entries.length,354,'browser current Master Vocabulary must aggregate 354 records');
 assert.strictEqual(context.JapaneseReleasedVocabularyV07.entries[232].id,'V000233');
-assert.strictEqual(context.JapaneseMasterVocabulary.entries[319].id,'V000320');
-console.log('PASS: browser-script vocabulary wiring uses actual Batch002/Batch003 globals; released v0.7=233 and current v0.8=320');
+assert.strictEqual(context.JapaneseMasterVocabulary.entries[319].id,'V000320');assert.strictEqual(context.JapaneseMasterVocabulary.entries[353].id,'V000354');
+console.log('PASS: browser-script vocabulary wiring uses actual Batch002/Batch003 globals; released v0.7=233 and current v0.9=354');
