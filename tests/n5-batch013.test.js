@@ -1,0 +1,10 @@
+const assert=require('assert'),baseline=require('../web/data/v09-pre-batch013-vocabulary.js'),review=require('../web/data/n5-review-006.js'),batch=require('../web/data/n5-batch013.js'),examples=require('../web/data/n5-batch013-examples.js'),master=require('../web/data/master-vocabulary.js');
+const accepted=review.decisions.filter(x=>x.decision==='accepted'),byCandidate=new Map(batch.entries.map(x=>[x.candidateRef,x]));
+assert.strictEqual(accepted.length,31);assert.strictEqual(batch.entries.length,31);assert.strictEqual(examples.sentences.length,31);assert.strictEqual(examples.links.length,31);assert.ok(master.entries.length>=416);
+assert.deepStrictEqual(batch.entries.map(x=>x.id),Array.from({length:31},(_,i)=>`V${String(386+i).padStart(6,'0')}`));assert.deepStrictEqual(examples.sentences.map(x=>x.id),Array.from({length:31},(_,i)=>`S${String(386+i).padStart(6,'0')}`));
+assert.deepStrictEqual(new Set(batch.entries.map(x=>x.candidateRef)),new Set(accepted.map(x=>x.candidateId)));for(const x of batch.entries)assert.strictEqual(x.reviewRef,'N5-REVIEW-006');
+for(let i=0;i<385;i++)assert.strictEqual(master.entries[i],baseline.entries[i],`${baseline.entries[i].id}: frozen 385-record prefix must be reused unchanged`);
+for(let i=0;i<31;i++){const v=batch.entries[i],l=examples.links[i];assert.strictEqual(l.vocabularyId,v.id);assert.strictEqual(l.sentenceId,examples.sentences[i].id);assert.strictEqual(l.role,'primary');assert(byCandidate.has(v.candidateRef));}
+assert.deepStrictEqual(master.entries.slice(385,416),batch.entries);assert.strictEqual(new Set(master.entries.slice(0,416).map(x=>x.id)).size,416);assert.strictEqual(new Set(master.entries.slice(0,416).map(x=>`${x.japanese}|${x.kana}`)).size,416);
+const a=byCandidate.get('N5C000332');assert(a);assert.strictEqual(a.japanese,'締める');assert.strictEqual(a.kana,'しめる');
+console.log('PASS: N5 Batch 013 promotes exactly 31/31 accepted Review006 decisions to V000386-V000416; 締める remains distinct from 閉める; 31 Core Examples S000386-S000416 preserve 1:1 traceability; frozen 385-record prefix unchanged');
