@@ -10,6 +10,7 @@ assert.deepStrictEqual(engine.detectStructuralPatterns('友達と学校へ行き
 assert.ok(!engine.detectStructuralPatterns('「いただきます」と言います。').some(x=>x.id==='SP000006'),'quotation と must not create companion SP000006');
 assert.deepStrictEqual(engine.detectStructuralPatterns('電車は便利です。').map(x=>x.id),['SP000001'],'です must not create a false で relation');
 assert.deepStrictEqual(engine.detectStructuralPatterns('この本はとても高いです。').map(x=>x.id),['SP000002'],'lexical と in とても must not create SP000006');
+assert.strictEqual(engine.detectPattern('明日はきっと晴れます。'),null,'lexical と in きっと must not create SP000006');
 assert.deepStrictEqual(engine.detectStructuralPatterns('駅はどこですか。').map(x=>x.id),['SP000016'],'location question must not also create generic SP000017');
 assert.ok(engine.detectStructuralPatterns('授業は九時に始まります。').some(x=>x.id==='SP000007'),'clock-time に must be SP000007');
 assert.ok(!engine.detectStructuralPatterns('食べた後で勉強します。').some(x=>x.id==='SP000005'),'temporal 後で must not be action-location SP000005');
