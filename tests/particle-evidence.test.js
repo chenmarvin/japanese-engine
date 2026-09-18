@@ -4,7 +4,8 @@ assert.ok(roles('駅で水を買います。').includes('で:action-location'));
 assert.ok(!roles('駅で水を買います。').includes('で:means-instrument'));
 assert.ok(roles('電車で学校へ行きます。').includes('で:means-instrument'));
 assert.ok(!roles('電車で学校へ行きます。').includes('で:action-location'));
-for(const text of ['自転車で学校へ行きます。','飛行機で日本へ行きます。','バスで学校へ行きます。','地下鉄で会社へ行きます。','自動車で会社へ行きます。','箸でご飯を食べます。','ナイフでパンを切ります。','字引で言葉を調べます。'])assert.ok(roles(text).includes('で:means-instrument'),text);
+for(const text of ['自転車で学校へ行きます。','飛行機で日本へ行きます。','バスで学校へ行きます。','地下鉄で会社へ行きます。','自動車で会社へ行きます。','箸でご飯を食べます。','ナイフでパンを切ります。','字引で言葉を調べます。','鉛筆で名前を書きます。'])assert.ok(roles(text).includes('で:means-instrument'),text);
+assert.ok(!roles('私はこれで結構です。').some(x=>x.startsWith('で:')),'これで結構です is a copular/fixed acceptance expression, not action-location/means で');
 assert.ok(!roles('この本は高いです。でも、好きです。').some(x=>x.startsWith('で:')),'discourse/copula で lookalikes are not particle evidence');
 for(const text of ['食べた後で勉強します。','食べた後で「ごちそうさまでした」と言います。'])assert.ok(!roles(text).some(x=>x.startsWith('で:')),`temporal 後で is not location/means evidence: ${text}`);
 assert.ok(roles('友達と学校へ行きます。').includes('と:companion'));assert.ok(!roles('母と一緒です。').includes('と:companion'),'copular Xと一緒です is not companion+verb SP evidence');
@@ -13,6 +14,8 @@ assert.ok(!roles('「いただきます」と言います。').includes('と:com
 assert.ok(!roles('先生、ありがとうございます。').some(x=>x.startsWith('と:')),'lexical ありがとうございます contains no particle と');
 assert.ok(!roles('この本はとても高いです。').some(x=>x.startsWith('と:')),'lexical とても contains no particle と');
 assert.ok(!roles('明日はきっと晴れます。').some(x=>x.startsWith('と:')),'lexical きっと contains no particle と');
+assert.deepStrictEqual(engine.detectStructuralPatterns('鉛筆で名前を書きます。').map(x=>x.id),['SP000003','SP000012'],'鉛筆で is instrument, not action-location');
+assert.ok(!engine.detectStructuralPatterns('私はこれで結構です。').some(x=>x.id==='SP000005'),'これで結構です must not create action-location SP000005');
 assert.ok(!engine.detectStructuralPatterns('この本は高いです。でも、好きです。').some(x=>x.id==='SP000005'));
 assert.ok(!engine.detectStructuralPatterns('「いただきます」と言います。').some(x=>x.id==='SP000006'));
 assert.ok(!engine.detectStructuralPatterns('先生、ありがとうございます。').some(x=>x.id==='SP000006'));
