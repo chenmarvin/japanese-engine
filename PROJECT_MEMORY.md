@@ -3,7 +3,7 @@
 **Purpose:** Current cross-session handoff context for humans and coding agents.  
 **Repository:** `chenmarvin/japanese-engine`  
 **Current development branch:** `feature/v0.8-n5-curriculum-expansion`  
-**Current package:** `0.8.0-dev`  
+**Current package:** `0.8.1` (release candidate)  
 **Last synchronized:** 2026-09-18
 
 > Git commits/tags and verified tests are stronger evidence than stale prose. Read recent `docs/development/implementation-log.md` as well.
@@ -58,7 +58,7 @@ Candidate Batch 001 contained 100 records: 67 canonically present and 33 missing
 `web/data/master-vocabulary.js` is the current aggregate corpus entry point. The historical 200-record aggregate remains independently tested. Exactly one primary Core Example exists for each released vocabulary record through S000233.
 
 ## Current v0.8 development
-Branch `feature/v0.8-n5-curriculum-expansion` starts from released v0.7.0/main. Package is `0.8.0-dev`.
+Branch `feature/v0.8-n5-curriculum-expansion` starts from released v0.7.0/main. Package was `0.8.0-dev` during expansion; the v0.8.1 release candidate follows the existing v0.8.0 tag.
 
 ### v0.8 objective
 Continue building the finite controlled N5 curriculum beyond 233 vocabulary records using the v0.7 evidence pipeline rather than bulk-importing an alleged official list. New candidate batches must:
@@ -71,7 +71,7 @@ Continue building the finite controlled N5 curriculum beyond 233 vocabulary reco
 - add Help content when genuinely new controlled Japanese-learning concepts arise.
 
 ### v0.8 current verified slice
-Candidate Batch 002 contained 50 candidates: 7 canonically present and 43 missing against the immutable v0.7 233-record snapshot. All 43 missing records received explicit lexical review and were promoted append-only as N5-B009 V000234–V000276 with candidate/review traceability. Core Examples S000234–S000276 provide exactly one primary example per promoted record. Current corpus is **276 V / 276 Core Examples**. User-verified controlled analytical acceptance is **273/276**: released v0.7 remains 231/233 unchanged; Batch009 is 42/43. Reviewed current gaps are S000230 `左へ曲がります。`, S000232 `今、勉強します。`, and S000246 `明日は晴れます。`. SP000009 was legitimately extended for topic-first inanimate existence and quantity-existence questions while SP000015 precedence for `～にいます` location-stay is regression-protected.
+Candidate Batch 002 contained 50 candidates: 7 canonically present and 43 missing against the immutable v0.7 233-record snapshot. All 43 missing records received explicit lexical review and were promoted append-only as N5-B009 V000234–V000276 with candidate/review traceability. Core Examples S000234–S000276 provide exactly one primary example per promoted record. Current corpus in that slice was **276 V / 276 Core Examples**. User-verified controlled analytical acceptance is **273/276**: released v0.7 remains 231/233 unchanged; Batch009 is 42/43. Reviewed current gaps are S000230 `左へ曲がります。`, S000232 `今、勉強します。`, and S000246 `明日は晴れます。`. SP000009 was legitimately extended for topic-first inanimate existence and quantity-existence questions while SP000015 precedence for `～にいます` location-stay is regression-protected.
 
 Browser aggregation must use the actual globals exported by the legacy-named modules: `n5-adjectives.js` → `JapaneseVocabularyBatch002`, `n5-lexical.js` → `JapaneseVocabularyBatch003`. A browser-context regression test protects both the immutable 233-record v0.7 aggregate and current 276-record aggregate.
 
@@ -90,3 +90,12 @@ Work on `feature/v0.8-n5-curriculum-expansion` for v0.8 development. Do not sile
 - Semantic correction: 箸で is controlled instrument evidence (SP000012), not action-location SP000005. Copular 母と一緒です is not companion+verb SP000006; S000276 must remain an explicit reviewed gap unless a linguistically justified pattern is added later. Coverage numbers may decrease when removing a false positive; correctness outranks preserving a misleading percentage.
 
 - Semantic collision rule: lexical strings containing particle-looking kana must not create structural particle evidence. In particular, きっと contains lexical と and must not trigger companion SP000006. S000280 is therefore an explicit analytical gap; current 320-example denominator is preserved even when correctness lowers matched coverage.
+
+- v0.8 Batch010 past-motion refinement: SP000004 recognizes destination-marked 行きました／来ました／帰りました as the same structural relation as present/plain motion. All 320 examples remain audited; current analytical acceptance is **314/320**, with six explicit gaps S000230, S000232, S000246, S000276, S000280, S000316. Released v0.7 stays 231/233; Batch009 is 41/43, Batch010 is 42/44.
+
+- Help/Reference extends append-only to **HT000030** (`destinationMotion`): bilingual へ／に destination distinction, polite past CF006 linkage, SP000004 destination relation, and contrast with SP000015 location-stay. Released HT000001–HT000029 retain IDs and ordering. The 320-example analytical denominator and 314/320 acceptance remain unchanged.
+
+- Browser integration fix: `web/index.html` loads Batch008–010 vocabulary/examples and the current `master-vocabulary.js`; `web/app.js` renders that aggregate rather than reconstructing the historical 200 entries. Startup regression executes the actual page scripts and checks 320 visible vocabulary entries, 320 linked examples and HT000030. The earlier 200-word UI was a wiring gap, not a 200-record v0.8 corpus.
+
+## v0.8.1 release candidate
+The annotated v0.8.0 tag already points to merge `69af9821395076448fe06a22f6ea0b436c6a2d4f` and must remain immutable. Subsequent branch commits add SP000004 past-motion coverage, HT000030, browser 320-record/320-example wiring and stable-ID search. v0.8.1 incorporates these follow-up changes. Full release verification and merge/tag evidence belong in Git history and the implementation log.
