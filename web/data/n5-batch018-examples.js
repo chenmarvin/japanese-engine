@@ -1,6 +1,6 @@
 (function(root,factory){const data=factory();if(typeof module==='object'&&module.exports)module.exports=data;else root.JapaneseExampleBatch018=data;})(typeof globalThis!=='undefined'?globalThis:this,function(){const source='Japanese Engine controlled N5 Batch 018 core examples; authored for the Engine and subject to content review.';const raw=[
+["痛い","足が痛いです。","あしが いたいです。","腳很痛。","My foot hurts."],
 ["一","答えは一です。","こたえは いちです。","答案是一。","The answer is one."],
-["一日","一日家にいます。","いちにち いえに います。","我一整天都在家。","I stay home all day."],
 ["いつ","いつ日本へ行きますか。","いつ にほんへ いきますか。","什麼時候去日本？","When will you go to Japan?"],
 ["五日","五日に学校へ行きます。","いつかに がっこうへ いきます。","五號去學校。","I go to school on the fifth."],
 ["五つ","りんごが五つあります。","りんごが いつつ あります。","有五個蘋果。","There are five apples."],
