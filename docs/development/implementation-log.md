@@ -100,3 +100,6 @@ A release is not merged merely because implementation is complete. Final PR merg
 
 ### Step 069 — Batch003 promotion / Batch010 atomic integration
 Promoted 44 reviewed candidates as V000277-V000320 and authored S000277-S000320. Advanced Master Vocabulary, browser aggregate, Core Example, and analytical denominators to 320. Corrected known semantic debt: 箸で now resolves as means/instrument SP000012; copular 母と一緒です no longer falsely resolves as companion+verb SP000006. Current analytical audit executes all 320 records and reports all gaps rather than narrowing the denominator. Awaiting user full-suite verification.
+
+### Step 070 — lexical と collision hardening
+Audited S000280 `明日はきっと晴れます。`: the と in きっと is lexical, not companion particle evidence. Added lexical masking/regressions and made S000280 an explicit Batch010 gap. The full 320-example denominator remains mandatory; semantic corrections may reduce matched coverage rather than preserving a false positive.
