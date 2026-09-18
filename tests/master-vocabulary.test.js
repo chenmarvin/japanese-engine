@@ -14,5 +14,5 @@ assert.strictEqual(new Set(master.entries.map(v=>v.id)).size,385,'Master Vocabul
 assert.strictEqual(new Set(master.entries.map(v=>`${v.japanese}|${v.kana}`)).size,385,'canonical japanese|kana keys must be unique');
 for(const v of master.entries)assert.ok(v.jlpt&&v.japanese&&v.kana&&v.romaji&&v.pos&&v.meanings?.['zh-TW']&&v.meanings?.en&&v.baseForm&&v.source&&v.confidence,`${v.id}: required controlled vocabulary fields`);
 for(let i=0;i<233;i++)assert.strictEqual(master.entries[i],v07[i],`${v07[i].id}: released v0.7 record must be reused, not rewritten`);
-assert.strictEqual(master.entries[233].id,'V000234');assert.strictEqual(master.entries[319].id,'V000320');assert.strictEqual(master.entries[320].id,'V000321');assert.strictEqual(master.entries[353].id,'V000385');
+assert.strictEqual(master.entries[233].id,'V000234');assert.strictEqual(master.entries[319].id,'V000320');assert.strictEqual(master.entries[320].id,'V000321');assert.strictEqual(master.entries[353].id,'V000354';assert.strictEqual(master.entries[354].id,'V000355');assert.strictEqual(master.entries[384].id,'V000385');
 console.log('PASS: v0.9 development Master Vocabulary 385 records V000001-V000385; released v0.7 233-record baseline preserved unchanged');
