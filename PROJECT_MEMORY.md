@@ -100,3 +100,6 @@ Released v0.8.1 is tagged at merge `9f2197761526ffc6a29f91de76f38e80390fee1a`: 3
 
 ### に target review slice (2026-09-18)
 SP000011 now includes the controlled `に止まります` stopping-point and `に泊まります` lodging-place uses; HT000031 explains both against location-stay SP000015 and destination-motion SP000004 in zh-TW/EN. The full corpus remains **479 V / 479 primary examples**; analytical acceptance is **466/479** with 13 explicit gaps. Released v0.8.1 remains 314/320 and v0.7 remains 231/233. Help totals **31** topics. These are constrained lexical additions to the existing SP, not a new generic に detector.
+
+### Analytical gap classification rule (2026-09-19)
+Current v0.9 audit remains 479/479 with 466 analytically matched and 13 visible gaps. All 13 are explicitly classified: 8 intentional lexical/simple-clause gaps (S000230, S000232, S000246, S000276, S000280, S000335, S000467, S000469) and 5 capability-review cases (S000316, S000325, S000337, S000358, S000461). Classification does not itself justify adding a pattern or changing coverage. Before changing an expected gap, derive the exact S ID → sentence mapping from the authoritative corpus; the prior S000469/S000470 off-by-one error showed that a new analytical layer on an already-covered sentence does not change aggregate coverage.
