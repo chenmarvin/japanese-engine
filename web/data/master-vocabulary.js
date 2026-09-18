@@ -1,23 +1,26 @@
 (function(root,factory){
   const data=factory(
     typeof module==='object'&&module.exports?require('./vocabulary.js'):root.JapaneseVocabulary,
-    typeof module==='object'&&module.exports?require('./n5-adjectives.js'):root.JapaneseVocabularyN5Adjectives,
-    typeof module==='object'&&module.exports?require('./n5-lexical.js'):root.JapaneseVocabularyN5Lexical,
+    typeof module==='object'&&module.exports?require('./n5-adjectives.js'):root.JapaneseVocabularyBatch002,
+    typeof module==='object'&&module.exports?require('./n5-lexical.js'):root.JapaneseVocabularyBatch003,
     typeof module==='object'&&module.exports?require('./n5-batch004.js'):root.JapaneseVocabularyBatch004,
     typeof module==='object'&&module.exports?require('./n5-batch005.js'):root.JapaneseVocabularyBatch005,
     typeof module==='object'&&module.exports?require('./n5-batch006.js'):root.JapaneseVocabularyBatch006,
     typeof module==='object'&&module.exports?require('./n5-batch007.js'):root.JapaneseVocabularyBatch007,
-    typeof module==='object'&&module.exports?require('./n5-batch008.js'):root.JapaneseVocabularyBatch008
+    typeof module==='object'&&module.exports?require('./n5-batch008.js'):root.JapaneseVocabularyBatch008,
+    typeof module==='object'&&module.exports?require('./n5-batch009.js'):root.JapaneseVocabularyBatch009,
+    typeof module==='object'&&module.exports?require('./n5-batch010.js'):root.JapaneseVocabularyBatch010
   );
   if(typeof module==='object'&&module.exports)module.exports=data;
   else root.JapaneseMasterVocabulary=data;
 })(typeof globalThis!=='undefined'?globalThis:this,function(base,...batches){
   const entries=[...base.entries,...batches.flatMap(b=>b.entries)];
   return Object.freeze({
-    schemaVersion:'0.3',
-    corpusId:'JE-MASTER-VOCABULARY-V07',
+    schemaVersion:'0.5',
+    corpusId:'JE-MASTER-VOCABULARY-V08-DEV',
     curriculumNote:base.curriculumNote,
-    releasedBaseline:Object.freeze({tag:'v0.6.0',firstId:'V000001',lastId:'V000200',count:200}),
+    releasedBaseline:Object.freeze({tag:'v0.7.0',firstId:'V000001',lastId:'V000233',count:233}),
+    historicalBaseline:Object.freeze({tag:'v0.6.0',firstId:'V000001',lastId:'V000200',count:200}),
     entries:Object.freeze(entries)
   });
 });
