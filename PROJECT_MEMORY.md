@@ -4,7 +4,7 @@
 **Repository:** `chenmarvin/japanese-engine`  
 **Current development branch:** `feature/v0.9-n5-curriculum-expansion`  
 **Current package:** `0.9.0-dev`  
-**Last synchronized:** 2026-09-18
+**Last synchronized:** 2026-09-19
 
 > Git commits/tags and verified tests are stronger evidence than stale prose. Read recent `docs/development/implementation-log.md` as well.
 
@@ -107,3 +107,6 @@ Current v0.9 audit remains 479/479 with 466 analytically matched and 13 visible 
 
 ### Reviewed analytical capability implementations (2026-09-19)
 User-verified full npm suite is green after two constrained existing-SP extensions. S000316 `山に登ります。` is now SP000011 as a verb-governed に endpoint; collision guards keep `山を登ります。` / `山で登ります。` outside SP000011. S000358 `兄弟は二人います。` is now SP000009 as topic-first counted existence, parallel to S000319 `子供が二人います。`; non-existence lookalikes remain guarded. Current corpus remains **479/479** and controlled analytical coverage is **468/479**, with **11 explicit gaps = 8 intentional lexical/simple-clause + 3 review-capability**. No new SP/GP/EP IDs were created. The immutable 320-example v0.8 corpus analyzed by the current engine is 315/320 because S000316 legitimately gains current SP000011 coverage; this is not a historical corpus mutation.
+
+### Batch016 verified analytical baseline (2026-09-19)
+N5-CAND-009 reconciled 27/27 exact-key-missing katakana-tail candidates against the immutable 479-record pre-Batch016 snapshot; N5-REVIEW-009 explicitly accepted all 27 with no same-kana or intra-batch collision. N5-B016 promotes them append-only as V000480–V000506 with exactly one primary Core Example S000480–S000506 each. User-verified full npm suite is green at the 506-record corpus. Batch016 analytical audit is **27/27**, so current controlled analytical coverage is **495/506 (97.83%)** with the same **11 explicit pre-Batch016 gaps**: 8 intentional lexical/simple-clause (S000230, S000232, S000246, S000276, S000280, S000335, S000467, S000469) and 3 deferred/review capability cases (S000325, S000337, S000461). Batch016 adds zero analytical gaps and no new SP/GP/EP IDs. The pre-Batch016 snapshot must remain immutable by composition from the pre-Batch015 snapshot + Batch015, never from mutable current Master Vocabulary.
