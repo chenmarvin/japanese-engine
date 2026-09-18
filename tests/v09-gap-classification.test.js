@@ -8,7 +8,6 @@ const classification=Object.freeze({
  S000246:{kind:'intentional-lexical',reason:'weather event clause has no current controlled structural relation'},
  S000276:{kind:'intentional-lexical',reason:'copular 一緒です must not be misclassified as companion+verb SP000006'},
  S000280:{kind:'intentional-lexical',reason:'きっと is lexical adverb content and its と must not be treated as a particle'},
- S000316:{kind:'review-capability',reason:'山に登る has a verb-governed に target/endpoint relation requiring controlled valency review'},
  S000325:{kind:'review-capability',reason:'二日休む uses an unmarked duration expression requiring duration-pattern review'},
  S000335:{kind:'intentional-lexical',reason:'bare nominal predicate 風邪です has no explicit topic relation'},
  S000337:{kind:'review-capability',reason:'来月結婚する uses an unmarked temporal expression requiring temporal-adverbial review'},
@@ -20,6 +19,6 @@ const classification=Object.freeze({
 assert.strictEqual(rows.length,479,'classification audit must preserve the full current denominator');
 assert.deepStrictEqual(Object.keys(classification),gaps.map(x=>x.id),'classification must cover exactly every current analytical gap, without skipping or inventing IDs');
 assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,8);
-assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,5);
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,4);
 for(const [id,x] of Object.entries(classification)){assert(x.reason&&x.reason.length>20,`${id} requires an explicit linguistic rationale`);}
-console.log('PASS: all 13/13 current analytical gaps explicitly classified; intentional-lexical=8; review-capability=5; denominator=479/479');
+console.log('PASS: all 12/12 current analytical gaps explicitly classified; intentional-lexical=8; review-capability=4; denominator=479/479');
