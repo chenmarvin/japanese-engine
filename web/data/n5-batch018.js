@@ -1,6 +1,6 @@
 (function(root,factory){const data=factory();if(typeof module==='object'&&module.exports)module.exports=data;else root.JapaneseVocabularyBatch018=data;})(typeof globalThis!=='undefined'?globalThis:this,function(){const source='Japanese Engine N5 Batch 018; promoted from 11 accepted decisions of N5-REVIEW-011; four orthographic/script variants remain deferred.';const raw=[
-["N5C000532","一","いち","ichi","N","一；一個","one",["number"]],
-["N5C000533","一日","いちにち","ichinichi","N","一天；一整天","one day; all day",["time"]],
+["N5C000532","痛い","いたい","itai","A-i","痛的；疼痛","painful; sore",["adjective"]],
+["N5C000533","一","いち","ichi","N","一；一個","one",["number"]],
 ["N5C000536","いつ","いつ","itsu","PRON","什麼時候","when",["question"]],
 ["N5C000537","五日","いつか","itsuka","N","五日；五號","fifth day of the month; five days",["time"]],
 ["N5C000539","五つ","いつつ","itsutsu","N","五個","five things",["counter"]],
