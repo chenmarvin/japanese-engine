@@ -115,3 +115,6 @@ Added append-only HT000030 with aligned JA/zh-TW/EN labels and bilingual explana
 
 ### Step 074 — browser current-corpus wiring
 The v0.8 Master Vocabulary was 320 in tests but the page loaded only through Batch007, and `app.js` independently reconstructed the old 200-record aggregate. Wired Batch008–010, the canonical current Master Vocabulary and their Core Examples into `index.html`; the UI now consumes that aggregate, reports 320/320 example coverage and labels its current development state. A browser-context startup test runs scripts in actual page order and checks rendered 320-word count, last ID, 320 primary links, status and HT000030. Full local `npm test` passes; analytical acceptance remains 314/320 and released v0.7 remains 231/233. Prevention rule: corpus promotion must verify the browser entry point and rendered denominator, not only Node aggregation.
+
+### Step 075 — stable-ID vocabulary lookup and newest-entry detail
+The browser showed V IDs but search indexed only surface/reading/meaning. Added ID to the existing search fields and an explicit V000320 placeholder. The actual page-script VM test now searches V000320, opens its card and verifies that S000320 and its Japanese Core Example appear in Word Detail. Full local `npm test` passes; 320-word and 320-example denominators and 314/320 analytical acceptance remain unchanged.
