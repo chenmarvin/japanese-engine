@@ -12,9 +12,11 @@ assert.ok(roles('「いただきます」と言います。').includes('と:quot
 assert.ok(!roles('「いただきます」と言います。').includes('と:companion'),'quotation と is not companion と');
 assert.ok(!roles('先生、ありがとうございます。').some(x=>x.startsWith('と:')),'lexical ありがとうございます contains no particle と');
 assert.ok(!roles('この本はとても高いです。').some(x=>x.startsWith('と:')),'lexical とても contains no particle と');
+assert.ok(!roles('明日はきっと晴れます。').some(x=>x.startsWith('と:')),'lexical きっと contains no particle と');
 assert.ok(!engine.detectStructuralPatterns('この本は高いです。でも、好きです。').some(x=>x.id==='SP000005'));
 assert.ok(!engine.detectStructuralPatterns('「いただきます」と言います。').some(x=>x.id==='SP000006'));
 assert.ok(!engine.detectStructuralPatterns('先生、ありがとうございます。').some(x=>x.id==='SP000006'));
+assert.ok(!engine.detectStructuralPatterns('明日はきっと晴れます。').some(x=>x.id==='SP000006'));
 assert.ok(!engine.detectStructuralPatterns('食べた後で勉強します。').some(x=>x.id==='SP000005'));
 assert.ok(!engine.detectStructuralPatterns('食べた後で「ごちそうさまでした」と言います。').some(x=>x.id==='SP000005'));
 assert.ok(engine.detectStructuralPatterns('駅で水を買います。').some(x=>x.id==='SP000005'));
