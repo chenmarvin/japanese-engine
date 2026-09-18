@@ -1,0 +1,24 @@
+const assert=require('assert');
+const engine=require('../web/n5-target-engine.js');
+const baseline=require('../web/data/released-vocabulary-v08.js');
+const master=require('../web/data/master-vocabulary.js');
+const batch=require('../web/data/n5-candidates-004.js');
+
+assert.strictEqual(baseline.entries.length,320,'Candidate Batch 004 reconciliation baseline is immutable released-v0.8 320-record corpus');
+assert.strictEqual(baseline.entries[0].id,'V000001');assert.strictEqual(baseline.entries[319].id,'V000320');
+assert.strictEqual(master.entries.length,320,'v0.9 starts from exactly the released v0.8 320-record corpus before promotion');
+assert.strictEqual(batch.batchId,'N5-CAND-004');assert.strictEqual(batch.candidates.length,50);
+assert.strictEqual(batch.officialListClaim,false);assert(batch.evidence.length>=2);assert(batch.evidence.every(e=>e.official===false&&e.role==='public-study-list'));
+const ids=batch.candidates.map(x=>x.id);assert.strictEqual(new Set(ids).size,50);assert.strictEqual(ids[0],'N5C000201');assert.strictEqual(ids[49],'N5C000250');
+for(let i=0;i<ids.length;i++)assert.strictEqual(ids[i],`N5C${String(201+i).padStart(6,'0')}`);
+const keys=batch.candidates.map(x=>`${x.japanese}|${x.kana}`);assert.strictEqual(new Set(keys).size,50);
+for(const c of batch.candidates){assert(c.japanese&&c.kana&&c.pos&&c.source&&c.confidence);assert.deepStrictEqual([...c.evidenceRefs],batch.evidence.map(e=>e.id));}
+const report=engine.report(baseline.entries,batch.candidates);
+assert.strictEqual(report.candidateCount,50);assert.strictEqual(report.presentCount,15);assert.strictEqual(report.missingCount,35);
+const presentIds=report.mapped.filter(x=>x.coverage==='present').map(x=>x.id);
+assert.deepStrictEqual(presentIds,['N5C000202','N5C000204','N5C000206','N5C000216','N5C000218','N5C000219','N5C000223','N5C000228','N5C000231','N5C000232','N5C000233','N5C000234','N5C000235','N5C000248','N5C000249']);
+const byKana=new Map();for(const v of baseline.entries){if(!byKana.has(v.kana))byKana.set(v.kana,[]);byKana.get(v.kana).push(v);}
+const aliasWarnings=report.mapped.filter(x=>x.coverage==='missing'&&byKana.has(x.kana)).map(x=>({id:x.id,japanese:x.japanese,kana:x.kana,current:byKana.get(x.kana).map(v=>v.id)}));
+assert.deepStrictEqual(aliasWarnings.map(x=>x.id),['N5C000207','N5C000236'],'吹く|ふく and 着る|きる require explicit homophone review against existing canonical items');
+console.log(`PASS: N5 Candidate Batch 004 reconciled against released v0.8 corpus; candidates=50, present=${report.presentCount}, missing=${report.missingCount}, same-kana-review=${aliasWarnings.length}; baseline=${baseline.entries.length}; current Master Vocabulary=${master.entries.length}`);
+if(aliasWarnings.length)console.log('REVIEW SAME-KANA:',aliasWarnings.map(x=>`${x.id} ${x.japanese}|${x.kana} -> ${x.current.join('+')}`).join('; '));
