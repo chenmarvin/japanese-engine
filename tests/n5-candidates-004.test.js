@@ -12,7 +12,7 @@ assert.strictEqual(batch.officialListClaim,false);assert(batch.evidence.length>=
 const ids=batch.candidates.map(x=>x.id);assert.strictEqual(new Set(ids).size,50);assert.strictEqual(ids[0],'N5C000201');assert.strictEqual(ids[49],'N5C000250');
 for(let i=0;i<ids.length;i++)assert.strictEqual(ids[i],`N5C${String(201+i).padStart(6,'0')}`);
 const keys=batch.candidates.map(x=>`${x.japanese}|${x.kana}`);assert.strictEqual(new Set(keys).size,50);
-for(const c of batch.candidates){assert(c.japanese&&c.kana&&c.pos&&c.source&&c.confidence);assert.deepStrictEqual([...c.evidenceRefs],batch.evidence.map(e=>e.id));}
+for(const c of batch.candidates){assert(c.japanese&&c.kana&&c.pos&&c.source&&c.confidence);assert.deepStrictEqual([...c.evidenceRefs],['N5-SRC-003'],'candidate-level evidence must name only the source verified for each item');}
 const report=engine.report(baseline.entries,batch.candidates);
 assert.strictEqual(report.candidateCount,50);assert.strictEqual(report.presentCount,15);assert.strictEqual(report.missingCount,35);
 const presentIds=report.mapped.filter(x=>x.coverage==='present').map(x=>x.id);
