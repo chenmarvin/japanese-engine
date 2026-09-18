@@ -109,7 +109,7 @@ Six controlled grammar examples live in `web/data/grammar-examples.js` as senten
 
 ## 11. Grammar Explorer integration
 
-The v0.4 development UI exposes a Grammar Explorer with one controlled sentence per pattern. Each card displays the GP ID, Japanese expression, localized meaning, sentence and translation, sentence ID, and a link to the source verb's Word Detail. The explorer consumes the controlled registry and example dataset; it does not create new Master Vocabulary entries or replace primary Core Examples. Locale changes rerender the example translations.
+The v0.4 development UI exposes a Grammar Explorer with one controlled sentence per pattern. Each card displays the GP ID, Japanese expression, localized meaning, sentence and translation, sentence ID, and a link to the source verb's Word Detail. Generated patterns in a verb's Word Detail link back to their matching explorer cards. The explorer consumes the controlled registry and example dataset; it does not create new Master Vocabulary entries or replace primary Core Examples. Locale changes rerender the example translations.
 
 ## 12. Architecture boundary
 

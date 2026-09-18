@@ -12,14 +12,20 @@ const entries=[require('../web/data/vocabulary.js'),...['n5-adjectives','n5-lexi
 const elements=new Map();
 function element(id){if(!elements.has(id))elements.set(id,{value:id==='#jlpt'||id==='#pos'?'all':'',hidden:false,innerHTML:'',textContent:'',dataset:{},addEventListener(){},getBoundingClientRect(){return {top:0}}});return elements.get(id)}
 const tabs=['vocab','grammar','status'].map(view=>({dataset:{view},classList:{add(){},remove(){}}}));
-let sourceButtons=[];
+let sourceButtons=[],patternButtons=[],focusedPattern=null;
 const document={documentElement:{lang:'zh-Hant'},querySelector:selector=>element(selector),querySelectorAll:selector=>{
   if(selector==='.tabs button')return tabs;
   if(selector==='.grammar-source')return sourceButtons;
+  if(selector==='.grammar-link')return patternButtons;
   if(selector==='[data-i18n]')return [];
   return [];
 }};
+const originalQuery=document.querySelector;
+document.querySelector=selector=>selector.startsWith('.grammar-card[data-grammar-id=')?{
+  scrollIntoView(){focusedPattern=selector},focus(){}
+}:originalQuery(selector);
 Object.defineProperty(element('#grammarList'),'innerHTML',{get(){return this.html||''},set(html){this.html=html;sourceButtons=[...html.matchAll(/data-vocab-id="(V\d{6})"/g)].map(m=>({dataset:{vocabId:m[1]}}))}});
+Object.defineProperty(element('#detail'),'innerHTML',{get(){return this.html||''},set(html){this.html=html;patternButtons=[...html.matchAll(/class="back grammar-link" data-pattern-id="(GP\d{6})"/g)].map(m=>({dataset:{patternId:m[1]}}))}});
 const globals={document,window:{scrollY:0,scrollTo(){},scrollBy(){}},requestAnimationFrame:fn=>fn(),
   JapaneseVocabulary:entries[0],JapaneseVocabularyBatch002:entries[1],JapaneseVocabularyBatch003:entries[2],
   JapaneseVocabularyBatch004:entries[3],JapaneseVocabularyBatch005:entries[4],JapaneseVocabularyBatch006:entries[5],JapaneseVocabularyBatch007:entries[6],
@@ -37,10 +43,15 @@ assert.strictEqual(element('#grammarView').hidden,false);
 sourceButtons[0].onclick();
 assert.strictEqual(element('#detailView').hidden,false);
 assert.ok(element('#detail').innerHTML.includes('V000009'));
+assert.strictEqual(patternButtons.length,6);
+patternButtons[0].onclick();
+assert.strictEqual(element('#grammarView').hidden,false);
+assert.ok(focusedPattern.includes('GP000001'));
+sourceButtons[0].onclick();
 element('#back').onclick();
 assert.strictEqual(element('#grammarView').hidden,false);
 element('#locale').value='en';element('#locale').onchange({target:element('#locale')});
 assert.ok(element('#grammarList').innerHTML.includes('Please read the book.'));
 assert.ok(!element('#grammarList').innerHTML.includes('undefined'));
 assert.strictEqual(element('#count').textContent,'200 words');
-console.log('PASS: Grammar Explorer shows 6 bilingual examples, navigates to source verbs and preserves 200-word vocabulary count');
+console.log('PASS: Grammar Explorer shows 6 bilingual examples, supports Word Detail pattern links and preserves 200-word vocabulary count');
