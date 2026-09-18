@@ -97,3 +97,6 @@ Branch `feature/v0.9-n5-curriculum-expansion` starts from merged v0.8 main. Pack
 
 ### Current integration state (2026-09-18)
 Released v0.8.1 is tagged at merge `9f2197761526ffc6a29f91de76f38e80390fee1a`: 320 V / 320 examples, analytical acceptance 314/320 with six reviewed gaps, past destination-motion detection and HT000030. The v0.9 branch now incorporates those fixes with append-only N5-B011–N5-B015: **479 V / 479 primary Core Examples / 30 HT**. Browser startup loads all 479 records and supports vocabulary ID search. Full analytical audit covers 464/479 and lists all 15 unmatched sentences; the v0.8.1 prefix stays 314/320. Keep the 15 gaps visible and review each linguistic case before adding any new pattern. v0.9 is in development; no v0.9 tag or main merge has been made by this integration.
+
+### に target review slice (2026-09-18)
+SP000011 now includes the controlled `に止まります` stopping-point and `に泊まります` lodging-place uses; HT000031 explains both against location-stay SP000015 and destination-motion SP000004 in zh-TW/EN. The full corpus remains **479 V / 479 primary examples**; analytical acceptance is **466/479** with 13 explicit gaps. Released v0.8.1 remains 314/320 and v0.7 remains 231/233. Help totals **31** topics. These are constrained lexical additions to the existing SP, not a new generic に detector.

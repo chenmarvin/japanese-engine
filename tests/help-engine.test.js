@@ -14,6 +14,9 @@ assert(engine.getTopicsForGrammar('GP000010').some(t=>t.id==='HT000019'),'GP0000
 assert(engine.getTopicsForSentencePattern('SP000014').some(t=>t.id==='HT000020'),'SP000014 must resolve to na-adjective Help');
 assert(engine.getTopicsForSentencePattern('SP000015').some(t=>t.id==='HT000021'),'SP000015 must resolve to location-ni Help');
 assert(engine.getTopicsForSentencePattern('SP000016').some(t=>t.id==='HT000022'),'SP000016 must resolve to location-question Help');
+assert(engine.getTopicsForSentencePattern('SP000011').some(t=>t.id==='HT000031'),'SP000011 must resolve to に-target Help');
+assert(engine.search('ホテルに泊まります').some(t=>t.id==='HT000031'),'lodging example must be searchable');
+assert(engine.search('stopping point').some(t=>t.id==='HT000031'),'English stopping point must be searchable');
 assert(engine.getTopicsForSentencePattern('SP000004').some(t=>t.id==='HT000030'),'SP000004 must resolve to destination-motion Help');
 assert(engine.getTopicsForConjugation('CF006').some(t=>t.id==='HT000030'),'polite past CF006 must resolve to destination-motion Help');
 assert(engine.search('一昨日、学校へ行きました').some(t=>t.id==='HT000030'),'past-motion example must be searchable');

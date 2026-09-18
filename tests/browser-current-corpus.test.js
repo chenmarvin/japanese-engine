@@ -27,6 +27,7 @@ assert.strictEqual(node('#count').textContent,'479 個單字','rendered unfilter
 assert(node('#list').innerHTML.includes('V000479'),'last current entry must be visible');
 assert(node('#status').innerHTML.includes('479/479 (100%)'),'status must reflect current example coverage');
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000030').key,'destinationMotion','new Help must load on the same page');
+assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000031').key,'niTargetVsStay','current に-target Help must load on the same page');
 node('#search').value='V000479';node('#search').handlers.input();
 assert.strictEqual(node('#count').textContent,'1 個單字','stable ID search must locate the latest record');
 assert(node('#list').innerHTML.includes('V000479'));

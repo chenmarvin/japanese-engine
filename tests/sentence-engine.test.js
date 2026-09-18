@@ -7,6 +7,9 @@ for(const text of ['一昨日、学校へ行きました。','一昨年、日本
   assert.deepStrictEqual(engine.detectStructuralPatterns(text).map(x=>x.id),['SP000004']);
 }
 for(const text of ['山に登ります。','学校にいます。','学校へ行きませんでした。'])assert.ok(!engine.detectStructuralPatterns(text).some(x=>x.id==='SP000004'),`${text}: outside the controlled motion forms`);
+for(const text of ['バスは駅に止まります。','ホテルに泊まります。','列車は駅に止まります。']){assert.strictEqual(engine.detectPattern(text)?.id,'SP000011');assert.deepStrictEqual(engine.detectStructuralPatterns(text).map(x=>x.id),['SP000011']);}
+for(const [text,id] of [['駅へ行きます。','SP000004'],['ホテルにいます。','SP000015'],['三時に起きます。','SP000007']]){assert.strictEqual(engine.detectPattern(text)?.id,id,`${text}: precedence over に target`);assert.ok(!engine.detectStructuralPatterns(text).some(x=>x.id==='SP000011'));}
+for(const text of ['バスは駅で止まります。','車を止めます。','ホテルで寝ます。','明日は止まります。'])assert.ok(!engine.detectStructuralPatterns(text).some(x=>x.id==='SP000011'),`${text}: no に target`);
 assert.deepStrictEqual(engine.extractParticles('私は家で日本語を勉強します。'),['は','を','で']);
 assert.deepStrictEqual(engine.detectStructuralPatterns('私は家で日本語を勉強します。').map(x=>x.id),['SP000003','SP000005']);
 assert.deepStrictEqual(engine.detectStructuralPatterns('電車で学校へ行きます。').map(x=>x.id),['SP000004','SP000012']);assert.deepStrictEqual(engine.detectStructuralPatterns('箸でご飯を食べます。').map(x=>x.id),['SP000003','SP000012'],'箸で is instrument, not action-location');assert.deepStrictEqual(engine.detectStructuralPatterns('鉛筆で名前を書きます。').map(x=>x.id),['SP000003','SP000012'],'鉛筆で is instrument, not action-location');assert.deepStrictEqual(engine.detectStructuralPatterns('私はこれで結構です。').map(x=>x.id),['SP000001'],'これで結構です must not create action-location SP000005');assert.ok(!engine.detectStructuralPatterns('母と一緒です。').some(x=>x.id==='SP000006'),'copular と一緒です must not be misclassified as companion+verb');
