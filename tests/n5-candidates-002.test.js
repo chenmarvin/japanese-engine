@@ -4,7 +4,7 @@ const released=require('../web/data/released-vocabulary-v07.js');
 const master=require('../web/data/master-vocabulary.js');
 const batch=require('../web/data/n5-candidates-002.js');
 assert.strictEqual(released.entries.length,233,'Candidate Batch 002 must reconcile against released v0.7 233-record corpus');
-assert.strictEqual(master.entries.length,276,'current v0.8 development Master Vocabulary must remain 276 after promotion');
+assert.ok(master.entries.length>=276,'current Master Vocabulary must preserve the promoted V000001-V000276 prefix');assert.strictEqual(master.entries[275].id,'V000276');
 assert.strictEqual(batch.batchId,'N5-CAND-002');assert.strictEqual(batch.candidates.length,50);
 assert.strictEqual(batch.officialListClaim,false);assert(batch.evidence.length>=2);assert(batch.evidence.every(e=>e.official===false&&e.role==='public-study-list'));
 const ids=batch.candidates.map(x=>x.id);assert.strictEqual(new Set(ids).size,50);assert.strictEqual(ids[0],'N5C000101');assert.strictEqual(ids[49],'N5C000150');
