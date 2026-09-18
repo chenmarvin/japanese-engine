@@ -106,3 +106,6 @@ Audited S000280 `明日はきっと晴れます。`: the と in きっと is lex
 
 ### Step 071 — Batch010 complete gap baseline
 Full-suite execution exposed S000316 `山に登ります。` as a legitimate simple lexical/directional clause gap. It is retained explicitly rather than inventing a pattern or narrowing the denominator. Batch010 reviewed gaps are S277, S278, S280, S285, S316; expected current matched analytical coverage is 311/320: 2 released-v0.7 gaps + 2 additional Batch009 gaps + 5 Batch010 gaps = 9 total gaps, hence 320 - 9 = 311. The temporary 310 expectation was an arithmetic test-oracle error, not an engine defect.
+
+### Step 072 — SP000004 past-motion destination forms
+Extended the existing destination-motion detector to 行きました／来ました／帰りました, shared by primary and structural matching. S000277, S000278 and S000285 now resolve to SP000004. Tests cover these examples and past 来る／帰る, while preserving non-motion 山に登ります, location-stay and unsupported negative forms. Full local `npm test` passes: 320/320 audited, 314/320 covered, six explicit gaps; released v0.7 remains 231/233. No new pattern IDs or vocabulary records were introduced.
