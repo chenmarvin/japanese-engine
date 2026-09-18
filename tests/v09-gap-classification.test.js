@@ -1,5 +1,5 @@
 const assert=require('assert'),engine=require('../web/sentence-engine.js');
-const batches=[require('../web/data/core-examples-coverage.js'),require('../web/data/n5-batch004-examples.js'),require('../web/data/n5-batch005-examples.js'),require('../web/data/n5-batch006-examples.js'),require('../web/data/n5-batch007-examples.js'),require('../web/data/n5-batch008-examples.js'),require('../web/data/n5-batch009-examples.js'),require('../web/data/n5-batch010-examples.js'),require('../web/data/n5-batch011-examples.js'),require('../web/data/n5-batch012-examples.js'),require('../web/data/n5-batch013-examples.js'),require('../web/data/n5-batch014-examples.js'),require('../web/data/n5-batch015-examples.js'),require('../web/data/n5-batch016-examples.js')];
+const batches=[require('../web/data/core-examples-coverage.js'),require('../web/data/n5-batch004-examples.js'),require('../web/data/n5-batch005-examples.js'),require('../web/data/n5-batch006-examples.js'),require('../web/data/n5-batch007-examples.js'),require('../web/data/n5-batch008-examples.js'),require('../web/data/n5-batch009-examples.js'),require('../web/data/n5-batch010-examples.js'),require('../web/data/n5-batch011-examples.js'),require('../web/data/n5-batch012-examples.js'),require('../web/data/n5-batch013-examples.js'),require('../web/data/n5-batch014-examples.js'),require('../web/data/n5-batch015-examples.js'),require('../web/data/n5-batch016-examples.js'),require('../web/data/n5-batch017-examples.js')];
 const rows=batches.flatMap(b=>b.sentences).map(s=>({id:s.id,japanese:s.japanese,sp:engine.detectStructuralPatterns(s.japanese).map(x=>x.id),gp:engine.detectGrammarPatterns(s.japanese).map(x=>x.id),ep:engine.detectExpressions(s.japanese).map(x=>x.id)}));
 const gaps=rows.filter(x=>!x.sp.length&&!x.gp.length&&!x.ep.length);
 const classification=Object.freeze({
@@ -15,9 +15,9 @@ const classification=Object.freeze({
  S000467:{kind:'intentional-lexical',reason:'ゆっくり is an adverb modifying a verb without a controlled particle relation'},
  S000469:{kind:'intentional-lexical',reason:'全部 is an adverbial/quantificational modifier without a controlled particle relation'}
 });
-assert.strictEqual(rows.length,506,'classification audit must preserve the full current denominator');
+assert.strictEqual(rows.length,516,'classification audit must preserve the full current denominator');
 assert.deepStrictEqual(Object.keys(classification),gaps.map(x=>x.id),'classification must cover exactly every current analytical gap, without skipping or inventing IDs');
 assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,8);
 assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,3);
 for(const [id,x] of Object.entries(classification)){assert(x.reason&&x.reason.length>20,`${id} requires an explicit linguistic rationale`);}
-console.log('PASS: all 11/11 current analytical gaps explicitly classified; intentional-lexical=8; review-capability=3; denominator=506/506');
+console.log('PASS: all 11/11 current analytical gaps explicitly classified; intentional-lexical=8; review-capability=3; denominator=516/516');
