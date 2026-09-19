@@ -1,5 +1,5 @@
 (function(root,factory){const data=factory();if(typeof module==='object'&&module.exports)module.exports=data;else root.JapaneseExampleBatch022=data;})(typeof globalThis!=='undefined'?globalThis:this,function(){const source='Japanese Engine controlled N5 Batch 022 core examples.';const raw=[
-['コピー','この紙をコピーします。','この かみを コピーします。','影印這張紙。','I copy this paper.'],
+['コピーする','この紙をコピーする。','この かみを コピーする。','影印這張紙。','I copy this paper.'],
 ['これ','これは私の辞書です。','これは わたしの じしょです。','這是我的字典。','This is my dictionary.'],
 ['こんな','こんな本が好きです。','こんな ほんが すきです。','我喜歡這樣的書。','I like this kind of book.'],
 ['さあ','さあ、行きましょう。','さあ、いきましょう。','那麼，走吧。','Well, let us go.'],
