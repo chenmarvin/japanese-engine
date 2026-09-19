@@ -38,3 +38,53 @@ assert.strictEqual(engine.analyze(null),null);assert.strictEqual(engine.detectPa
 for(const text of ['水をください。','これをください。','コーヒーをください。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000012'),`${text} must detect GP000012`);
 for(const text of ['待ってください。','食べてください。','水を飲んでください。','水を飲みます。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000012'),`${text} must not detect GP000012`);
 console.log('PASS: Sentence Engine controlled SP/GP detection, GP000011 temporal-sequence guards, semantic particle roles, precedence and lexical-kana false-positive guards verified');
+
+// Interrogative preservation: a polite question must retain its underlying
+// destination-motion structure rather than requiring a question-specific SP.
+for(const text of [
+  'いつ日本へ行きますか。',
+  'どこへ行きますか。',
+  '学校へ行きますか。',
+  '日本に来ますか。',
+  '家に帰りますか。'
+]){
+  assert.ok(
+    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000004'),
+    `${text} must retain SP000004 under polite question-final か`
+  );
+}
+for(const text of [
+  'いつ休みますか。',
+  'どうして休みますか。',
+  '何を食べますか。'
+]){
+  assert.ok(
+    !engine.detectStructuralPatterns(text).some(x=>x.id==='SP000004'),
+    `${text} must not become SP000004 merely because it is a polite question`
+  );
+}
+
+// Interrogative preservation: a polite question must retain its underlying
+// destination-motion structure rather than requiring a question-specific SP.
+for(const text of [
+  'いつ日本へ行きますか。',
+  'どこへ行きますか。',
+  '学校へ行きますか。',
+  '日本に来ますか。',
+  '家に帰りますか。'
+]){
+  assert.ok(
+    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000004'),
+    `${text} must retain SP000004 under polite question-final か`
+  );
+}
+for(const text of [
+  'いつ休みますか。',
+  'どうして休みますか。',
+  '何を食べますか。'
+]){
+  assert.ok(
+    !engine.detectStructuralPatterns(text).some(x=>x.id==='SP000004'),
+    `${text} must not become SP000004 merely because it is a polite question`
+  );
+}
