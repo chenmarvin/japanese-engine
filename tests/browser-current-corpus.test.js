@@ -30,7 +30,7 @@ assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000030').key,'destinat
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000031').key,'niTargetVsStay','current に-target Help must load on the same page');
 node('#search').value='V000572';node('#search').handlers.input();
 assert.strictEqual(node('#count').textContent,'1 個單字','stable ID search must locate the latest record');
-assert(node('#list').innerHTML.includes('V000560'));
+assert(node('#list').innerHTML.includes('V000572'));
 const card=document.querySelectorAll('.card')[0];card.onclick();
 assert(node('#detail').innerHTML.includes('S000572'),'latest vocabulary detail must display its linked Core Example');
 assert(node('#detail').innerHTML.includes('授業は九時に始まります。'));
