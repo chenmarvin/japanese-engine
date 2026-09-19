@@ -20,18 +20,18 @@ for(const [,src,inline] of scripts){
   else vm.runInContext(inline,context,{filename:'index.html:inline'});
 }
 const vocabulary=context.JapaneseMasterVocabulary.entries,examples=context.JapaneseExampleSentences;
-assert.strictEqual(vocabulary.length,560,'page must load current Master Vocabulary');
-assert.strictEqual(examples.sentences.length,560,'page must load every current Core Example');
-assert.strictEqual(examples.links.filter(l=>l.role==='primary').length,560,'page must load one primary link per vocabulary record');
-assert.strictEqual(node('#count').textContent,'560 個單字','rendered unfiltered browser count must be 560');
-assert(node('#list').innerHTML.includes('V000560'),'last current entry must be visible');
-assert(node('#status').innerHTML.includes('560/560 (100%)'),'status must reflect current example coverage');
+assert.strictEqual(vocabulary.length,572,'page must load current Master Vocabulary');
+assert.strictEqual(examples.sentences.length,572,'page must load every current Core Example');
+assert.strictEqual(examples.links.filter(l=>l.role==='primary').length,572,'page must load one primary link per vocabulary record');
+assert.strictEqual(node('#count').textContent,'572 個單字','rendered unfiltered browser count must be 572');
+assert(node('#list').innerHTML.includes('V000572'),'last current entry must be visible');
+assert(node('#status').innerHTML.includes('572/572 (100%)'),'status must reflect current example coverage');
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000030').key,'destinationMotion','new Help must load on the same page');
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000031').key,'niTargetVsStay','current に-target Help must load on the same page');
-node('#search').value='V000560';node('#search').handlers.input();
+node('#search').value='V000572';node('#search').handlers.input();
 assert.strictEqual(node('#count').textContent,'1 個單字','stable ID search must locate the latest record');
 assert(node('#list').innerHTML.includes('V000560'));
 const card=document.querySelectorAll('.card')[0];card.onclick();
-assert(node('#detail').innerHTML.includes('S000560'),'latest vocabulary detail must display its linked Core Example');
-assert(node('#detail').innerHTML.includes('この本は面白いです。'));
-console.log('PASS: index.html browser startup renders 560 vocabulary entries, 560 linked examples, current status and HT000030');
+assert(node('#detail').innerHTML.includes('S000572'),'latest vocabulary detail must display its linked Core Example');
+assert(node('#detail').innerHTML.includes('授業は九時に始まります。'));
+console.log('PASS: index.html browser startup renders 572 vocabulary entries, 572 linked examples, current status and HT000030');
