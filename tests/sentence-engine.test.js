@@ -4,6 +4,9 @@ const cases=[['SP000003','パンを食べます。'],['SP000004','学校へ行�
 for(const [id,text] of cases)assert.strictEqual(engine.detectPattern(text)?.id,id,`${text} -> ${id}`);
 for(const text of ['一昨日、学校へ行きました。','一昨年、日本へ行きました。','先月、日本へ行きました。','東京に来ました。','家へ帰りました。']){
   assert.strictEqual(engine.detectPattern(text)?.id,'SP000004',`${text}: past motion with destination`);
+}
+assert.deepStrictEqual(engine.detectStructuralPatterns('先月、日本へ行きました。').map(x=>x.id),['SP000004','SP000018'],'unmarked temporal adverbial composes with destination motion');
+for(const text of ['一昨日、学校へ行きました。','一昨年、日本へ行きました。','東京に来ました。','家へ帰りました。']){
   assert.deepStrictEqual(engine.detectStructuralPatterns(text).map(x=>x.id),['SP000004']);
 }
 for(const text of ['山に登ります。','学校にいます。','学校へ行きませんでした。'])assert.ok(!engine.detectStructuralPatterns(text).some(x=>x.id==='SP000004'),`${text}: outside the controlled motion forms`);
@@ -86,5 +89,81 @@ for(const text of [
   assert.ok(
     !engine.detectStructuralPatterns(text).some(x=>x.id==='SP000004'),
     `${text} must not become SP000004 merely because it is a polite question`
+  );
+}
+
+// Unmarked temporal adverbials are structurally distinct from SP000007 TにV.
+// They may coexist with another clause-level structural relation.
+for(const text of [
+  '姉は来月結婚します。',
+  '午後、出かける。',
+  '去年、日本へ行きました。',
+  '毎朝、公園を散歩します。',
+  '今晩、家にいます。'
+]){
+  assert.ok(
+    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000018'),
+    `${text} must detect SP000018 unmarked temporal adverbial`
+  );
+}
+
+assert.deepStrictEqual(
+  engine.detectStructuralPatterns('去年、日本へ行きました。').map(x=>x.id),
+  ['SP000004','SP000018'],
+  'unmarked time must compose with destination motion'
+);
+
+assert.ok(
+  !engine.detectStructuralPatterns('授業は九時に始まります。').some(x=>x.id==='SP000018'),
+  'に-marked time must remain SP000007 rather than SP000018'
+);
+
+for(const text of [
+  'パンを食べます。',
+  '学校へ行きます。',
+  '日曜日は休みます。',
+  '二日休みます。'
+]){
+  assert.ok(
+    !engine.detectStructuralPatterns(text).some(x=>x.id==='SP000018'),
+    `${text} must not be classified as an unmarked temporal adverbial`
+  );
+}
+
+// Unmarked temporal adverbials are structurally distinct from SP000007 TにV.
+// They may coexist with another clause-level structural relation.
+for(const text of [
+  '姉は来月結婚します。',
+  '午後、出かける。',
+  '去年、日本へ行きました。',
+  '毎朝、公園を散歩します。',
+  '今晩、家にいます。'
+]){
+  assert.ok(
+    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000018'),
+    `${text} must detect SP000018 unmarked temporal adverbial`
+  );
+}
+
+assert.deepStrictEqual(
+  engine.detectStructuralPatterns('去年、日本へ行きました。').map(x=>x.id),
+  ['SP000004','SP000018'],
+  'unmarked time must compose with destination motion'
+);
+
+assert.ok(
+  !engine.detectStructuralPatterns('授業は九時に始まります。').some(x=>x.id==='SP000018'),
+  'に-marked time must remain SP000007 rather than SP000018'
+);
+
+for(const text of [
+  'パンを食べます。',
+  '学校へ行きます。',
+  '日曜日は休みます。',
+  '二日休みます。'
+]){
+  assert.ok(
+    !engine.detectStructuralPatterns(text).some(x=>x.id==='SP000018'),
+    `${text} must not be classified as an unmarked temporal adverbial`
   );
 }

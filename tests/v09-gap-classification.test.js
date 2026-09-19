@@ -10,7 +10,6 @@ const classification=Object.freeze({
  S000280:{kind:'intentional-lexical',reason:'きっと is lexical adverb content and its と must not be treated as a particle'},
  S000325:{kind:'review-capability',reason:'二日休む uses an unmarked duration expression requiring duration-pattern review'},
  S000335:{kind:'intentional-lexical',reason:'bare nominal predicate 風邪です has no explicit topic relation'},
- S000337:{kind:'review-capability',reason:'来月結婚する uses an unmarked temporal expression requiring temporal-adverbial review'},
  S000461:{kind:'review-capability',reason:'日曜日は休む uses は-marked temporal topic requiring temporal-topic review'},
  S000467:{kind:'intentional-lexical',reason:'ゆっくり is an adverb modifying a verb without a controlled particle relation'},
  S000469:{kind:'intentional-lexical',reason:'全部 is an adverbial/quantificational modifier without a controlled particle relation'},
@@ -20,13 +19,12 @@ const classification=Object.freeze({
  S000584:{kind:'intentional-lexical',reason:'誰かいますか is a bare existential question with an indefinite pronoun subject and no currently controlled particle relation or productive grammar construction.'},
  S000585:{kind:'intentional-lexical',reason:'だんだん寒くなります uses the lexical adverb だんだん with an adjective change-of-state expression; the adverb itself does not justify a new controlled pattern.'},
  S000590:{kind:'intentional-lexical',reason:'ちょうど九時です is a bare nominal predicate modified by the lexical adverb ちょうど; no current controlled structural relation applies.'},
- S000592:{kind:'review-capability',reason:'午後、出かける uses an unmarked temporal adverbial before a verb, parallel to the existing unmarked-time capability question represented by S000337.'},
  S000594:{kind:'review-capability',reason:'では、始めます uses sentence-initial では as a discourse transition; current controlled EP inventory does not model this standalone transition use.'},
  S000596:{kind:'review-capability',reason:'どうして休みますか is a reason interrogative clause; current controlled inventory does not model interrogative adverb どうして plus question-final か as a productive question family.'}
 });
 assert.strictEqual(rows.length,600,'classification audit must preserve the full current denominator');
 assert.deepStrictEqual(Object.keys(classification),gaps.map(x=>x.id),'classification must cover exactly every current analytical gap, without skipping or inventing IDs');
 assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,13);
-assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,7);
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,5);
 for(const [id,x] of Object.entries(classification)){assert(x.reason&&x.reason.length>20,`${id} requires an explicit linguistic rationale`);}
-console.log('PASS: all 20/20 current analytical gaps explicitly classified; intentional-lexical=13; review-capability=7; denominator=600/600');
+console.log('PASS: all 18/18 current analytical gaps explicitly classified; intentional-lexical=13; review-capability=5; denominator=600/600');
