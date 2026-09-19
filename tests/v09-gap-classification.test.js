@@ -18,11 +18,17 @@ const classification=Object.freeze({
  S000523:{kind:'intentional-lexical',reason:'ええ is a response/discourse expression preceding a bare nominal predicate; no current controlled EP covers affirmative response ええ.'},
  S000549:{kind:'review-capability',reason:'水をください is a polite request with an を-marked requested object; current controlled patterns do not yet model noun-object + ください as a request construction.'},
  S000552:{kind:'intentional-lexical',reason:'明日は曇ります is a weather-event clause with a は-marked temporal topic and no current controlled structural relation; it parallels existing simple weather-event coverage gaps rather than justifying a new pattern.'},
- S000564:{kind:'review-capability',reason:'さあ、行きましょう begins with the discourse interjection さあ and uses a volitional invitation; current controlled EP inventory does not yet model さあ as a standalone discourse marker, so capability review is required rather than inventing coverage.'}
+ S000564:{kind:'review-capability',reason:'さあ、行きましょう begins with the discourse interjection さあ and uses a volitional invitation; current controlled EP inventory does not yet model さあ as a standalone discourse marker, so capability review is required rather than inventing coverage.'},
+ S000584:{kind:'intentional-lexical',reason:'誰かいますか is a bare existential question with an indefinite pronoun subject and no currently controlled particle relation or productive grammar construction.'},
+ S000585:{kind:'intentional-lexical',reason:'だんだん寒くなります uses the lexical adverb だんだん with an adjective change-of-state expression; the adverb itself does not justify a new controlled pattern.'},
+ S000590:{kind:'intentional-lexical',reason:'ちょうど九時です is a bare nominal predicate modified by the lexical adverb ちょうど; no current controlled structural relation applies.'},
+ S000592:{kind:'review-capability',reason:'午後、出かける uses an unmarked temporal adverbial before a verb, parallel to the existing unmarked-time capability question represented by S000337.'},
+ S000594:{kind:'review-capability',reason:'では、始めます uses sentence-initial では as a discourse transition; current controlled EP inventory does not model this standalone transition use.'},
+ S000596:{kind:'review-capability',reason:'どうして休みますか is a reason interrogative clause; current controlled inventory does not model interrogative adverb どうして plus question-final か as a productive question family.'}
 });
 assert.strictEqual(rows.length,600,'classification audit must preserve the full current denominator');
 assert.deepStrictEqual(Object.keys(classification),gaps.map(x=>x.id),'classification must cover exactly every current analytical gap, without skipping or inventing IDs');
-assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,10);
-assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,6);
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,13);
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,9);
 for(const [id,x] of Object.entries(classification)){assert(x.reason&&x.reason.length>20,`${id} requires an explicit linguistic rationale`);}
-console.log('PASS: all 16/16 current analytical gaps explicitly classified; intentional-lexical=10; review-capability=6; denominator=600/600');
+console.log('PASS: all 22/22 current analytical gaps explicitly classified; intentional-lexical=13; review-capability=9; denominator=600/600');
