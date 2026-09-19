@@ -1,5 +1,5 @@
 const assert=require('assert'),engine=require('../web/sentence-engine.js');
-const batches=[require('../web/data/core-examples-coverage.js'),require('../web/data/n5-batch004-examples.js'),require('../web/data/n5-batch005-examples.js'),require('../web/data/n5-batch006-examples.js'),require('../web/data/n5-batch007-examples.js'),require('../web/data/n5-batch008-examples.js'),require('../web/data/n5-batch009-examples.js'),require('../web/data/n5-batch010-examples.js'),require('../web/data/n5-batch011-examples.js'),require('../web/data/n5-batch012-examples.js'),require('../web/data/n5-batch013-examples.js'),require('../web/data/n5-batch014-examples.js'),require('../web/data/n5-batch015-examples.js'),require('../web/data/n5-batch016-examples.js'),require('../web/data/n5-batch017-examples.js'),require('../web/data/n5-batch018-examples.js'),require('../web/data/n5-batch019-examples.js'),require('../web/data/n5-batch020-examples.js')];
+const batches=[require('../web/data/core-examples-coverage.js'),require('../web/data/n5-batch004-examples.js'),require('../web/data/n5-batch005-examples.js'),require('../web/data/n5-batch006-examples.js'),require('../web/data/n5-batch007-examples.js'),require('../web/data/n5-batch008-examples.js'),require('../web/data/n5-batch009-examples.js'),require('../web/data/n5-batch010-examples.js'),require('../web/data/n5-batch011-examples.js'),require('../web/data/n5-batch012-examples.js'),require('../web/data/n5-batch013-examples.js'),require('../web/data/n5-batch014-examples.js'),require('../web/data/n5-batch015-examples.js'),require('../web/data/n5-batch016-examples.js'),require('../web/data/n5-batch017-examples.js'),require('../web/data/n5-batch018-examples.js'),require('../web/data/n5-batch019-examples.js'),require('../web/data/n5-batch020-examples.js'),require('../web/data/n5-batch021-examples.js')];
 const rows=batches.flatMap(b=>b.sentences).map(s=>({id:s.id,japanese:s.japanese,sp:engine.detectStructuralPatterns(s.japanese).map(x=>x.id),gp:engine.detectGrammarPatterns(s.japanese).map(x=>x.id),ep:engine.detectExpressions(s.japanese).map(x=>x.id)}));
 const gaps=rows.filter(x=>!x.sp.length&&!x.gp.length&&!x.ep.length);
 const classification=Object.freeze({
@@ -15,11 +15,13 @@ const classification=Object.freeze({
  S000467:{kind:'intentional-lexical',reason:'ゆっくり is an adverb modifying a verb without a controlled particle relation'},
  S000469:{kind:'intentional-lexical',reason:'全部 is an adverbial/quantificational modifier without a controlled particle relation'},
  S000519:{kind:'review-capability',reason:'いつ日本へ行きますか is an interrogative destination-motion clause; current SP000004 recognizes declarative motion endings but not the question ending か.'},
- S000523:{kind:'intentional-lexical',reason:'ええ is a response/discourse expression preceding a bare nominal predicate; no current controlled EP covers affirmative response ええ.'}
+ S000523:{kind:'intentional-lexical',reason:'ええ is a response/discourse expression preceding a bare nominal predicate; no current controlled EP covers affirmative response ええ.'},
+ S000549:{kind:'review-capability',reason:'水をください is a polite request with an を-marked requested object; current controlled patterns do not yet model noun-object + ください as a request construction.'},
+ S000552:{kind:'intentional-lexical',reason:'明日は曇ります is a weather-event clause with a は-marked temporal topic and no current controlled structural relation; it parallels existing simple weather-event coverage gaps rather than justifying a new pattern.'}
 });
-assert.strictEqual(rows.length,545,'classification audit must preserve the full current denominator');
+assert.strictEqual(rows.length,560,'classification audit must preserve the full current denominator');
 assert.deepStrictEqual(Object.keys(classification),gaps.map(x=>x.id),'classification must cover exactly every current analytical gap, without skipping or inventing IDs');
-assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,9);
-assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,4);
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,10);
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,5);
 for(const [id,x] of Object.entries(classification)){assert(x.reason&&x.reason.length>20,`${id} requires an explicit linguistic rationale`);}
-console.log('PASS: all 13/13 current analytical gaps explicitly classified; intentional-lexical=9; review-capability=4; denominator=545/545');
+console.log('PASS: all 15/15 current analytical gaps explicitly classified; intentional-lexical=10; review-capability=5; denominator=560/560');
