@@ -16,7 +16,6 @@ const classification=Object.freeze({
  S000469:{kind:'intentional-lexical',reason:'全部 is an adverbial/quantificational modifier without a controlled particle relation'},
  S000519:{kind:'review-capability',reason:'いつ日本へ行きますか is an interrogative destination-motion clause; current SP000004 recognizes declarative motion endings but not the question ending か.'},
  S000523:{kind:'intentional-lexical',reason:'ええ is a response/discourse expression preceding a bare nominal predicate; no current controlled EP covers affirmative response ええ.'},
- S000549:{kind:'review-capability',reason:'水をください is a polite request with an を-marked requested object; current controlled patterns do not yet model noun-object + ください as a request construction.'},
  S000552:{kind:'intentional-lexical',reason:'明日は曇ります is a weather-event clause with a は-marked temporal topic and no current controlled structural relation; it parallels existing simple weather-event coverage gaps rather than justifying a new pattern.'},
  S000564:{kind:'review-capability',reason:'さあ、行きましょう begins with the discourse interjection さあ and uses a volitional invitation; current controlled EP inventory does not yet model さあ as a standalone discourse marker, so capability review is required rather than inventing coverage.'},
  S000584:{kind:'intentional-lexical',reason:'誰かいますか is a bare existential question with an indefinite pronoun subject and no currently controlled particle relation or productive grammar construction.'},
@@ -29,6 +28,6 @@ const classification=Object.freeze({
 assert.strictEqual(rows.length,600,'classification audit must preserve the full current denominator');
 assert.deepStrictEqual(Object.keys(classification),gaps.map(x=>x.id),'classification must cover exactly every current analytical gap, without skipping or inventing IDs');
 assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,13);
-assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,9);
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,8);
 for(const [id,x] of Object.entries(classification)){assert(x.reason&&x.reason.length>20,`${id} requires an explicit linguistic rationale`);}
-console.log('PASS: all 22/22 current analytical gaps explicitly classified; intentional-lexical=13; review-capability=9; denominator=600/600');
+console.log('PASS: all 21/21 current analytical gaps explicitly classified; intentional-lexical=13; review-capability=8; denominator=600/600');
