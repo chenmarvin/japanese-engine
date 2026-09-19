@@ -40,6 +40,11 @@ const quoted=engine.analyze(s('S000153','先生は「おはよう」と言いま
 assert.strictEqual(engine.analyze(null),null);assert.strictEqual(engine.detectPattern(''),null);
 for(const text of ['水をください。','これをください。','コーヒーをください。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000012'),`${text} must detect GP000012`);
 for(const text of ['待ってください。','食べてください。','水を飲んでください。','水を飲みます。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000012'),`${text} must not detect GP000012`);
+assert.deepStrictEqual(engine.detectStructuralPatterns('明日は晴れます。').map(x=>x.id),['SP000019'],'temporal topic 明日は must detect SP000019');
+assert.ok(engine.detectStructuralPatterns('明日はきっと晴れます。').some(x=>x.id==='SP000019'),'temporal topic must remain detectable with lexical adverb きっと');
+assert.ok(!engine.detectStructuralPatterns('明日はきっと晴れます。').some(x=>x.id==='SP000006'),'lexical きっと must not create companion SP000006');
+assert.ok(engine.detectStructuralPatterns('今日は暑いです。').some(x=>x.id==='SP000019'),'temporal topic must compose with an existing predicate pattern');
+assert.ok(!engine.detectStructuralPatterns('きっと晴れます。').some(x=>x.id==='SP000019'),'lexical adverb without temporal は must not trigger SP000019');
 console.log('PASS: Sentence Engine controlled SP/GP detection, GP000011 temporal-sequence guards, semantic particle roles, precedence and lexical-kana false-positive guards verified');
 
 // Interrogative preservation: a polite question must retain its underlying

@@ -5,16 +5,12 @@ const gaps=rows.filter(x=>!x.sp.length&&!x.gp.length&&!x.ep.length);
 const classification=Object.freeze({
  S000230:{kind:'intentional-lexical',reason:'directional adverbial 左へ with 曲がる is not the controlled destination-motion SP000004'},
  S000232:{kind:'intentional-lexical',reason:'temporal adverb 今 is not a に-marked time relation'},
- S000246:{kind:'intentional-lexical',reason:'weather event clause has no current controlled structural relation'},
  S000276:{kind:'intentional-lexical',reason:'copular 一緒です must not be misclassified as companion+verb SP000006'},
- S000280:{kind:'intentional-lexical',reason:'きっと is lexical adverb content and its と must not be treated as a particle'},
  S000325:{kind:'review-capability',reason:'二日休む uses an unmarked duration expression requiring duration-pattern review'},
  S000335:{kind:'intentional-lexical',reason:'bare nominal predicate 風邪です has no explicit topic relation'},
- S000461:{kind:'review-capability',reason:'日曜日は休む uses は-marked temporal topic requiring temporal-topic review'},
  S000467:{kind:'intentional-lexical',reason:'ゆっくり is an adverb modifying a verb without a controlled particle relation'},
  S000469:{kind:'intentional-lexical',reason:'全部 is an adverbial/quantificational modifier without a controlled particle relation'},
  S000523:{kind:'intentional-lexical',reason:'ええ is a response/discourse expression preceding a bare nominal predicate; no current controlled EP covers affirmative response ええ.'},
- S000552:{kind:'intentional-lexical',reason:'明日は曇ります is a weather-event clause with a は-marked temporal topic and no current controlled structural relation; it parallels existing simple weather-event coverage gaps rather than justifying a new pattern.'},
  S000564:{kind:'review-capability',reason:'さあ、行きましょう begins with the discourse interjection さあ and uses a volitional invitation; current controlled EP inventory does not yet model さあ as a standalone discourse marker, so capability review is required rather than inventing coverage.'},
  S000584:{kind:'intentional-lexical',reason:'誰かいますか is a bare existential question with an indefinite pronoun subject and no currently controlled particle relation or productive grammar construction.'},
  S000585:{kind:'intentional-lexical',reason:'だんだん寒くなります uses the lexical adverb だんだん with an adjective change-of-state expression; the adverb itself does not justify a new controlled pattern.'},
@@ -24,7 +20,7 @@ const classification=Object.freeze({
 });
 assert.strictEqual(rows.length,600,'classification audit must preserve the full current denominator');
 assert.deepStrictEqual(Object.keys(classification),gaps.map(x=>x.id),'classification must cover exactly every current analytical gap, without skipping or inventing IDs');
-assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,13);
-assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,5);
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,10);
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,4);
 for(const [id,x] of Object.entries(classification)){assert(x.reason&&x.reason.length>20,`${id} requires an explicit linguistic rationale`);}
-console.log('PASS: all 18/18 current analytical gaps explicitly classified; intentional-lexical=13; review-capability=5; denominator=600/600');
+console.log('PASS: all 14/14 current analytical gaps explicitly classified; intentional-lexical=10; review-capability=4; denominator=600/600');
