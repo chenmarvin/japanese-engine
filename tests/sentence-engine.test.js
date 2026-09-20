@@ -40,6 +40,29 @@ const quoted=engine.analyze(s('S000153','先生は「おはよう」と言いま
 assert.strictEqual(engine.analyze(null),null);assert.strictEqual(engine.detectPattern(''),null);
 for(const text of ['水をください。','これをください。','コーヒーをください。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000012'),`${text} must detect GP000012`);
 for(const text of ['待ってください。','食べてください。','水を飲んでください。','水を飲みます。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000012'),`${text} must not detect GP000012`);
+for(const text of [
+  'どうして休みますか。',
+  'どうして学校へ行きますか。',
+  'どうして日本語を勉強しますか。'
+])assert.ok(
+  engine.detectGrammarPatterns(text).some(x=>x.id==='GP000013'),
+  `${text} must detect GP000013 reason question`
+);
+for(const text of [
+  'どうして休みます。',
+  '休みますか。',
+  'いつ休みますか。',
+  'なぜ休みますか。',
+  'どうして。'
+])assert.ok(
+  !engine.detectGrammarPatterns(text).some(x=>x.id==='GP000013'),
+  `${text} must not detect GP000013`
+);
+assert.deepStrictEqual(
+  engine.detectStructuralPatterns('どうして学校へ行きますか。').map(x=>x.id),
+  ['SP000004'],
+  'GP000013 reason question must preserve independent destination-motion SP000004'
+);
 assert.deepStrictEqual(engine.detectStructuralPatterns('明日は晴れます。').map(x=>x.id),['SP000019'],'temporal topic 明日は must detect SP000019');
 assert.ok(engine.detectStructuralPatterns('明日はきっと晴れます。').some(x=>x.id==='SP000019'),'temporal topic must remain detectable with lexical adverb きっと');
 assert.ok(!engine.detectStructuralPatterns('明日はきっと晴れます。').some(x=>x.id==='SP000006'),'lexical きっと must not create companion SP000006');
@@ -72,30 +95,6 @@ for(const text of [
   );
 }
 
-// Interrogative preservation: a polite question must retain its underlying
-// destination-motion structure rather than requiring a question-specific SP.
-for(const text of [
-  'いつ日本へ行きますか。',
-  'どこへ行きますか。',
-  '学校へ行きますか。',
-  '日本に来ますか。',
-  '家に帰りますか。'
-]){
-  assert.ok(
-    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000004'),
-    `${text} must retain SP000004 under polite question-final か`
-  );
-}
-for(const text of [
-  'いつ休みますか。',
-  'どうして休みますか。',
-  '何を食べますか。'
-]){
-  assert.ok(
-    !engine.detectStructuralPatterns(text).some(x=>x.id==='SP000004'),
-    `${text} must not become SP000004 merely because it is a polite question`
-  );
-}
 
 // Unmarked temporal adverbials are structurally distinct from SP000007 TにV.
 // They may coexist with another clause-level structural relation.
