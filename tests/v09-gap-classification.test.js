@@ -19,6 +19,6 @@ const classification=Object.freeze({
 assert.strictEqual(rows.length,600,'classification audit must preserve the full current denominator');
 assert.deepStrictEqual(Object.keys(classification),gaps.map(x=>x.id),'classification must cover exactly every current analytical gap, without skipping or inventing IDs');
 assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,10);
-assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,3);
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,2);
 for(const [id,x] of Object.entries(classification)){assert(x.reason&&x.reason.length>20,`${id} requires an explicit linguistic rationale`);}
-console.log('PASS: all 13/13 current analytical gaps explicitly classified; intentional-lexical=10; review-capability=3; denominator=600/600');
+console.log('PASS: all 12/12 current analytical gaps explicitly classified; intentional-lexical=10; review-capability=2; denominator=600/600');

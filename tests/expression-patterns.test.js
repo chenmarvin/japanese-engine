@@ -1,7 +1,7 @@
 const assert=require('assert'),ep=require('../web/expression-patterns.js'),engine=require('../web/sentence-engine.js');
 assert.strictEqual(ep.patterns.length,8);
 assert.strictEqual(ep.getById('EP000008').key,'saaPrompt');
-assert.deepStrictEqual(ep.patterns.map(x=>x.id),Array.from({length:7},(_,i)=>`EP${String(i+1).padStart(6,'0')}`));
+assert.deepStrictEqual(ep.patterns.map(x=>x.id),Array.from({length:8},(_,i)=>`EP${String(i+1).padStart(6,'0')}`));
 for(const p of ep.patterns)assert.ok(p.key&&p.patternJa&&p.labelZhTW&&p.labelEn);
 const epCases=[
   ['今日は寒いです。だから、家にいます。','EP000001'],['先生、おはようございます。','EP000002'],
