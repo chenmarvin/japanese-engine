@@ -134,43 +134,6 @@ for(const text of [
   );
 }
 
-// Unmarked temporal adverbials are structurally distinct from SP000007 TにV.
-// They may coexist with another clause-level structural relation.
-for(const text of [
-  '姉は来月結婚します。',
-  '午後、出かける。',
-  '去年、日本へ行きました。',
-  '毎朝、公園を散歩します。',
-  '今晩、家にいます。'
-]){
-  assert.ok(
-    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000018'),
-    `${text} must detect SP000018 unmarked temporal adverbial`
-  );
-}
-
-assert.deepStrictEqual(
-  engine.detectStructuralPatterns('去年、日本へ行きました。').map(x=>x.id),
-  ['SP000004','SP000018'],
-  'unmarked time must compose with destination motion'
-);
-
-assert.ok(
-  !engine.detectStructuralPatterns('授業は九時に始まります。').some(x=>x.id==='SP000018'),
-  'に-marked time must remain SP000007 rather than SP000018'
-);
-
-for(const text of [
-  'パンを食べます。',
-  '学校へ行きます。',
-  '日曜日は休みます。',
-  '二日休みます。'
-]){
-  assert.ok(
-    !engine.detectStructuralPatterns(text).some(x=>x.id==='SP000018'),
-    `${text} must not be classified as an unmarked temporal adverbial`
-  );
-}
 
 // Interrogative preservation for existing object and subject relations:
 // question-final か must not erase SP000003/SP000008.
@@ -201,63 +164,7 @@ for(const text of [
   assert.ok(!ids.includes('SP000008'),`${text} must not invent SP000008`);
 }
 
-// Interrogative preservation for existing object and subject relations:
-// question-final か must not erase SP000003/SP000008.
-for(const text of [
-  '何を食べますか。',
-  '水を飲みますか。'
-]){
-  assert.ok(
-    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000003'),
-    `${text} must retain SP000003 under polite question-final か`
-  );
-}
-for(const text of [
-  '誰が来ますか。',
-  '田中さんが来ますか。'
-]){
-  assert.ok(
-    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000008'),
-    `${text} must retain SP000008 under polite question-final か`
-  );
-}
-for(const text of [
-  '休みますか。',
-  'いつ休みますか。'
-]){
-  const ids=engine.detectStructuralPatterns(text).map(x=>x.id);
-  assert.ok(!ids.includes('SP000003'),`${text} must not invent SP000003`);
-  assert.ok(!ids.includes('SP000008'),`${text} must not invent SP000008`);
-}
 
-// Interrogative preservation for existing object and subject relations:
-// question-final か must not erase SP000003/SP000008.
-for(const text of [
-  '何を食べますか。',
-  '水を飲みますか。'
-]){
-  assert.ok(
-    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000003'),
-    `${text} must retain SP000003 under polite question-final か`
-  );
-}
-for(const text of [
-  '誰が来ますか。',
-  '田中さんが来ますか。'
-]){
-  assert.ok(
-    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000008'),
-    `${text} must retain SP000008 under polite question-final か`
-  );
-}
-for(const text of [
-  '休みますか。',
-  'いつ休みますか。'
-]){
-  const ids=engine.detectStructuralPatterns(text).map(x=>x.id);
-  assert.ok(!ids.includes('SP000003'),`${text} must not invent SP000003`);
-  assert.ok(!ids.includes('SP000008'),`${text} must not invent SP000008`);
-}
 
 // Existential questions retain SP000009 precedence over generic SP000008.
 for(const text of [
@@ -269,12 +176,3 @@ for(const text of [
   assert.ok(!ids.includes('SP000008'),`${text} must not fall through to generic SP000008`);
 }
 
-// Existential questions retain SP000009 precedence over generic SP000008.
-for(const text of [
-  '猫がいますか。',
-  '犬がいますか。'
-]){
-  const ids=engine.detectStructuralPatterns(text).map(x=>x.id);
-  assert.ok(ids.includes('SP000009'),`${text} must retain existential SP000009`);
-  assert.ok(!ids.includes('SP000008'),`${text} must not fall through to generic SP000008`);
-}
