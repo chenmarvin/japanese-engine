@@ -11,7 +11,6 @@ const classification=Object.freeze({
  S000467:{kind:'intentional-lexical',reason:'ゆっくり is an adverb modifying a verb without a controlled particle relation'},
  S000469:{kind:'intentional-lexical',reason:'全部 is an adverbial/quantificational modifier without a controlled particle relation'},
  S000523:{kind:'intentional-lexical',reason:'ええ is a response/discourse expression preceding a bare nominal predicate; no current controlled EP covers affirmative response ええ.'},
- S000564:{kind:'review-capability',reason:'さあ、行きましょう begins with the discourse interjection さあ and uses a volitional invitation; current controlled EP inventory does not yet model さあ as a standalone discourse marker, so capability review is required rather than inventing coverage.'},
  S000584:{kind:'intentional-lexical',reason:'誰かいますか is a bare existential question with an indefinite pronoun subject and no currently controlled particle relation or productive grammar construction.'},
  S000585:{kind:'intentional-lexical',reason:'だんだん寒くなります uses the lexical adverb だんだん with an adjective change-of-state expression; the adverb itself does not justify a new controlled pattern.'},
  S000590:{kind:'intentional-lexical',reason:'ちょうど九時です is a bare nominal predicate modified by the lexical adverb ちょうど; no current controlled structural relation applies.'},

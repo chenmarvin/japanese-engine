@@ -10,7 +10,8 @@
     ['EP000004','greetingEvening','こんばんは','晚間問候','Good evening greeting'],
     ['EP000005','excuseMe','すみません','致歉／引起注意','Excuse me'],
     ['EP000006','apology','ごめんなさい','道歉','Apology'],
-    ['EP000007','seeYouTomorrow','また明日','明天見','See you tomorrow']
+    ['EP000007','seeYouTomorrow','また明日','明天見','See you tomorrow'],
+    ['EP000008','saaPrompt','さあ','提示／促請的感嘆表現','Prompting discourse interjection']
   ].map(([id,key,patternJa,labelZhTW,labelEn])=>Object.freeze({id,key,jlpt:'N5',patternJa,labelZhTW,labelEn}));
   const byId=Object.freeze(Object.fromEntries(patterns.map(p=>[p.id,p])));
   function detect(japanese){
@@ -24,6 +25,7 @@
     add('EP000005',/(?:^|[、。！？!?])すみません(?:[。！？!?]|$)/);
     add('EP000006',/(?:^|[、。！？!?])ごめんなさい(?:[。！？!?]|$)/);
     add('EP000007',/(?:^|[、。！？!?])また明日(?:[。！？!?]|$)/);
+    add('EP000008',/(?:^|[、。！？!?])さあ(?:[、。！？!?]|$)/);
     return Object.freeze(ids);
   }
   return Object.freeze({patterns:Object.freeze(patterns),getById:id=>byId[id]||null,detect});
