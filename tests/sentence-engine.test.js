@@ -171,3 +171,110 @@ for(const text of [
     `${text} must not be classified as an unmarked temporal adverbial`
   );
 }
+
+// Interrogative preservation for existing object and subject relations:
+// question-final か must not erase SP000003/SP000008.
+for(const text of [
+  '何を食べますか。',
+  '水を飲みますか。'
+]){
+  assert.ok(
+    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000003'),
+    `${text} must retain SP000003 under polite question-final か`
+  );
+}
+for(const text of [
+  '誰が来ますか。',
+  '田中さんが来ますか。'
+]){
+  assert.ok(
+    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000008'),
+    `${text} must retain SP000008 under polite question-final か`
+  );
+}
+for(const text of [
+  '休みますか。',
+  'いつ休みますか。'
+]){
+  const ids=engine.detectStructuralPatterns(text).map(x=>x.id);
+  assert.ok(!ids.includes('SP000003'),`${text} must not invent SP000003`);
+  assert.ok(!ids.includes('SP000008'),`${text} must not invent SP000008`);
+}
+
+// Interrogative preservation for existing object and subject relations:
+// question-final か must not erase SP000003/SP000008.
+for(const text of [
+  '何を食べますか。',
+  '水を飲みますか。'
+]){
+  assert.ok(
+    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000003'),
+    `${text} must retain SP000003 under polite question-final か`
+  );
+}
+for(const text of [
+  '誰が来ますか。',
+  '田中さんが来ますか。'
+]){
+  assert.ok(
+    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000008'),
+    `${text} must retain SP000008 under polite question-final か`
+  );
+}
+for(const text of [
+  '休みますか。',
+  'いつ休みますか。'
+]){
+  const ids=engine.detectStructuralPatterns(text).map(x=>x.id);
+  assert.ok(!ids.includes('SP000003'),`${text} must not invent SP000003`);
+  assert.ok(!ids.includes('SP000008'),`${text} must not invent SP000008`);
+}
+
+// Interrogative preservation for existing object and subject relations:
+// question-final か must not erase SP000003/SP000008.
+for(const text of [
+  '何を食べますか。',
+  '水を飲みますか。'
+]){
+  assert.ok(
+    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000003'),
+    `${text} must retain SP000003 under polite question-final か`
+  );
+}
+for(const text of [
+  '誰が来ますか。',
+  '田中さんが来ますか。'
+]){
+  assert.ok(
+    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000008'),
+    `${text} must retain SP000008 under polite question-final か`
+  );
+}
+for(const text of [
+  '休みますか。',
+  'いつ休みますか。'
+]){
+  const ids=engine.detectStructuralPatterns(text).map(x=>x.id);
+  assert.ok(!ids.includes('SP000003'),`${text} must not invent SP000003`);
+  assert.ok(!ids.includes('SP000008'),`${text} must not invent SP000008`);
+}
+
+// Existential questions retain SP000009 precedence over generic SP000008.
+for(const text of [
+  '猫がいますか。',
+  '犬がいますか。'
+]){
+  const ids=engine.detectStructuralPatterns(text).map(x=>x.id);
+  assert.ok(ids.includes('SP000009'),`${text} must retain existential SP000009`);
+  assert.ok(!ids.includes('SP000008'),`${text} must not fall through to generic SP000008`);
+}
+
+// Existential questions retain SP000009 precedence over generic SP000008.
+for(const text of [
+  '猫がいますか。',
+  '犬がいますか。'
+]){
+  const ids=engine.detectStructuralPatterns(text).map(x=>x.id);
+  assert.ok(ids.includes('SP000009'),`${text} must retain existential SP000009`);
+  assert.ok(!ids.includes('SP000008'),`${text} must not fall through to generic SP000008`);
+}
