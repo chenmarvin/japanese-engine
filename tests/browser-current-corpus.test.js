@@ -49,4 +49,14 @@ assert(node('#detail').innerHTML.includes('SP000004'),'multi-layer example must 
 assert(node('#detail').innerHTML.includes('SP000012'),'multi-layer example must expose means/instrument structure');
 assert(node('#detail').innerHTML.includes('HT000030'),'destination structure must retain Help traceability');
 assert(!node('#detail').innerHTML.includes('data-help-id="undefined"'),'compositional analysis must not invent Help references');
-console.log('PASS: v0.11 browser integrates 600 vocabulary/core examples with controlled SP/GP analysis and Help traceability');
+node('#search').value='V000055';node('#search').handlers.input();
+const iAdjCard=document.querySelectorAll('.card')[0];iAdjCard.onclick();
+assert(node('#detail').innerHTML.includes('data-adjective-form="plainPresentNegative"'),'A-i detail must expose controlled adjective transformations');
+assert(node('#detail').innerHTML.includes('高くない'),'A-i detail must generate the negative form');
+assert(node('#detail').innerHTML.includes('普通形・現在否定'),'A-i detail must show a learner-facing localized form label');
+assert(node('#detail').innerHTML.includes('高かった'),'A-i detail must generate the past form');
+node('#search').value='V000066';node('#search').handlers.input();
+const naAdjCard=document.querySelectorAll('.card')[0];naAdjCard.onclick();
+assert(node('#detail').innerHTML.includes('静かな'),'A-na detail must generate the attributive form');
+assert(node('#detail').innerHTML.includes('静かに'),'A-na detail must generate the adverbial form');
+console.log('PASS: v0.12 browser integrates 600 vocabulary/core examples, controlled sentence analysis, Help traceability, and adjective transformations');
