@@ -1,0 +1,18 @@
+const assert=require('assert'),engine=require('../web/noun-copula-engine.js');
+const entry=(baseForm,pos='N')=>({baseForm,pos});
+const forms=engine.generate(entry('学生'));
+assert.strictEqual(forms.length,8);
+const get=k=>forms.find(x=>x.key===k).surface;
+assert.strictEqual(get('plainPresentAffirmative'),'学生だ');
+assert.strictEqual(get('politePresentAffirmative'),'学生です');
+assert.strictEqual(get('plainPresentNegative'),'学生ではない');
+assert.strictEqual(get('politePresentNegative'),'学生ではありません');
+assert.strictEqual(get('plainPastAffirmative'),'学生だった');
+assert.strictEqual(get('politePastAffirmative'),'学生でした');
+assert.strictEqual(get('plainPastNegative'),'学生ではなかった');
+assert.strictEqual(get('politePastNegative'),'学生ではありませんでした');
+assert(forms.every(x=>x.baseForm==='学生'&&x.pos==='N'));
+assert.strictEqual(new Set(forms.map(x=>x.key)).size,8);
+assert.throws(()=>engine.generate(entry('高い','A-i')),/supports N only/);
+assert.throws(()=>engine.generate({pos:'N'}),/requires baseForm/);
+console.log('PASS: noun/copula engine 8-form foundation');
