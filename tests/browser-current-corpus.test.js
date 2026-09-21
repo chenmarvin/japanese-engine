@@ -53,6 +53,7 @@ node('#search').value='V000055';node('#search').handlers.input();
 const iAdjCard=document.querySelectorAll('.card')[0];iAdjCard.onclick();
 assert(node('#detail').innerHTML.includes('data-adjective-form="plainPresentNegative"'),'A-i detail must expose controlled adjective transformations');
 assert(node('#detail').innerHTML.includes('高くない'),'A-i detail must generate the negative form');
+assert(node('#detail').innerHTML.includes('普通形・現在否定'),'A-i detail must show a learner-facing localized form label');
 assert(node('#detail').innerHTML.includes('高かった'),'A-i detail must generate the past form');
 node('#search').value='V000066';node('#search').handlers.input();
 const naAdjCard=document.querySelectorAll('.card')[0];naAdjCard.onclick();
