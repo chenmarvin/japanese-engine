@@ -1,0 +1,21 @@
+const assert=require('assert');
+const engine=require('../web/adjective-engine.js');
+function entry(baseForm,pos){return{baseForm,pos};}
+const ii=engine.generate(entry('高い','A-i'));
+assert.strictEqual(ii.length,9);
+assert.strictEqual(ii.find(x=>x.key==='plainPresentNegative').surface,'高くない');
+assert.strictEqual(ii.find(x=>x.key==='politePresentNegative').surface,'高くないです');
+assert.strictEqual(ii.find(x=>x.key==='plainPastAffirmative').surface,'高かった');
+assert.strictEqual(ii.find(x=>x.key==='politePastNegative').surface,'高くなかったです');
+assert.strictEqual(ii.find(x=>x.key==='adverbial').surface,'高く');
+const na=engine.generate(entry('静か','A-na'));
+assert.strictEqual(na.length,10);
+assert.strictEqual(na.find(x=>x.key==='politePresentAffirmative').surface,'静かです');
+assert.strictEqual(na.find(x=>x.key==='plainPresentNegative').surface,'静かではない');
+assert.strictEqual(na.find(x=>x.key==='politePastAffirmative').surface,'静かでした');
+assert.strictEqual(na.find(x=>x.key==='politePastNegative').surface,'静かではありませんでした');
+assert.strictEqual(na.find(x=>x.key==='attributive').surface,'静かな');
+assert.strictEqual(na.find(x=>x.key==='adverbial').surface,'静かに');
+assert.throws(()=>engine.generate(entry('食べる','V2')),/A-i and A-na only/);
+assert.throws(()=>engine.generate(entry('きれい','A-i')),/must end in い/);
+console.log('PASS: controlled A-i/A-na adjective transformations and unsupported-input guards verified');
