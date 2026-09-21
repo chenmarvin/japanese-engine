@@ -4,7 +4,7 @@
 **Repository:** `chenmarvin/japanese-engine`  
 **Current development branch:** `feature/v0.9-n5-curriculum-expansion`  
 **Current package:** `0.9.0-dev`  
-**Last synchronized:** 2026-09-18
+**Last synchronized:** 2026-09-19
 
 > Git commits/tags and verified tests are stronger evidence than stale prose. Read recent `docs/development/implementation-log.md` as well.
 
@@ -94,3 +94,22 @@ Work on `feature/v0.8-n5-curriculum-expansion` for v0.8 development. Do not sile
 
 ## Current v0.9 development
 Branch `feature/v0.9-n5-curriculum-expansion` starts from merged v0.8 main. Package is `0.9.0-dev`. Preserve V000001–V000320 and S000001–S000320 unchanged. Continue the controlled candidate → reconciliation → explicit review → promotion → Core Example → full analytical-audit pipeline. The v0.8 acceptance denominator is 320/320 with 9 explicit reviewed gaps; do not narrow it or manufacture SP/GP/EP to improve percentages.
+
+### Current integration state (2026-09-18)
+Released v0.8.1 is tagged at merge `9f2197761526ffc6a29f91de76f38e80390fee1a`: 320 V / 320 examples, analytical acceptance 314/320 with six reviewed gaps, past destination-motion detection and HT000030. The v0.9 branch now incorporates those fixes with append-only N5-B011–N5-B015: **479 V / 479 primary Core Examples / 30 HT**. Browser startup loads all 479 records and supports vocabulary ID search. Full analytical audit covers 464/479 and lists all 15 unmatched sentences; the v0.8.1 prefix stays 314/320. Keep the 15 gaps visible and review each linguistic case before adding any new pattern. v0.9 is in development; no v0.9 tag or main merge has been made by this integration.
+
+### に target review slice (2026-09-18)
+SP000011 now includes the controlled `に止まります` stopping-point and `に泊まります` lodging-place uses; HT000031 explains both against location-stay SP000015 and destination-motion SP000004 in zh-TW/EN. The full corpus remains **479 V / 479 primary examples**; analytical acceptance is **466/479** with 13 explicit gaps. Released v0.8.1 remains 314/320 and v0.7 remains 231/233. Help totals **31** topics. These are constrained lexical additions to the existing SP, not a new generic に detector.
+
+### Analytical gap classification rule (2026-09-19)
+Current v0.9 audit remains 479/479 with 466 analytically matched and 13 visible gaps. All 13 are explicitly classified: 8 intentional lexical/simple-clause gaps (S000230, S000232, S000246, S000276, S000280, S000335, S000467, S000469) and 5 capability-review cases (S000316, S000325, S000337, S000358, S000461). Classification does not itself justify adding a pattern or changing coverage. Before changing an expected gap, derive the exact S ID → sentence mapping from the authoritative corpus; the prior S000469/S000470 off-by-one error showed that a new analytical layer on an already-covered sentence does not change aggregate coverage.
+
+
+### Reviewed analytical capability implementations (2026-09-19)
+User-verified full npm suite is green after two constrained existing-SP extensions. S000316 `山に登ります。` is now SP000011 as a verb-governed に endpoint; collision guards keep `山を登ります。` / `山で登ります。` outside SP000011. S000358 `兄弟は二人います。` is now SP000009 as topic-first counted existence, parallel to S000319 `子供が二人います。`; non-existence lookalikes remain guarded. Current corpus remains **479/479** and controlled analytical coverage is **468/479**, with **11 explicit gaps = 8 intentional lexical/simple-clause + 3 review-capability**. No new SP/GP/EP IDs were created. The immutable 320-example v0.8 corpus analyzed by the current engine is 315/320 because S000316 legitimately gains current SP000011 coverage; this is not a historical corpus mutation.
+
+### Batch016 verified analytical baseline (2026-09-19)
+N5-CAND-009 reconciled 27/27 exact-key-missing katakana-tail candidates against the immutable 479-record pre-Batch016 snapshot; N5-REVIEW-009 explicitly accepted all 27 with no same-kana or intra-batch collision. N5-B016 promotes them append-only as V000480–V000506 with exactly one primary Core Example S000480–S000506 each. User-verified full npm suite is green at the 506-record corpus. Batch016 analytical audit is **27/27**, so current controlled analytical coverage is **495/506 (97.83%)** with the same **11 explicit pre-Batch016 gaps**: 8 intentional lexical/simple-clause (S000230, S000232, S000246, S000276, S000280, S000335, S000467, S000469) and 3 deferred/review capability cases (S000325, S000337, S000461). Batch016 adds zero analytical gaps and no new SP/GP/EP IDs. The pre-Batch016 snapshot must remain immutable by composition from the pre-Batch015 snapshot + Batch015, never from mutable current Master Vocabulary.
+
+### Batch017 verified analytical baseline (2026-09-19)
+N5-CAND-010 cross-source reconciliation against the immutable 506-record pre-Batch017 snapshot found 33 exact-key-present and 17 exact-key-missing candidates. N5-REVIEW-010 explicitly accepted 10 distinct canonical items and deferred 7 duplicate-prone orthographic/script variants to existing canonical records. N5-B017 promotes only the 10 accepted items as V000507–V000516 with exactly one primary Core Example S000507–S000516 each; the seven variants remain unpromoted. User verified corpus invariants at **516 vocabulary / 516 Core Examples / 516 primary links**. The full analytical audit is **505/516 (97.87%)**; Batch017 is **10/10**, adds zero gaps, and preserves the same **11 explicit gaps = 8 intentional lexical/simple-clause + 3 review-capability**. No new SP/GP/EP IDs were required. Historical Batch016 remains 27/27. Frozen pre-Batch017 state is composed immutably from pre-Batch016 + Batch016, not from mutable current Master Vocabulary.

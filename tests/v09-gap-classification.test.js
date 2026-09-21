@@ -1,0 +1,23 @@
+const assert=require('assert'),engine=require('../web/sentence-engine.js');
+const batches=[require('../web/data/core-examples-coverage.js'),require('../web/data/n5-batch004-examples.js'),require('../web/data/n5-batch005-examples.js'),require('../web/data/n5-batch006-examples.js'),require('../web/data/n5-batch007-examples.js'),require('../web/data/n5-batch008-examples.js'),require('../web/data/n5-batch009-examples.js'),require('../web/data/n5-batch010-examples.js'),require('../web/data/n5-batch011-examples.js'),require('../web/data/n5-batch012-examples.js'),require('../web/data/n5-batch013-examples.js'),require('../web/data/n5-batch014-examples.js'),require('../web/data/n5-batch015-examples.js'),require('../web/data/n5-batch016-examples.js'),require('../web/data/n5-batch017-examples.js'),require('../web/data/n5-batch018-examples.js'),require('../web/data/n5-batch019-examples.js'),require('../web/data/n5-batch020-examples.js'),require('../web/data/n5-batch021-examples.js'),require('../web/data/n5-batch022-examples.js'),require('../web/data/n5-batch023-examples.js'),require('../web/data/n5-batch024-examples.js'),require('../web/data/n5-batch025-examples.js')];
+const rows=batches.flatMap(b=>b.sentences).map(s=>({id:s.id,japanese:s.japanese,sp:engine.detectStructuralPatterns(s.japanese).map(x=>x.id),gp:engine.detectGrammarPatterns(s.japanese).map(x=>x.id),ep:engine.detectExpressions(s.japanese).map(x=>x.id)}));
+const gaps=rows.filter(x=>!x.sp.length&&!x.gp.length&&!x.ep.length);
+const classification=Object.freeze({
+ S000230:{kind:'intentional-lexical',reason:'directional adverbial 左へ with 曲がる is not the controlled destination-motion SP000004'},
+ S000232:{kind:'intentional-lexical',reason:'temporal adverb 今 is not a に-marked time relation'},
+ S000276:{kind:'intentional-lexical',reason:'copular 一緒です must not be misclassified as companion+verb SP000006'},
+ S000325:{kind:'review-capability',reason:'二日休む uses an unmarked duration expression requiring duration-pattern review'},
+ S000335:{kind:'intentional-lexical',reason:'bare nominal predicate 風邪です has no explicit topic relation'},
+ S000467:{kind:'intentional-lexical',reason:'ゆっくり is an adverb modifying a verb without a controlled particle relation'},
+ S000469:{kind:'intentional-lexical',reason:'全部 is an adverbial/quantificational modifier without a controlled particle relation'},
+ S000523:{kind:'intentional-lexical',reason:'ええ is a response/discourse expression preceding a bare nominal predicate; no current controlled EP covers affirmative response ええ.'},
+ S000584:{kind:'intentional-lexical',reason:'誰かいますか is a bare existential question with an indefinite pronoun subject and no currently controlled particle relation or productive grammar construction.'},
+ S000585:{kind:'intentional-lexical',reason:'だんだん寒くなります uses the lexical adverb だんだん with an adjective change-of-state expression; the adverb itself does not justify a new controlled pattern.'},
+ S000590:{kind:'intentional-lexical',reason:'ちょうど九時です is a bare nominal predicate modified by the lexical adverb ちょうど; no current controlled structural relation applies.'},
+});
+assert.strictEqual(rows.length,600,'classification audit must preserve the full current denominator');
+assert.deepStrictEqual(Object.keys(classification),gaps.map(x=>x.id),'classification must cover exactly every current analytical gap, without skipping or inventing IDs');
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,10);
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,1);
+for(const [id,x] of Object.entries(classification)){assert(x.reason&&x.reason.length>20,`${id} requires an explicit linguistic rationale`);}
+console.log('PASS: all 11/11 current analytical gaps explicitly classified; intentional-lexical=10; review-capability=1; denominator=600/600');
