@@ -9,7 +9,7 @@
   }
   function iForms(base){
     if(!base.endsWith('い')) throw new Error('A-i baseForm must end in い');
-    const stem=base.slice(0,-1);
+    const stem=(base==='いい'||base.endsWith('いい'))?base.slice(0,-2)+'よ':base.slice(0,-1);
     return [
       {key:'plainPresentAffirmative',surface:base},
       {key:'politePresentAffirmative',surface:base+'です'},
