@@ -13,4 +13,6 @@ assert(app.includes('data-grammar-id="${g.grammarPatternId}"'),'GP cards must ex
 assert(ui.includes('getTopicsForConjugation'),'Help UI must resolve CF references');
 assert(ui.includes('getTopicsForGrammar'),'Help UI must resolve GP references');
 assert(ui.includes("tab.dataset.view==='help'"),'Help UI must coordinate tab navigation');
+assert(ui.includes("topic.dataset.helpId"),'Help UI must accept direct controlled Help links');
+assert(ui.includes("document.querySelector('#helpSearch').value=''"),'direct Help links must clear stale search filters before opening');
 console.log('PASS: Help UI view, module loading, CF/GP cross-link wiring and tab coordination verified');
