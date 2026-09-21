@@ -6,7 +6,8 @@ const adjectives=master.entries.filter(x=>x.pos==='A-i'||x.pos==='A-na');
 assert(adjectives.length>0,'controlled adjective corpus must not be empty');
 for(const v of adjectives){
   const forms=engine.generate(v);
-  assert(forms.length>0,v.id+' must generate adjective forms');
+  assert.strictEqual(forms.length,10,v.id+' must generate the controlled 10-form adjective learning set');
+  assert.deepStrictEqual([...forms.map(x=>x.key)].sort(),['adverbial','attributive','plainPastAffirmative','plainPastNegative','plainPresentAffirmative','plainPresentNegative','politePastAffirmative','politePastNegative','politePresentAffirmative','politePresentNegative'].sort(),v.id+' must expose the complete controlled adjective form-key set');
   assert.strictEqual(new Set(forms.map(x=>x.key)).size,forms.length,v.id+' form keys must be unique');
   assert(forms.every(x=>x.baseForm===v.baseForm&&x.pos===v.pos),v.id+' generated forms must retain lexical traceability');
 }
