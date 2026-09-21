@@ -19,6 +19,7 @@
       {key:'politePastAffirmative',surface:stem+'かったです'},
       {key:'plainPastNegative',surface:stem+'くなかった'},
       {key:'politePastNegative',surface:stem+'くなかったです'},
+      {key:'attributive',surface:base},
       {key:'adverbial',surface:stem+'く'}
     ];
   }
