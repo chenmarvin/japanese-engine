@@ -26,6 +26,7 @@ assert.strictEqual(examples.links.filter(l=>l.role==='primary').length,600,'page
 assert.strictEqual(node('#count').textContent,'600 個單字','rendered unfiltered browser count must be 600');
 assert(node('#list').innerHTML.includes('V000600'),'last current entry must be visible');
 assert(node('#status').innerHTML.includes('600/600 (100%)'),'status must reflect current example coverage');
+assert(node('#status').innerHTML.includes('frozen at v0.14.0'),'status must identify the immutable N5 corpus release baseline');
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000030').key,'destinationMotion','new Help must load on the same page');
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000031').key,'niTargetVsStay','current に-target Help must load on the same page');
 node('#search').value='V000600';node('#search').handlers.input();
@@ -66,4 +67,4 @@ assert(node('#detail').innerHTML.includes('学生だ'),'noun detail must generat
 assert(node('#detail').innerHTML.includes('学生ではありませんでした'),'noun detail must generate polite past negative');
 assert(node('#detail').innerHTML.includes('普通形・現在肯定'),'noun detail must reuse learner-facing localized form labels');
 assert.strictEqual(context.JapaneseMorphologyEngine.generate(vocabulary.find(v=>v.id==='V000030')).type,'noun-copula','browser must load unified morphology routing');
-console.log('PASS: v0.14 browser integrates 600 vocabulary/core examples through unified morphology routing');
+console.log('PASS: v0.15 browser preserves 600 vocabulary/core examples and reports the v0.14 immutable N5 baseline');
