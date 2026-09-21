@@ -39,6 +39,7 @@ const requestCard=document.querySelectorAll('.card')[0];requestCard.onclick();
 assert(node('#detail').innerHTML.includes('GP000012'),'Core Example must expose detected grammar analysis');
 assert(node('#detail').innerHTML.includes('Nをください'),'analysis must show the controlled grammar surface');
 assert(node('#detail').innerHTML.includes('HT000032'),'grammar analysis must expose its controlled Help reference');
+assert(node('#detail').innerHTML.includes('data-help-id="HT000032"'),'analysis Help reference must be navigable');
 node('#search').value='V000593';node('#search').handlers.input();
 const abilityCard=document.querySelectorAll('.card')[0];abilityCard.onclick();
 assert(node('#detail').innerHTML.includes('SP000010'),'Core Example must expose detected sentence structure');
