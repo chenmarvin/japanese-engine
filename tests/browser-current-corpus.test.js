@@ -65,4 +65,5 @@ assert(node('#detail').innerHTML.includes('data-noun-form="plainPresentAffirmati
 assert(node('#detail').innerHTML.includes('学生だ'),'noun detail must generate plain present affirmative');
 assert(node('#detail').innerHTML.includes('学生ではありませんでした'),'noun detail must generate polite past negative');
 assert(node('#detail').innerHTML.includes('普通形・現在肯定'),'noun detail must reuse learner-facing localized form labels');
-console.log('PASS: v0.13 browser integrates 600 vocabulary/core examples, controlled analysis, adjective transformations, and noun/copula transformations');
+assert.strictEqual(context.JapaneseMorphologyEngine.generate(vocabulary.find(v=>v.id==='V000030')).type,'noun-copula','browser must load unified morphology routing');
+console.log('PASS: v0.14 browser integrates 600 vocabulary/core examples through unified morphology routing');
