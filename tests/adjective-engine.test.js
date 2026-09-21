@@ -16,6 +16,13 @@ assert.strictEqual(na.find(x=>x.key==='politePastAffirmative').surface,'静か�
 assert.strictEqual(na.find(x=>x.key==='politePastNegative').surface,'静かではありませんでした');
 assert.strictEqual(na.find(x=>x.key==='attributive').surface,'静かな');
 assert.strictEqual(na.find(x=>x.key==='adverbial').surface,'静かに');
+const good=engine.generate(entry('いい','A-i'));
+assert.strictEqual(good.find(x=>x.key==='plainPresentNegative').surface,'よくない');
+assert.strictEqual(good.find(x=>x.key==='plainPastAffirmative').surface,'よかった');
+assert.strictEqual(good.find(x=>x.key==='adverbial').surface,'よく');
+const cool=engine.generate(entry('かっこいい','A-i'));
+assert.strictEqual(cool.find(x=>x.key==='plainPresentNegative').surface,'かっこよくない');
+assert.strictEqual(cool.find(x=>x.key==='plainPastAffirmative').surface,'かっこよかった');
 assert.throws(()=>engine.generate(entry('食べる','V2')),/A-i and A-na only/);
 assert.throws(()=>engine.generate(entry('静か','A-i')),/must end in い/);
 console.log('PASS: controlled A-i/A-na adjective transformations and unsupported-input guards verified');
