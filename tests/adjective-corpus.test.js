@@ -1,7 +1,8 @@
 const assert=require('assert');
 const engine=require('../web/adjective-engine.js');
-const batch=require('../web/data/n5-adjectives.js');
-const adjectives=batch.entries.filter(x=>x.pos==='A-i'||x.pos==='A-na');
+const master=require('../web/data/master-vocabulary.js');
+assert.strictEqual(master.entries.length,600,'adjective audit must run against the frozen 600-word N5 corpus');
+const adjectives=master.entries.filter(x=>x.pos==='A-i'||x.pos==='A-na');
 assert(adjectives.length>0,'controlled adjective corpus must not be empty');
 for(const v of adjectives){
   const forms=engine.generate(v);
@@ -17,4 +18,5 @@ assert(kirei&&kirei.pos==='A-na','きれい must remain lexically classified as 
 const kireiForms=engine.generate(kirei);
 assert.strictEqual(kireiForms.find(x=>x.key==='attributive').surface,'きれいな');
 assert.strictEqual(kireiForms.find(x=>x.key==='adverbial').surface,'きれいに');
-console.log('PASS: '+adjectives.length+' controlled adjective records generate traceable forms; A-na きれい lexical exception preserved');
+assert(adjectives.some(x=>Number(x.id.slice(1))>75),'audit must include adjectives introduced after the original adjective batch');
+console.log('PASS: '+adjectives.length+' adjectives across V000001-V000600 generate traceable forms; A-na きれい lexical exception preserved');
