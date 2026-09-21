@@ -2,7 +2,7 @@
   function normalize(japanese){return typeof japanese==='string'?japanese.trim().replace(/[。！？!?]$/,''):'';}
   function freezeEvidence(particle,role,matched){return Object.freeze({particle,role,matched});}
   function clauses(s){return s.split(/[。！？!?]+/).map(x=>x.trim()).filter(Boolean);}
-  const controlledMeans=['電車','自転車','飛行機','バス','地下鉄','自動車','箸','ナイフ','字引','鉛筆'];
+  const controlledMeans=['電車','自転車','飛行機','バス','地下鉄','自動車','箸','ナイフ','字引','鉛筆','日本語','石鹸','フォーク','カメラ','コップ','ペン','スプーン','タクシー','テープレコーダー','カップ'];
   function analyze(japanese){
     const s=normalize(japanese);if(!s)return Object.freeze([]);
     const out=[];const add=(particle,role,matched)=>{if(!out.some(x=>x.particle===particle&&x.role===role&&x.matched===matched))out.push(freezeEvidence(particle,role,matched));};
