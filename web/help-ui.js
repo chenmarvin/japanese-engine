@@ -18,14 +18,14 @@
     document.querySelector('#helpIntro').textContent=l==='en'?'Traceable explanations of conjugation, grammar, exceptions, readings, and common contrasts.':l==='bi'?'動詞變化、文法、例外、讀音與常見混淆的可追溯學習參考。 / Traceable explanations of conjugation, grammar, exceptions, readings, and common contrasts.':'從動詞變化、文法、例外、讀音與常見混淆建立可追溯的日語學習參考。';
     document.querySelector('#helpCount').textContent=`${rows.length} ${l==='en'?'topics':'topics / 主題'}`;
     document.querySelector('#helpList').innerHTML=rows.map(t=>`<button class="help-topic${t.id===selected.id?' selected':''}" data-help-id="${t.id}"><strong>${esc(title(t))}</strong><small>${t.id} · ${t.jlpt} · ${esc(t.category)}</small></button>`).join('');
-    const refs=[...(selected.cfRefs||[]),...(selected.gpRefs||[])];
+    const refs=[...(selected.cfRefs||[]),...(selected.gpRefs||[]),...(selected.spRefs||[]),...(selected.epRefs||[])];
     document.querySelector('#helpDetail').innerHTML=`<div class="chips"><span class="chip">${selected.id}</span><span class="chip">${selected.jlpt}</span><span class="chip">${esc(selected.category)}</span></div><h2>${esc(title(selected))}</h2><p class="jp help-ja">${esc(selected.titleJa)}</p><div class="help-summary">${summary(selected)}</div>${selected.examples?.length?`<h3>${l==='en'?'Examples':'例 / Examples'}</h3><ul>${selected.examples.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${refs.length?`<h3>${l==='en'?'Related Engine IDs':'相關 Engine IDs'}</h3><div class="chips">${refs.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`:''}`;
   }
   document.querySelector('#helpSearch').addEventListener('input',renderHelp);
   document.querySelector('#locale').addEventListener('change',()=>{if(!document.querySelector('#helpView').hidden)renderHelp();});
   document.addEventListener('click',e=>{
     const tab=e.target.closest('.tabs button[data-view]');if(tab){if(tab.dataset.view==='help')showHelp(selectedId);else document.querySelector('#helpView').hidden=true;return;}
-    const topic=e.target.closest('[data-help-id]');if(topic){selectedId=topic.dataset.helpId;renderHelp();return;}
+    const topic=e.target.closest('[data-help-id]');if(topic){selectedId=topic.dataset.helpId;document.querySelector('#helpSearch').value='';showHelp(selectedId);return;}
     const form=e.target.closest('[data-form-id]');if(form){const hits=engine.getTopicsForConjugation(form.dataset.formId);if(hits.length)showHelp(hits.find(t=>t.category==='conjugation')?.id||hits[0].id);return;}
     const grammar=e.target.closest('[data-grammar-id]');if(grammar){const hits=engine.getTopicsForGrammar(grammar.dataset.grammarId);if(hits.length)showHelp(hits.find(t=>t.category==='grammar')?.id||hits[0].id);}
   });
