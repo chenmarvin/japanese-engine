@@ -50,4 +50,4 @@ assert(node('#detail').innerHTML.includes('SP000004'),'multi-layer example must 
 assert(node('#detail').innerHTML.includes('SP000012'),'multi-layer example must expose means/instrument structure');
 assert(node('#detail').innerHTML.includes('HT000030'),'destination structure must retain Help traceability');
 assert(node('#detail').innerHTML.includes('HT000034'),'means/instrument structure must retain Help traceability');
-console.log('PASS: index.html browser startup renders 600 vocabulary entries, 600 linked examples, current status and HT000030');
+console.log('PASS: v0.11 browser integrates 600 vocabulary/core examples with controlled SP/GP analysis and Help traceability');
