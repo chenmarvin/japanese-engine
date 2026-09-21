@@ -193,3 +193,14 @@ for(const text of [
     `negative copula ではありません must not become SP000005: ${text}`
   );
 }
+
+
+// v0.10: indefinite existential questions belong to SP000009.
+for(const text of ['誰かいますか。','何かありますか。']){
+  assert.strictEqual(engine.detectPattern(text).id,'SP000009',`${text} must detect SP000009`);
+  assert.deepStrictEqual(engine.detectStructuralPatterns(text).map(x=>x.id),['SP000009'],`${text} must have only SP000009`);
+}
+for(const text of ['誰ですか。','何ですか。','誰か来ますか。','何か食べますか。']){
+  assert.ok(!engine.detectStructuralPatterns(text).some(x=>x.id==='SP000009'),`${text} must not become SP000009`);
+}
+console.log('PASS: v0.10 indefinite existential question discrimination verified');

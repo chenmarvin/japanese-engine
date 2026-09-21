@@ -67,3 +67,40 @@ for(const text of [
 }
 
 console.log('PASS: particle で lexical-boundary and では semantic guards verified');
+
+// v0.10: controlled で semantic-role discrimination.
+for (const sentence of [
+  '日本語で作文を書きます。',
+  '石鹸で手を洗います。',
+  'フォークで食べます。',
+  'カメラで写真を撮ります。',
+  'コップで水を飲みます。',
+  'ペンで名前を書きます。',
+  'スプーンで食べます。',
+  'タクシーで駅へ行きます。',
+  'テープレコーダーで音楽を聞きます。',
+  'カップで水を飲みます。',
+  '自転車で学校へ行きます。'
+]) {
+  assert.ok(
+    engine.detectStructuralPatterns(sentence).some(x => x.id === 'SP000012'),
+    `${sentence} should detect SP000012`
+  );
+  assert.ok(
+    !engine.detectStructuralPatterns(sentence).some(x => x.id === 'SP000005'),
+    `${sentence} should not detect SP000005`
+  );
+}
+
+for (const sentence of [
+  '学校で勉強します。',
+  '図書館で本を読みます。',
+  '駅で水を買います。'
+]) {
+  assert.ok(
+    engine.detectStructuralPatterns(sentence).some(x => x.id === 'SP000005'),
+    `${sentence} should retain SP000005`
+  );
+}
+
+console.log('PASS: v0.10 controlled で means/instrument vs action-location discrimination verified');

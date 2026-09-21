@@ -11,13 +11,12 @@ const classification=Object.freeze({
  S000467:{kind:'intentional-lexical',reason:'ゆっくり is an adverb modifying a verb without a controlled particle relation'},
  S000469:{kind:'intentional-lexical',reason:'全部 is an adverbial/quantificational modifier without a controlled particle relation'},
  S000523:{kind:'intentional-lexical',reason:'ええ is a response/discourse expression preceding a bare nominal predicate; no current controlled EP covers affirmative response ええ.'},
- S000584:{kind:'intentional-lexical',reason:'誰かいますか is a bare existential question with an indefinite pronoun subject and no currently controlled particle relation or productive grammar construction.'},
  S000585:{kind:'intentional-lexical',reason:'だんだん寒くなります uses the lexical adverb だんだん with an adjective change-of-state expression; the adverb itself does not justify a new controlled pattern.'},
  S000590:{kind:'intentional-lexical',reason:'ちょうど九時です is a bare nominal predicate modified by the lexical adverb ちょうど; no current controlled structural relation applies.'},
 });
 assert.strictEqual(rows.length,600,'classification audit must preserve the full current denominator');
 assert.deepStrictEqual(Object.keys(classification),gaps.map(x=>x.id),'classification must cover exactly every current analytical gap, without skipping or inventing IDs');
-assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,10);
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,9);
 assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,1);
 for(const [id,x] of Object.entries(classification)){assert(x.reason&&x.reason.length>20,`${id} requires an explicit linguistic rationale`);}
-console.log('PASS: all 11/11 current analytical gaps explicitly classified; intentional-lexical=10; review-capability=1; denominator=600/600');
+console.log('PASS: all 10/10 current analytical gaps explicitly classified; intentional-lexical=9; review-capability=1; denominator=600/600');
