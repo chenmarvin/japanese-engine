@@ -1,0 +1,10 @@
+const assert=require('assert'),practice=require('../web/practice-engine.js');
+const v={id:'V000001',japanese:'食べる',kana:'たべる',meanings:{'zh-TW':'吃',en:'eat'}};
+const s={id:'S000001',japanese:'パンを食べます。'};
+const l={sentenceId:'S000001',vocabularyId:'V000001',role:'primary',surfaceForm:'食べます'};
+const q=practice.createVocabularyRecall(v,s,l);
+assert.strictEqual(q.type,'vocabulary-recall');assert.strictEqual(q.vocabularyId,'V000001');assert.strictEqual(q.sentenceId,'S000001');assert.strictEqual(q.prompt,'吃');assert.strictEqual(q.answer,'食べる');assert.deepStrictEqual(q.acceptedAnswers,['食べる','たべる']);assert.strictEqual(q.example,'パンを食べます。');
+assert.strictEqual(practice.createVocabularyRecall(v,s,l,'en').prompt,'eat');
+assert.strictEqual(practice.check(q,' 食べる。 ').correct,true);assert.strictEqual(practice.check(q,'たべる').correct,true);assert.strictEqual(practice.check(q,'飲む').correct,false);assert.strictEqual(practice.check(q,'飲む').expected,'食べる');
+assert.throws(()=>practice.createVocabularyRecall(v,s,{...l,sentenceId:'S000002'}),/traceability/);
+console.log('PASS: Practice Engine vocabulary recall is deterministic, bilingual, answer-checkable, and traceable to controlled V/S records');
