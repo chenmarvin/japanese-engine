@@ -176,3 +176,20 @@ for(const text of [
   assert.ok(!ids.includes('SP000008'),`${text} must not fall through to generic SP000008`);
 }
 
+
+// SP000001 nominal-predicate polarity: negative copula remains the same structural family.
+for(const text of [
+  '学生ではありません。',
+  'いいえ、学生ではありません。',
+  '私は学生ではありません。',
+  'これは本ではありません。'
+]){
+  assert.ok(
+    engine.detectStructuralPatterns(text).some(x=>x.id==='SP000001'),
+    `negative nominal predicate must remain SP000001: ${text}`
+  );
+  assert.ok(
+    !engine.detectStructuralPatterns(text).some(x=>x.id==='SP000005'),
+    `negative copula ではありません must not become SP000005: ${text}`
+  );
+}

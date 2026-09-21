@@ -1,5 +1,5 @@
 const assert=require('assert'),sp=require('../web/sentence-patterns.js');
-assert.strictEqual(sp.patterns.length,19);
+assert.strictEqual(sp.patterns.length,20);
 const ids=new Set(),keys=new Set();
 for(const p of sp.patterns){
   assert.match(p.id,/^SP\d{6}$/);assert.ok(!ids.has(p.id),`duplicate ${p.id}`);ids.add(p.id);

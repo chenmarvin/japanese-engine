@@ -28,3 +28,42 @@ assert.ok(engine.detectStructuralPatterns('電車で学校へ行きます。').s
 assert.ok(!engine.detectStructuralPatterns('電車で学校へ行きます。').some(x=>x.id==='SP000005'));
 const a=engine.analyze({id:'S9',japanese:'友達と学校へ行きます。'});assert.ok(a.particleEvidence.some(x=>x.particle==='と'&&x.role==='companion'));
 console.log('PASS: controlled particle evidence distinguishes location-で, means/instrument-で, temporal 後で, companion/quotation-と, and lexical/discourse lookalikes');
+// Regression: lexical/morphological で must not become particle evidence.
+for(const text of [
+  '駅まで歩きます。',
+  '毎朝駅まで歩きます。',
+  '私は町に住んでいます。',
+  '私はアパートに住んでいます。',
+  '料理ができる。'
+]){
+  assert.ok(
+    !roles(text).some(x=>x.startsWith('で:')),
+    `lexical/morphological で must not become particle evidence: ${text}`
+  );
+}
+
+// Regression: non-action では must not become action-location evidence.
+for(const text of [
+  '学生ではありません。',
+  'これは本ではありません。',
+  'それでは、始めます。',
+  '日本では有名です。'
+]){
+  assert.ok(
+    !roles(text).includes('で:action-location'),
+    `non-action では must not become action-location evidence: ${text}`
+  );
+}
+
+// Contrastive は may follow a genuine location で.
+for(const text of [
+  '学校では勉強します。',
+  '図書館では本を読みます。'
+]){
+  assert.ok(
+    roles(text).includes('で:action-location'),
+    `location では + action verb must remain action-location evidence: ${text}`
+  );
+}
+
+console.log('PASS: particle で lexical-boundary and では semantic guards verified');
