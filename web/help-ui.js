@@ -25,7 +25,7 @@
   document.querySelector('#locale').addEventListener('change',()=>{if(!document.querySelector('#helpView').hidden)renderHelp();});
   document.addEventListener('click',e=>{
     const tab=e.target.closest('.tabs button[data-view]');if(tab){if(tab.dataset.view==='help')showHelp(selectedId);else document.querySelector('#helpView').hidden=true;return;}
-    const topic=e.target.closest('[data-help-id]');if(topic){selectedId=topic.dataset.helpId;renderHelp();return;}
+    const topic=e.target.closest('[data-help-id]');if(topic){selectedId=topic.dataset.helpId;document.querySelector('#helpSearch').value='';showHelp(selectedId);return;}
     const form=e.target.closest('[data-form-id]');if(form){const hits=engine.getTopicsForConjugation(form.dataset.formId);if(hits.length)showHelp(hits.find(t=>t.category==='conjugation')?.id||hits[0].id);return;}
     const grammar=e.target.closest('[data-grammar-id]');if(grammar){const hits=engine.getTopicsForGrammar(grammar.dataset.grammarId);if(hits.length)showHelp(hits.find(t=>t.category==='grammar')?.id||hits[0].id);}
   });
