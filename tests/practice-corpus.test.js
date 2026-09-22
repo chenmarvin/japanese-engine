@@ -1,4 +1,4 @@
-const assert=require('assert'),practice=require('../web/practice-engine.js'),master=require('../web/data/master-vocabulary.js');
+const assert=require('assert'),practice=require('../web/practice-engine.js'),master=require('../web/data/n4-n5-baseline.js');
 const batches=['core-examples-coverage','n5-batch004-examples','n5-batch005-examples','n5-batch006-examples','n5-batch007-examples',...Array.from({length:18},(_,i)=>'n5-batch'+String(i+8).padStart(3,'0')+'-examples')].map(x=>require('../web/data/'+x+'.js'));
 const sentences=batches.flatMap(x=>x.sentences),links=batches.flatMap(x=>x.links),byS=new Map(sentences.map(x=>[x.id,x]));
 assert.strictEqual(master.entries.length,600);assert.strictEqual(links.length,600);
