@@ -1,6 +1,6 @@
 const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm');
 const root=path.join(__dirname,'..','web','data');
-const files=['vocabulary.js','n5-adjectives.js','n5-lexical.js','n5-batch004.js','n5-batch005.js','n5-batch006.js','n5-batch007.js','n5-batch008.js','n5-batch009.js','n5-batch010.js','n5-batch011.js','n5-batch012.js','n5-batch013.js','n5-batch014.js','n5-batch015.js','n5-batch016.js','n5-batch017.js','n5-batch018.js','n5-batch019.js','n5-batch020.js','n5-batch021.js','n5-batch022.js','n5-batch023.js','n5-batch024.js','n5-batch025.js','n4-batch001.js','released-vocabulary-v07.js','master-vocabulary.js'];
+const files=['vocabulary.js','n5-adjectives.js','n5-lexical.js','n5-batch004.js','n5-batch005.js','n5-batch006.js','n5-batch007.js','n5-batch008.js','n5-batch009.js','n5-batch010.js','n5-batch011.js','n5-batch012.js','n5-batch013.js','n5-batch014.js','n5-batch015.js','n5-batch016.js','n5-batch017.js','n5-batch018.js','n5-batch019.js','n5-batch020.js','n5-batch021.js','n5-batch022.js','n5-batch023.js','n5-batch024.js','n5-batch025.js','n4-candidates-001.js','n4-n5-baseline.js','n4-review-001.js','n4-batch001.js','released-vocabulary-v07.js','master-vocabulary.js'];
 const context=vm.createContext({});context.globalThis=context;
 for(const file of files)vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file});
 assert.ok(context.JapaneseVocabularyBatch002,'n5-adjectives browser global must be available');
