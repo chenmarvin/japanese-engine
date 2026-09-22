@@ -1,4 +1,4 @@
-const assert=require('assert'),master=require('../web/data/master-vocabulary.js'),engine=require('../web/noun-copula-engine.js');
+const assert=require('assert'),master=require('../web/data/n4-n5-baseline.js'),engine=require('../web/noun-copula-engine.js');
 assert.strictEqual(master.entries.length,600,'v0.13 noun audit must use full 600-word corpus');
 const nouns=master.entries.filter(x=>x.pos==='N');
 assert(nouns.length>0,'controlled corpus must contain nouns');
