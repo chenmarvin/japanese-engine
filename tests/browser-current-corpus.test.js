@@ -12,7 +12,7 @@ const document={documentElement:{lang:''},querySelector:node,querySelectorAll(se
   });
   return[];
 },addEventListener(){}};
-const storage=new Map(),localStorage={getItem:k=>storage.has(k)?storage.get(k):null,setItem:(k,v)=>storage.set(k,v)};const context=vm.createContext({document,localStorage,window:{scrollTo(){}}});context.globalThis=context;
+const storage=new Map(),localStorage={getItem:k=>storage.has(k)?storage.get(k):null,setItem:(k,v)=>storage.set(k,v)};const context=vm.createContext({document,localStorage,Date,window:{scrollTo(){}}});context.globalThis=context;
 const scripts=[...html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g)];
 assert(scripts.length>0,'page must contain scripts');
 for(const [,src,inline] of scripts){
