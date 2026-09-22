@@ -1,6 +1,6 @@
 const assert=require('assert');
 const engine=require('../web/adjective-engine.js');
-const master=require('../web/data/master-vocabulary.js');
+const master=require('../web/data/n4-n5-baseline.js');
 assert.strictEqual(master.entries.length,600,'adjective audit must run against the frozen 600-word N5 corpus');
 const adjectives=master.entries.filter(x=>x.pos==='A-i'||x.pos==='A-na');
 assert(adjectives.length>0,'controlled adjective corpus must not be empty');
