@@ -1,0 +1,6 @@
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.JapaneseSessionHistory=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+function empty(){return Object.freeze({sessions:Object.freeze([])});}
+function record(state,summary,day){if(!summary||!summary.complete)throw new Error('completed session summary required');const sessions=state&&Array.isArray(state.sessions)?state.sessions:[];const entry=Object.freeze({sequence:sessions.length+1,day:Number.isFinite(day)?day:null,planMode:summary.planMode||null,size:summary.size,completed:summary.completed,correct:summary.correct,accuracy:summary.accuracy,completedIds:Object.freeze([...(summary.completedIds||[])])});return Object.freeze({sessions:Object.freeze([...sessions,entry])});}
+function summary(state){const sessions=state&&Array.isArray(state.sessions)?state.sessions:[],completed=sessions.length,items=sessions.reduce((n,x)=>n+x.completed,0),correct=sessions.reduce((n,x)=>n+x.correct,0);return Object.freeze({sessions:completed,items,correct,accuracy:items?correct/items:0,last:completed?sessions[completed-1]:null});}
+return Object.freeze({empty,record,summary});
+});
