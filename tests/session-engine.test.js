@@ -1,0 +1,6 @@
+const assert=require('assert'),session=require('../web/session-engine.js');
+const vocab=[{id:'V000001'},{id:'V000002'},{id:'V000003'},{id:'V000004'}],progress={attempts:[{vocabularyId:'V000001',correct:true},{vocabularyId:'V000002',correct:false},{vocabularyId:'V000003',correct:true},{vocabularyId:'V000003',correct:false}]};
+assert.deepStrictEqual(session.rank(vocab,progress).map(x=>x.id),['V000004','V000002','V000003','V000001'],'unseen then weaker material must be prioritized deterministically');
+let s=session.create(vocab,progress,3);assert.strictEqual(s.size,3);assert.deepStrictEqual(s.items.map(x=>x.mode),['vocabulary','morphology','grammar']);assert.deepStrictEqual(s.items.map(x=>x.vocabularyId),['V000004','V000002','V000003']);
+s=session.record(s,s.items[0],{correct:false});s=session.record(s,s.items[1],{correct:true});let x=session.summary(s);assert.strictEqual(x.completed,2);assert.strictEqual(x.remaining,1);assert.strictEqual(x.correct,1);assert.strictEqual(x.accuracy,.5);assert.strictEqual(x.complete,false);s=session.record(s,s.items[2],{correct:true});assert.strictEqual(session.summary(s).complete,true);
+console.log('PASS: Session Engine builds deterministic mixed review sessions prioritizing unseen/weaker vocabulary and summarizes completion');
