@@ -1,0 +1,8 @@
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.JapaneseSessionEngine=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+function score(progress,id){const a=progress&&progress.attempts?progress.attempts.filter(x=>x.vocabularyId===id):[];if(!a.length)return 0;const correct=a.filter(x=>x.correct).length;return correct/a.length;}
+function rank(vocabulary,progress){return [...vocabulary].sort((a,b)=>score(progress,a.id)-score(progress,b.id)||a.id.localeCompare(b.id));}
+function create(vocabulary,progress,size=10){if(!Array.isArray(vocabulary)||!vocabulary.length)throw new Error('vocabulary required');const n=Math.max(1,Math.min(Number(size)||10,vocabulary.length)),items=rank(vocabulary,progress).slice(0,n).map((v,i)=>Object.freeze({sequence:i+1,vocabularyId:v.id,mode:i%3===0?'vocabulary':i%3===1?'morphology':'grammar'}));return Object.freeze({size:n,items:Object.freeze(items),completed:0,correct:0});}
+function record(session,item,result){if(!session||!item||!result||typeof result.correct!=='boolean')throw new Error('session item and result required');return Object.freeze({...session,completed:session.completed+1,correct:session.correct+(result.correct?1:0)});}
+function summary(session){const completed=session?session.completed:0,correct=session?session.correct:0;return Object.freeze({size:session?session.size:0,completed,remaining:Math.max(0,(session?session.size:0)-completed),correct,accuracy:completed?correct/completed:0,complete:!!session&&completed>=session.size});}
+return Object.freeze({score,rank,create,record,summary});
+});
