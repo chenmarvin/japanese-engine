@@ -1,0 +1,8 @@
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.JapaneseMasteryEngine=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+const intervals=Object.freeze([0,1,3,7,14,30]);
+function day(n){return Math.floor(Number(n||0)/86400000);}
+function item(progress,id,now=0){const a=(progress&&Array.isArray(progress.attempts)?progress.attempts:[]).filter(x=>x.vocabularyId===id);if(!a.length)return Object.freeze({vocabularyId:id,state:'new',level:0,dueDay:day(now),attempts:0,correct:0});let level=0,streak=0;for(const x of a){if(x.correct){streak++;level=Math.min(5,level+1)}else{streak=0;level=Math.max(0,level-2)}}const last=a[a.length-1],base=Number.isFinite(last.day)?last.day:day(now),dueDay=base+intervals[level],correct=a.filter(x=>x.correct).length,state=level>=5?'mastered':level>=2?'review':'learning';return Object.freeze({vocabularyId:id,state,level,dueDay,attempts:a.length,correct,streak});}
+function due(vocabulary,progress,now=0){const d=day(now);return vocabulary.map(v=>item(progress,v.id,now)).filter(x=>x.state==='new'||x.dueDay<=d).sort((a,b)=>{const order={learning:0,review:1,new:2,mastered:3};return order[a.state]-order[b.state]||a.dueDay-b.dueDay||a.vocabularyId.localeCompare(b.vocabularyId)});}
+function summary(vocabulary,progress,now=0){const xs=vocabulary.map(v=>item(progress,v.id,now)),states={new:0,learning:0,review:0,mastered:0};xs.forEach(x=>states[x.state]++);return Object.freeze({...states,due:due(vocabulary,progress,now).length,total:xs.length});}
+return Object.freeze({intervals,item,due,summary});
+});
