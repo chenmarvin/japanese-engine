@@ -4,3 +4,5 @@
 .practice-card{max-width:620px}.practice-prompt{font-size:1.6rem;font-weight:700}.practice-card input{width:100%;border:1px solid #ccd2d9;border-radius:9px;padding:11px}.practice-actions{display:flex;gap:8px;margin-top:12px}.practice-actions button{border:1px solid #ccd2d9;border-radius:9px;background:#fff;padding:9px 12px;cursor:pointer}
 
 .practice-mode{display:flex;gap:8px;margin:0 0 12px}.practice-mode button{border:1px solid #ccd2d9;border-radius:9px;background:#fff;padding:9px 12px;cursor:pointer}
+
+.progress-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.progress-grid .panel{display:flex;flex-direction:column;gap:5px}.progress-grid strong{font-size:1.7rem}.progress-grid small{color:#68737f}.progress-detail{max-width:620px}.progress-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e4e7eb}.progress-detail button{margin-top:14px;border:1px solid #ccd2d9;border-radius:9px;background:#fff;padding:9px 12px;cursor:pointer}@media(max-width:620px){.progress-grid{grid-template-columns:1fr 1fr}}
