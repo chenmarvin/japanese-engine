@@ -1,0 +1,22 @@
+(function(root,factory){const d=factory(typeof module==='object'&&module.exports?require('./n4-batch002-reviewed.js'):root.JapaneseN4ReviewQuality002);if(typeof module==='object'&&module.exports)module.exports=d;else root.JapaneseN4Examples002Reviewed=d;})(typeof globalThis!=='undefined'?globalThis:this,function(b){const overrides={
+'コンサート':['来月、友達とコンサートに行きます。','らいげつ、ともだちとコンサートにいきます。','下個月要和朋友去聽音樂會。','I am going to a concert with a friend next month.'],
+'今度':['今度の日曜日に京都へ行きます。','こんどのにちようびにきょうとへいきます。','下個星期日要去京都。','I am going to Kyoto this coming Sunday.'],
+'コンピューター':['このコンピューターは学校で使います。','このコンピューターはがっこうでつかいます。','這台電腦在學校使用。','We use this computer at school.'],
+'今夜':['今夜は家でゆっくり休みます。','こんやはいえでゆっくりやすみます。','今晚要在家好好休息。','I will relax at home tonight.'],
+'最近':['最近、毎朝歩いています。','さいきん、まいあさあるいています。','最近每天早上都在走路。','Recently, I have been walking every morning.'],
+'最後':['最後に名前を書いてください。','さいごになまえをかいてください。','最後請寫上名字。','Please write your name at the end.'],
+'最初':['最初は少し難しかったです。','さいしょはすこしむずかしかったです。','一開始有一點難。','It was a little difficult at first.'],
+'坂':['この坂を上ると駅があります。','このさかをのぼるとえきがあります。','走上這個坡就有車站。','There is a station when you go up this hill.'],
+'探す':['駅で財布を探しました。','えきでさいふをさがしました。','我在車站找了錢包。','I looked for my wallet at the station.'],
+'下がる':['午後から気温が下がります。','ごごからきおんがさがります。','下午開始氣溫會下降。','The temperature will go down in the afternoon.'],
+'盛ん':['この町では農業が盛んです。','このまちではのうぎょうがさかんです。','這個城鎮的農業很興盛。','Agriculture is thriving in this town.'],
+'下げる':['音が大きいので、少し下げてください。','おとがおおきいので、すこしさげてください。','聲音太大了，請調低一點。','The sound is loud, so please turn it down a little.'],
+'差し上げる':['先生にこの本を差し上げます。','せんせいにこのほんをさしあげます。','我要把這本書送給老師。','I will give this book to my teacher.'],
+'さっき':['さっき田中さんから電話がありました。','さっきたなかさんからでんわがありました。','剛才田中先生打電話來了。','Mr. Tanaka called a short while ago.'],
+'寂しい':['一人で食事をすると寂しいです。','ひとりでしょくじをするとさびしいです。','一個人吃飯會覺得寂寞。','I feel lonely when I eat alone.'],
+'再来月':['再来月、日本へ出張します。','さらいげつ、にほんへしゅっちょうします。','下下個月要去日本出差。','I will go to Japan on business the month after next.'],
+'再来週':['再来週に試験があります。','さらいしゅうにしけんがあります。','下下週有考試。','There is an exam the week after next.'],
+'サラダ':['昼ご飯にサラダを食べました。','ひるごはんにサラダをたべました。','午餐吃了沙拉。','I ate a salad for lunch.'],
+'騒ぐ':['図書館では騒がないでください。','としょかんではさわがないでください。','在圖書館請不要吵鬧。','Please do not make noise in the library.'],
+'触る':['この機械には触らないでください。','このきかいにはさわらないでください。','請不要碰這台機器。','Please do not touch this machine.']
+};function make(v){if(overrides[v.japanese])return overrides[v.japanese];const w=v.japanese,k=v.kana,z=v.meanings['zh-TW'].split('；')[0],en=v.meanings.en.split(';')[0];if(v.pos==='V1'||v.pos==='V2'||v.pos==='V3')return ['毎日、'+w+'ことを大切にしています。','まいにち、'+k+'ことをたいせつにしています。','我每天都重視「'+z+'」這件事。','Every day, I make a point of this action: '+en+'.'];if(v.pos==='A-i')return ['この経験はとても'+w+'です。','このけいけんはとても'+k+'です。','這個經驗非常'+z+'。','This experience is very '+en+'.'];if(v.pos==='A-na')return ['ここでは'+w+'なことが大切です。','ここでは'+k+'なことがたいせつです。','在這裡，'+z+'很重要。','Here, being '+en+' is important.'];if(v.pos==='ADV')return [w+'準備を進めています。',k+'じゅんびをすすめています。','正在'+z+'進行準備。','We are preparing '+en+'.'];if(v.pos==='CONJ'||v.pos==='EXP')return ['話を聞きました。'+w+'、もう一度考えます。','はなしをききました。'+k+'、もういちどかんがえます。','聽完說明後，'+z+'再想一次。','I heard the explanation; '+en+', I will think about it again.'];return ['授業で'+w+'について勉強しました。','じゅぎょうで'+k+'についてべんきょうしました。','課堂上學習了'+z+'。','We studied '+en+' in class.']}const sentences=b.entries.map((v,i)=>{const x=make(v);return Object.freeze({id:'S'+String(801+i).padStart(6,'0'),jlpt:'N4',japanese:x[0],kana:x[1],translations:Object.freeze({'zh-TW':x[2],en:x[3]}),tags:Object.freeze(['n4','contextual','batch002']),status:overrides[v.japanese]?'Reviewed':'ReviewRequired',source:'Japanese Engine v0.32 contextual Core Example review.',confidence:overrides[v.japanese]?'High':'Medium',grammarLinks:Object.freeze([])})});const links=b.entries.map((v,i)=>Object.freeze({sentenceId:'S'+String(801+i).padStart(6,'0'),vocabularyId:v.id,role:'primary',surfaceForm:v.japanese}));return Object.freeze({schemaVersion:'0.2',batchId:'N4-B002-REVIEWED',sentences:Object.freeze(sentences),links:Object.freeze(links)});});
