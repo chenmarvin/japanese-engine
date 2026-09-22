@@ -13,6 +13,12 @@ function createMorphologyRecall(vocabulary,morphology,form,locale='zh-TW'){
   const formId=target.id||target.key,label=locale==='en'?(target.labelEn||target.key):(target.labelZhTW||target.key);
   return Object.freeze({type:'morphology-recall',vocabularyId:vocabulary.id,morphologyType:generated.type,formId,prompt:`${vocabulary.japanese} → ${label}`,answer:target.surface,acceptedAnswers:Object.freeze([...new Set([target.surface,target.reading].filter(Boolean))])});
 }
+function createGrammarRecall(vocabulary,grammar,patterns,patternId,locale='zh-TW'){
+  if(!vocabulary||!grammar||!patterns||!patternId)throw new Error('vocabulary, grammar, patterns, and patternId are required');
+  const pattern=patterns.getById(patternId);if(!pattern)throw new Error('unknown grammar pattern');
+  const generated=grammar.apply(vocabulary,patternId),label=locale==='en'?pattern.labelEn:pattern.labelZhTW;
+  return Object.freeze({type:'grammar-recall',vocabularyId:vocabulary.id,grammarPatternId:pattern.id,inputFormId:generated.inputFormId||null,prompt:`${vocabulary.japanese} → ${pattern.patternJa} · ${label}`,answer:generated.surface,acceptedAnswers:Object.freeze([...new Set([generated.surface,generated.reading].filter(Boolean))])});
+}
 function check(exercise,response){if(!exercise||!Array.isArray(exercise.acceptedAnswers))throw new Error('invalid exercise');const actual=normalize(response);return Object.freeze({correct:exercise.acceptedAnswers.some(x=>normalize(x)===actual),expected:exercise.answer,response:String(response??'')});}
-return Object.freeze({normalize,createVocabularyRecall,createMorphologyRecall,check});
+return Object.freeze({normalize,createVocabularyRecall,createMorphologyRecall,createGrammarRecall,check});
 });
