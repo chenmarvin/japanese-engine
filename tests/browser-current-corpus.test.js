@@ -25,6 +25,8 @@ assert(node('#practice').innerHTML.includes('V000001'),'Practice view must begin
 assert(node('#practice').innerHTML.includes('S000001'),'Practice view must expose Core Example traceability');
 node('#practiceAnswer').value='たべる';node('#practiceCheck').onclick();assert.strictEqual(node('#practiceFeedback').textContent,'答對了','Practice UI must accept kana answer');
 node('#practiceNext').onclick();assert(node('#practice').innerHTML.includes('V000002'),'Next must advance deterministically through controlled vocabulary');
+node('#practiceMorphology').onclick();assert(node('#practice').innerHTML.includes('morphology-recall'),'Practice UI must expose morphology mode');assert(node('#practice').innerHTML.includes('CF009'),'verb morphology practice should reuse controlled CF009');node('#practiceAnswer').value='食べて';node('#practiceCheck').onclick();assert.strictEqual(node('#practiceFeedback').textContent,'答對了','morphology practice must use shared answer checking');
+node('#practiceVocabulary').onclick();assert(node('#practice').innerHTML.includes('vocabulary-recall'),'learner can return to vocabulary practice');
 assert.strictEqual(vocabulary.length,600,'page must load current Master Vocabulary');
 assert.strictEqual(examples.sentences.length,600,'page must load every current Core Example');
 assert.strictEqual(examples.links.filter(l=>l.role==='primary').length,600,'page must load one primary link per vocabulary record');
@@ -72,4 +74,4 @@ assert(node('#detail').innerHTML.includes('学生だ'),'noun detail must generat
 assert(node('#detail').innerHTML.includes('学生ではありませんでした'),'noun detail must generate polite past negative');
 assert(node('#detail').innerHTML.includes('普通形・現在肯定'),'noun detail must reuse learner-facing localized form labels');
 assert.strictEqual(context.JapaneseMorphologyEngine.generate(vocabulary.find(v=>v.id==='V000030')).type,'noun-copula','browser must load unified morphology routing');
-console.log('PASS: v0.16 browser integrates traceable Practice UI while preserving 600 vocabulary/core examples and reports the v0.14 immutable N5 baseline');
+console.log('PASS: v0.17 browser integrates vocabulary and morphology Practice UI while preserving 600 vocabulary/core examples and reports the v0.14 immutable N5 baseline');
