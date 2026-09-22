@@ -12,7 +12,7 @@ const document={documentElement:{lang:''},querySelector:node,querySelectorAll(se
   });
   return[];
 },addEventListener(){}};
-const context=vm.createContext({document,window:{scrollTo(){}}});context.globalThis=context;
+const storage=new Map(),localStorage={getItem:k=>storage.has(k)?storage.get(k):null,setItem:(k,v)=>storage.set(k,v)};const context=vm.createContext({document,localStorage,window:{scrollTo(){}}});context.globalThis=context;
 const scripts=[...html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g)];
 assert(scripts.length>0,'page must contain scripts');
 for(const [,src,inline] of scripts){
@@ -20,14 +20,14 @@ for(const [,src,inline] of scripts){
   else vm.runInContext(inline,context,{filename:'index.html:inline'});
 }
 const vocabulary=context.JapaneseMasterVocabulary.entries,examples=context.JapaneseExampleSentences;
-assert(context.JapanesePracticeEngine,'page must load Practice Engine');
+assert(context.JapanesePracticeEngine,'page must load Practice Engine');assert(context.JapaneseProgressEngine,'page must load Progress Engine');assert(node('#progress').innerHTML.includes('0%'),'Progress must begin empty');
 assert(node('#practice').innerHTML.includes('V000001'),'Practice view must begin with a traceable vocabulary record');
 assert(node('#practice').innerHTML.includes('S000001'),'Practice view must expose Core Example traceability');
-node('#practiceAnswer').value='たべる';node('#practiceCheck').onclick();assert.strictEqual(node('#practiceFeedback').textContent,'答對了','Practice UI must accept kana answer');
+node('#practiceAnswer').value='たべる';node('#practiceCheck').onclick();assert.strictEqual(node('#practiceFeedback').textContent,'答對了','Practice UI must accept kana answer');assert(node('#progress').innerHTML.includes('100%'),'correct practice must update progress');assert(storage.has('japanese-engine-progress-v1'),'progress must persist separately in local storage');
 node('#practiceNext').onclick();assert(node('#practice').innerHTML.includes('V000002'),'Next must advance deterministically through controlled vocabulary');
 node('#practiceMorphology').onclick();assert(node('#practice').innerHTML.includes('morphology-recall'),'Practice UI must expose morphology mode');assert(node('#practice').innerHTML.includes('CF009'),'verb morphology practice should reuse controlled CF009');node('#practiceAnswer').value='食べて';node('#practiceCheck').onclick();assert.strictEqual(node('#practiceFeedback').textContent,'答對了','morphology practice must use shared answer checking');
 node('#practiceGrammar').onclick();assert(node('#practice').innerHTML.includes('grammar-recall'),'Practice UI must expose grammar mode');assert(node('#practice').innerHTML.includes('GP000001'),'grammar practice must expose controlled GP traceability');node('#practiceAnswer').value='食べてください';node('#practiceCheck').onclick();assert.strictEqual(node('#practiceFeedback').textContent,'答對了','grammar practice must use shared answer checking');
-node('#practiceVocabulary').onclick();assert(node('#practice').innerHTML.includes('vocabulary-recall'),'learner can return to vocabulary practice');
+node('#practiceVocabulary').onclick();assert(node('#practice').innerHTML.includes('vocabulary-recall'),'learner can return to vocabulary practice');assert(node('#progress').innerHTML.includes('3'),'three checked exercises must be recorded');node('#progressReset').onclick();assert(node('#progress').innerHTML.includes('0%'),'progress reset must clear learner history without corpus mutation');
 assert.strictEqual(vocabulary.length,600,'page must load current Master Vocabulary');
 assert.strictEqual(examples.sentences.length,600,'page must load every current Core Example');
 assert.strictEqual(examples.links.filter(l=>l.role==='primary').length,600,'page must load one primary link per vocabulary record');
@@ -75,4 +75,4 @@ assert(node('#detail').innerHTML.includes('学生だ'),'noun detail must generat
 assert(node('#detail').innerHTML.includes('学生ではありませんでした'),'noun detail must generate polite past negative');
 assert(node('#detail').innerHTML.includes('普通形・現在肯定'),'noun detail must reuse learner-facing localized form labels');
 assert.strictEqual(context.JapaneseMorphologyEngine.generate(vocabulary.find(v=>v.id==='V000030')).type,'noun-copula','browser must load unified morphology routing');
-console.log('PASS: v0.17 browser integrates vocabulary and morphology Practice UI while preserving 600 vocabulary/core examples and reports the v0.14 immutable N5 baseline');
+console.log('PASS: v0.18 browser integrates persistent traceable Progress with Practice UI while preserving 600 vocabulary/core examples and reports the v0.14 immutable N5 baseline');
