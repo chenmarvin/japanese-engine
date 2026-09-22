@@ -42,7 +42,7 @@ assert.strictEqual(node('#count').textContent,'1 個單字','stable ID search mu
 assert(node('#list').innerHTML.includes('V000800'));
 const card=document.querySelectorAll('.card')[0];card.onclick();
 assert(node('#detail').innerHTML.includes('S000800'),'latest vocabulary detail must display its linked Core Example');
-assert(node('#detail').innerHTML.includes('S000800'));
+assert(node('#detail').innerHTML.includes('S000800'));assert(node('#detail').innerHTML.includes(vocabulary[799].japanese));
 node('#search').value='V000549';node('#search').handlers.input();
 const requestCard=document.querySelectorAll('.card')[0];requestCard.onclick();
 assert(node('#detail').innerHTML.includes('GP000012'),'Core Example must expose detected grammar analysis');
