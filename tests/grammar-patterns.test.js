@@ -1,9 +1,9 @@
 const assert=require('assert');
 const grammar=require('../web/grammar-patterns.js');
-assert.strictEqual(grammar.patterns.length,13,'expected thirteen controlled grammar patterns');
-assert.deepStrictEqual(grammar.patterns.map(p=>p.id),Array.from({length:13},(_,i)=>`GP${String(i+1).padStart(6,'0')}`));
-assert.strictEqual(new Set(grammar.patterns.map(p=>p.id)).size,13,'grammar IDs must be unique');
-assert.strictEqual(new Set(grammar.patterns.map(p=>p.key)).size,13,'grammar keys must be unique');
+assert.strictEqual(grammar.patterns.length,14,'expected fourteen controlled grammar patterns');
+assert.deepStrictEqual(grammar.patterns.map(p=>p.id),Array.from({length:14},(_,i)=>`GP${String(i+1).padStart(6,'0')}`));
+assert.strictEqual(new Set(grammar.patterns.map(p=>p.id)).size,14,'grammar IDs must be unique');
+assert.strictEqual(new Set(grammar.patterns.map(p=>p.key)).size,14,'grammar keys must be unique');
 for(const p of grammar.patterns){assert.ok(p.patternJa&&p.labelZhTW&&p.labelEn&&p.jlpt&&p.category&&p.inputType&&p.attachmentRule);}
 assert.strictEqual(grammar.getById('GP000001').inputFormId,'CF009');
 assert.strictEqual(grammar.getByKey('teIru').id,'GP000002');
@@ -22,5 +22,8 @@ assert.strictEqual(grammar.getByKey('doushiteReasonQuestion').id,'GP000013');
 assert.strictEqual(grammar.getById('GP000013').category,'reason-question');
 assert.strictEqual(grammar.getById('GP000013').inputType,'clause-pattern');
 assert.strictEqual(grammar.getById('GP000013').inputFormId,null);
+assert.strictEqual(grammar.getByKey('naiDeKudasai').id,'GP000014');
+assert.strictEqual(grammar.getById('GP000014').category,'negative-request');
+assert.strictEqual(grammar.getById('GP000014').inputFormId,'CF003');
 assert.strictEqual(grammar.getById('GP999999'),null);
-console.log('PASS: 13 controlled grammar patterns GP000001-GP000013; productive/context constructions remain in GP');
+console.log('PASS: 14 controlled grammar patterns GP000001-GP000014; productive/context constructions remain in GP');
