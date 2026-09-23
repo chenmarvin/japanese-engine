@@ -1,0 +1,6 @@
+const assert=require('assert'),b=require('../web/data/n4-batch003.js'),e=require('../web/data/n4-batch003-examples-reviewed-004.js');
+assert.strictEqual(e.sentences.length,50);assert.strictEqual(e.links.length,50);
+for(let i=0;i<50;i++){const v=b.entries[120+i],s=e.sentences[i],l=e.links[i];assert.strictEqual(s.id,'S'+String(1121+i).padStart(6,'0'));assert.strictEqual(l.vocabularyId,v.id);assert.strictEqual(l.sentenceId,s.id);assert.strictEqual(l.role,'primary');assert.strictEqual(l.surfaceForm,v.japanese);assert.ok(s.japanese&&s.kana&&s.translations['zh-TW']&&s.translations.en,s.id+' must be complete');assert.strictEqual(s.status,'Reviewed');assert.strictEqual(s.confidence,'High');assert.ok(!/「.+」という言葉/.test(s.japanese),s.id+' must be contextual, not metalinguistic');}
+assert.strictEqual(e.sentences[0].id,'S001121');assert.strictEqual(e.sentences[49].id,'S001170');assert.strictEqual(e.links[0].vocabularyId,'V001121');assert.strictEqual(e.links[49].vocabularyId,'V001170');
+assert.deepStrictEqual(e.links.slice(-3).map(x=>x.surfaceForm),['葉','変','寄る']);
+console.log('PASS: v0.35 final-N4 Core Example slice 004 covers V001121-V001170 with S001121-S001170; reviewed same-kana items remain aligned at final promoted IDs');
