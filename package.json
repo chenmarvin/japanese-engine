@@ -130,6 +130,7 @@
     "test:n4-examples-003-reviewed-004": "node tests/n4-examples-003-reviewed-004.test.js",
     "test:n4-controlled-coverage-003": "node tests/n4-controlled-coverage-003.test.js",
     "test:n4-gap-classification-003": "node tests/n4-gap-classification-003.test.js",
-    "test:n4-detector-remediation-003": "node tests/n4-detector-remediation-003.test.js"
+    "test:n4-detector-remediation-003": "node tests/n4-detector-remediation-003.test.js",
+    "test:n4-conditional-boundary-review-003": "node tests/n4-conditional-boundary-review-003.test.js"
   }
 }
