@@ -18,7 +18,8 @@
     {id:'GP000012',key:'nounWoKudasai',patternJa:'Nをください',labelZhTW:'請給我～／我要～',labelEn:'please give me ~ / I would like ~',jlpt:'N5',category:'request',inputType:'noun-phrase',inputFormId:null,attachmentRule:'noun-phrase+を+ください',politeness:'polite'},
     {id:'GP000013',key:'doushiteReasonQuestion',patternJa:'どうして～か',labelZhTW:'為什麼～？',labelEn:'Why ~?',jlpt:'N5',category:'reason-question',inputType:'clause-pattern',inputFormId:null,attachmentRule:'どうして+clause+question-final か',politeness:'plain-or-polite'},
     {id:'GP000014',key:'naiDeKudasai',patternJa:'～ないでください',labelZhTW:'請不要～',labelEn:'please do not ~',jlpt:'N4',category:'negative-request',inputType:'conjugation-form',inputFormId:'CF003',attachmentRule:'negative-plain-form+でください',politeness:'polite'},
-    {id:'GP000015',key:'tsumori',patternJa:'Vる／Vない＋つもりです',labelZhTW:'打算～／打算不～',labelEn:'intend to do ~ / intend not to do ~',jlpt:'N4',category:'intention',inputType:'clause-pattern',inputFormId:null,attachmentRule:'plain-nonpast-verb+つもりです',politeness:'plain-or-polite'}
+    {id:'GP000015',key:'tsumori',patternJa:'Vる／Vない＋つもりです',labelZhTW:'打算～／打算不～',labelEn:'intend to do ~ / intend not to do ~',jlpt:'N4',category:'intention',inputType:'clause-pattern',inputFormId:null,attachmentRule:'plain-nonpast-verb+つもりです',politeness:'plain-or-polite'},
+    {id:'GP000016',key:'teMiru',patternJa:'～てみます',labelZhTW:'試著～',labelEn:'try doing ~',jlpt:'N4',category:'attempt',inputType:'te-form',inputFormId:'CF009',attachmentRule:'te-form+みる',politeness:'plain-or-polite'}
   ]);
   function getById(id){return patterns.find(p=>p.id===id)||null;}
   function getByKey(key){return patterns.find(p=>p.key===key)||null;}
