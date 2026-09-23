@@ -33,6 +33,8 @@ assert.deepStrictEqual(engine.detectGrammarPatterns('ここで待ってもいい
 assert.deepStrictEqual(engine.detectGrammarPatterns('ここで待ってはいけません。').map(x=>x.id),['GP000005']);
 for(const text of ['図書館では騒がないでください。','この機械には触らないでください。','ここに自転車を止めないでください。'])assert.deepStrictEqual(engine.detectGrammarPatterns(text).map(x=>x.id),['GP000014'],`${text} must detect GP000014 negative request`);
 for(const text of ['触らない。','触ってください。','触らないで。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000014'),`${text} must not detect GP000014`);
+for(const text of ['来年、日本へ留学するつもりです。','来年は車を買うつもりです。','明日は出かけないつもりです。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000015'),`${text} must detect GP000015 intention`);
+for(const text of ['そのつもりです。','つもりです。','来年、日本へ留学します。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000015'),`${text} must not detect GP000015`);
 for(const text of ['食べた後で勉強します。','本を読んだ後で寝ます。','学校へ行った後で勉強します。','食べた後で「ごちそうさまでした」と言います。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000011'),`${text} must detect GP000011`);
 for(const text of ['授業の後で勉強します。','後で勉強します。','公園で走ります。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000011'),`${text} must not detect GP000011`);
 const sentence=s('S900001','パンを食べます。','ぱんを たべます。');const links=[{sentenceId:'S900001',vocabularyId:'V000001',role:'primary',surfaceForm:'食べます'},{sentenceId:'SOTHER',vocabularyId:'V999999',role:'primary',surfaceForm:'x'}];const a=engine.analyze(sentence,links);
