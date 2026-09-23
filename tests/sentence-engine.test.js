@@ -40,6 +40,8 @@ for(const text of ['やってみます。','見てみます。'])assert.ok(engin
 for(const text of ['映画を見ます。','海を見ました。','やります。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000016'),`${text} must not detect GP000016`);
 for(const text of ['店員は丁寧に説明してくれました。','友達が手伝ってくれます。','母が作ってくれた。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000017'),`${text} must detect GP000017 benefactive`);
 for(const text of ['店員が説明しました。','友達が来ました。','これをくれました。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000017'),`${text} must not detect GP000017`);
+for(const text of ['このかばんはそんなに重くありません。','今日はそんなに寒くない。','その店はそんなに高くありませんでした。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000018'),`${text} must detect GP000018 negative degree`);
+for(const text of ['そんな話は初めて聞きました。','そんなに重いです。','このかばんは重くありません。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000018'),`${text} must not detect GP000018`);
 for(const text of ['食べた後で勉強します。','本を読んだ後で寝ます。','学校へ行った後で勉強します。','食べた後で「ごちそうさまでした」と言います。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000011'),`${text} must detect GP000011`);
 for(const text of ['授業の後で勉強します。','後で勉強します。','公園で走ります。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000011'),`${text} must not detect GP000011`);
 const sentence=s('S900001','パンを食べます。','ぱんを たべます。');const links=[{sentenceId:'S900001',vocabularyId:'V000001',role:'primary',surfaceForm:'食べます'},{sentenceId:'SOTHER',vocabularyId:'V999999',role:'primary',surfaceForm:'x'}];const a=engine.analyze(sentence,links);
