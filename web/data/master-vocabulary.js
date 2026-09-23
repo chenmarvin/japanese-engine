@@ -26,10 +26,11 @@
     typeof module==='object'&&module.exports?require('./n5-batch024.js'):root.JapaneseVocabularyBatch024,
     typeof module==='object'&&module.exports?require('./n5-batch025.js'):root.JapaneseVocabularyBatch025,
     typeof module==='object'&&module.exports?require('./n4-batch001.js'):root.JapaneseN4Batch001,
-    typeof module==='object'&&module.exports?require('./n4-batch002-reviewed.js'):root.JapaneseN4ReviewQuality002
+    typeof module==='object'&&module.exports?require('./n4-batch002-reviewed.js'):root.JapaneseN4ReviewQuality002,
+    typeof module==='object'&&module.exports?require('./n4-batch003.js'):root.JapaneseN4Batch003
   );
   if(typeof module==='object'&&module.exports)module.exports=data; else root.JapaneseMasterVocabulary=data;
 })(typeof globalThis!=='undefined'?globalThis:this,function(base,...batches){
   const entries=[...base.entries,...batches.flatMap(b=>b.entries)];
-  return Object.freeze({schemaVersion:'0.10',corpusId:'JE-MASTER-VOCABULARY-N4-1000',curriculumNote:base.curriculumNote,releasedBaseline:Object.freeze({tag:'v0.14.0',firstId:'V000001',lastId:'V000600',count:600}),developmentExpansion:Object.freeze({version:'v0.32.0-dev',level:'N4',firstId:'V000601',lastId:'V001000',count:400,targetCount:1000}),historicalBaseline:Object.freeze({tag:'v0.7.0',firstId:'V000001',lastId:'V000233',count:233}),entries:Object.freeze(entries)});
+  return Object.freeze({schemaVersion:'0.10',corpusId:'JE-MASTER-VOCABULARY-N4-1170',curriculumNote:base.curriculumNote,releasedBaseline:Object.freeze({tag:'v0.14.0',firstId:'V000001',lastId:'V000600',count:600}),developmentExpansion:Object.freeze({version:'v0.35.0-dev',level:'N4',firstId:'V000601',lastId:'V001170',count:570,targetCount:1170}),historicalBaseline:Object.freeze({tag:'v0.7.0',firstId:'V000001',lastId:'V000233',count:233}),entries:Object.freeze(entries)});
 });
