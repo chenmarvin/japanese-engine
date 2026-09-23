@@ -7,7 +7,7 @@
 ["最後","最後に名前を書いてください。","さいごになまえをかいてください。","最後請寫上名字。","Please write your name at the end."],
 ["最初","最初は少し難しかったです。","さいしょはすこしむずかしかったです。","一開始有一點難。","It was a little difficult at first."],
 ["坂","この坂を上ると駅があります。","このさかをのぼるとえきがあります。","走上這個坡就有車站。","There is a station when you go up this hill."],
-["探す","駅で財布を探しました。","えきでさいふをさがしました。","我在車站找了錢包。","I looked for my wallet at the station."],
+["探す","駅で財布を探すことにしました。","えきでさいふをさがすことにしました。","我決定在車站尋找錢包。","I decided to look for my wallet at the station."],
 ["下がる","午後から気温が下がります。","ごごからきおんがさがります。","下午開始氣溫會下降。","The temperature will go down in the afternoon."],
 ["盛ん","この町では農業が盛んです。","このまちではのうぎょうがさかんです。","這個城鎮的農業很興盛。","Agriculture is thriving in this town."],
 ["下げる","音が大きいので、少し下げてください。","おとがおおきいので、すこしさげてください。","聲音太大了，請調低一點。","The sound is loud, so please turn it down a little."],
