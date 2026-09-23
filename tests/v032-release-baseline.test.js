@@ -1,5 +1,5 @@
 const assert=require('assert');
-const m=require('../web/data/master-vocabulary.js');
+const m=require('../web/data/n4-v032-baseline.js');
 const e=require('../web/data/n4-batch002-examples-reviewed.js');
 const gp=require('../web/grammar-patterns.js');
 const sp=require('../web/sentence-patterns.js');
