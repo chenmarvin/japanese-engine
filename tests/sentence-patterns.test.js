@@ -1,5 +1,5 @@
 const assert=require('assert'),sp=require('../web/sentence-patterns.js');
-assert.strictEqual(sp.patterns.length,21);
+assert.strictEqual(sp.patterns.length,22);
 const ids=new Set(),keys=new Set();
 for(const p of sp.patterns){
   assert.match(p.id,/^SP\d{6}$/);assert.ok(!ids.has(p.id),`duplicate ${p.id}`);ids.add(p.id);
@@ -20,6 +20,7 @@ assert.strictEqual(sp.getByKey('unmarkedTimeVerb').id,'SP000018');
 assert.strictEqual(sp.getByKey('temporalTopic').id,'SP000019');
 assert.strictEqual(sp.getById('SP000019').key,'temporalTopic');
 assert.strictEqual(sp.getByKey('mannerQuestion').id,'SP000021');
+assert.strictEqual(sp.getByKey('niPlacementTarget').id,'SP000022');
 assert.strictEqual(sp.getById('SP000005').labelEn,'Action location + verb');
 assert.strictEqual(sp.getById('SP000012').labelEn,'Means/instrument + verb');
-console.log('PASS: 21 controlled sentence patterns SP000001-SP000021; distinct structural roles preserved');
+console.log('PASS: 22 controlled sentence patterns SP000001-SP000022; distinct structural roles preserved');
