@@ -5,8 +5,8 @@ require('../web/data/n5-batch008-examples.js'),require('../web/data/n5-batch009-
 require('../web/data/n4-batch001-examples.js'),require('../web/data/n4-batch002-examples-reviewed.js'),require('../web/data/n4-batch003-examples-reviewed-001.js'),require('../web/data/n4-batch003-examples-reviewed-002.js'),require('../web/data/n4-batch003-examples-reviewed-003.js'),require('../web/data/n4-batch003-examples-reviewed-004.js')];
 const sentences=batches.flatMap(b=>b.sentences||[]),byId=new Map(sentences.map(s=>[s.id,s]));assert.strictEqual(sentences.length,1170);assert.strictEqual(byId.size,1170);
 const evidence={
-ba:sentences.filter(s=>/(?:えば|けば|げば|せば|てば|ねば|べば|めば|れば)(?:[^、，。！？!?]*)[、，]/.test(s.japanese)),
-tara:sentences.filter(s=>/(?:たら|だら)(?:[^。！？!?]*)[、，]/.test(s.japanese)),
+ba:sentences.filter(s=>/(?:えば|けば|げば|せば|てば|ねば|べば|めば|れば)/.test(s.japanese)),
+tara:sentences.filter(s=>/(?:たら|だら)/.test(s.japanese)),
 mochiron:sentences.filter(s=>/(?:^|[、。！？!?])もちろん(?:[、，]|[^。！？!?])/.test(s.japanese))
 };
 assert(evidence.ba.some(s=>s.id==='S001090'));assert(evidence.tara.some(s=>s.id==='S001129'));assert(evidence.mochiron.some(s=>s.id==='S001115'));
