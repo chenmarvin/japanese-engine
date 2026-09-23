@@ -33,13 +33,13 @@ const rows=[
 ['文法','この文法はまだよく分かりません。','このぶんぽうはまだよくわかりません。','這個文法我還不太懂。','I still do not understand this grammar very well.'],
 ['別','これは私のとは別のかばんです。','これはわたしのとはべつのかばんです。','這是和我的不同的包包。','This is a different bag from mine.'],
 ['ベル','ベルが鳴ったら教室に入ってください。','ベルがなったらきょうしつにはいってください。','鈴響後請進教室。','Please enter the classroom when the bell rings.'],
-['変','今日は田中さんの様子が少し変です。','きょうはたなかさんのようすがすこしへんです。','今天田中先生的樣子有點奇怪。','Mr. Tanaka seems a little strange today.'],
 ['返事','メールを読んだら返事をください。','メールをよんだらへんじをください。','看完郵件後請回覆。','Please reply after you read the email.'],
 ['貿易','父は外国との貿易の仕事をしています。','ちちはがいこくとのぼうえきのしごとをしています。','爸爸從事和外國貿易相關的工作。','My father works in international trade.'],
 ['放送する','その試合は今夜テレビで放送します。','そのしあいはこんやテレビでほうそうします。','那場比賽今晚會在電視播出。','They will broadcast the game on television tonight.'],
 ['法律','外国へ行く前に、その国の法律を調べました。','がいこくへいくまえに、そのくにのほうりつをしらべました。','去國外之前，查了那個國家的法律。','Before going abroad, I checked the laws of that country.'],
 ['僕','僕は来年日本へ留学します。','ぼくはらいねんにほんへりゅうがくします。','我明年要去日本留學。','I will study abroad in Japan next year.'],
-['星','今夜は空に星がたくさん見えます。','こんやはそらにほしがたくさんみえます。','今晚天空中可以看到很多星星。','Many stars are visible in the sky tonight.']
+['星','今夜は空に星がたくさん見えます。','こんやはそらにほしがたくさんみえます。','今晚天空中可以看到很多星星。','Many stars are visible in the sky tonight.'],
+['ほど','駅まで十分ほどかかります。','えきまでじゅっぷんほどかかります。','到車站大約需要十分鐘。','It takes about ten minutes to get to the station.']
 ];
 const vocab=b.entries.slice(40,80);if(rows.length!==40)throw new Error('Slice 002 must contain exactly 40 reviewed rows');
 const sentences=vocab.map((v,i)=>{const x=rows[i];if(x[0]!==v.japanese)throw new Error('Reviewed example order mismatch for '+v.id+' expected '+v.japanese+' got '+x[0]);return Object.freeze({id:'S'+String(1041+i).padStart(6,'0'),jlpt:'N4',japanese:x[1],kana:x[2],translations:Object.freeze({'zh-TW':x[3],en:x[4]}),tags:Object.freeze(['n4','contextual','batch003','slice002']),status:'Reviewed',source:'Japanese Engine v0.35 contextual Core Example linguistic review slice 002.',confidence:'High',grammarLinks:Object.freeze([])})});
