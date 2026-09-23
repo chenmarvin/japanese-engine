@@ -1,7 +1,7 @@
 const assert=require('assert');
 const m=require('../web/data/n4-v032-baseline.js');
 const e=require('../web/data/n4-batch002-examples-reviewed.js');
-const gp=require('../web/grammar-patterns.js');
+const gp=require('../web/data/grammar-patterns-v032-baseline.js');
 const sp=require('../web/sentence-patterns.js');
 const ep=require('../web/expression-patterns.js');
 const engine=require('../web/sentence-engine.js');
