@@ -1,0 +1,12 @@
+const assert=require('assert'),r=require('../web/data/n4-source-remainder-003.js');
+assert.strictEqual(r.snapshotId,'N4-SRC-003-REMAINDER');
+assert.strictEqual(r.official,false);
+assert.strictEqual(r.role,'source-remainder-evidence');
+assert.strictEqual(r.boundary.first.japanese,'人形');
+assert.strictEqual(r.boundary.first.kana,'にんぎょう');
+assert.strictEqual(r.boundary.last.japanese,'泳ぎ方');
+assert.strictEqual(r.boundary.last.kana,'およぎかた');
+assert.deepStrictEqual(r.boundary.sourceLineRange,[492,672]);
+assert.strictEqual(r.boundary.sourceEntryCount,181);
+assert.strictEqual(r.normalizationStatus,'pending-controlled-candidate-normalization');
+console.log('PASS: v0.33 finite N4 source remainder frozen at 181 entries, 人形|にんぎょう -> 泳ぎ方|およぎかた');
