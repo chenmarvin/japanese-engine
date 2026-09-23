@@ -1,0 +1,19 @@
+const assert=require('assert'),fs=require('fs'),path=require('path');
+const m=require('../web/data/master-vocabulary.js');
+const e=require('../web/data/n4-batch002-examples-reviewed.js');
+const gp=require('../web/grammar-patterns.js');
+const sp=require('../web/sentence-patterns.js');
+const ep=require('../web/expression-patterns.js');
+const html=fs.readFileSync(path.join(__dirname,'../web/index.html'),'utf8');
+
+assert.strictEqual(m.entries.length,1000,'v0.33 must start from the frozen v0.32 1000-word baseline');
+assert.strictEqual(m.entries[999].id,'V001000');
+assert.strictEqual(e.sentences.length,200);
+assert.strictEqual(e.sentences[199].id,'S001000');
+assert.strictEqual(gp.patterns.length,21,'v0.33 starts with GP000001-GP000021');
+assert.strictEqual(sp.patterns.length,22,'v0.33 starts with SP000001-SP000022');
+assert.strictEqual(ep.patterns.length,9,'v0.33 starts with EP000001-EP000009');
+assert.ok(html.includes('v0.33-dev'),'browser must identify the active v0.33 development cycle');
+assert.ok(!html.includes('v0.32-dev'),'stale v0.32 development label must not return');
+
+console.log('PASS: v0.33 development baseline starts from frozen v0.32 corpus=1000, GP=21, SP=22, EP=9 and browser label v0.33-dev');
