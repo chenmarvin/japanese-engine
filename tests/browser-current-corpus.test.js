@@ -29,11 +29,11 @@ node('#practiceMorphology').onclick();assert(node('#practice').innerHTML.include
 node('#practiceGrammar').onclick();assert(node('#practice').innerHTML.includes('grammar-recall'),'Practice UI must expose grammar mode');assert(node('#practice').innerHTML.includes('GP000001'),'grammar practice must expose controlled GP traceability');node('#practiceAnswer').value='食べてください';node('#practiceCheck').onclick();assert.strictEqual(node('#practiceFeedback').textContent,'答對了','grammar practice must use shared answer checking');
 node('#practiceVocabulary').onclick();assert(node('#practice').innerHTML.includes('vocabulary-recall'),'learner can return to vocabulary practice');assert(node('#progress').innerHTML.includes('3'),'three checked exercises must be recorded');node('#progressReset').onclick();assert(node('#progress').innerHTML.includes('0%'),'progress reset must clear learner history without corpus mutation');
 assert.strictEqual(vocabulary.length,1170,'page must load current Master Vocabulary');
-assert.strictEqual(examples.sentences.length,1000,'page must load every current Core Example');
-assert.strictEqual(examples.links.filter(l=>l.role==='primary').length,1000,'page must load one primary link per vocabulary record');
+assert.strictEqual(examples.sentences.length,1170,'page must load every current Core Example');
+assert.strictEqual(examples.links.filter(l=>l.role==='primary').length,1170,'page must load one primary link per vocabulary record');
 assert.strictEqual(node('#count').textContent,'1170 個單字','rendered unfiltered browser count must be 1170');
 assert(node('#list').innerHTML.includes('V001170'),'latest vocabulary entry must be visible');
-assert(node('#status').innerHTML.includes('1000/1170 (85%)'),'status must honestly reflect staged Core Example coverage during v0.35 expansion');
+assert(node('#status').innerHTML.includes('1170/1170 (100%)'),'status must reflect complete Core Example coverage after v0.35 integration');
 assert(node('#status').innerHTML.includes('frozen at v0.14.0'),'status must identify the immutable N5 corpus release baseline');
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000030').key,'destinationMotion','new Help must load on the same page');
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000031').key,'niTargetVsStay','current に-target Help must load on the same page');
