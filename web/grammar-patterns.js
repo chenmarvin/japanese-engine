@@ -20,7 +20,8 @@
     {id:'GP000014',key:'naiDeKudasai',patternJa:'～ないでください',labelZhTW:'請不要～',labelEn:'please do not ~',jlpt:'N4',category:'negative-request',inputType:'conjugation-form',inputFormId:'CF003',attachmentRule:'negative-plain-form+でください',politeness:'polite'},
     {id:'GP000015',key:'tsumori',patternJa:'Vる／Vない＋つもりです',labelZhTW:'打算～／打算不～',labelEn:'intend to do ~ / intend not to do ~',jlpt:'N4',category:'intention',inputType:'clause-pattern',inputFormId:null,attachmentRule:'plain-nonpast-verb+つもりです',politeness:'plain-or-polite'},
     {id:'GP000016',key:'teMiru',patternJa:'～てみます',labelZhTW:'試著～',labelEn:'try doing ~',jlpt:'N4',category:'attempt',inputType:'te-form',inputFormId:'CF009',attachmentRule:'te-form+みる',politeness:'plain-or-polite'},
-    {id:'GP000017',key:'teKureru',patternJa:'～てくれる／～てくれます',labelZhTW:'（別人）為我／我方做～',labelEn:'someone does ~ for me/us',jlpt:'N4',category:'benefactive',inputType:'te-form',inputFormId:'CF009',attachmentRule:'te-form+くれる',politeness:'plain-or-polite'}
+    {id:'GP000017',key:'teKureru',patternJa:'～てくれる／～てくれます',labelZhTW:'（別人）為我／我方做～',labelEn:'someone does ~ for me/us',jlpt:'N4',category:'benefactive',inputType:'te-form',inputFormId:'CF009',attachmentRule:'te-form+くれる',politeness:'plain-or-polite'},
+    {id:'GP000018',key:'sonnaniNegative',patternJa:'そんなに～ない／～ません',labelZhTW:'沒有那麼～',labelEn:'not that ~ / not so much ~',jlpt:'N4',category:'degree-negative',inputType:'clause-pattern',inputFormId:null,attachmentRule:'そんなに+negative-predicate',politeness:'plain-or-polite'}
   ]);
   function getById(id){return patterns.find(p=>p.id===id)||null;}
   function getByKey(key){return patterns.find(p=>p.key===key)||null;}
