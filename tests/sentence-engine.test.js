@@ -82,6 +82,7 @@ assert.deepStrictEqual(
   'GP000013 reason question must preserve independent destination-motion SP000004'
 );
 assert.ok(engine.detectStructuralPatterns('車を駐車場に止めました。').some(x=>x.id==='SP000022'),'transitive placement target must detect SP000022');
+assert.ok(engine.detectStructuralPatterns('車は駅前の駐車場に止めました。').some(x=>x.id==='SP000022'),'topicalized placement object は must retain SP000022');
 assert.ok(!engine.detectStructuralPatterns('車が駐車場に止まりました。').some(x=>x.id==='SP000022'),'intransitive 止まる must not detect placement-target SP000022');
 assert.deepStrictEqual(engine.detectStructuralPatterns('明日は晴れます。').map(x=>x.id),['SP000019'],'temporal topic 明日は must detect SP000019');
 assert.ok(engine.detectStructuralPatterns('明日はきっと晴れます。').some(x=>x.id==='SP000019'),'temporal topic must remain detectable with lexical adverb きっと');
