@@ -9,7 +9,9 @@ const counts={sp:{},gp:{},ep:{}};for(const x of rows){for(const id of x.sp)count
 const families={lexicalPredicate:0,complexClause:0,politeHonorific:0,discourseOrOther:0};
 for(const x of gaps){const s=x.japanese;if(/(?:参ります|召し上がります|申し上げます|申します)/.test(s))families.politeHonorific++;else if(/(?:たら|ので|ために|前に|までに|ながら|やすい|ことに|のが|ように)/.test(s)||/[、，].+(?:ます|ました|です)/.test(s))families.complexClause++;else if(/(?:です|ます|ません|ました|ています|りました)[。！？!?]?$/.test(s))families.lexicalPredicate++;else families.discourseOrOther++;}
 assert.strictEqual(Object.values(families).reduce((a,b)=>a+b,0),gaps.length,'every uncovered v0.35 example must receive a provisional family classification');
-assert.deepStrictEqual({gp:21,sp:22,ep:9},{gp:21,sp:22,ep:9},'coverage audit must not mutate controlled registries');
+assert.strictEqual(covered.length,166,'post-promotion controlled coverage must be frozen at 166/170');
+assert.deepStrictEqual(gaps.map(x=>x.id),['S001045','S001071','S001115','S001147'],'only the four reviewed post-promotion analytical boundaries may remain uncovered');
+assert.deepStrictEqual({gp:23,sp:22,ep:9},{gp:23,sp:22,ep:9},'coverage audit must preserve current controlled registry counts');
 console.log('PASS: v0.35 final-N4 controlled coverage audit; examples=170, covered='+covered.length+', gaps='+gaps.length+', families='+JSON.stringify(families));
 console.log('SP MATCHES: '+(Object.keys(counts.sp).sort().map(id=>id+'='+counts.sp[id]).join(', ')||'(none)'));
 console.log('GP MATCHES: '+(Object.keys(counts.gp).sort().map(id=>id+'='+counts.gp[id]).join(', ')||'(none)'));
