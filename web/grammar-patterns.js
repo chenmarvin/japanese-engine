@@ -24,7 +24,9 @@
     {id:'GP000018',key:'sonnaniNegative',patternJa:'そんなに～ない／～ません',labelZhTW:'沒有那麼～',labelEn:'not that ~ / not so much ~',jlpt:'N4',category:'degree-negative',inputType:'clause-pattern',inputFormId:null,attachmentRule:'そんなに+negative-predicate',politeness:'plain-or-polite'},
     {id:'GP000019',key:'nakanakaNegative',patternJa:'なかなか～ない／～ません',labelZhTW:'怎麼也不～／不容易～',labelEn:'not easily ~ / cannot readily ~',jlpt:'N4',category:'difficulty-negative',inputType:'clause-pattern',inputFormId:null,attachmentRule:'なかなか+negative-predicate',politeness:'plain-or-polite'},
     {id:'GP000020',key:'nounNiTsuite',patternJa:'Nについて',labelZhTW:'關於～／針對～',labelEn:'about ~ / regarding ~',jlpt:'N4',category:'topic-reference',inputType:'noun-phrase',inputFormId:null,attachmentRule:'noun-phrase+について',politeness:'plain-or-polite'},
-    {id:'GP000021',key:'niNaru',patternJa:'N／なA＋になる・いA＋くなる',labelZhTW:'變成～／變得～',labelEn:'become ~ / come to be ~',jlpt:'N4',category:'change-of-state',inputType:'predicate-transform',inputFormId:null,attachmentRule:'noun-or-na-adjective+に+なる | i-adjective-ku+なる',politeness:'plain-or-polite'}
+    {id:'GP000021',key:'niNaru',patternJa:'N／なA＋になる・いA＋くなる',labelZhTW:'變成～／變得～',labelEn:'become ~ / come to be ~',jlpt:'N4',category:'change-of-state',inputType:'predicate-transform',inputFormId:null,attachmentRule:'noun-or-na-adjective+に+なる | i-adjective-ku+なる',politeness:'plain-or-polite'},
+    {id:'GP000022',key:'baConditional',patternJa:'～ば',labelZhTW:'如果～／若～',labelEn:'if / when ~',jlpt:'N4',category:'conditional',inputType:'clause-pattern',inputFormId:null,attachmentRule:'conditional-ba-form+clause',politeness:'plain-or-polite'},
+    {id:'GP000023',key:'taraConditional',patternJa:'～たら',labelZhTW:'如果～／～之後',labelEn:'if / when / after ~',jlpt:'N4',category:'conditional-temporal',inputType:'clause-pattern',inputFormId:null,attachmentRule:'plain-past-base+ら+clause',politeness:'plain-or-polite'}
   ]);
   function getById(id){return patterns.find(p=>p.id===id)||null;}
   function getByKey(key){return patterns.find(p=>p.key===key)||null;}
