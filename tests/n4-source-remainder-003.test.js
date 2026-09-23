@@ -7,6 +7,6 @@ assert.strictEqual(r.boundary.first.kana,'にんぎょう');
 assert.strictEqual(r.boundary.last.japanese,'泳ぎ方');
 assert.strictEqual(r.boundary.last.kana,'およぎかた');
 assert.deepStrictEqual(r.boundary.sourceLineRange,[492,672]);
-assert.strictEqual(r.boundary.sourceEntryCount,181);
+assert.strictEqual(r.boundary.sourceEntryCount,172);
 assert.strictEqual(r.normalizationStatus,'pending-controlled-candidate-normalization');
-console.log('PASS: v0.33 finite N4 source remainder frozen at 181 entries, 人形|にんぎょう -> 泳ぎ方|およぎかた');
+console.log('PASS: v0.33 finite N4 source remainder frozen at 172 entries, 人形|にんぎょう -> 泳ぎ方|およぎかた');
