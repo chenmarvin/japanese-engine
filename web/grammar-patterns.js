@@ -22,7 +22,8 @@
     {id:'GP000016',key:'teMiru',patternJa:'～てみます',labelZhTW:'試著～',labelEn:'try doing ~',jlpt:'N4',category:'attempt',inputType:'te-form',inputFormId:'CF009',attachmentRule:'te-form+みる',politeness:'plain-or-polite'},
     {id:'GP000017',key:'teKureru',patternJa:'～てくれる／～てくれます',labelZhTW:'（別人）為我／我方做～',labelEn:'someone does ~ for me/us',jlpt:'N4',category:'benefactive',inputType:'te-form',inputFormId:'CF009',attachmentRule:'te-form+くれる',politeness:'plain-or-polite'},
     {id:'GP000018',key:'sonnaniNegative',patternJa:'そんなに～ない／～ません',labelZhTW:'沒有那麼～',labelEn:'not that ~ / not so much ~',jlpt:'N4',category:'degree-negative',inputType:'clause-pattern',inputFormId:null,attachmentRule:'そんなに+negative-predicate',politeness:'plain-or-polite'},
-    {id:'GP000019',key:'nakanakaNegative',patternJa:'なかなか～ない／～ません',labelZhTW:'怎麼也不～／不容易～',labelEn:'not easily ~ / cannot readily ~',jlpt:'N4',category:'difficulty-negative',inputType:'clause-pattern',inputFormId:null,attachmentRule:'なかなか+negative-predicate',politeness:'plain-or-polite'}
+    {id:'GP000019',key:'nakanakaNegative',patternJa:'なかなか～ない／～ません',labelZhTW:'怎麼也不～／不容易～',labelEn:'not easily ~ / cannot readily ~',jlpt:'N4',category:'difficulty-negative',inputType:'clause-pattern',inputFormId:null,attachmentRule:'なかなか+negative-predicate',politeness:'plain-or-polite'},
+    {id:'GP000020',key:'nounNiTsuite',patternJa:'Nについて',labelZhTW:'關於～／針對～',labelEn:'about ~ / regarding ~',jlpt:'N4',category:'topic-reference',inputType:'noun-phrase',inputFormId:null,attachmentRule:'noun-phrase+について',politeness:'plain-or-polite'}
   ]);
   function getById(id){return patterns.find(p=>p.id===id)||null;}
   function getByKey(key){return patterns.find(p=>p.key===key)||null;}
