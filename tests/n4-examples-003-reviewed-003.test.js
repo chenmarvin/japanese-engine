@@ -1,0 +1,5 @@
+const assert=require('assert'),b=require('../web/data/n4-batch003.js'),e=require('../web/data/n4-batch003-examples-reviewed-003.js');
+assert.strictEqual(e.sentences.length,40);assert.strictEqual(e.links.length,40);
+for(let i=0;i<40;i++){const v=b.entries[80+i],s=e.sentences[i],l=e.links[i];assert.strictEqual(s.id,'S'+String(1081+i).padStart(6,'0'));assert.strictEqual(l.vocabularyId,v.id);assert.strictEqual(l.sentenceId,s.id);assert.strictEqual(l.role,'primary');assert.strictEqual(l.surfaceForm,v.japanese);assert.ok(s.japanese&&s.kana&&s.translations['zh-TW']&&s.translations.en,s.id+' must be complete');assert.strictEqual(s.status,'Reviewed');assert.strictEqual(s.confidence,'High');assert.ok(!/「.+」という言葉/.test(s.japanese),s.id+' must be contextual, not metalinguistic');}
+assert.strictEqual(e.sentences[0].id,'S001081');assert.strictEqual(e.sentences[39].id,'S001120');assert.strictEqual(e.links[0].vocabularyId,'V001081');assert.strictEqual(e.links[39].vocabularyId,'V001120');
+console.log('PASS: v0.35 final-N4 Core Example slice 003 covers V001081-V001120 with S001081-S001120 and reviewed 1:1 traceability');
