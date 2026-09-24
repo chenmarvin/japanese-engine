@@ -17,4 +17,11 @@ assert(ui.includes("...(selected.epRefs||[])"),'Help detail must expose EP refer
 assert(ui.includes("tab.dataset.view==='help'"),'Help UI must coordinate tab navigation');
 assert(ui.includes("topic.dataset.helpId"),'Help UI must accept direct controlled Help links');
 assert(ui.includes("document.querySelector('#helpSearch').value=''"),'direct Help links must clear stale search filters before opening');
-console.log('PASS: Help UI view, module loading, CF/GP cross-link wiring and tab coordination verified');
+const topics=require('../web/help-topics.js'),engine=require('../web/help-engine.js');
+const conditional=topics.getById('HT000032');assert(conditional,'HT000032 must be available to browser Help UI');
+assert(engine.search('急げば').some(t=>t.id==='HT000032'),'browser Help search source must expose ～ば topic');
+assert(engine.search('止んだら').some(t=>t.id==='HT000032'),'browser Help search source must expose ～たら topic');
+assert(engine.getTopicsForGrammar('GP000022').some(t=>t.id==='HT000032'),'GP000022 browser navigation must resolve HT000032');
+assert(engine.getTopicsForGrammar('GP000023').some(t=>t.id==='HT000032'),'GP000023 browser navigation must resolve HT000032');
+assert(ui.includes("engine.getTopicsForGrammar(grammar.dataset.grammarId)"),'grammar card clicks must use Help Engine GP lookup');
+console.log('PASS: Help UI view, module loading, CF/GP cross-link wiring, HT000032 conditional discovery/navigation and tab coordination verified');
