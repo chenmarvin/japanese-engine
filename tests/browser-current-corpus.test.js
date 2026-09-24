@@ -82,4 +82,10 @@ assert(node('#detail').innerHTML.includes('学生だ'),'noun detail must generat
 assert(node('#detail').innerHTML.includes('学生ではありませんでした'),'noun detail must generate polite past negative');
 assert(node('#detail').innerHTML.includes('普通形・現在肯定'),'noun detail must reuse learner-facing localized form labels');
 assert.strictEqual(context.JapaneseMorphologyEngine.generate(vocabulary.find(v=>v.id==='V000030')).type,'noun-copula','browser must load unified morphology routing');
+const appSource=fs.readFileSync(path.join(web,'app.js'),'utf8');
+const momentumWiring='momentum:JapaneseSessionHistory.momentum(sessionHistory)';
+assert.strictEqual(appSource.split(momentumWiring).length-1,2,'both adaptive planner call sites must consume Session History momentum');
+assert.ok(appSource.includes('target:20,newLimit:5,'+momentumWiring),'progress planner must consume Session History momentum');
+assert.ok(appSource.includes('target:10,newLimit:5,'+momentumWiring),'planned-session creation must consume Session History momentum');
+console.log('PASS: v0.40 browser wires Session History momentum into both adaptive planning paths');
 console.log('PASS: v0.40 browser integrates Session History, Learning Continuity, Session Outcomes and Planned Learning Sessions with Adaptive Study Plan and Adaptive Guidance with Learning Goals and Readiness with expanded Learning Analytics and Study Plan Dashboard with Review Scheduling, Mastery and adaptive Learning Sessions with persistent Progress and Practice UI while preserving immutable 600-record N5 prefix within 1170 vocabulary and current reviewed core examples and reports the v0.14 immutable N5 baseline');
