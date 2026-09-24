@@ -6,9 +6,9 @@ S001042:{kind:'existing-pattern-detector-gap',target:'SP000011',reason:'友達�
 S001045:{kind:'intentional-lexical-boundary-reviewed',target:null,reason:'音がする plus びっくりする is a lexical predicate and clause sequence; one example does not justify a new controlled productive pattern.'},
 S001060:{kind:'existing-pattern-detector-gap',target:'SP000011',reason:'駅に止まる is already documented by SP000011 as a に-marked endpoint; the detector misses the embedded topic/限定 form.'},
 S001071:{kind:'intentional-lexical-boundary-reviewed',target:null,reason:'まだ＋よく＋分からない is lexical/aspectual here and is not the narrower GP000009 まだ～ていません construction.'},
-S001090:{kind:'productive-grammar-candidate',target:'GP000022',reason:'急げば～ is the productive conditional ～ば construction; retain as a candidate pending broader corpus evidence before assigning a stable GP ID.'},
+S001090:{kind:'promoted-grammar-pattern',target:'GP000022',reason:'急げば～ is the productive conditional ～ば construction; full-corpus evidence and boundary review supported promotion to stable GP000022.'},
 S001115:{kind:'expression-candidate-deferred-singleton',target:null,reason:'もちろん functions as a discourse stance/adverbial expression; the full 1170-example evidence review found only S001115, so EP promotion is explicitly deferred until repeated corpus evidence exists.'},
-S001129:{kind:'productive-grammar-candidate',target:'GP000023',reason:'止んだら～ is the productive conditional ～たら construction; retain as a candidate pending broader corpus evidence before assigning a stable GP ID.'},
+S001129:{kind:'promoted-grammar-pattern',target:'GP000023',reason:'止んだら～ is the productive conditional ～たら construction; full-corpus evidence and boundary review supported promotion to stable GP000023.'},
 S001147:{kind:'intentional-lexical-boundary-reviewed',target:null,reason:'よろしいですか is a polite lexical predicate/question and does not by itself require a new GP, SP, or EP.'},
 S001170:{kind:'existing-pattern-detector-gap',target:'SP000004',reason:'スーパーへ寄る expresses movement toward a destination; evaluate extending the existing destination-motion detector rather than creating a new stable pattern.'}
 });
@@ -16,6 +16,6 @@ const remediated=new Set(['S001011','S001042','S001060','S001170','S001090','S00
 assert.deepStrictEqual(currentGaps,['S001045','S001071','S001115','S001147']);
 assert.strictEqual(currentGaps.length,4,'post-promotion analytical gap baseline must remain exactly four examples');assert.deepStrictEqual({sp:sp.patterns.length,gp:gp.patterns.length,ep:ep.patterns.length},{sp:22,gp:23,ep:9});
 const kinds=Object.values(classification).reduce((a,x)=>(a[x.kind]=(a[x.kind]||0)+1,a),{});
-assert.deepStrictEqual(kinds,{'existing-pattern-detector-gap':4,'intentional-lexical-boundary-reviewed':3,'productive-grammar-candidate':2,'expression-candidate-deferred-singleton':1});
+assert.deepStrictEqual(kinds,{'existing-pattern-detector-gap':4,'intentional-lexical-boundary-reviewed':3,'promoted-grammar-pattern':2,'expression-candidate-deferred-singleton':1});
 console.log('PASS: v0.35 final-N4 gap classification retained with 4 detector gaps remediated and 4 analytical gaps remaining; '+Object.entries(kinds).map(([k,v])=>k+'='+v).join(', ')+'; GP000022/GP000023 promoted; no SP/EP IDs added');
 for(const [id,x] of Object.entries(classification))console.log(id+'\t'+x.kind+'\t'+(x.target||'-')+'\t'+byId.get(id).japanese);
