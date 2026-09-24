@@ -35,6 +35,13 @@ assert.strictEqual(node('#count').textContent,'1170 個單字','rendered unfilte
 assert(node('#list').innerHTML.includes('V001170'),'latest vocabulary entry must be visible');
 assert(node('#status').innerHTML.includes('1170/1170 (100%)'),'status must reflect complete Core Example coverage after v0.35 integration');
 assert(node('#status').innerHTML.includes('frozen at v0.14.0'),'status must identify the immutable N5 corpus release baseline');
+assert(node('#status').innerHTML.includes('Current Master Vocabulary: 1170/1170'),'status must report the complete current vocabulary corpus');
+assert(node('#status').innerHTML.includes('GP000001–GP000023'),'status must report the current grammar registry');
+assert(node('#status').innerHTML.includes('SP000001–SP000022'),'status must report the current sentence registry');
+assert(node('#status').innerHTML.includes('EP000001–EP000009'),'status must report the current expression registry');
+assert(node('#status').innerHTML.includes('HT000001–HT000032'),'status must report the current Help registry');
+assert(node('#status').innerHTML.includes('N4 expansion V000601–V001170'),'status must report the integrated N4 expansion');
+assert(node('#status').innerHTML.includes('Phase 20 · Learning Expansion'),'status must identify the active v0.40 learning-expansion phase');
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000030').key,'destinationMotion','new Help must load on the same page');
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000031').key,'niTargetVsStay','current に-target Help must load on the same page');
 node('#search').value='V001000';node('#search').handlers.input();
@@ -75,4 +82,4 @@ assert(node('#detail').innerHTML.includes('学生だ'),'noun detail must generat
 assert(node('#detail').innerHTML.includes('学生ではありませんでした'),'noun detail must generate polite past negative');
 assert(node('#detail').innerHTML.includes('普通形・現在肯定'),'noun detail must reuse learner-facing localized form labels');
 assert.strictEqual(context.JapaneseMorphologyEngine.generate(vocabulary.find(v=>v.id==='V000030')).type,'noun-copula','browser must load unified morphology routing');
-console.log('PASS: v0.35 browser integrates Session History, Learning Continuity, Session Outcomes and Planned Learning Sessions with Adaptive Study Plan and Adaptive Guidance with Learning Goals and Readiness with expanded Learning Analytics and Study Plan Dashboard with Review Scheduling, Mastery and adaptive Learning Sessions with persistent Progress and Practice UI while preserving immutable 600-record N5 prefix within 1170 vocabulary and current reviewed core examples and reports the v0.14 immutable N5 baseline');
+console.log('PASS: v0.40 browser integrates Session History, Learning Continuity, Session Outcomes and Planned Learning Sessions with Adaptive Study Plan and Adaptive Guidance with Learning Goals and Readiness with expanded Learning Analytics and Study Plan Dashboard with Review Scheduling, Mastery and adaptive Learning Sessions with persistent Progress and Practice UI while preserving immutable 600-record N5 prefix within 1170 vocabulary and current reviewed core examples and reports the v0.14 immutable N5 baseline');
