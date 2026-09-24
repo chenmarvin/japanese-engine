@@ -129,3 +129,27 @@ assert.ok(
 console.log(
   'PASS: v0.45 browser exposes Planned Session adaptive rationale'
 );
+
+assert.ok(
+  appSource.includes('JapaneseSessionHistory.feedback(sessionHistory)'),
+  'completed-session UI must consume Session History feedback'
+);
+
+assert.ok(
+  appSource.includes("feedback.direction==='first'"),
+  'completed-session UI must distinguish the first completed session'
+);
+
+assert.ok(
+  appSource.includes('Compared with previous session: '),
+  'completed-session UI must expose cross-session accuracy movement'
+);
+
+assert.ok(
+  appSource.includes('feedback.delta*100'),
+  'completed-session UI must render accuracy movement in percentage points'
+);
+
+console.log(
+  'PASS: v0.45 browser exposes completed-session feedback and cross-session accuracy movement'
+);
