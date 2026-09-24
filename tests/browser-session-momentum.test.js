@@ -40,6 +40,11 @@ assert(
   node('#session').innerHTML.includes('Next plan: struggling momentum · new-material factor 40%'),
   'completed struggling session must explain its effect on the next plan'
 );
+assert(
+  node('#progress').innerHTML.includes('Session momentum: 0% · struggling · new-material factor 40%'),
+  'Progress dashboard must refresh immediately after completed-session history is recorded'
+);
+
 assert(storage.has('japanese-engine-session-history-v1'));
 
 const history=JSON.parse(storage.get('japanese-engine-session-history-v1'));
