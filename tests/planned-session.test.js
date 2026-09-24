@@ -29,3 +29,58 @@ assert.deepStrictEqual(
 );
 
 console.log('PASS: Planned Session adapts practice mode to item-level performance with deterministic fallback');
+
+const coverageVocab=[
+  {id:'VV',pos:'V2'},
+  {id:'VA',pos:'A-i'},
+  {id:'VN',pos:'N'},
+  {id:'VL',pos:'ADV'}
+];
+
+const coveragePlan={
+  mode:'mastery',
+  vocabularyIds:['VV','VA','VN','VL']
+};
+
+const coverageProgress={
+  attempts:[
+    {vocabularyId:'VV',type:'vocabulary-recall',correct:true},
+    {vocabularyId:'VA',type:'vocabulary-recall',correct:true},
+    {vocabularyId:'VN',type:'vocabulary-recall',correct:true},
+    {vocabularyId:'VL',type:'vocabulary-recall',correct:false}
+  ]
+};
+
+const coverageSession=planned.create(
+  coverageVocab,
+  coveragePlan,
+  coverageProgress
+);
+
+assert.deepStrictEqual(
+  coverageSession.items.map(x=>x.mode),
+  ['morphology','morphology','morphology','vocabulary'],
+  'unattempted applicable modes must be covered before repeating attempted modes'
+);
+
+const allVerbModesProgress={
+  attempts:[
+    {vocabularyId:'VV',type:'vocabulary-recall',correct:true},
+    {vocabularyId:'VV',type:'morphology-recall',correct:false},
+    {vocabularyId:'VV',type:'grammar-recall',correct:true}
+  ]
+};
+
+assert.strictEqual(
+  planned.create(
+    coverageVocab,
+    {mode:'mastery',vocabularyIds:['VV']},
+    allVerbModesProgress
+  ).items[0].mode,
+  'morphology',
+  'after all applicable modes have evidence, weakest attempted mode must win'
+);
+
+console.log(
+  'PASS: Planned Session covers unattempted applicable modes before targeting established weaknesses'
+);
