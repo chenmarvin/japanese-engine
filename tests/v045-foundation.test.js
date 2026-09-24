@@ -55,3 +55,45 @@ console.log(
   'PASS: v0.45 foundation starts from released v0.40 corpus=1170, ' +
   'GP=23, SP=22, EP=9, Help=32 and opens Learning Feedback & Progress Insight'
 );
+
+assert.ok(
+  app.includes(
+    "Phase 5 · Practice','Released · v0.17.0 · " +
+    "vocabulary + morphology + grammar recall"
+  )
+);
+
+assert.ok(
+  app.includes(
+    "Phase 18 · Session History','Released · v0.30.0 · " +
+    "durable completed-session outcomes"
+  )
+);
+
+assert.ok(
+  app.includes(
+    "Phase 19 · N4 Corpus Expansion','Released · v0.35.0 · " +
+    "1170-word N5/N4 corpus"
+  )
+);
+
+const developmentPhases=[
+  ...app.matchAll(
+    /\['Phase \d+ · [^']+','([^']*development[^']*)'\]/g
+  )
+];
+
+assert.strictEqual(
+  developmentPhases.length,
+  1,
+  'only the active phase may remain marked development'
+);
+
+assert.ok(
+  developmentPhases[0][1].includes('v0.45 development'),
+  'the sole development phase must be the active v0.45 phase'
+);
+
+console.log(
+  'PASS: current phase status marks historical tagged milestones released and only v0.45 remains development'
+);
