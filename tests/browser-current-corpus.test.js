@@ -45,7 +45,16 @@ assert(node('#status').innerHTML.includes('SP000001–SP000022'),'status must re
 assert(node('#status').innerHTML.includes('EP000001–EP000009'),'status must report the current expression registry');
 assert(node('#status').innerHTML.includes('HT000001–HT000032'),'status must report the current Help registry');
 assert(node('#status').innerHTML.includes('N4 expansion V000601–V001170'),'status must report the integrated N4 expansion');
-assert(node('#status').innerHTML.includes('Phase 20 · Learning Expansion'),'status must identify the active v0.40 learning-expansion phase');
+assert(
+  node('#status').innerHTML.includes('Phase 20 · Learning Expansion') &&
+  node('#status').innerHTML.includes('Released · v0.40.0 learning-system integration and stabilization'),
+  'status must preserve the released v0.40 Learning Expansion phase'
+);
+assert(
+  node('#status').innerHTML.includes('Phase 21 · Learning Feedback & Progress Insight') &&
+  node('#status').innerHTML.includes('v0.45 development · cross-session learning feedback and progress insight'),
+  'status must identify the active v0.45 Learning Feedback & Progress Insight phase'
+);
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000030').key,'destinationMotion','new Help must load on the same page');
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000031').key,'niTargetVsStay','current に-target Help must load on the same page');
 node('#search').value='V001000';node('#search').handlers.input();
@@ -99,8 +108,8 @@ assert.ok(
   appSource.includes('target:10,newLimit:5,momentum:JapaneseSessionHistory.momentum(sessionHistory)'),
   'planned-session creation must consume Session History momentum'
 );
-console.log('PASS: v0.40 browser wires Session History momentum into both adaptive planning paths');
-console.log('PASS: v0.40 browser integrates Session History, Learning Continuity, Session Outcomes and Planned Learning Sessions with Adaptive Study Plan and Adaptive Guidance with Learning Goals and Readiness with expanded Learning Analytics and Study Plan Dashboard with Review Scheduling, Mastery and adaptive Learning Sessions with persistent Progress and Practice UI while preserving immutable 600-record N5 prefix within 1170 vocabulary and current reviewed core examples and reports the v0.14 immutable N5 baseline');
+console.log('PASS: v0.45 browser wires Session History momentum into both adaptive planning paths');
+console.log('PASS: v0.45 browser integrates Session History, Learning Continuity, Session Outcomes and Planned Learning Sessions with Adaptive Study Plan and Adaptive Guidance with Learning Goals and Readiness with expanded Learning Analytics and Study Plan Dashboard with Review Scheduling, Mastery and adaptive Learning Sessions with persistent Progress and Practice UI while preserving immutable 600-record N5 prefix within 1170 vocabulary and current reviewed core examples and reports the v0.14 immutable N5 baseline');
 
 assert.ok(
   appSource.includes("item.reason==='coverage'"),
@@ -118,5 +127,5 @@ assert.ok(
 );
 
 console.log(
-  'PASS: v0.40 browser exposes Planned Session adaptive rationale'
+  'PASS: v0.45 browser exposes Planned Session adaptive rationale'
 );
