@@ -101,3 +101,22 @@ assert.ok(
 );
 console.log('PASS: v0.40 browser wires Session History momentum into both adaptive planning paths');
 console.log('PASS: v0.40 browser integrates Session History, Learning Continuity, Session Outcomes and Planned Learning Sessions with Adaptive Study Plan and Adaptive Guidance with Learning Goals and Readiness with expanded Learning Analytics and Study Plan Dashboard with Review Scheduling, Mastery and adaptive Learning Sessions with persistent Progress and Practice UI while preserving immutable 600-record N5 prefix within 1170 vocabulary and current reviewed core examples and reports the v0.14 immutable N5 baseline');
+
+assert.ok(
+  appSource.includes("item.reason==='coverage'"),
+  'session UI must recognize coverage rationale'
+);
+
+assert.ok(
+  appSource.includes("item.reason==='weakness'"),
+  'session UI must recognize weakness rationale'
+);
+
+assert.ok(
+  appSource.includes("sessionReason(item)"),
+  'session UI must render the Planned Session rationale'
+);
+
+console.log(
+  'PASS: v0.40 browser exposes Planned Session adaptive rationale'
+);

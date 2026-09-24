@@ -84,3 +84,60 @@ assert.strictEqual(
 console.log(
   'PASS: Planned Session covers unattempted applicable modes before targeting established weaknesses'
 );
+
+const rationaleFresh=planned.create(
+  [{id:'VR',pos:'V2'}],
+  {vocabularyIds:['VR']},
+  {attempts:[]}
+);
+
+assert.strictEqual(rationaleFresh.items[0].reason,'rotation');
+assert.strictEqual(rationaleFresh.items[0].reasonAccuracy,null);
+assert.strictEqual(rationaleFresh.items[0].reasonAttempts,0);
+
+const rationaleCoverage=planned.create(
+  [{id:'VC',pos:'V2'}],
+  {vocabularyIds:['VC']},
+  {attempts:[
+    {vocabularyId:'VC',type:'vocabulary-recall',correct:true}
+  ]}
+);
+
+assert.strictEqual(rationaleCoverage.items[0].mode,'morphology');
+assert.strictEqual(rationaleCoverage.items[0].reason,'coverage');
+assert.strictEqual(rationaleCoverage.items[0].reasonAccuracy,null);
+
+const rationaleWeakness=planned.create(
+  [{id:'VW',pos:'V2'}],
+  {vocabularyIds:['VW']},
+  {attempts:[
+    {vocabularyId:'VW',type:'vocabulary-recall',correct:true},
+    {vocabularyId:'VW',type:'morphology-recall',correct:false},
+    {vocabularyId:'VW',type:'morphology-recall',correct:true},
+    {vocabularyId:'VW',type:'grammar-recall',correct:true}
+  ]}
+);
+
+assert.strictEqual(rationaleWeakness.items[0].mode,'morphology');
+assert.strictEqual(rationaleWeakness.items[0].reason,'weakness');
+assert.strictEqual(rationaleWeakness.items[0].reasonAccuracy,.5);
+assert.strictEqual(rationaleWeakness.items[0].reasonAttempts,2);
+
+console.log(
+  'PASS: Planned Session exposes deterministic rotation, coverage and weakness rationale'
+);
+
+const rationaleSaved=JSON.parse(JSON.stringify(rationaleWeakness));
+const rationaleRestored=planned.restore(
+  [{id:'VW',pos:'V2'}],
+  rationaleSaved
+);
+
+assert.strictEqual(rationaleRestored.items[0].mode,'morphology');
+assert.strictEqual(rationaleRestored.items[0].reason,'weakness');
+assert.strictEqual(rationaleRestored.items[0].reasonAccuracy,.5);
+assert.strictEqual(rationaleRestored.items[0].reasonAttempts,2);
+
+console.log(
+  'PASS: Planned Session restoration preserves saved adaptive rationale'
+);
