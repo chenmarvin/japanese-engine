@@ -66,3 +66,64 @@ assert.strictEqual(JSON.stringify(h2),recentBefore);
 assert(Object.isFrozen(history.momentum(h2)));
 
 console.log('PASS: Session Momentum boundaries, empty-state behavior and immutability verified');
+
+const noFeedback=history.feedback(h0);
+assert.deepStrictEqual(
+  noFeedback,
+  {
+    direction:'none',
+    accuracy:0,
+    previousAccuracy:null,
+    delta:null,
+    momentum:{
+      level:'none',
+      accuracy:0,
+      sessions:0,
+      newLimitFactor:1
+    }
+  }
+);
+
+const firstFeedback=history.feedback(h1);
+assert.strictEqual(firstFeedback.direction,'first');
+assert.strictEqual(firstFeedback.accuracy,2/3);
+assert.strictEqual(firstFeedback.previousAccuracy,null);
+assert.strictEqual(firstFeedback.delta,null);
+assert.strictEqual(firstFeedback.momentum.level,'steady');
+
+const improvedFeedback=history.feedback(h2);
+assert.strictEqual(improvedFeedback.direction,'improved');
+assert.strictEqual(improvedFeedback.accuracy,1);
+assert.strictEqual(improvedFeedback.previousAccuracy,2/3);
+assert(Math.abs(improvedFeedback.delta-1/3)<Number.EPSILON);
+assert.strictEqual(improvedFeedback.momentum.level,'strong');
+
+const declinedHistory=history.record(
+  h2,
+  {...complete,correct:1,accuracy:1/3},
+  47
+);
+const declinedFeedback=history.feedback(declinedHistory);
+assert.strictEqual(declinedFeedback.direction,'declined');
+assert.strictEqual(declinedFeedback.accuracy,1/3);
+assert.strictEqual(declinedFeedback.previousAccuracy,1);
+assert(Math.abs(declinedFeedback.delta+2/3)<Number.EPSILON);
+
+const steadyHistory=history.record(
+  h1,
+  {...complete,correct:2,accuracy:2/3},
+  48
+);
+const steadyFeedback=history.feedback(steadyHistory);
+assert.strictEqual(steadyFeedback.direction,'steady');
+assert.strictEqual(steadyFeedback.delta,0);
+
+const feedbackBefore=JSON.stringify(h2);
+const immutableFeedback=history.feedback(h2);
+assert.strictEqual(JSON.stringify(h2),feedbackBefore);
+assert(Object.isFrozen(immutableFeedback));
+assert(Object.isFrozen(immutableFeedback.momentum));
+
+console.log(
+  'PASS: Session History derives immutable latest-session feedback with first, improved, steady and declined accuracy movement'
+);
