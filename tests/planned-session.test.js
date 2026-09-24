@@ -1,2 +1,31 @@
 const assert=require('assert'),planned=require('../web/planned-session.js');
 const vocab=Array.from({length:5},(_,i)=>({id:'V'+(i+1)})),plan=Object.freeze({mode:'accuracy',vocabularyIds:Object.freeze(['V2','V4','V1'])}),s=planned.create(vocab,plan);assert.deepStrictEqual(s.items.map(x=>x.vocabularyId),['V2','V4','V1']);assert.deepStrictEqual(s.items.map(x=>x.mode),['vocabulary','morphology','grammar']);assert.strictEqual(s.planMode,'accuracy');let s1=planned.record(s,s.items[0],{correct:true}),s2=planned.record(s1,s.items[1],{correct:false}),s3=planned.record(s2,s.items[2],{correct:true});assert.strictEqual(planned.summary(s3).complete,true);assert.strictEqual(planned.summary(s3).completion,1);assert.strictEqual(planned.summary(s3).accuracy,2/3);assert.deepStrictEqual(planned.summary(s2).completedIds,['V2','V4']);assert.deepStrictEqual(planned.summary(s2).remainingIds,['V1']);assert.strictEqual(planned.summary(s2).completion,2/3);const restored=planned.restore(vocab,JSON.parse(JSON.stringify(s2)));assert.deepStrictEqual(planned.summary(restored).remainingIds,['V1']);assert.strictEqual(planned.nextIndex(restored),2);assert.strictEqual(restored.correct,1);assert.strictEqual(planned.restore(vocab,{...JSON.parse(JSON.stringify(s2)),completedIds:['V9']}),null);assert.strictEqual(planned.record(s3,s.items[2],{correct:true}),s3);assert(Object.isFrozen(s3));assert.throws(()=>planned.create(vocab,{vocabularyIds:['V9']}),/unknown vocabulary/);console.log('PASS: Planned Session executes adaptive plan order with deterministic mixed modes and completion tracking, restoration and deterministic resume');
+
+const adaptiveProgress={
+  attempts:[
+    {vocabularyId:'V2',type:'vocabulary-recall',correct:true},
+    {vocabularyId:'V2',type:'morphology-recall',correct:false},
+    {vocabularyId:'V2',type:'grammar-recall',correct:true},
+
+    {vocabularyId:'V4',type:'vocabulary-recall',correct:false},
+    {vocabularyId:'V4',type:'morphology-recall',correct:true},
+    {vocabularyId:'V4',type:'grammar-recall',correct:true}
+  ]
+};
+
+const adaptiveSession=planned.create(vocab,plan,adaptiveProgress);
+
+assert.deepStrictEqual(
+  adaptiveSession.items.map(x=>x.mode),
+  ['morphology','vocabulary','grammar'],
+  'planned session must target each item weakest attempted practice mode while preserving deterministic fallback'
+);
+
+const fallbackSession=planned.create(vocab,plan,{attempts:[]});
+assert.deepStrictEqual(
+  fallbackSession.items.map(x=>x.mode),
+  ['vocabulary','morphology','grammar'],
+  'empty progress must preserve the existing deterministic mode rotation'
+);
+
+console.log('PASS: Planned Session adapts practice mode to item-level performance with deterministic fallback');
