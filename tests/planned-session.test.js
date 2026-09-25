@@ -218,3 +218,21 @@ assert(Object.isFrozen(baselineRestored.baselineProgress.attempts[0]));
 console.log(
   'PASS: Planned Session snapshots and restores immutable baseline progress for cross-session mastery comparison'
 );
+
+const legacySaved=JSON.parse(JSON.stringify(baselineSession));
+delete legacySaved.baselineProgress;
+
+const legacyRestored=planned.restore(
+  [{id:'VW',pos:'V2'}],
+  legacySaved
+);
+
+assert.strictEqual(
+  legacyRestored.baselineProgress,
+  null,
+  'legacy sessions without a persisted baseline must not invent an empty mastery baseline'
+);
+
+console.log(
+  'PASS: Planned Session preserves unavailable legacy mastery baseline as null'
+);
