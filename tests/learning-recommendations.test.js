@@ -21,6 +21,7 @@ assert.deepStrictEqual(
     focus:'accuracy',
     objective:'Improve answer accuracy',
     reason:'accuracy below target',
+    trend:'none',
     masteryProgress:goal.masteryProgress,
     planned:3,
     review:1,
@@ -70,4 +71,37 @@ assert.strictEqual(path.reason,'learning goal reached');
 
 console.log(
   'PASS: Guided Learning Path derives stage, objective and plan composition from existing learning signals'
+);
+
+const feedbackPath=rec.path(
+  goal,
+  r,
+  Object.freeze({
+    planned:2,
+    reviewTarget:1,
+    newTarget:1
+  }),
+  Object.freeze({
+    direction:'declined',
+    accuracy:.4,
+    previousAccuracy:.8,
+    delta:-.4,
+    momentum:Object.freeze({
+      level:'struggling',
+      accuracy:.4,
+      sessions:2,
+      newLimitFactor:.4
+    })
+  })
+);
+
+assert.strictEqual(feedbackPath.trend,'declined');
+assert.strictEqual(feedbackPath.objective,'Improve answer accuracy');
+assert.strictEqual(feedbackPath.planned,2);
+assert.strictEqual(feedbackPath.review,1);
+assert.strictEqual(feedbackPath.new,1);
+assert(Object.isFrozen(feedbackPath));
+
+console.log(
+  'PASS: Guided Learning Path incorporates session trend without overriding adaptive-plan allocation'
 );
