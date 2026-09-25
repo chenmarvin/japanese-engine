@@ -5,3 +5,69 @@ assert.deepStrictEqual(r.focus.map(x=>x.vocabularyId),['V1','V2','V3']);assert(r
 progress={attempts:[{vocabularyId:'V2',correct:false,day:0},{vocabularyId:'V3',correct:true,day:0},{vocabularyId:'V3',correct:true,day:1}]};goal=goals.create(vocab,progress,mastery,{now:2*86400000,targetMastered:5,targetAccuracy:.8});r=rec.create(vocab,progress,mastery,goal,{now:2*86400000,limit:3});
 assert.strictEqual(r.focus[0].vocabularyId,'V2');assert.strictEqual(r.focus[0].reason,'needs reinforcement');assert(Object.isFrozen(r));assert(Object.isFrozen(r.focus));
 console.log('PASS: Learning Recommendations prioritizes weak/due/new material deterministically and aligns guidance to learning goals');
+
+const pathPlan=Object.freeze({
+  planned:3,
+  reviewTarget:1,
+  newTarget:2
+});
+
+let path=rec.path(goal,r,pathPlan);
+
+assert.deepStrictEqual(
+  path,
+  {
+    stage:'starting',
+    focus:'accuracy',
+    objective:'Improve answer accuracy',
+    reason:'accuracy below target',
+    masteryProgress:goal.masteryProgress,
+    planned:3,
+    review:1,
+    new:2
+  }
+);
+
+assert(Object.isFrozen(path));
+
+const masteryGoal=Object.freeze({
+  complete:false,
+  masteryProgress:.5,
+  accuracy:.9,
+  targetAccuracy:.8,
+  remainingMastered:3
+});
+
+const masteryRecommendation=Object.freeze({
+  readiness:'mastery'
+});
+
+path=rec.path(masteryGoal,masteryRecommendation,pathPlan);
+
+assert.strictEqual(path.stage,'building');
+assert.strictEqual(path.focus,'mastery');
+assert.strictEqual(path.objective,'Build vocabulary mastery');
+assert.strictEqual(path.reason,'3 mastery items remaining');
+
+const readyGoal=Object.freeze({
+  complete:true,
+  masteryProgress:1,
+  accuracy:.9,
+  targetAccuracy:.8,
+  remainingMastered:0
+});
+
+path=rec.path(
+  readyGoal,
+  Object.freeze({readiness:'maintain'}),
+  pathPlan
+);
+
+assert.strictEqual(path.stage,'ready');
+assert.strictEqual(path.focus,'maintain');
+assert.strictEqual(path.objective,'Maintain mastered material');
+assert.strictEqual(path.reason,'learning goal reached');
+
+console.log(
+  'PASS: Guided Learning Path derives stage, objective and plan composition from existing learning signals'
+);
