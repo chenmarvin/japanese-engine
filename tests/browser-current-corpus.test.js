@@ -52,8 +52,8 @@ assert(
 );
 assert(
   node('#status').innerHTML.includes('Phase 21 · Learning Feedback & Progress Insight') &&
-  node('#status').innerHTML.includes('v0.45 development · cross-session learning feedback and progress insight'),
-  'status must identify the active v0.45 Learning Feedback & Progress Insight phase'
+  node('#status').innerHTML.includes('Released · v0.45.0 · cross-session learning feedback and progress insight'),
+  'status must identify the released v0.45 Learning Feedback & Progress Insight phase'
 );
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000030').key,'destinationMotion','new Help must load on the same page');
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000031').key,'niTargetVsStay','current に-target Help must load on the same page');
