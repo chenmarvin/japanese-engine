@@ -212,8 +212,8 @@ assert(
 );
 
 assert(
-  node('#progress').innerHTML.includes('Mastery progress: 0%'),
-  'initial Guided Learning Path must expose measurable mastery progress'
+  node('#progress').innerHTML.includes('Objective progress: 0%'),
+  'initial Guided Learning Path must expose progress toward the active accuracy objective'
 );
 
 console.log(

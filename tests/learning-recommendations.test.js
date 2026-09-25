@@ -22,6 +22,7 @@ assert.deepStrictEqual(
     objective:'Improve answer accuracy',
     reason:'accuracy below target',
     trend:'none',
+    objectiveProgress:goal.accuracyProgress,
     masteryProgress:goal.masteryProgress,
     planned:3,
     review:1,
@@ -49,6 +50,7 @@ assert.strictEqual(path.stage,'building');
 assert.strictEqual(path.focus,'mastery');
 assert.strictEqual(path.objective,'Build vocabulary mastery');
 assert.strictEqual(path.reason,'3 mastery items remaining');
+assert.strictEqual(path.objectiveProgress,.5);
 
 const readyGoal=Object.freeze({
   complete:true,
@@ -68,6 +70,7 @@ assert.strictEqual(path.stage,'ready');
 assert.strictEqual(path.focus,'maintain');
 assert.strictEqual(path.objective,'Maintain mastered material');
 assert.strictEqual(path.reason,'learning goal reached');
+assert.strictEqual(path.objectiveProgress,1);
 
 console.log(
   'PASS: Guided Learning Path derives stage, objective and plan composition from existing learning signals'
@@ -97,6 +100,7 @@ const feedbackPath=rec.path(
 
 assert.strictEqual(feedbackPath.trend,'declined');
 assert.strictEqual(feedbackPath.objective,'Improve answer accuracy');
+assert.strictEqual(feedbackPath.objectiveProgress,goal.accuracyProgress);
 assert.strictEqual(feedbackPath.planned,2);
 assert.strictEqual(feedbackPath.review,1);
 assert.strictEqual(feedbackPath.new,1);

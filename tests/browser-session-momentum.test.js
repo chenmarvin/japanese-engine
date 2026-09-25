@@ -57,6 +57,11 @@ assert(
   node('#session').innerHTML.includes('Next path: 5 review · 2 new · 7 planned'),
   'completed struggling session must expose 5 due reviews plus at most 2 new items'
 );
+
+assert(
+  node('#session').innerHTML.includes('Objective progress: 0%'),
+  'completed session must expose progress toward the next accuracy objective'
+);
 assert(
   node('#progress').innerHTML.includes('Session momentum: 0% · struggling · new-material factor 40%'),
   'Progress dashboard must refresh immediately after completed-session history is recorded'

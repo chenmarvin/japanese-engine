@@ -31,12 +31,19 @@ function path(goal,recommendation,plan,feedback=null){
     ?feedback.direction
     :'none';
 
+  const objectiveProgress=focus==='maintain'
+    ?1
+    :focus==='accuracy'
+      ?goal.accuracyProgress
+      :goal.masteryProgress;
+
   return Object.freeze({
     stage,
     focus,
     objective,
     reason,
     trend,
+    objectiveProgress,
     masteryProgress:goal.masteryProgress,
     planned:plan.planned,
     review:plan.reviewTarget,
