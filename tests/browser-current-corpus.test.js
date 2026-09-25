@@ -58,7 +58,7 @@ assert(
 
 assert(
   node('#status').innerHTML.includes('Phase 22 · Guided Learning Path') &&
-  node('#status').innerHTML.includes('v0.50 development · guided learning path and learner-facing objectives'),
+  node('#status').innerHTML.includes('Released · v0.50.0 · guided learning path and learner-facing objectives'),
   'status must identify the active v0.50 Guided Learning Path phase'
 );
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000030').key,'destinationMotion','new Help must load on the same page');
