@@ -171,3 +171,21 @@ assert.ok(
 console.log(
   'PASS: v0.45 browser exposes mastery movement from persisted session baseline'
 );
+
+assert.ok(
+  appSource.includes(
+    "!JapanesePlannedSession.summary(learningSession).complete||learningSession.historyRecorded!==true"
+  ),
+  'completed session must remain persisted until its history outcome is recorded'
+);
+
+assert.ok(
+  appSource.includes(
+    "learningSession=Object.freeze({...learningSession,historyRecorded:true});saveSession();renderProgress()"
+  ),
+  'completed session must be cleared only after historyRecorded becomes true'
+);
+
+console.log(
+  'PASS: v0.45 browser preserves completed session until durable history recording'
+);
