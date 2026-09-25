@@ -153,3 +153,21 @@ assert.ok(
 console.log(
   'PASS: v0.45 browser exposes completed-session feedback and cross-session accuracy movement'
 );
+
+assert.ok(
+  appSource.includes(
+    'learningSession.baselineProgress?JapaneseMasteryEngine.movement(vocab,learningSession.baselineProgress,progressState,sum.completedIds,Date.now()):null'
+  ),
+  'completed session must derive mastery movement only when a persisted baseline is available'
+);
+
+assert.ok(
+  appSource.includes(
+    "masteryMovement?masteryMovement.changed+' changed · '+masteryMovement.unchanged+' unchanged':'comparison unavailable'"
+  ),
+  'completed-session UI must expose mastery movement without inventing a legacy baseline'
+);
+
+console.log(
+  'PASS: v0.45 browser exposes mastery movement from persisted session baseline'
+);
