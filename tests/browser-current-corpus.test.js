@@ -195,3 +195,27 @@ assert.ok(
 console.log(
   'PASS: v0.45 browser preserves completed session until durable history recording'
 );
+
+assert(
+  node('#progress').innerHTML.includes('Guided Learning Path'),
+  'Progress must expose the Guided Learning Path'
+);
+
+assert(
+  node('#progress').innerHTML.includes('Stage: starting · Improve answer accuracy'),
+  'initial Guided Learning Path must identify the starting accuracy objective'
+);
+
+assert(
+  node('#progress').innerHTML.includes("Today's path: 0 review · 5 new · 5 planned"),
+  'initial Guided Learning Path must expose the adaptive session composition'
+);
+
+assert(
+  node('#progress').innerHTML.includes('Mastery progress: 0%'),
+  'initial Guided Learning Path must expose measurable mastery progress'
+);
+
+console.log(
+  'PASS: browser exposes Guided Learning Path from existing goal, recommendation and adaptive-plan signals'
+);
