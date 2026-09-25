@@ -141,3 +141,80 @@ assert.strictEqual(rationaleRestored.items[0].reasonAttempts,2);
 console.log(
   'PASS: Planned Session restoration preserves saved adaptive rationale'
 );
+
+const baselineProgress={
+  attempts:[
+    {
+      vocabularyId:'VW',
+      type:'vocabulary-recall',
+      correct:true,
+      day:10
+    },
+    {
+      vocabularyId:'VOTHER',
+      type:'vocabulary-recall',
+      correct:false,
+      day:9
+    }
+  ]
+};
+
+const baselineSession=planned.create(
+  [{id:'VW',pos:'V2'}],
+  {vocabularyIds:['VW']},
+  baselineProgress
+);
+
+assert.deepStrictEqual(
+  baselineSession.baselineProgress,
+  {
+    attempts:[
+      {
+        vocabularyId:'VW',
+        type:'vocabulary-recall',
+        correct:true,
+        day:10
+      }
+    ]
+  }
+);
+
+assert.notStrictEqual(
+  baselineSession.baselineProgress,
+  baselineProgress
+);
+
+assert.notStrictEqual(
+  baselineSession.baselineProgress.attempts,
+  baselineProgress.attempts
+);
+
+assert(Object.isFrozen(baselineSession.baselineProgress));
+assert(Object.isFrozen(baselineSession.baselineProgress.attempts));
+assert(Object.isFrozen(baselineSession.baselineProgress.attempts[0]));
+
+baselineProgress.attempts[0].correct=false;
+
+assert.strictEqual(
+  baselineSession.baselineProgress.attempts[0].correct,
+  true,
+  'session baseline must not change when source progress changes'
+);
+
+const baselineRestored=planned.restore(
+  [{id:'VW',pos:'V2'}],
+  JSON.parse(JSON.stringify(baselineSession))
+);
+
+assert.deepStrictEqual(
+  baselineRestored.baselineProgress,
+  baselineSession.baselineProgress
+);
+
+assert(Object.isFrozen(baselineRestored.baselineProgress));
+assert(Object.isFrozen(baselineRestored.baselineProgress.attempts));
+assert(Object.isFrozen(baselineRestored.baselineProgress.attempts[0]));
+
+console.log(
+  'PASS: Planned Session snapshots and restores immutable baseline progress for cross-session mastery comparison'
+);
