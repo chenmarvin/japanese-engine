@@ -85,10 +85,38 @@ assert.strictEqual(momentum.level,'struggling');
 assert.strictEqual(momentum.newLimitFactor,.4);
 
 node('#sessionStart').onclick();
+
 assert(node('#session').innerHTML.includes('Start 10'));
+
+const pendingPath=JSON.parse(
+  storage.get('japanese-engine-pending-path-v1')
+);
+
+assert.strictEqual(pendingPath.focus,'accuracy');
+assert.strictEqual(pendingPath.transition,'continue');
+assert.strictEqual(
+  pendingPath.objective,
+  'Improve answer accuracy'
+);
+
 node('#sessionStart').onclick();
 
-const next=JSON.parse(storage.get('japanese-engine-active-session-v1'));
+assert.strictEqual(
+  storage.has('japanese-engine-pending-path-v1'),
+  false,
+  'pending path must be consumed when the next session starts'
+);
+
+const next=JSON.parse(
+  storage.get('japanese-engine-active-session-v1')
+);
+
+assert.strictEqual(next.startingPath.focus,'accuracy');
+assert.strictEqual(next.startingPath.transition,'continue');
+assert.strictEqual(
+  next.startingPath.objective,
+  'Improve answer accuracy'
+);
 const seen=new Set(firstIds);
 const unseen=next.items.filter(x=>!seen.has(x.vocabularyId));
 
