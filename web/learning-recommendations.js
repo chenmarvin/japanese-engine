@@ -1,6 +1,6 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.JapaneseLearningRecommendations=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
 function create(vocabulary,progress,mastery,goal,options={}){if(!Array.isArray(vocabulary)||!vocabulary.length)throw new Error('vocabulary required');if(!mastery||typeof mastery.item!=='function')throw new Error('mastery engine required');const now=options.now||0,limit=Math.max(1,Math.min(Number(options.limit)||5,vocabulary.length)),items=vocabulary.map(v=>mastery.item(progress,v.id,now)),order={learning:0,review:1,new:2,mastered:3};items.sort((a,b)=>order[a.state]-order[b.state]||a.dueDay-b.dueDay||a.correct/Math.max(1,a.attempts)-b.correct/Math.max(1,b.attempts)||a.vocabularyId.localeCompare(b.vocabularyId));const focus=items.filter(x=>x.state!=='mastered').slice(0,limit).map(x=>Object.freeze({vocabularyId:x.vocabularyId,state:x.state,level:x.level,dueDay:x.dueDay,reason:x.state==='new'?'new material':x.state==='learning'?'needs reinforcement':'scheduled review'})),readiness=goal&&goal.complete?'maintain':goal&&goal.accuracy<goal.targetAccuracy?'accuracy':'mastery';return Object.freeze({focus:Object.freeze(focus),readiness,message:readiness==='maintain'?'Maintain mastered material':readiness==='accuracy'?'Improve answer accuracy':'Build vocabulary mastery'});}
-function path(goal,recommendation,plan,feedback=null){
+function path(goal,recommendation,plan,feedback=null,previousPath=null){
   if(!goal)throw new Error('goal required');
   if(!recommendation)throw new Error('recommendation required');
   if(!plan)throw new Error('plan required');
@@ -37,12 +37,22 @@ function path(goal,recommendation,plan,feedback=null){
       ?goal.accuracyProgress
       :goal.masteryProgress;
 
+  const previousFocus=previousPath&&previousPath.focus;
+  const transition=!previousFocus
+    ?'initial'
+    :previousFocus===focus
+      ?'continue'
+      :focus==='maintain'||(previousFocus==='accuracy'&&focus==='mastery')
+        ?'advance'
+        :'redirect';
+
   return Object.freeze({
     stage,
     focus,
     objective,
     reason,
     trend,
+    transition,
     objectiveProgress,
     masteryProgress:goal.masteryProgress,
     planned:plan.planned,

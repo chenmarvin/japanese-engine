@@ -22,6 +22,7 @@ assert.deepStrictEqual(
     objective:'Improve answer accuracy',
     reason:'accuracy below target',
     trend:'none',
+    transition:'initial',
     objectiveProgress:goal.accuracyProgress,
     masteryProgress:goal.masteryProgress,
     planned:3,
@@ -108,4 +109,71 @@ assert(Object.isFrozen(feedbackPath));
 
 console.log(
   'PASS: Guided Learning Path incorporates session trend without overriding adaptive-plan allocation'
+);
+
+const transitionGoal={
+  complete:false,
+  masteryProgress:.5,
+  accuracyProgress:1,
+  remainingMastered:5
+};
+
+const transitionRecommendation={readiness:'mastery'};
+const transitionPlan={planned:3,reviewTarget:2,newTarget:1};
+
+const initialPath=rec.path(
+  transitionGoal,
+  transitionRecommendation,
+  transitionPlan
+);
+assert.strictEqual(initialPath.transition,'initial');
+
+const continuedPath=rec.path(
+  transitionGoal,
+  transitionRecommendation,
+  transitionPlan,
+  null,
+  initialPath
+);
+assert.strictEqual(continuedPath.transition,'continue');
+
+const advancedFromAccuracy=rec.path(
+  transitionGoal,
+  transitionRecommendation,
+  transitionPlan,
+  null,
+  {focus:'accuracy'}
+);
+assert.strictEqual(advancedFromAccuracy.transition,'advance');
+
+const maintainGoal={
+  ...transitionGoal,
+  complete:true,
+  masteryProgress:1
+};
+const maintainRecommendation={readiness:'maintain'};
+
+const advancedToMaintain=rec.path(
+  maintainGoal,
+  maintainRecommendation,
+  transitionPlan,
+  null,
+  {focus:'mastery'}
+);
+assert.strictEqual(advancedToMaintain.transition,'advance');
+
+const redirectedToAccuracy=rec.path(
+  {...transitionGoal,accuracyProgress:.5},
+  {readiness:'accuracy'},
+  transitionPlan,
+  null,
+  {focus:'mastery'}
+);
+assert.strictEqual(redirectedToAccuracy.transition,'redirect');
+
+assert(Object.isFrozen(initialPath));
+assert(Object.isFrozen(continuedPath));
+
+console.log(
+  'PASS: Guided Learning Path classifies objective continuity as initial, continue, advance or redirect'
 );
