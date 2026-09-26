@@ -124,3 +124,187 @@ assert.strictEqual(redirectedState.path.transition,'redirect');
 console.log(
   'PASS: Learning Path Execution advances from accuracy to mastery and redirects from mastery to accuracy using real learning state'
 );
+
+/*
+ * Complete the learning goal with both vocabulary items at mastery
+ * level 5 and perfect aggregate accuracy.
+ *
+ * This must advance the active objective from mastery to maintain.
+ */
+const completedProgress={
+  attempts:[
+    attempt('V1',true,0),
+    attempt('V1',true,0),
+    attempt('V1',true,0),
+    attempt('V1',true,0),
+    attempt('V1',true,0),
+
+    attempt('V2',true,0),
+    attempt('V2',true,0),
+    attempt('V2',true,0),
+    attempt('V2',true,0),
+    attempt('V2',true,0)
+  ]
+};
+
+const completedState=pathFor(
+  completedProgress,
+  masteryState.path
+);
+
+assert.strictEqual(
+  mastery.item(completedProgress,'V1',0).state,
+  'mastered'
+);
+assert.strictEqual(
+  mastery.item(completedProgress,'V2',0).state,
+  'mastered'
+);
+
+assert.strictEqual(completedState.goal.mastered,2);
+assert.strictEqual(completedState.goal.masteryProgress,1);
+assert.strictEqual(completedState.goal.accuracy,1);
+assert.strictEqual(completedState.goal.complete,true);
+
+assert.strictEqual(
+  completedState.recommendation.readiness,
+  'maintain'
+);
+
+assert.strictEqual(completedState.path.stage,'ready');
+assert.strictEqual(completedState.path.focus,'maintain');
+assert.strictEqual(
+  completedState.path.objective,
+  'Maintain mastered material'
+);
+assert.strictEqual(
+  completedState.path.reason,
+  'learning goal reached'
+);
+assert.strictEqual(completedState.path.objectiveProgress,1);
+assert.strictEqual(completedState.path.transition,'advance');
+
+/*
+ * Once maintenance is active, recalculating the same completed goal
+ * must continue maintenance rather than repeatedly report advancement.
+ */
+const maintainedState=pathFor(
+  completedProgress,
+  completedState.path
+);
+
+assert.strictEqual(maintainedState.goal.complete,true);
+assert.strictEqual(
+  maintainedState.recommendation.readiness,
+  'maintain'
+);
+assert.strictEqual(maintainedState.path.focus,'maintain');
+assert.strictEqual(maintainedState.path.transition,'continue');
+assert.strictEqual(maintainedState.path.objectiveProgress,1);
+
+console.log(
+  'PASS: Learning Path Execution advances from mastery to maintain at goal completion and then continues maintenance'
+);
+
+/*
+ * Goal completion must propagate into the real Adaptive Study Plan.
+ *
+ * Immediately after mastery, level-5 items are not due for 30 days,
+ * so maintenance mode is active but there is nothing to schedule.
+ */
+const adaptivePlan=require('../web/adaptive-study-plan.js');
+
+const immediateMaintenancePlan=adaptivePlan.create(
+  vocab,
+  completedProgress,
+  mastery,
+  completedState.goal,
+  completedState.recommendation,
+  {
+    now:0,
+    target:2,
+    newLimit:2
+  }
+);
+
+assert.strictEqual(immediateMaintenancePlan.mode,'maintenance');
+assert.strictEqual(immediateMaintenancePlan.planned,0);
+assert.strictEqual(immediateMaintenancePlan.reviewTarget,0);
+assert.strictEqual(immediateMaintenancePlan.newTarget,0);
+
+const immediateMaintenanceStatus=
+  adaptivePlan.status(immediateMaintenancePlan);
+
+assert.strictEqual(immediateMaintenanceStatus.ready,false);
+assert.strictEqual(
+  immediateMaintenanceStatus.message,
+  'All caught up'
+);
+
+/*
+ * Level 5 uses the 30-day mastery interval. Once that interval
+ * expires, both mastered items become due maintenance reviews.
+ */
+const DAY=86400000;
+
+const dueMaintenanceGoal=goals.create(
+  vocab,
+  completedProgress,
+  mastery,
+  {
+    now:30*DAY,
+    targetMastered:2,
+    targetAccuracy:.8
+  }
+);
+
+const dueMaintenanceRecommendation=recommendations.create(
+  vocab,
+  completedProgress,
+  mastery,
+  dueMaintenanceGoal,
+  {
+    now:30*DAY,
+    limit:2
+  }
+);
+
+const dueMaintenancePlan=adaptivePlan.create(
+  vocab,
+  completedProgress,
+  mastery,
+  dueMaintenanceGoal,
+  dueMaintenanceRecommendation,
+  {
+    now:30*DAY,
+    target:2,
+    newLimit:2
+  }
+);
+
+assert.strictEqual(dueMaintenanceGoal.complete,true);
+assert.strictEqual(
+  dueMaintenanceRecommendation.readiness,
+  'maintain'
+);
+assert.strictEqual(dueMaintenancePlan.mode,'maintenance');
+assert.strictEqual(dueMaintenancePlan.planned,2);
+assert.strictEqual(dueMaintenancePlan.reviewTarget,2);
+assert.strictEqual(dueMaintenancePlan.newTarget,0);
+assert.deepStrictEqual(
+  dueMaintenancePlan.vocabularyIds,
+  ['V1','V2']
+);
+
+const dueMaintenanceStatus=
+  adaptivePlan.status(dueMaintenancePlan);
+
+assert.strictEqual(dueMaintenanceStatus.ready,true);
+assert.strictEqual(
+  dueMaintenanceStatus.message,
+  'Maintenance · 2 review · 0 new'
+);
+
+console.log(
+  'PASS: completed goals enter maintenance, remain caught up before due date, and schedule mastered reviews when due'
+);
