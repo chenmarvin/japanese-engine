@@ -236,3 +236,39 @@ assert.strictEqual(
 console.log(
   'PASS: Planned Session preserves unavailable legacy mastery baseline as null'
 );
+
+const startingPath=Object.freeze({
+  stage:'starting',
+  focus:'accuracy',
+  objective:'Improve answer accuracy',
+  transition:'initial',
+  objectiveProgress:0
+});
+
+const pathSession=planned.create(
+  vocab,
+  plan,
+  {attempts:[]},
+  startingPath
+);
+
+assert.deepStrictEqual(pathSession.startingPath,startingPath);
+assert(Object.isFrozen(pathSession.startingPath));
+
+const pathRestored=planned.restore(
+  vocab,
+  JSON.parse(JSON.stringify(pathSession))
+);
+
+assert.deepStrictEqual(pathRestored.startingPath,startingPath);
+assert(Object.isFrozen(pathRestored.startingPath));
+
+const legacyPathSaved=JSON.parse(JSON.stringify(pathSession));
+delete legacyPathSaved.startingPath;
+
+const legacyPathRestored=planned.restore(vocab,legacyPathSaved);
+assert.strictEqual(legacyPathRestored.startingPath,null);
+
+console.log(
+  'PASS: Planned Session preserves immutable starting Guided Learning Path across persistence and legacy restore'
+);

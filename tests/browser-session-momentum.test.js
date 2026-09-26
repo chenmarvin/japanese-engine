@@ -46,6 +46,11 @@ assert(
   'completed session must expose the updated Guided Learning Path'
 );
 assert(
+  node('#session').innerHTML.includes('Path transition: continue'),
+  'first struggling session must continue the existing accuracy objective'
+);
+
+assert(
   node('#session').innerHTML.includes('Session trend: first'),
   'first completed session must establish the Guided Learning Path feedback baseline'
 );
