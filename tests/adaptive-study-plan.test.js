@@ -278,3 +278,125 @@ assert.deepStrictEqual(
 console.log(
   'PASS: v0.60 accuracy execution prioritizes weak attempted vocabulary deterministically'
 );
+
+/*
+ * Phase 24 / v0.60 Slice 2
+ *
+ * Adaptive vocabulary selection must be traceable independently of
+ * Planned Session exercise-mode rationale. The plan must preserve the
+ * selected vocabulary ID and why learner state caused that vocabulary
+ * to enter the session.
+ */
+assert(Array.isArray(accuracyPlan.selections));
+
+assert.deepStrictEqual(
+  accuracyPlan.selections.map(x=>x.vocabularyId),
+  accuracyPlan.vocabularyIds,
+  'selection trace must remain one-to-one and ordered with vocabularyIds'
+);
+
+assert.deepStrictEqual(
+  accuracyPlan.selections.slice(0,2),
+  [
+    {
+      vocabularyId:'A2',
+      reason:'accuracy-weakness',
+      accuracy:0,
+      attempts:2
+    },
+    {
+      vocabularyId:'A1',
+      reason:'accuracy-weakness',
+      accuracy:.5,
+      attempts:2
+    }
+  ],
+  'accuracy selections must expose deterministic learner-state rationale'
+);
+
+assert(Object.isFrozen(accuracyPlan.selections));
+assert(Object.isFrozen(accuracyPlan.selections[0]));
+
+assert.deepStrictEqual(
+  accuracyPlanRepeat.selections,
+  accuracyPlan.selections,
+  'identical learner state must produce identical selection traceability'
+);
+
+console.log(
+  'PASS: v0.60 adaptive plan exposes immutable deterministic accuracy selection traceability'
+);
+
+/*
+ * Selection traceability distinguishes accuracy weakness, ordinary
+ * scheduled review, and controlled introduction of new material.
+ */
+assert.deepStrictEqual(
+  reviewNormal.selections.map(x=>x.vocabularyId),
+  reviewNormal.vocabularyIds,
+  'review/new selection trace must remain aligned with vocabularyIds'
+);
+
+assert(
+  reviewNormal.selections.some(x=>x.reason==='accuracy-weakness'),
+  'accuracy plan must preserve weakness rationale for attempted reviews'
+);
+
+assert(
+  reviewNormal.selections.some(x=>x.reason==='new-material'),
+  'accuracy plan must preserve new-material rationale for unseen items'
+);
+
+for(const selection of reviewNormal.selections){
+  assert(Object.isFrozen(selection));
+}
+
+/*
+ * Force a mastery objective while retaining the same due attempted
+ * material. Without an accuracy objective, those items must be traced
+ * as ordinary scheduled reviews.
+ */
+const scheduledReviewGoal=Object.freeze({
+  ...reviewGoal,
+  complete:false,
+  accuracy:1,
+  targetAccuracy:.8
+});
+
+const scheduledReviewRecommendation=Object.freeze({
+  readiness:'mastery',
+  focus:Object.freeze([]),
+  message:'Build vocabulary mastery'
+});
+
+const scheduledReviewPlan=adaptive.create(
+  reviewVocab,
+  reviewProgress,
+  mastery,
+  scheduledReviewGoal,
+  scheduledReviewRecommendation,
+  {
+    now:reviewNow,
+    target:2,
+    newLimit:0
+  }
+);
+
+assert.strictEqual(scheduledReviewPlan.mode,'mastery');
+assert(scheduledReviewPlan.selections.length>0);
+
+assert(
+  scheduledReviewPlan.selections.every(
+    x=>x.reason==='scheduled-review'
+  ),
+  'non-accuracy due reviews must expose scheduled-review rationale'
+);
+
+assert.deepStrictEqual(
+  scheduledReviewPlan.selections.map(x=>x.vocabularyId),
+  scheduledReviewPlan.vocabularyIds
+);
+
+console.log(
+  'PASS: v0.60 adaptive plan distinguishes accuracy-weakness, scheduled-review and new-material trace reasons'
+);
