@@ -162,3 +162,119 @@ assert.strictEqual(malformedMomentum.newTarget,5);
 
 console.log('PASS: due reviews survive low session momentum and momentum factors are safely bounded');
 
+/*
+ * Phase 24 / v0.60 Slice 1
+ *
+ * Accuracy execution must not depend only on the bounded
+ * recommendation.focus list. When the active objective is accuracy,
+ * weak attempted vocabulary must be prioritized ahead of unseen/new
+ * material even when that weak item was omitted from recommendation
+ * focus because of its limit.
+ */
+const accuracyVocab=[
+  {id:'A1'},
+  {id:'A2'},
+  {id:'A3'},
+  {id:'A4'},
+  {id:'A5'}
+];
+
+const accuracyProgress={
+  attempts:[
+    {vocabularyId:'A1',correct:false,day:0},
+    {vocabularyId:'A1',correct:true,day:1},
+
+    {vocabularyId:'A2',correct:false,day:0},
+    {vocabularyId:'A2',correct:false,day:1},
+
+    {vocabularyId:'A3',correct:true,day:0},
+    {vocabularyId:'A3',correct:true,day:1}
+  ]
+};
+
+const accuracyNow=2*86400000;
+
+const accuracyGoal=goals.create(
+  accuracyVocab,
+  accuracyProgress,
+  mastery,
+  {
+    now:accuracyNow,
+    targetMastered:5,
+    targetAccuracy:.9
+  }
+);
+
+/*
+ * Use an intentionally bounded upstream recommendation hint.
+ * A1 is recommended, but A2 is objectively weaker in learner state.
+ * The planner must execute the accuracy objective across the full
+ * eligible learner state rather than blindly preserving this hint.
+ */
+const accuracyRecommendation=Object.freeze({
+  readiness:'accuracy',
+  focus:Object.freeze([
+    Object.freeze({
+      vocabularyId:'A1',
+      state:'learning',
+      reason:'needs reinforcement'
+    })
+  ]),
+  message:'Improve answer accuracy'
+});
+
+assert.strictEqual(accuracyRecommendation.readiness,'accuracy');
+assert.strictEqual(accuracyRecommendation.focus.length,1);
+assert.strictEqual(accuracyRecommendation.focus[0].vocabularyId,'A1');
+
+const accuracyPlan=adaptive.create(
+  accuracyVocab,
+  accuracyProgress,
+  mastery,
+  accuracyGoal,
+  accuracyRecommendation,
+  {
+    now:accuracyNow,
+    target:3,
+    newLimit:3
+  }
+);
+
+assert.strictEqual(accuracyPlan.mode,'accuracy');
+
+assert.deepStrictEqual(
+  accuracyPlan.vocabularyIds.slice(0,2),
+  ['A2','A1'],
+  'accuracy execution must prioritize attempted items by weakest accuracy, independent of bounded recommendation focus'
+);
+
+assert(
+  accuracyPlan.vocabularyIds.indexOf('A2') <
+  accuracyPlan.vocabularyIds.findIndex(
+    id=>mastery.item(accuracyProgress,id,accuracyNow).state==='new'
+  ),
+  'weak attempted vocabulary must precede unseen/new material'
+);
+
+const accuracyPlanRepeat=adaptive.create(
+  accuracyVocab,
+  accuracyProgress,
+  mastery,
+  accuracyGoal,
+  accuracyRecommendation,
+  {
+    now:accuracyNow,
+    target:3,
+    newLimit:3
+  }
+);
+
+assert.deepStrictEqual(
+  accuracyPlanRepeat.vocabularyIds,
+  accuracyPlan.vocabularyIds,
+  'identical learner state must produce deterministic accuracy selection'
+);
+
+console.log(
+  'PASS: v0.60 accuracy execution prioritizes weak attempted vocabulary deterministically'
+);
