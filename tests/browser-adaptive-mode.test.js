@@ -108,6 +108,38 @@ assert.strictEqual(
   'restored session must preserve the originally planned adaptive mode'
 );
 
+/*
+ * Phase 24 / v0.60 Slice 3
+ *
+ * The browser must retain and expose why vocabulary was selected by the
+ * adaptive study plan, separately from why its practice mode was selected.
+ */
+assert.strictEqual(
+  target.selectionReason,
+  'accuracy-weakness',
+  'browser-created session must retain adaptive vocabulary-selection rationale'
+);
+
+assert.strictEqual(
+  restored.items.find(x=>x.vocabularyId==='V000001').selectionReason,
+  'accuracy-weakness',
+  'restored browser session must retain adaptive vocabulary-selection rationale'
+);
+
+assert(
+  node('#session').innerHTML.includes('Why selected: accuracy weakness'),
+  'active session must show the learner why this vocabulary was selected'
+);
+
+assert(
+  node('#session').innerHTML.includes('Why practice:'),
+  'active session must keep practice-mode rationale distinct from vocabulary-selection rationale'
+);
+
 console.log(
   'PASS: browser uses persisted Progress history to select and preserve weakest-item adaptive practice mode'
+);
+
+console.log(
+  'PASS: v0.60 browser exposes adaptive vocabulary-selection rationale separately from practice-mode rationale'
 );

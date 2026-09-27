@@ -142,6 +142,91 @@ console.log(
   'PASS: Planned Session restoration preserves saved adaptive rationale'
 );
 
+/*
+ * Phase 24 / v0.60 Slice 3
+ *
+ * AdaptiveStudyPlan selection rationale answers why vocabulary entered
+ * the session. It is distinct from PlannedSession.reason, which answers
+ * why a particular practice mode was chosen.
+ *
+ * Planned Session must carry the plan-level rationale across creation
+ * and persistence without changing the existing mode rationale.
+ */
+const selectionTracePlan={
+  mode:'accuracy',
+  vocabularyIds:['VW'],
+  selections:[
+    Object.freeze({
+      vocabularyId:'VW',
+      reason:'accuracy-weakness',
+      accuracy:.5,
+      attempts:2
+    })
+  ]
+};
+
+const selectionTraceSession=planned.create(
+  [{id:'VW',pos:'V2'}],
+  selectionTracePlan,
+  {
+    attempts:[
+      {vocabularyId:'VW',type:'vocabulary-recall',correct:true},
+      {vocabularyId:'VW',type:'morphology-recall',correct:false},
+      {vocabularyId:'VW',type:'morphology-recall',correct:true},
+      {vocabularyId:'VW',type:'grammar-recall',correct:true}
+    ]
+  }
+);
+
+assert.strictEqual(
+  selectionTraceSession.items[0].reason,
+  'weakness',
+  'practice-mode rationale must remain independent'
+);
+
+assert.strictEqual(
+  selectionTraceSession.items[0].selectionReason,
+  'accuracy-weakness'
+);
+
+assert.strictEqual(
+  selectionTraceSession.items[0].selectionAccuracy,
+  .5
+);
+
+assert.strictEqual(
+  selectionTraceSession.items[0].selectionAttempts,
+  2
+);
+
+const selectionTraceRestored=planned.restore(
+  [{id:'VW',pos:'V2'}],
+  JSON.parse(JSON.stringify(selectionTraceSession))
+);
+
+assert.strictEqual(
+  selectionTraceRestored.items[0].selectionReason,
+  'accuracy-weakness',
+  'saved adaptive selection rationale must survive restoration'
+);
+
+assert.strictEqual(
+  selectionTraceRestored.items[0].selectionAccuracy,
+  .5
+);
+
+assert.strictEqual(
+  selectionTraceRestored.items[0].selectionAttempts,
+  2
+);
+
+assert(Object.isFrozen(selectionTraceSession.items[0]));
+assert(Object.isFrozen(selectionTraceRestored.items[0]));
+
+console.log(
+  'PASS: v0.60 Planned Session carries and restores adaptive vocabulary-selection rationale independently of practice-mode rationale'
+);
+
 const baselineProgress={
   attempts:[
     {
