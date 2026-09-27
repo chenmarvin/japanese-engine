@@ -4,6 +4,7 @@ const sentences=batches.flatMap(b=>b.sentences);assert.strictEqual(sentences.len
 const uncovered=[];let sp=0,gp=0,ep=0;
 for(const s of sentences){const sps=engine.detectStructuralPatterns(s.japanese),gps=engine.detectGrammarPatterns(s.japanese),eps=engine.detectExpressions(s.japanese);if(sps.length)sp++;if(gps.length)gp++;if(eps.length)ep++;if(!sps.length&&!gps.length&&!eps.length)uncovered.push(s);}
 const reviewedBoundaries=Object.freeze({
+  S000014:'conditional と clause remains outside the current controlled GP registry and must not be misclassified as companion SP000006',
   S000075:'contrastive が clause remains outside the current controlled GP registry',
   S000098:'いただきます is a formulaic meal expression without a current controlled EP',
   S000099:'ごちそうさまでした is a formulaic meal expression and lexical まで must not become SP000020',

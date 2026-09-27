@@ -19,6 +19,7 @@ for(const s of sentences){
 assert.strictEqual(sentences.length,200);
 assert.ok(structuralSentenceCount>=sentences.length-noPrimary.length,'multi-layer structural coverage must not be lower than legacy primary coverage');
 const reviewedAnalyticalGaps=Object.freeze({
+    S000014:'conditional と clause is valid Japanese but remains outside the current controlled GP registry; it must not be misclassified as companion と',
   S000075:'contrastive が clause remains outside the current controlled GP registry',
   S000098:'いただきます is a formulaic meal expression without a current controlled EP',
   S000099:'ごちそうさまでした is a formulaic meal expression and must not be misclassified as SP000020 まで',

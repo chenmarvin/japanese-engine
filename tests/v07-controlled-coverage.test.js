@@ -4,8 +4,8 @@ const sentences=batches.flatMap(b=>b.sentences),rows=sentences.map(s=>{const sp=
 assert.strictEqual(rows.length,233,'v0.7 acceptance corpus must contain 233 Core Examples');
 assert.deepStrictEqual(rows.map(x=>x.id),Array.from({length:233},(_,i)=>`S${String(i+1).padStart(6,'0')}`),'v0.7 Core Example IDs must remain contiguous');
 const covered=rows.filter(x=>x.sp.length||x.gp.length||x.ep.length),gaps=rows.filter(x=>!x.sp.length&&!x.gp.length&&!x.ep.length);
-const reviewedGapIds=['S000075','S000098','S000099','S000166','S000178'];
-assert.strictEqual(covered.length,228,'current-engine evidenced analytical coverage over the 233-example v0.7 boundary must remain 228/233');
+const reviewedGapIds=['S000014','S000075','S000098','S000099','S000166','S000178'];
+assert.strictEqual(covered.length,227,'current-engine evidenced analytical coverage over the 233-example v0.7 boundary must remain 227/233');
 assert.deepStrictEqual(gaps.map(x=>x.id),reviewedGapIds,'v0.7 boundary must contain exactly the reviewed analytical gaps');
 assert.strictEqual(covered.length+gaps.length,233,'v0.7 analytical accounting must preserve the complete denominator');
 const s215=rows.find(x=>x.id==='S000215');assert.deepStrictEqual(s215.sp,['SP000003'],'current S000215 practical example must retain object-action evidence');assert.deepStrictEqual(s215.gp,[],'nominal 後 must not be misclassified as Vた後で GP000011');

@@ -9,6 +9,6 @@ assert.strictEqual(e3.length,170);assert.strictEqual(e3[0].id,'S001001');assert.
 assert.deepStrictEqual({gp:gp.patterns.length,sp:sp.patterns.length,ep:ep.patterns.length,help:help.topics.length},{gp:23,sp:22,ep:9,help:32});
 assert.strictEqual(gp.getById('GP000022').patternJa,'～ば');assert.strictEqual(gp.getById('GP000023').patternJa,'～たら');assert.strictEqual(help.getById('HT000032').key,'baTaraConditionals');
 const gaps=e3.filter(s=>![...engine.detectStructuralPatterns(s.japanese),...engine.detectGrammarPatterns(s.japanese),...engine.detectExpressions(s.japanese)].length).map(s=>s.id);
-assert.deepStrictEqual(gaps,['S001045','S001071','S001115','S001147']);assert.strictEqual(e3.length-gaps.length,166);
+assert.deepStrictEqual(gaps,['S001009','S001045','S001071','S001081','S001112','S001115','S001139','S001147','S001149']);assert.strictEqual(e3.length-gaps.length,161);
 assert(html.includes('<title>Japanese Engine v0.35.0</title>'));assert(html.includes('<span class="version">v0.35.0</span>'));assert(html.includes('<footer>Japanese Engine · JE-SRS-001 · v0.35.0</footer>'));
-console.log('PASS: v0.35 release baseline frozen at vocabulary=1170, final N4 examples=170, coverage=166/170, GP=23, SP=22, EP=9, Help=32, endpoint V001170/S001170 and release identity v0.35.0');
+console.log('PASS: v0.35 release baseline frozen at vocabulary=1170, final N4 examples=170, coverage=161/170, GP=23, SP=22, EP=9, Help=32, endpoint V001170/S001170 and release identity v0.35.0');

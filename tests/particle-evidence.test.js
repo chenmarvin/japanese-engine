@@ -104,3 +104,182 @@ for (const sentence of [
 }
 
 console.log('PASS: v0.10 controlled で means/instrument vs action-location discrimination verified');
+
+// Regression: copular/continuative で and とき must not become structural particle evidence.
+for (const text of [
+  'このかばんは小さいですが、便利です。',
+  '祖母は八十歳ですが、とても元気です。',
+  '京都は古いお寺で有名です。'
+]) {
+  assert.ok(
+    !roles(text).includes('で:action-location'),
+    `copular/continuative で must not become action-location evidence: ${text}`
+  );
+}
+
+for (const text of [
+  '晩ご飯を作るとき、野菜を切ります。',
+  '会社へ行くとき、次の駅で電車を降ります。'
+]) {
+  assert.ok(
+    !roles(text).includes('と:companion'),
+    `とき must not become companion と evidence: ${text}`
+  );
+}
+
+assert.ok(
+  !roles('東京では電車がとても便利です。').includes('で:action-location'),
+  'non-action 東京では must not become action-location evidence'
+);
+
+assert.ok(
+  roles('学校では勉強します。').includes('で:action-location'),
+  'genuine location では + action must remain action-location evidence'
+);
+
+assert.ok(
+  roles('友達と映画を見ます。').includes('と:companion'),
+  'genuine companion と must remain companion evidence'
+);
+
+
+// Semantic-role contract: surface で / と alone is not sufficient evidence.
+for (const text of [
+  '今日は一人で晩ご飯を食べます。',
+  'みかんを八つ買います。家族で食べます。',
+  'この荷物は重いです。二人で持ちます。',
+  '果物の中で、りんごが一番好きです。',
+  '来月、仕事で東京へ行きます。',
+  'パスポートのことで大使館へ行きます。',
+  'コーヒーは要りません。水で結構です。',
+  '旅行ではパスポートが大切です。'
+]) {
+  assert.ok(
+    !roles(text).includes('で:action-location'),
+    `non-location で must not become action-location evidence: ${text}`
+  );
+}
+
+for (const text of [
+  '朝ご飯にパンと卵を食べます。',
+  'この紙に名前と電話番号を書きます。',
+  '朝と夜に歯を磨きます。',
+  '旅行にはお金とパスポートが要ります。',
+  '庭に花と大きな木があります。',
+  '冷蔵庫に牛乳と卵があります。',
+  'この方法が一番いいと思います。',
+  '分からないことは先生に質問をします。'
+]) {
+  assert.ok(
+    !roles(text).includes('と:companion'),
+    `non-companion と must not become companion evidence: ${text}`
+  );
+}
+
+for (const text of [
+  '友達と映画を見ます。',
+  '家族と日本へ行きます。',
+  '教室で先生と日本語を練習します。',
+  '公園で女の子が犬と遊んでいます。'
+]) {
+  assert.ok(
+    roles(text).includes('と:companion'),
+    `genuine companion と must remain companion evidence: ${text}`
+  );
+}
+
+for (const text of [
+  '公園で走ります。',
+  '会社で働きます。',
+  '図書館で本を読みます。',
+  '病院で待ちます。'
+]) {
+  assert.ok(
+    roles(text).includes('で:action-location'),
+    `genuine action-location で must remain location evidence: ${text}`
+  );
+}
+
+console.log('PASS: conservative で/と semantic-role contract verified');
+
+console.log('PASS: copular/continuative で and とき false-positive guards verified');
+
+//
+// Semantic particle-evidence regression matrix.
+// These pairs protect role semantics independently of corpus coverage counts.
+//
+{
+  const has=(text,particle,role)=>
+    evidence.hasRole(text,particle,role);
+
+  const positive=[
+    ['学校で勉強します。','で','action-location'],
+    ['試験では鉛筆で答えを書きます。','で','means-instrument'],
+    ['鉛筆で名前を書きます。','で','means-instrument'],
+    ['電車で学校へ行きます。','で','means-instrument'],
+
+    ['友達と映画を見ます。','と','companion'],
+    ['友達とテニスをします。','と','companion'],
+    ['同僚と食事しました。','と','companion'],
+    ['友達とカラオケで歌を歌います。','と','companion'],
+    ['駅で友達と別れました。','と','companion'],
+
+    ['「いただきます」と言います。','と','quotation']
+  ];
+
+  for(const [text,particle,role] of positive)
+    assert.ok(
+      has(text,particle,role),
+      `${text} must provide ${particle}:${role}`
+    );
+
+  const negative=[
+    ['授業でこのテキストを使います。','で','action-location'],
+    ['日本語の授業で短い作文を書きます。','で','action-location'],
+    ['試験では鉛筆で答えを書きます。','で','action-location'],
+    ['家庭で日本語を話す人もいます。','で','action-location'],
+    ['父と母と子どもが三人います。','と','companion'],
+    ['一人で食事します。','で','action-location'],
+    ['家族で食事します。','で','action-location'],
+    ['仕事で東京へ行きます。','で','action-location'],
+    ['木綿でできています。','で','action-location'],
+    ['住んでいます。','で','action-location'],
+    ['転んで泣いています。','で','action-location'],
+    ['台風が近づいているので、今日は家にいます。','で','action-location'],
+    ['だれでも利用できます。','で','action-location'],
+    ['おいでになる。','で','action-location'],
+
+    ['パンと卵を食べます。','と','companion'],
+    ['朝と夜に歯を磨きます。','と','companion'],
+    ['水がないと、魚は死にます。','と','companion'],
+    ['秋になると、木の葉が赤くなります。','と','companion'],
+    ['ほとんど終わりました。','と','companion'],
+    ['やっと終わりました。','と','companion'],
+    ['田中と申します。','と','companion']
+  ];
+
+  for(const [text,particle,role] of negative)
+    assert.ok(
+      !has(text,particle,role),
+      `${text} must not provide ${particle}:${role}`
+    );
+}
+
+// Controlled location head may follow a genitive modifier.
+assert.ok(
+  roles('駅の近くの喫茶店で友達と会います。').includes('で:action-location'),
+  'genitive-modified 喫茶店 must remain action-location evidence'
+);
+
+// Lexical suffix collision must remain blocked.
+assert.ok(
+  !roles('家庭で日本語を話す人もいます。').includes('で:action-location'),
+  '家庭 must not be misread as atomic location 庭'
+);
+assert.ok(
+  roles('兄と私は同じ会社で働いています。').includes('で:action-location'),
+  '同じ + controlled location head must preserve action-location evidence'
+);
+
+
+console.log('PASS: semantic particle-evidence positive/negative regression matrix verified');

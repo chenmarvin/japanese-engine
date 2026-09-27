@@ -20,6 +20,6 @@ const rows=e.sentences.map(s=>({id:s.id,japanese:s.japanese,covered:
   engine.detectExpressions(s.japanese).length>0
 }));
 const gaps=rows.filter(x=>!x.covered);
-assert.strictEqual(rows.filter(x=>x.covered).length,195,'v0.32 reviewed contextual coverage baseline must remain 195/200');
-assert.deepStrictEqual(gaps.map(x=>x.id),['S000824','S000906','S000917','S000922','S000984'],'only the five reviewed intentional lexical/discourse boundaries may remain uncovered');
-console.log('PASS: v0.32 release baseline frozen at vocabulary=1000, examples=1000, GP=21, SP=22, EP=9, contextual coverage=195/200 with exactly 5 intentional lexical/discourse boundaries');
+assert.strictEqual(rows.filter(x=>x.covered).length,191,'v0.32 frozen contextual corpus under the current semantic detector must cover 191/200');
+assert.deepStrictEqual(gaps.map(x=>x.id),['S000824','S000860','S000906','S000916','S000917','S000922','S000943','S000982','S000984'],'only the nine reviewed current-semantic analytical boundaries may remain uncovered');
+console.log('PASS: v0.32 release artifacts remain frozen at vocabulary=1000, examples=1000, GP=21, SP=22, EP=9; frozen contextual corpus has current-semantic coverage=191/200 with exactly 9 reviewed analytical boundaries');
