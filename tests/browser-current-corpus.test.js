@@ -64,8 +64,8 @@ assert(
 
 assert(
   node('#status').innerHTML.includes('Phase 23 · Learning Path Execution') &&
-  node('#status').innerHTML.includes('v0.55 development · objective continuity and learning-path transitions'),
-  'status must identify the active v0.55 Learning Path Execution phase'
+  node('#status').innerHTML.includes('Released · v0.55.0 · objective continuity and learning-path transitions'),
+  'status must identify the released v0.55 Learning Path Execution phase'
 );
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000030').key,'destinationMotion','new Help must load on the same page');
 assert.strictEqual(context.JapaneseHelpEngine.getTopic('HT000031').key,'niTargetVsStay','current に-target Help must load on the same page');
