@@ -400,3 +400,99 @@ assert.deepStrictEqual(
 console.log(
   'PASS: v0.60 adaptive plan distinguishes accuracy-weakness, scheduled-review and new-material trace reasons'
 );
+
+/*
+ * Phase 24 / v0.60 acceptance hardening
+ *
+ * Adaptive execution must remain corpus-neutral across the frozen
+ * N5/N4 boundary and must not mutate controlled vocabulary records.
+ */
+const crossLevelVocabulary=Object.freeze([
+  Object.freeze({id:'V000600',jlpt:'N5'}),
+  Object.freeze({id:'V000601',jlpt:'N4'})
+]);
+
+const crossLevelProgress=Object.freeze({
+  attempts:Object.freeze([
+    Object.freeze({
+      vocabularyId:'V000600',
+      correct:false,
+      day:0
+    }),
+    Object.freeze({
+      vocabularyId:'V000601',
+      correct:true,
+      day:0
+    }),
+    Object.freeze({
+      vocabularyId:'V000601',
+      correct:true,
+      day:1
+    })
+  ])
+});
+
+const crossLevelNow=4*86400000;
+
+const crossLevelGoal=goals.create(
+  crossLevelVocabulary,
+  crossLevelProgress,
+  mastery,
+  {
+    now:crossLevelNow,
+    targetMastered:2,
+    targetAccuracy:.8
+  }
+);
+
+const crossLevelRecommendation=rec.create(
+  crossLevelVocabulary,
+  crossLevelProgress,
+  mastery,
+  crossLevelGoal,
+  {
+    now:crossLevelNow,
+    limit:2
+  }
+);
+
+const crossLevelBefore=JSON.stringify(crossLevelVocabulary);
+
+const crossLevelPlan=adaptive.create(
+  crossLevelVocabulary,
+  crossLevelProgress,
+  mastery,
+  crossLevelGoal,
+  crossLevelRecommendation,
+  {
+    now:crossLevelNow,
+    target:2,
+    newLimit:2
+  }
+);
+
+assert.deepStrictEqual(
+  new Set(crossLevelPlan.vocabularyIds),
+  new Set(['V000600','V000601']),
+  'adaptive execution must operate across the N5/N4 corpus boundary'
+);
+
+assert.strictEqual(
+  crossLevelPlan.vocabularyIds[0],
+  'V000600',
+  'weak N5 material must be prioritized independently of JLPT level'
+);
+
+assert.strictEqual(
+  JSON.stringify(crossLevelVocabulary),
+  crossLevelBefore,
+  'adaptive execution must not mutate controlled vocabulary'
+);
+
+assert(Object.isFrozen(crossLevelVocabulary));
+assert(Object.isFrozen(crossLevelVocabulary[0]));
+assert(Object.isFrozen(crossLevelVocabulary[1]));
+
+console.log(
+  'PASS: v0.60 adaptive execution is corpus-neutral across V000600/V000601 and does not mutate controlled N5/N4 vocabulary'
+);

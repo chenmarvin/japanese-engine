@@ -357,3 +357,40 @@ assert.strictEqual(legacyPathRestored.startingPath,null);
 console.log(
   'PASS: Planned Session preserves immutable starting Guided Learning Path across persistence and legacy restore'
 );
+
+/*
+ * Phase 24 / v0.60 backward compatibility
+ *
+ * Sessions saved before adaptive selection traceability did not contain
+ * selectionReason / selectionAccuracy / selectionAttempts.
+ */
+const preSelectionTraceSaved=JSON.parse(JSON.stringify(s));
+
+for(const item of preSelectionTraceSaved.items){
+  delete item.selectionReason;
+  delete item.selectionAccuracy;
+  delete item.selectionAttempts;
+}
+
+const preSelectionTraceRestored=planned.restore(
+  vocab,
+  preSelectionTraceSaved
+);
+
+assert(preSelectionTraceRestored);
+
+for(const item of preSelectionTraceRestored.items){
+  assert.strictEqual(item.selectionReason,null);
+  assert.strictEqual(item.selectionAccuracy,null);
+  assert.strictEqual(item.selectionAttempts,0);
+}
+
+assert.deepStrictEqual(
+  preSelectionTraceRestored.items.map(x=>x.vocabularyId),
+  s.items.map(x=>x.vocabularyId),
+  'legacy session vocabulary order must remain unchanged'
+);
+
+console.log(
+  'PASS: v0.60 Planned Session restores pre-selection-trace sessions without inventing adaptive rationale'
+);
