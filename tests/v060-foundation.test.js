@@ -2,7 +2,6 @@ const assert=require('assert');
 const fs=require('fs');
 const path=require('path');
 
-const pkg=require('../package.json');
 const m=require('../web/data/master-vocabulary.js');
 const gp=require('../web/grammar-patterns.js');
 const sp=require('../web/sentence-patterns.js');
@@ -40,21 +39,14 @@ const app=fs.readFileSync(
  * 14. N5/N4-compatible architecture
  * 15. preservation of existing learning-path invariants
  *
- * This foundation test freezes the inherited corpus and registry
- * baseline. Individual behavioral requirements are implemented and
- * tested incrementally in later Phase 24 slices.
+ * This regression test freezes the inherited Phase 24 corpus,
+ * registry, and released capability markers. Current working-version
+ * metadata belongs to the active development-phase foundation test.
  */
-
-assert.strictEqual(pkg.version,'0.60.0');
 
 assert.strictEqual(m.entries.length,1170);
 assert.strictEqual(m.entries[0].id,'V000001');
 assert.strictEqual(m.entries[1169].id,'V001170');
-
-assert.strictEqual(
-  m.developmentExpansion.version,
-  'v0.60.0'
-);
 
 assert.deepStrictEqual(
   {
@@ -65,8 +57,6 @@ assert.deepStrictEqual(
   },
   {gp:23,sp:22,ep:9,help:32}
 );
-
-assert.ok(html.includes('v0.60.0'));
 
 assert.ok(
   app.includes('Phase 23 · Learning Path Execution')
@@ -88,22 +78,6 @@ assert.ok(
     'Released · v0.60.0 · objective-aware adaptive ' +
     'session execution'
   )
-);
-
-assert.ok(
-  app.includes('<h2>v0.60 release baseline</h2>')
-);
-
-const developmentPhases=[
-  ...app.matchAll(
-    /\['Phase \d+ · [^']+','([^']*development[^']*)'\]/g
-  )
-];
-
-assert.strictEqual(
-  developmentPhases.length,
-  0,
-  'released v0.60 must have no active development phase'
 );
 
 console.log(
