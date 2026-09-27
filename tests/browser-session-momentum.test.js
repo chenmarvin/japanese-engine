@@ -72,6 +72,11 @@ assert(
   'Progress dashboard must refresh immediately after completed-session history is recorded'
 );
 
+assert(
+  node('#progress').innerHTML.includes('Path transition: continue'),
+  'Progress Guided Learning Path must preserve the completed session objective continuity'
+);
+
 assert(storage.has('japanese-engine-session-history-v1'));
 
 const history=JSON.parse(storage.get('japanese-engine-session-history-v1'));

@@ -209,17 +209,22 @@ assert(
 
 assert(
   node('#progress').innerHTML.includes('Stage: starting · Improve answer accuracy'),
-  'initial Guided Learning Path must identify the starting accuracy objective'
+  'Progress Guided Learning Path must identify the active accuracy objective'
 );
 
 assert(
   node('#progress').innerHTML.includes("Today's path: 0 review · 5 new · 5 planned"),
-  'initial Guided Learning Path must expose the adaptive session composition'
+  'Progress Guided Learning Path must expose the adaptive session composition'
 );
 
 assert(
   node('#progress').innerHTML.includes('Objective progress: 0%'),
-  'initial Guided Learning Path must expose progress toward the active accuracy objective'
+  'Progress Guided Learning Path must expose progress toward the active accuracy objective'
+);
+
+assert(
+  node('#progress').innerHTML.includes('Path transition: continue'),
+  'Progress Guided Learning Path must preserve the active session objective continuity'
 );
 
 console.log(
