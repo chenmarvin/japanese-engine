@@ -45,7 +45,7 @@ const app=fs.readFileSync(
  * tested incrementally in later Phase 24 slices.
  */
 
-assert.strictEqual(pkg.version,'0.60.0-dev');
+assert.strictEqual(pkg.version,'0.60.0');
 
 assert.strictEqual(m.entries.length,1170);
 assert.strictEqual(m.entries[0].id,'V000001');
@@ -53,7 +53,7 @@ assert.strictEqual(m.entries[1169].id,'V001170');
 
 assert.strictEqual(
   m.developmentExpansion.version,
-  'v0.60.0-dev'
+  'v0.60.0'
 );
 
 assert.deepStrictEqual(
@@ -66,7 +66,7 @@ assert.deepStrictEqual(
   {gp:23,sp:22,ep:9,help:32}
 );
 
-assert.ok(html.includes('v0.60-dev'));
+assert.ok(html.includes('v0.60.0'));
 
 assert.ok(
   app.includes('Phase 23 · Learning Path Execution')
@@ -85,13 +85,13 @@ assert.ok(
 
 assert.ok(
   app.includes(
-    'v0.60 development · objective-aware adaptive ' +
+    'Released · v0.60.0 · objective-aware adaptive ' +
     'session execution'
   )
 );
 
 assert.ok(
-  app.includes('<h2>v0.60 development baseline</h2>')
+  app.includes('<h2>v0.60 release baseline</h2>')
 );
 
 const developmentPhases=[
@@ -102,13 +102,8 @@ const developmentPhases=[
 
 assert.strictEqual(
   developmentPhases.length,
-  1,
-  'only Phase 24 may remain marked development'
-);
-
-assert.ok(
-  developmentPhases[0][1].includes('v0.60 development'),
-  'the sole development phase must be Phase 24 / v0.60'
+  0,
+  'released v0.60 must have no active development phase'
 );
 
 console.log(
@@ -117,6 +112,5 @@ console.log(
 );
 
 console.log(
-  'PASS: Phase 24 Adaptive Learning Execution is the ' +
-  'sole active development phase'
+  'PASS: Phase 24 Adaptive Learning Execution is released at v0.60.0'
 );

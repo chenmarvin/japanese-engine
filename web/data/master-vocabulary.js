@@ -32,5 +32,5 @@
   if(typeof module==='object'&&module.exports)module.exports=data; else root.JapaneseMasterVocabulary=data;
 })(typeof globalThis!=='undefined'?globalThis:this,function(base,...batches){
   const entries=[...base.entries,...batches.flatMap(b=>b.entries)];
-  return Object.freeze({schemaVersion:'0.10',corpusId:'JE-MASTER-VOCABULARY-N4-1170',curriculumNote:base.curriculumNote,releasedBaseline:Object.freeze({tag:'v0.14.0',firstId:'V000001',lastId:'V000600',count:600}),developmentExpansion:Object.freeze({version:'v0.60.0-dev',level:'N4',firstId:'V000601',lastId:'V001170',count:570,targetCount:1170}),historicalBaseline:Object.freeze({tag:'v0.7.0',firstId:'V000001',lastId:'V000233',count:233}),entries:Object.freeze(entries)});
+  return Object.freeze({schemaVersion:'0.10',corpusId:'JE-MASTER-VOCABULARY-N4-1170',curriculumNote:base.curriculumNote,releasedBaseline:Object.freeze({tag:'v0.14.0',firstId:'V000001',lastId:'V000600',count:600}),developmentExpansion:Object.freeze({version:'v0.60.0',level:'N4',firstId:'V000601',lastId:'V001170',count:570,targetCount:1170}),historicalBaseline:Object.freeze({tag:'v0.7.0',firstId:'V000001',lastId:'V000233',count:233}),entries:Object.freeze(entries)});
 });
