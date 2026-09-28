@@ -113,9 +113,106 @@
       });
     }
 
+    const classifications=Object.freeze([
+      'insufficient',
+      'improving',
+      'declining',
+      'stable-strong',
+      'stable-weak',
+      'mixed'
+    ]);
+
+    function accuracyOf(observations){
+      if(!observations.length){
+        return null;
+      }
+
+      const correct=
+        observations.filter(x=>x.correct).length;
+
+      return correct/observations.length;
+    }
+
+    function classifyEvidence(value){
+      if(
+        !value ||
+        !Array.isArray(value.observations) ||
+        value.observations.length<4
+      ){
+        return Object.freeze({
+          classification:'insufficient',
+          attempts:
+            value &&
+            Array.isArray(value.observations)
+              ? value.observations.length
+              : 0,
+          priorAccuracy:null,
+          recentAccuracy:null,
+          change:null
+        });
+      }
+
+      const observations=value.observations;
+      const split=Math.floor(observations.length/2);
+
+      const prior=observations.slice(0,split);
+      const recent=observations.slice(split);
+
+      const priorAccuracy=accuracyOf(prior);
+      const recentAccuracy=accuracyOf(recent);
+      const change=recentAccuracy-priorAccuracy;
+
+      let classification;
+
+      if(change>0){
+        classification='improving';
+      }else if(change<0){
+        classification='declining';
+      }else if(recentAccuracy>=0.75){
+        classification='stable-strong';
+      }else if(recentAccuracy<=0.5){
+        classification='stable-weak';
+      }else{
+        classification='mixed';
+      }
+
+      return Object.freeze({
+        classification,
+        attempts:observations.length,
+        priorAccuracy,
+        recentAccuracy,
+        change
+      });
+    }
+
+    function trend(progress,vocabularyId,mode){
+      const value=evidence(
+        progress,
+        vocabularyId,
+        mode
+      );
+
+      const classification=
+        classifyEvidence(value);
+
+      return Object.freeze({
+        vocabularyId:value.vocabularyId,
+        mode:value.mode,
+        classification:classification.classification,
+        attempts:classification.attempts,
+        accuracy:value.accuracy,
+        priorAccuracy:classification.priorAccuracy,
+        recentAccuracy:classification.recentAccuracy,
+        change:classification.change,
+        observations:value.observations
+      });
+    }
+
     return Object.freeze({
       modes,
-      evidence
+      classifications,
+      evidence,
+      trend
     });
   }
 );
