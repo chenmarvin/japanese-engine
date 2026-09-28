@@ -11,14 +11,14 @@ const html=fs.readFileSync(
 
 assert.strictEqual(
   pkg.version,
-  '0.70.0-dev',
-  'Phase 26 must use the v0.70 development package version'
+  '0.70.0',
+  'Phase 26 release must use package version 0.70.0'
 );
 
 assert.strictEqual(
   master.developmentExpansion.version,
-  'v0.70.0-dev',
-  'master vocabulary must expose the v0.70 development version'
+  'v0.70.0',
+  'master vocabulary must expose the v0.70.0 release version'
 );
 
 assert.strictEqual(
@@ -33,20 +33,20 @@ assert.strictEqual(master.entries[600].id,'V000601');
 assert.strictEqual(master.entries[1169].id,'V001170');
 
 assert.ok(
-  html.includes('<title>Japanese Engine v0.70-dev</title>'),
-  'browser title must expose v0.70 development'
+  html.includes('<title>Japanese Engine v0.70.0</title>'),
+  'browser title must expose v0.70.0 release'
 );
 
 assert.ok(
-  html.includes('<span class="version">v0.70-dev</span>'),
-  'browser header must expose v0.70 development'
+  html.includes('<span class="version">v0.70.0</span>'),
+  'browser header must expose v0.70.0 release'
 );
 
 assert.ok(
   html.includes(
-    'Japanese Engine · JE-SRS-001 · v0.70-dev'
+    'Japanese Engine · JE-SRS-001 · v0.70.0'
   ),
-  'browser footer must expose v0.70 development'
+  'browser footer must expose v0.70.0 release'
 );
 
 /*
