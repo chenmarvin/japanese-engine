@@ -148,7 +148,9 @@
               : 0,
           priorAccuracy:null,
           recentAccuracy:null,
-          change:null
+          change:null,
+          priorObservations:Object.freeze([]),
+          recentObservations:Object.freeze([])
         });
       }
 
@@ -181,7 +183,9 @@
         attempts:observations.length,
         priorAccuracy,
         recentAccuracy,
-        change
+        change,
+        priorObservations:Object.freeze(prior),
+        recentObservations:Object.freeze(recent)
       });
     }
 
@@ -204,7 +208,11 @@
         priorAccuracy:classification.priorAccuracy,
         recentAccuracy:classification.recentAccuracy,
         change:classification.change,
-        observations:value.observations
+        observations:value.observations,
+        priorObservations:
+          classification.priorObservations,
+        recentObservations:
+          classification.recentObservations
       });
     }
 
