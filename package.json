@@ -153,6 +153,7 @@
     "test:adaptive-practice-maintain": "node tests/adaptive-practice-maintain.test.js",
     "test:browser-adaptive-maintain-rationale": "node tests/browser-adaptive-maintain-rationale.test.js",
     "test:v065-acceptance": "node tests/v065-acceptance.test.js",
-    "test:v070-foundation": "node tests/v070-foundation.test.js"
+    "test:v070-foundation": "node tests/v070-foundation.test.js",
+    "test:learning-trend": "node tests/learning-trend.test.js"
   }
 }
