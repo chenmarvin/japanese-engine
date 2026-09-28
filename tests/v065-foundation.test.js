@@ -16,14 +16,14 @@ const html=fs.readFileSync(
 
 assert.strictEqual(
   pkg.version,
-  '0.65.0-dev',
-  'Phase 25 must use the v0.65 development package version'
+  '0.65.0',
+  'Phase 25 release must use package version 0.65.0'
 );
 
 assert.strictEqual(
   master.developmentExpansion.version,
-  'v0.65.0-dev',
-  'master vocabulary must expose the v0.65 development version'
+  'v0.65.0',
+  'master vocabulary must expose the v0.65.0 release version'
 );
 
 assert.strictEqual(
@@ -38,20 +38,20 @@ assert.strictEqual(master.entries[600].id,'V000601');
 assert.strictEqual(master.entries[1169].id,'V001170');
 
 assert.ok(
-  html.includes('<title>Japanese Engine v0.65-dev</title>'),
-  'browser title must expose v0.65 development'
+  html.includes('<title>Japanese Engine v0.65.0</title>'),
+  'browser title must expose v0.65.0 release'
 );
 
 assert.ok(
-  html.includes('<span class="version">v0.65-dev</span>'),
-  'browser header must expose v0.65 development'
+  html.includes('<span class="version">v0.65.0</span>'),
+  'browser header must expose v0.65.0 release'
 );
 
 assert.ok(
   html.includes(
-    'Japanese Engine · JE-SRS-001 · v0.65-dev'
+    'Japanese Engine · JE-SRS-001 · v0.65.0'
   ),
-  'browser footer must expose v0.65 development'
+  'browser footer must expose v0.65.0 release'
 );
 
 assert.ok(
@@ -66,15 +66,15 @@ assert.ok(
 assert.ok(
   app.includes(
     "['Phase 25 · Adaptive Practice Mode Selection'," +
-    "'v0.65 development · evidence-aware practice-mode " +
+    "'Released · v0.65.0 · evidence-aware practice-mode " +
     "adaptation']"
   ),
-  'Phase 25 must be the active v0.65 development phase'
+  'Phase 25 must be released at v0.65.0'
 );
 
 assert.ok(
-  app.includes('<h2>v0.65 development baseline</h2>'),
-  'status must identify the v0.65 development baseline'
+  app.includes('<h2>v0.65 release baseline</h2>'),
+  'status must identify the v0.65 release baseline'
 );
 
 /*
@@ -126,16 +126,11 @@ const developmentPhases=[
 
 assert.strictEqual(
   developmentPhases.length,
-  1,
-  'only Phase 25 may remain marked development'
-);
-
-assert.ok(
-  developmentPhases[0][1].includes('v0.65 development'),
-  'the sole development phase must be Phase 25 / v0.65'
+  0,
+  'v0.65.0 release must leave no phase marked development'
 );
 
 console.log(
-  'PASS: Phase 25 Adaptive Practice Mode Selection is the ' +
-  'sole active development phase with 17 controlled requirements'
+  'PASS: Phase 25 Adaptive Practice Mode Selection is released ' +
+  'at v0.65.0 with 17 controlled requirements'
 );
