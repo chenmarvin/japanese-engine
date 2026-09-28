@@ -159,6 +159,7 @@
     "test:v070-acceptance": "node tests/v070-acceptance.test.js",
     "test:v075-foundation": "node tests/v075-foundation.test.js",
     "test:trend-aware-practice-evidence": "node tests/trend-aware-practice-evidence.test.js",
-    "test:trend-aware-practice-priority": "node tests/trend-aware-practice-priority.test.js"
+    "test:trend-aware-practice-priority": "node tests/trend-aware-practice-priority.test.js",
+    "test:trend-aware-practice-fallback": "node tests/trend-aware-practice-fallback.test.js"
   }
 }
