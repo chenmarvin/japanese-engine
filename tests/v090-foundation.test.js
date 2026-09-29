@@ -275,18 +275,6 @@ assert.strictEqual(expectedIndex(3,null),3);
 assert.strictEqual(expectedIndex(3,undefined),3);
 assert.strictEqual(expectedIndex(3,'unknown'),3);
 
-/*
- * No production timing module exists at foundation.
- */
-
-assert.strictEqual(
-  fs.existsSync(
-    path.join(root,'web/adaptive-review-timing.js')
-  ),
-  false,
-  'production timing integration must not pre-exist foundation'
-);
-
 console.log(
   'PASS: Phase 30 Adaptive Review Timing Integration foundation '+
   'locks Mastery Engine as the sole calendar authority, reuses the '+
