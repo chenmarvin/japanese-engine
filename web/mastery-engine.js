@@ -87,11 +87,37 @@ function item(progress,id,now=0,schedule){
   });
 }
 
+function scheduleFor(source,id){
+  if(typeof source!=='function')
+    return source;
+
+  try{
+    const evidence=source(id);
+
+    if(typeof evidence==='string')
+      return evidence;
+
+    if(evidence&&typeof evidence==='object')
+      return evidence.schedule;
+
+    return null;
+  }catch(_){
+    return null;
+  }
+}
+
 function due(vocabulary,progress,now=0,schedule){
   const d=day(now);
 
   return vocabulary
-    .map(v=>item(progress,v.id,now,schedule))
+    .map(
+      v=>item(
+        progress,
+        v.id,
+        now,
+        scheduleFor(schedule,v.id)
+      )
+    )
     .filter(x=>x.state==='new'||x.dueDay<=d)
     .sort((a,b)=>{
       const order={
@@ -110,8 +136,15 @@ function due(vocabulary,progress,now=0,schedule){
 }
 
 function summary(vocabulary,progress,now=0,schedule){
+  const d=day(now);
+
   const xs=vocabulary.map(
-    v=>item(progress,v.id,now,schedule)
+    v=>item(
+      progress,
+      v.id,
+      now,
+      scheduleFor(schedule,v.id)
+    )
   );
 
   const states={
@@ -125,7 +158,9 @@ function summary(vocabulary,progress,now=0,schedule){
 
   return Object.freeze({
     ...states,
-    due:due(vocabulary,progress,now,schedule).length,
+    due:xs.filter(
+      x=>x.state==='new'||x.dueDay<=d
+    ).length,
     total:xs.length
   });
 }
