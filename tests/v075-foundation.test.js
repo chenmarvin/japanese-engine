@@ -48,11 +48,11 @@ const html=fs.readFileSync(
  *   - the six v0.70 trend classifications
  */
 
-assert.strictEqual(pkg.version,'0.75.0-dev');
+assert.strictEqual(pkg.version,'0.75.0');
 
 assert.strictEqual(
   master.developmentExpansion.version,
-  'v0.75.0-dev'
+  'v0.75.0'
 );
 
 assert.strictEqual(
@@ -90,9 +90,9 @@ assert.deepStrictEqual(
 );
 
 assert.strictEqual(
-  (html.match(/v0\.75-dev/g)||[]).length,
+  (html.match(/v0\.75\.0/g)||[]).length,
   3,
-  'browser must expose exactly three v0.75-dev markers'
+  'browser must expose exactly three v0.75.0 release markers'
 );
 
 /*
