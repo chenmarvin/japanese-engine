@@ -402,3 +402,166 @@ console.log(
   '1/2/3 opportunities within one planned vocabulary item while preserving '+
   'item-based completion, final-opportunity correctness and legacy execution'
 );
+
+/*
+ * v0.80 Slice 4 hardening:
+ * malformed results must not silently mutate/advance a session.
+ */
+
+{
+  const vocabulary=[
+    {id:'V-HARDEN-001',pos:'N'}
+  ];
+
+  const plan={
+    mode:'mastery',
+    vocabularyIds:['V-HARDEN-001']
+  };
+
+  const session=planned.create(
+    vocabulary,
+    plan
+  );
+
+  assert.throws(
+    ()=>planned.record(null,session.items[0],{correct:false}),
+    /session item and result required/
+  );
+
+  assert.throws(
+    ()=>planned.record(session,null,{correct:false}),
+    /session item and result required/
+  );
+
+  assert.throws(
+    ()=>planned.record(session,session.items[0],null),
+    /session item and result required/
+  );
+
+  assert.throws(
+    ()=>planned.record(session,session.items[0],{}),
+    /session item and result required/
+  );
+
+  assert.throws(
+    ()=>planned.record(
+      session,
+      session.items[0],
+      {correct:1}
+    ),
+    /session item and result required/
+  );
+}
+
+/*
+ * A fully completed multi-opportunity item must preserve its completed
+ * opportunity counter when persisted and restored.
+ */
+
+{
+  const vocabulary=[
+    {id:'V-HARDEN-002',pos:'N'}
+  ];
+
+  const plan={
+    mode:'mastery',
+    vocabularyIds:['V-HARDEN-002']
+  };
+
+  let session=planned.create(
+    vocabulary,
+    plan
+  );
+
+  /*
+   * Force a valid standard two-opportunity execution record without
+   * changing the production intensity policy under test.
+   */
+  const raw=JSON.parse(JSON.stringify(session));
+
+  raw.items[0].intensity='standard';
+  raw.items[0].intensityReason='insufficient-default';
+  raw.items[0].trendClassification='insufficient';
+  raw.items[0].opportunitiesRequired=2;
+  raw.items[0].opportunitiesCompleted=0;
+
+  session=planned.restore(
+    vocabulary,
+    raw
+  );
+
+  assert.strictEqual(
+    session.items[0].opportunitiesRequired,
+    2
+  );
+
+  session=planned.record(
+    session,
+    session.items[0],
+    {correct:false}
+  );
+
+  session=planned.record(
+    session,
+    session.items[0],
+    {correct:true}
+  );
+
+  assert.strictEqual(
+    session.items[0].opportunitiesCompleted,
+    2
+  );
+
+  assert.strictEqual(
+    session.completed,
+    1
+  );
+
+  assert.deepStrictEqual(
+    [...session.completedIds],
+    ['V-HARDEN-002']
+  );
+
+  const restored=planned.restore(
+    vocabulary,
+    JSON.parse(JSON.stringify(session))
+  );
+
+  assert(restored);
+
+  assert.strictEqual(
+    restored.items[0].opportunitiesRequired,
+    2
+  );
+
+  assert.strictEqual(
+    restored.items[0].opportunitiesCompleted,
+    2,
+    'completed opportunity count must survive restore'
+  );
+
+  assert.strictEqual(
+    restored.completed,
+    1
+  );
+
+  assert.deepStrictEqual(
+    [...restored.completedIds],
+    ['V-HARDEN-002']
+  );
+
+  assert.strictEqual(
+    planned.summary(restored).complete,
+    true
+  );
+
+  assert.strictEqual(
+    planned.nextIndex(restored),
+    1
+  );
+}
+
+console.log(
+  'PASS: v0.80 opportunity execution rejects malformed results and '+
+  'preserves fully completed opportunity counters across restore'
+);
