@@ -61,18 +61,18 @@ for(const id of requirements){
 }
 
 /*
- * Release identity remains development v0.85 until
+ * Release identity is finalized as v0.85 at
  * the release gate promotes it.
  */
 
 assert.strictEqual(
   pkg.version,
-  '0.85.0-dev'
+  '0.85.0'
 );
 
 assert.strictEqual(
   master.developmentExpansion.version,
-  'v0.85.0-dev'
+  'v0.85.0'
 );
 
 assert.strictEqual(

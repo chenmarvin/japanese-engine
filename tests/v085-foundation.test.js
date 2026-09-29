@@ -87,14 +87,14 @@ assert.deepStrictEqual(
 
 assert.strictEqual(
   pkg.version,
-  '0.85.0-dev',
-  'Phase 29 development package marker must be v0.85.0-dev'
+  '0.85.0',
+  'Phase 29 development package marker must be v0.85.0'
 );
 
 assert.strictEqual(
   master.developmentExpansion.version,
-  'v0.85.0-dev',
-  'Phase 29 development master marker must be v0.85.0-dev'
+  'v0.85.0',
+  'Phase 29 development master marker must be v0.85.0'
 );
 
 assert.strictEqual(
@@ -109,9 +109,9 @@ assert.strictEqual(master.entries[600].id,'V000601');
 assert.strictEqual(master.entries[1169].id,'V001170');
 
 assert.strictEqual(
-  (html.match(/v0\.85-dev/g)||[]).length,
+  (html.match(/v0\.85\.0/g)||[]).length,
   3,
-  'browser must expose exactly three v0.85-dev markers'
+  'browser must expose exactly three v0.85.0 markers'
 );
 
 /*
