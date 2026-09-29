@@ -65,14 +65,20 @@ for(const id of requirements){
  * the release gate promotes it.
  */
 
-assert.strictEqual(
+/*
+ * Historical acceptance must remain runnable after later releases.
+ * Current live release identity is owned by the active release gate.
+ */
+assert.match(
   pkg.version,
-  '0.85.0'
+  /^0\.(?:85|8[6-9]|9[0-9]|[1-9][0-9]{2,})\./,
+  'current package version must not predate the Phase 29 v0.85 baseline'
 );
 
-assert.strictEqual(
+assert.match(
   master.developmentExpansion.version,
-  'v0.85.0'
+  /^v0\.(?:85|8[6-9]|9[0-9]|[1-9][0-9]{2,})\./,
+  'current master version must not predate the Phase 29 v0.85 baseline'
 );
 
 assert.strictEqual(
