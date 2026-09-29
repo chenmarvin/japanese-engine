@@ -30,9 +30,12 @@ assert.strictEqual(first.items.length,5);
 const firstIds=first.items.map(x=>x.vocabularyId);
 
 for(let i=0;i<first.items.length;i++){
-  node('#sessionAnswer').value='__definitely_wrong__';
-  node('#sessionCheck').onclick();
-  node('#sessionNext').onclick();
+  const opportunities=first.items[i].opportunitiesRequired||1;
+  for(let opportunity=0;opportunity<opportunities;opportunity++){
+    node('#sessionAnswer').value='__definitely_wrong__';
+    node('#sessionCheck').onclick();
+    node('#sessionNext').onclick();
+  }
 }
 
 assert(node('#session').innerHTML.includes('Session complete'));
