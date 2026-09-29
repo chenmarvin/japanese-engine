@@ -160,6 +160,8 @@
     "test:v075-foundation": "node tests/v075-foundation.test.js",
     "test:trend-aware-practice-evidence": "node tests/trend-aware-practice-evidence.test.js",
     "test:trend-aware-practice-priority": "node tests/trend-aware-practice-priority.test.js",
-    "test:trend-aware-practice-fallback": "node tests/trend-aware-practice-fallback.test.js"
+    "test:trend-aware-practice-fallback": "node tests/trend-aware-practice-fallback.test.js",
+    "test:trend-aware-practice-rationale": "node tests/trend-aware-practice-rationale.test.js",
+    "test:browser-trend-aware-practice-rationale": "node tests/browser-trend-aware-practice-rationale.test.js"
   }
 }
