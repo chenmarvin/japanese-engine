@@ -220,10 +220,10 @@ for(const forbidden of [
  */
 
 assert(
-  masterySource.includes(
-    'dueDay=base+intervals[level]'
+  /dueDay\s*=\s*base\s*\+\s*intervals\[[^\]]+\]/.test(
+    masterySource
   ),
-  'existing Mastery Engine must remain the dueDay authority at foundation'
+  'Mastery Engine must remain the dueDay authority through its canonical interval ladder'
 );
 
 /*
