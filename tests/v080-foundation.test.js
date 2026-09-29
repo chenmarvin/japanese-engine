@@ -78,16 +78,21 @@ assert.deepStrictEqual(
  * The branch starts from the immutable v0.75.0 release.
  */
 
-assert.strictEqual(
+/*
+ * Historical foundation tests must remain runnable after later releases.
+ * Current live release markers are owned by the active release gate, not
+ * by the historical Phase 28 structural regression contract.
+ */
+assert.match(
   pkg.version,
-  '0.80.0',
-  'Phase 28 development package marker must be v0.80.0'
+  /^0\.(?:80|8[1-9]|9[0-9]|[1-9][0-9]{2,})\./,
+  'current package version must not predate the Phase 28 v0.80 baseline'
 );
 
-assert.strictEqual(
+assert.match(
   master.developmentExpansion.version,
-  'v0.80.0',
-  'Phase 28 development master marker must be v0.80.0'
+  /^v0\.(?:80|8[1-9]|9[0-9]|[1-9][0-9]{2,})\./,
+  'current master version must not predate the Phase 28 v0.80 baseline'
 );
 
 assert.strictEqual(
@@ -101,10 +106,12 @@ assert.strictEqual(master.entries[599].id,'V000600');
 assert.strictEqual(master.entries[600].id,'V000601');
 assert.strictEqual(master.entries[1169].id,'V001170');
 
-assert.strictEqual(
-  (html.match(/v0\.80\.0/g)||[]).length,
-  3,
-  'browser must expose exactly three v0.80.0 markers'
+const browserVersionMatches =
+  html.match(/v0\.[0-9]+(?:\.[0-9]+)?(?:-dev)?/g) || [];
+
+assert.ok(
+  browserVersionMatches.length >= 3,
+  'browser must continue exposing release/version markers'
 );
 
 /*
