@@ -1,5 +1,21 @@
 const assert=require('assert'),planned=require('../web/planned-session.js');
-const vocab=Array.from({length:5},(_,i)=>({id:'V'+(i+1)})),plan=Object.freeze({mode:'accuracy',vocabularyIds:Object.freeze(['V2','V4','V1'])}),s=planned.create(vocab,plan);assert.deepStrictEqual(s.items.map(x=>x.vocabularyId),['V2','V4','V1']);assert.deepStrictEqual(s.items.map(x=>x.mode),['vocabulary','morphology','grammar']);assert.strictEqual(s.planMode,'accuracy');let s1=planned.record(s,s.items[0],{correct:true}),s2=planned.record(s1,s.items[1],{correct:false}),s3=planned.record(s2,s.items[2],{correct:true});assert.strictEqual(planned.summary(s3).complete,true);assert.strictEqual(planned.summary(s3).completion,1);assert.strictEqual(planned.summary(s3).accuracy,2/3);assert.deepStrictEqual(planned.summary(s2).completedIds,['V2','V4']);assert.deepStrictEqual(planned.summary(s2).remainingIds,['V1']);assert.strictEqual(planned.summary(s2).completion,2/3);const restored=planned.restore(vocab,JSON.parse(JSON.stringify(s2)));assert.deepStrictEqual(planned.summary(restored).remainingIds,['V1']);assert.strictEqual(planned.nextIndex(restored),2);assert.strictEqual(restored.correct,1);assert.strictEqual(planned.restore(vocab,{...JSON.parse(JSON.stringify(s2)),completedIds:['V9']}),null);assert.strictEqual(planned.record(s3,s.items[2],{correct:true}),s3);assert(Object.isFrozen(s3));assert.throws(()=>planned.create(vocab,{vocabularyIds:['V9']}),/unknown vocabulary/);console.log('PASS: Planned Session executes adaptive plan order with deterministic mixed modes and completion tracking, restoration and deterministic resume');
+const vocab=Array.from({length:5},(_,i)=>({id:'V'+(i+1)})),plan=Object.freeze({mode:'accuracy',vocabularyIds:Object.freeze(['V2','V4','V1'])}),s=planned.create(vocab,plan);assert.deepStrictEqual(s.items.map(x=>x.vocabularyId),['V2','V4','V1']);assert.deepStrictEqual(s.items.map(x=>x.mode),['vocabulary','morphology','grammar']);assert.strictEqual(s.planMode,'accuracy');
+
+function completeItem(session,index,correct){
+  let current=session;
+  const required=current.items[index].opportunitiesRequired;
+  assert(Number.isInteger(required)&&required>0);
+  for(let opportunity=0;opportunity<required;opportunity++){
+    current=planned.record(
+      current,
+      current.items[index],
+      {correct}
+    );
+  }
+  return current;
+}
+
+let s1=completeItem(s,0,true),s2=completeItem(s1,1,false),s3=completeItem(s2,2,true);assert.strictEqual(planned.summary(s3).complete,true);assert.strictEqual(planned.summary(s3).completion,1);assert.strictEqual(planned.summary(s3).accuracy,2/3);assert.deepStrictEqual(planned.summary(s2).completedIds,['V2','V4']);assert.deepStrictEqual(planned.summary(s2).remainingIds,['V1']);assert.strictEqual(planned.summary(s2).completion,2/3);const restored=planned.restore(vocab,JSON.parse(JSON.stringify(s2)));assert.deepStrictEqual(planned.summary(restored).remainingIds,['V1']);assert.strictEqual(planned.nextIndex(restored),2);assert.strictEqual(restored.correct,1);assert.strictEqual(planned.restore(vocab,{...JSON.parse(JSON.stringify(s2)),completedIds:['V9']}),null);assert.strictEqual(planned.record(s3,s.items[2],{correct:true}),s3);assert(Object.isFrozen(s3));assert.throws(()=>planned.create(vocab,{vocabularyIds:['V9']}),/unknown vocabulary/);console.log('PASS: Planned Session executes adaptive plan order with deterministic mixed modes, opportunity-aware completion tracking, restoration and deterministic resume');
 
 const adaptiveProgress={
   attempts:[
