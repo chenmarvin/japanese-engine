@@ -146,3 +146,85 @@ assert.strictEqual(
 console.log(
   'PASS: N4-SRC-004 defines a non-official candidate-evidence continuation policy targeting 330 accepted new N4 records from a >=400-candidate reconciliation reservoir while preserving immutable V000001-V001170 Master Vocabulary'
 );
+
+/*
+ * Phase31B cross-source evidence semantics.
+ *
+ * minimumNormalizedCandidates describes the frozen normalized SOURCE
+ * reservoir before reconciliation against Master Vocabulary. It does
+ * not claim that 400 exact-new candidates remain after reconciliation.
+ */
+
+assert.ok(
+  source.provenance &&
+  typeof source.provenance==='object',
+  'Source004 must define evidence provenance'
+);
+
+assert.strictEqual(
+  source.provenance.provider,
+  'JLPT Sensei',
+  'Source004 provider must remain explicit'
+);
+
+assert.strictEqual(
+  source.provenance.listType,
+  'JLPT N4 level-specific study vocabulary',
+  'Source004 must identify the evidence list as level-specific study material'
+);
+
+assert.strictEqual(
+  source.provenance.official,
+  false,
+  'Source004 provenance must explicitly remain non-official'
+);
+
+assert.ok(
+  typeof source.provenance.url==='string' &&
+  /^https:\/\/jlptsensei\.com\//.test(
+    source.provenance.url
+  ),
+  'Source004 must preserve traceable JLPT Sensei provenance'
+);
+
+assert.strictEqual(
+  source.provenance.reportedEntryCount,
+  571,
+  'Source004 must freeze the currently identified 571-entry source boundary'
+);
+
+assert.strictEqual(
+  source.selection.minimumNormalizedCandidatesStage,
+  'before-master-reconciliation',
+  '>=400 reservoir requirement must apply before Master reconciliation'
+);
+
+assert.strictEqual(
+  source.selection.minimumExactNewAfterReconciliation,
+  null,
+  'Source004 policy must not invent an exact-new yield before reconciliation'
+);
+
+assert.strictEqual(
+  source.selection.allowHistoricalDeferredReconciliation,
+  true,
+  'Phase31B may separately reconsider traceable historical deferred candidates'
+);
+
+assert.match(
+  source.selection.policy,
+  /before.*reconcil/i,
+  'selection policy must explain pre-reconciliation reservoir semantics'
+);
+
+assert.match(
+  source.selection.policy,
+  /330/,
+  'selection policy must preserve the eventual 330-record target'
+);
+
+assert.match(
+  source.note,
+  /no official|not.*official|non-official/i,
+  'Source004 must retain explicit non-official-list semantics'
+);

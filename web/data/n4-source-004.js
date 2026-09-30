@@ -18,7 +18,7 @@
       sourceId:'N4-SRC-004',
 
       name:
-        'Japanese Engine N4 controlled continuation candidate evidence',
+        'JLPT Sensei N4 vocabulary cross-source evidence',
 
       official:false,
 
@@ -27,9 +27,21 @@
       role:'candidate-evidence',
 
       note:
-        'Controlled continuation evidence for Japanese Engine N4 curriculum expansion beyond the frozen V000001-V001170 corpus. This source definition does not claim that JLPT publishes an official vocabulary list and does not itself make any candidate promotable. Source-backed records must be frozen separately, normalized, reconciled against the existing Master Vocabulary, and explicitly reviewed before promotion.',
+        'Non-official third-party JLPT N4 study vocabulary used only as cross-source candidate evidence for Japanese Engine curriculum expansion beyond frozen V000001-V001170. JLPT does not publish an official vocabulary list. Source membership does not make a lexical item automatically promotable: frozen source records must be normalized, reconciled against Master Vocabulary, reviewed for lexical identity and same-kana distinctions, and explicitly accepted before promotion.',
 
       provenance:Object.freeze({
+        provider:'JLPT Sensei',
+
+        listType:
+          'JLPT N4 level-specific study vocabulary',
+
+        url:
+          'https://jlptsensei.com/jlpt-n4-vocabulary-list/',
+
+        official:false,
+
+        reportedEntryCount:571,
+
         priorEvidenceSource:'N4-SRC-001',
 
         priorEvidenceName:
@@ -41,7 +53,7 @@
         priorEvidenceOfficial:false,
 
         policy:
-          'Source004 may continue to use third-party N4 study material as candidate evidence, but every new evidence record must be frozen in a controlled snapshot and remain a Japanese Engine curriculum decision. The metadata definition alone is not evidence that enough unused candidates exist.'
+          'Source004 is an independent cross-source evidence set rather than an assumed continuation of unused Tanos records. Both sources are non-official study materials. Japanese Engine controls normalization, reconciliation, lexical review, curriculum classification, and promotion.'
       }),
 
       selection:Object.freeze({
@@ -50,6 +62,13 @@
         targetUniqueAccepted:330,
 
         minimumNormalizedCandidates:400,
+
+        minimumNormalizedCandidatesStage:
+          'before-master-reconciliation',
+
+        minimumExactNewAfterReconciliation:null,
+
+        allowHistoricalDeferredReconciliation:true,
 
         startAfterExistingN4:true,
 
@@ -60,12 +79,12 @@
         promotionLastId:'V001500',
 
         policy:
-          'Build a deterministic source-ordered normalized reservoir of at least 400 candidates, then reconcile and review until exactly 330 unique N4 candidates are accepted. Reserve records remain unpromoted.'
+          'Freeze and normalize at least 400 Source004 records before Master reconciliation; then reconcile the frozen source against immutable V000001-V001170, separately reconsider eligible traceable historical deferred candidates, explicitly review same-kana and lexical distinctions, and determine the actual exact-new reservoir. Only after that evidence audit may exactly 330 accepted N4 records be selected for future promotion.'
       }),
 
       normalization:Object.freeze({
         suruNotation:
-          'Normalize source suru notation into a stable lexical base and controlled V3 classification during explicit candidate normalization and review.',
+          'Normalize source suru-verb notation into a stable lexical base and controlled V3 classification during explicit candidate normalization and review.',
 
         orthography:
           'Preserve one pedagogically preferred Japanese headword and reading for each lexical candidate; alternate spellings and orthographic variants require explicit review rather than silent replacement.',
@@ -74,7 +93,7 @@
           'Reconcile every normalized japanese|kana key against the immutable existing 1170-entry Master Vocabulary V000001-V001170 before acceptance; exact existing lexical keys must not be promoted again.',
 
         sameKana:
-          'Do not automatically reject a candidate merely because its kana matches an existing lexeme. Same-kana or homophone candidates require explicit distinct-lexeme review with traceability to the existing vocabulary IDs before acceptance.',
+          'Do not automatically reject a candidate merely because its kana matches an existing lexeme. Same-kana or homophone candidates require explicit distinct-lexeme review with traceability to existing vocabulary IDs before acceptance.',
 
         partOfSpeech:
           'Normalize every candidate into the controlled Japanese Engine POS vocabulary and require explicit review when source notation is ambiguous or when lexical behavior could map to more than one controlled POS.'
