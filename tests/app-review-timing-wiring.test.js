@@ -80,22 +80,21 @@ const resolverOptionCount=(
 ).length;
 
 /*
- * One occurrence is the declaration identifier.
- * Three occurrences must be option shorthand at the three plan
- * call sites.
+ * Current-state consumers use one shared App resolver:
  *
- * Because the declaration contains:
+ *   Learning Goals             3 option shorthands
+ *   Learning Recommendations  3 option shorthands
+ *   Adaptive Study Plan       3 option shorthands
  *
- *   const scheduleResolver=id=>...
+ * The declaration and direct Mastery summary argument do not match
+ * the [,}] option pattern above.
  *
- * it does not match the [,}] option pattern above.
- *
- * Therefore this count must be exactly three.
+ * Therefore this count must be exactly nine.
  */
 assert.strictEqual(
   resolverOptionCount,
-  3,
-  'all three Adaptive Study Plan call sites must pass scheduleResolver'
+  9,
+  'all current-state option consumers must pass scheduleResolver'
 );
 
 /*
