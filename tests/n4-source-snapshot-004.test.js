@@ -92,6 +92,50 @@ const allowedKeys=new Set([
   'meaningEn'
 ]);
 
+/*
+ * Source004 reading policy:
+ *
+ * The live source provides an explicit secondary reading surface for
+ * 496/571 records. For the remaining 75 records, the displayed Japanese
+ * headword itself is already the source reading surface (for example,
+ * kana-only and Katakana headwords).
+ *
+ * Snapshot ingestion therefore MUST use:
+ *
+ *   explicit source reading when present;
+ *   otherwise japanese itself.
+ *
+ * It MUST NOT derive kana from romaji.
+ *
+ * At this evidence stage, the field name `kana` means the preserved
+ * source reading surface. It is not a claim that every character in the
+ * field is Hiragana/Katakana; mixed source forms such as 消しゴム remain
+ * lossless source evidence.
+ */
+assert.strictEqual(
+  snapshot.readingPolicy,
+  'explicit-source-reading-else-japanese',
+  'snapshot must declare the deterministic Source004 reading policy'
+);
+
+assert.strictEqual(
+  snapshot.explicitReadingCount,
+  496,
+  'Source004 audit established 496 explicit secondary readings'
+);
+
+assert.strictEqual(
+  snapshot.fallbackReadingCount,
+  75,
+  'Source004 audit established 75 headword-as-reading fallbacks'
+);
+
+assert.strictEqual(
+  snapshot.romajiDerivedReadingCount,
+  0,
+  'snapshot must never derive reading from romaji'
+);
+
 const lexicalKeys=new Set();
 
 for(
@@ -127,7 +171,7 @@ for(
   assert.ok(
     typeof x.kana==='string' &&
     x.kana.trim().length>0,
-    `record ${i+1}: kana evidence required`
+    `record ${i+1}: source reading surface required`
   );
 
   assert.ok(
@@ -236,5 +280,5 @@ assert.strictEqual(
 );
 
 console.log(
-  'PASS: N4-SRC-004-SNAPSHOT freezes 571 ordered unique JLPT Sensei source-evidence records with Japanese, kana, and English meaning only; no candidate IDs, POS normalization, bilingual review metadata, reconciliation decisions, or Master Vocabulary mutation'
+  'PASS: N4-SRC-004-SNAPSHOT freezes 571 ordered unique JLPT Sensei source-evidence records using deterministic explicit-reading-else-Japanese policy (496 explicit + 75 fallback, 0 romaji-derived); no candidate IDs, POS normalization, bilingual review metadata, reconciliation decisions, or Master Vocabulary mutation'
 );
