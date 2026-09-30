@@ -106,11 +106,12 @@ function scheduleFor(source,id){
   }
 }
 
-function due(vocabulary,progress,now=0,schedule){
-  const d=day(now);
+function items(vocabulary,progress,now=0,schedule){
+  if(!Array.isArray(vocabulary))
+    return Object.freeze([]);
 
-  return vocabulary
-    .map(
+  return Object.freeze(
+    vocabulary.map(
       v=>item(
         progress,
         v.id,
@@ -118,6 +119,18 @@ function due(vocabulary,progress,now=0,schedule){
         scheduleFor(schedule,v.id)
       )
     )
+  );
+}
+
+function due(vocabulary,progress,now=0,schedule){
+  const d=day(now);
+
+  return items(
+    vocabulary,
+    progress,
+    now,
+    schedule
+  )
     .filter(x=>x.state==='new'||x.dueDay<=d)
     .sort((a,b)=>{
       const order={
@@ -138,13 +151,11 @@ function due(vocabulary,progress,now=0,schedule){
 function summary(vocabulary,progress,now=0,schedule){
   const d=day(now);
 
-  const xs=vocabulary.map(
-    v=>item(
-      progress,
-      v.id,
-      now,
-      scheduleFor(schedule,v.id)
-    )
+  const xs=items(
+    vocabulary,
+    progress,
+    now,
+    schedule
   );
 
   const states={
@@ -208,7 +219,7 @@ function movement(
 
 return Object.freeze({
   intervals,
-  item,
+  item,items,
   due,
   summary,
   movement
