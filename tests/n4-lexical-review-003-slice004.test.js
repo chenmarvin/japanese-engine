@@ -131,16 +131,12 @@ assert.strictEqual(
   'N4E000077 distinct-homophone lexical form must remain unchanged'
 );
 
-assert.notStrictEqual(
-  homophone.status,
-  'Reviewed',
-  'Slice004 must not review N4E000077 out of accepted-order sequence'
-);
-
-assert.ok(
-  !homophone.meaningZhTW,
-  'Slice004 must not add reviewed zh-TW metadata to N4E000077'
-);
+/*
+ * N4E000077 was intentionally deferred during Slice004, but later slices
+ * may legitimately complete its bilingual review. Slice004 therefore
+ * preserves lexical identity and reconciliation provenance rather than
+ * freezing the candidate's historical review state.
+ */
 
 const homophoneDecision=lexical.decisions.find(
   d=>d.candidateId==='N4E000077'

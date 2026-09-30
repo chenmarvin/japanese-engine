@@ -164,7 +164,17 @@ const reviewedMetadata=Object.freeze({
 'N4E000162':Object.freeze({meaningZhTW:'聯絡；通知',romaji:'renraku'}),
 'N4E000163':Object.freeze({meaningZhTW:'文字處理機；文書處理機',romaji:'waapuro'}),
 'N4E000164':Object.freeze({meaningZhTW:'燒開；加熱',romaji:'wakasu'}),
-'N4E000165':Object.freeze({meaningZhTW:'分開；分手；告別',romaji:'wakareru'})
+'N4E000165':Object.freeze({meaningZhTW:'分開；分手；告別',romaji:'wakareru'}),
+'N4E000166':Object.freeze({meaningZhTW:'沸騰；燒開；變熱',romaji:'waku'}),
+'N4E000167':Object.freeze({meaningZhTW:'理由；意思',romaji:'wake'}),
+'N4E000168':Object.freeze({meaningZhTW:'遺忘的物品；遺失物',romaji:'wasuremono'}),
+'N4E000169':Object.freeze({meaningZhTW:'笑；微笑',romaji:'warau'}),
+'N4E000170':Object.freeze({meaningZhTW:'比例；比率',romaji:'wariai'}),
+'N4E000171':Object.freeze({meaningZhTW:'破裂；破碎；裂開',romaji:'wareru'}),
+'N4E000172':Object.freeze({meaningZhTW:'游泳方法；游法',romaji:'oyogikata'}),
+'N4E000015':Object.freeze({meaningZhTW:'葉子；樹葉',romaji:'ha'}),
+'N4E000077':Object.freeze({meaningZhTW:'奇怪；不尋常',romaji:'hen'}),
+'N4E000150':Object.freeze({meaningZhTW:'順道去；靠近',romaji:'yoru'})
 });
 const byId=new Map(c.candidates.map(x=>[x.id,x]));const accepted=[...r.accepted];for(const d of decisions)accepted.push(byId.get(d.candidateId));
 const reviewedAccepted=accepted.map(x=>{const m=reviewedMetadata[x.id];if(!m)return x;return Object.freeze({...x,...m,status:'Reviewed',confidence:'High',evidenceRefs:Object.freeze([...x.evidenceRefs,'N4-LEXICAL-REVIEW-003'])});});

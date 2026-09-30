@@ -136,11 +136,12 @@ assert.strictEqual(
   'N4E000150 lexical identity changed'
 );
 
-assert.notStrictEqual(
-  homophone.status,
-  'Reviewed',
-  'Slice008 must not review N4E000150'
-);
+/*
+ * N4E000150 is outside Slice008's controlled 20-record review set.
+ * A later slice may legitimately complete its review, so Slice008
+ * preserves lexical identity and reconciliation provenance rather than
+ * freezing its historical review status.
+ */
 
 const homophoneDecision=lexical.decisions.find(
   x=>x.candidateId==='N4E000150'
