@@ -84,7 +84,27 @@ const reviewedMetadata=Object.freeze({
 'N4E000081':Object.freeze({meaningZhTW:'法律',romaji:'houritsu'}),
 'N4E000082':Object.freeze({meaningZhTW:'我（男性常用）',romaji:'boku'}),
 'N4E000083':Object.freeze({meaningZhTW:'星；星星',romaji:'hoshi'}),
-'N4E000084':Object.freeze({meaningZhTW:'程度；大約',romaji:'hodo'})
+'N4E000084':Object.freeze({meaningZhTW:'程度；大約',romaji:'hodo'}),
+'N4E000085':Object.freeze({meaningZhTW:'幾乎；大部分',romaji:'hotondo'}),
+'N4E000086':Object.freeze({meaningZhTW:'稱讚；讚美',romaji:'homeru'}),
+'N4E000087':Object.freeze({meaningZhTW:'翻譯',romaji:'honyaku'}),
+'N4E000088':Object.freeze({meaningZhTW:'去；來（謙讓語）',romaji:'mairu'}),
+'N4E000089':Object.freeze({meaningZhTW:'輸；敗給',romaji:'makeru'}),
+'N4E000090':Object.freeze({meaningZhTW:'認真；正經',romaji:'majime'}),
+'N4E000091':Object.freeze({meaningZhTW:'首先；先',romaji:'mazu'}),
+'N4E000092':Object.freeze({meaningZhTW:'或者；或',romaji:'mataha'}),
+'N4E000093':Object.freeze({meaningZhTW:'弄錯；搞錯',romaji:'machigaeru'}),
+'N4E000094':Object.freeze({meaningZhTW:'趕得上；來得及',romaji:'maniau'}),
+'N4E000095':Object.freeze({meaningZhTW:'周圍；四周',romaji:'mawari'}),
+'N4E000096':Object.freeze({meaningZhTW:'繞；巡迴；走訪',romaji:'mawaru'}),
+'N4E000097':Object.freeze({meaningZhTW:'漫畫',romaji:'manga'}),
+'N4E000098':Object.freeze({meaningZhTW:'中央；正中間',romaji:'mannaka'}),
+'N4E000099':Object.freeze({meaningZhTW:'看得見；可見',romaji:'mieru'}),
+'N4E000100':Object.freeze({meaningZhTW:'湖；湖泊',romaji:'mizuumi'}),
+'N4E000101':Object.freeze({meaningZhTW:'味噌；日式味噌',romaji:'miso'}),
+'N4E000102':Object.freeze({meaningZhTW:'被找到；找到',romaji:'mitsukaru'}),
+'N4E000103':Object.freeze({meaningZhTW:'找到；發現',romaji:'mitsukeru'}),
+'N4E000104':Object.freeze({meaningZhTW:'大家；所有人',romaji:'mina'})
 });
 const byId=new Map(c.candidates.map(x=>[x.id,x]));const accepted=[...r.accepted];for(const d of decisions)accepted.push(byId.get(d.candidateId));
 const reviewedAccepted=accepted.map(x=>{const m=reviewedMetadata[x.id];if(!m)return x;return Object.freeze({...x,...m,status:'Reviewed',confidence:'High',evidenceRefs:Object.freeze([...x.evidenceRefs,'N4-LEXICAL-REVIEW-003'])});});
