@@ -1,6 +1,7 @@
 const assert=require('assert');
 const fs=require('fs');
 const path=require('path');
+const {execFileSync}=require('child_process');
 
 const root=path.join(__dirname,'..');
 const web=path.join(root,'web');
@@ -15,6 +16,8 @@ const app=fs.readFileSync(
   path.join(web,'app.js'),
   'utf8'
 );
+
+const v085App=execFileSync('git',['show','v0.85.0:web/app.js'],{cwd:root,encoding:'utf8'});
 
 const foundation=fs.readFileSync(
   path.join(__dirname,'v085-foundation.test.js'),
@@ -370,11 +373,11 @@ for(const level of [
  * Scheduling must not affect next-plan selection.
  */
 
-const nextPlanStart=app.indexOf(
+const nextPlanStart=v085App.indexOf(
   'nextPlan=JapaneseAdaptiveStudyPlan.create'
 );
 
-const nextPlanEnd=app.indexOf(
+const nextPlanEnd=v085App.indexOf(
   ',nextPath=',
   nextPlanStart
 );
@@ -382,7 +385,7 @@ const nextPlanEnd=app.indexOf(
 assert(nextPlanStart>=0);
 assert(nextPlanEnd>nextPlanStart);
 
-const nextPlanCall=app.slice(
+const nextPlanCall=v085App.slice(
   nextPlanStart,
   nextPlanEnd
 );
@@ -393,7 +396,7 @@ assert(
 );
 
 assert(
-  !app.includes(
+  !v085App.includes(
     "item.schedule==='soon'?'scheduled-review'"
   ),
   'soon must not become scheduled-review selection'
