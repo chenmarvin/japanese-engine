@@ -104,7 +104,27 @@ const reviewedMetadata=Object.freeze({
 'N4E000101':Object.freeze({meaningZhTW:'味噌；日式味噌',romaji:'miso'}),
 'N4E000102':Object.freeze({meaningZhTW:'被找到；找到',romaji:'mitsukaru'}),
 'N4E000103':Object.freeze({meaningZhTW:'找到；發現',romaji:'mitsukeru'}),
-'N4E000104':Object.freeze({meaningZhTW:'大家；所有人',romaji:'mina'})
+'N4E000104':Object.freeze({meaningZhTW:'大家；所有人',romaji:'mina'}),
+'N4E000105':Object.freeze({meaningZhTW:'港口；港灣',romaji:'minato'}),
+'N4E000106':Object.freeze({meaningZhTW:'前往；朝向',romaji:'mukau'}),
+'N4E000107':Object.freeze({meaningZhTW:'迎接；迎來',romaji:'mukaeru'}),
+'N4E000108':Object.freeze({meaningZhTW:'以前；從前',romaji:'mukashi'}),
+'N4E000109':Object.freeze({meaningZhTW:'昆蟲；蟲',romaji:'mushi'}),
+'N4E000110':Object.freeze({meaningZhTW:'兒子',romaji:'musuko'}),
+'N4E000111':Object.freeze({meaningZhTW:'女兒',romaji:'musume'}),
+'N4E000112':Object.freeze({meaningZhTW:'不可能；勉強；不合理',romaji:'muri'}),
+'N4E000113':Object.freeze({meaningZhTW:'吃；喝（尊敬語）',romaji:'meshiagaru'}),
+'N4E000114':Object.freeze({meaningZhTW:'少見；稀有；罕見',romaji:'mezurashii'}),
+'N4E000115':Object.freeze({meaningZhTW:'說；告訴（謙讓語）',romaji:'moushiageru'}),
+'N4E000116':Object.freeze({meaningZhTW:'說；叫做（謙讓語）',romaji:'mousu'}),
+'N4E000117':Object.freeze({meaningZhTW:'很快；馬上',romaji:'mousugu'}),
+'N4E000118':Object.freeze({meaningZhTW:'如果；假如',romaji:'moshi'}),
+'N4E000119':Object.freeze({meaningZhTW:'當然',romaji:'mochiron'}),
+'N4E000120':Object.freeze({meaningZhTW:'最；最為',romaji:'mottomo'}),
+'N4E000121':Object.freeze({meaningZhTW:'返回；回去',romaji:'modoru'}),
+'N4E000122':Object.freeze({meaningZhTW:'棉；棉布',romaji:'momen'}),
+'N4E000123':Object.freeze({meaningZhTW:'收到；得到',romaji:'morau'}),
+'N4E000124':Object.freeze({meaningZhTW:'森林；樹林',romaji:'mori'})
 });
 const byId=new Map(c.candidates.map(x=>[x.id,x]));const accepted=[...r.accepted];for(const d of decisions)accepted.push(byId.get(d.candidateId));
 const reviewedAccepted=accepted.map(x=>{const m=reviewedMetadata[x.id];if(!m)return x;return Object.freeze({...x,...m,status:'Reviewed',confidence:'High',evidenceRefs:Object.freeze([...x.evidenceRefs,'N4-LEXICAL-REVIEW-003'])});});
