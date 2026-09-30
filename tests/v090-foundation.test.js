@@ -78,18 +78,18 @@ assert.strictEqual(
 
 assert.strictEqual(
   pkg.version,
-  '0.90.0-dev'
+  '0.90.0'
 );
 
 assert.strictEqual(
   master.developmentExpansion.version,
-  'v0.90.0-dev'
+  'v0.90.0'
 );
 
 assert.strictEqual(
-  (html.match(/v0\.90-dev/g)||[]).length,
+  (html.match(/v0\.90\.0/g)||[]).length,
   3,
-  'browser must expose exactly three v0.90 development markers'
+  'browser must expose exactly three v0.90 release markers'
 );
 
 /*

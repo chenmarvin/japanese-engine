@@ -48,31 +48,26 @@ const index=fs.readFileSync(
 /*
  * Phase 30 / v0.90 Adaptive Review Timing
  *
- * Release identity remains development identity until the
- * dedicated release commit promotes:
+ * Release identity is finalized as v0.90.0.
  *
- *   0.90.0-dev  -> 0.90.0
- *   v0.90.0-dev -> v0.90.0
- *   v0.90-dev   -> v0.90.0
- *
- * This acceptance gate verifies the functional release
- * contract independently of that final identity promotion.
+ * This acceptance gate verifies the Phase 30 functional
+ * contract together with the finalized release identity.
  */
 
 assert.strictEqual(
   pkg.version,
-  '0.90.0-dev'
+  '0.90.0'
 );
 
 assert.strictEqual(
   master.developmentExpansion.version,
-  'v0.90.0-dev'
+  'v0.90.0'
 );
 
 assert.strictEqual(
-  (index.match(/v0\.90-dev/g)||[]).length,
+  (index.match(/v0\.90\.0/g)||[]).length,
   3,
-  'browser must expose exactly three v0.90 development markers'
+  'browser must expose exactly three v0.90 release markers'
 );
 
 /*
@@ -565,4 +560,4 @@ console.log('INTERVAL_REFINEMENT=BOUNDED_ONE_LEVEL');
 console.log('CURRENT_STATE_TIMING=CONSISTENT');
 console.log('HISTORICAL_ANALYTICS=TIMING_NEUTRAL');
 console.log('CORPUS=1170_UNCHANGED');
-console.log('RELEASE_IDENTITY=DEV_PENDING_FINAL_PROMOTION');
+console.log('RELEASE_IDENTITY=V0.90.0');
