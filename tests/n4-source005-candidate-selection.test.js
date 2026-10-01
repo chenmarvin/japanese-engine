@@ -430,7 +430,7 @@ assert.strictEqual(
 
 assert.deepStrictEqual(
   selection.allowedControlledPos,
-  filter.lexicalEligibility.allowedControlledPos
+  filter.allowedControlledPos
 );
 
 assert.strictEqual(
@@ -445,12 +445,12 @@ assert.strictEqual(
 
 assert.strictEqual(
   selection.requireReviewedStatusBeforePromotion,
-  filter.selection.requireReviewedStatusBeforePromotion
+  filter.selection.requireReviewedHighBeforePromotion
 );
 
 assert.strictEqual(
   selection.requireHighConfidenceBeforePromotion,
-  filter.selection.requireHighConfidenceBeforePromotion
+  filter.selection.requireReviewedHighBeforePromotion
 );
 
 assert.strictEqual(
