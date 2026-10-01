@@ -122,6 +122,61 @@ assert.strictEqual(
 );
 
 assert.ok(
+  snapshot.normalization &&
+  typeof snapshot.normalization==='object'
+);
+
+assert.strictEqual(
+  snapshot.normalization.identityForm,
+  'NFKC'
+);
+
+assert.strictEqual(
+  snapshot.normalization.identityPurpose,
+  'lexical-key-deduplication'
+);
+
+assert.strictEqual(
+  snapshot.normalization.preserveSourceSurface,
+  true
+);
+
+assert.strictEqual(
+  snapshot.normalization.rewriteSourceSurface,
+  false
+);
+
+assert.strictEqual(
+  snapshot.normalization.calibratedUniquePairCount,
+  33447
+);
+
+assert.ok(
+  typeof snapshot.normalization.note==='string' &&
+  snapshot.normalization.note.length>=120
+);
+
+assert.match(
+  snapshot.normalization.note,
+  /NFKC/
+);
+
+assert.match(
+  snapshot.normalization.note,
+  /identity|dedup/i
+);
+
+assert.match(
+  snapshot.normalization.note,
+  /preserv/i
+);
+
+assert.match(
+  snapshot.normalization.note,
+  /surface/i
+);
+
+assert.ok(
   snapshot.extraction &&
   typeof snapshot.extraction==='object'
 );
@@ -230,6 +285,11 @@ assert.ok(
 assert.strictEqual(
   snapshot.recordCount,
   snapshot.records.length
+);
+
+assert.strictEqual(
+  snapshot.recordCount,
+  33447
 );
 
 assert.ok(
@@ -352,6 +412,25 @@ for(
 assert.strictEqual(
   lexicalKeys.size,
   snapshot.records.length
+);
+
+const normalizedLexicalKeys=
+  new Set(
+    snapshot.records.map(
+      record=>
+        `${record.japanese.normalize('NFKC')}|${record.kana.normalize('NFKC')}`
+    )
+  );
+
+assert.strictEqual(
+  normalizedLexicalKeys.size,
+  snapshot.records.length,
+  'snapshot lexical identity must be unique after NFKC normalization'
+);
+
+assert.strictEqual(
+  normalizedLexicalKeys.size,
+  33447
 );
 
 assert.ok(
