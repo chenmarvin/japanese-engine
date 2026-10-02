@@ -138,17 +138,30 @@ for(const r of promotion.mappings) {
   assert.ok(r.reviewNote);
 }
 
-const masterEntries =
+const liveMasterEntries =
   Array.isArray(master)
     ? master
     : master.entries;
 
-assert.ok(Array.isArray(masterEntries));
-assert.strictEqual(masterEntries.length,1170);
+assert.ok(Array.isArray(liveMasterEntries));
+
+const masterEntries =
+  liveMasterEntries.slice(
+    0,
+    promotion.currentMasterCount
+  );
+
+assert.strictEqual(
+  masterEntries.length,
+  promotion.currentMasterCount
+);
+
+assert.strictEqual(masterEntries[0].id,'V000001');
+assert.strictEqual(masterEntries[1169].id,'V001170');
 
 assert.strictEqual(
   masterEntries.filter(r=>r.jlpt==='N4').length,
-  570
+  promotion.currentN4Count
 );
 
 const masterIds =
@@ -190,5 +203,5 @@ assert.strictEqual(
 );
 
 console.log(
-  'PASS: Source005 controlled promotion contract maps all 330 Reviewed/High candidates one-to-one onto contiguous V001171-V001500 IDs, preserves lexical-review traceability and the satisfied 413-record selection-pool gate, predicts Master 1500/N4 900, verifies zero current Master ID or lexical collisions, and does not yet mutate Master or perform promotion.'
+  'PASS: Source005 controlled promotion contract maps all 330 Reviewed/High candidates one-to-one onto contiguous V001171-V001500 IDs, preserves lexical-review traceability and the satisfied 413-record selection-pool gate, records the contract-time Master 1170/N4 570 boundary, predicts Master 1500/N4 900, and verifies zero ID or lexical collisions against that historical pre-promotion prefix.'
 );

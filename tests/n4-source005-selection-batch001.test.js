@@ -78,13 +78,21 @@ assert.strictEqual(
   413
 );
 
+const historicalMasterEntries=
+  master.entries.slice(0,1170);
+
 assert.strictEqual(
-  master.entries.length,
+  historicalMasterEntries.length,
   1170
 );
 
 assert.strictEqual(
-  master.entries.at(-1).id,
+  historicalMasterEntries[0].id,
+  'V000001'
+);
+
+assert.strictEqual(
+  historicalMasterEntries.at(-1).id,
   'V001170'
 );
 
@@ -555,22 +563,24 @@ for(const key of forbiddenTopLevel){
 }
 
 /*
- * Master Vocabulary remains frozen through V001170.
+ * Batch001 was selected against the historical Master
+ * boundary V000001-V001170. Downstream promotion may extend
+ * live Master without changing this selection boundary.
  */
 assert.strictEqual(
-  master.entries.length,
+  historicalMasterEntries.length,
   1170
 );
 
 assert.strictEqual(
-  master.entries.filter(
+  historicalMasterEntries.filter(
     x=>x.jlpt==='N4'
   ).length,
   570
 );
 
 assert.strictEqual(
-  master.entries.at(-1).id,
+  historicalMasterEntries.at(-1).id,
   'V001170'
 );
 

@@ -328,8 +328,26 @@ for(const r of acceptance.accepted){
     (posCounts[r.controlledPos] || 0)+1;
 }
 
+const historicalMasterEntries=
+  master.entries.slice(0,1170);
+
+assert.strictEqual(
+  historicalMasterEntries.length,
+  1170
+);
+
+assert.strictEqual(
+  historicalMasterEntries[0].id,
+  'V000001'
+);
+
+assert.strictEqual(
+  historicalMasterEntries[1169].id,
+  'V001170'
+);
+
 const masterKeys=new Set(
-  master.entries.map(key)
+  historicalMasterEntries.map(key)
 );
 
 for(const r of acceptance.accepted){
@@ -347,12 +365,12 @@ for(const r of acceptance.reserve){
 }
 
 assert.strictEqual(
-  master.entries.length,
+  historicalMasterEntries.length,
   1170
 );
 
 assert.strictEqual(
-  master.entries.filter(
+  historicalMasterEntries.filter(
     r=>r.jlpt==='N4'
   ).length,
   570

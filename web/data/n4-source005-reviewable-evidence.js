@@ -26,8 +26,29 @@ const lexicalKey=(japanese,kana)=>
   '|' +
   normalize(kana);
 
+/*
+ * Source005 reconciliation was established against the
+ * pre-promotion Master boundary V000001-V001170.
+ *
+ * Keep that historical evidence boundary stable after the
+ * reviewed Source005 candidates are promoted into later
+ * Master Vocabulary IDs.
+ */
+const reconciliationMasterEntries=
+  master.entries.slice(0,1170);
+
+if(
+  reconciliationMasterEntries.length !== 1170 ||
+  reconciliationMasterEntries[0].id !== 'V000001' ||
+  reconciliationMasterEntries[1169].id !== 'V001170'
+){
+  throw new Error(
+    'Source005 historical Master reconciliation boundary drift'
+  );
+}
+
 const masterExactKeys=new Set(
-  master.entries.map(
+  reconciliationMasterEntries.map(
     x=>lexicalKey(
       x.japanese,
       x.kana
@@ -36,7 +57,7 @@ const masterExactKeys=new Set(
 );
 
 const masterKanaKeys=new Set(
-  master.entries.map(
+  reconciliationMasterEntries.map(
     x=>normalize(x.kana)
   )
 );

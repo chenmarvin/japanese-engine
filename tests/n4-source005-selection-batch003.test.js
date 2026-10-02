@@ -202,8 +202,26 @@ assert.ok(
   b3Keys.every(k=>!b2Keys.has(k))
 );
 
+const historicalMasterEntries=
+  master.entries.slice(0,1170);
+
+assert.strictEqual(
+  historicalMasterEntries.length,
+  1170
+);
+
+assert.strictEqual(
+  historicalMasterEntries[0].id,
+  'V000001'
+);
+
+assert.strictEqual(
+  historicalMasterEntries[1169].id,
+  'V001170'
+);
+
 const masterKeys=new Set(
-  master.entries.map(
+  historicalMasterEntries.map(
     r=>key(r.japanese,r.kana)
   )
 );
@@ -249,12 +267,12 @@ for(const r of batch003.records){
 }
 
 assert.strictEqual(
-  master.entries.length,
+  historicalMasterEntries.length,
   1170
 );
 
 assert.strictEqual(
-  master.entries.filter(
+  historicalMasterEntries.filter(
     r=>r.jlpt==='N4'
   ).length,
   570

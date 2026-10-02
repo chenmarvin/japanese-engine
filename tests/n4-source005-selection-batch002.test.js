@@ -137,8 +137,26 @@ for(const k of keys){
   );
 }
 
+const historicalMasterEntries=
+  master.entries.slice(0,1170);
+
+assert.strictEqual(
+  historicalMasterEntries.length,
+  1170
+);
+
+assert.strictEqual(
+  historicalMasterEntries[0].id,
+  'V000001'
+);
+
+assert.strictEqual(
+  historicalMasterEntries[1169].id,
+  'V001170'
+);
+
 const masterKeys=new Set(
-  master.entries.map(
+  historicalMasterEntries.map(
     r=>key(r.japanese,r.kana)
   )
 );
@@ -150,9 +168,9 @@ for(const k of keys){
   );
 }
 
-assert.strictEqual(master.entries.length,1170);
+assert.strictEqual(historicalMasterEntries.length,1170);
 
-const n4=master.entries.filter(
+const n4=historicalMasterEntries.filter(
   r=>r.jlpt==='N4'
 );
 
