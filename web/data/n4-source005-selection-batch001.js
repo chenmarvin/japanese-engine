@@ -1,5 +1,141 @@
 'use strict';
 
+const evidence=require(
+  './n4-source005-reviewable-evidence.js'
+);
+
+/*
+ * These lexical identities are the exact 31 records already established
+ * by the completed explicit curriculum review as retain-for-selection.
+ *
+ * They are intentionally materialized here as stable reviewed identities
+ * rather than importing the retained artifact. Importing that artifact
+ * from this module would create a circular dependency because the earlier
+ * curriculum-review chain itself references Selection Batch001.
+ *
+ * This list therefore advances the reviewed result into the existing
+ * selection batch while the retained artifact remains an independent
+ * verification/provenance artifact.
+ */
+const reviewedRetainedKeys=Object.freeze([
+  'ずっと|ずっと',
+  'ぶつかる|ぶつかる',
+  'ぶら下がる|ぶらさがる',
+  'ぶら下げる|ぶらさげる',
+  'もっと|もっと',
+  'やり方|やりかた',
+  'アイデア|アイデア',
+  'アルバム|アルバム',
+  'ウイルス|ウイルス',
+  'リットル|リットル',
+  '一口|ひとくち',
+  '園内|えんない',
+  '学習|がくしゅう',
+  '宮殿|きゅうでん',
+  '恐ろしい|おそろしい',
+  '勤め先|つとめさき',
+  '交代|こうだい',
+  '更衣室|こういしつ',
+  '合言葉|あいことば',
+  '作者|さくしゃ',
+  '子守唄|こもりうた',
+  '時代劇|じだいげき',
+  '書き直す|かきなおす',
+  '商社|しょうしゃ',
+  '真夜中|まよなか',
+  '図書室|としょしつ',
+  '大雨|おおあめ',
+  '日本人|にほんじん',
+  '不十分|ふじゅうぶん',
+  'やり直す|やりなおす',
+  '見つめる|みつめる'
+]);
+
+function normalizedKey(japanese,kana){
+  return [
+    String(japanese).normalize('NFKC').trim(),
+    String(kana).normalize('NFKC').trim()
+  ].join('|');
+}
+
+const evidenceByKey=new Map();
+
+for(const record of evidence.reviewable){
+  const key=normalizedKey(
+    record.japanese,
+    record.kana
+  );
+
+  if(reviewedRetainedKeys.includes(key)){
+    if(evidenceByKey.has(key)){
+      throw new Error(
+        `Ambiguous Source005 reviewed identity: ${key}`
+      );
+    }
+
+    evidenceByKey.set(key,record);
+  }
+}
+
+const selections=reviewedRetainedKeys.map(
+  (key,index)=>{
+    const source=evidenceByKey.get(key);
+
+    if(!source){
+      throw new Error(
+        `Missing Source005 reviewed evidence: ${key}`
+      );
+    }
+
+    return Object.freeze({
+      selectionId:
+        `N4S005B001-${String(index+1).padStart(3,'0')}`,
+
+      entryId:source.entryId,
+      japanese:source.japanese,
+      kana:source.kana,
+
+      commonEvidence:Object.freeze(
+        [...source.commonEvidence]
+      ),
+
+      rawPos:Object.freeze(
+        [...source.pos]
+      ),
+
+      misc:Object.freeze(
+        [...source.misc]
+      ),
+
+      field:Object.freeze(
+        [...source.field]
+      ),
+
+      dialect:Object.freeze(
+        [...source.dialect]
+      ),
+
+      reconciliationCategory:
+        source.reconciliationCategory,
+
+      selectionRationale:
+        `Explicit curriculum review retained ${key} for controlled downstream selection review; this selection preserves evidence identity and does not itself assign N4 membership or lexical acceptance.`,
+
+      evidenceRefs:Object.freeze([
+        'N4-SRC-005',
+        'N4-SRC-005-REVIEWABLE-EVIDENCE',
+        'N4-SRC-005-SELECTION-BATCH-001-RETAINED'
+      ])
+    });
+  }
+);
+
+if(selections.length!==31){
+  throw new Error(
+    `Expected 31 direct selections, got ${selections.length}`
+  );
+}
+
 /*
  * Source005 Selection Batch001 policy artifact.
  *
@@ -180,10 +316,10 @@ module.exports={
   registerDomainPolicy:
     'evidence-for-review-not-automatic-membership',
 
-  selections:[],
+  selections:Object.freeze(selections),
 
   selectedCount:
-    0,
+    selections.length,
 
   acceptedCount:
     0,
@@ -195,13 +331,13 @@ module.exports={
     0,
 
   selectionIdsAssigned:
-    false,
+    true,
 
   candidateIdsAssigned:
     false,
 
   nextSelectionId:
-    'N4S005B001-001',
+    'N4S005B001-032',
 
   selectionIdFormat:
     'N4S005B001-NNN',
@@ -263,11 +399,11 @@ module.exports={
     true,
 
   batchPopulationState:
-    'contract-only-empty',
+    'reviewed-retained-materialized',
 
   nextStage:
-    'populate-selection-batch001-with-explicit-reviewed-evidence',
+    'perform-downstream-lexical-quality-review',
 
   note:
-    'Source005 Selection Batch001 defines a finite sixty-record workload for explicit Japanese Engine N4 curriculum review from the materialized JMdict reviewable evidence reservoir. Inclusion in this batch is not an N4 membership decision and is not lexical acceptance. JMdict common evidence, source ordering, reconciliation category, absence of specialized metadata, mechanical POS mappability, same-kana status, orthographic form, and multiword-expression status cannot independently determine selection or acceptance. Future selected evidence must remain traceable to the frozen Source005 materialization and must carry an explicit selection rationale. Controlled-POS mapping, canonical-headword review, same-kana and orthographic decisions, register/domain review, bilingual lexical review, romaji validation, Reviewed/High quality determination, candidate-ID assignment, acceptance or deferral, Master Vocabulary ID assignment, Master mutation, and promotion remain separate downstream review stages.'
+    'Source005 Selection Batch001 now materializes exactly the 31 JMdict evidence records explicitly retained after the completed sixty-record curriculum review. Each selection receives a stable Batch001 selection ID and preserves exact Source005 reviewable-evidence identity, source surface, metadata, reconciliation category, explicit selection rationale, and traceability to the reviewed retained set. The other 29 reviewed workload records are not selected because 23 were deferred and 6 rejected during the explicit curriculum review. Selection of these 31 records is still not N4 membership and is not final lexical acceptance. Candidate IDs and Vocabulary IDs are not assigned, bilingual lexical review and romaji validation are not performed here, Master Vocabulary remains unchanged at V001170, and no vocabulary record is promoted. The next increment performs the downstream lexical-quality work required before any accepted candidate can advance toward promotion.'
 };

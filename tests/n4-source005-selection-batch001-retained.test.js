@@ -227,7 +227,7 @@ assert.strictEqual(
   false
 );
 
-assert.strictEqual(batch.selectedCount,0);
+assert.strictEqual(batch.selectedCount,31);
 assert.strictEqual(master.entries.length,1170);
 
 assert.strictEqual(

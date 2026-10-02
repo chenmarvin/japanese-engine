@@ -452,13 +452,10 @@ assert.deepStrictEqual(
 
 assert.strictEqual(
   batch.selectedCount,
-  0
+  31
 );
 
-assert.deepStrictEqual(
-  batch.selections,
-  []
-);
+assert.strictEqual(batch.selections.length,31);
 
 assert.strictEqual(
   evidence.reviewable.length,

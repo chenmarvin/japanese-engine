@@ -401,7 +401,7 @@ assert.strictEqual(
 
 assert.strictEqual(
   batch.selectedCount,
-  0
+  31
 );
 
 assert.strictEqual(

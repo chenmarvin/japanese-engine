@@ -124,7 +124,7 @@ for(let i=0;i<batch.selections.length;i++){
     retainedRecord.kana
   );
 
-  const source=evidence.records.find(
+  const source=evidence.reviewable.find(
     record=>
       String(record.entryId)===String(selection.entryId) &&
       keyOf(record.japanese,record.kana)===lexicalKey
@@ -142,7 +142,7 @@ for(let i=0;i<batch.selections.length;i++){
 
   assert.deepStrictEqual(
     selection.rawPos,
-    source.rawPos
+    source.pos
   );
 
   assert.deepStrictEqual(

@@ -362,13 +362,13 @@ assert.ok(
 
 assert.strictEqual(
   batch.selections.length,
-  0,
-  'contract stage must not pre-populate selections'
+  31,
+  'completed Batch001 materialization must contain the 31 explicitly retained records'
 );
 
 assert.strictEqual(
   batch.selectedCount,
-  0
+  31
 );
 
 assert.strictEqual(
@@ -388,7 +388,7 @@ assert.strictEqual(
 
 assert.strictEqual(
   batch.selectionIdsAssigned,
-  false
+  true
 );
 
 assert.strictEqual(
@@ -398,7 +398,7 @@ assert.strictEqual(
 
 assert.strictEqual(
   batch.nextSelectionId,
-  'N4S005B001-001'
+  'N4S005B001-032'
 );
 
 assert.strictEqual(
@@ -501,12 +501,12 @@ assert.strictEqual(
  */
 assert.strictEqual(
   batch.batchPopulationState,
-  'contract-only-empty'
+  'reviewed-retained-materialized'
 );
 
 assert.strictEqual(
   batch.nextStage,
-  'populate-selection-batch001-with-explicit-reviewed-evidence'
+  'perform-downstream-lexical-quality-review'
 );
 
 assert.ok(
@@ -575,5 +575,5 @@ assert.strictEqual(
 );
 
 console.log(
-  'PASS: Source005 Selection Batch001 contract defines a finite 60-record explicit evidence-selection workload from the 32365-record reviewable JMdict reservoir while preserving selection as distinct from N4 membership and lexical acceptance; raw POS, common flags, reconciliation category, clean metadata, same-kana status, orthographic variants, specialized metadata, and multiword-expression status cannot automatically determine selection or acceptance; the contract assigns no selections, candidate IDs, controlled POS, bilingual review, V-IDs, Master mutation, or promotion'
+  'PASS: Source005 Selection Batch001 preserves its finite reviewed-evidence selection boundary while directly materializing the 31 records explicitly retained from the completed 60-record curriculum review; stable selection IDs are assigned, but selection remains distinct from N4 membership and lexical acceptance, and no candidate IDs, bilingual review, V-IDs, Master mutation, or promotion are performed'
 );
