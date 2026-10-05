@@ -1,4 +1,6 @@
 const assert=require('assert');
+const path=require('path');
+const {execFileSync}=require('child_process');
 const fs=require('fs');
 
 const planned=require('../web/planned-session.js');
@@ -286,7 +288,65 @@ assert(Object.isFrozen(n4Session.items[0]));
 /*
  * Corpus/release boundary remains unchanged.
  */
-const master=require('../web/data/master-vocabulary.js');
+const v075MasterSource=execFileSync(
+  'git',
+  ['show','v0.75.0:web/data/master-vocabulary.js'],
+  {cwd:path.join(__dirname,'..'),encoding:'utf8'}
+);
+
+const v075MasterCache=new Map();
+
+function requireV075MasterDependency(request){
+  let normalized=request;
+
+  if(normalized.startsWith('./')) normalized=normalized.slice(2);
+  if(!normalized.endsWith('.js')) normalized+='.js';
+
+  const gitPath='web/data/'+normalized;
+
+  if(v075MasterCache.has(gitPath)){
+    return v075MasterCache.get(gitPath).exports;
+  }
+
+  const source=execFileSync(
+    'git',
+    ['show','v0.75.0:'+gitPath],
+    {cwd:path.join(__dirname,'..'),encoding:'utf8'}
+  );
+
+  const module={exports:{}};
+  v075MasterCache.set(gitPath,module);
+
+  new Function(
+    'module',
+    'exports',
+    'require',
+    source
+  )(
+    module,
+    module.exports,
+    requireV075MasterDependency
+  );
+
+  return module.exports;
+}
+
+const master=(()=>{
+  const module={exports:{}};
+
+  new Function(
+    'module',
+    'exports',
+    'require',
+    v075MasterSource
+  )(
+    module,
+    module.exports,
+    requireV075MasterDependency
+  );
+
+  return module.exports;
+})();
 
 assert.strictEqual(master.entries.length,1170);
 assert.strictEqual(master.entries[0].id,'V000001');

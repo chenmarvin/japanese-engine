@@ -1,12 +1,66 @@
 const assert=require('assert');
 const fs=require('fs');
 const path=require('path');
+const {execFileSync}=require('child_process');
 
-const m=require('../web/data/master-vocabulary.js');
+const root=path.join(__dirname,'..');
+
 const gp=require('../web/grammar-patterns.js');
 const sp=require('../web/sentence-patterns.js');
 const ep=require('../web/expression-patterns.js');
 const help=require('../web/help-topics.js');
+
+const v060MasterSource=execFileSync(
+  'git',
+  ['show','v0.60.0:web/data/master-vocabulary.js'],
+  {cwd:root,encoding:'utf8'}
+);
+
+const v060Module={exports:{}};
+
+const v060Require=request=>{
+  if(request==='./vocabulary.js')
+    return require('../web/data/vocabulary.js');
+
+  if(request==='./n5-adjectives.js')
+    return require('../web/data/n5-adjectives.js');
+
+  if(request==='./n5-lexical.js')
+    return require('../web/data/n5-lexical.js');
+
+  const match=request.match(/^\.\/n5-batch(\d{3})\.js$/);
+
+  if(match)
+    return require(
+      '../web/data/n5-batch'+match[1]+'.js'
+    );
+
+  if(request==='./n4-batch001.js')
+    return require('../web/data/n4-batch001.js');
+
+  if(request==='./n4-batch002-reviewed.js')
+    return require('../web/data/n4-batch002-reviewed.js');
+
+  if(request==='./n4-batch003.js')
+    return require('../web/data/n4-batch003.js');
+
+  throw new Error(
+    'Unsupported dependency from tagged v0.60 Master: '+request
+  );
+};
+
+new Function(
+  'module',
+  'exports',
+  'require',
+  v060MasterSource
+)(
+  v060Module,
+  v060Module.exports,
+  v060Require
+);
+
+const m=v060Module.exports;
 
 const html=fs.readFileSync(
   path.join(__dirname,'../web/index.html'),

@@ -1,7 +1,72 @@
 const assert=require('assert');
 const fs=require('fs');
+const path=require('path');
+const {execFileSync}=require('child_process');
 
-const master=require('../web/data/master-vocabulary');
+const root=path.join(__dirname,'..');
+
+const v065MasterSource=execFileSync(
+  'git',
+  ['show','v0.65.0:web/data/master-vocabulary.js'],
+  {cwd:root,encoding:'utf8'}
+);
+
+const v065Cache=new Map();
+
+function requireV065(request){
+  let normalized=request;
+
+  if(normalized.startsWith('./')){
+    normalized=normalized.slice(2);
+  }
+
+  if(!normalized.endsWith('.js')){
+    normalized+='.js';
+  }
+
+  const gitPath='web/data/'+normalized;
+
+  if(v065Cache.has(gitPath)){
+    return v065Cache.get(gitPath).exports;
+  }
+
+  const source=execFileSync(
+    'git',
+    ['show','v0.65.0:'+gitPath],
+    {cwd:root,encoding:'utf8'}
+  );
+
+  const module={exports:{}};
+  v065Cache.set(gitPath,module);
+
+  new Function(
+    'module',
+    'exports',
+    'require',
+    source
+  )(
+    module,
+    module.exports,
+    requireV065
+  );
+
+  return module.exports;
+}
+
+const v065Module={exports:{}};
+
+new Function(
+  'module',
+  'exports',
+  'require',
+  v065MasterSource
+)(
+  v065Module,
+  v065Module.exports,
+  requireV065
+);
+
+const master=v065Module.exports;
 
 const app=fs.readFileSync(
   require.resolve('../web/app.js'),

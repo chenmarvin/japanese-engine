@@ -1,4 +1,6 @@
 const assert=require('assert');
+const path=require('path');
+const {execFileSync}=require('child_process');
 
 const adaptive=
   require('../web/adaptive-practice.js');
@@ -21,8 +23,65 @@ const grammar=
 const patterns=
   require('../web/grammar-patterns.js');
 
-const master=
-  require('../web/data/master-vocabulary.js');
+const v065MasterSource=execFileSync(
+  'git',
+  ['show','v0.65.0:web/data/master-vocabulary.js'],
+  {cwd:path.join(__dirname,'..'),encoding:'utf8'}
+);
+
+const v065MasterCache=new Map();
+
+function requireV065MasterDependency(request){
+  let normalized=request;
+
+  if(normalized.startsWith('./')) normalized=normalized.slice(2);
+  if(!normalized.endsWith('.js')) normalized+='.js';
+
+  const gitPath='web/data/'+normalized;
+
+  if(v065MasterCache.has(gitPath)){
+    return v065MasterCache.get(gitPath).exports;
+  }
+
+  const source=execFileSync(
+    'git',
+    ['show','v0.65.0:'+gitPath],
+    {cwd:path.join(__dirname,'..'),encoding:'utf8'}
+  );
+
+  const module={exports:{}};
+  v065MasterCache.set(gitPath,module);
+
+  new Function(
+    'module',
+    'exports',
+    'require',
+    source
+  )(
+    module,
+    module.exports,
+    requireV065MasterDependency
+  );
+
+  return module.exports;
+}
+
+const master=(()=>{
+  const module={exports:{}};
+
+  new Function(
+    'module',
+    'exports',
+    'require',
+    v065MasterSource
+  )(
+    module,
+    module.exports,
+    requireV065MasterDependency
+  );
+
+  return module.exports;
+})();
 
 const examples=
   require('../web/data/example-sentences.js');

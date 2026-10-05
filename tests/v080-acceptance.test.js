@@ -1,13 +1,76 @@
 const assert=require('assert');
 const fs=require('fs');
 const path=require('path');
+const {execFileSync}=require('child_process');
 
 const intensity=require('../web/practice-intensity.js');
 const amount=require('../web/practice-amount.js');
 const planned=require('../web/planned-session.js');
-const master=require('../web/data/master-vocabulary.js');
+/*
+ * Historical v0.80 acceptance owns the Phase 28 corpus boundary.
+ * Pin only Master Vocabulary to the immutable v0.80.0 tag.
+ */
+
+
+
+
+
 
 const root=path.join(__dirname,'..');
+
+const v080MasterSource=execFileSync(
+  'git',
+  ['show','v0.80.0:web/data/master-vocabulary.js'],
+  {cwd:root,encoding:'utf8'}
+);
+
+const v080Module={exports:{}};
+
+const v080Require=request=>{
+  if(request==='./vocabulary.js')
+    return require(path.join(root,'web/data/vocabulary.js'));
+
+  if(request==='./n5-adjectives.js')
+    return require(path.join(root,'web/data/n5-adjectives.js'));
+
+  if(request==='./n5-lexical.js')
+    return require(path.join(root,'web/data/n5-lexical.js'));
+
+  const n5Batch=request.match(/^\.\/n5-batch(\d{3})\.js$/);
+  if(n5Batch)
+    return require(
+      path.join(root,'web/data/n5-batch'+n5Batch[1]+'.js')
+    );
+
+  if(request==='./n4-batch001.js')
+    return require(path.join(root,'web/data/n4-batch001.js'));
+
+  if(request==='./n4-batch002-reviewed.js')
+    return require(
+      path.join(root,'web/data/n4-batch002-reviewed.js')
+    );
+
+  if(request==='./n4-batch003.js')
+    return require(path.join(root,'web/data/n4-batch003.js'));
+
+  throw new Error(
+    'Unsupported dependency from tagged v0.80 Master: '+request
+  );
+};
+
+new Function(
+  'module',
+  'exports',
+  'require',
+  v080MasterSource
+)(
+  v080Module,
+  v080Module.exports,
+  v080Require
+);
+
+const master=v080Module.exports;
+
 
 const read=relative=>fs.readFileSync(
   path.join(root,relative),
