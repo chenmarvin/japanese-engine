@@ -3,13 +3,74 @@
 const assert=require('assert');
 const path=require('path');
 const fs=require('fs');
+const {execFileSync}=require('child_process');
 
 const root=path.join(__dirname,'..');
 
-const pkg=require(path.join(root,'package.json'));
-const master=require(
-  path.join(root,'web/data/master-vocabulary.js')
+/*
+ * Historical v0.90 release identity and corpus boundary are immutable.
+ * Read only those release-owned artifacts from the v0.90.0 tag while
+ * keeping the Phase 30 behavioral modules below on the current branch.
+ */
+const v090Read=relative=>execFileSync(
+  'git',
+  ['show','v0.90.0:'+relative],
+  {cwd:root,encoding:'utf8'}
 );
+
+const pkg=JSON.parse(v090Read('package.json'));
+
+const v090MasterSource=v090Read(
+  'web/data/master-vocabulary.js'
+);
+
+const v090MasterCache=new Map();
+
+function requireV090MasterDependency(request){
+  let normalized=request;
+  if(normalized.startsWith('./')) normalized=normalized.slice(2);
+  if(!normalized.endsWith('.js')) normalized+='.js';
+
+  const gitPath='web/data/'+normalized;
+
+  if(v090MasterCache.has(gitPath)){
+    return v090MasterCache.get(gitPath).exports;
+  }
+
+  const source=v090Read(gitPath);
+  const module={exports:{}};
+  v090MasterCache.set(gitPath,module);
+
+  new Function(
+    'module',
+    'exports',
+    'require',
+    source
+  )(
+    module,
+    module.exports,
+    requireV090MasterDependency
+  );
+
+  return module.exports;
+}
+
+const master=(()=>{
+  const module={exports:{}};
+
+  new Function(
+    'module',
+    'exports',
+    'require',
+    v090MasterSource
+  )(
+    module,
+    module.exports,
+    requireV090MasterDependency
+  );
+
+  return module.exports;
+})();
 
 const timing=require(
   path.join(root,'web/adaptive-review-timing.js')
@@ -40,10 +101,7 @@ const app=fs.readFileSync(
   'utf8'
 );
 
-const index=fs.readFileSync(
-  path.join(root,'web/index.html'),
-  'utf8'
-);
+const index=v090Read('web/index.html');
 
 /*
  * Phase 30 / v0.90 Adaptive Review Timing

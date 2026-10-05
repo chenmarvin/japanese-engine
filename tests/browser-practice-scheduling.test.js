@@ -98,9 +98,12 @@ assert(
 );
 
 /*
- * Scheduling remains presentation-only in Slice 4.
+ * Slice 4 originally kept scheduling presentation-only.
  *
- * It must not become an input to the existing adaptive-plan selector.
+ * v0.90 intentionally added history-based review timing through
+ * scheduleResolver. Preserve the original boundary that raw active-session
+ * scheduling metadata must not be injected directly into next-plan
+ * selection, while allowing the later controlled history resolver.
  */
 
 const nextPlanStart=app.indexOf(
@@ -128,13 +131,25 @@ const nextPlanCall=app.slice(
 );
 
 assert(
-  !nextPlanCall.includes('schedule'),
-  'scheduling recommendation must not affect next-plan selection'
+  nextPlanCall.includes('scheduleResolver'),
+  'v0.90 history-based review timing must remain wired into next-plan selection'
 );
 
 assert(
-  !nextPlanCall.includes('scheduling'),
-  'persisted scheduling must not affect next-plan selection'
+  app.includes(
+    'const scheduleResolver=id=>JapaneseSessionHistory.latestScheduling(sessionHistory,id)'
+  ),
+  'review timing must resolve only from persisted Session History scheduling evidence'
+);
+
+assert(
+  !/item\.schedule/.test(nextPlanCall),
+  'raw active-item scheduling must not be injected directly into next-plan selection'
+);
+
+assert(
+  !/learningSession\.items.*schedule/.test(nextPlanCall),
+  'raw completed-session scheduling must not be injected directly into next-plan selection'
 );
 
 /*
