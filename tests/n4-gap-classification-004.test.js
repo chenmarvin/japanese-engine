@@ -1,17 +1,63 @@
 const assert=require('assert');
+const {execFileSync}=require('child_process');
+const path=require('path');
+const vm=require('vm');
 
+const root=path.resolve(__dirname,'..');
+
+function loadHistoricalCommonJs(file){
+  const source=execFileSync(
+    'git',
+    ['show',`v1.00.0:${file}`],
+    {cwd:root,encoding:'utf8'}
+  );
+
+  const module={exports:{}};
+  const dirname=path.dirname(path.join(root,file));
+
+  const localRequire=request=>{
+    if(!request.startsWith('.'))
+      return require(request);
+
+    const resolved=
+      path.relative(
+        root,
+        path.resolve(dirname,request)
+      ).replace(/\\/g,'/');
+
+    return loadHistoricalCommonJs(resolved);
+  };
+
+  const wrapper=
+    `(function(require,module,exports){${source}\n})`;
+
+  vm.runInThisContext(
+    wrapper,
+    {filename:`v1.00.0:${file}`}
+  )(localRequire,module,module.exports);
+
+  return module.exports;
+}
+
+/*
+ * Phase31D is a frozen release audit.
+ *
+ * Run its detector and Source005 reviewed examples from immutable v1.00.0
+ * rather than allowing later detector improvements to rewrite the historical
+ * 300/330 coverage result.
+ */
 const engine=
-  require('../web/sentence-engine.js');
+  loadHistoricalCommonJs('web/sentence-engine.js');
 
 const slices=[
-  require('../web/data/n4-batch004-examples-reviewed-001.js'),
-  require('../web/data/n4-batch004-examples-reviewed-002.js'),
-  require('../web/data/n4-batch004-examples-reviewed-003.js'),
-  require('../web/data/n4-batch004-examples-reviewed-004.js'),
-  require('../web/data/n4-batch004-examples-reviewed-005.js'),
-  require('../web/data/n4-batch004-examples-reviewed-006.js'),
-  require('../web/data/n4-batch004-examples-reviewed-007.js')
-];
+  'web/data/n4-batch004-examples-reviewed-001.js',
+  'web/data/n4-batch004-examples-reviewed-002.js',
+  'web/data/n4-batch004-examples-reviewed-003.js',
+  'web/data/n4-batch004-examples-reviewed-004.js',
+  'web/data/n4-batch004-examples-reviewed-005.js',
+  'web/data/n4-batch004-examples-reviewed-006.js',
+  'web/data/n4-batch004-examples-reviewed-007.js'
+].map(loadHistoricalCommonJs);
 
 const sentences=
   slices.flatMap(x=>x.sentences);

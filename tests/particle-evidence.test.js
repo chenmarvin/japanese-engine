@@ -283,3 +283,144 @@ assert.ok(
 
 
 console.log('PASS: semantic particle-evidence positive/negative regression matrix verified');
+
+/*
+ * Source005 SP000005 location-evidence contract.
+ *
+ * These reviewed Source005 examples express the location/environment
+ * in which a verbal event occurs. They should reuse SP000005.
+ */
+{
+  const positives=[
+    ['S001188','更衣室で運動着に着替えました。'],
+    ['S001315','雨が降っていたので、バス停の屋根の下で待ちました。'],
+    ['S001337','この野菜は涼しい地域でよく育ちます。']
+  ];
+
+  for(const [id,text] of positives){
+    assert.ok(
+      roles(text).includes('で:action-location'),
+      `${id} must expose action-location evidence`
+    );
+
+    assert.ok(
+      engine.detectStructuralPatterns(text).some(x=>x.id==='SP000005'),
+      `${id} must detect existing SP000005`
+    );
+  }
+
+  const negatives=[
+    'この地域では昔からの習慣が今も根強く残っています。',
+    'この地域では有名です。',
+    'この地域で静かです。',
+    '地域で静かです。',
+    '更衣室ではありません。',
+    '屋根の下ではありません。',
+    '水で少し薄めます。',
+    '笑顔で握手しました。',
+    '一人で食事します。',
+    '家族で食事します。',
+    '仕事で東京へ行きます。',
+    '木綿でできています。'
+  ];
+
+  for(const text of negatives){
+    assert.ok(
+      !roles(text).includes('で:action-location'),
+      `must remain outside SP000005 action-location evidence: ${text}`
+    );
+  }
+}
+
+console.log('PASS: Source005 SP000005 location-evidence contract verified');
+
+/*
+ * Japanese linguistic rule:
+ *
+ * The semantic role of location で is determined by the predicate/event
+ * inside the clause that で modifies, not by the sentence-final predicate.
+ *
+ * Therefore:
+ *
+ *   学校で間違えて恥ずかしかったです。
+ *          ^^^^^^^^^ event at 学校
+ *
+ *   日本で働くのが私の夢です。
+ *        ^^^^ embedded event in 日本
+ *
+ * remain action-location constructions even though the matrix predicates
+ * are adjectival/copular.
+ *
+ * By contrast, a directly governed stative/copular predicate does not
+ * constitute SP000005 action-location evidence.
+ */
+{
+  const positives=[
+    '学校で転んで痛かったです。',
+    '学校で間違えて恥ずかしかったです。',
+    'みんなの前で間違えて恥ずかしかったです。',
+    '日本で働くのが夢です。',
+    '将来、日本で働くのが私の夢です。',
+    '日本で働くことが夢です。'
+  ];
+
+  for(const text of positives){
+    assert.ok(
+      roles(text).includes('で:action-location'),
+      `clause-local verbal event must govern location で: ${text}`
+    );
+  }
+
+  const negatives=[
+    '学校で寒いです。',
+    '学校で静かです。',
+    '学校で先生です。',
+    '地域で静かです。'
+  ];
+
+  for(const text of negatives){
+    assert.ok(
+      !roles(text).includes('で:action-location'),
+      `direct stative/copular predicate must remain outside SP000005: ${text}`
+    );
+  }
+}
+
+console.log('PASS: clause-local predicate governance for location で verified');
+
+/*
+ * Controlled Japanese te-form event-family coverage.
+ *
+ * Location で must remain attached to a same-clause verbal event across
+ * the major te-form surface families:
+ *
+ *   ～って
+ *   ～いて
+ *   ～いで
+ *   ～して
+ *   ～んで
+ *   regular ～て
+ *
+ * These are morphological families, not lexical exceptions.
+ */
+{
+  const positives=[
+    '駅で待って疲れました。',
+    '公園で歩いて疲れました。',
+    'プールで泳いで疲れました。',
+    '学校で話して安心しました。',
+    '学校で転んで痛かったです。',
+    '学校で本を読んで勉強しました。',
+    '公園で遊んで疲れました。',
+    '学校で間違えて恥ずかしかったです。'
+  ];
+
+  for(const text of positives){
+    assert.ok(
+      roles(text).includes('で:action-location'),
+      `te-form verbal event must govern location で: ${text}`
+    );
+  }
+}
+
+console.log('PASS: controlled te-form event-family location governance verified');

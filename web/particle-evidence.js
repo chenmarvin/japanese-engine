@@ -45,12 +45,13 @@
     '店','家','部屋','カラオケ',
     'プール','事務所','工場','銀行','道','空港','交番','台所',
     '郵便局','食堂','デパート','喫茶店',
+    '更衣室','地域',
     '日本','京都','新宿','台湾',
     'ここ','外'
   ];
 
   const locationSuffixes=[
-    'の中','の入口','の近く','の前','の食堂'
+    'の中','の入口','の近く','の前','の食堂','の下'
   ];
 
   const companionHeads=[
@@ -177,14 +178,38 @@
        */
       const locationCandidate=endsWithAny(before,locationHeads);
 
+      const locationPrefix=
+        locationCandidate
+          ? before.slice(0,-locationCandidate.length)
+          : '';
+
+      /*
+       * Controlled location heads may be:
+       *
+       *   - atomic: 学校で
+       *   - 同じ + head: 同じ会社で
+       *   - preceded by a real grammatical boundary
+       *   - modified by an i-adjective: 涼しい地域で
+       *
+       * Do not treat the final の inside demonstratives such as この as
+       * a genitive boundary.
+       */
+      const grammaticalLocationBoundary=
+        locationPrefix &&
+        !/(?:この|その|あの|どの)$/.test(locationPrefix) &&
+        /[のと、。「」！？!?はがをにへも]$/.test(locationPrefix);
+
+      const iAdjectiveModifiedLocation=
+        locationPrefix &&
+        /い$/.test(locationPrefix);
+
       const locationHead=
         locationCandidate &&
         (
           before===locationCandidate ||
           before===`同じ${locationCandidate}` ||
-          /[のと、。「」！？!?はがをにへも]$/.test(
-            before.slice(0,-locationCandidate.length)
-          )
+          grammaticalLocationBoundary ||
+          iAdjectiveModifiedLocation
         )
           ? locationCandidate
           : null;
@@ -196,19 +221,114 @@
       const location=locationSuffix ? before : locationHead;
 
       /*
-       * Xでは + stative/non-action predicate is not SP000005.
+       * Japanese clause-local predicate governance:
+       *
+       * Location で belongs to the verbal event in the clause it modifies.
+       * A later matrix adjective/copula does not cancel that relation:
+       *
+       *   学校で間違えて恥ずかしかったです
+       *   日本で働くのが夢です
+       *
+       * Conversely, when the material immediately governed by で is itself
+       * stative/copular, it is not SP000005.
        */
       const predicate=after.startsWith('は') ? after.slice(1) : after;
 
+      /*
+       * The governing predicate must be resolved inside the local clause.
+       *
+       * A comma may merely mark a pause:
+       *
+       *   学校で、本を読みます
+       *
+       * but an overt topic/subject immediately after that comma starts a
+       * new clause whose predicate must not be attached back to the earlier
+       * location:
+       *
+       *   果物の中で、りんごが一番好きです
+       *   学校で、友達は本を読みます
+       *
+       * We therefore reject only an explicit comma + topic/subject reset,
+       * rather than treating every comma as a clause boundary.
+       */
+      const commaTail=
+        predicate.startsWith('、')
+          ? predicate.slice(1)
+          : null;
+
+      const clauseResetAfterComma=
+        commaTail!==null &&
+        /^[^、。！？!?]+(?:は|が)/.test(commaTail);
+
+      if(clauseResetAfterComma)
+        continue;
+
+      /*
+       * A comma without a clause reset remains inside the governing clause.
+       */
+      const governedPredicate=
+        commaTail!==null
+          ? commaTail
+          : predicate;
+
+      /*
+       * First recognize an overt embedded/local verbal event.
+       *
+       * - ～て conjunctive event followed by another predicate
+       * - dictionary-form event nominalized by の／こと
+       *
+       * Sentence-final adjective/copula does not cancel an already
+       * established local verbal event.
+       */
+      /*
+       * Strong te-form surface families can be recognized directly, except
+       * that ～いで must not consume adjective + copular です:
+       *
+       *   寒いです  !=  寒 + いで
+       *
+       * Residual regular ～て requires following predicate material.  This
+       * preserves forms such as 食べて／見て／起きて／間違えて without
+       * treating an arbitrary character sequence ending in て as a complete
+       * verbal event.
+       */
+      const strongTeEvent=
+        /^(?:[^、。！？!?]*?(?:って|いて|して|んで))/.test(governedPredicate) ||
+        /^(?:[^、。！？!?]*?いで)(?!す)/.test(governedPredicate);
+
+      const residualTeEvent=
+        /^(?:[^、。！？!?]+て)(?=[^、。！？!?]+(?:ます|ました|ません|ない|なかった|い|かった|る|う|く|ぐ|す|つ|ぬ|ぶ|む))/.test(governedPredicate);
+
+      const nominalizedVerbalEvent=
+        /^(?:[^、。！？!?]*?(?:る|う|く|ぐ|す|つ|ぬ|ぶ|む))(?:の|こと)(?:が|は|を|に)/.test(governedPredicate);
+
+      const localVerbalEvent=
+        strongTeEvent ||
+        residualTeEvent ||
+        nominalizedVerbalEvent;
+
+      if(localVerbalEvent){
+        add('で','action-location',`${location}で`);
+        continue;
+      }
+
+      /*
+       * Direct stative/copular predicates remain outside SP000005.
+       */
       if(
-        /(?:ありません|有名です|好きです|嫌いです|上手です|下手です|便利です|大切です)$/.test(predicate)
+        /(?:ありません|有名です|好きです|嫌いです|上手です|下手です|便利です|大切です)$/.test(governedPredicate)
       ) continue;
 
       /*
-       * SP000005 requires a verbal action following the setting.
+       * Never allow copular ～です to satisfy the godan final-す branch.
+       */
+      if(/です$/.test(governedPredicate))
+        continue;
+
+      /*
+       * Otherwise SP000005 requires a directly governed verbal event.
        */
       if(
-        !/(?:ます|ません|ました|ませんでした|ています|っていません|る|う|く|ぐ|す|つ|ぬ|ぶ|む)$/.test(predicate)
+        !/(?:ます|ません|ました|ませんでした|ています|っていません|る|う|く|ぐ|す|つ|ぬ|ぶ|む)$/.test(governedPredicate)
       ) continue;
 
       add('で','action-location',`${location}で`);
