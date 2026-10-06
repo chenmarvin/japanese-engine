@@ -1,37 +1,104 @@
 const assert=require('assert');
-const fs=require('fs');
 const path=require('path');
+const {execFileSync}=require('child_process');
 
-const pkg=require('../package.json');
-const master=require('../web/data/master-vocabulary.js');
-const gp=require('../web/grammar-patterns.js');
-const sp=require('../web/sentence-patterns.js');
-const ep=require('../web/expression-patterns.js');
-const help=require('../web/help-topics.js');
+const root=path.join(__dirname,'..');
 
-const source005=require(
-  '../web/data/n4-batch004-source005.js'
+/*
+ * v0.95 is an immutable historical release baseline.
+ * Release-owned artifacts must be evaluated from the v0.95.0 tag,
+ * not from the current branch after later releases advance.
+ */
+const v095Read=relative=>execFileSync(
+  'git',
+  ['show','v0.95.0:'+relative],
+  {cwd:root,encoding:'utf8'}
+);
+
+const v095ModuleCache=new Map();
+
+function requireV095(gitPath){
+  if(v095ModuleCache.has(gitPath)){
+    return v095ModuleCache.get(gitPath).exports;
+  }
+
+  const source=v095Read(gitPath);
+  const module={exports:{}};
+
+  v095ModuleCache.set(gitPath,module);
+
+  const directory=path.posix.dirname(gitPath);
+
+  const taggedRequire=request=>{
+    if(!request.startsWith('.')){
+      return require(request);
+    }
+
+    let dependency=path.posix.normalize(
+      path.posix.join(directory,request)
+    );
+
+    if(!dependency.endsWith('.js')){
+      dependency+='.js';
+    }
+
+    return requireV095(dependency);
+  };
+
+  new Function(
+    'module',
+    'exports',
+    'require',
+    source
+  )(
+    module,
+    module.exports,
+    taggedRequire
+  );
+
+  return module.exports;
+}
+
+const pkg=JSON.parse(
+  v095Read('package.json')
+);
+
+const master=requireV095(
+  'web/data/master-vocabulary.js'
+);
+
+const gp=requireV095(
+  'web/grammar-patterns.js'
+);
+
+const sp=requireV095(
+  'web/sentence-patterns.js'
+);
+
+const ep=requireV095(
+  'web/expression-patterns.js'
+);
+
+const help=requireV095(
+  'web/help-topics.js'
+);
+
+const source005=requireV095(
+  'web/data/n4-batch004-source005.js'
 );
 
 const source005Examples=[
-  require('../web/data/n4-batch004-examples-reviewed-001.js'),
-  require('../web/data/n4-batch004-examples-reviewed-002.js'),
-  require('../web/data/n4-batch004-examples-reviewed-003.js'),
-  require('../web/data/n4-batch004-examples-reviewed-004.js'),
-  require('../web/data/n4-batch004-examples-reviewed-005.js'),
-  require('../web/data/n4-batch004-examples-reviewed-006.js'),
-  require('../web/data/n4-batch004-examples-reviewed-007.js')
+  requireV095('web/data/n4-batch004-examples-reviewed-001.js'),
+  requireV095('web/data/n4-batch004-examples-reviewed-002.js'),
+  requireV095('web/data/n4-batch004-examples-reviewed-003.js'),
+  requireV095('web/data/n4-batch004-examples-reviewed-004.js'),
+  requireV095('web/data/n4-batch004-examples-reviewed-005.js'),
+  requireV095('web/data/n4-batch004-examples-reviewed-006.js'),
+  requireV095('web/data/n4-batch004-examples-reviewed-007.js')
 ];
 
-const html=fs.readFileSync(
-  path.join(__dirname,'../web/index.html'),
-  'utf8'
-);
-
-const app=fs.readFileSync(
-  path.join(__dirname,'../web/app.js'),
-  'utf8'
-);
+const html=v095Read('web/index.html');
+const app=v095Read('web/app.js');
 
 /*
  * v0.95 release identity

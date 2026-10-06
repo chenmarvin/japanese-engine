@@ -135,13 +135,13 @@ assert.deepStrictEqual(
  */
 assert.match(
   pkg.version,
-  /^0\.(?:80|8[1-9]|9[0-9]|[1-9][0-9]{2,})\./,
+  /^(?:0\.(?:80|8[1-9]|9[0-9]|[1-9][0-9]{2,})\.|[1-9][0-9]*\.)/,
   'current package version must not predate the Phase 28 v0.80 baseline'
 );
 
 assert.match(
   master.developmentExpansion.version,
-  /^v0\.(?:80|8[1-9]|9[0-9]|[1-9][0-9]{2,})\./,
+  /^v(?:0\.(?:80|8[1-9]|9[0-9]|[1-9][0-9]{2,})\.|[1-9][0-9]*\.)/,
   'current master version must not predate the Phase 28 v0.80 baseline'
 );
 
@@ -157,7 +157,7 @@ assert.strictEqual(master.entries[600].id,'V000601');
 assert.strictEqual(master.entries[1169].id,'V001170');
 
 const browserVersionMatches =
-  html.match(/v0\.[0-9]+(?:\.[0-9]+)?(?:-dev)?/g) || [];
+  html.match(/v[0-9]+\.[0-9]+(?:\.[0-9]+)?(?:-dev)?/g) || [];
 
 assert.ok(
   browserVersionMatches.length >= 3,

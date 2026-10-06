@@ -1,12 +1,72 @@
 const assert=require('assert');
 const fs=require('fs');
 const path=require('path');
+const {execFileSync}=require('child_process');
 
 const root=path.resolve(__dirname,'..');
 const pkg=require(path.join(root,'package.json'));
-const master=require(
-  path.join(root,'web/data/master-vocabulary.js')
+/*
+ * Historical Phase 29 corpus assertions use the immutable v0.85.0
+ * Master Vocabulary rather than the current expanding corpus.
+ */
+const v085Read=gitPath=>execFileSync(
+  'git',
+  ['show','v0.85.0:'+gitPath],
+  {cwd:root,encoding:'utf8'}
 );
+
+const v085MasterCache=new Map();
+
+function requireV085MasterDependency(request){
+  let normalized=request;
+
+  if(normalized.startsWith('./'))
+    normalized=normalized.slice(2);
+
+  if(!normalized.endsWith('.js'))
+    normalized+='.js';
+
+  const gitPath='web/data/'+normalized;
+
+  if(v085MasterCache.has(gitPath))
+    return v085MasterCache.get(gitPath).exports;
+
+  const source=v085Read(gitPath);
+  const module={exports:{}};
+
+  v085MasterCache.set(gitPath,module);
+
+  new Function(
+    'module',
+    'exports',
+    'require',
+    source
+  )(
+    module,
+    module.exports,
+    requireV085MasterDependency
+  );
+
+  return module.exports;
+}
+
+const master=(()=>{
+  const source=v085Read('web/data/master-vocabulary.js');
+  const module={exports:{}};
+
+  new Function(
+    'module',
+    'exports',
+    'require',
+    source
+  )(
+    module,
+    module.exports,
+    requireV085MasterDependency
+  );
+
+  return module.exports;
+})();
 
 const html=fs.readFileSync(
   path.join(root,'web/index.html'),
@@ -91,13 +151,13 @@ assert.deepStrictEqual(
  */
 assert.match(
   pkg.version,
-  /^0\.(?:85|8[6-9]|9[0-9]|[1-9][0-9]{2,})\./,
+  /^(?:0\.(?:85|8[6-9]|9[0-9]|[1-9][0-9]{2,})\.|[1-9][0-9]*\.)/,
   'current package version must not predate the Phase 29 v0.85 baseline'
 );
 
 assert.match(
   master.developmentExpansion.version,
-  /^v0\.(?:85|8[6-9]|9[0-9]|[1-9][0-9]{2,})\./,
+  /^v(?:0\.(?:85|8[6-9]|9[0-9]|[1-9][0-9]{2,})\.|[1-9][0-9]*\.)/,
   'current master version must not predate the Phase 29 v0.85 baseline'
 );
 
@@ -113,7 +173,7 @@ assert.strictEqual(master.entries[600].id,'V000601');
 assert.strictEqual(master.entries[1169].id,'V001170');
 
 const browserVersionMatches=
-  html.match(/v0\.[0-9]+(?:\.[0-9]+)?(?:-dev)?/g)||[];
+  html.match(/v[0-9]+\.[0-9]+(?:\.[0-9]+)?(?:-dev)?/g)||[];
 
 assert.ok(
   browserVersionMatches.length>=3,
