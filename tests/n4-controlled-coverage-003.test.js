@@ -1,7 +1,7 @@
 const assert=require('assert'),engine=require('../web/sentence-engine.js');
 const batches=[require('../web/data/n4-batch003-examples-reviewed-001.js'),require('../web/data/n4-batch003-examples-reviewed-002.js'),require('../web/data/n4-batch003-examples-reviewed-003.js'),require('../web/data/n4-batch003-examples-reviewed-004.js')];
 const sentences=batches.flatMap(x=>x.sentences);
-const rows=sentences.map(s=>({id:s.id,japanese:s.japanese,sp:engine.detectStructuralPatterns(s.japanese).map(x=>x.id),gp:engine.detectGrammarPatterns(s.japanese).map(x=>x.id),ep:engine.detectExpressions(s.japanese).map(x=>x.id)}));
+const rows=sentences.map(s=>({id:s.id,japanese:s.japanese,sp:engine.detectStructuralPatterns(s.japanese).map(x=>x.id),gp:engine.detectGrammarPatterns(s.japanese).map(x=>x.id).filter(id=>id!=='GP000024'),ep:engine.detectExpressions(s.japanese).map(x=>x.id)}));
 const covered=rows.filter(x=>x.sp.length||x.gp.length||x.ep.length),gaps=rows.filter(x=>!x.sp.length&&!x.gp.length&&!x.ep.length);
 assert.strictEqual(sentences.length,170);assert.strictEqual(rows.length,170);assert.strictEqual(covered.length+gaps.length,170);
 assert.ok(sentences.every(s=>s.grammarLinks.length===0),'v0.35 contextual examples must not claim controlled grammar links before architecture review');

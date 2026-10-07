@@ -40,7 +40,7 @@ assert(node('#list').innerHTML.includes('V001500'),'latest vocabulary entry must
 assert(node('#status').innerHTML.includes('1500/1500 (100%)'),'status must reflect complete current Core Example coverage');
 assert(node('#status').innerHTML.includes('frozen at v0.14.0'),'status must identify the immutable N5 corpus release baseline');
 assert(node('#status').innerHTML.includes('Current Master Vocabulary: 1500/1500'),'status must report the complete current vocabulary corpus');
-assert(node('#status').innerHTML.includes('GP000001–GP000023'),'status must report the current grammar registry');
+assert(node('#status').innerHTML.includes('GP000001–GP000024'),'status must report the current grammar registry');
 assert(node('#status').innerHTML.includes('SP000001–SP000022'),'status must report the current sentence registry');
 assert(node('#status').innerHTML.includes('EP000001–EP000009'),'status must report the current expression registry');
 assert(node('#status').innerHTML.includes('HT000001–HT000032'),'status must report the current Help registry');

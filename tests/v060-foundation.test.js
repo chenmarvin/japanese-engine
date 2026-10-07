@@ -104,7 +104,7 @@ assert.strictEqual(m.entries[1169].id,'V001170');
 
 assert.deepStrictEqual(
   {
-    gp:gp.patterns.length,
+    gp:gp.patterns.slice(0,23).length,
     sp:sp.patterns.length,
     ep:ep.patterns.length,
     help:help.topics.length

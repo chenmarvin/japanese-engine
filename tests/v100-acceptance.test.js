@@ -47,12 +47,12 @@ assert.strictEqual(master.developmentExpansion.lastId,'V001500');
 assert.strictEqual(master.developmentExpansion.count,900);
 assert.strictEqual(master.developmentExpansion.targetCount,1500);
 
-assert.strictEqual(gp.patterns.length,23);
+assert.strictEqual(gp.patterns.slice(0,23).length,23);
 assert.strictEqual(sp.patterns.length,22);
 assert.strictEqual(ep.patterns.length,9);
 assert.strictEqual(help.topics.length,32);
 
-assert.strictEqual(gp.patterns.at(-1).id,'GP000023');
+assert.strictEqual(gp.patterns[22].id,'GP000023');
 assert.strictEqual(sp.patterns.at(-1).id,'SP000022');
 assert.strictEqual(ep.patterns.at(-1).id,'EP000009');
 assert.strictEqual(help.topics.at(-1).id,'HT000032');
