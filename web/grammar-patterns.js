@@ -32,7 +32,8 @@
     {id:'GP000026',key:'teKaraTemporalSequence',patternJa:'～てから',labelZhTW:'～之後／～了之後',labelEn:'after doing ~ / once ~ has happened',jlpt:'N4',category:'temporal-sequence',inputType:'clause-pattern',inputFormId:null,attachmentRule:'Vて+から+main-clause',politeness:'plain-clause'},
     {id:'GP000027',key:'toshiteRoleCapacity',patternJa:'～として',labelZhTW:'作為～／以～身分／以～用途',labelEn:'as ~ / in the role or capacity of ~',jlpt:'N4',category:'role-capacity',inputType:'noun-pattern',inputFormId:null,attachmentRule:'N+として(+は/も/の)+predicate',politeness:'neutral'},
     {id:'GP000028',key:'toOmouThoughtQuotation',patternJa:'～と思う',labelZhTW:'我想～／我認為～',labelEn:'I think ~ / I believe ~',jlpt:'N4',category:'thought-quotation',inputType:'clause-pattern',inputFormId:null,attachmentRule:'plain-clause+と思う',politeness:'neutral'},
-  {id:'GP000029',key:'kotoNiSuruDecision',patternJa:'～ことにする',labelZhTW:'決定做～',labelEn:'decide to ~',jlpt:'N4',category:'decision',inputType:'clause-pattern',inputFormId:null,attachmentRule:'plain-verb+ことにする',politeness:'neutral'}
+  {id:'GP000029',key:'kotoNiSuruDecision',patternJa:'～ことにする',labelZhTW:'決定做～',labelEn:'decide to ~',jlpt:'N4',category:'decision',inputType:'clause-pattern',inputFormId:null,attachmentRule:'plain-verb+ことにする',politeness:'neutral'},
+  {id:'GP000030',key:'hajimeruAspectualInchoative',patternJa:'～始める',labelZhTW:'開始～',labelEn:'begin to ~; start ~ing',jlpt:'N4',category:'aspectual-inchoative',inputType:'verb-pattern',inputFormId:null,attachmentRule:'Vます-stem+始める',politeness:'neutral'}
   ]);
   function getById(id){return patterns.find(p=>p.id===id)||null;}
   function getByKey(key){return patterns.find(p=>p.key===key)||null;}
