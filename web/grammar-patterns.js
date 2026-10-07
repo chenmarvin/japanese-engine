@@ -29,7 +29,8 @@
     {id:'GP000023',key:'taraConditional',patternJa:'～たら',labelZhTW:'如果～／～之後',labelEn:'if / when / after ~',jlpt:'N4',category:'conditional-temporal',inputType:'clause-pattern',inputFormId:null,attachmentRule:'plain-past-base+ら+clause',politeness:'plain-or-polite'},
     {id:'GP000024',key:'nodeCausal',patternJa:'～ので',labelZhTW:'因為～／由於～',labelEn:'because / since ~',jlpt:'N4',category:'causal',inputType:'clause-pattern',inputFormId:null,attachmentRule:'plain-clause+ので+result-clause | noun-or-na-adjective+な+ので+result-clause',politeness:'plain-or-polite'},
     {id:'GP000025',key:'tokiTemporalClause',patternJa:'～とき',labelZhTW:'～的時候',labelEn:'when ~ / at the time when ~',jlpt:'N4',category:'temporal',inputType:'clause-pattern',inputFormId:null,attachmentRule:'verb-clause+とき(+は/に)+main-clause',politeness:'plain-clause'},
-    {id:'GP000026',key:'teKaraTemporalSequence',patternJa:'～てから',labelZhTW:'～之後／～了之後',labelEn:'after doing ~ / once ~ has happened',jlpt:'N4',category:'temporal-sequence',inputType:'clause-pattern',inputFormId:null,attachmentRule:'Vて+から+main-clause',politeness:'plain-clause'}
+    {id:'GP000026',key:'teKaraTemporalSequence',patternJa:'～てから',labelZhTW:'～之後／～了之後',labelEn:'after doing ~ / once ~ has happened',jlpt:'N4',category:'temporal-sequence',inputType:'clause-pattern',inputFormId:null,attachmentRule:'Vて+から+main-clause',politeness:'plain-clause'},
+    {id:'GP000027',key:'toshiteRoleCapacity',patternJa:'～として',labelZhTW:'作為～／以～身分／以～用途',labelEn:'as ~ / in the role or capacity of ~',jlpt:'N4',category:'role-capacity',inputType:'noun-pattern',inputFormId:null,attachmentRule:'N+として(+は/も/の)+predicate',politeness:'neutral'}
   ]);
   function getById(id){return patterns.find(p=>p.id===id)||null;}
   function getByKey(key){return patterns.find(p=>p.key===key)||null;}
