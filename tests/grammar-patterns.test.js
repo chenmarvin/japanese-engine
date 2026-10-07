@@ -1,9 +1,9 @@
 const assert=require('assert');
 const grammar=require('../web/grammar-patterns.js');
-assert.strictEqual(grammar.patterns.length,24,'expected twenty-four controlled grammar patterns');
-assert.deepStrictEqual(grammar.patterns.map(p=>p.id),Array.from({length:24},(_,i)=>`GP${String(i+1).padStart(6,'0')}`));
-assert.strictEqual(new Set(grammar.patterns.map(p=>p.id)).size,24,'grammar IDs must be unique');
-assert.strictEqual(new Set(grammar.patterns.map(p=>p.key)).size,24,'grammar keys must be unique');
+assert.strictEqual(grammar.patterns.length,25,'expected twenty-five controlled grammar patterns');
+assert.deepStrictEqual(grammar.patterns.map(p=>p.id),Array.from({length:25},(_,i)=>`GP${String(i+1).padStart(6,'0')}`));
+assert.strictEqual(new Set(grammar.patterns.map(p=>p.id)).size,25,'grammar IDs must be unique');
+assert.strictEqual(new Set(grammar.patterns.map(p=>p.key)).size,25,'grammar keys must be unique');
 for(const p of grammar.patterns){assert.ok(p.patternJa&&p.labelZhTW&&p.labelEn&&p.jlpt&&p.category&&p.inputType&&p.attachmentRule);}
 assert.strictEqual(grammar.getById('GP000001').inputFormId,'CF009');
 assert.strictEqual(grammar.getByKey('teIru').id,'GP000002');
@@ -52,5 +52,9 @@ assert.strictEqual(grammar.getByKey('nodeCausal').id,'GP000024');
 assert.strictEqual(grammar.getById('GP000024').patternJa,'～ので');
 assert.strictEqual(grammar.getById('GP000024').category,'causal');
 assert.strictEqual(grammar.getById('GP000024').inputType,'clause-pattern');
+assert.strictEqual(grammar.getByKey('tokiTemporalClause').id,'GP000025');
+assert.strictEqual(grammar.getById('GP000025').patternJa,'～とき');
+assert.strictEqual(grammar.getById('GP000025').category,'temporal');
+assert.strictEqual(grammar.getById('GP000025').inputType,'clause-pattern');
 assert.strictEqual(grammar.getById('GP999999'),null);
-console.log('PASS: 24 controlled grammar patterns GP000001-GP000024; productive/context constructions remain in GP');
+console.log('PASS: 25 controlled grammar patterns GP000001-GP000025; productive/context constructions remain in GP');
