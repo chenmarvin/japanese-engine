@@ -4,10 +4,9 @@ const engine=require('../web/sentence-engine.js');
 
 const gp=grammar.getById('GP000031');
 
-assert.strictEqual(
-  grammar.patterns.length,
-  31,
-  'GP000031 implementation must extend grammar registry to exactly 31 patterns'
+assert.ok(
+  grammar.patterns.length >= 31,
+  'GP000031 must remain present after later append-only grammar additions'
 );
 
 assert.ok(
@@ -30,7 +29,7 @@ assert.strictEqual(gp.politeness,'neutral');
 assert.strictEqual(
   grammar.patterns[30].id,
   'GP000031',
-  'GP000031 must be the controlled grammar registry endpoint'
+  'GP000031 must preserve append-only registry position 30'
 );
 
 const positive=[
