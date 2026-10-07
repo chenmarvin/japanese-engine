@@ -33,7 +33,8 @@
     {id:'GP000027',key:'toshiteRoleCapacity',patternJa:'～として',labelZhTW:'作為～／以～身分／以～用途',labelEn:'as ~ / in the role or capacity of ~',jlpt:'N4',category:'role-capacity',inputType:'noun-pattern',inputFormId:null,attachmentRule:'N+として(+は/も/の)+predicate',politeness:'neutral'},
     {id:'GP000028',key:'toOmouThoughtQuotation',patternJa:'～と思う',labelZhTW:'我想～／我認為～',labelEn:'I think ~ / I believe ~',jlpt:'N4',category:'thought-quotation',inputType:'clause-pattern',inputFormId:null,attachmentRule:'plain-clause+と思う',politeness:'neutral'},
   {id:'GP000029',key:'kotoNiSuruDecision',patternJa:'～ことにする',labelZhTW:'決定做～',labelEn:'decide to ~',jlpt:'N4',category:'decision',inputType:'clause-pattern',inputFormId:null,attachmentRule:'plain-verb+ことにする',politeness:'neutral'},
-  {id:'GP000030',key:'hajimeruAspectualInchoative',patternJa:'～始める',labelZhTW:'開始～',labelEn:'begin to ~; start ~ing',jlpt:'N4',category:'aspectual-inchoative',inputType:'verb-pattern',inputFormId:null,attachmentRule:'Vます-stem+始める',politeness:'neutral'}
+  {id:'GP000030',key:'hajimeruAspectualInchoative',patternJa:'～始める',labelZhTW:'開始～',labelEn:'begin to ~; start ~ing',jlpt:'N4',category:'aspectual-inchoative',inputType:'verb-pattern',inputFormId:null,attachmentRule:'Vます-stem+始める',politeness:'neutral'},
+  {id:'GP000031',key:'temoDemoConcessive',patternJa:'～ても／～でも',labelZhTW:'即使～／就算～',labelEn:'even if ~ / even though ~',jlpt:'N4',category:'concessive-condition',inputType:'clause-pattern',inputFormId:null,attachmentRule:'Vて/Vで+も+main-clause',politeness:'neutral'}
   ]);
   function getById(id){return patterns.find(p=>p.id===id)||null;}
   function getByKey(key){return patterns.find(p=>p.key===key)||null;}
