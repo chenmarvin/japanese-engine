@@ -28,7 +28,8 @@
     {id:'GP000022',key:'baConditional',patternJa:'～ば',labelZhTW:'如果～／若～',labelEn:'if / when ~',jlpt:'N4',category:'conditional',inputType:'clause-pattern',inputFormId:null,attachmentRule:'conditional-ba-form+clause',politeness:'plain-or-polite'},
     {id:'GP000023',key:'taraConditional',patternJa:'～たら',labelZhTW:'如果～／～之後',labelEn:'if / when / after ~',jlpt:'N4',category:'conditional-temporal',inputType:'clause-pattern',inputFormId:null,attachmentRule:'plain-past-base+ら+clause',politeness:'plain-or-polite'},
     {id:'GP000024',key:'nodeCausal',patternJa:'～ので',labelZhTW:'因為～／由於～',labelEn:'because / since ~',jlpt:'N4',category:'causal',inputType:'clause-pattern',inputFormId:null,attachmentRule:'plain-clause+ので+result-clause | noun-or-na-adjective+な+ので+result-clause',politeness:'plain-or-polite'},
-    {id:'GP000025',key:'tokiTemporalClause',patternJa:'～とき',labelZhTW:'～的時候',labelEn:'when ~ / at the time when ~',jlpt:'N4',category:'temporal',inputType:'clause-pattern',inputFormId:null,attachmentRule:'verb-clause+とき(+は/に)+main-clause',politeness:'plain-clause'}
+    {id:'GP000025',key:'tokiTemporalClause',patternJa:'～とき',labelZhTW:'～的時候',labelEn:'when ~ / at the time when ~',jlpt:'N4',category:'temporal',inputType:'clause-pattern',inputFormId:null,attachmentRule:'verb-clause+とき(+は/に)+main-clause',politeness:'plain-clause'},
+    {id:'GP000026',key:'teKaraTemporalSequence',patternJa:'～てから',labelZhTW:'～之後／～了之後',labelEn:'after doing ~ / once ~ has happened',jlpt:'N4',category:'temporal-sequence',inputType:'clause-pattern',inputFormId:null,attachmentRule:'Vて+から+main-clause',politeness:'plain-clause'}
   ]);
   function getById(id){return patterns.find(p=>p.id===id)||null;}
   function getByKey(key){return patterns.find(p=>p.key===key)||null;}
