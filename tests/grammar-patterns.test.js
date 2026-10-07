@@ -1,9 +1,9 @@
 const assert=require('assert');
 const grammar=require('../web/grammar-patterns.js');
-assert.strictEqual(grammar.patterns.length,28,'expected twenty-eight controlled grammar patterns');
-assert.deepStrictEqual(grammar.patterns.map(p=>p.id),Array.from({length:28},(_,i)=>`GP${String(i+1).padStart(6,'0')}`));
-assert.strictEqual(new Set(grammar.patterns.map(p=>p.id)).size,28,'grammar IDs must be unique');
-assert.strictEqual(new Set(grammar.patterns.map(p=>p.key)).size,28,'grammar keys must be unique');
+assert.strictEqual(grammar.patterns.length,29,'expected twenty-nine controlled grammar patterns');
+assert.deepStrictEqual(grammar.patterns.map(p=>p.id),Array.from({length:29},(_,i)=>`GP${String(i+1).padStart(6,'0')}`));
+assert.strictEqual(new Set(grammar.patterns.map(p=>p.id)).size,29,'grammar IDs must be unique');
+assert.strictEqual(new Set(grammar.patterns.map(p=>p.key)).size,29,'grammar keys must be unique');
 for(const p of grammar.patterns){assert.ok(p.patternJa&&p.labelZhTW&&p.labelEn&&p.jlpt&&p.category&&p.inputType&&p.attachmentRule);}
 assert.strictEqual(grammar.getById('GP000001').inputFormId,'CF009');
 assert.strictEqual(grammar.getByKey('teIru').id,'GP000002');
@@ -68,5 +68,9 @@ assert.strictEqual(grammar.getByKey('toOmouThoughtQuotation').id,'GP000028');
 assert.strictEqual(grammar.getById('GP000028').patternJa,'～と思う');
 assert.strictEqual(grammar.getById('GP000028').category,'thought-quotation');
 assert.strictEqual(grammar.getById('GP000028').inputType,'clause-pattern');
+assert.strictEqual(grammar.getByKey('kotoNiSuruDecision').id,'GP000029');
+assert.strictEqual(grammar.getById('GP000029').patternJa,'～ことにする');
+assert.strictEqual(grammar.getById('GP000029').category,'decision');
+assert.strictEqual(grammar.getById('GP000029').inputType,'clause-pattern');
 assert.strictEqual(grammar.getById('GP999999'),null);
-console.log('PASS: 28 controlled grammar patterns GP000001-GP000028; productive/context constructions remain in GP');
+console.log('PASS: 29 controlled grammar patterns GP000001-GP000029; productive/context constructions remain in GP');
