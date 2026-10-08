@@ -4,7 +4,6 @@ const rows=batches.flatMap(b=>b.sentences).map(s=>({id:s.id,japanese:s.japanese,
 const gaps=rows.filter(x=>!x.sp.length&&!x.gp.length&&!x.ep.length);
 const classification=Object.freeze({
 S000014:{kind:'intentional-construction',reason:'conditional と connects the condition and result clauses here; the current controlled GP registry does not define conditional と, and it must not be misclassified as companion SP000006'},
-S000075:{kind:'intentional-construction',reason:'contrastive が connects clauses here, but the current controlled GP registry does not define this construction'},
 S000098:{kind:'intentional-formulaic',reason:'いただきます is a fixed meal expression; no current controlled EP is defined solely for this formula'},
 S000099:{kind:'intentional-formulaic',reason:'ごちそうさまでした is a fixed meal expression and lexical まで inside the formula must not trigger structural SP000020'},
 S000166:{kind:'intentional-lexical',reason:'海へ流れます expresses lexical directional flow; 流れる is not a controlled destination-motion verb for SP000004'},
@@ -19,7 +18,7 @@ assert.strictEqual(rows.length,600,'classification audit must preserve the full 
 assert.deepStrictEqual(Object.keys(classification),gaps.map(x=>x.id),'classification must cover exactly every current analytical gap, without skipping or inventing IDs');
 assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-lexical').length,7);
 assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-formulaic').length,2);
-assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-construction').length,2);
+assert.strictEqual(Object.values(classification).filter(x=>x.kind==='intentional-construction').length,1);
 assert.strictEqual(Object.values(classification).filter(x=>x.kind==='review-capability').length,0,'all previously identified detector-capability gaps must be resolved before freezing this boundary set');
 for(const [id,x] of Object.entries(classification)){assert(x.reason&&x.reason.length>20,`${id} requires an explicit linguistic rationale`);}
 console.log('PASS: all 11/11 current analytical gaps explicitly classified; intentional-lexical=7; intentional-formulaic=2; intentional-construction=2; review-capability=0; denominator=600/600');

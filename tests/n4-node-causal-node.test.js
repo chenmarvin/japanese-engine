@@ -121,14 +121,14 @@ assert.strictEqual(
 
 assert.strictEqual(
   grammar.patterns.length,
-  32,
-  'live controlled grammar registry must contain GP000001-GP000032'
+  36,
+  'live controlled grammar registry must contain GP000001-GP000036'
 );
 
 assert.deepStrictEqual(
   grammar.patterns.map(x=>x.id),
   Array.from(
-    {length:32},
+    {length:36},
     (_,i)=>`GP${String(i+1).padStart(6,'0')}`
   ),
   'live grammar IDs must remain contiguous and append-only'

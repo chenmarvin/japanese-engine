@@ -15,14 +15,14 @@ assert.strictEqual(pattern.inputType,'clause-pattern');
 
 assert.strictEqual(
   grammar.patterns.length,
-  32,
-  'live grammar registry must contain exactly 32 patterns'
+  36,
+  'live grammar registry must contain exactly 36 patterns'
 );
 
 assert.deepStrictEqual(
   grammar.patterns.map(x=>x.id),
-  Array.from({length:32},(_,i)=>`GP${String(i+1).padStart(6,'0')}`),
-  'live grammar IDs must remain contiguous GP000001-GP000032'
+  Array.from({length:36},(_,i)=>`GP${String(i+1).padStart(6,'0')}`),
+  'live grammar IDs must remain contiguous GP000001-GP000036'
 );
 
 const positives=[

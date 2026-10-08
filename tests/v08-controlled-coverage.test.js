@@ -4,7 +4,7 @@ const b009=require('../web/data/n5-batch009-examples.js'),b010=require('../web/d
 const analyze=batches=>batches.flatMap(b=>b.sentences).map(s=>({id:s.id,japanese:s.japanese,sp:engine.detectStructuralPatterns(s.japanese).map(x=>x.id),gp:engine.detectGrammarPatterns(s.japanese).map(x=>x.id),ep:engine.detectExpressions(s.japanese).map(x=>x.id)}));
 const old=analyze(historical),rows=analyze(current);assert.strictEqual(old.length,233);assert.strictEqual(rows.length,320);assert.deepStrictEqual(rows.map(x=>x.id),Array.from({length:320},(_,i)=>`S${String(i+1).padStart(6,'0')}`));
 for(let i=0;i<233;i++)assert.deepStrictEqual(rows[i],old[i],`${old[i].id}: released v0.7 analytical result changed during v0.8 expansion`);
-const oldCovered=old.filter(x=>x.sp.length||x.gp.length||x.ep.length),oldGaps=old.filter(x=>!x.sp.length&&!x.gp.length&&!x.ep.length),v07ReviewedGapIds=['S000014','S000075','S000098','S000099','S000166','S000178'];assert.strictEqual(oldCovered.length,227);assert.deepStrictEqual(oldGaps.map(x=>x.id),v07ReviewedGapIds,'v0.7 prefix must retain exactly its current reviewed analytical boundaries');
+const oldCovered=old.filter(x=>x.sp.length||x.gp.length||x.ep.length),oldGaps=old.filter(x=>!x.sp.length&&!x.gp.length&&!x.ep.length),v07ReviewedGapIds=['S000014','S000098','S000099','S000166','S000178'];assert.strictEqual(oldCovered.length,228);assert.deepStrictEqual(oldGaps.map(x=>x.id),v07ReviewedGapIds,'v0.7 prefix must retain exactly its current reviewed analytical boundaries');
 const batch009=rows.slice(233,276),batch010=rows.slice(276),covered=rows.filter(x=>x.sp.length||x.gp.length||x.ep.length),gaps=rows.filter(x=>!x.sp.length&&!x.gp.length&&!x.ep.length);
 const b9g=batch009.filter(x=>!x.sp.length&&!x.gp.length&&!x.ep.length),b10g=batch010.filter(x=>!x.sp.length&&!x.gp.length&&!x.ep.length);
 assert.strictEqual(batch009.length,43);assert.strictEqual(batch010.length,44);
@@ -16,9 +16,9 @@ const s285=batch010.find(x=>x.id==='S000285');assert.ok(s285.sp.includes('SP0000
 assert.deepStrictEqual(b10g.map(x=>x.id),[],'Batch010 has no remaining analytical gaps after SP000019 temporal-topic and reviewed S000316→SP000011 coverage');
 const s316=batch010.find(x=>x.id==='S000316');assert.ok(s316.sp.includes('SP000011'),'S000316 山に登ります must retain endpoint capability');assert.ok(s316.sp.includes('SP000006'),'S000316 友達と must retain companion evidence');
 const reviewedGapIds=[...v07ReviewedGapIds,'S000254'];
-assert.strictEqual(covered.length,313,'current-engine evidenced analytical coverage over the 320-example v0.8 boundary must remain 313/320');
+assert.strictEqual(covered.length,314,'current-engine evidenced analytical coverage over the 320-example v0.8 boundary must remain 314/320');
 assert.deepStrictEqual(gaps.map(x=>x.id),reviewedGapIds,'v0.8 boundary must contain exactly the reviewed analytical gaps');
-assert.strictEqual(gaps.length,7,'v0.8 boundary has seven explicitly reviewed analytical boundaries');
+assert.strictEqual(gaps.length,6,'v0.8 boundary has six explicitly reviewed analytical boundaries');
 assert.strictEqual(covered.length+gaps.length,320,'every current example remains in analytical denominator');
 assert.strictEqual(gaps.length,oldGaps.length+b9g.length+b10g.length,'all current gaps must remain explicit');
 console.log(`PASS: v0.8 current analytical audit accounted for 320/320 examples; evidenced=${covered.length}/320; v0.7-prefix=${oldCovered.length}/233; Batch009=${43-b9g.length}/43; Batch010=${44-b10g.length}/44; reviewed-boundaries=${gaps.length}`);

@@ -6,16 +6,16 @@ const patterns=grammar.patterns || [];
 
 assert.strictEqual(
   patterns.length,
-  32,
-  'GP registry must contain GP000001-GP000032'
+  36,
+  'GP registry must contain GP000001-GP000036'
 );
 
 assert.deepStrictEqual(
   patterns.map(function(p){ return p.id; }),
-  Array.from({length:32},function(_,i){
+  Array.from({length:36},function(_,i){
     return 'GP' + String(i+1).padStart(6,'0');
   }),
-  'GP IDs must remain contiguous through GP000032'
+  'GP IDs must remain contiguous through GP000036'
 );
 
 const gp26=patterns.find(function(p){

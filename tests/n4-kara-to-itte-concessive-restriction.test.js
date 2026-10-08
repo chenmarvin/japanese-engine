@@ -52,23 +52,29 @@ for(const [key,value] of Object.entries(expected)){
 
 assert.strictEqual(
   grammar.patterns.length,
-  32,
-  'GP000032 must extend live grammar registry to exactly 32 patterns'
+  36,
+  'live grammar registry must contain exactly 36 patterns'
 );
 
 assert.deepStrictEqual(
   grammar.patterns.map(x=>x.id),
   Array.from(
-    {length:32},
+    {length:36},
     (_,i)=>`GP${String(i+1).padStart(6,'0')}`
   ),
-  'live grammar IDs must remain contiguous GP000001-GP000032'
+  'live grammar IDs must remain contiguous GP000001-GP000036'
+);
+
+assert.strictEqual(
+  grammar.patterns[31].id,
+  ID,
+  'GP000032 must preserve append-only registry position 31'
 );
 
 assert.strictEqual(
   grammar.patterns.at(-1).id,
-  ID,
-  'GP000032 must be the append-only grammar registry endpoint'
+  'GP000036',
+  'live append-only grammar registry endpoint must be GP000036'
 );
 
 const positives=[
