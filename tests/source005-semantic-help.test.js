@@ -12,10 +12,10 @@ const cases=[
  ['S001395','HT000036','実際の結果は私たちの予想から大きくかけ離れていました。']
 ];
 
-assert.strictEqual(help.topics.length,36);
+assert.strictEqual(help.topics.length,38);
 assert.deepStrictEqual(
  help.topics.map(t=>t.id),
- Array.from({length:36},(_,i)=>'HT'+String(i+1).padStart(6,'0'))
+ Array.from({length:38},(_,i)=>'HT'+String(i+1).padStart(6,'0'))
 );
 
 for(const [id,helpId,ja] of cases){
