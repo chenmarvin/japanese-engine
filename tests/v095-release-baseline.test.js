@@ -173,7 +173,7 @@ assert.deepStrictEqual(
     gp:gp.patterns.length,
     sp:sp.patterns.length,
     ep:ep.patterns.length,
-    help:help.topics.length
+    help:help.topics.slice(0,32).length
   },
   {
     gp:23,

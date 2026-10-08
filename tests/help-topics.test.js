@@ -5,7 +5,7 @@ const gp=require('../web/grammar-patterns.js');
 const sp=require('../web/sentence-patterns.js');
 const ep=require('../web/expression-patterns.js');
 
-assert.strictEqual(help.topics.length,32,'31 prior Help topics plus one append-only v0.35 conditional topic');
+assert.strictEqual(help.topics.length,36,'32 prior Help topics plus four append-only Source005 semantic topics');
 assert.deepStrictEqual(help.topics.slice(0,29).map(t=>t.id),Array.from({length:29},(_,i)=>`HT${String(i+1).padStart(6,'0')}`),'released Help IDs retain their order');
 assert.deepStrictEqual(help.topics.slice(0,30).map(t=>t.id),Array.from({length:30},(_,i)=>`HT${String(i+1).padStart(6,'0')}`),'v0.8.1 Help IDs retain their order');
 const ids=help.topics.map(t=>t.id);
