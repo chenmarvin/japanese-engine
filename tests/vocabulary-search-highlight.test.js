@@ -50,7 +50,10 @@ const unicodeCases=[
   ['ｶﾞｸ','が','<mark>ｶﾞ</mark>ｸ'],
   ['か\u3099','が','<mark>か\u3099</mark>'],
   ['😀テレビ','てれ','😀<mark>テレ</mark>ビ'],
-  ['Ａ＆Ｂ','&','Ａ<mark>＆</mark>Ｂ']
+  ['Ａ＆Ｂ','&','Ａ<mark>＆</mark>Ｂ'],
+  ['㍿','株','<mark>㍿</mark>'],
+  ['㍿','会社','<mark>㍿</mark>'],
+  ['㍿','會社','㍿']
 ];
 
 for(const [text,query,expected] of unicodeCases){
