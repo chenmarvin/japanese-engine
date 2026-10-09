@@ -50,5 +50,90 @@
       .map(x=>x.v);
   }
 
-  return {normalizeSearchText,rankSearchResults};
+
+  function escapeSearchHtml(value){
+    return String(value??'').replace(/[&<>"']/g,c=>({
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    })[c]);
+  }
+
+  function highlightSearchMatch(value,query){
+    const text=String(value??'');
+    const q=normalizeSearchText(query);
+
+    if(!q) return escapeSearchHtml(text);
+
+    let normalized='';
+    const positions=[];
+
+    let offset=0;
+    let segmentStart=0;
+    let segment='';
+
+    function appendSegment(segmentEnd){
+      if(!segment) return;
+
+      const part=normalizeSearchText(segment);
+
+      for(let i=0;i<part.length;i++){
+        positions.push({
+          start:segmentStart,
+          end:segmentEnd
+        });
+      }
+
+      normalized+=part;
+    }
+
+    for(const char of text){
+      const start=offset;
+      offset+=char.length;
+
+      const code=char.codePointAt(0);
+      const combiningMark=/\p{M}/u.test(char);
+      const halfwidthVoicing=
+        code===0xFF9E||code===0xFF9F;
+
+      if(segment&&(combiningMark||halfwidthVoicing)){
+        segment+=char;
+        continue;
+      }
+
+      appendSegment(start);
+      segmentStart=start;
+      segment=char;
+    }
+
+    appendSegment(offset);
+
+    const index=normalized.indexOf(q);
+
+    if(index<0){
+      return escapeSearchHtml(text);
+    }
+
+    const first=positions[index];
+    const last=positions[index+q.length-1];
+
+    if(!first||!last){
+      return escapeSearchHtml(text);
+    }
+
+    const start=first.start;
+    const end=last.end;
+
+    return (
+      escapeSearchHtml(text.slice(0,start))+
+      '<mark>'+
+      escapeSearchHtml(text.slice(start,end))+
+      '</mark>'+
+      escapeSearchHtml(text.slice(end))
+    );
+  }
+
+  return {normalizeSearchText,rankSearchResults,highlightSearchMatch};
 });
