@@ -4,6 +4,7 @@ const html=fs.readFileSync(path.join(web,'index.html'),'utf8');
 const nodes=new Map();
 function node(selector){if(!nodes.has(selector))nodes.set(selector,{value:'',hidden:false,textContent:'',innerHTML:'',dataset:{},handlers:{},addEventListener(event,fn){this.handlers[event]=fn;},classList:{add(){},remove(){}}});return nodes.get(selector);}
 node('#jlpt').value='all';node('#pos').value='all';
+node('#vocabPageSize').value='50';
 const cards=new Map();
 const document={documentElement:{lang:''},querySelector:node,querySelectorAll(selector){
   if(selector==='.card')return [...node('#list').innerHTML.matchAll(/<article class="card" data-id="([^"]+)"/g)].map(m=>{
@@ -36,7 +37,44 @@ assert.strictEqual(vocabulary.length,1500,'page must load current Master Vocabul
 assert.strictEqual(examples.sentences.length,1500,'page must load every current Core Example');
 assert.strictEqual(examples.links.filter(l=>l.role==='primary').length,1500,'page must load one primary link per vocabulary record');
 assert.strictEqual(node('#count').textContent,'1500 個單字','rendered unfiltered browser count must be 1500');
-assert(node('#list').innerHTML.includes('V001500'),'latest vocabulary entry must be visible');
+assert(
+  node('#list').innerHTML.includes('V000001'),
+  'first vocabulary page must display the first entry'
+);
+assert(
+  !node('#list').innerHTML.includes('V001500'),
+  'default first page must not render the last entry'
+);
+assert.strictEqual(
+  node('#vocabPageSize').value,
+  '50',
+  'default vocabulary page size must be 50'
+);
+assert.strictEqual(
+  document.querySelectorAll('.card').length,
+  50,
+  'first vocabulary page must contain 50 cards'
+);
+assert.strictEqual(
+  typeof node('#vocabLastTop').onclick,
+  'function',
+  'Last pagination control must be wired'
+);
+node('#vocabLastTop').onclick();
+assert(
+  node('#list').innerHTML.includes('V001500'),
+  'latest vocabulary entry must be visible on last page'
+);
+assert.strictEqual(
+  document.querySelectorAll('.card').length,
+  50,
+  'last vocabulary page must contain 50 cards'
+);
+node('#vocabFirstTop').onclick();
+assert(
+  node('#list').innerHTML.includes('V000001'),
+  'First pagination control must restore the first page'
+);
 assert(node('#status').innerHTML.includes('1500/1500 (100%)'),'status must reflect complete current Core Example coverage');
 assert(node('#status').innerHTML.includes('frozen at v0.14.0'),'status must identify the immutable N5 corpus release baseline');
 assert(node('#status').innerHTML.includes('Current Master Vocabulary: 1500/1500'),'status must report the complete current vocabulary corpus');

@@ -1,9 +1,20 @@
+const PAGINATION_IDS=["vocabPageSize", "vocabPageInfoTop", "vocabPageInfoBottom", "vocabJumpPage", "vocabFirstTop", "vocabPrevTop", "vocabNextTop", "vocabLastTop", "vocabFirstBottom", "vocabPrevBottom", "vocabNextBottom", "vocabLastBottom"];
+const paginationElements=Object.create(null);
+for(const id of PAGINATION_IDS){
+  paginationElements['#'+id]={
+    value:id==='vocabPageSize'?'50':'',
+    textContent:'',
+    disabled:false,
+    max:'',
+    scrollIntoView(){}
+  };
+}
 const assert = require('assert');
 const fs = require('fs');
 const vm = require('vm');
 
 const app = fs.readFileSync('web/app.js','utf8');
-const start = app.indexOf('function renderList(){');
+const start = app.indexOf('let vocabPage=1;');
 const end = app.indexOf('function lexicalPanel(',start);
 
 assert(start >= 0 && end > start);
@@ -39,6 +50,9 @@ const elements = {
 
 const document = {
   querySelector(selector){
+      if(paginationElements[selector]){
+        return paginationElements[selector];
+      }
     assert(elements[selector],`Missing ${selector}`);
     return elements[selector];
   },
@@ -50,6 +64,7 @@ const document = {
 
 const context = {
   document,vocab,
+  JapaneseVocabularyPagination:require('../web/vocabulary-pagination.js'),
   JapaneseSearchNormalization:normalization,
   label:()=> 'results',
   posLabel:x=>x,

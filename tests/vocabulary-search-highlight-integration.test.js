@@ -1,10 +1,21 @@
+const PAGINATION_IDS=["vocabPageSize", "vocabPageInfoTop", "vocabPageInfoBottom", "vocabJumpPage", "vocabFirstTop", "vocabPrevTop", "vocabNextTop", "vocabLastTop", "vocabFirstBottom", "vocabPrevBottom", "vocabNextBottom", "vocabLastBottom"];
+const paginationElements=Object.create(null);
+for(const id of PAGINATION_IDS){
+  paginationElements['#'+id]={
+    value:id==='vocabPageSize'?'50':'',
+    textContent:'',
+    disabled:false,
+    max:'',
+    scrollIntoView(){}
+  };
+}
 const assert=require('assert');
 const fs=require('fs');
 const vm=require('vm');
 
 const source=fs.readFileSync('web/app.js','utf8');
 
-const start=source.indexOf('function renderList(){');
+const start=source.indexOf('let vocabPage=1;');
 const end=source.indexOf('function lexicalPanel(',start);
 
 assert(start>=0 && end>start);
@@ -53,6 +64,9 @@ const elements={
 
 const document={
   querySelector(selector){
+      if(paginationElements[selector]){
+        return paginationElements[selector];
+      }
     assert(elements[selector],selector);
     return elements[selector];
   },
@@ -67,6 +81,7 @@ let locale='zh-TW';
 const context={
   document,
   vocab:records,
+  JapaneseVocabularyPagination:require('../web/vocabulary-pagination.js'),
   JapaneseSearchNormalization:search,
   label:()=> 'results',
   posLabel:pos=>pos,
