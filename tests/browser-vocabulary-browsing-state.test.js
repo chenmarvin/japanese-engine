@@ -150,6 +150,120 @@ function createPage(){
   };
 }
 
+
+// PHASE_3FA_RESET_TEST
+assert(
+  html.includes('id="vocabResetFilters"')
+);
+
+const resetPage=createPage();
+resetPage.restore();
+
+resetPage.element('vocabPageSize').value='25';
+resetPage.element('vocabPageSize').handlers.change();
+
+resetPage.element('jlpt').value='N4';
+resetPage.element('jlpt').handlers.change();
+
+resetPage.element('pos').value='V2';
+resetPage.element('pos').handlers.change();
+
+resetPage.element('vocabJumpPage').value='12';
+resetPage.element('vocabJumpGo').onclick();
+
+assert.strictEqual(resetPage.ids()[0],'V000876');
+
+resetPage.element('search').value='V001499';
+resetPage.element('search').handlers.input();
+
+assert.deepStrictEqual(
+  resetPage.ids(),
+  ['V001499']
+);
+
+assert.strictEqual(
+  typeof resetPage.element('vocabResetFilters').onclick,
+  'function'
+);
+
+resetPage.element('vocabResetFilters').onclick();
+
+assert.strictEqual(
+  resetPage.element('search').value,
+  ''
+);
+
+assert.strictEqual(
+  resetPage.element('pos').value,
+  'all'
+);
+
+assert.strictEqual(
+  resetPage.element('jlpt').value,
+  'all'
+);
+
+assert.strictEqual(
+  resetPage.element('vocabPageSize').value,
+  '25'
+);
+
+assert.strictEqual(
+  resetPage.ids()[0],
+  'V000001'
+);
+
+assert.strictEqual(
+  resetPage.ids().length,
+  25
+);
+
+let resetSaved=JSON.parse(
+  data.get(State.STORAGE_KEY)
+);
+
+assert.strictEqual(resetSaved.page,1);
+assert.strictEqual(resetSaved.pageSize,25);
+assert.strictEqual(resetSaved.search,'');
+assert.strictEqual(resetSaved.pos,'all');
+assert.strictEqual(resetSaved.jlpt,'all');
+
+const resetReload=createPage();
+resetReload.restore();
+
+assert.strictEqual(
+  resetReload.element('search').value,
+  ''
+);
+
+assert.strictEqual(
+  resetReload.element('pos').value,
+  'all'
+);
+
+assert.strictEqual(
+  resetReload.element('jlpt').value,
+  'all'
+);
+
+assert.strictEqual(
+  resetReload.element('vocabPageSize').value,
+  '25'
+);
+
+assert.strictEqual(
+  resetReload.ids()[0],
+  'V000001'
+);
+
+console.log(
+  'PASS: Phase 3F-A Reset filters, '+
+  'preserve page size and persist across reload'
+);
+
+// Restore clean state for existing test scenarios.
+data.clear();
+
 const first=createPage();
 first.restore();
 

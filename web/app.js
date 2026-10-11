@@ -163,6 +163,14 @@ const phases=[['Phase 1 · Vocabulary','600-word N5 controlled corpus · frozen 
   renderList();
 }));
 
+document.querySelector('#vocabResetFilters').onclick=()=>{
+  document.querySelector('#search').value='';
+  document.querySelector('#pos').value='all';
+  document.querySelector('#jlpt').value='all';
+  vocabPage=1;
+  renderList();
+};
+
 document.querySelector('#vocabPageSize').addEventListener('change',()=>{
   vocabPage=1;
   renderList();
