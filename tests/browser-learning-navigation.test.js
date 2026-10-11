@@ -171,6 +171,10 @@ const context={
   }},
   POS_ZH:{V2:'二類動詞'},
   JapaneseVocabularyPagination:require('../web/vocabulary-pagination.js'),
+  JapaneseVocabularyBrowsingState:
+    require('../web/vocabulary-browsing-state.js'),
+  JapaneseVocabularyBrowsingState:
+    require('../web/vocabulary-browsing-state.js'),
   JapaneseSearchNormalization:
     require('../web/search-normalization.js'),
   JapaneseMorphologyEngine:{

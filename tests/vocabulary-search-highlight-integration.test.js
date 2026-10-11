@@ -15,7 +15,7 @@ const vm=require('vm');
 
 const source=fs.readFileSync('web/app.js','utf8');
 
-const start=source.indexOf('let vocabPage=1;');
+const start=source.indexOf('const BROWSING=JapaneseVocabularyBrowsingState;');
 const end=source.indexOf('function lexicalPanel(',start);
 
 assert(start>=0 && end>start);
@@ -82,6 +82,8 @@ const context={
   document,
   vocab:records,
   JapaneseVocabularyPagination:require('../web/vocabulary-pagination.js'),
+  JapaneseVocabularyBrowsingState:
+    require('../web/vocabulary-browsing-state.js'),
   JapaneseSearchNormalization:search,
   label:()=> 'results',
   posLabel:pos=>pos,

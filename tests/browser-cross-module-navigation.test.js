@@ -14,10 +14,13 @@ const anchor =
 const start = app.lastIndexOf(anchor);
 assert(start >= 0, 'Production Tab handler missing');
 
-const end = app.indexOf(';applyLocale()', start);
+const end = app.indexOf(
+  '});restoreVocabBrowsingState();',
+  start
+);
 assert(end > start, 'Production Tab handler boundary missing');
 
-const tabSource = app.slice(start, end + 1);
+const tabSource = app.slice(start, end + 3);
 
 assert(
   tabSource.endsWith('});'),
