@@ -485,3 +485,31 @@ for(const [text,expected] of [
 }
 
 console.log('PASS: PE-001 mixed-clause matched surfaces verified');
+
+// PE-002: additive mo semantic-boundary regression.
+for(const [text,expected] of [
+  ['私も行きます。それでも雨です。',['私も']],
+  ['今日も雨かもしれません。',['今日も']],
+  ['子どももいつも遊びます。',['子どもも']],
+  ['私も学生です。',['私も']],
+  ['これも私の本です。',['これも']],
+  ['明日も学校へ行きます。',['明日も']],
+  ['それでも行きます。',[]],
+  ['何も食べません。',[]],
+  ['誰も来ませんでした。',[]],
+  ['一度も行ったことがありません。',[]],
+  ['少しも分かりません。',[]],
+  ['全然何も分かりません。',[]]
+]){
+  const actual=evidence.analyze(text)
+    .filter(x=>x.particle==='も'&&x.role==='additive')
+    .map(x=>x.matched);
+
+  assert.deepStrictEqual(
+    actual,
+    expected,
+    `PE-002 semantic-boundary mismatch: ${text}`
+  );
+}
+
+console.log('PASS: PE-002 additive mo semantic boundaries verified');
