@@ -156,6 +156,32 @@ for(const text of [
 }
 
 
+// PE-003B SP000018 boundary regression.
+for(const [text,expected] of [
+  ['今日勉強します。',true],
+  ['今日、勉強します。',true],
+  ['毎朝走ります。',true],
+  ['今日雨です。',false],
+  ['今日も雨です。',false],
+  ['明日も休みです。',false],
+  ['今日も元気です。',false],
+  ['今日も勉強します。',false],
+  ['毎年海外へ旅行できるなんて羨ましいです。',true],
+  ['毎年海外へ旅行できる。',true],
+  ['毎年海外へ旅行なんて羨ましいです。',false]
+]){
+  const actual=engine.detectStructuralPatterns(text)
+    .some(x=>x.id==='SP000018');
+
+  assert.strictEqual(
+    actual,
+    expected,
+    `PE-003B SP000018 boundary: ${text}`
+  );
+}
+
+console.log('PASS: PE-003B SP000018 boundary verified');
+
 // Interrogative preservation for existing object and subject relations:
 // question-final か must not erase SP000003/SP000008.
 for(const text of [
