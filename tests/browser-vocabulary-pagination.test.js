@@ -150,6 +150,35 @@ check('V000701','V000750',50,15,30);
 element('vocabFirstTop').onclick();
 check('V000001','V000050',50,1,30);
 
+function jumpTo(value){
+  element('vocabJumpPage').value=value;
+  element('vocabJumpGo').onclick();
+}
+
+jumpTo('12');
+check('V000551','V000600',50,12,30);
+
+jumpTo('0');
+check('V000001','V000050',50,1,30);
+
+jumpTo('-5');
+check('V000001','V000050',50,1,30);
+
+jumpTo('9999');
+check('V001451','V001500',50,30,30);
+
+jumpTo('2.5');
+check('V001451','V001500',50,30,30);
+
+jumpTo('');
+check('V000001','V000050',50,1,30);
+
+assert.strictEqual(
+  element('vocabJumpPage').value,
+  '1'
+);
+
+
 element('vocabPageSize').value='25';
 element('vocabPageSize').handlers.change();
 check('V000001','V000025',25,1,60);
