@@ -471,18 +471,26 @@ assert.strictEqual(
   false
 );
 
+const historicalMasterEntries =
+  master.entries.slice(0,1170);
+
 assert.strictEqual(
-  master.entries.length,
+  historicalMasterEntries.length,
   1170
 );
 
 assert.strictEqual(
-  master.entries.at(-1).id,
+  historicalMasterEntries[0].id,
+  'V000001'
+);
+
+assert.strictEqual(
+  historicalMasterEntries.at(-1).id,
   'V001170'
 );
 
 assert.strictEqual(
-  master.entries.filter(
+  historicalMasterEntries.filter(
     x=>x.jlpt==='N4'
   ).length,
   570

@@ -254,10 +254,15 @@ assert.strictEqual(batch.vocabularyIdsAssigned,false);
 assert.strictEqual(batch.masterMutationAllowed,false);
 assert.strictEqual(batch.promotionAllowed,false);
 
-assert.strictEqual(master.entries.length,1170);
+const historicalMasterEntries =
+  master.entries.slice(0,1170);
+
+assert.strictEqual(historicalMasterEntries.length,1170);
+assert.strictEqual(historicalMasterEntries[0].id,'V000001');
+assert.strictEqual(historicalMasterEntries.at(-1).id,'V001170');
 
 assert.strictEqual(
-  master.entries.filter(
+  historicalMasterEntries.filter(
     entry=>entry.jlpt==='N4'
   ).length,
   570

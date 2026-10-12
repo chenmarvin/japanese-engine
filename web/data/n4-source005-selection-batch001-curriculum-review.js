@@ -37,8 +37,9 @@ if(
 }
 
 if(
-  master.entries.length!==1170 ||
-  master.entries.at(-1).id!=='V001170'
+  master.entries.length<1170 ||
+  master.entries[0].id!=='V000001' ||
+  master.entries[1169].id!=='V001170'
 ){
   throw new Error(
     'Unexpected Master Vocabulary boundary'
