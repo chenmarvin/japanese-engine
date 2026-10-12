@@ -24,7 +24,7 @@ const reconciliation=require(
 
 assert.strictEqual(
   master.entries.length,
-  1170
+  1500
 );
 
 assert.strictEqual(
@@ -34,14 +34,14 @@ assert.strictEqual(
 
 assert.strictEqual(
   master.entries.at(-1).id,
-  'V001170'
+  'V001500'
 );
 
 assert.strictEqual(
   master.entries.filter(
     x=>x.jlpt==='N4'
   ).length,
-  570
+  900
 );
 
 assert.strictEqual(
@@ -456,12 +456,12 @@ assert.strictEqual(
 
 assert.strictEqual(
   master.entries.length,
-  1170
+  1500
 );
 
 assert.strictEqual(
   master.entries.at(-1).id,
-  'V001170'
+  'V001500'
 );
 
 console.log(
