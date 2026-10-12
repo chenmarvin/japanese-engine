@@ -424,3 +424,64 @@ console.log('PASS: clause-local predicate governance for location で verified')
 }
 
 console.log('PASS: controlled te-form event-family location governance verified');
+
+
+// PE-001 additive も evidence: positive and negative guards.
+for(const text of [
+  '私も行きます。',
+  '水もください。',
+  'りんごもあります。',
+  '子どもも遊びます。',
+  '子供も遊びます。',
+  '私は水を飲みます。友達も飲みます。'
+]){
+  assert.ok(
+    roles(text).includes('も:additive'),
+    `additive も expected: ${text}`
+  );
+}
+
+for(const text of [
+  '何もありません。',
+  '誰もいません。',
+  '食べてもいいです。',
+  '飲んでもいいです。',
+  'とても便利です。',
+  '子どもが遊びます。',
+  'いつも勉強します。',
+  'けれども、行きます。',
+  '雨かもしれません。',
+  '雨かもしれない。'
+]){
+  assert.ok(
+    !roles(text).includes('も:additive'),
+    `non-additive も must be excluded: ${text}`
+  );
+}
+
+console.log('PASS: PE-001 additive も positive/negative guards verified');
+
+// PE-001: mixed clauses and exact matched-surface contract.
+for(const [text,expected] of [
+  ['私も行きます。雨かもしれません。',['私も']],
+  ['雨かもしれません。私も行きます。',['私も']],
+  ['私も行きますけれども、雨です。',['私も']],
+  ['けれども、私も行きます。',['私も']],
+  ['子どもも遊びます。',['子どもも']],
+  ['子供も遊びます。',['子供も']],
+  ['いつも勉強します。',[]],
+  ['雨かもしれない。',[]],
+  ['けれども、行きます。',[]]
+]){
+  const actual=evidence.analyze(text)
+    .filter(x=>x.particle==='も'&&x.role==='additive')
+    .map(x=>x.matched);
+
+  assert.deepStrictEqual(
+    actual,
+    expected,
+    `PE-001 matched-surface mismatch: ${text}`
+  );
+}
+
+console.log('PASS: PE-001 mixed-clause matched surfaces verified');
