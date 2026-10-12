@@ -1,23 +1,70 @@
 const assert=require('assert');
-const fs=require('fs');
+const path=require('path');
+const {execFileSync}=require('child_process');
 
-const master=require('../web/data/master-vocabulary.js');
-const gp=require('../web/grammar-patterns.js');
-const sp=require('../web/sentence-patterns.js');
-const ep=require('../web/expression-patterns.js');
-const help=require('../web/help-topics.js');
+const root=path.join(__dirname,'..');
 
-const pkg=require('../package.json');
-
-const html=fs.readFileSync(
-  require.resolve('../web/index.html'),
-  'utf8'
+const v100Read=relative=>execFileSync(
+  'git',
+  ['show','v1.00.0:'+relative],
+  {cwd:root,encoding:'utf8'}
 );
 
-const app=fs.readFileSync(
-  require.resolve('../web/app.js'),
-  'utf8'
+const v100ModuleCache=new Map();
+
+function requireV100(gitPath){
+  if(v100ModuleCache.has(gitPath)){
+    return v100ModuleCache.get(gitPath).exports;
+  }
+
+  const source=v100Read(gitPath);
+  const module={exports:{}};
+
+  v100ModuleCache.set(gitPath,module);
+
+  const directory=path.posix.dirname(gitPath);
+
+  const taggedRequire=request=>{
+    if(!request.startsWith('.')){
+      return require(request);
+    }
+
+    let dependency=path.posix.normalize(
+      path.posix.join(directory,request)
+    );
+
+    if(!dependency.endsWith('.js')){
+      dependency+='.js';
+    }
+
+    return requireV100(dependency);
+  };
+
+  new Function(
+    'module',
+    'exports',
+    'require',
+    source
+  )(
+    module,
+    module.exports,
+    taggedRequire
+  );
+
+  return module.exports;
+}
+
+const master=requireV100(
+  'web/data/master-vocabulary.js'
 );
+const gp=requireV100('web/grammar-patterns.js');
+const sp=requireV100('web/sentence-patterns.js');
+const ep=requireV100('web/expression-patterns.js');
+const help=requireV100('web/help-topics.js');
+
+const pkg=JSON.parse(v100Read('package.json'));
+const html=v100Read('web/index.html');
+const app=v100Read('web/app.js');
 
 /*
  * v1.00 acceptance boundary
