@@ -1,0 +1,12 @@
+const assert=require('assert'),s=require('../web/data/n4-source-003.js');
+assert.strictEqual(s.sourceId,'N4-SRC-003');
+assert.strictEqual(s.official,false);
+assert.strictEqual(s.role,'candidate-evidence');
+assert.strictEqual(s.verifiedBoundary.previousLastJapanese,'似る');
+assert.strictEqual(s.verifiedBoundary.previousLastKana,'にる');
+assert.strictEqual(s.verifiedBoundary.nextJapanese,'人形');
+assert.strictEqual(s.verifiedBoundary.nextKana,'にんぎょう');
+assert.strictEqual(s.selection.targetUniqueAccepted,null);
+assert.strictEqual(s.selection.endOfSource,true);
+assert.strictEqual(s.selection.startAfter,'似る|にる');
+console.log('PASS: v0.33 N4 source continuation verified at 似る|にる -> 人形|にんぎょう through end-of-source without an artificial 200-entry target');

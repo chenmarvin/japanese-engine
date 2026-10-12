@@ -31,6 +31,24 @@ assert.ok(!engine.detectStructuralPatterns('左へ曲がります。').some(x=>x
 assert.deepStrictEqual(engine.detectGrammarPatterns('名前を書いてください。').map(x=>x.id),['GP000001']);assert.deepStrictEqual(engine.detectGrammarPatterns('私はアパートに住んでいます。').map(x=>x.id),['GP000002'],'voiced で-form + います must detect GP000002');assert.deepStrictEqual(engine.analyze(s('S000470','私はアパートに住んでいます。')).grammarPatternIds,['GP000002'],'S000470 analysis path must preserve GP000002');assert.deepStrictEqual(engine.detectGrammarPatterns('本を読んでいます。').map(x=>x.id),['GP000002'],'V1 んで + います must detect GP000002');assert.deepStrictEqual(engine.detectGrammarPatterns('泳いでいます。').map(x=>x.id),['GP000002'],'V1 いで + います must detect GP000002');
 assert.deepStrictEqual(engine.detectGrammarPatterns('ここで待ってもいいです。').map(x=>x.id),['GP000004']);
 assert.deepStrictEqual(engine.detectGrammarPatterns('ここで待ってはいけません。').map(x=>x.id),['GP000005']);
+for(const text of ['見てください。','読んでください。','正しい答えを一つ選んでください。'])assert.deepStrictEqual(engine.detectGrammarPatterns(text).map(x=>x.id),['GP000001'],`${text} must detect GP000001 positive request`);
+for(const text of ['図書館では騒がないでください。','この機械には触らないでください。','ここに自転車を止めないでください。'])assert.deepStrictEqual(engine.detectGrammarPatterns(text).map(x=>x.id),['GP000014'],`${text} must detect GP000014 negative request`);
+for(const text of ['触らない。','触ってください。','触らないで。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000014'),`${text} must not detect GP000014`);
+for(const text of ['来年、日本へ留学するつもりです。','来年は車を買うつもりです。','明日は出かけないつもりです。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000015'),`${text} must detect GP000015 intention`);
+for(const text of ['そのつもりです。','つもりです。','来年、日本へ留学します。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000015'),`${text} must not detect GP000015`);
+for(const text of ['失敗しても、もう一度やってみます。','この料理を食べてみます。','先生に聞いてみました。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000016'),`${text} must detect GP000016 attempt`);
+for(const text of ['やってみます。','見てみます。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000016'),`${text} must detect GP000016 including lexical みる ambiguity resolved by te-form sequence`);
+for(const text of ['映画を見ます。','海を見ました。','やります。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000016'),`${text} must not detect GP000016`);
+for(const text of ['店員は丁寧に説明してくれました。','友達が手伝ってくれます。','母が作ってくれた。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000017'),`${text} must detect GP000017 benefactive`);
+for(const text of ['店員が説明しました。','友達が来ました。','これをくれました。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000017'),`${text} must not detect GP000017`);
+for(const text of ['このかばんはそんなに重くありません。','今日はそんなに寒くない。','その店はそんなに高くありませんでした。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000018'),`${text} must detect GP000018 negative degree`);
+for(const text of ['そんな話は初めて聞きました。','そんなに重いです。','このかばんは重くありません。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000018'),`${text} must not detect GP000018`);
+for(const text of ['この問題はなかなか解けません。','日本語がなかなか上手にならない。','電車がなかなか来ませんでした。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000019'),`${text} must detect GP000019 difficulty-negative`);
+for(const text of ['この店はなかなかいいです。','なかなか面白かったです。','この問題は解けません。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000019'),`${text} must not detect GP000019`);
+for(const text of ['進路について先生に相談しました。','日本の文化について勉強します。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000020'),`${text} must detect GP000020 topic reference`);
+for(const text of ['先生に相談しました。','日本の文化を勉強します。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000020'),`${text} must not detect GP000020`);
+for(const text of ['今は便利な時代になりました。','先生になります。','寒くなりました。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000021'),`${text} must detect GP000021 change of state`);
+for(const text of ['先生に会いました。','学校に行きます。','寒いです。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000021'),`${text} must not detect GP000021`);
 for(const text of ['食べた後で勉強します。','本を読んだ後で寝ます。','学校へ行った後で勉強します。','食べた後で「ごちそうさまでした」と言います。'])assert.ok(engine.detectGrammarPatterns(text).some(x=>x.id==='GP000011'),`${text} must detect GP000011`);
 for(const text of ['授業の後で勉強します。','後で勉強します。','公園で走ります。'])assert.ok(!engine.detectGrammarPatterns(text).some(x=>x.id==='GP000011'),`${text} must not detect GP000011`);
 const sentence=s('S900001','パンを食べます。','ぱんを たべます。');const links=[{sentenceId:'S900001',vocabularyId:'V000001',role:'primary',surfaceForm:'食べます'},{sentenceId:'SOTHER',vocabularyId:'V999999',role:'primary',surfaceForm:'x'}];const a=engine.analyze(sentence,links);
@@ -63,6 +81,9 @@ assert.deepStrictEqual(
   ['SP000004'],
   'GP000013 reason question must preserve independent destination-motion SP000004'
 );
+assert.ok(engine.detectStructuralPatterns('車を駐車場に止めました。').some(x=>x.id==='SP000022'),'transitive placement target must detect SP000022');
+assert.ok(engine.detectStructuralPatterns('車は駅前の駐車場に止めました。').some(x=>x.id==='SP000022'),'topicalized placement object は must retain SP000022');
+assert.ok(!engine.detectStructuralPatterns('車が駐車場に止まりました。').some(x=>x.id==='SP000022'),'intransitive 止まる must not detect placement-target SP000022');
 assert.deepStrictEqual(engine.detectStructuralPatterns('明日は晴れます。').map(x=>x.id),['SP000019'],'temporal topic 明日は must detect SP000019');
 assert.ok(engine.detectStructuralPatterns('明日はきっと晴れます。').some(x=>x.id==='SP000019'),'temporal topic must remain detectable with lexical adverb きっと');
 assert.ok(!engine.detectStructuralPatterns('明日はきっと晴れます。').some(x=>x.id==='SP000006'),'lexical きっと must not create companion SP000006');

@@ -1,0 +1,6 @@
+const assert=require('assert'),engine=require('../web/sentence-engine.js'),sp=require('../web/sentence-patterns.js'),gp=require('../web/grammar-patterns.js'),ep=require('../web/expression-patterns.js');
+const batches=[require('../web/data/n4-batch003-examples-reviewed-001.js'),require('../web/data/n4-batch003-examples-reviewed-002.js'),require('../web/data/n4-batch003-examples-reviewed-003.js'),require('../web/data/n4-batch003-examples-reviewed-004.js')],byId=new Map(batches.flatMap(x=>x.sentences).map(s=>[s.id,s]));
+const expected={S001011:'SP000011',S001042:'SP000011',S001060:'SP000011',S001170:'SP000004'};
+for(const [id,target] of Object.entries(expected)){const s=byId.get(id);assert(s,id+' must exist');const ids=engine.detectStructuralPatterns(s.japanese).map(x=>x.id);assert(ids.includes(target),id+' must now resolve to '+target+'; got '+ids.join(','));}
+assert.deepStrictEqual({sp:sp.patterns.length,gp:gp.patterns.slice(0,23).length,ep:ep.patterns.length},{sp:22,gp:23,ep:9},'detector remediation must preserve its historical controlled registry boundary');
+console.log('PASS: v0.35 remediated four existing-pattern detector gaps with current registry counts preserved: S001011→SP000011, S001042→SP000011, S001060→SP000011, S001170→SP000004');

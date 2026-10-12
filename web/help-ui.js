@@ -2,13 +2,18 @@
   const engine=globalThis.JapaneseHelpEngine;
   if(!engine) throw new Error('JapaneseHelpEngine is required');
   let selectedId='HT000001';
+  let detailOrigin=null;
   const locale=()=>document.querySelector('#locale')?.value||'zh-TW';
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function title(t){const l=locale();return l==='en'?t.titleEn:l==='bi'?`${t.titleZhTW} / ${t.titleEn}`:t.titleZhTW;}
   function summary(t){const l=locale();return l==='en'?esc(t.summaryEn):l==='bi'?`${esc(t.summaryZhTW)}<hr>${esc(t.summaryEn)}`:esc(t.summaryZhTW);}
   function setActiveTab(view){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));}
   function showHelp(topicId){
+    if(!document.querySelector('#detailView').hidden){
+      detailOrigin={scrollY:window.scrollY};
+    }
     if(topicId&&engine.getTopic(topicId)) selectedId=topicId;
+    document.querySelector('#helpBack').hidden=!detailOrigin;
     document.querySelector('#vocabView').hidden=true;document.querySelector('#detailView').hidden=true;document.querySelector('#statusView').hidden=true;document.querySelector('#helpView').hidden=false;
     setActiveTab('help');renderHelp();window.scrollTo(0,0);
   }
@@ -24,10 +29,33 @@
   document.querySelector('#helpSearch').addEventListener('input',renderHelp);
   document.querySelector('#locale').addEventListener('change',()=>{if(!document.querySelector('#helpView').hidden)renderHelp();});
   document.addEventListener('click',e=>{
-    const tab=e.target.closest('.tabs button[data-view]');if(tab){if(tab.dataset.view==='help')showHelp(selectedId);else document.querySelector('#helpView').hidden=true;return;}
-    const topic=e.target.closest('[data-help-id]');if(topic){selectedId=topic.dataset.helpId;document.querySelector('#helpSearch').value='';showHelp(selectedId);return;}
+    const tab=e.target.closest('.tabs button[data-view]');if(tab){
+      detailOrigin=null;
+      document.querySelector('#helpBack').hidden=true;
+      if(tab.dataset.view==='help')showHelp(selectedId);
+      else document.querySelector('#helpView').hidden=true;
+      return;
+    }
+    const topic=e.target.closest('[data-help-id]');if(topic){
+      selectedId=topic.dataset.helpId;
+      document.querySelector('#helpSearch').value='';
+      showHelp(selectedId);
+      return;
+    }
     const form=e.target.closest('[data-form-id]');if(form){const hits=engine.getTopicsForConjugation(form.dataset.formId);if(hits.length)showHelp(hits.find(t=>t.category==='conjugation')?.id||hits[0].id);return;}
     const grammar=e.target.closest('[data-grammar-id]');if(grammar){const hits=engine.getTopicsForGrammar(grammar.dataset.grammarId);if(hits.length)showHelp(hits.find(t=>t.category==='grammar')?.id||hits[0].id);}
   });
+  document.querySelector('#helpBack').onclick=()=>{
+    if(!detailOrigin)return;
+    const origin=detailOrigin;
+    detailOrigin=null;
+    document.querySelector('#helpBack').hidden=true;
+    document.querySelector('#helpView').hidden=true;
+    document.querySelector('#detailView').hidden=false;
+    document.querySelectorAll('.tabs button').forEach(
+      b=>b.classList.toggle('active',b.dataset.view==='vocab')
+    );
+    window.scrollTo(0,origin.scrollY);
+  };
   renderHelp();
 })();

@@ -1,0 +1,13 @@
+const assert=require('assert'),ep=require('../web/expression-patterns.js');
+const batches=[
+require('../web/data/core-examples-coverage.js'),require('../web/data/n5-batch004-examples.js'),require('../web/data/n5-batch005-examples.js'),require('../web/data/n5-batch006-examples.js'),require('../web/data/n5-batch007-examples.js'),require('../web/data/n5-batch008-examples.js'),require('../web/data/n5-batch009-examples.js'),require('../web/data/n5-batch010-examples.js'),require('../web/data/n5-batch011-examples.js'),require('../web/data/n5-batch012-examples.js'),require('../web/data/n5-batch013-examples.js'),require('../web/data/n5-batch014-examples.js'),require('../web/data/n5-batch015-examples.js'),require('../web/data/n5-batch016-examples.js'),require('../web/data/n5-batch017-examples.js'),require('../web/data/n5-batch018-examples.js'),require('../web/data/n5-batch019-examples.js'),require('../web/data/n5-batch020-examples.js'),require('../web/data/n5-batch021-examples.js'),require('../web/data/n5-batch022-examples.js'),require('../web/data/n5-batch023-examples.js'),require('../web/data/n5-batch024-examples.js'),require('../web/data/n5-batch025-examples.js'),require('../web/data/n4-batch001-examples.js'),require('../web/data/n4-batch002-examples-reviewed.js'),require('../web/data/n4-batch003-examples-reviewed-001.js'),require('../web/data/n4-batch003-examples-reviewed-002.js'),require('../web/data/n4-batch003-examples-reviewed-003.js'),require('../web/data/n4-batch003-examples-reviewed-004.js')];
+const sentences=batches.flatMap(b=>b.sentences||[]);assert.strictEqual(sentences.length,1170);
+const evidence=sentences.filter(s=>/(?:^|[、。！？!?])もちろん(?:[、，]|[^。！？!?])/.test(s.japanese));
+assert.deepStrictEqual(evidence.map(s=>s.id),['S001115']);
+assert.strictEqual(evidence[0].japanese,'もちろん私も参加します。');
+assert.strictEqual(ep.patterns.length,9,'singleton evidence must not expand the controlled EP registry');
+assert.strictEqual(ep.getById('EP000010'),null,'もちろん must remain unassigned to EP000010');
+assert.deepStrictEqual(ep.detect(evidence[0].japanese).map(x=>x.id),[],'deferred candidate must remain outside controlled detection');
+const decision=Object.freeze({candidate:'MOCHIRON',type:'EP',status:'deferred-singleton',evidenceCount:1,evidenceIds:Object.freeze(['S001115']),promotionThreshold:2,reason:'Only one Core Example in the 1170-example corpus contains もちろん; retain the expression candidate until repeated corpus evidence supports controlled EP promotion.'});
+assert.strictEqual(decision.status,'deferred-singleton');assert(decision.reason.length>80);
+console.log('PASS: もちろん EP candidate explicitly deferred at singleton evidence 1/1170; S001115 remains analytical gap; EP registry remains 9 and EP000010 unassigned');

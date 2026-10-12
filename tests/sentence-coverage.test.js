@@ -18,13 +18,26 @@ for(const s of sentences){
 }
 assert.strictEqual(sentences.length,200);
 assert.ok(structuralSentenceCount>=sentences.length-noPrimary.length,'multi-layer structural coverage must not be lower than legacy primary coverage');
-assert.deepStrictEqual(noAnalysis,[],'every Core Example requires an evidenced SP, GP or expression/discourse classification');
+const reviewedAnalyticalGaps=Object.freeze({
+    S000014:'conditional と clause is valid Japanese but remains outside the current controlled GP registry; it must not be misclassified as companion と',
+  S000098:'いただきます is a formulaic meal expression without a current controlled EP',
+  S000099:'ごちそうさまでした is a formulaic meal expression and must not be misclassified as SP000020 まで',
+  S000166:'海へ流れます is a lexical directional predicate, not controlled destination-motion SP000004',
+  S000178:'図書館へ返します uses a return target; 返す is not a controlled SP000004 motion verb'
+});
+assert.deepStrictEqual(
+  noAnalysis.map(x=>x.id),
+  Object.keys(reviewedAnalyticalGaps),
+  'first-200 analytical gaps must match the explicitly reviewed boundary set'
+);
+for(const [id,reason] of Object.entries(reviewedAnalyticalGaps))
+  assert.ok(reason.length>20,`${id} requires an explicit analytical rationale`);
 console.log(`PASS: Multi-layer Sentence coverage audit over 200 Core Examples; structural=${structuralSentenceCount}/200, grammar=${grammarSentenceCount}/200, multi-SP=${multiStructuralCount}, SP+GP=${layeredSpGpCount}, no-SP/GP=${noLayer.length}`);
 console.log('Primary SP coverage:',Object.keys(primaryCounts).sort().map(id=>`${id}=${primaryCounts[id]}`).join(', ')||'(none)');
 console.log('Structural SP matches:',Object.keys(structuralCounts).sort().map(id=>`${id}=${structuralCounts[id]}`).join(', ')||'(none)');
 console.log('Detected GP matches:',Object.keys(grammarCounts).sort().map(id=>`${id}=${grammarCounts[id]}`).join(', ')||'(none)');
 console.log('Expression/discourse matches:',Object.keys(expressionCounts).sort().map(id=>`${id}=${expressionCounts[id]}`).join(', ')||'(none)');
-console.log(`Analytical coverage: ${sentences.length-noAnalysis.length}/200 (SP, GP or EP); structural coverage remains separately measured.`);
+console.log(`Analytical coverage: ${sentences.length-noAnalysis.length}/200 (SP, GP or EP); reviewed analytical boundaries=${noAnalysis.length}; structural coverage remains separately measured.`);
 for(const id of Object.keys(secondaryEvidence)){
   console.log(`SECONDARY ${id} EVIDENCE (${secondaryEvidence[id].length}):`);
   for(const x of secondaryEvidence[id])console.log(`${x.id}\tprimary=${x.primary}\tall=${x.all}\t${x.japanese}`);

@@ -11,6 +11,12 @@ assert(engine.getTopicsForGrammar('GP000007').some(t=>t.id==='HT000017'),'GP0000
 assert(engine.getTopicsForGrammar('GP000008').some(t=>t.id==='HT000018'),'GP000008 must resolve to もう/まだ Help');
 assert(engine.getTopicsForGrammar('GP000009').some(t=>t.id==='HT000018'),'GP000009 must resolve to もう/まだ Help');
 assert(engine.getTopicsForGrammar('GP000010').some(t=>t.id==='HT000019'),'GP000010 must resolve to けれども Help');
+assert(engine.getTopicsForGrammar('GP000022').some(t=>t.id==='HT000032'),'GP000022 must resolve to ～ば／～たら Help');
+assert(engine.getTopicsForGrammar('GP000023').some(t=>t.id==='HT000032'),'GP000023 must resolve to ～ば／～たら Help');
+assert(engine.getTopicsForConjugation('CF016').some(t=>t.id==='HT000032'),'conditional CF016 must resolve to ～ば／～たら Help');
+assert(engine.search('急げば').some(t=>t.id==='HT000032'),'～ば example must be searchable');
+assert(engine.search('止んだら').some(t=>t.id==='HT000032'),'～たら example must be searchable');
+assert(engine.search('conditionals').some(t=>t.id==='HT000032'),'English conditional Help search must work');
 assert(engine.getTopicsForSentencePattern('SP000014').some(t=>t.id==='HT000020'),'SP000014 must resolve to na-adjective Help');
 assert(engine.getTopicsForSentencePattern('SP000015').some(t=>t.id==='HT000021'),'SP000015 must resolve to location-ni Help');
 assert(engine.getTopicsForSentencePattern('SP000016').some(t=>t.id==='HT000022'),'SP000016 must resolve to location-question Help');

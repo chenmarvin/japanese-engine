@@ -1,0 +1,376 @@
+'use strict';
+
+const assert=require('assert');
+const fs=require('fs');
+const vm=require('vm');
+
+const html=fs.readFileSync(
+  'web/index.html','utf8'
+);
+
+const source=fs.readFileSync(
+  'web/help-ui.js','utf8'
+);
+
+assert(
+  html.includes('id="helpView"'),
+  'Help view missing'
+);
+
+assert(
+  html.includes('id="detailView"'),
+  'Vocabulary detail view missing'
+);
+
+assert(
+  html.includes('id="back"'),
+  'Existing vocabulary return button missing'
+);
+
+assert(
+  html.includes('id="helpBack"'),
+  'Help return button missing'
+);
+
+const elements={};
+
+function element(id){
+  if(!elements[id]){
+    elements[id]={
+      hidden:id==='helpView',
+      value:'',
+      textContent:'',
+      innerHTML:'',
+      dataset:{},
+      listeners:{},
+      classList:{
+        toggle(){},
+        add(){},
+        remove(){}
+      },
+      addEventListener(type,fn){
+        this.listeners[type]=fn;
+      }
+    };
+  }
+  return elements[id];
+}
+
+const clickListeners=[];
+
+const document={
+  querySelector(selector){
+    return element(selector.replace(/^#/,''));
+  },
+  querySelectorAll(){
+    return [];
+  },
+  addEventListener(type,fn){
+    if(type==='click')clickListeners.push(fn);
+  }
+};
+
+const topics=[
+  {
+    id:'HT000033',
+    titleZhTW:'測試主題',
+    titleEn:'Test topic',
+    titleJa:'テスト',
+    summaryZhTW:'測試',
+    summaryEn:'Test',
+    category:'grammar',
+    jlpt:'N4'
+  }
+];
+
+const engine={
+  topics,
+  getTopic(id){
+    return topics.find(t=>t.id===id);
+  },
+  search(){
+    return topics;
+  },
+  getTopicsForConjugation(){
+    return topics;
+  },
+  getTopicsForGrammar(){
+    return topics;
+  }
+};
+
+let scrollY=430;
+const scrollCalls=[];
+
+const context={
+  document,
+  window:{
+    get scrollY(){return scrollY;},
+    scrollTo(x,y){
+      scrollCalls.push([x,y]);
+      scrollY=y;
+    }
+  },
+  JapaneseHelpEngine:engine,
+  console
+};
+
+context.globalThis=context;
+
+vm.createContext(context);
+
+vm.runInContext(source,context,{
+  filename:'help-ui.js'
+});
+
+function click(dataset,selector){
+  const target={
+    dataset,
+    closest(query){
+      return query===selector?this:null;
+    }
+  };
+
+  for(const listener of clickListeners){
+    listener({target});
+  }
+}
+
+element('detailView').hidden=false;
+element('vocabView').hidden=true;
+
+click(
+  {helpId:'HT000033'},
+  '[data-help-id]'
+);
+
+assert.strictEqual(
+  element('helpView').hidden,
+  false,
+  'Help must open'
+);
+
+assert.strictEqual(
+  element('detailView').hidden,
+  true,
+  'Detail must hide while Help is open'
+);
+
+assert.strictEqual(
+  element('helpBack').hidden,
+  false,
+  'Help return must be visible for Detail origin'
+);
+
+const back=element('helpBack');
+
+assert.strictEqual(
+  typeof back.onclick,
+  'function',
+  'Help return click handler missing'
+);
+
+back.onclick();
+
+assert.strictEqual(
+  element('detailView').hidden,
+  false,
+  'Return must restore Vocabulary Detail'
+);
+
+assert.strictEqual(
+  element('helpView').hidden,
+  true,
+  'Return must close Help'
+);
+
+assert.strictEqual(
+  scrollY,
+  430,
+  'Return must restore Detail scroll position'
+);
+
+console.log(
+  'PASS: Help returns to originating Vocabulary Detail'
+);
+// CF entry must preserve the same Detail return contract.
+element('detailView').hidden=false;
+element('vocabView').hidden=true;
+scrollY=275;
+
+click(
+  {formId:'CF001'},
+  '[data-form-id]'
+);
+
+assert.strictEqual(
+  element('helpView').hidden,
+  false,
+  'CF Help must open'
+);
+
+assert.strictEqual(
+  element('helpBack').hidden,
+  false,
+  'CF Help must expose Detail return'
+);
+
+element('helpBack').onclick();
+
+assert.strictEqual(
+  element('detailView').hidden,
+  false,
+  'CF Help return must restore Detail'
+);
+
+assert.strictEqual(
+  scrollY,
+  275,
+  'CF Help return must restore scroll'
+);
+
+// GP entry must preserve the same Detail return contract.
+scrollY=315;
+
+click(
+  {grammarId:'GP000022'},
+  '[data-grammar-id]'
+);
+
+assert.strictEqual(
+  element('helpView').hidden,
+  false,
+  'GP Help must open'
+);
+
+assert.strictEqual(
+  element('helpBack').hidden,
+  false,
+  'GP Help must expose Detail return'
+);
+
+element('helpBack').onclick();
+
+assert.strictEqual(
+  element('detailView').hidden,
+  false,
+  'GP Help return must restore Detail'
+);
+
+assert.strictEqual(
+  scrollY,
+  315,
+  'GP Help return must restore scroll'
+);
+
+console.log(
+  'PASS: CF and GP Help preserve Detail return'
+);
+
+// Topic switching within Help must retain Detail origin.
+element('detailView').hidden=false;
+element('vocabView').hidden=true;
+scrollY=520;
+
+click(
+  {helpId:'HT000033'},
+  '[data-help-id]'
+);
+
+assert.strictEqual(
+  element('helpBack').hidden,
+  false,
+  'Detail-origin Help must expose return'
+);
+
+click(
+  {helpId:'HT000033'},
+  '[data-help-id]'
+);
+
+assert.strictEqual(
+  element('helpBack').hidden,
+  false,
+  'Help topic switching must preserve return'
+);
+
+element('helpBack').onclick();
+
+assert.strictEqual(
+  element('detailView').hidden,
+  false,
+  'Topic switching must preserve Detail return'
+);
+
+assert.strictEqual(
+  scrollY,
+  520,
+  'Topic switching must preserve original scroll'
+);
+
+// Direct Help tab navigation must not inherit old origin.
+element('detailView').hidden=true;
+element('vocabView').hidden=false;
+
+click(
+  {view:'help'},
+  '.tabs button[data-view]'
+);
+
+assert.strictEqual(
+  element('helpView').hidden,
+  false,
+  'Direct Help tab must open'
+);
+
+assert.strictEqual(
+  element('helpBack').hidden,
+  true,
+  'Direct Help tab must not expose Detail return'
+);
+
+// Leaving Help must invalidate the return origin.
+click(
+  {view:'vocab'},
+  '.tabs button[data-view]'
+);
+
+assert.strictEqual(
+  element('helpView').hidden,
+  true,
+  'Leaving Help must hide Help view'
+);
+
+click(
+  {view:'help'},
+  '.tabs button[data-view]'
+);
+
+assert.strictEqual(
+  element('helpBack').hidden,
+  true,
+  'Re-entering Help must not restore stale origin'
+);
+
+// Locale changes must not reveal a stale return.
+element('locale').value='en';
+
+const localeHandler=element('locale').listeners.change;
+
+assert.strictEqual(
+  typeof localeHandler,
+  'function',
+  'Locale change handler missing'
+);
+
+localeHandler();
+
+assert.strictEqual(
+  element('helpBack').hidden,
+  true,
+  'Locale change must not reveal stale return'
+);
+
+console.log(
+  'PASS: Help navigation lifecycle and locale regression'
+);
