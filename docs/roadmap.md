@@ -134,11 +134,11 @@ historical v0.1 planning baseline, not a current completion audit.
 - [x] Increment 005 — Learning Path / Planned Session integration
 - [x] Increment 006 — Learning Progress Evidence traceability
 - [x] Increment 007 — End-to-end integration and regression tests
-- [ ] Increment 008 — Release acceptance and documentation
-  (acceptance test complete; documentation and release review ongoing)
+- [x] Increment 008 — Release acceptance and documentation
+  (v1.50.0 released; post-release documentation alignment completed)
 
 The v1.50 acceptance test is registered as the 222nd
 test command. The full regression suite passed.
 
-Published identity remains v1.06.0 until an explicitly
-approved release transition.
+Published identity is v1.50.0, released from the approved
+PR #54 merge commit `53cd7a1`.

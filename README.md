@@ -61,9 +61,9 @@ Application implementation follows this baseline.
 
 ## Current release and development status
 
-- Latest published release: **v1.06.0**.
-- Current integration branch: `feature/v1.50-integrated-learning`.
-- Development target: **v1.50.0** (not yet released).
+- Latest published release: **v1.50.0**.
+- Release source: PR #54, merged into `main`.
+- Post-release documentation branch: `docs/v1.50-post-release`.
 - Master Vocabulary: **1,500 controlled entries**, V000001–V001500.
 - The integration adds sentence learning evidence, contextual Help,
   vocabulary practice evidence, planned-session integration,
@@ -72,4 +72,4 @@ Application implementation follows this baseline.
   passed with **222 registered test commands**.
 - Historical release identities and acceptance contracts remain intact.
 
-See [v1.50 release candidate notes](docs/releases/v1.50.0-rc.md).
+See [v1.50 release notes](docs/releases/v1.50.0.md) and [historical release candidate notes](docs/releases/v1.50.0-rc.md).
