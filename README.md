@@ -58,3 +58,18 @@ An item counts as implemented only after its acceptance criteria and applicable 
 **Design Baseline v0.1 — established 2026-09-16.**
 
 Application implementation follows this baseline.
+
+## Current release and development status
+
+- Latest published release: **v1.06.0**.
+- Current integration branch: `feature/v1.50-integrated-learning`.
+- Development target: **v1.50.0** (not yet released).
+- Master Vocabulary: **1,500 controlled entries**, V000001–V001500.
+- The integration adds sentence learning evidence, contextual Help,
+  vocabulary practice evidence, planned-session integration,
+  and progress-to-evidence traceability.
+- The v1.50 candidate acceptance test and full regression suite
+  passed with **222 registered test commands**.
+- Historical release identities and acceptance contracts remain intact.
+
+See [v1.50 release candidate notes](docs/releases/v1.50.0-rc.md).
