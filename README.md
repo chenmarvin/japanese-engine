@@ -68,7 +68,7 @@ Application implementation follows this baseline.
 - The integration adds sentence learning evidence, contextual Help,
   vocabulary practice evidence, planned-session integration,
   and progress-to-evidence traceability.
-- The v1.50 candidate acceptance test and full regression suite
+- The v1.50 release acceptance test and full regression suite
   passed with **222 registered test commands**.
 - Historical release identities and acceptance contracts remain intact.
 
