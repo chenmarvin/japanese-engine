@@ -9,13 +9,25 @@ const sp=require('../web/sentence-patterns.js');
 const ep=require('../web/expression-patterns.js');
 const html=fs.readFileSync(path.join(root,'web/index.html'),'utf8');
 const commands=pkg.scripts.test.split(/\s*&&\s*/);
-assert.strictEqual(pkg.version,'1.6.0');
+assert.strictEqual(pkg.version,'1.50.0');
 assert.strictEqual(master.entries.length,1500);
 assert.strictEqual(master.entries[0].id,'V000001');
 assert.strictEqual(master.entries.at(-1).id,'V001500');
 assert.strictEqual(sp.patterns.length,22);
 assert.strictEqual(ep.patterns.length,9);
-assert.strictEqual((html.match(/v1\.06\.0/g)||[]).length,3);
+assert(html.includes(
+  '<title>Japanese Engine v1.50.0</title>'
+));
+assert(html.includes(
+  '<span class="version">v1.50.0</span>'
+));
+assert(html.includes(
+  '<footer>Japanese Engine · JE-SRS-001 · v1.50.0</footer>'
+));
+assert.strictEqual(
+  html.split('v1.50.0').length-1,
+  3
+);
 const required=["sentence-learning-evidence.test.js","sentence-learning-ui.test.js","practice-learning-evidence.test.js","practice-learning-ui.test.js","session-learning-evidence.test.js","learning-progress-evidence.test.js","learning-progress-source005.test.js","learning-progress-ui.test.js","v150-learning-e2e.test.js"];
 for(const name of required){
   const command='node tests/'+name;
@@ -32,8 +44,8 @@ for(const id of [
   assert(e2e.includes(id),'Missing protected case: '+id);
 }
 console.log(
-  'PASS: v1.50 candidate acceptance verifies historical '+
-  'release identity, 1500 vocabulary records, controlled '+
+  'PASS: v1.50 release acceptance verifies current '+
+  'version identity, 1500 vocabulary records, controlled '+
   'registries, nine registered integration tests, and '+
   'eight protected Source005 test references'
 );
