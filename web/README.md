@@ -44,7 +44,7 @@ After hosted deployment, the app can be opened directly in Chrome on Android and
 The sections above document the historical v0.1 milestone;
 their limitations are not statements about the current implementation.
 
-The current development branch includes:
+The published v1.50.0 release includes:
 
 - A 1,500-entry controlled Master Vocabulary and Core Examples.
 - Vocabulary browsing, search, filtering, and pagination.
@@ -57,5 +57,5 @@ The current development branch includes:
   sentence, and Help references without changing persistence schema.
 - Automated acceptance and regression tests.
 
-The latest published release is v1.06.0. The v1.50.0
-integration remains a development candidate.
+The latest published release is v1.50.0. Its integrated learning functionality
+is available in the released baseline.
