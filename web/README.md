@@ -38,3 +38,24 @@ Then open `http://localhost:8000`.
 ## Android testing
 
 After hosted deployment, the app can be opened directly in Chrome on Android and optionally added to the home screen. The UI is designed to work at phone widths.
+
+## Current release and development status
+
+The sections above document the historical v0.1 milestone;
+their limitations are not statements about the current implementation.
+
+The current development branch includes:
+
+- A 1,500-entry controlled Master Vocabulary and Core Examples.
+- Vocabulary browsing, search, filtering, and pagination.
+- Rule-based conjugation, grammar, sentence, and particle analysis.
+- Sentence Learning Evidence with separate structural SP/GP/EP
+  and contextual Help references.
+- Vocabulary Practice Learning Evidence, revealed after answer checking.
+- Planned Session integration with learning evidence.
+- Progress Evidence linking recorded attempts to vocabulary,
+  sentence, and Help references without changing persistence schema.
+- Automated acceptance and regression tests.
+
+The latest published release is v1.06.0. The v1.50.0
+integration remains a development candidate.

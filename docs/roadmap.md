@@ -119,3 +119,26 @@ Completeness update
 ```
 
 An unchecked roadmap item is not considered implemented merely because its design has been discussed.
+
+## Current release and development status
+
+The original unchecked milestones above are retained as the
+historical v0.1 planning baseline, not a current completion audit.
+
+### v1.50 integrated learning
+
+- [x] Increment 001 — Sentence Learning Evidence API
+- [x] Increment 002 — Vocabulary/example UI integration
+- [x] Increment 003 — Practice Learning Evidence Adapter
+- [x] Increment 004 — Practice UI integration
+- [x] Increment 005 — Learning Path / Planned Session integration
+- [x] Increment 006 — Learning Progress Evidence traceability
+- [x] Increment 007 — End-to-end integration and regression tests
+- [ ] Increment 008 — Release acceptance and documentation
+  (acceptance test complete; documentation and release review ongoing)
+
+The v1.50 acceptance test is registered as the 222nd
+test command. The full regression suite passed.
+
+Published identity remains v1.06.0 until an explicitly
+approved release transition.
