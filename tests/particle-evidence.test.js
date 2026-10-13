@@ -513,3 +513,35 @@ for(const [text,expected] of [
 }
 
 console.log('PASS: PE-002 additive mo semantic boundaries verified');
+
+// PE-004A: noun mono and ni-tsuite-mo boundaries.
+for(const [text,expected] of [
+  ['険しいものでした。',[]],
+  ['大切なものです。',[]],
+  ['これは大切なものです。',[]],
+  ['このものは古いです。',[]],
+  ['古いものもあります。',['古いものも']],
+  ['飲み物もあります。',['飲み物も']],
+  ['食べ物もあります。',['食べ物も']],
+  ['文化についても学びます。',['文化についても']],
+  ['仕事についても話します。',['仕事についても']],
+  ['日本についても話します。',['日本についても']],
+  ['勉強してもいいです。',[]],
+  ['食べてもいいです。',[]],
+  ['飲んでもいいです。',[]],
+  ['雨が降っても行きます。',[]],
+  ['それでも行きます。',[]],
+  ['子どもも参加します。',['子どもも']]
+]){
+  const actual=evidence.analyze(text)
+    .filter(x=>x.particle==='も'&&x.role==='additive')
+    .map(x=>x.matched);
+
+  assert.deepStrictEqual(
+    actual,
+    expected,
+    `PE-004A boundary mismatch: ${text}`
+  );
+}
+
+console.log('PASS: PE-004A semantic boundaries verified');

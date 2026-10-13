@@ -478,6 +478,15 @@
       /けれども|かもしれ(?:ません|ない)/g,
       m=>'¤'.repeat(m.length)
     );
+    // Controlled additive も after the compound particle について.
+    const aboutPattern=/([^、。！？!?\\s]+?)についても/g;
+    for(const match of segment.matchAll(aboutPattern)){
+      const phrase=match[1].split(/[はがをにへでと]/).pop();
+      if(phrase){
+        add('も','additive',`${phrase}についても`);
+      }
+    }
+
     const pattern=/((?:子ども|子供|こども)|[^、\sはがをにへでとも。！？!?¤]+)も/g;
     let match;
 
@@ -502,7 +511,18 @@
       if(/^(?:いい|よい|構わない|かまわない)/.test(after))
         continue;
 
-      if(/(?:て|で)$/.test(before))
+      // Exclude lexical もの, but retain additive ものも.
+      if(after.startsWith('の')){
+        if(after.startsWith('のも')){
+          add('も','additive',`${before}ものも`);
+          pattern.lastIndex+=2;
+        }
+        continue;
+      }
+
+      // Permit controlled compound particle についても.
+      if(/(?:て|で)$/.test(before) &&
+         !before.endsWith('について'))
         continue;
 
       add('も','additive',`${before}も`);
