@@ -545,3 +545,37 @@ for(const [text,expected] of [
 }
 
 console.log('PASS: PE-004A semantic boundaries verified');
+
+
+// PE-004B: additive mo semantic policy matrix.
+for(const [sentence,expected] of [
+  ['何度も行きました。',['何度も']],
+  ['何時間も待ちました。',['何時間も']],
+  ['何回も読みました。',['何回も']],
+  ['一度も行ったことがありません。',[]],
+  ['何もありません。',[]],
+  ['今も覚えています。',['今も']],
+  ['今でも覚えています。',[]],
+  ['今日も勉強します。',['今日も']],
+  ['それでも行きます。',[]],
+  ['雨が降っても行きます。',[]],
+  ['文化についても学びます。',['文化についても']],
+  ['日本についても話します。',['日本についても']],
+  ['文化について話します。',[]],
+  ['険しいものです。',[]],
+  ['大切なものもあります。',['大切なものも']],
+  ['飲み物もあります。',['飲み物も']],
+  ['子どもも参加します。',['子どもも']],
+  ['とても便利です。',[]]
+]){
+  const actual=evidence.analyze(sentence)
+    .filter(x=>x.particle==='も'&&x.role==='additive')
+    .map(x=>x.matched);
+
+  assert.deepStrictEqual(
+    actual,
+    expected,
+    'PE-004B: '+sentence
+  );
+}
+console.log('PASS: PE-004B additive mo semantic policy verified');
