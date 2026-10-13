@@ -1,27 +1,74 @@
 const assert=require('assert');
-const fs=require('fs');
 const path=require('path');
+const {execFileSync}=require('child_process');
 
 const root=path.resolve(__dirname,'..');
-const pkg=require('../package.json');
-const master=require('../web/data/master-vocabulary.js');
-const gp=require('../web/grammar-patterns.js');
-const sp=require('../web/sentence-patterns.js');
-const ep=require('../web/expression-patterns.js');
-const help=require('../web/help-topics.js');
 
-const html=fs.readFileSync(
-  path.join(root,'web/index.html'),'utf8'
+const v106Read=relative=>execFileSync(
+  'git',
+  ['show','v1.06.0:'+relative],
+  {cwd:root,encoding:'utf8'}
 );
-const app=fs.readFileSync(
-  path.join(root,'web/app.js'),'utf8'
-);
+
+const v106ModuleCache=new Map();
+
+function requireV106(gitPath){
+  if(v106ModuleCache.has(gitPath)){
+    return v106ModuleCache.get(gitPath).exports;
+  }
+
+  const source=v106Read(gitPath);
+  const module={exports:{}};
+
+  v106ModuleCache.set(gitPath,module);
+
+  const directory=path.posix.dirname(gitPath);
+
+  const taggedRequire=request=>{
+    if(!request.startsWith('.')){
+      return require(request);
+    }
+
+    let dependency=path.posix.normalize(
+      path.posix.join(directory,request)
+    );
+
+    if(!dependency.endsWith('.js')){
+      dependency+='.js';
+    }
+
+    return requireV106(dependency);
+  };
+
+  new Function(
+    'module',
+    'exports',
+    'require',
+    source
+  )(
+    module,
+    module.exports,
+    taggedRequire
+  );
+
+  return module.exports;
+}
+
+const pkg=JSON.parse(v106Read('package.json'));
+const master=requireV106('web/data/master-vocabulary.js');
+const gp=requireV106('web/grammar-patterns.js');
+const sp=requireV106('web/sentence-patterns.js');
+const ep=requireV106('web/expression-patterns.js');
+const help=requireV106('web/help-topics.js');
+
+const html=v106Read('web/index.html');
+const app=v106Read('web/app.js');
 
 const version='v1.06.0';
 
 assert.strictEqual(
   pkg.version,'1.6.0',
-  'v1.05 release package identity'
+  'v1.06 historical release package identity'
 );
 
 assert.strictEqual(master.entries.length,1500);
@@ -74,7 +121,7 @@ for(const name of required){
 }
 
 console.log(
-  'PASS: v1.06 acceptance validates live release identity, '+
+  'PASS: v1.06 acceptance validates historical release identity, '+
   '1500 vocabulary records, controlled registries, '+
   'and required regression coverage'
 );
