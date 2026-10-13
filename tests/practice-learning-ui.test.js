@@ -123,9 +123,9 @@ const session=app.slice(sessionStart,sessionEnd);
 
 assert(
   session.includes(
-    'JapanesePracticeEngine.createVocabularyRecall('
+    'JapanesePracticeLearningEvidence.createVocabularyRecall('
   ),
-  'Session integration must remain a separate increment'
+  'Session Vocabulary must use Learning Evidence Adapter'
 );
 
 console.log(
