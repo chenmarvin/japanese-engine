@@ -20,14 +20,20 @@
   /*
    * Particle Evidence is intentionally conservative.
    *
-   * It supplies evidence only for the controlled structural roles:
+   * Controlled structural evidence:
    *
    *   SP000005  action-location で
    *   SP000006  companion と
    *   SP000012  means/instrument で
    *   SP000013  quotation と
    *
-   * Surface で / と alone is never sufficient evidence.
+   * Additional semantic evidence:
+   *
+   *   PE-001    additive も
+   *
+   * PE-001 does not imply a structural SP match.
+   * Surface particles alone are insufficient evidence.
+   * Recognition is conservative, not full morphological analysis.
    */
 
   const meansHeads=[
@@ -462,6 +468,67 @@
     }
   }
 
+  /*
+   * PE-001: conservative additive particle も evidence.
+   * Exclude negative-polarity expressions and bound grammar.
+   */
+  function classifyMo(segment,add){
+    // Mask controlled non-additive grammar without changing offsets.
+    const masked=segment.replace(
+      /けれども|かもしれ(?:ません|ない)/g,
+      m=>'¤'.repeat(m.length)
+    );
+    // Controlled additive も after the compound particle について.
+    const aboutPattern=/([^、。！？!?\\s]+?)についても/g;
+    for(const match of segment.matchAll(aboutPattern)){
+      const phrase=match[1].split(/[はがをにへでと]/).pop();
+      if(phrase){
+        add('も','additive',`${phrase}についても`);
+      }
+    }
+
+    const pattern=/((?:子ども|子供|こども)|[^、\sはがをにへでとも。！？!?¤]+)も/g;
+    let match;
+
+    while((match=pattern.exec(masked))!==null){
+      const before=match[1];
+      const after=masked.slice(match.index+match[0].length);
+
+      // Lexical 子ども / 子供 is accepted only when
+      // followed by a separate additive も.
+      if(/(?:子ど|こど)$/.test(before))
+        continue;
+
+      if(/(?:いつ)$/.test(before))
+        continue;
+
+      if(/(?:何|なに|誰|だれ|一度|少し|全然)$/.test(before))
+        continue;
+
+      if(/^(?:ない|ありません|いません|できません)/.test(after))
+        continue;
+
+      if(/^(?:いい|よい|構わない|かまわない)/.test(after))
+        continue;
+
+      // Exclude lexical もの, but retain additive ものも.
+      if(after.startsWith('の')){
+        if(after.startsWith('のも')){
+          add('も','additive',`${before}ものも`);
+          pattern.lastIndex+=2;
+        }
+        continue;
+      }
+
+      // Permit controlled compound particle についても.
+      if(/(?:て|で)$/.test(before) &&
+         !before.endsWith('について'))
+        continue;
+
+      add('も','additive',`${before}も`);
+    }
+  }
+
   function analyze(japanese){
     const s=normalize(japanese);
     if(!s)return Object.freeze([]);
@@ -481,6 +548,7 @@
     for(const segment of clauses(s)){
       classifyDe(segment,add);
       classifyTo(segment,add);
+      classifyMo(segment,add);
     }
 
     return Object.freeze(out);

@@ -424,3 +424,158 @@ console.log('PASS: clause-local predicate governance for location で verified')
 }
 
 console.log('PASS: controlled te-form event-family location governance verified');
+
+
+// PE-001 additive も evidence: positive and negative guards.
+for(const text of [
+  '私も行きます。',
+  '水もください。',
+  'りんごもあります。',
+  '子どもも遊びます。',
+  '子供も遊びます。',
+  '私は水を飲みます。友達も飲みます。'
+]){
+  assert.ok(
+    roles(text).includes('も:additive'),
+    `additive も expected: ${text}`
+  );
+}
+
+for(const text of [
+  '何もありません。',
+  '誰もいません。',
+  '食べてもいいです。',
+  '飲んでもいいです。',
+  'とても便利です。',
+  '子どもが遊びます。',
+  'いつも勉強します。',
+  'けれども、行きます。',
+  '雨かもしれません。',
+  '雨かもしれない。'
+]){
+  assert.ok(
+    !roles(text).includes('も:additive'),
+    `non-additive も must be excluded: ${text}`
+  );
+}
+
+console.log('PASS: PE-001 additive も positive/negative guards verified');
+
+// PE-001: mixed clauses and exact matched-surface contract.
+for(const [text,expected] of [
+  ['私も行きます。雨かもしれません。',['私も']],
+  ['雨かもしれません。私も行きます。',['私も']],
+  ['私も行きますけれども、雨です。',['私も']],
+  ['けれども、私も行きます。',['私も']],
+  ['子どもも遊びます。',['子どもも']],
+  ['子供も遊びます。',['子供も']],
+  ['いつも勉強します。',[]],
+  ['雨かもしれない。',[]],
+  ['けれども、行きます。',[]]
+]){
+  const actual=evidence.analyze(text)
+    .filter(x=>x.particle==='も'&&x.role==='additive')
+    .map(x=>x.matched);
+
+  assert.deepStrictEqual(
+    actual,
+    expected,
+    `PE-001 matched-surface mismatch: ${text}`
+  );
+}
+
+console.log('PASS: PE-001 mixed-clause matched surfaces verified');
+
+// PE-002: additive mo semantic-boundary regression.
+for(const [text,expected] of [
+  ['私も行きます。それでも雨です。',['私も']],
+  ['今日も雨かもしれません。',['今日も']],
+  ['子どももいつも遊びます。',['子どもも']],
+  ['私も学生です。',['私も']],
+  ['これも私の本です。',['これも']],
+  ['明日も学校へ行きます。',['明日も']],
+  ['それでも行きます。',[]],
+  ['何も食べません。',[]],
+  ['誰も来ませんでした。',[]],
+  ['一度も行ったことがありません。',[]],
+  ['少しも分かりません。',[]],
+  ['全然何も分かりません。',[]]
+]){
+  const actual=evidence.analyze(text)
+    .filter(x=>x.particle==='も'&&x.role==='additive')
+    .map(x=>x.matched);
+
+  assert.deepStrictEqual(
+    actual,
+    expected,
+    `PE-002 semantic-boundary mismatch: ${text}`
+  );
+}
+
+console.log('PASS: PE-002 additive mo semantic boundaries verified');
+
+// PE-004A: noun mono and ni-tsuite-mo boundaries.
+for(const [text,expected] of [
+  ['険しいものでした。',[]],
+  ['大切なものです。',[]],
+  ['これは大切なものです。',[]],
+  ['このものは古いです。',[]],
+  ['古いものもあります。',['古いものも']],
+  ['飲み物もあります。',['飲み物も']],
+  ['食べ物もあります。',['食べ物も']],
+  ['文化についても学びます。',['文化についても']],
+  ['仕事についても話します。',['仕事についても']],
+  ['日本についても話します。',['日本についても']],
+  ['勉強してもいいです。',[]],
+  ['食べてもいいです。',[]],
+  ['飲んでもいいです。',[]],
+  ['雨が降っても行きます。',[]],
+  ['それでも行きます。',[]],
+  ['子どもも参加します。',['子どもも']]
+]){
+  const actual=evidence.analyze(text)
+    .filter(x=>x.particle==='も'&&x.role==='additive')
+    .map(x=>x.matched);
+
+  assert.deepStrictEqual(
+    actual,
+    expected,
+    `PE-004A boundary mismatch: ${text}`
+  );
+}
+
+console.log('PASS: PE-004A semantic boundaries verified');
+
+
+// PE-004B: additive mo semantic policy matrix.
+for(const [sentence,expected] of [
+  ['何度も行きました。',['何度も']],
+  ['何時間も待ちました。',['何時間も']],
+  ['何回も読みました。',['何回も']],
+  ['一度も行ったことがありません。',[]],
+  ['何もありません。',[]],
+  ['今も覚えています。',['今も']],
+  ['今でも覚えています。',[]],
+  ['今日も勉強します。',['今日も']],
+  ['それでも行きます。',[]],
+  ['雨が降っても行きます。',[]],
+  ['文化についても学びます。',['文化についても']],
+  ['日本についても話します。',['日本についても']],
+  ['文化について話します。',[]],
+  ['険しいものです。',[]],
+  ['大切なものもあります。',['大切なものも']],
+  ['飲み物もあります。',['飲み物も']],
+  ['子どもも参加します。',['子どもも']],
+  ['とても便利です。',[]]
+]){
+  const actual=evidence.analyze(sentence)
+    .filter(x=>x.particle==='も'&&x.role==='additive')
+    .map(x=>x.matched);
+
+  assert.deepStrictEqual(
+    actual,
+    expected,
+    'PE-004B: '+sentence
+  );
+}
+console.log('PASS: PE-004B additive mo semantic policy verified');

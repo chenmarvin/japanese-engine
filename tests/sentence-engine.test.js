@@ -156,6 +156,32 @@ for(const text of [
 }
 
 
+// PE-003B SP000018 boundary regression.
+for(const [text,expected] of [
+  ['今日勉強します。',true],
+  ['今日、勉強します。',true],
+  ['毎朝走ります。',true],
+  ['今日雨です。',false],
+  ['今日も雨です。',false],
+  ['明日も休みです。',false],
+  ['今日も元気です。',false],
+  ['今日も勉強します。',false],
+  ['毎年海外へ旅行できるなんて羨ましいです。',true],
+  ['毎年海外へ旅行できる。',true],
+  ['毎年海外へ旅行なんて羨ましいです。',false]
+]){
+  const actual=engine.detectStructuralPatterns(text)
+    .some(x=>x.id==='SP000018');
+
+  assert.strictEqual(
+    actual,
+    expected,
+    `PE-003B SP000018 boundary: ${text}`
+  );
+}
+
+console.log('PASS: PE-003B SP000018 boundary verified');
+
 // Interrogative preservation for existing object and subject relations:
 // question-final か must not erase SP000003/SP000008.
 for(const text of [
@@ -225,3 +251,60 @@ for(const text of ['誰ですか。','何ですか。','誰か来ますか。','
   assert.ok(!engine.detectStructuralPatterns(text).some(x=>x.id==='SP000009'),`${text} must not become SP000009`);
 }
 console.log('PASS: v0.10 indefinite existential question discrimination verified');
+
+// PE-003A additive integration contract.
+{
+  const particle=require('../web/particle-evidence.js');
+
+  const cases=[
+    ['私も行きます。','私も',false],
+    ['今日も勉強します。','今日も',false],
+    ['今日勉強します。',null,true],
+    ['今日も雨です。','今日も',false],
+    ['本を読みます。',null,false]
+  ];
+
+  for(let i=0;i<cases.length;i++){
+    const [japanese,matched,temporal]=cases[i];
+    const result=engine.analyze({
+      id:'PE003A-'+String(i+1),
+      japanese
+    });
+
+    assert.ok(result,'PE-003A analyze null');
+
+    assert.deepStrictEqual(
+      result.particleEvidence,
+      particle.analyze(japanese),
+      'PE-003A evidence integration: '+japanese
+    );
+
+    const additive=result.particleEvidence.filter(
+      x=>x.particle==='も'&&x.role==='additive'
+    );
+
+    assert.deepStrictEqual(
+      additive.map(x=>x.matched),
+      matched===null?[]:[matched],
+      'PE-003A additive boundary: '+japanese
+    );
+
+    assert.strictEqual(
+      result.sentencePatternIds.includes('SP000018'),
+      temporal,
+      'PE-003A temporal boundary: '+japanese
+    );
+  }
+
+  const object=engine.analyze({
+    id:'PE003A-OBJECT',
+    japanese:'本を読みます。'
+  });
+
+  assert.ok(
+    object.sentencePatternIds.includes('SP000003'),
+    'PE-003A object pattern preservation'
+  );
+
+  console.log('PASS: PE-003A additive integration contract verified');
+}
