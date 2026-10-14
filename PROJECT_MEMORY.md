@@ -2,11 +2,25 @@
 
 **Purpose:** Current cross-session handoff context for humans and coding agents.  
 **Repository:** `chenmarvin/japanese-engine`  
-**Current development branch:** `feature/v0.9-n5-curriculum-expansion`  
-**Current package:** `0.9.0-dev`  
-**Last synchronized:** 2026-09-19
+**Current integration baseline:** `main` @ `441e462819ac774332d8e195752f14ffdada9303`  
+**Current documentation work branch:** `docs/v1.60-r6-004-alignment` (based on `441e462`; R6-004 in progress)  
+**Current package:** `1.60.0` (development identity; **not a published v1.60 release**)  
+**Latest published release:** `v1.50.0` (historical tag and release preserved)  
+**Last synchronized:** 2026-10-14
 
 > Git commits/tags and verified tests are stronger evidence than stale prose. Read recent `docs/development/implementation-log.md` as well.
+
+## Current v1.60 status (2026-10-14)
+
+- R6-001 Source005 traceability: merged PR #56.
+- R6-002 controlled requirements baseline: merged PR #57; `docs/requirements/v1.60-requirements.md` retains its approved acceptance criteria.
+- R6-003 version identity: merged PR #58; `main` merge `441e462`; package and browser identify `v1.60.0` and `tests/v160-version-identity.test.js` is registered.
+- Post-merge CI for `441e462`: `Full regression (Node 22)` completed successfully, workflow run 38570741328.
+- R6-004 documentation alignment: work in progress on `docs/v1.60-r6-004-alignment`; requires independent review and integration approval.
+- R6-005 release acceptance: pending. F6-001–F6-005 remain approved planning scope, not implemented or authorized by this documentation update.
+- No `v1.60.0` tag or GitHub Release has been created. No release is authorized by this record.
+- The v0.7–v0.9 material below is retained as **historical development context**, not current branch, package, corpus acceptance or release status.
+
 
 ## Session continuation rule
 1. Read this file first.

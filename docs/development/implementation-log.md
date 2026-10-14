@@ -138,3 +138,17 @@ The existing v0.9 branch had promoted reviewed Batch011–Batch015 records to 47
 
 ### Step 081 — に target and lodging analysis
 Reviewed S000432 `バスは駅に止まります。` and S000478 `ホテルに泊まります。` as existing SP000011 target/endpoints rather than creating a generic に relation. Extended the same constrained verb check in both primary and multi-pattern detection to cover stopping and lodging, while preserving precedence for destination SP000004, location-stay SP000015, and temporal SP000007. Added negative collisions for で, transitive 止めます, and bare verbs. HT000031 gives bilingual learner guidance on these に roles and their SP links. Full Node suite passes: unchanged v0.8.1 314/320, current 466/479 with 13 named gaps, 31 Help topics and 479/479 primary examples. Do not treat the remaining gaps as interchangeable merely because they share a missing analytical label.
+
+## v1.60 R6-001–R6-003 integration and Step 78–80 verification
+**Date:** 2026-10-14  
+**Status:** R6-001–R6-003 merged; R6-004 documentation alignment in progress; R6-005 pending
+
+- **R6-001:** Source005 end-to-end traceability assurance integrated through PR #56. Preserve the documented limitations in `docs/requirements/v1.60-requirements.md`.
+- **R6-002:** v1.60 requirements and acceptance baseline approved and merged through PR #57. Requirements/acceptance identifiers and release gates remain controlled; this log does not expand implementation authorization.
+- **R6-003:** `package.json` version and three browser labels aligned to `v1.60.0`, with `tests/v160-version-identity.test.js` added to the full test script. Historical v1.50 identity is checked against the immutable `v1.50.0` tag by `tests/v150-acceptance.test.js`. PR #58 merged into `main` as `441e462819ac774332d8e195752f14ffdada9303` (parents `b51f550` and `210d1cf`).
+- **Step 78:** PR #58 pre-merge review verified four-file scope, successful `Full regression (Node 22)` CI and clean mergeability; no merge occurred during the review.
+- **Step 79:** GitHub subsequently reported PR #58 merged; the merged commit and exact four-file diff were verified. The merge was attributed by GitHub to `chenmarvin`.
+- **Step 80:** Post-merge `main` HEAD `441e462`; GitHub Actions workflow run [38570741328](https://github.com/chenmarvin/japanese-engine/actions/runs/38570741328), `Full regression (Node 22)`, completed with success. Package/browser version consistency, v1.50 historical acceptance protection and unchanged v1.50 tag were checked.
+- **R6-004:** Documentation-only alignment planned for README, project memory, roadmap, this implementation log and v1.60 requirements matrix. Completion of this documentation commit does not itself establish R6-004 acceptance, main integration, R6-005 completion or v1.60 release authorization.
+
+Evidence: [PR #56](https://github.com/chenmarvin/japanese-engine/pull/56), [PR #57](https://github.com/chenmarvin/japanese-engine/pull/57), [PR #58](https://github.com/chenmarvin/japanese-engine/pull/58), [merge commit 441e462](https://github.com/chenmarvin/japanese-engine/commit/441e462819ac774332d8e195752f14ffdada9303).
