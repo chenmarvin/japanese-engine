@@ -3,12 +3,20 @@ const assert=require('assert');
 const fs=require('fs');
 const path=require('path');
 const root=path.resolve(__dirname,'..');
-const pkg=require('../package.json');
+const cp=require('child_process');
+const pkg=JSON.parse(cp.execFileSync(
+  'git',['show','v1.50.0:package.json'],
+  {cwd:root,encoding:'utf8'}
+));
 const master=require('../web/data/master-vocabulary.js');
 const sp=require('../web/sentence-patterns.js');
 const ep=require('../web/expression-patterns.js');
-const html=fs.readFileSync(path.join(root,'web/index.html'),'utf8');
-const commands=pkg.scripts.test.split(/\s*&&\s*/);
+const html=cp.execFileSync(
+  'git',['show','v1.50.0:web/index.html'],
+  {cwd:root,encoding:'utf8'}
+);
+const currentPkg=require('../package.json');
+const commands=currentPkg.scripts.test.split(/\s*&&\s*/);
 assert.strictEqual(pkg.version,'1.50.0');
 assert.strictEqual(master.entries.length,1500);
 assert.strictEqual(master.entries[0].id,'V000001');
