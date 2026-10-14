@@ -142,3 +142,16 @@ test command. The full regression suite passed.
 
 Published identity is v1.50.0, released from the approved
 PR #54 merge commit `53cd7a1`.
+
+## v1.60 requirements and documentation alignment (2026-10-14)
+
+Latest published release remains **v1.50.0**. The current `main` development identity is **v1.60.0**, merged at `441e462` via PR #58; it is **not** a tagged or published v1.60 release.
+
+- [x] R6-001 — Source005 end-to-end traceability assurance (PR #56).
+- [x] R6-002 — Approved v1.60 requirements and acceptance baseline (PR #57).
+- [x] R6-003 — Package/browser version identity aligned to `1.60.0` (PR #58; post-merge CI run 38570741328: success).
+- [ ] R6-004 — Documentation and project-memory alignment (this documentation branch; completion requires review and merge).
+- [ ] R6-005 — v1.60 release acceptance and full release-gate verification.
+- [ ] F6-001–F6-005 — Approved functional planning scope; implementation not authorized or claimed complete.
+
+The historical v1.50 section above records the released v1.50 baseline. Do not reinterpret its 222-test count as the current v1.60 suite count. Release tags, GitHub Releases, and merge actions require separate approval.

@@ -63,13 +63,17 @@ Application implementation follows this baseline.
 
 - Latest published release: **v1.50.0**.
 - Release source: PR #54, merged into `main`.
-- Post-release documentation branch: `docs/v1.50-post-release`.
+- Historical post-release documentation branch: `docs/v1.50-post-release`.
+- Current `main` development baseline: **v1.60.0** (`package.json` and browser identity), merge commit `441e462` (PR #58).
+- v1.60 status: **not tagged or released**. R6-001 (PR #56), R6-002 (PR #57), and R6-003 (PR #58) are merged; R6-004 documentation alignment is in progress; R6-005 release acceptance remains pending.
+- v1.60 functional scope F6-001–F6-005 is approved for planning only; implementation is not authorized.
 - Master Vocabulary: **1,500 controlled entries**, V000001–V001500.
 - The integration adds sentence learning evidence, contextual Help,
   vocabulary practice evidence, planned-session integration,
   and progress-to-evidence traceability.
 - The v1.50 release acceptance test and full regression suite
-  passed with **222 registered test commands**.
+  passed with **222 registered test commands** at the v1.50 release baseline.
+- The v1.60 package/browser identity is protected by `tests/v160-version-identity.test.js`; post-merge CI for `441e462` passed (workflow run 38570741328).
 - Historical release identities and acceptance contracts remain intact.
 
 See [v1.50 release notes](docs/releases/v1.50.0.md) and [historical release candidate notes](docs/releases/v1.50.0-rc.md).
