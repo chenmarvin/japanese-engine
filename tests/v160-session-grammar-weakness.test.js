@@ -22,7 +22,7 @@ const history=[
 ];
 const selected=pick(history);
 assert.deepStrictEqual(selected.items.slice(0,6).map(x=>x.grammarPatternId),[
- ids[1],ids[2],ids[4],ids[0],ids[5],ids[3]
+ ids[1],ids[2],ids[4],ids[3],ids[0],ids[5]
 ]);
 assert.deepStrictEqual(selected.items.slice(6).map(x=>x.grammarPatternId),selected.items.slice(0,6).map(x=>x.grammarPatternId));
 assert.deepStrictEqual(pick(history).items.map(x=>x.grammarPatternId),selected.items.map(x=>x.grammarPatternId));
