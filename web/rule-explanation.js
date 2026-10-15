@@ -13,6 +13,28 @@
     return Object.freeze({status:'unavailable',references:Object.freeze({cfIds:EMPTY,gpIds:EMPTY,spIds:EMPTY,epIds:EMPTY,htIds:EMPTY}),explanation:Object.freeze({zhTW:'',en:''})});
   }
   function resolveGrammar(exercise,vocabulary){
+    if(exercise.grammarPatternId==='GP000003'){
+      if(!vocabulary||!vocabulary.id||exercise.vocabularyId!==vocabulary.id||
+         !['V1','V2','V3'].includes(vocabulary.pos)||
+         typeof vocabulary.japanese!=='string'||vocabulary.japanese!==vocabulary.baseForm||
+         exercise.inputFormId!=='CF002'||typeof exercise.answer!=='string')return unavailable();
+      let generated;
+      try{
+        generated=[grammar.apply(vocabulary,'GP000003',{polite:true}),grammar.apply(vocabulary,'GP000003',{polite:false})];
+      }catch(_){return unavailable();}
+      if(!generated.some((item,i)=>item&&item.grammarPatternId==='GP000003'&&
+         item.sourceVocabularyId===vocabulary.id&&item.inputFormId==='CF002'&&
+         item.applicability==='applicable'&&item.variant===(i===0?'polite':'plain')&&
+         item.surface===exercise.answer))return unavailable();
+      const topic=help.getTopic('HT000012');
+      if(!topic||topic.id!=='HT000012'||!Array.isArray(topic.gpRefs)||
+         !topic.gpRefs.includes('GP000003'))return unavailable();
+      return Object.freeze({
+        status:'applicable',
+        references:Object.freeze({cfIds:Object.freeze(['CF002']),gpIds:Object.freeze(['GP000003']),spIds:EMPTY,epIds:EMPTY,htIds:Object.freeze(['HT000012'])}),
+        explanation:Object.freeze({zhTW:topic.summaryZhTW,en:topic.summaryEn})
+      });
+    }
     if(exercise.grammarPatternId==='GP000002'){
       if(!vocabulary||!vocabulary.id||exercise.vocabularyId!==vocabulary.id||
          !['V1','V2','V3'].includes(vocabulary.pos)||
