@@ -1,0 +1,43 @@
+'use strict';
+const assert=require('assert');
+const queue=require('../web/data/v170-source005-review-queue.js');
+const gate=require('../web/data/v170-lexical-quality-gate.js');
+const first=queue.records[0];
+assert.ok(first,'Source005 queue empty');
+const good={
+  ...first,
+  curriculumDecision:'ACCEPT',
+  canonicalHeadword:first.japanese,
+  orthographicDecision:'REVIEWED_CANONICAL',
+  registerDecision:'REVIEWED_APPROPRIATE',
+  sameKanaDecision:'DISTINCT_LEXEME_REVIEWED',
+  status:'Reviewed',confidence:'High',
+  romaji:'placeholder-reviewed-form',romajiValidated:true,
+  baseForm:first.japanese,
+  meanings:{en:'reviewed English gloss','zh-TW':'已審查中文釋義'},
+  bilingualReviewed:true,
+  reviewNote:'Manual lexical review recorded',
+  reviewerEvidence:'Manual reviewer evidence recorded',
+  coreExampleJapanese:'例文です。',
+  coreExampleKana:'れいぶんです。',
+  coreExampleTranslations:{en:'Example sentence.','zh-TW':'例句。'},
+  coreExampleReviewed:true
+};
+assert.strictEqual(gate.evaluate(first).eligible,false,'Unreviewed queue item must fail');
+assert.ok(gate.evaluate(first).blockers.includes('CURRICULUM_ACCEPTANCE_REQUIRED'));
+const result=gate.evaluate(good);
+assert.ok(!result.blockers.includes('CURRICULUM_ACCEPTANCE_REQUIRED'));
+assert.ok(!result.blockers.includes('BILINGUAL_REVIEW_REQUIRED'));
+assert.ok(!result.blockers.includes('CORE_EXAMPLE_REVIEW_REQUIRED'));
+assert.strictEqual(result.eligible,!first.exactMasterCollision);
+assert.ok(Object.isFrozen(result.blockers));
+assert.deepStrictEqual(gate.evaluate({...good,selectionId:'missing'}).blockers,['UNKNOWN_SELECTION']);
+assert.ok(gate.evaluate({...good,sourceEntryId:'wrong'}).blockers.includes('SOURCE_IDENTITY_MISMATCH'));
+assert.ok(gate.evaluate({...good,romajiValidated:false}).blockers.includes('ROMAJI_VALIDATION_REQUIRED'));
+assert.ok(gate.evaluate({...good,bilingualReviewed:false}).blockers.includes('BILINGUAL_REVIEW_REQUIRED'));
+assert.ok(gate.evaluate({...good,coreExampleReviewed:false}).blockers.includes('CORE_EXAMPLE_REVIEW_REQUIRED'));
+assert.ok(gate.evaluate({...good,sameKanaDecision:'UNREVIEWED'}).blockers.includes('SAME_KANA_REVIEW_REQUIRED') === (first.sameKanaMasterIds.length>0));
+assert.ok(gate.evaluate({...good,curriculumDecision:'DEFER'}).blockers.includes('CURRICULUM_ACCEPTANCE_REQUIRED'));
+assert.ok(gate.evaluate({...good,confidence:'Low'}).blockers.includes('QUALITY_REVIEW_REQUIRED'));
+assert.strictEqual(queue.records[0].eligibleForPromotion,false,'Review queue must not mutate');
+console.log('PASS: v1.70 lexical-quality gate rejects unreviewed and mismatched candidates, requires bilingual/example evidence and preserves queue immutability');
