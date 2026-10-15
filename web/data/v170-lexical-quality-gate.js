@@ -34,6 +34,11 @@ function evaluate(record) {
   if(!record.meanings || !valid(record.meanings.en) || !valid(record.meanings['zh-TW']) ||
      record.bilingualReviewed !== true) blockers.push('BILINGUAL_REVIEW_REQUIRED');
   if(!valid(record.reviewNote) || !valid(record.reviewerEvidence)) blockers.push('REVIEW_EVIDENCE_REQUIRED');
+  if(!valid(record.reviewerId) || !valid(record.reviewDate) ||
+     !/^\\d{4}-\\d{2}-\\d{2}$/.test(record.reviewDate || '') ||
+     !valid(record.reviewSourceRef) || !valid(record.exampleReviewEvidence)) {
+    blockers.push('REVIEW_PROVENANCE_REQUIRED');
+  }
   if(!valid(record.coreExampleJapanese) || !valid(record.coreExampleKana) ||
      !record.coreExampleTranslations ||
      !valid(record.coreExampleTranslations.en) ||
