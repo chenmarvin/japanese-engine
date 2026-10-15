@@ -39,7 +39,7 @@ for(const locale of ['zh-TW','en','bi']){
     JapaneseLearningProgressEvidence:{link(previous,actual){traceLinks++;assert.strictEqual(actual,bundle);return {attemptSequence:previous.attempts.length}}},
     progressState:state,saveProgress:()=>{saves++},renderProgress:()=>{progressRenders++},
     renderPracticeLearningEvidence:evidence=>{assert.strictEqual(evidence,bundle.evidence);evidenceRenders++;get('#practiceLearningEvidence').hidden=false},
-    practiceMode:sample.mode,practiceIndex:0,vocab:[sample.exercise],
+    locale,practiceMode:sample.mode,practiceIndex:0,vocab:[sample.exercise],
     Math,Date
    };
    vm.createContext(context);
