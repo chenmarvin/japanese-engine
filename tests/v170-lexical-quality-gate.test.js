@@ -18,6 +18,8 @@ const good={
   bilingualReviewed:true,
   reviewNote:'Manual lexical review recorded',
   reviewerEvidence:'Manual reviewer evidence recorded',
+  reviewerId:'test-reviewer',reviewDate:'2026-10-16',
+  reviewSourceRef:'Source005:1001670',exampleReviewEvidence:'Test-only example assessment',
   coreExampleJapanese:'例文です。',
   coreExampleKana:'れいぶんです。',
   coreExampleTranslations:{en:'Example sentence.','zh-TW':'例句。'},
@@ -39,5 +41,7 @@ assert.ok(gate.evaluate({...good,coreExampleReviewed:false}).blockers.includes('
 assert.ok(gate.evaluate({...good,sameKanaDecision:'UNREVIEWED'}).blockers.includes('SAME_KANA_REVIEW_REQUIRED') === (first.sameKanaMasterIds.length>0));
 assert.ok(gate.evaluate({...good,curriculumDecision:'DEFER'}).blockers.includes('CURRICULUM_ACCEPTANCE_REQUIRED'));
 assert.ok(gate.evaluate({...good,confidence:'Low'}).blockers.includes('QUALITY_REVIEW_REQUIRED'));
+assert.ok(gate.evaluate({...good,reviewerId:''}).blockers.includes('REVIEW_PROVENANCE_REQUIRED'));
+assert.ok(gate.evaluate({...good,exampleReviewEvidence:''}).blockers.includes('REVIEW_PROVENANCE_REQUIRED'));
 assert.strictEqual(queue.records[0].eligibleForPromotion,false,'Review queue must not mutate');
 console.log('PASS: v1.70 lexical-quality gate rejects unreviewed and mismatched candidates, requires bilingual/example evidence and preserves queue immutability');
