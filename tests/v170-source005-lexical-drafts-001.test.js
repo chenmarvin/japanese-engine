@@ -1,0 +1,35 @@
+'use strict';
+const assert=require('assert');
+const drafts=require('../web/data/v170-source005-lexical-drafts-001.js');
+const queue=require('../web/data/v170-source005-review-queue.js');
+const workflow=require('../web/data/v170-lexical-review-workflow.js');
+const master=require('../web/data/master-vocabulary.js');
+assert.strictEqual(drafts.records.length,2);
+assert.strictEqual(drafts.reviewedCount,0);
+assert.strictEqual(drafts.promotedCount,0);
+assert.deepStrictEqual(drafts.records.map(r=>r.selectionId),['N4S005B004R010','N4S005B004R013']);
+for(const r of drafts.records){
+  const source=queue.records.find(x=>x.selectionId===r.selectionId);
+  assert.ok(source,'Missing original Source005 selection');
+  assert.strictEqual(r.sourceEntryId,source.sourceEntryId);
+  assert.strictEqual(r.japanese,source.japanese);
+  assert.strictEqual(r.kana,source.kana);
+  assert.strictEqual(r.status,'Draft');
+  assert.strictEqual(r.eligibleForPromotion,false);
+  assert.strictEqual(r.bilingualReviewed,false);
+  assert.strictEqual(r.coreExampleReviewed,false);
+  assert.strictEqual(r.romajiValidated,false);
+  assert.ok(r.meanings.en && r.meanings['zh-TW']);
+  assert.ok(r.coreExampleJapanese.includes(r.japanese),'Example must visibly contain the target headword');
+  assert.ok(r.coreExampleTranslations.en && r.coreExampleTranslations['zh-TW']);
+  assert.ok(Object.isFrozen(r));
+}
+const assessment=workflow.assess(drafts.records);
+assert.strictEqual(assessment.total,2);
+assert.strictEqual(assessment.eligibleCount,0);
+assert.strictEqual(assessment.blockedCount,2);
+assert.strictEqual(assessment.blockerCounts.QUALITY_REVIEW_REQUIRED,2);
+assert.strictEqual(assessment.blockerCounts.BILINGUAL_REVIEW_REQUIRED,2);
+assert.strictEqual(assessment.blockerCounts.CORE_EXAMPLE_REVIEW_REQUIRED,2);
+assert.strictEqual(master.entries.length,1500);
+console.log('PASS: v1.70 first two bilingual lexical/example drafts are source-traceable and explicitly blocked from promotion');
