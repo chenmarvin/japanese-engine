@@ -12,6 +12,7 @@ assert.deepStrictEqual([pending.total,pending.eligibleCount,pending.blockedCount
 assert.strictEqual(pending.blockerCounts.CURRICULUM_ACCEPTANCE_REQUIRED,2);
 assert.strictEqual(pending.blockerCounts.BILINGUAL_REVIEW_REQUIRED,2);
 const duplicate=workflow.assess([first,first]);
+assert.ok(duplicate.results[0].blockers.includes('DUPLICATE_SELECTION_REVIEW'));
 assert.ok(duplicate.results[1].blockers.includes('DUPLICATE_SELECTION_REVIEW'));
 assert.ok(duplicate.results[1].blockers.includes('DUPLICATE_REVIEW_SURFACE'));
 assert.strictEqual(duplicate.eligibleCount,0);
