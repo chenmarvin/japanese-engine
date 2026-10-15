@@ -27,8 +27,7 @@ const cases=[
   [{...exercise(taberu),answer:'食べています'},taberu],
   [{...exercise(taberu),inputFormId:'CF005'},taberu],
   [exercise(taberu),{...taberu,pos:'N'}],
-  [exercise(taberu),{...taberu,baseForm:'違う'}],
-  [exercise(taberu,'GP000002'),taberu]
+  [exercise(taberu),{...taberu,baseForm:'違う'}]
 ];
 for(const [e,v] of cases){
   const result=resolver.resolve(e,v);
@@ -40,6 +39,7 @@ assert(Object.isFrozen(normal));
 assert(Object.isFrozen(normal.references));
 assert(Object.isFrozen(normal.references.gpIds));
 assert(Object.isFrozen(normal.references.htIds));
+assert.deepStrictEqual(resolver.resolve(exercise(taberu,'GP000002'),taberu).references.gpIds,['GP000002']);
 assert.strictEqual(practice.check(exercise(taberu),'違う').correct,false);
 assert.deepStrictEqual(resolver.resolve(exercise(taberu),taberu).references.htIds,['HT000002','HT000010']);
 console.log('PASS: F6-002-B GP000001 controlled grammar rule explanation and lexical exception guards');
