@@ -1,0 +1,48 @@
+'use strict';
+
+// Pure lexical-quality gate for the v1.70 review queue.
+// A selected source record is never accepted merely by appearing here.
+const queue = require('./v170-source005-review-queue.js');
+const allowedPos = new Set(['N','V1','V2','V3','A-i','A-na','ADV','CONJ','EXP']);
+const byId = new Map(queue.records.map(r => [r.selectionId,r]));
+const valid = s => typeof s === 'string' && s.trim().length > 0;
+const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
+const normalize = s => s.normalize('NFKC').trim();
+
+function evaluate(record) {
+  const blockers = [];
+  if(!record || !valid(record.selectionId) || !byId.has(record.selectionId)) {
+    return Object.freeze({eligible:false,blockers:Object.freeze(['UNKNOWN_SELECTION'])});
+  }
+  const source = byId.get(record.selectionId);
+  if(record.sourceEntryId !== source.sourceEntryId ||
+     record.japanese !== source.japanese ||
+     record.kana !== source.kana ||
+     record.controlledPos !== source.controlledPos) {
+    blockers.push('SOURCE_IDENTITY_MISMATCH');
+  }
+  if(source.exactMasterCollision) blockers.push('EXACT_MASTER_COLLISION');
+  if(source.sameKanaMasterIds.length && record.sameKanaDecision !== 'DISTINCT_LEXEME_REVIEWED') {
+    blockers.push('SAME_KANA_REVIEW_REQUIRED');
+  }
+  if(!allowedPos.has(source.controlledPos)) blockers.push('UNSUPPORTED_CONTROLLED_POS');
+  if(record.curriculumDecision !== 'ACCEPT') blockers.push('CURRICULUM_ACCEPTANCE_REQUIRED');
+  if(record.canonicalHeadword !== source.japanese) blockers.push('CANONICAL_HEADWORD_REVIEW_REQUIRED');
+  if(record.orthographicDecision !== 'REVIEWED_CANONICAL') blockers.push('ORTHOGRAPHIC_REVIEW_REQUIRED');
+  if(record.registerDecision !== 'REVIEWED_APPROPRIATE') blockers.push('REGISTER_REVIEW_REQUIRED');
+  if(record.status !== 'Reviewed' || record.confidence !== 'High') blockers.push('QUALITY_REVIEW_REQUIRED');
+  if(!valid(record.romaji) || record.romajiValidated !== true) blockers.push('ROMAJI_VALIDATION_REQUIRED');
+  if(!valid(record.baseForm)) blockers.push('BASE_FORM_REQUIRED');
+  if(!record.meanings || !valid(record.meanings.en) || !valid(record.meanings['zh-TW']) ||
+     record.bilingualReviewed !== true) blockers.push('BILINGUAL_REVIEW_REQUIRED');
+  if(!valid(record.reviewNote) || !valid(record.reviewerEvidence)) blockers.push('REVIEW_EVIDENCE_REQUIRED');
+  if(!valid(record.coreExampleJapanese) || !valid(record.coreExampleKana) ||
+     !record.coreExampleTranslations ||
+     !valid(record.coreExampleTranslations.en) ||
+     !valid(record.coreExampleTranslations['zh-TW']) ||
+     record.coreExampleReviewed !== true) blockers.push('CORE_EXAMPLE_REVIEW_REQUIRED');
+  // Review decisions cannot be made on the immutable queue record itself.
+  // The proposed record is independent, preserving an auditable boundary.
+  return Object.freeze({eligible:blockers.length===0,blockers:Object.freeze(blockers)});
+}
+module.exports = Object.freeze({queueId:queue.queueId,evaluate});
