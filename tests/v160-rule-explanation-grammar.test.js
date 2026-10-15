@@ -15,7 +15,7 @@ assert.deepStrictEqual(normal.references.spIds,[]);
 assert.deepStrictEqual(normal.references.epIds,[]);
 assert.deepStrictEqual(normal.references.htIds,['HT000002','HT000010']);
 assert(normal.explanation.zhTW.includes('ください'));
-assert(normal.explanation.en.includes('please'));
+assert(normal.explanation.en.includes('polite request'));
 const exception=resolver.resolve(exercise(iku),iku);
 assert.strictEqual(exception.status,'applicable');
 assert.deepStrictEqual(exception.references.htIds,['HT000002','HT000010','HT000006']);
