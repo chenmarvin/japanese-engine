@@ -44,6 +44,12 @@ assert.ok(gate.evaluate({...good,confidence:'Low'}).blockers.includes('QUALITY_R
 assert.ok(!gate.evaluate(good).blockers.includes('REVIEW_PROVENANCE_REQUIRED'));
 assert.ok(gate.evaluate({...good,reviewerId:''}).blockers.includes('REVIEW_PROVENANCE_REQUIRED'));
 assert.ok(gate.evaluate({...good,reviewDate:'not-a-date'}).blockers.includes('REVIEW_PROVENANCE_REQUIRED'));
+for(const reviewDate of ['2026-02-29','2026-04-31','2026-00-01','2026-13-01','2026-01-00','0000-01-01']) {
+  assert.ok(gate.evaluate({...good,reviewDate}).blockers.includes('REVIEW_PROVENANCE_REQUIRED'),reviewDate);
+}
+assert.ok(!gate.evaluate({...good,reviewDate:'2024-02-29'}).blockers.includes('REVIEW_PROVENANCE_REQUIRED'));
+assert.ok(!gate.evaluate({...good,reviewDate:'2000-02-29'}).blockers.includes('REVIEW_PROVENANCE_REQUIRED'));
+assert.ok(gate.evaluate({...good,reviewDate:'1900-02-29'}).blockers.includes('REVIEW_PROVENANCE_REQUIRED'));
 assert.ok(gate.evaluate({...good,exampleReviewEvidence:''}).blockers.includes('REVIEW_PROVENANCE_REQUIRED'));
 assert.strictEqual(queue.records[0].eligibleForPromotion,false,'Review queue must not mutate');
 console.log('PASS: v1.70 lexical-quality gate rejects unreviewed and mismatched candidates, requires bilingual/example evidence and preserves queue immutability');
