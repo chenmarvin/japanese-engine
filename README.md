@@ -64,8 +64,8 @@ Application implementation follows this baseline.
 - Latest published release: **v1.50.0**.
 - Release source: PR #54, merged into `main`.
 - Historical post-release documentation branch: `docs/v1.50-post-release`.
-- Current `main` development baseline: **v1.60.0** (`package.json` and browser identity), merge commit `441e462` (PR #58).
-- v1.60 status: **not tagged or released**. R6-001 (PR #56), R6-002 (PR #57), and R6-003 (PR #58) are merged; R6-004 documentation alignment is in progress; R6-005 release acceptance remains pending.
+- Current `main` development baseline: **v1.60.0** (`package.json` and browser identity), `main` merge commit `37abb292` (PR #59); version identity originally aligned in PR #58 (`441e462`).
+- v1.60 status: **not tagged or released**. R6-001 (PR #56), R6-002 (PR #57), R6-003 (PR #58), and R6-004 (PR #59) are merged; R6-005 release acceptance remains pending.
 - v1.60 functional scope F6-001–F6-005 is approved for planning only; implementation is not authorized.
 - Master Vocabulary: **1,500 controlled entries**, V000001–V001500.
 - The integration adds sentence learning evidence, contextual Help,

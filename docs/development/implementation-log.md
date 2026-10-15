@@ -152,3 +152,11 @@ Reviewed S000432 `バスは駅に止まります。` and S000478 `ホテルに�
 - **R6-004:** Documentation-only alignment planned for README, project memory, roadmap, this implementation log and v1.60 requirements matrix. Completion of this documentation commit does not itself establish R6-004 acceptance, main integration, R6-005 completion or v1.60 release authorization.
 
 Evidence: [PR #56](https://github.com/chenmarvin/japanese-engine/pull/56), [PR #57](https://github.com/chenmarvin/japanese-engine/pull/57), [PR #58](https://github.com/chenmarvin/japanese-engine/pull/58), [merge commit 441e462](https://github.com/chenmarvin/japanese-engine/commit/441e462819ac774332d8e195752f14ffdada9303).
+
+## v1.60 R6-004 post-merge integration verification (2026-10-15)
+
+- **Step 87:** PR #59 merged into `main` using a merge commit `37abb2920ecd069d10492de94838a9d62bccaad3`, containing only the five authorized documentation files.
+- **Step 88:** `main` HEAD and merge commit matched. AC-004-01 through AC-004-03 passed post-merge document inspection. PR #59 CI workflow run [38577597347](https://github.com/chenmarvin/japanese-engine/actions/runs/38577597347), `Full regression (Node 22)`, succeeded. The available pull-request-triggered workflow query returned no post-merge run for `37abb292`; post-merge CI is not claimed as passed.
+- **Step 90:** Read-only status audit identified stale pre-merge R6-004 descriptions. This follow-up changes documentation status only; R6-005 remains pending, F6-001–F6-005 remain planning-only, and v1.60 remains unpublished.
+
+Evidence: [PR #59](https://github.com/chenmarvin/japanese-engine/pull/59), [merge commit 37abb292](https://github.com/chenmarvin/japanese-engine/commit/37abb2920ecd069d10492de94838a9d62bccaad3).
