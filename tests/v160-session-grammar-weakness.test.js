@@ -6,7 +6,7 @@ const ids=Array.from({length:6},(_,i)=>'GP'+String(i+1).padStart(6,'0'));
 const vocab=Array.from({length:12},(_,i)=>({id:'V'+(i+1),japanese:'食べる',kana:'たべる',pos:'V2'}));
 const plan={mode:'mastery',vocabularyIds:vocab.map(v=>v.id)};
 const base=vocab.flatMap(v=>[{type:'vocabulary-recall',vocabularyId:v.id,correct:true},{type:'morphology-recall',vocabularyId:v.id,correct:true}]);
-function grammar(id,correct){return {type:'grammar-recall',vocabularyId:'V1',grammarPatternId:id,correct};}
+function grammar(id,correct){return {type:'grammar-recall',vocabularyId:'V_HISTORY',grammarPatternId:id,correct};}
 function pick(attempts){const session=planned.create(vocab,plan,{attempts:[...base,...attempts]});assert.strictEqual(session.items.length,12);assert(session.items.every(x=>x.mode==='grammar'));return session;}
 const empty=pick([]);
 assert.deepStrictEqual(empty.items.map(x=>x.grammarPatternId),[...ids,...ids]);
@@ -28,7 +28,7 @@ assert.deepStrictEqual(selected.items.slice(6).map(x=>x.grammarPatternId),select
 assert.deepStrictEqual(pick(history).items.map(x=>x.grammarPatternId),selected.items.map(x=>x.grammarPatternId));
 const ignored=pick([...history,grammar('GP000007',false),{...grammar(ids[0],false),type:'vocabulary-recall'},grammar(null,false)]);
 assert.deepStrictEqual(ignored.items.map(x=>x.grammarPatternId),selected.items.map(x=>x.grammarPatternId));
-const recorded=progressEngine.record(progressEngine.empty(),{type:'grammar-recall',vocabularyId:'V1',grammarPatternId:ids[0]},{correct:false});
+const recorded=progressEngine.record(progressEngine.empty(),{type:'grammar-recall',vocabularyId:'V_HISTORY',grammarPatternId:ids[0]},{correct:false});
 assert.strictEqual(recorded.attempts[0].correct,false);
 assert.strictEqual(pick([...base.filter(()=>false),...recorded.attempts]).items[0].grammarPatternId,ids[1]);
 const saved=JSON.parse(JSON.stringify(selected));
