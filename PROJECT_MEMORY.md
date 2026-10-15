@@ -8,7 +8,7 @@
 **Latest published release:** `v1.50.0` (historical tag and release preserved)  
 **Last synchronized:** 2026-10-15
 
-> Git commits/tags and verified tests are stronger evidence than stale prose. Read recent `docs/development/implementation-log.md` as well.
+> **Current v1.70 development handoff (2026-10-16):** Published baseline is v1.60.0 at `main` commit `4bcb5ca0c6d1ff5655ede4b46239f872600aeecb`. Active draft PR #79 uses `feature/v1.70-integrated-learning`. The Source005 96-record reserve review queue, batch lexical-quality workflow, and two bilingual draft records are implemented; **no v1.70 vocabulary or Core Example promotions have occurred**. The frozen first-1500 prefix is protected while future append-only expansion is permitted. Review provenance now validates actual calendar dates. Confirm latest CI on the branch before promotion, merge or release. The older v1.60 status prose below is historical and may be stale.\n\n> Git commits/tags and verified tests are stronger evidence than stale prose. Read recent `docs/development/implementation-log.md` as well.
 
 ## Current v1.60 status (2026-10-15)
 
