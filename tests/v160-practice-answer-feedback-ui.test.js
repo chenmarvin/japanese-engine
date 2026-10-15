@@ -20,7 +20,7 @@ assert(positions[0]<positions[1]&&positions[1]<positions[2]);
 for(const [key,value] of [['practiceExpectedAnswer',"'正確答案'"],['practiceExpectedAnswer',"'Expected answer'"],['practiceExpectedAnswer',"'正確答案 / Expected answer'"]])assert(app.includes(key+':'+value),'Missing locale '+value);
 const start=app.indexOf('function renderPractice()');const end=app.indexOf('function renderProgress(',start);assert(start>=0&&end>start);const section=app.slice(start,end);
 const check=section.indexOf('JapanesePracticeEngine.check(q,');const record=section.indexOf('JapaneseProgressEngine.record(progressState,q,');const feedback=section.indexOf('JapaneseAnswerFeedback.fromCheck(r)');const reveal=section.indexOf('renderPracticeLearningEvidence(learningEvidence)');assert(check>=0&&record>check&&feedback>record&&reveal>feedback);
-assert(section.includes("label('practiceExpectedAnswer')+': '+answerFeedback.expected"));assert(section.includes('answerFeedback.expected===null'));
+assert(section.includes("label('practiceIncorrect')+' — '+label('practiceExpectedAnswer')+': '+answerFeedback.expected"));assert(section.includes("answerFeedback.correct?label('practiceCorrect')"));
 assert.strictEqual(section.split('JapanesePracticeEngine.check(q,').length-1,1);
 const practice=require('../web/practice-engine.js');const format=require('../web/answer-feedback.js');const q={answer:'食べる',acceptedAnswers:['食べる','たべる']};assert.strictEqual(format.fromCheck(practice.check(q,'飲む')).expected,'食べる');assert.strictEqual(format.fromCheck(practice.check(q,'たべる')).expected,null);
 console.log('PASS: F6-001-B Practice UI feedback integration and script order');
