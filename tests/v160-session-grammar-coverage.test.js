@@ -1,0 +1,45 @@
+'use strict';
+const assert=require('assert');
+const planned=require('../web/planned-session.js');
+const progressEngine=require('../web/progress-engine.js');
+const ids=Array.from({length:6},(_,i)=>'GP'+String(i+1).padStart(6,'0'));
+const vocab=Array.from({length:10},(_,i)=>({id:'V'+(i+1),japanese:'食べる',kana:'たべる',pos:'V2'}));
+const plan={mode:'mastery',vocabularyIds:vocab.map(v=>v.id)};
+const grammarItems=session=>session.items.filter(item=>item.mode==='grammar');
+const allGrammarProgress={attempts:vocab.flatMap(v=>[
+ {vocabularyId:v.id,type:'vocabulary-recall',correct:true},
+ {vocabularyId:v.id,type:'morphology-recall',correct:true}
+])};
+const baseline=planned.create(vocab,plan,allGrammarProgress);
+assert(grammarItems(baseline).length===10);
+assert.deepStrictEqual(grammarItems(baseline).map(x=>x.grammarPatternId),[...ids,...ids.slice(0,4)]);
+function attempt(id,correct=true,type='grammar-recall'){return {type,vocabularyId:'V1',grammarPatternId:id,correct};}
+const historical=[...allGrammarProgress.attempts,
+ ...Array.from({length:3},()=>attempt(ids[0])),
+ ...Array.from({length:3},()=>attempt(ids[1])),
+ attempt(ids[2]),attempt(ids[4]),attempt(ids[4]),attempt(ids[5]),
+ attempt('GP000007'),attempt(null),attempt(ids[3],true,'vocabulary-recall')
+];
+const input={attempts:historical};
+const selected=planned.create(vocab,plan,input);
+assert.deepStrictEqual(grammarItems(selected).map(x=>x.grammarPatternId),[
+ 'GP000004','GP000003','GP000004','GP000006','GP000003','GP000004',
+ 'GP000005','GP000006','GP000001','GP000002'
+]);
+assert.deepStrictEqual(grammarItems(planned.create(vocab,plan,input)).map(x=>x.grammarPatternId),grammarItems(selected).map(x=>x.grammarPatternId));
+assert.strictEqual(historical.length,input.attempts.length);
+assert.strictEqual(historical.filter(x=>x.grammarPatternId==='GP000007').length,1);
+const firstOnly={attempts:[...allGrammarProgress.attempts,attempt(ids[0],false)]};
+assert.strictEqual(grammarItems(planned.create(vocab,plan,firstOnly))[0].grammarPatternId,'GP000002');
+const state=progressEngine.record(progressEngine.empty(),{type:'grammar-recall',vocabularyId:'V1',grammarPatternId:'GP000001'},{correct:false});
+assert.strictEqual(state.attempts[0].grammarPatternId,'GP000001');
+assert.strictEqual(grammarItems(planned.create(vocab,plan,{attempts:[...allGrammarProgress.attempts,...state.attempts]}))[0].grammarPatternId,'GP000002');
+const saved=JSON.parse(JSON.stringify(selected));
+assert.deepStrictEqual(grammarItems(planned.restore(vocab,saved)).map(x=>x.grammarPatternId),grammarItems(selected).map(x=>x.grammarPatternId));
+const recorded=planned.record(selected,selected.items[0],{correct:true});
+assert.deepStrictEqual(grammarItems(planned.restore(vocab,JSON.parse(JSON.stringify(recorded)))).map(x=>x.grammarPatternId),grammarItems(selected).map(x=>x.grammarPatternId));
+const legacy=JSON.parse(JSON.stringify(selected));
+for(const item of legacy.items)delete item.grammarPatternId;
+assert(grammarItems(planned.restore(vocab,legacy)).every(x=>x.grammarPatternId==='GP000001'));
+assert(selected.items.every(x=>x.mode==='grammar'||x.grammarPatternId===null));
+console.log('PASS: F6-003-C cross-session six-pattern coverage prioritizes least practiced controlled GP, deterministic ties, incremental counts, invalid-history guards and immutable restore');
