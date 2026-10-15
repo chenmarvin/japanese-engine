@@ -16,6 +16,9 @@ const session=app.slice(start,end);
 const explanation="JapanesePracticeRuleExplanationUI.render(document.querySelector('#sessionRuleExplanation'),q,vocab.find(v=>v.id===q.vocabularyId),locale,document)";
 assert(session.includes('<div id="sessionLearningEvidence" hidden></div><div id="sessionRuleExplanation" hidden></div>'));
 assert.strictEqual(session.split(explanation).length,2,'Session explanation must be wired exactly once');
+const checkStart=session.indexOf("document.querySelector('#sessionCheck').onclick=()=>{");
+assert(checkStart>=0,'Session Check callback missing');
+const checkFlow=session.slice(checkStart);
 const anchors=[
  'JapanesePracticeEngine.check(q,',
  'JapaneseProgressEngine.record(progressState,q,',
@@ -29,7 +32,7 @@ const anchors=[
 ];
 let last=-1;
 for(const anchor of anchors){
- const index=session.indexOf(anchor,last+1);
+ const index=checkFlow.indexOf(anchor,last+1);
  assert(index>last,'Missing or out-of-order Session anchor: '+anchor);
  last=index;
 }
