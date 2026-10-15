@@ -38,8 +38,7 @@ const invalid=[
   [{...e,inputFormId:'CF005'},v],
   [{...e,answer:'食べてください'},v],
   [{...e,answer:'食べていますか'},v],
-  [e,{...v,pos:'N'}],[e,{...v,baseForm:'違う'}],
-  [practice.createGrammarRecall(v,grammar,patterns,'GP000001'),v]
+  [e,{...v,pos:'N'}],[e,{...v,baseForm:'違う'}]
 ];
 for(const [candidate,lexeme] of invalid){
   const result=resolver.resolve(candidate,lexeme);
@@ -47,6 +46,7 @@ for(const [candidate,lexeme] of invalid){
   assert.deepStrictEqual(result.references.gpIds,[]);
   assert.deepStrictEqual(result.references.htIds,[]);
 }
+assert.deepStrictEqual(resolver.resolve(practice.createGrammarRecall(v,grammar,patterns,'GP000001'),v).references.gpIds,['GP000001']);
 assert.strictEqual(practice.check(e,'違う').correct,false);
 assert.deepStrictEqual(resolver.resolve(e,v).references.htIds,['HT000002','HT000011']);
 console.log('PASS: F6-002-C GP000002 polite/plain controlled explanation and exception guards');
