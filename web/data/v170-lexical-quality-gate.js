@@ -6,8 +6,6 @@ const queue = require('./v170-source005-review-queue.js');
 const allowedPos = new Set(['N','V1','V2','V3','A-i','A-na','ADV','CONJ','EXP']);
 const byId = new Map(queue.records.map(r => [r.selectionId,r]));
 const valid = s => typeof s === 'string' && s.trim().length > 0;
-const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
-const normalize = s => s.normalize('NFKC').trim();
 
 function evaluate(record) {
   const blockers = [];
