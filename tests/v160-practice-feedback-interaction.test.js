@@ -26,7 +26,7 @@ for(const locale of ['zh-TW','en','bi']){
   for(const correct of [true,false]){
    const nodes=new Map();
    const get=selector=>{if(!nodes.has(selector))nodes.set(selector,{textContent:'',value:'',hidden:true,innerHTML:'',onclick:null});return nodes.get(selector)};
-   let checks=0,records=0,saves=0,progressRenders=0,evidenceRenders=0,traceLinks=0;
+   let checks=0,records=0,saves=0,progressRenders=0,evidenceRenders=0,traceLinks=0,ruleRenders=0;
    const bundle={exercise:sample.exercise,evidence:{sentencePatternIds:[]}};
    const state={attempts:[]};
    const context={
@@ -34,6 +34,7 @@ for(const locale of ['zh-TW','en','bi']){
     label:key=>labels[locale][key]||key,
     JapanesePracticeEngine:{check(q,response){checks++;return practice.check(q,response)}},
     JapaneseAnswerFeedback:feedback,
+    JapanesePracticeRuleExplanationUI:{render(root,q,v,currentLocale,doc){ruleRenders++;assert.strictEqual(root,get('#practiceRuleExplanation'));assert.strictEqual(q,sample.exercise);assert.strictEqual(v,sample.exercise);assert.strictEqual(currentLocale,locale);assert.strictEqual(doc,context.document);return false}},
     JapaneseProgressEngine:{record(previous,q,result){records++;assert.strictEqual(q,sample.exercise);assert.strictEqual(result.correct,correct);assert(Number.isInteger(result.day));return {attempts:[...previous.attempts,result]}}},
     JapaneseLearningProgressEvidence:{link(previous,actual){traceLinks++;assert.strictEqual(actual,bundle);return {attemptSequence:previous.attempts.length}}},
     progressState:state,saveProgress:()=>{saves++},renderProgress:()=>{progressRenders++},
@@ -50,7 +51,7 @@ for(const locale of ['zh-TW','en','bi']){
    const expected=correct?labels[locale].practiceCorrect:labels[locale].practiceIncorrect+' — '+labels[locale].practiceExpectedAnswer+': '+sample.exercise.answer;
    assert.strictEqual(get('#practiceFeedback').textContent,expected,locale+'/'+sample.mode+'/'+correct);
    assert.strictEqual(checks,1);assert.strictEqual(records,1);assert.strictEqual(saves,1);
-   assert.strictEqual(progressRenders,1);assert.strictEqual(traceLinks,1);assert.strictEqual(evidenceRenders,1);
+   assert.strictEqual(progressRenders,1);assert.strictEqual(traceLinks,1);assert.strictEqual(evidenceRenders,1);assert.strictEqual(ruleRenders,1);
    assert.strictEqual(context.progressState.attempts.length,1);
    assert.strictEqual(get('#practiceLearningEvidence').hidden,false);
   }
