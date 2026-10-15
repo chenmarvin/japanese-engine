@@ -13,6 +13,31 @@
     return Object.freeze({status:'unavailable',references:Object.freeze({cfIds:EMPTY,gpIds:EMPTY,spIds:EMPTY,epIds:EMPTY,htIds:EMPTY}),explanation:Object.freeze({zhTW:'',en:''})});
   }
   function resolveGrammar(exercise,vocabulary){
+    if(exercise.grammarPatternId==='GP000002'){
+      if(!vocabulary||!vocabulary.id||exercise.vocabularyId!==vocabulary.id||
+         !['V1','V2','V3'].includes(vocabulary.pos)||
+         typeof vocabulary.japanese!=='string'||vocabulary.japanese!==vocabulary.baseForm||
+         exercise.inputFormId!=='CF009'||typeof exercise.answer!=='string')return unavailable();
+      let generated;
+      try{
+        generated=[grammar.apply(vocabulary,'GP000002',{polite:true}),grammar.apply(vocabulary,'GP000002',{polite:false})];
+      }catch(_){return unavailable();}
+      if(!generated.some((item,i)=>item&&item.grammarPatternId==='GP000002'&&
+         item.sourceVocabularyId===vocabulary.id&&item.inputFormId==='CF009'&&
+         item.applicability==='applicable'&&item.variant===(i===0?'polite':'plain')&&
+         item.surface===exercise.answer))return unavailable();
+      const ids=['HT000002','HT000011'];
+      if(vocabulary.japanese==='行く')ids.push('HT000006');
+      const topics=ids.map(id=>help.getTopic(id));
+      if(topics.some((topic,i)=>!topic||topic.id!==ids[i]||
+         !Array.isArray(topic.cfRefs)||!topic.cfRefs.includes('CF009')||
+         !Array.isArray(topic.gpRefs)||!topic.gpRefs.includes('GP000002')))return unavailable();
+      return Object.freeze({
+        status:'applicable',
+        references:Object.freeze({cfIds:Object.freeze(['CF009']),gpIds:Object.freeze(['GP000002']),spIds:EMPTY,epIds:EMPTY,htIds:Object.freeze(ids)}),
+        explanation:Object.freeze({zhTW:topics.map(x=>x.summaryZhTW).join(' '),en:topics.map(x=>x.summaryEn).join(' ')})
+      });
+    }
     if(!vocabulary||!vocabulary.id||exercise.vocabularyId!==vocabulary.id||
        !['V1','V2','V3'].includes(vocabulary.pos)||
        typeof vocabulary.japanese!=='string'||vocabulary.japanese!==vocabulary.baseForm||
