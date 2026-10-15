@@ -8,17 +8,25 @@ const queueById = new Map(queue.records.map(r => [r.selectionId,r]));
 
 function assess(proposals) {
   if(!Array.isArray(proposals)) throw new TypeError('Review proposals must be an array');
-  const seenIds = new Set(), seenSurfaces = new Set();
+  const idCounts = new Map();
+  const surfaceCounts = new Map();
+  for(const proposal of proposals) {
+    const id = proposal && proposal.selectionId;
+    if(typeof id !== 'string' || !id) continue;
+    idCounts.set(id,(idCounts.get(id)||0)+1);
+    const source=queueById.get(id);
+    if(source) {
+      const surface=key(source);
+      surfaceCounts.set(surface,(surfaceCounts.get(surface)||0)+1);
+    }
+  }
   const results = proposals.map((proposal,index) => {
     const id = proposal && proposal.selectionId;
     const source = queueById.get(id);
     const blockers = [...gate.evaluate(proposal).blockers];
-    if(id && seenIds.has(id)) blockers.push('DUPLICATE_SELECTION_REVIEW');
-    if(id) seenIds.add(id);
+    if(idCounts.get(id)>1) blockers.push('DUPLICATE_SELECTION_REVIEW');
     if(source) {
-      const surface = key(source);
-      if(seenSurfaces.has(surface)) blockers.push('DUPLICATE_REVIEW_SURFACE');
-      seenSurfaces.add(surface);
+      if(surfaceCounts.get(key(source))>1) blockers.push('DUPLICATE_REVIEW_SURFACE');
       if(proposal.sourceBatch !== source.sourceBatch) blockers.push('SOURCE_BATCH_MISMATCH');
     }
     return Object.freeze({
