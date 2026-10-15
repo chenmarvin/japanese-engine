@@ -64,9 +64,9 @@ Application implementation follows this baseline.
 - Latest published release: **v1.50.0**.
 - Release source: PR #54, merged into `main`.
 - Historical post-release documentation branch: `docs/v1.50-post-release`.
-- Current `main` development baseline: **v1.60.0** (`package.json` and browser identity), `main` merge commit `37abb292` (PR #59); version identity originally aligned in PR #58 (`441e462`).
+- Current `main` development baseline: **v1.60.0** (`package.json` and browser identity), `main` merge commit `10e3d393` (PR #63); version identity originally aligned in PR #58 (`441e462`).
 - v1.60 status: **not tagged or released**. R6-001 (PR #56), R6-002 (PR #57), R6-003 (PR #58), and R6-004 (PR #59) are merged; R6-005 release acceptance remains pending.
-- v1.60 functional scope F6-001–F6-005 is approved for planning only; implementation is not authorized.
+- v1.60 functional scope F6-001–F6-005 was approved as the requirements baseline. F6-001-A/B/C were separately authorized, implemented, and merged (PR #61/#62/#63); automated acceptance passed (PR #63 CI run 38664370835), with real-browser acceptance pending. F6-002–F6-005 implementation remains unauthorized; R6-005 release acceptance remains pending.
 - Master Vocabulary: **1,500 controlled entries**, V000001–V001500.
 - The integration adds sentence learning evidence, contextual Help,
   vocabulary practice evidence, planned-session integration,
