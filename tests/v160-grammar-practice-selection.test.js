@@ -57,5 +57,5 @@ get('#practiceGrammarPattern').value='GP000007';
 assert.throws(()=>get('#practiceGrammarPattern').onchange(),/Unsupported grammar pattern selection/);
 assert.strictEqual(context.practiceGrammarPatternId,'GP000006');
 assert(source.includes("JapanesePracticeRuleExplanationUI.render(document.querySelector('#practiceRuleExplanation')"));
-assert(app.includes("JapanesePracticeEngine.createGrammarRecall(v,JapaneseGrammarEngine,JapaneseGrammarPatterns,'GP000001'"),'Planned Session must retain GP000001');
+assert(app.includes("JapanesePracticeEngine.createGrammarRecall(v,JapaneseGrammarEngine,JapaneseGrammarPatterns,item.grammarPatternId||'GP000001'"),'Planned Session must use its own stored grammar pattern with legacy GP000001 fallback');
 console.log('PASS: F6-003-A six controlled Grammar Practice choices across three locales, traceability, Check/Progress/Rule Explanation and GP000007 guard');
