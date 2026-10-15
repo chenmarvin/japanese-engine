@@ -29,7 +29,7 @@
     const topics=ids.map(id=>help.getTopic(id));
     if(topics.some((topic,i)=>!topic||topic.id!==ids[i]||
        !topic.cfRefs.includes('CF009')||
-       (id==='HT000010'&&!topic.gpRefs.includes('GP000001'))))return unavailable();
+       (ids[i]==='HT000010'&&!topic.gpRefs.includes('GP000001'))))return unavailable();
     return Object.freeze({
       status:'applicable',
       references:Object.freeze({cfIds:Object.freeze(['CF009']),gpIds:Object.freeze(['GP000001']),spIds:EMPTY,epIds:EMPTY,htIds:Object.freeze(ids)}),
