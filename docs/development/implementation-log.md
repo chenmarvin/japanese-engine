@@ -160,3 +160,14 @@ Evidence: [PR #56](https://github.com/chenmarvin/japanese-engine/pull/56), [PR #
 - **Step 90:** Read-only status audit identified stale pre-merge R6-004 descriptions. This follow-up changes documentation status only; R6-005 remains pending, F6-001–F6-005 remain planning-only, and v1.60 remains unpublished.
 
 Evidence: [PR #59](https://github.com/chenmarvin/japanese-engine/pull/59), [merge commit 37abb292](https://github.com/chenmarvin/japanese-engine/commit/37abb2920ecd069d10492de94838a9d62bccaad3).
+
+
+## v1.70 Cycle A — Integrated learning foundation (2026-10-16)
+
+- Published starting baseline: v1.60.0, main `4bcb5ca`; v1.70 development branch `feature/v1.70-integrated-learning`, draft PR #79.
+- Established `docs/requirements/v1.70-integrated-learning.md` with WP1–WP8 and acceptance criteria AC-170-01 through AC-170-21.
+- Added v1.60 corpus protection and Source005 reserve inventory/queue tests. Frozen 426 selections / 330 reviewed promotions / 96 unpromoted selections are **historical source-cohort counts**, not new acceptance decisions.
+- Read-only `web/data/v170-source005-review-queue.js` preserves source identity and exact/same-kana Master collision evidence. All 96 records remain `PENDING_LEXICAL_REVIEW`.
+- Added `web/data/v170-lexical-quality-gate.js` and test to require controlled curriculum, orthography, register, reading, bilingual, quality, and Core Example review before an individual proposed record can be marked eligible. The gate checks review evidence **presence and declared review decisions**; it does not independently prove translation accuracy, romaji accuracy, or example naturalness. No candidate is approved by this implementation.
+- GitHub Actions full regression succeeded at `dc79eca` (run 38819794093); the later quality-gate commits require independent CI confirmation.
+- No Master mutation, new V/S IDs, actual vocabulary promotion, merge, tag, or release has occurred. Existing frozen contracts and published v1.60.0 remain unchanged.
