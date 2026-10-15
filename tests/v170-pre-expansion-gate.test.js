@@ -11,14 +11,17 @@ const promotion = require('../web/data/n4-source005-promotion-330.js');
 
 const entries = master.entries;
 assert.ok(Array.isArray(entries), 'Master Vocabulary entries must be an array');
-assert.strictEqual(entries.length, 1500, 'Published v1.60 baseline must remain 1500 before v1.70 promotion');
+assert.ok(entries.length >= 1500, 'Published v1.60 prefix must remain present after v1.70 append-only promotion');
 assert.strictEqual(entries[0].id, 'V000001');
 assert.strictEqual(entries[1499].id, 'V001500');
 
 assert.strictEqual(review.entries.length, 330, 'Source005 reviewed baseline');
 assert.strictEqual(promotion.mappings.length, 330, 'Source005 promoted baseline');
 const reviewed = new Map(review.entries.map(r => [r.candidateId, r]));
-const masterById = new Map(entries.map(r => [r.id, r]));
+const baseline = entries.slice(0, 1500);
+assert.strictEqual(baseline.length, 1500);
+const masterById = new Map(baseline.map(r => [r.id, r]));
+assert.strictEqual(masterById.size, 1500, 'Frozen baseline vocabulary IDs must be unique');
 assert.strictEqual(reviewed.size, 330, 'Duplicate reviewed candidate ID');
 for (const p of promotion.mappings) {
   const r = reviewed.get(p.candidateId);
@@ -32,4 +35,4 @@ for (const p of promotion.mappings) {
   assert.strictEqual(v.japanese, p.japanese);
   assert.strictEqual(v.kana, p.kana);
 }
-console.log('PASS: v1.70 pre-expansion gate preserves 1500 Master entries and 330 Source005 reviewed promotions');
+console.log('PASS: v1.70 frozen-prefix gate preserves first 1500 Master entries and 330 Source005 reviewed promotions');
