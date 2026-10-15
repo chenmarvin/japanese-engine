@@ -42,4 +42,4 @@ const legacy=JSON.parse(JSON.stringify(selected));
 for(const item of legacy.items)delete item.grammarPatternId;
 assert(grammarItems(planned.restore(vocab,legacy)).every(x=>x.grammarPatternId==='GP000001'));
 assert(selected.items.every(x=>x.mode==='grammar'||x.grammarPatternId===null));
-console.log('PASS: F6-003-C cross-session six-pattern coverage prioritizes least practiced controlled GP, deterministic ties, incremental counts, invalid-history guards and immutable restore');
+console.log('PASS: F6-003-C cross-session six-pattern coverage uses unseen-first GP selection with F6-003-D weakness-aware ordering, deterministic ties, incremental counts, invalid-history guards and immutable restore');
