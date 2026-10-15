@@ -35,7 +35,7 @@ function evaluate(record) {
      record.bilingualReviewed !== true) blockers.push('BILINGUAL_REVIEW_REQUIRED');
   if(!valid(record.reviewNote) || !valid(record.reviewerEvidence)) blockers.push('REVIEW_EVIDENCE_REQUIRED');
   if(!valid(record.reviewerId) || !valid(record.reviewDate) ||
-     !/^\\d{4}-\\d{2}-\\d{2}$/.test(record.reviewDate || '') ||
+     !/^\d{4}-\d{2}-\d{2}$/.test(record.reviewDate || '') ||
      !valid(record.reviewSourceRef) || !valid(record.exampleReviewEvidence)) {
     blockers.push('REVIEW_PROVENANCE_REQUIRED');
   }
