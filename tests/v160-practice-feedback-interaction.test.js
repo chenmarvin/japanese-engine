@@ -5,6 +5,7 @@ const path=require('path');
 const vm=require('vm');
 const practice=require('../web/practice-engine.js');
 const feedback=require('../web/answer-feedback.js');
+const grammarPatterns=require('../web/grammar-patterns.js');
 const app=fs.readFileSync(path.join(__dirname,'../web/app.js'),'utf8');
 const start=app.indexOf('function renderPractice()');
 const end=app.indexOf('function renderProgress(',start);
@@ -31,7 +32,7 @@ for(const locale of ['zh-TW','en','bi']){
    const vocabulary={id:sample.exercise.vocabularyId,japanese:'食べる',baseForm:'食べる',pos:'V2'};
    const state={attempts:[]};
    const context={
-    document:{querySelector:get},practiceExercise:()=>bundle,
+    document:{querySelector:get},practiceExercise:()=>bundle,JapaneseGrammarPatterns:grammarPatterns,practiceGrammarPatternId:'GP000001',
     label:key=>labels[locale][key]||key,
     JapanesePracticeEngine:{check(q,response){checks++;return practice.check(q,response)}},
     JapaneseAnswerFeedback:feedback,
