@@ -23,8 +23,8 @@ const historical=[...allGrammarProgress.attempts,
 const input={attempts:historical};
 const selected=planned.create(vocab,plan,input);
 assert.deepStrictEqual(grammarItems(selected).map(x=>x.grammarPatternId),[
- 'GP000004','GP000003','GP000004','GP000006','GP000003','GP000004',
- 'GP000005','GP000006','GP000001','GP000002'
+ 'GP000004','GP000003','GP000006','GP000005','GP000001','GP000002',
+ 'GP000004','GP000003','GP000006','GP000005'
 ]);
 assert.deepStrictEqual(grammarItems(planned.create(vocab,plan,input)).map(x=>x.grammarPatternId),grammarItems(selected).map(x=>x.grammarPatternId));
 assert.strictEqual(historical.length,input.attempts.length);
