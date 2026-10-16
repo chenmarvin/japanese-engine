@@ -4,7 +4,10 @@ const plan=require('./v170-expansion-review-plan.js');
 const queue=require('./v170-source005-review-queue.js');
 const packets=require('./v170-review-packets.js');
 const drafts=require('./v170-source005-lexical-drafts-001.js');
-const draftById=new Map(drafts.records.map(r=>[r.selectionId,r]));
+const extraDrafts=require('./v170-source005-lexical-drafts-002.js');
+const allDrafts=[...drafts.records,...extraDrafts.records];
+if(new Set(allDrafts.map(r=>r.selectionId)).size!==allDrafts.length)throw new Error('Duplicate provisional draft selection');
+const draftById=new Map(allDrafts.map(r=>[r.selectionId,r]));
 const reserve=new Map(queue.records.map(r=>[r.selectionId,r]));
 const discovery=new Map(packets.prepare().records.map(r=>[r.selectionId,r]));
 function prepare(batchSize=100){
