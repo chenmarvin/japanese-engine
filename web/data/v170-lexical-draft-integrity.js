@@ -5,7 +5,8 @@ const workbook=require('./v170-expansion-review-workbook.js');
 const draftSets=[
  require('./v170-source005-lexical-drafts-001.js'),
  require('./v170-source005-lexical-drafts-002.js'),
- require('./v170-source005-lexical-drafts-003.js')
+ require('./v170-source005-lexical-drafts-003.js'),
+ require('./v170-source005-lexical-drafts-005.js')
 ];
 function audit(){
  const source=new Map(inventory.plan().records.map(r=>[r.selectionId,r]));
