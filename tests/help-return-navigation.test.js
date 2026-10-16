@@ -394,4 +394,16 @@ assert.strictEqual(element('practiceView').hidden,false);
 assert.strictEqual(element('detailView').hidden,true);
 assert.strictEqual(scrollY,640);
 console.log('PASS: contextual Help returns to originating Practice view');
+// Direct Help tab navigation after Practice must not retain a stale return target.
+element('practiceView').hidden=true;
+element('helpView').hidden=true;
+click({view:'help'},'.tabs button[data-view]');
+assert.strictEqual(element('helpView').hidden,false);
+assert.strictEqual(element('helpBack').hidden,true);
+click({view:'practice'},'.tabs button[data-view]');
+assert.strictEqual(element('helpView').hidden,true);
+click({view:'help'},'.tabs button[data-view]');
+assert.strictEqual(element('helpBack').hidden,true);
+console.log('PASS: direct Help navigation does not reuse a prior Practice return target');
+
 
