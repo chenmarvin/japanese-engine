@@ -149,6 +149,11 @@ for(const sequence of [1,3,0,'2']){
  const tampered={attempts:[secondState.attempts[0],{...secondState.attempts[1],sequence}]};
  assert.throws(()=>adapter.link(tampered,bundle),/progress attempt mismatch/);
 }
+for(const firstSequence of [0,2,'1',null]){
+ const corrupted={attempts:[{...secondState.attempts[0],sequence:firstSequence},secondState.attempts[1]]};
+ assert.throws(()=>adapter.link(corrupted,bundle),/progress attempt sequence history mismatch/);
+}
+assert.strictEqual(adapter.link(secondState,bundle).attemptSequence,2);
 const differentExercise={...bundle.exercise,vocabularyId:'V001233'};
 const differentState=progress.record(state,differentExercise,{correct:true,day:101});
 assert.throws(()=>adapter.link(differentState,bundle),/progress attempt mismatch/);
