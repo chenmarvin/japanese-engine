@@ -16,6 +16,26 @@
      !diagnosis || typeof diagnosis.diagnose!=='function'){
     throw new Error('Progress Evidence and Learning Diagnosis required');
   }
+  function describe(result,locale){
+    if(!result || !['correct','incorrect'].includes(result.outcome) ||
+       !['available','none'].includes(result.referenceAvailability) ||
+       result.causalInferenceMade!==false || result.errorCause!=='unclassified' ||
+       result.explanationStatus!=='not-determined'){
+      throw new Error('validated non-causal diagnostic result required');
+    }
+    const en=locale==='en';
+    const heading=en?'Diagnostic feedback':'診斷回饋';
+    const outcome=result.outcome==='incorrect'
+      ?(en?'Cause not determined from this attempt; learning references are shown below.'
+          :'單次作答尚無法判定錯誤原因；下方提供相關學習參考。')
+      :(en?'Correct response recorded; learning references are shown below.'
+          :'已記錄正確作答；下方提供相關學習參考。');
+    const reference=result.referenceAvailability==='none'
+      ?(en?'No controlled learning reference identified.':'目前沒有對應的受控學習參考資料。')
+      :(en?'References provide study context, not a confirmed error cause.'
+          :'學習參考僅提供複習脈絡，不代表已確認錯誤原因。');
+    return heading+' · '+outcome+' '+reference;
+  }
   function evaluate(state,bundle){
     const linked=progressEvidence.link(state,bundle);
     const result=diagnosis.diagnose(linked);
@@ -41,5 +61,5 @@
       referenceIds:references
     });
   }
-  return Object.freeze({evaluate});
+  return Object.freeze({evaluate,describe});
 });
