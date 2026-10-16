@@ -27,6 +27,9 @@ function evaluate(record) {
      record.controlledPos !== source.controlledPos) {
     blockers.push('SOURCE_IDENTITY_MISMATCH');
   }
+  if(record.reviewSourceRef !== 'Source005:' + source.sourceEntryId) {
+    blockers.push('REVIEW_SOURCE_REFERENCE_MISMATCH');
+  }
   if(source.exactMasterCollision) blockers.push('EXACT_MASTER_COLLISION');
   if(source.sameKanaMasterIds.length && record.sameKanaDecision !== 'DISTINCT_LEXEME_REVIEWED') {
     blockers.push('SAME_KANA_REVIEW_REQUIRED');
@@ -46,6 +49,9 @@ function evaluate(record) {
      !validIsoDate(record.reviewDate) ||
      !valid(record.reviewSourceRef) || !valid(record.exampleReviewEvidence)) {
     blockers.push('REVIEW_PROVENANCE_REQUIRED');
+  }
+  if(!valid(record.coreExampleJapanese) || !record.coreExampleJapanese.includes(source.japanese)) {
+    blockers.push('CORE_EXAMPLE_TARGET_MISSING');
   }
   if(!valid(record.coreExampleJapanese) || !valid(record.coreExampleKana) ||
      !record.coreExampleTranslations ||
