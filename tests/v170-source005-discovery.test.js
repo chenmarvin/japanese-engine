@@ -11,6 +11,13 @@ assert.strictEqual(zero.availableDistinctEvidenceCount,a.availableDistinctEviden
 assert.ok(a.availableDistinctEvidenceCount>=404,'need at least 404 distinct evidence candidates beyond reserve');
 assert.strictEqual(a.records.length,500);
 assert.strictEqual(a.promotionPerformed,false);
+assert.ok(Object.isFrozen(a.exclusionCounts));
+assert.deepStrictEqual(Object.keys(a.exclusionCounts).sort(),[
+ 'duplicateSourceEntry','duplicateSurface','invalidSourceRecord',
+ 'masterOrReserveSurface','reserveSourceEntry'
+].sort());
+for(const count of Object.values(a.exclusionCounts))assert.ok(Number.isSafeInteger(count)&&count>=0);
+assert.deepStrictEqual(a.exclusionCounts,zero.exclusionCounts);
 const excluded=new Set([...queue.records,...master.entries].map(key));
 const keys=new Set(),ids=new Set();
 for(const r of a.records){
