@@ -139,6 +139,20 @@ const inputOnlyState=progress.record(original,inputOnlyExercise,{correct:true,da
 assert.strictEqual(inputOnlyState.attempts[0].formId,'CF010');
 assert.strictEqual(adapter.link(inputOnlyState,{...bundle,exercise:inputOnlyExercise}).attemptSequence,1);
 
+// Link only the latest attempt, and reject a stale or out-of-order sequence.
+const secondState=progress.record(state,bundle.exercise,{correct:false,day:101});
+const latest=adapter.link(secondState,bundle);
+assert.strictEqual(latest.attemptSequence,2);
+assert.strictEqual(latest.correct,false);
+assert.strictEqual(state.attempts.length,1);
+for(const sequence of [1,3,0,'2']){
+ const tampered={attempts:[secondState.attempts[0],{...secondState.attempts[1],sequence}]};
+ assert.throws(()=>adapter.link(tampered,bundle),/progress attempt mismatch/);
+}
+const differentExercise={...bundle.exercise,vocabularyId:'V001233'};
+const differentState=progress.record(state,differentExercise,{correct:true,day:101});
+assert.throws(()=>adapter.link(differentState,bundle),/progress attempt mismatch/);
+
 for(const [field,bad] of [['vocabularyId','V1'],['sentenceId','S1']]){
  const exercise={...bundle.exercise,[field]:bad};
  const evidence=field==='sentenceId'?{...bundle.evidence,sentenceId:bad}:bundle.evidence;
