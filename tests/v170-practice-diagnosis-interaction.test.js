@@ -59,8 +59,8 @@ for(const locale of ['zh-TW','en','bi']){
    assert.strictEqual(context.progressState.attempts.length,1);
    assert.strictEqual(get('#practiceLearningEvidence').hidden,false);
    assert.strictEqual(diagnosticCalls,1);
-   assert.strictEqual(get('#practiceDiagnosticFeedback').hidden,sample.mode!=='vocabulary');
-   if(sample.mode==='vocabulary'){
+   assert.strictEqual(get('#practiceDiagnosticFeedback').hidden,false);
+   {
      const message=get('#practiceDiagnosticFeedback').textContent;
      assert.ok(message.includes(correct?(locale==='en'?'Correct response recorded':'已記錄正確作答'):(locale==='en'?'Cause not determined':'尚無法判定錯誤原因')));
    }
