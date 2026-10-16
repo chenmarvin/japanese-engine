@@ -10,6 +10,7 @@ function assess(proposals) {
   if(!Array.isArray(proposals)) throw new TypeError('Review proposals must be an array');
   const idCounts = new Map();
   const surfaceCounts = new Map();
+  const entryCounts = new Map();
   for(const proposal of proposals) {
     const id = proposal && proposal.selectionId;
     if(typeof id !== 'string' || !id) continue;
@@ -18,6 +19,8 @@ function assess(proposals) {
     if(source) {
       const surface=key(source);
       surfaceCounts.set(surface,(surfaceCounts.get(surface)||0)+1);
+      const entry=String(source.sourceEntryId);
+      entryCounts.set(entry,(entryCounts.get(entry)||0)+1);
     }
   }
   const results = proposals.map((proposal,index) => {
@@ -27,6 +30,7 @@ function assess(proposals) {
     if(idCounts.get(id)>1) blockers.push('DUPLICATE_SELECTION_REVIEW');
     if(source) {
       if(surfaceCounts.get(key(source))>1) blockers.push('DUPLICATE_REVIEW_SURFACE');
+      if(entryCounts.get(String(source.sourceEntryId))>1) blockers.push('DUPLICATE_SOURCE_ENTRY_REVIEW');
       if(proposal.sourceBatch !== source.sourceBatch) blockers.push('SOURCE_BATCH_MISMATCH');
     }
     return Object.freeze({
