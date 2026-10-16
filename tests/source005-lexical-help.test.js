@@ -37,14 +37,14 @@ const expected=[
 
 assert.strictEqual(
   help.topics.length,
-  53,
-  'live Help registry includes 38 historical and 15 append-only v1.70 topics'
+  63,
+  'live Help registry includes 38 historical and 25 append-only v1.70 topics'
 );
 
 assert.deepStrictEqual(
   help.topics.map(x=>x.id),
   Array.from(
-    {length:53},
+    {length:63},
     (_,i)=>'HT'+String(i+1).padStart(6,'0')
   ),
   'live Help IDs must be contiguous'
@@ -133,5 +133,5 @@ for(const id of ['S001486','S001488']){
 
 console.log(
   'PASS: HT000037–HT000038 bilingual lexical Help; '+
-  '53 contiguous IDs; Source005 zero-match preserved'
+  '63 contiguous IDs; Source005 zero-match preserved'
 );
