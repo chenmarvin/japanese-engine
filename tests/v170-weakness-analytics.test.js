@@ -15,6 +15,17 @@ assert.strictEqual(result.incorrect,2);
 assert.strictEqual(result.accuracy,1/3);
 assert.strictEqual(result.uniqueVocabulary,2);
 assert.strictEqual(result.repeatAttempts,1);
+assert.deepStrictEqual(result.byVocabulary,[
+ {vocabularyId:'V000001',attempts:2,correct:1,incorrect:1,accuracy:.5},
+ {vocabularyId:'V000002',attempts:1,correct:0,incorrect:1,accuracy:0}
+]);
+assert.deepStrictEqual(result.reviewCandidates,[
+ {vocabularyId:'V000002',attempts:1,correct:0,incorrect:1,accuracy:0},
+ {vocabularyId:'V000001',attempts:2,correct:1,incorrect:1,accuracy:.5}
+]);
+assert(Object.isFrozen(result.byVocabulary)&&Object.isFrozen(result.reviewCandidates));
+assert.deepStrictEqual(analytics.summarize(progress.empty()).reviewCandidates,[]);
+
 assert.strictEqual(result.sentenceContextAvailable,2);
 assert.strictEqual(result.sentenceContextMissing,1);
 assert.strictEqual(result.diagnosedAttempts,0);
