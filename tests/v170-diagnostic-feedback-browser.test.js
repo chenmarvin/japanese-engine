@@ -15,8 +15,7 @@ assert.strictEqual(scripts.filter(x=>x==='learning-diagnostic-feedback.js').leng
 assert.ok(app.includes('id="practiceDiagnosticFeedback"'));
 assert.ok(app.includes("JapaneseLearningDiagnosticFeedback.evaluate(progressState,bundle)"));
 assert.ok(app.includes("diagnostic.outcome==='incorrect'"));
-assert.ok(app.includes("diagnosticRoot.textContent=heading+' · '+uncertainty+' '+referenceNote")); 
-assert.ok(app.includes("diagnostic.referenceAvailability==='none'"));
+assert.ok(app.includes("diagnosticRoot.textContent=JapaneseLearningDiagnosticFeedback.describe(diagnostic,locale)"));
 assert.ok(app.includes("if(learningEvidence){"));
 assert.ok(app.includes("role=\"status\" aria-live=\"polite\""));
 console.log('PASS: v1.70 browser loads diagnosis after progress evidence and renders uncertainty only for incorrect vocabulary attempts');
