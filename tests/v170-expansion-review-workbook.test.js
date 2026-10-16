@@ -5,6 +5,7 @@ const plan=require('../web/data/v170-expansion-review-plan.js');
 const a=workbook.prepare(),b=workbook.prepare();
 assert.deepStrictEqual(a,b);
 assert.strictEqual(a.recordCount,500);
+assert.strictEqual(a.provisionalContentCount,50);
 assert.strictEqual(a.batchCount,5);
 assert.strictEqual(a.approvalImplied,false);
 assert.strictEqual(a.promotionPerformed,false);
@@ -18,10 +19,18 @@ for(const row of rows){
  assert.strictEqual(row.review.curriculumDecision,'PENDING');
  assert.strictEqual(row.review.reviewerApproved,false);
  assert.strictEqual(row.review.coreExampleReviewed,false);
- assert.strictEqual(row.review.meanings.en,'');
- assert.strictEqual(row.review.meanings['zh-TW'],'');
- assert.strictEqual(row.review.coreExampleTranslations.en,'');
- assert.strictEqual(row.review.coreExampleTranslations['zh-TW'],'');
+ if(row.status==='PROVISIONAL_CONTENT_PENDING_REVIEW'){
+  assert(row.review.meanings.en&&row.review.meanings['zh-TW']);
+  assert(row.review.coreExampleJapanese.includes(row.japanese));
+  assert(row.review.coreExampleTranslations.en&&row.review.coreExampleTranslations['zh-TW']);
+  assert(row.review.romaji&&row.review.baseForm);
+  assert(row.review.draftReviewNote);
+ }else{
+  assert.strictEqual(row.review.meanings.en,'');
+  assert.strictEqual(row.review.meanings['zh-TW'],'');
+  assert.strictEqual(row.review.coreExampleTranslations.en,'');
+  assert.strictEqual(row.review.coreExampleTranslations['zh-TW'],'');
+ }
  assert.strictEqual(row.eligibleForPromotion,false);
  assert(Object.isFrozen(row)&&Object.isFrozen(row.review)&&Object.isFrozen(row.sourcePosEvidence));
 }
