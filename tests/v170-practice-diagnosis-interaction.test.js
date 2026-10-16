@@ -28,7 +28,8 @@ for(const locale of ['zh-TW','en','bi']){
    const nodes=new Map();
    const get=selector=>{if(!nodes.has(selector))nodes.set(selector,{textContent:'',value:'',hidden:true,innerHTML:'',onclick:null});return nodes.get(selector)};
    let checks=0,records=0,saves=0,progressRenders=0,evidenceRenders=0,traceLinks=0,ruleRenders=0,diagnosticCalls=0;
-   const bundle={exercise:sample.exercise,evidence:{sentencePatternIds:[]}};
+   const hasEvidence=sample.mode==='vocabulary';
+   const bundle=hasEvidence?{exercise:sample.exercise,evidence:{sentencePatternIds:[]}}:sample.exercise;
    const vocabulary={id:sample.exercise.vocabularyId,japanese:'食べる',baseForm:'食べる',pos:'V2'};
    const state={attempts:[]};
    const context={
@@ -55,16 +56,17 @@ for(const locale of ['zh-TW','en','bi']){
    const expected=correct?labels[locale].practiceCorrect:labels[locale].practiceIncorrect+' — '+labels[locale].practiceExpectedAnswer+': '+sample.exercise.answer;
    assert.strictEqual(get('#practiceFeedback').textContent,expected,locale+'/'+sample.mode+'/'+correct);
    assert.strictEqual(checks,1);assert.strictEqual(records,1);assert.strictEqual(saves,1);
-   assert.strictEqual(progressRenders,1);assert.strictEqual(traceLinks,1);assert.strictEqual(evidenceRenders,1);assert.strictEqual(ruleRenders,1);
+   assert.strictEqual(progressRenders,1);assert.strictEqual(traceLinks,hasEvidence?1:0);assert.strictEqual(evidenceRenders,1);assert.strictEqual(ruleRenders,1);
    assert.strictEqual(context.progressState.attempts.length,1);
-   assert.strictEqual(get('#practiceLearningEvidence').hidden,false);
-   assert.strictEqual(diagnosticCalls,1);
-   assert.strictEqual(get('#practiceDiagnosticFeedback').hidden,false);
+   assert.strictEqual(get('#practiceLearningEvidence').hidden,!hasEvidence);
+   assert.strictEqual(diagnosticCalls,hasEvidence?1:0);
+   assert.strictEqual(get('#practiceDiagnosticFeedback').hidden,!hasEvidence);
    {
      const message=get('#practiceDiagnosticFeedback').textContent;
-     assert.ok(message.includes(correct?(locale==='en'?'Correct response recorded':'已記錄正確作答'):(locale==='en'?'Cause not determined':'尚無法判定錯誤原因')));
+     if(hasEvidence)assert.ok(message.includes(correct?(locale==='en'?'Correct response recorded':'已記錄正確作答'):(locale==='en'?'Cause not determined':'尚無法判定錯誤原因')));
+     else assert.strictEqual(message,'');
    }
   }
  }
 }
-console.log('PASS: v1.70 interactive Practice diagnosis in three locales and modes preserves correct/incorrect distinction and evidence');
+console.log('PASS: v1.70 interactive Practice diagnosis in three locales and modes shows diagnosis only for evidence-bearing vocabulary practice');
