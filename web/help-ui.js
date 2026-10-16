@@ -9,14 +9,16 @@
   function summary(t){const l=locale();return l==='en'?esc(t.summaryEn):l==='bi'?`${esc(t.summaryZhTW)}<hr>${esc(t.summaryEn)}`:esc(t.summaryZhTW);}
   function setActiveTab(view){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));}
   function showHelp(topicId){
-    if(!document.querySelector('#detailView').hidden){
+    if(!document.querySelector('#v170Preview')?.hidden){
+      detailOrigin={view:'v170Preview',scrollY:window.scrollY};
+    }else if(!document.querySelector('#detailView').hidden){
       detailOrigin={view:'detail',scrollY:window.scrollY};
     }else if(!document.querySelector('#practiceView').hidden){
       detailOrigin={view:'practice',scrollY:window.scrollY};
     }
     if(topicId&&engine.getTopic(topicId)) selectedId=topicId;
     document.querySelector('#helpBack').hidden=!detailOrigin;
-    document.querySelector('#vocabView').hidden=true;document.querySelector('#detailView').hidden=true;document.querySelector('#statusView').hidden=true;document.querySelector('#practiceView').hidden=true;document.querySelector('#helpView').hidden=false;
+    document.querySelector('#vocabView').hidden=true;document.querySelector('#detailView').hidden=true;document.querySelector('#statusView').hidden=true;document.querySelector('#practiceView').hidden=true;if(document.querySelector('#v170Preview'))document.querySelector('#v170Preview').hidden=true;document.querySelector('#helpView').hidden=false;
     setActiveTab('help');renderHelp();window.scrollTo(0,0);
   }
   function renderHelp(){
@@ -53,9 +55,9 @@
     detailOrigin=null;
     document.querySelector('#helpBack').hidden=true;
     document.querySelector('#helpView').hidden=true;
-    document.querySelector(origin.view==='practice'?'#practiceView':'#detailView').hidden=false;
+    document.querySelector(origin.view==='practice'?'#practiceView':origin.view==='v170Preview'?'#v170Preview':'#detailView').hidden=false;
     document.querySelectorAll('.tabs button').forEach(
-      b=>b.classList.toggle('active',b.dataset.view===(origin.view==='practice'?'practice':'vocab'))
+      b=>b.classList.toggle('active',b.dataset.view===(origin.view==='practice'?'practice':origin.view==='v170Preview'?'v170Preview':'vocab'))
     );
     window.scrollTo(0,origin.scrollY);
   };
