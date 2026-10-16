@@ -160,6 +160,26 @@ const legacyHistory={attempts:[
 ]};
 assert.strictEqual(adapter.link(legacyHistory,bundle).attemptSequence,2);
 
+// Mixed legacy and modern histories retain positional sequence semantics.
+const legacyFirst={...secondState.attempts[0]};
+delete legacyFirst.sequence;
+const legacySecond={...secondState.attempts[1]};
+delete legacySecond.sequence;
+for(const attempts of [
+ [legacyFirst,secondState.attempts[1]],
+ [secondState.attempts[0],legacySecond]
+]){
+ const mixed={attempts};
+ if(attempts[1].sequence===undefined){
+  assert.throws(()=>adapter.link(mixed,bundle),/progress attempt mismatch/);
+ }else{
+  assert.strictEqual(adapter.link(mixed,bundle).attemptSequence,2);
+ }
+}
+for(const sequence of [0,1,3,'2',null]){
+ const mixed={attempts:[legacyFirst,{...secondState.attempts[1],sequence}]};
+ assert.throws(()=>adapter.link(mixed,bundle),/progress attempt sequence history mismatch/);
+}
 const differentExercise={...bundle.exercise,vocabularyId:'V001233'};
 const differentState=progress.record(state,differentExercise,{correct:true,day:101});
 assert.throws(()=>adapter.link(differentState,bundle),/progress attempt mismatch/);
