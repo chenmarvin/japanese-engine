@@ -15,6 +15,7 @@ const duplicate=workflow.assess([first,first]);
 assert.ok(duplicate.results[0].blockers.includes('DUPLICATE_SELECTION_REVIEW'));
 assert.ok(duplicate.results[1].blockers.includes('DUPLICATE_SELECTION_REVIEW'));
 assert.ok(duplicate.results[1].blockers.includes('DUPLICATE_REVIEW_SURFACE'));
+assert.ok(duplicate.results[1].blockers.includes('DUPLICATE_SOURCE_ENTRY_REVIEW'));
 assert.strictEqual(duplicate.eligibleCount,0);
 const tampered=workflow.assess([{...first,sourceBatch:'999'}]);
 assert.ok(tampered.results[0].blockers.includes('SOURCE_BATCH_MISMATCH'));
