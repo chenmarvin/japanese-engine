@@ -5,6 +5,7 @@ const queue=require('../web/data/v170-source005-review-queue.js');
 const workflow=require('../web/data/v170-lexical-review-workflow.js');
 const master=require('../web/data/master-vocabulary.js');
 assert.strictEqual(drafts.records.length,6);
+assert.strictEqual(new Set(drafts.records.map(r=>r.selectionId)).size,drafts.records.length);
 assert.strictEqual(drafts.reviewedCount,0);
 assert.strictEqual(drafts.promotedCount,0);
 assert.deepStrictEqual(drafts.records.map(r=>r.selectionId),['N4S005B004R010','N4S005B004R017','N4S005B004R023','N4S005B004R025','N4S005B004R033','N4S005B004R013']);
