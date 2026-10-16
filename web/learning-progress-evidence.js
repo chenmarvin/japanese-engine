@@ -44,6 +44,8 @@
          attempt.type!==exercise.type||
          attempt.vocabularyId!==exercise.vocabularyId||
          attempt.sentenceId!==exercise.sentenceId||
+         attempt.formId!==(exercise.formId||exercise.inputFormId||null)||
+         attempt.grammarPatternId!==(exercise.grammarPatternId||null)||
          typeof attempt.correct!=='boolean'){
         throw new Error('progress attempt mismatch');
       }
