@@ -1,0 +1,29 @@
+'use strict';
+const assert=require('assert');
+const workbook=require('../web/data/v170-expansion-review-workbook.js');
+const plan=require('../web/data/v170-expansion-review-plan.js');
+const a=workbook.prepare(),b=workbook.prepare();
+assert.deepStrictEqual(a,b);
+assert.strictEqual(a.recordCount,500);
+assert.strictEqual(a.batchCount,5);
+assert.strictEqual(a.approvalImplied,false);
+assert.strictEqual(a.promotionPerformed,false);
+const rows=a.batches.flatMap(x=>x.records);
+assert.deepStrictEqual(rows.map(x=>x.selectionId),plan.allocate().batches.flatMap(x=>x.records.map(y=>y.selectionId)));
+assert.strictEqual(new Set(rows.map(x=>x.sourceRef)).size,500);
+assert.strictEqual(rows.filter(x=>x.sourceOrigin==='SOURCE005_RESERVE').length,96);
+assert.strictEqual(rows.filter(x=>x.sourceOrigin==='SOURCE005_DISCOVERY').length,404);
+for(const row of rows){
+ assert.strictEqual(row.sourceRef,'Source005:'+row.sourceEntryId);
+ assert.strictEqual(row.review.curriculumDecision,'PENDING');
+ assert.strictEqual(row.review.reviewerApproved,false);
+ assert.strictEqual(row.review.coreExampleReviewed,false);
+ assert.strictEqual(row.review.meanings.en,'');
+ assert.strictEqual(row.review.meanings['zh-TW'],'');
+ assert.strictEqual(row.review.coreExampleTranslations.en,'');
+ assert.strictEqual(row.review.coreExampleTranslations['zh-TW'],'');
+ assert.strictEqual(row.eligibleForPromotion,false);
+ assert(Object.isFrozen(row)&&Object.isFrozen(row.review)&&Object.isFrozen(row.sourcePosEvidence));
+}
+assert.deepStrictEqual(workbook.prepare(128).batches.map(x=>x.count),[128,128,128,116]);
+console.log('PASS: v1.70 exports five 100-word evidence-linked bilingual review workbooks without synthetic linguistic approval');
