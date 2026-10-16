@@ -53,6 +53,22 @@ for(const [group,id] of [
  assert.throws(()=>feedback.describe({...result,referenceIds:ids,referenceCount:1,referenceAvailability:'available'},'en'),/validated/);
 }
 assert.throws(()=>feedback.describe({...result,referenceIds:{sentencePatternIds:['SP000001','SP000001'],grammarPatternIds:[],expressionPatternIds:[],helpIds:[]},referenceCount:2,referenceAvailability:'available'},'en'),/validated/);
+// Duplicate controlled IDs must fail at the authoritative progress-evidence boundary.
+for(const [group,id] of [
+ ['sentencePatternIds','SP000001'],
+ ['grammarPatternIds','GP000001'],
+ ['expressionPatternIds','EP000001'],
+ ['helpIds','HT000034']
+]){
+ const structuralIds={sentencePatternIds:[],grammarPatternIds:[],expressionPatternIds:[]};
+ const helpIds=[];
+ if(group==='helpIds')helpIds.push(id,id);
+ else structuralIds[group]=[id,id];
+ const evidence={...bundle.evidence,structuralIds,helpIds,
+   evidenceKinds:group==='helpIds'?['contextual-help']:['structural']};
+ const duplicateBundle={...bundle,evidence,traceability:{...bundle.traceability,helpIds}};
+ assert.throws(()=>require('../web/learning-progress-evidence.js').link(state,duplicateBundle),/duplicate controlled reference ID/);
+}
 assert.strictEqual(progress.empty().attempts.length,0);
 const correct=progress.record(original,bundle.exercise,{correct:true,day:100});
 assert.strictEqual(feedback.evaluate(correct,bundle).outcome,'correct');
