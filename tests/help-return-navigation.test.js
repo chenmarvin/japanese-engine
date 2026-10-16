@@ -383,6 +383,11 @@ click({helpId:'HT000033'},'[data-help-id]');
 assert.strictEqual(element('helpView').hidden,false);
 assert.strictEqual(element('practiceView').hidden,true);
 assert.strictEqual(element('helpBack').hidden,false);
+// Switching topics while Help is open must not discard Practice origin.
+scrollY=0;
+click({helpId:'HT000033'},'[data-help-id]');
+assert.strictEqual(element('helpBack').hidden,false);
+assert.strictEqual(element('practiceView').hidden,true);
 element('helpBack').onclick();
 assert.strictEqual(element('helpView').hidden,true);
 assert.strictEqual(element('practiceView').hidden,false);
