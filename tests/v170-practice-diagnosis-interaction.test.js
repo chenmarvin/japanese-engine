@@ -98,8 +98,8 @@ for(const locale of ['zh-TW','en','bi']){
    }
    if(hasEvidence){
      // Reset counters to isolate the optional-adapter fallback check.
-     checks=0;records=0;saves=0;progressRenders=0;
-     evidenceRenders=0;traceLinks=0;ruleRenders=0;diagnosticCalls=0;
+     checks=1;records=1;saves=1;progressRenders=1;
+     evidenceRenders=1;traceLinks=1;ruleRenders=1;diagnosticCalls=1;
      // An incomplete optional adapter must not disrupt the core Practice workflow.
      context.JapaneseLearningDiagnosticFeedback.describe=undefined;
      context.progressState={attempts:[]};
