@@ -210,6 +210,30 @@ for(const mismatched of [
  );
 }
 
+// Evidence kinds must reflect exactly the presence of structural and Help IDs.
+const emptyStructural={sentencePatternIds:[],grammarPatternIds:[],expressionPatternIds:[]};
+for(const [structuralIds,helpIds,expectedKinds] of [
+ [emptyStructural,[],[]],
+ [{...emptyStructural,sentencePatternIds:['SP000001']},[],['structural']],
+ [emptyStructural,['HT000034'],['contextual-help']],
+ [{...emptyStructural,grammarPatternIds:['GP000001']},['HT000034'],['structural','contextual-help']]
+]){
+ const evidence={...bundle.evidence,structuralIds,helpIds,evidenceKinds:expectedKinds};
+ const candidate={...bundle,evidence,traceability:{...bundle.traceability,helpIds}};
+ assert.deepStrictEqual(adapter.link(state,candidate).evidenceKinds,expectedKinds);
+ for(const invalidKinds of [
+  ['contextual-help','structural'],
+  ['structural','contextual-help','structural'],
+  ['other']
+ ]){
+  if(JSON.stringify(invalidKinds)===JSON.stringify(expectedKinds))continue;
+  assert.throws(
+   ()=>adapter.link(state,{...candidate,evidence:{...evidence,evidenceKinds:invalidKinds}}),
+   /evidence kinds mismatch/
+  );
+ }
+}
+
 console.log(
   'PASS: v1.50 Progress Evidence links recorded attempts '+
   'to immutable Sentence and Help evidence without '+
