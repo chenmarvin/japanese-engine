@@ -154,6 +154,12 @@ for(const firstSequence of [0,2,'1',null]){
  assert.throws(()=>adapter.link(corrupted,bundle),/progress attempt sequence history mismatch/);
 }
 assert.strictEqual(adapter.link(secondState,bundle).attemptSequence,2);
+const legacyHistory={attempts:[
+ {vocabularyId:'V000600',correct:false,day:0},
+ secondState.attempts[1]
+]};
+assert.strictEqual(adapter.link(legacyHistory,bundle).attemptSequence,2);
+
 const differentExercise={...bundle.exercise,vocabularyId:'V001233'};
 const differentState=progress.record(state,differentExercise,{correct:true,day:101});
 assert.throws(()=>adapter.link(differentState,bundle),/progress attempt mismatch/);
