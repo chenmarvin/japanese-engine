@@ -27,6 +27,12 @@ assert.deepStrictEqual(result.referenceIds.sentencePatternIds,bundle.evidence.st
 assert.ok(Object.isFrozen(result));
 assert.ok(Object.isFrozen(result.referenceIds));
 assert.strictEqual(JSON.stringify(state),snapshot);
+assert.ok(feedback.describe(result,'en').includes('Cause not determined'));
+assert.ok(feedback.describe(result,'zh-TW').includes('尚無法判定錯誤原因'));
+assert.ok(feedback.describe(result,'en').includes('not a confirmed error cause'));
+assert.throws(()=>feedback.describe({...result,causalInferenceMade:true},'en'),/validated/);
+assert.throws(()=>feedback.describe({...result,errorCause:'grammar'},'en'),/validated/);
+assert.throws(()=>feedback.describe({...result,referenceAvailability:'unknown'},'en'),/validated/);
 assert.strictEqual(progress.empty().attempts.length,0);
 const correct=progress.record(original,bundle.exercise,{correct:true,day:100});
 assert.strictEqual(feedback.evaluate(correct,bundle).outcome,'correct');
