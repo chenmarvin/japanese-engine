@@ -176,6 +176,76 @@ const records=Object.freeze([
     coreExampleJapanese:"写真がぼやけることがあります。",coreExampleKana:"しゃしんが ぼやけることが あります。",
     coreExampleTranslations:Object.freeze({en:"Photos sometimes turn out blurry.",'zh-TW':"照片有時會變得模糊。"})
   }),
+  draft('N4S005B004R085',{
+    romaji:"awaremu",baseForm:"哀れむ",canonicalHeadword:"哀れむ",
+    meanings:Object.freeze({en:"to pity; to feel compassion for",'zh-TW':"憐憫；同情"}),
+    reviewNote:'Draft: verify lexical sense, register, morphology, and curriculum fit against Source005.',
+    coreExampleJapanese:"人を哀れむだけでは十分ではありません。",coreExampleKana:"ひとを あわれむだけでは じゅうぶんでは ありません。",
+    coreExampleTranslations:Object.freeze({en:"Simply pitying someone is not enough.",'zh-TW':"光是同情別人還不夠。"})
+  }),
+  draft('N4S005B004R090',{
+    romaji:"kakou",baseForm:"囲う",canonicalHeadword:"囲う",
+    meanings:Object.freeze({en:"to enclose; to surround",'zh-TW':"圍住；圈起來"}),
+    reviewNote:'Draft: verify lexical sense, register, morphology, and curriculum fit against Source005.',
+    coreExampleJapanese:"庭を囲うために柵を作りました。",coreExampleKana:"にわを かこうために さくを つくりました。",
+    coreExampleTranslations:Object.freeze({en:"We built a fence to enclose the garden.",'zh-TW':"我們為了圍住庭院而做了柵欄。"})
+  }),
+  draft('N4S005B004R108',{
+    romaji:"naeru",baseForm:"萎える",canonicalHeadword:"萎える",
+    meanings:Object.freeze({en:"to lose strength or motivation",'zh-TW':"失去力氣；意志消沉"}),
+    reviewNote:'Draft: verify lexical sense, register, morphology, and curriculum fit against Source005.',
+    coreExampleJapanese:"失敗すると気持ちが萎えることがあります。",coreExampleKana:"しっぱいすると きもちが なえることが あります。",
+    coreExampleTranslations:Object.freeze({en:"Failure can sometimes sap your motivation.",'zh-TW':"失敗有時會使人意志消沉。"})
+  }),
+  draft('N4S005B004R109',{
+    romaji:"shioreru",baseForm:"萎れる",canonicalHeadword:"萎れる",
+    meanings:Object.freeze({en:"to wilt; to droop",'zh-TW':"枯萎；凋謝"}),
+    reviewNote:'Draft: verify lexical sense, register, morphology, and curriculum fit against Source005.',
+    coreExampleJapanese:"花が萎れる前に水をあげましょう。",coreExampleKana:"はなが しおれるまえに みずを あげましょう。",
+    coreExampleTranslations:Object.freeze({en:"Let's water the flowers before they wilt.",'zh-TW':"趁花枯萎之前澆水吧。"})
+  }),
+  draft('N4S005B004R112',{
+    romaji:"afureru",baseForm:"溢れる",canonicalHeadword:"溢れる",
+    meanings:Object.freeze({en:"to overflow; to brim over",'zh-TW':"溢出；滿溢"}),
+    reviewNote:'Draft: verify lexical sense, register, morphology, and curriculum fit against Source005.',
+    coreExampleJapanese:"川から水が溢れることがあります。",coreExampleKana:"かわから みずが あふれることが あります。",
+    coreExampleTranslations:Object.freeze({en:"Water sometimes overflows from the river.",'zh-TW':"河水有時會溢出。"})
+  }),
+  draft('N4S005B004R118',{
+    romaji:"kakureru",baseForm:"隠れる",canonicalHeadword:"隠れる",
+    meanings:Object.freeze({en:"to hide; to take cover",'zh-TW':"躲藏；藏起來"}),
+    reviewNote:'Draft: verify lexical sense, register, morphology, and curriculum fit against Source005.',
+    coreExampleJapanese:"猫は机の下に隠れるのが好きです。",coreExampleKana:"ねこは つくえの したに かくれるのが すきです。",
+    coreExampleTranslations:Object.freeze({en:"The cat likes hiding under the desk.",'zh-TW':"貓喜歡躲在桌子底下。"})
+  }),
+  draft('N4S005B004R120',{
+    romaji:"oshitsukeru",baseForm:"押し付ける",canonicalHeadword:"押し付ける",
+    meanings:Object.freeze({en:"to press against; to impose on someone",'zh-TW':"壓住；強加於人"}),
+    reviewNote:'Draft: verify lexical sense, register, morphology, and curriculum fit against Source005.',
+    coreExampleJapanese:"自分の考えを人に押し付けるべきではありません。",coreExampleKana:"じぶんの かんがえを ひとに おしつけるべきでは ありません。",
+    coreExampleTranslations:Object.freeze({en:"You should not impose your ideas on others.",'zh-TW':"不應該把自己的想法強加於人。"})
+  }),
+  draft('N4S005B004R148',{
+    romaji:"kitsui",baseForm:"きつい",canonicalHeadword:"きつい",
+    meanings:Object.freeze({en:"tough; strenuous; tight",'zh-TW':"辛苦的；緊的"}),
+    reviewNote:'Draft: verify lexical sense, register, morphology, and curriculum fit against Source005.',
+    coreExampleJapanese:"この靴は少しきついです。",coreExampleKana:"この くつは すこし きついです。",
+    coreExampleTranslations:Object.freeze({en:"These shoes are a little tight.",'zh-TW':"這雙鞋有點緊。"})
+  }),
+  draft('N4S005B004R149',{
+    romaji:"gikochinai",baseForm:"ぎこちない",canonicalHeadword:"ぎこちない",
+    meanings:Object.freeze({en:"awkward; stiff; unnatural",'zh-TW':"生硬的；不自然的"}),
+    reviewNote:'Draft: verify lexical sense, register, morphology, and curriculum fit against Source005.',
+    coreExampleJapanese:"初めての会話はぎこちないものでした。",coreExampleKana:"はじめての かいわは ぎこちないものでした。",
+    coreExampleTranslations:Object.freeze({en:"Our first conversation was awkward.",'zh-TW':"我們第一次交談有點生硬。"})
+  }),
+  draft('N4S005B004R153',{
+    romaji:"shindoi",baseForm:"しんどい",canonicalHeadword:"しんどい",
+    meanings:Object.freeze({en:"exhausting; tiring",'zh-TW':"疲累的；吃力的"}),
+    reviewNote:'Draft: verify lexical sense, register, morphology, and curriculum fit against Source005.',
+    coreExampleJapanese:"今日は仕事がしんどいです。",coreExampleKana:"きょうは しごとが しんどいです。",
+    coreExampleTranslations:Object.freeze({en:"Work is exhausting today.",'zh-TW':"今天工作很累。"})
+  }),
   draft('N4S005B004R013',{
     romaji:'okyakusama',
     baseForm:'お客様',
