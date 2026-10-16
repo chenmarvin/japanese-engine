@@ -3,6 +3,8 @@
 const plan=require('./v170-expansion-review-plan.js');
 const queue=require('./v170-source005-review-queue.js');
 const packets=require('./v170-review-packets.js');
+const drafts=require('./v170-source005-lexical-drafts-001.js');
+const draftById=new Map(drafts.records.map(r=>[r.selectionId,r]));
 const reserve=new Map(queue.records.map(r=>[r.selectionId,r]));
 const discovery=new Map(packets.prepare().records.map(r=>[r.selectionId,r]));
 function prepare(batchSize=100){
@@ -15,6 +17,7 @@ function prepare(batchSize=100){
    if(!evidence)throw new Error('Missing authoritative source for '+slot.selectionId);
    const source=slot.sourceOrigin==='SOURCE005_RESERVE'?evidence:evidence.source;
    const sameKana=slot.sourceOrigin==='SOURCE005_RESERVE'?evidence.sameKanaMasterIds:[];
+   const draft=draftById.get(slot.selectionId);
    return Object.freeze({
     slot:slot.slot,selectionId:slot.selectionId,sourceOrigin:slot.sourceOrigin,
     sourceRef:'Source005:'+slot.sourceEntryId,
@@ -22,21 +25,23 @@ function prepare(batchSize=100){
     sourcePosEvidence:Object.freeze([...(slot.sourceOrigin==='SOURCE005_RESERVE'?(source.controlledPos?[source.controlledPos]:[]):source.posEvidence)]),
     sameKanaMasterIds:Object.freeze([...sameKana]),
     review:Object.freeze({
-     controlledPos:null,canonicalHeadword:'',romaji:'',baseForm:'',
-     meanings:Object.freeze({en:'','zh-TW':''}),
+     controlledPos:null,canonicalHeadword:draft?.canonicalHeadword||'',romaji:draft?.romaji||'',baseForm:draft?.baseForm||'',
+     meanings:Object.freeze({en:draft?.meanings?.en||'','zh-TW':draft?.meanings?.['zh-TW']||''}),
      curriculumDecision:'PENDING',orthographicDecision:'PENDING',
      registerDecision:'PENDING',sameKanaDecision:'PENDING',
-     coreExampleJapanese:'',coreExampleKana:'',
-     coreExampleTranslations:Object.freeze({en:'','zh-TW':''}),
+     coreExampleJapanese:draft?.coreExampleJapanese||'',coreExampleKana:draft?.coreExampleKana||'',
+     coreExampleTranslations:Object.freeze({en:draft?.coreExampleTranslations?.en||'','zh-TW':draft?.coreExampleTranslations?.['zh-TW']||''}),
      reviewerId:'',reviewDate:'',reviewEvidence:'',exampleReviewEvidence:'',
+     draftReviewNote:draft?.reviewNote||'',
      reviewerApproved:false,coreExampleReviewed:false
     }),
-    status:'AWAITING_LINGUISTIC_REVIEW',eligibleForPromotion:false
+    status:draft?'PROVISIONAL_CONTENT_PENDING_REVIEW':'AWAITING_LINGUISTIC_REVIEW',eligibleForPromotion:false
    });
   }))
  }));
  return Object.freeze({workbookId:'V170-2000-WORD-REVIEW-WORKBOOK',targetNewEntries:500,
   batchCount:batches.length,recordCount:batches.reduce((n,b)=>n+b.count,0),
+  provisionalContentCount:batches.flatMap(b=>b.records).filter(r=>r.status==='PROVISIONAL_CONTENT_PENDING_REVIEW').length,
   batches:Object.freeze(batches),approvalImplied:false,promotionPerformed:false});
 }
 module.exports=Object.freeze({prepare});
