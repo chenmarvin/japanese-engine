@@ -39,7 +39,7 @@ for(const locale of ['zh-TW','en','bi']){
     JapanesePracticeRuleExplanationUI:{render(root,q,v,currentLocale,doc){ruleRenders++;assert.strictEqual(root,get('#practiceRuleExplanation'));assert.strictEqual(q,sample.exercise);assert.strictEqual(v,vocabulary);assert.strictEqual(currentLocale,locale);assert.strictEqual(doc,context.document);return false}},
     JapaneseProgressEngine:{record(previous,q,result){records++;assert.strictEqual(q,sample.exercise);assert.strictEqual(result.correct,correct);assert(Number.isInteger(result.day));return {attempts:[...previous.attempts,result]}}},
     JapaneseLearningProgressEvidence:{link(previous,actual){traceLinks++;assert.strictEqual(actual,bundle);return {attemptSequence:previous.attempts.length}}},
-    JapaneseLearningDiagnosticFeedback:{evaluate(previous,actual){diagnosticCalls++;assert.strictEqual(actual,bundle);return {attemptSequence:previous.attempts.length,outcome:correct?'correct':'incorrect',errorCause:'unclassified',causalInferenceMade:false,referenceAvailability:'available'}}},
+    JapaneseLearningDiagnosticFeedback:{evaluate(previous,actual){diagnosticCalls++;assert.strictEqual(actual,bundle);return {attemptSequence:previous.attempts.length,outcome:correct?'correct':'incorrect',errorCause:'unclassified',causalInferenceMade:false,referenceAvailability:'available',explanationStatus:'not-determined'}},describe:require('../web/learning-diagnostic-feedback.js').describe},
     progressState:state,saveProgress:()=>{saves++},renderProgress:()=>{progressRenders++},
     renderPracticeLearningEvidence:evidence=>{assert.strictEqual(evidence,bundle.evidence);evidenceRenders++;get('#practiceLearningEvidence').hidden=false},
     locale,practiceMode:sample.mode,practiceIndex:0,vocab:[vocabulary],
