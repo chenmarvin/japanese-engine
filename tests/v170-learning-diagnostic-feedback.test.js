@@ -52,7 +52,7 @@ for(const [field,bad] of [
  const kinds=['structural',...(evidence.helpIds.length?['contextual-help']:[])];
  assert.throws(()=>feedback.evaluate(state,{...bundle,evidence:{...evidence,evidenceKinds:kinds}}),/invalid controlled structural reference ID/);
 }
-for(const bad of ['GP000001','Habc','',42]){
+for(const bad of ['GP000001','Habc','H001','',42]){
  const evidence={...bundle.evidence,helpIds:[bad],evidenceKinds:['contextual-help',...(Object.values(bundle.evidence.structuralIds).some(ids=>ids.length)?['structural']:[])]};
  evidence.evidenceKinds=evidence.evidenceKinds.includes('structural')?['structural','contextual-help']:['contextual-help'];
  assert.throws(()=>feedback.evaluate(state,{...bundle,evidence,traceability:{...bundle.traceability,helpIds:[bad]}}),/invalid controlled Help reference ID/);
