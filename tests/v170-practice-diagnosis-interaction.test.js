@@ -42,7 +42,7 @@ for(const locale of ['zh-TW','en','bi']){
     JapaneseLearningProgressEvidence:{link(previous,actual){traceLinks++;assert.strictEqual(actual,bundle);return {attemptSequence:previous.attempts.length}}},
     JapaneseLearningDiagnosticFeedback:{evaluate(previous,actual){diagnosticCalls++;assert.strictEqual(actual,bundle);return {attemptSequence:previous.attempts.length,outcome:correct?'correct':'incorrect',errorCause:'unclassified',causalInferenceMade:false,referenceAvailability:'available',explanationStatus:'not-determined'}},describe:require('../web/learning-diagnostic-feedback.js').describe},
     progressState:state,saveProgress:()=>{saves++},renderProgress:()=>{progressRenders++},
-    renderPracticeLearningEvidence:evidence=>{assert.strictEqual(evidence,bundle.evidence);evidenceRenders++;get('#practiceLearningEvidence').hidden=false},
+    renderPracticeLearningEvidence:evidence=>{assert.strictEqual(evidence,hasEvidence?bundle.evidence:null);evidenceRenders++;get('#practiceLearningEvidence').hidden=!evidence},
     locale,practiceMode:sample.mode,practiceIndex:0,vocab:[vocabulary],
     Math,Date
    };
