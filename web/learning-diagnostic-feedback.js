@@ -49,11 +49,20 @@
     }
     const en=locale==='en';
     const heading=en?'Diagnostic feedback':'診斷回饋';
+    const hasReferences=count>0;
     const outcome=result.outcome==='incorrect'
-      ?(en?'Cause not determined from this attempt; learning references are shown below.'
-          :'單次作答尚無法判定錯誤原因；下方提供相關學習參考。')
-      :(en?'Correct response recorded; learning references are shown below.'
-          :'已記錄正確作答；下方提供相關學習參考。');
+      ?(en?(hasReferences
+          ?'Cause not determined from this attempt; learning references are shown below.'
+          :'Cause not determined from this attempt.')
+          :(hasReferences
+          ?'單次作答尚無法判定錯誤原因；下方提供相關學習參考。'
+          :'單次作答尚無法判定錯誤原因。'))
+      :(en?(hasReferences
+          ?'Correct response recorded; learning references are shown below.'
+          :'Correct response recorded.')
+          :(hasReferences
+          ?'已記錄正確作答；下方提供相關學習參考。'
+          :'已記錄正確作答。'));
     const reference=result.referenceAvailability==='none'
       ?(en?'No controlled learning reference identified.':'目前沒有對應的受控學習參考資料。')
       :(en?'References provide study context, not a confirmed error cause.'
