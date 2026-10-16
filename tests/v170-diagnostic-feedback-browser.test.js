@@ -14,6 +14,8 @@ assert.strictEqual(scripts.filter(x=>x==='learning-diagnosis.js').length,1);
 assert.strictEqual(scripts.filter(x=>x==='learning-diagnostic-feedback.js').length,1);
 assert.ok(app.includes('id="practiceDiagnosticFeedback"'));
 assert.ok(app.includes("JapaneseLearningDiagnosticFeedback.evaluate(progressState,bundle)"));
+assert.ok(app.includes("typeof JapaneseLearningDiagnosticFeedback.evaluate==='function' &&"));
+assert.ok(app.includes("typeof JapaneseLearningDiagnosticFeedback.describe==='function')"));
 const adapter=fs.readFileSync(path.join(__dirname,'../web/learning-diagnostic-feedback.js'),'utf8');
 assert.ok(adapter.includes("result.outcome==='incorrect'"));
 assert.ok(app.includes("diagnosticRoot.textContent=JapaneseLearningDiagnosticFeedback.describe(diagnostic,locale)"));
