@@ -20,7 +20,20 @@
     if(!result || !['correct','incorrect'].includes(result.outcome) ||
        !['available','none'].includes(result.referenceAvailability) ||
        result.causalInferenceMade!==false || result.errorCause!=='unclassified' ||
-       result.explanationStatus!=='not-determined'){
+       result.explanationStatus!=='not-determined' ||
+       !result.referenceIds ||
+       !Number.isInteger(result.referenceCount) ||
+       result.referenceCount<0){
+      throw new Error('validated non-causal diagnostic result required');
+    }
+    const groups=['sentencePatternIds','grammarPatternIds','expressionPatternIds','helpIds'];
+    if(groups.some(name=>!Array.isArray(result.referenceIds[name]) ||
+       result.referenceIds[name].some(id=>typeof id!=='string'||!id))){
+      throw new Error('validated non-causal diagnostic result required');
+    }
+    const count=groups.reduce((n,name)=>n+result.referenceIds[name].length,0);
+    if(result.referenceCount!==count ||
+       result.referenceAvailability!==(count?'available':'none')){
       throw new Error('validated non-causal diagnostic result required');
     }
     const en=locale==='en';
