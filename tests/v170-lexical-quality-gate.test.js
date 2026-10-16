@@ -19,8 +19,8 @@ const good={
   reviewNote:'Manual lexical review recorded',
   reviewerEvidence:'Manual reviewer evidence recorded',
   reviewerId:'test-reviewer',reviewDate:'2026-10-16',
-  reviewSourceRef:'Source005:1001670',exampleReviewEvidence:'Test-only example assessment',
-  coreExampleJapanese:'例文です。',
+  reviewSourceRef:'Source005:'+first.sourceEntryId,exampleReviewEvidence:'Test-only example assessment',
+  coreExampleJapanese:first.japanese+'の例文です。',
   coreExampleKana:'れいぶんです。',
   coreExampleTranslations:{en:'Example sentence.','zh-TW':'例句。'},
   coreExampleReviewed:true
@@ -35,6 +35,10 @@ assert.strictEqual(result.eligible,!first.exactMasterCollision);
 assert.ok(Object.isFrozen(result.blockers));
 assert.deepStrictEqual(gate.evaluate({...good,selectionId:'missing'}).blockers,['UNKNOWN_SELECTION']);
 assert.ok(gate.evaluate({...good,sourceEntryId:'wrong'}).blockers.includes('SOURCE_IDENTITY_MISMATCH'));
+assert.ok(gate.evaluate({...good,reviewSourceRef:'Source005:wrong'}).blockers.includes('REVIEW_SOURCE_REFERENCE_MISMATCH'));
+assert.ok(gate.evaluate({...good,coreExampleJapanese:'別の文です。'}).blockers.includes('CORE_EXAMPLE_TARGET_MISSING'));
+assert.ok(!gate.evaluate(good).blockers.includes('CORE_EXAMPLE_TARGET_MISSING'));
+assert.ok(!gate.evaluate(good).blockers.includes('REVIEW_SOURCE_REFERENCE_MISMATCH'));
 assert.ok(gate.evaluate({...good,romajiValidated:false}).blockers.includes('ROMAJI_VALIDATION_REQUIRED'));
 assert.ok(gate.evaluate({...good,bilingualReviewed:false}).blockers.includes('BILINGUAL_REVIEW_REQUIRED'));
 assert.ok(gate.evaluate({...good,coreExampleReviewed:false}).blockers.includes('CORE_EXAMPLE_REVIEW_REQUIRED'));
