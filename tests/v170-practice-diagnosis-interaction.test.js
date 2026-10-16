@@ -66,6 +66,24 @@ for(const locale of ['zh-TW','en','bi']){
      if(hasEvidence)assert.ok(message.includes(correct?(locale==='en'?'Correct response recorded':'已記錄正確作答'):(locale==='en'?'Cause not determined':'尚無法判定錯誤原因')));
      else assert.strictEqual(message,'');
    }
+   if(hasEvidence){
+     // An incomplete optional adapter must not disrupt the core Practice workflow.
+     context.JapaneseLearningDiagnosticFeedback.describe=undefined;
+     context.progressState={attempts:[]};
+     vm.runInContext('renderPractice();',context);
+     assert.strictEqual(get('#practiceDiagnosticFeedback').hidden,true);
+     get('#practiceAnswer').value=correct?sample.correct:'飲む';
+     get('#practiceCheck').onclick();
+     assert.strictEqual(checks,2);
+     assert.strictEqual(records,2);
+     assert.strictEqual(saves,2);
+     assert.strictEqual(progressRenders,2);
+     assert.strictEqual(traceLinks,2);
+     assert.strictEqual(diagnosticCalls,1);
+     assert.strictEqual(context.progressState.attempts.length,1);
+     assert.strictEqual(get('#practiceDiagnosticFeedback').hidden,true);
+     assert.strictEqual(get('#practiceDiagnosticFeedback').textContent,'');
+   }
   }
  }
 }
