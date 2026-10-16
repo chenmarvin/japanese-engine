@@ -74,7 +74,7 @@
         }
       }
       for(const id of evidence.helpIds){
-        if(typeof id!=='string'||!/^H[0-9]{3,}$/.test(id)){
+        if(typeof id!=='string'||!/^HT[0-9]{6}$/.test(id)){
           throw new Error('invalid controlled Help reference ID');
         }
         allReferenceIds.push(id);
