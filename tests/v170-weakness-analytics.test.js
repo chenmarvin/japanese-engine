@@ -55,10 +55,10 @@ assert(html.indexOf('learning-weakness-analytics.js')<html.indexOf('app.js'));
 assert(app.includes('JapaneseLearningWeaknessAnalytics.summarize(progressState)'));
 assert(app.includes('observed.sentenceContextAvailable'));
 assert(app.includes('observed.repeatAttempts'));
-const adaptiveCalls=[...app.matchAll(/JapaneseAdaptiveStudyPlan\\.create\\(/g)].length;
+const adaptiveCalls=app.split('JapaneseAdaptiveStudyPlan.create(').length-1;
 assert.strictEqual(adaptiveCalls,3,'all browser planning entry points must use observed evidence');
-assert.strictEqual((app.match(/observedReview:/g)||[]).length,3);
+assert.strictEqual(app.split('observedReview:').length-1,3);
 assert(app.includes('observedReview:observed'));
-assert.strictEqual((app.match(/observedReview:JapaneseLearningWeaknessAnalytics\\.summarize\\(progressState\\)/g)||[]).length,2);
+assert.strictEqual(app.split('observedReview:JapaneseLearningWeaknessAnalytics.summarize(progressState)').length-1,2);
 
 console.log('PASS: v1.70 observed outcomes, denominators, repetition, restore, missing evidence and Progress wiring');
