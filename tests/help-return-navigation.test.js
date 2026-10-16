@@ -37,7 +37,7 @@ const elements={};
 function element(id){
   if(!elements[id]){
     elements[id]={
-      hidden:id==='helpView',
+      hidden:id==='helpView'||id==='practiceView',
       value:'',
       textContent:'',
       innerHTML:'',
@@ -374,3 +374,19 @@ assert.strictEqual(
 console.log(
   'PASS: Help navigation lifecycle and locale regression'
 );
+// Practice-origin Help must hide Practice, then restore it without losing position.
+element('helpView').hidden=true;
+element('detailView').hidden=true;
+element('practiceView').hidden=false;
+scrollY=640;
+click({helpId:'HT000033'},'[data-help-id]');
+assert.strictEqual(element('helpView').hidden,false);
+assert.strictEqual(element('practiceView').hidden,true);
+assert.strictEqual(element('helpBack').hidden,false);
+element('helpBack').onclick();
+assert.strictEqual(element('helpView').hidden,true);
+assert.strictEqual(element('practiceView').hidden,false);
+assert.strictEqual(element('detailView').hidden,true);
+assert.strictEqual(scrollY,640);
+console.log('PASS: contextual Help returns to originating Practice view');
+
