@@ -43,6 +43,16 @@ for(const invalid of [
 ]){
  assert.throws(()=>feedback.describe(invalid,'en'),/validated non-causal diagnostic result required/);
 }
+for(const [group,id] of [
+ ['sentencePatternIds','GP000001'],
+ ['grammarPatternIds','SP000001'],
+ ['expressionPatternIds','EP12'],
+ ['helpIds','H001']
+]){
+ const ids={sentencePatternIds:[],grammarPatternIds:[],expressionPatternIds:[],helpIds:[],[group]:[id]};
+ assert.throws(()=>feedback.describe({...result,referenceIds:ids,referenceCount:1,referenceAvailability:'available'},'en'),/validated/);
+}
+assert.throws(()=>feedback.describe({...result,referenceIds:{sentencePatternIds:['SP000001','SP000001'],grammarPatternIds:[],expressionPatternIds:[],helpIds:[]},referenceCount:2,referenceAvailability:'available'},'en'),/validated/);
 assert.strictEqual(progress.empty().attempts.length,0);
 const correct=progress.record(original,bundle.exercise,{correct:true,day:100});
 assert.strictEqual(feedback.evaluate(correct,bundle).outcome,'correct');
