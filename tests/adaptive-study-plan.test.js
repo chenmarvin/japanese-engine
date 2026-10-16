@@ -503,10 +503,11 @@ const observedAnalytics=require('../web/learning-weakness-analytics.js');
 const observedEvidence=observedAnalytics.summarize({
  attempts:reviewProgress.attempts.map((a,i)=>({...a,sequence:i+1,type:'vocabulary-recall'}))
 });
-const observedPlan=adaptive.create(reviewVocab,reviewProgress,mastery,reviewGoal,reviewRecommendations,{
+const observedPlan=adaptive.create(reviewVocab,reviewProgress,mastery,scheduledReviewGoal,reviewRecommendations,{
  now:reviewNow,target:5,newLimit:5,observedReview:observedEvidence
 });
 assert.strictEqual(observedPlan.vocabularyIds[0],'R1');
+assert.strictEqual(reviewNormal.selections[0].reason,'accuracy-weakness');
 assert.strictEqual(observedPlan.selections[0].reason,'observed-review');
 assert.deepStrictEqual(observedPlan.vocabularyIds,
  adaptive.create(reviewVocab,reviewProgress,mastery,reviewGoal,reviewRecommendations,{
