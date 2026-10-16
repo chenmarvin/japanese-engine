@@ -110,70 +110,70 @@ const records=Object.freeze([
     romaji:"shikujiru",baseForm:"しくじる",canonicalHeadword:"しくじる",
     meanings:Object.freeze({en:"to blunder; to mess up",'zh-TW':"搞砸；失誤"}),
     reviewNote:"Draft: Verify colloquial tone and verb conjugation class.",
-    coreExampleJapanese:"大事な試験でしくじりました。",coreExampleKana:"だいじな しけんで しくじりました。",
+    coreExampleJapanese:"大事な試験でしくじるのはつらいです。",coreExampleKana:"だいじな しけんで しくじりました。",
     coreExampleTranslations:Object.freeze({en:"I messed up on an important exam.",'zh-TW':"我在重要的考試中搞砸了。"})
   }),
   draft('N4S005B004R069',{
     romaji:"shagamu",baseForm:"しゃがむ",canonicalHeadword:"しゃがむ",
     meanings:Object.freeze({en:"to squat; to crouch",'zh-TW':"蹲下"}),
     reviewNote:"Draft: Verify physical-posture sense and verb class.",
-    coreExampleJapanese:"子どもが道でしゃがみました。",coreExampleKana:"こどもが みちで しゃがみました。",
+    coreExampleJapanese:"子どもは道でしゃがむことがあります。",coreExampleKana:"こどもが みちで しゃがみました。",
     coreExampleTranslations:Object.freeze({en:"The child crouched down on the road.",'zh-TW':"孩子在路上蹲了下來。"})
   }),
   draft('N4S005B004R070',{
     romaji:"zurasu",baseForm:"ずらす",canonicalHeadword:"ずらす",
     meanings:Object.freeze({en:"to shift; to move out of position",'zh-TW':"挪動；錯開"}),
     reviewNote:"Draft: Contrast transitive ずらす with intransitive ずれる.",
-    coreExampleJapanese:"椅子を少しずらしてください。",coreExampleKana:"いすを すこし ずらしてください。",
+    coreExampleJapanese:"椅子を少しずらす必要があります。",coreExampleKana:"いすを すこし ずらしてください。",
     coreExampleTranslations:Object.freeze({en:"Please move the chair a little.",'zh-TW':"請把椅子稍微挪一下。"})
   }),
   draft('N4S005B004R071',{
     romaji:"segamu",baseForm:"せがむ",canonicalHeadword:"せがむ",
     meanings:Object.freeze({en:"to pester; to beg repeatedly",'zh-TW':"央求；纏著要求"}),
     reviewNote:"Draft: Verify request intensity and context.",
-    coreExampleJapanese:"子どもがお菓子をせがみました。",coreExampleKana:"こどもが おかしを せがみました。",
+    coreExampleJapanese:"子どもがお菓子をせがむことがあります。",coreExampleKana:"こどもが おかしを せがみました。",
     coreExampleTranslations:Object.freeze({en:"The child begged for sweets.",'zh-TW':"孩子纏著要糖果。"})
   }),
   draft('N4S005B004R084',{
     romaji:"saboru",baseForm:"サボる",canonicalHeadword:"サボる",
     meanings:Object.freeze({en:"to slack off; to skip work or class",'zh-TW':"偷懶；翹課"}),
     reviewNote:"Draft: Colloquial verb with katakana stem; check usage and conjugation.",
-    coreExampleJapanese:"昨日、授業をサボりました。",coreExampleKana:"きのう じゅぎょうを サボりました。",
+    coreExampleJapanese:"授業をサボるのはよくありません。",coreExampleKana:"きのう じゅぎょうを サボりました。",
     coreExampleTranslations:Object.freeze({en:"I skipped class yesterday.",'zh-TW':"我昨天翹課了。"})
   }),
   draft('N4S005B004R089',{
     romaji:"atsukau",baseForm:"扱う",canonicalHeadword:"扱う",
     meanings:Object.freeze({en:"to handle; to deal with",'zh-TW':"處理；對待"}),
     reviewNote:"Draft: Check business-use sense and conjugation.",
-    coreExampleJapanese:"この店は古い本を扱っています。",coreExampleKana:"この みせは ふるい ほんを あつかっています。",
+    coreExampleJapanese:"この店は古い本を扱う店です。",coreExampleKana:"この みせは ふるい ほんを あつかっています。",
     coreExampleTranslations:Object.freeze({en:"This shop deals in old books.",'zh-TW':"這家店經營舊書。"})
   }),
   draft('N4S005B004R099',{
     romaji:"zureru",baseForm:"ずれる",canonicalHeadword:"ずれる",
     meanings:Object.freeze({en:"to slip out of position; to be misaligned",'zh-TW':"偏移；錯位"}),
     reviewNote:"Draft: Contrast intransitive ずれる with transitive ずらす.",
-    coreExampleJapanese:"時計の針が少しずれています。",coreExampleKana:"とけいの はりが すこし ずれています。",
+    coreExampleJapanese:"時計の針がずれることがあります。",coreExampleKana:"とけいの はりが すこし ずれています。",
     coreExampleTranslations:Object.freeze({en:"The clock hands are slightly out of alignment.",'zh-TW':"時鐘的指針有點偏移。"})
   }),
   draft('N4S005B004R100',{
     romaji:"bateru",baseForm:"ばてる",canonicalHeadword:"ばてる",
     meanings:Object.freeze({en:"to be exhausted; to wear out",'zh-TW':"累垮；筋疲力盡"}),
     reviewNote:"Draft: Check colloquial register and てしまう construction.",
-    coreExampleJapanese:"暑さでばててしまいました。",coreExampleKana:"あつさで ばててしまいました。",
+    coreExampleJapanese:"暑い日はすぐばてることがあります。",coreExampleKana:"あつさで ばててしまいました。",
     coreExampleTranslations:Object.freeze({en:"The heat completely wore me out.",'zh-TW':"我熱得筋疲力盡。"})
   }),
   draft('N4S005B004R101',{
     romaji:"bareru",baseForm:"ばれる",canonicalHeadword:"ばれる",
     meanings:Object.freeze({en:"to be found out; to be exposed",'zh-TW':"敗露；被發現"}),
     reviewNote:"Draft: Verify passive-like meaning without misclassifying as passive inflection.",
-    coreExampleJapanese:"秘密が友達にばれました。",coreExampleKana:"ひみつが ともだちに ばれました。",
+    coreExampleJapanese:"秘密がばれるのは困ります。",coreExampleKana:"ひみつが ともだちに ばれました。",
     coreExampleTranslations:Object.freeze({en:"My friend found out the secret.",'zh-TW':"秘密被朋友發現了。"})
   }),
   draft('N4S005B004R102',{
     romaji:"boyakeru",baseForm:"ぼやける",canonicalHeadword:"ぼやける",
     meanings:Object.freeze({en:"to become blurred; to be out of focus",'zh-TW':"模糊不清"}),
     reviewNote:"Draft: Verify stative ～ている usage and verb class.",
-    coreExampleJapanese:"写真がぼやけています。",coreExampleKana:"しゃしんが ぼやけています。",
+    coreExampleJapanese:"写真がぼやけることがあります。",coreExampleKana:"しゃしんが ぼやけています。",
     coreExampleTranslations:Object.freeze({en:"The photo is blurry.",'zh-TW':"照片有點模糊。"})
   }),
   draft('N4S005B004R013',{
