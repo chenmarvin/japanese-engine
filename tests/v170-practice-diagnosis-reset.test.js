@@ -56,4 +56,20 @@ assert.strictEqual(get('#practiceLearningEvidence').hidden,true);
 assert.strictEqual(get('#practiceRuleExplanation').hidden,true);
 assert.strictEqual(context.progressState.attempts.length,1);
 assert.strictEqual(diagnoses,1);
-console.log('PASS: v1.70 next question recreates Practice DOM and clears previous diagnostic, answer, and evidence without recording another attempt');
+for(const [selector,expectedMode] of [['#practiceMorphology','morphology'],['#practiceGrammar','grammar'],['#practiceVocabulary','vocabulary']]){
+  get('#practiceAnswer').value='飲む';
+  get('#practiceCheck').onclick();
+  assert.strictEqual(get('#practiceDiagnosticFeedback').hidden,false);
+  const before=context.progressState.attempts.length;
+  get(selector).onclick();
+  assert.strictEqual(context.practiceMode,expectedMode);
+  assert.strictEqual(get('#practiceDiagnosticFeedback').hidden,true);
+  assert.strictEqual(get('#practiceDiagnosticFeedback').textContent,'');
+  assert.strictEqual(get('#practiceFeedback').textContent,'');
+  assert.strictEqual(get('#practiceLearningEvidence').hidden,true);
+  assert.strictEqual(get('#practiceRuleExplanation').hidden,true);
+  assert.strictEqual(context.progressState.attempts.length,before);
+}
+assert.strictEqual(records,4);
+assert.strictEqual(diagnoses,4);
+console.log('PASS: v1.70 next question and mode switches clear diagnostic, answer, and evidence without adding progress attempts');
