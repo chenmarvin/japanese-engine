@@ -125,6 +125,20 @@ for(const [field,value] of [['formId','CF009'],['inputFormId','CF009'],['grammar
  const linked=adapter.link(matched,{...bundle,exercise:altered});
  assert.strictEqual(linked.attemptSequence,1);
 }
+// Progress.record prioritizes formId over inputFormId; the linker must mirror it.
+const dualFormExercise={...bundle.exercise,formId:'CF009',inputFormId:'CF010'};
+const dualFormState=progress.record(original,dualFormExercise,{correct:true,day:100});
+assert.strictEqual(dualFormState.attempts[0].formId,'CF009');
+assert.strictEqual(adapter.link(dualFormState,{...bundle,exercise:dualFormExercise}).attemptSequence,1);
+assert.throws(
+ ()=>adapter.link(dualFormState,{...bundle,exercise:{...dualFormExercise,formId:null}}),
+ /progress attempt mismatch/
+);
+const inputOnlyExercise={...bundle.exercise,formId:null,inputFormId:'CF010'};
+const inputOnlyState=progress.record(original,inputOnlyExercise,{correct:true,day:100});
+assert.strictEqual(inputOnlyState.attempts[0].formId,'CF010');
+assert.strictEqual(adapter.link(inputOnlyState,{...bundle,exercise:inputOnlyExercise}).attemptSequence,1);
+
 for(const [field,bad] of [['vocabularyId','V1'],['sentenceId','S1']]){
  const exercise={...bundle.exercise,[field]:bad};
  const evidence=field==='sentenceId'?{...bundle.evidence,sentenceId:bad}:bundle.evidence;
