@@ -13,6 +13,14 @@ assert.ok(progress>=0 && diagnosis>progress && feedback>diagnosis && main>feedba
 assert.strictEqual(scripts.filter(x=>x==='learning-diagnosis.js').length,1);
 assert.strictEqual(scripts.filter(x=>x==='learning-diagnostic-feedback.js').length,1);
 assert.ok(app.includes('id="practiceDiagnosticFeedback"'));
+assert.ok(app.includes('id="practiceDiagnosticHelpLinks"'));
+assert.ok(app.includes('help.getTopic(id)'));
+assert.ok(app.includes('help.getTopicsForSentencePattern(id)'));
+assert.ok(app.includes('help.getTopicsForGrammar(id)'));
+assert.ok(app.includes('help.getTopicsForExpression(id)'));
+assert.ok(app.includes('new Map(topics.map(t=>[t.id,t]))'));
+assert.ok(app.includes('data-help-id="'+ "'+t.id+'" +''));
+
 assert.ok(app.includes("JapaneseLearningDiagnosticFeedback.evaluate(progressState,bundle)"));
 assert.ok(app.includes("typeof JapaneseLearningDiagnosticFeedback.evaluate==='function' &&"));
 assert.ok(app.includes("typeof JapaneseLearningDiagnosticFeedback.describe==='function')"));
