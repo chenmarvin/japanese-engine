@@ -117,6 +117,15 @@ assert.throws(
   /evidence kinds mismatch/
 );
 
+for(const [field,bad] of [['vocabularyId','V1'],['sentenceId','S1']]){
+ const exercise={...bundle.exercise,[field]:bad};
+ const evidence=field==='sentenceId'?{...bundle.evidence,sentenceId:bad}:bundle.evidence;
+ const traceability={...bundle.traceability,[field]:bad};
+ const invalidBundle={...bundle,exercise,evidence,traceability};
+ const invalidState=progress.record(original,exercise,{correct:true,day:100});
+ assert.throws(()=>adapter.link(invalidState,invalidBundle),/learning evidence traceability mismatch/);
+}
+
 console.log(
   'PASS: v1.50 Progress Evidence links recorded attempts '+
   'to immutable Sentence and Help evidence without '+
