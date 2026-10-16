@@ -37,7 +37,7 @@ const elements={};
 function element(id){
   if(!elements[id]){
     elements[id]={
-      hidden:id==='helpView'||id==='practiceView',
+      hidden:id==='helpView'||id==='practiceView'||id==='v170Preview',
       value:'',
       textContent:'',
       innerHTML:'',
@@ -407,3 +407,19 @@ assert.strictEqual(element('helpBack').hidden,true);
 console.log('PASS: direct Help navigation does not reuse a prior Practice return target');
 
 
+
+// Draft preview contextual Help must preserve origin and scroll position.
+element('detailView').hidden=true;
+element('practiceView').hidden=true;
+element('helpView').hidden=true;
+element('v170Preview').hidden=false;
+scrollY=710;
+click({helpId:'HT000033'},'[data-help-id]');
+assert.strictEqual(element('helpView').hidden,false);
+assert.strictEqual(element('v170Preview').hidden,true);
+assert.strictEqual(element('helpBack').hidden,false);
+element('helpBack').onclick();
+assert.strictEqual(element('helpView').hidden,true);
+assert.strictEqual(element('v170Preview').hidden,false);
+assert.strictEqual(scrollY,710);
+console.log('PASS: draft preview contextual Help return preserves preview and scroll');
