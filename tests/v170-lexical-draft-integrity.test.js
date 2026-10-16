@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('assert');
+const integrity=require('../web/data/v170-lexical-draft-integrity.js');
+const report=integrity.audit();
+assert.strictEqual(report.draftCount,67);
+assert.strictEqual(report.workbookCount,67);
+assert.strictEqual(report.distinctCount,67);
+assert.deepStrictEqual(report.issues,[]);
+assert.strictEqual(report.passed,true);
+assert.strictEqual(report.promotionPerformed,false);
+assert(report.records.every(r=>r.sourceVerified));
+assert(Object.isFrozen(report)&&Object.isFrozen(report.issues)&&Object.isFrozen(report.records));
+console.log('PASS: all 67 provisional bilingual draft records have unique authoritative Source005 identities and complete examples');
