@@ -43,4 +43,18 @@ const second=progress.record(state,bundle.exercise,{correct:true,day:101});
 assert.strictEqual(feedback.evaluate(second,bundle).attemptSequence,2);
 assert.throws(()=>feedback.evaluate({attempts:[...second.attempts.slice(0,1),{...second.attempts[1],sequence:1}]},bundle),/progress attempt mismatch/);
 assert.throws(()=>feedback.evaluate(state,{...bundle,traceability:{...bundle.traceability,sentenceId:'S999999'}}),/mismatch/);
+for(const [field,bad] of [
+ ['sentencePatternIds','GP000001'],
+ ['grammarPatternIds','SP000001'],
+ ['expressionPatternIds','EP12']
+]){
+ const evidence={...bundle.evidence,structuralIds:{...bundle.evidence.structuralIds,[field]:[bad]}};
+ const kinds=['structural',...(evidence.helpIds.length?['contextual-help']:[])];
+ assert.throws(()=>feedback.evaluate(state,{...bundle,evidence:{...evidence,evidenceKinds:kinds}}),/invalid controlled structural reference ID/);
+}
+for(const bad of ['GP000001','Habc','',42]){
+ const evidence={...bundle.evidence,helpIds:[bad],evidenceKinds:['contextual-help',...(Object.values(bundle.evidence.structuralIds).some(ids=>ids.length)?['structural']:[])]};
+ evidence.evidenceKinds=evidence.evidenceKinds.includes('structural')?['structural','contextual-help']:['contextual-help'];
+ assert.throws(()=>feedback.evaluate(state,{...bundle,evidence,traceability:{...bundle.traceability,helpIds:[bad]}}),/invalid controlled Help reference ID/);
+}
 console.log('PASS: v1.70 diagnostic feedback links practice progress to observed outcome and contextual IDs without causal overclaim');
