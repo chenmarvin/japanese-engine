@@ -73,11 +73,11 @@ assert.strictEqual(progress.empty().attempts.length,0);
 const correct=progress.record(original,bundle.exercise,{correct:true,day:100});
 assert.strictEqual(feedback.evaluate(correct,bundle).outcome,'correct');
 assert.throws(()=>feedback.evaluate(original,bundle),/progress attempt mismatch/);
-assert.throws(()=>feedback.evaluate({attempts:[{...state.attempts[0],sequence:2}]},bundle),/progress attempt mismatch/);
-assert.throws(()=>feedback.evaluate({attempts:[{...state.attempts[0],sequence:0}]},bundle),/progress attempt mismatch/);
+assert.throws(()=>feedback.evaluate({attempts:[{...state.attempts[0],sequence:2}]},bundle),/progress attempt sequence history mismatch/);
+assert.throws(()=>feedback.evaluate({attempts:[{...state.attempts[0],sequence:0}]},bundle),/progress attempt sequence history mismatch/);
 const second=progress.record(state,bundle.exercise,{correct:true,day:101});
 assert.strictEqual(feedback.evaluate(second,bundle).attemptSequence,2);
-assert.throws(()=>feedback.evaluate({attempts:[...second.attempts.slice(0,1),{...second.attempts[1],sequence:1}]},bundle),/progress attempt mismatch/);
+assert.throws(()=>feedback.evaluate({attempts:[...second.attempts.slice(0,1),{...second.attempts[1],sequence:1}]},bundle),/progress attempt sequence history mismatch/);
 assert.throws(()=>feedback.evaluate(state,{...bundle,traceability:{...bundle.traceability,sentenceId:'S999999'}}),/mismatch/);
 for(const [field,bad] of [
  ['sentencePatternIds','GP000001'],
