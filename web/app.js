@@ -214,7 +214,14 @@ if(diagnosticRoot){
     :(locale==='en'
       ?'Correct response recorded; learning references are shown below.'
       :'已記錄正確作答；下方提供相關學習參考。');
-  diagnosticRoot.textContent=heading+' · '+uncertainty;
+  const referenceNote=diagnostic.referenceAvailability==='none'
+    ?(locale==='en'
+      ?'No controlled learning reference identified.'
+      :'目前沒有對應的受控學習參考資料。')
+    :(locale==='en'
+      ?'References provide study context, not a confirmed error cause.'
+      :'學習參考僅提供複習脈絡，不代表已確認錯誤原因。');
+  diagnosticRoot.textContent=heading+' · '+uncertainty+' '+referenceNote;
   diagnosticRoot.hidden=false;
 }
 }
