@@ -4,7 +4,7 @@
   else root.JapaneseLearningWeaknessAnalytics=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
-  const modes=Object.freeze(['vocabulary-recall','morphology-recall','grammar-recall']);
+  const modes=Object.freeze(['vocabulary-recall','morphology-recall','grammar-recall','unknown']);
   function summarize(state){
     if(!state||!Array.isArray(state.attempts))throw new Error('progress attempts required');
     const rows=state.attempts;
@@ -15,16 +15,17 @@
     let correct=0,repeatAttempts=0,missingSentenceContext=0,legacySequences=0;
     for(let i=0;i<rows.length;i++){
       const a=rows[i];
-      if(!a||!modes.includes(a.type)||typeof a.vocabularyId!=='string'||!a.vocabularyId||
+      if(!a||(a.type!==undefined&&!modes.includes(a.type))||typeof a.vocabularyId!=='string'||!a.vocabularyId||
          typeof a.correct!=='boolean'||(a.sequence!==undefined&&
          (!Number.isInteger(a.sequence)||a.sequence!==i+1))){
         throw new Error('invalid progress attempt history');
       }
       if(a.sequence===undefined)legacySequences++;
-      const mode=byMode[a.type];
+      const resolvedMode=a.type===undefined?'unknown':a.type;
+      const mode=byMode[resolvedMode];
       mode.attempts++;
       if(a.correct){correct++;mode.correct++;}else mode.incorrect++;
-      modeVocab.get(a.type).add(a.vocabularyId);
+      modeVocab.get(resolvedMode).add(a.vocabularyId);
       if(seen.has(a.vocabularyId))repeatAttempts++;
       seen.set(a.vocabularyId,(seen.get(a.vocabularyId)||0)+1);
       if(typeof a.sentenceId!=='string'||!/^S[0-9]{6}$/.test(a.sentenceId))missingSentenceContext++;
