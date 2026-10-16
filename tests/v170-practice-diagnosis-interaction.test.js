@@ -41,6 +41,12 @@ for(const locale of ['zh-TW','en','bi']){
     JapaneseProgressEngine:{record(previous,q,result){records++;assert.strictEqual(q,sample.exercise);assert.strictEqual(result.correct,correct);assert(Number.isInteger(result.day));return {attempts:[...previous.attempts,result]}}},
     JapaneseLearningProgressEvidence:{link(previous,actual){traceLinks++;assert.strictEqual(actual,bundle);return {attemptSequence:previous.attempts.length}}},
     JapaneseLearningDiagnosticFeedback:{evaluate(previous,actual){diagnosticCalls++;assert.strictEqual(actual,bundle);return {attemptSequence:previous.attempts.length,outcome:correct?'correct':'incorrect',errorCause:'unclassified',causalInferenceMade:false,referenceAvailability:'available',referenceCount:1,referenceIds:{sentencePatternIds:['SP000001'],grammarPatternIds:[],expressionPatternIds:[],helpIds:[]},explanationStatus:'not-determined'}},describe:require('../web/learning-diagnostic-feedback.js').describe},
+    globalThis:{JapaneseHelpEngine:{
+      getTopic:id=>id==='HT000034'?{id}:null,
+      getTopicsForSentencePattern:id=>id==='SP000001'?[{id:'HT000034'}]:[],
+      getTopicsForGrammar:()=>[],
+      getTopicsForExpression:()=>[]
+    }},
     progressState:state,saveProgress:()=>{saves++},renderProgress:()=>{progressRenders++},
     renderPracticeLearningEvidence:evidence=>{assert.strictEqual(evidence,hasEvidence?bundle.evidence:null);evidenceRenders++;get('#practiceLearningEvidence').hidden=!evidence},
     locale,practiceMode:sample.mode,practiceIndex:0,vocab:[vocabulary],
@@ -61,6 +67,12 @@ for(const locale of ['zh-TW','en','bi']){
    assert.strictEqual(get('#practiceLearningEvidence').hidden,!hasEvidence);
    assert.strictEqual(diagnosticCalls,hasEvidence?1:0);
    assert.strictEqual(get('#practiceDiagnosticFeedback').hidden,!hasEvidence);
+   const helpLinks=get('#practiceDiagnosticHelpLinks');
+   assert.strictEqual(helpLinks.hidden,!hasEvidence);
+   if(hasEvidence){
+     assert.ok(helpLinks.innerHTML.includes('data-help-id="HT000034"'));
+     assert.strictEqual((helpLinks.innerHTML.match(/data-help-id=/g)||[]).length,1);
+   }else assert.strictEqual(helpLinks.innerHTML,'');
    {
      const message=get('#practiceDiagnosticFeedback').textContent;
      if(hasEvidence)assert.ok(message.includes(correct?(locale==='en'?'Correct response recorded':'已記錄正確作答'):(locale==='en'?'Cause not determined':'尚無法判定錯誤原因')));
