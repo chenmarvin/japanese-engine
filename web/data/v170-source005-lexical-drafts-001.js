@@ -246,6 +246,146 @@ const records=Object.freeze([
     coreExampleJapanese:"今日は仕事がしんどいです。",coreExampleKana:"きょうは しごとが しんどいです。",
     coreExampleTranslations:Object.freeze({en:"Work is exhausting today.",'zh-TW':"今天工作很累。"})
   }),
+  draft('N4S005B004R095',{
+    romaji:"nasu",baseForm:"成す",canonicalHeadword:"成す",
+    meanings:Object.freeze({en:"to accomplish; to form",'zh-TW':"完成；構成"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"大きな仕事を成すには時間が必要です。",coreExampleKana:"おおきな しごとを なすには じかんが ひつようです。",
+    coreExampleTranslations:Object.freeze({en:"Accomplishing a major task takes time.",'zh-TW':"完成大事業需要時間。"})
+  }),
+  draft('N4S005B004R113',{
+    romaji:"hikareru",baseForm:"惹かれる",canonicalHeadword:"惹かれる",
+    meanings:Object.freeze({en:"to be attracted to; to be charmed by",'zh-TW':"被吸引；著迷"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"彼女の考え方に惹かれる人は多いです。",coreExampleKana:"かのじょの かんがえかたに ひかれる ひとは おおいです。",
+    coreExampleTranslations:Object.freeze({en:"Many people are drawn to her way of thinking.",'zh-TW':"很多人被她的思考方式吸引。"})
+  }),
+  draft('N4S005B004R115',{
+    romaji:"hikkakeru",baseForm:"引っ掛ける",canonicalHeadword:"引っ掛ける",
+    meanings:Object.freeze({en:"to hang on; to hook onto",'zh-TW':"掛上；鉤住"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"壁に上着を引っ掛ける場所があります。",coreExampleKana:"かべに うわぎを ひっかける ばしょが あります。",
+    coreExampleTranslations:Object.freeze({en:"There is a place to hang a jacket on the wall.",'zh-TW':"牆上有可以掛外套的地方。"})
+  }),
+  draft('N4S005B004R123',{
+    romaji:"hateru",baseForm:"果てる",canonicalHeadword:"果てる",
+    meanings:Object.freeze({en:"to come to an end; to be exhausted",'zh-TW':"終結；耗盡"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"旅が果てるまで歩き続けます。",coreExampleKana:"たびが はてるまで あるきつづけます。",
+    coreExampleTranslations:Object.freeze({en:"I will keep walking until the journey ends.",'zh-TW':"我會一直走到旅程結束。"})
+  }),
+  draft('N4S005B004R129',{
+    romaji:"kessuru",baseForm:"決する",canonicalHeadword:"決する",
+    meanings:Object.freeze({en:"to decide; to settle",'zh-TW':"決定；裁決"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"勝負を決するのは最後の一手です。",coreExampleKana:"しょうぶを けっするのは さいごの いってです。",
+    coreExampleTranslations:Object.freeze({en:"The final move decides the match.",'zh-TW':"最後一招決定勝負。"})
+  }),
+  draft('N4S005B004R133',{
+    romaji:"sessuru",baseForm:"接する",canonicalHeadword:"接する",
+    meanings:Object.freeze({en:"to interact with; to come into contact with",'zh-TW':"接觸；相處"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"人に接する時は礼儀が大切です。",coreExampleKana:"ひとに せっする ときは れいぎが たいせつです。",
+    coreExampleTranslations:Object.freeze({en:"Courtesy matters when interacting with people.",'zh-TW':"與人相處時禮貌很重要。"})
+  }),
+  draft('N4S005B004R136',{
+    romaji:"zokusuru",baseForm:"属する",canonicalHeadword:"属する",
+    meanings:Object.freeze({en:"to belong to; to be affiliated with",'zh-TW':"屬於；隸屬"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"この島は日本に属する地域です。",coreExampleKana:"この しまは にほんに ぞくする ちいきです。",
+    coreExampleTranslations:Object.freeze({en:"This island is a region belonging to Japan.",'zh-TW':"這座島是屬於日本的地區。"})
+  }),
+  draft('N4S005B004R137',{
+    romaji:"tassuru",baseForm:"達する",canonicalHeadword:"達する",
+    meanings:Object.freeze({en:"to reach; to attain",'zh-TW':"達到；抵達"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"気温が三十度に達する日もあります。",coreExampleKana:"きおんが さんじゅうどに たっする ひも あります。",
+    coreExampleTranslations:Object.freeze({en:"On some days the temperature reaches thirty degrees.",'zh-TW':"有些日子氣溫會達到三十度。"})
+  }),
+  draft('N4S005B004R139',{
+    romaji:"tekisuru",baseForm:"適する",canonicalHeadword:"適する",
+    meanings:Object.freeze({en:"to be suitable for",'zh-TW':"適合"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"この土地は米作りに適する場所です。",coreExampleKana:"この とちは こめづくりに てきする ばしょです。",
+    coreExampleTranslations:Object.freeze({en:"This land is suitable for growing rice.",'zh-TW':"這片土地適合種稻米。"})
+  }),
+  draft('N4S005B004R142',{
+    romaji:"hassuru",baseForm:"発する",canonicalHeadword:"発する",
+    meanings:Object.freeze({en:"to emit; to utter",'zh-TW':"發出；說出"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"機械が大きな音を発することがあります。",coreExampleKana:"きかいが おおきな おとを はっすることが あります。",
+    coreExampleTranslations:Object.freeze({en:"Machines sometimes emit loud noises.",'zh-TW':"機器有時會發出很大的聲音。"})
+  }),
+  draft('N4S005B004R144',{
+    romaji:"hansuru",baseForm:"反する",canonicalHeadword:"反する",
+    meanings:Object.freeze({en:"to go against; to contradict",'zh-TW':"違反；背離"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"規則に反する行動はやめましょう。",coreExampleKana:"きそくに はんする こうどうは やめましょう。",
+    coreExampleTranslations:Object.freeze({en:"Let's avoid actions that violate the rules.",'zh-TW':"不要做違反規則的行為。"})
+  }),
+  draft('N4S005B004R154',{
+    romaji:"sosokkashii",baseForm:"そそっかしい",canonicalHeadword:"そそっかしい",
+    meanings:Object.freeze({en:"careless; hasty",'zh-TW':"粗心的；冒失的"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"彼はそそっかしいところがあります。",coreExampleKana:"かれは そそっかしい ところが あります。",
+    coreExampleTranslations:Object.freeze({en:"He can be rather careless.",'zh-TW':"他有時相當粗心。"})
+  }),
+  draft('N4S005B004R156',{
+    romaji:"darui",baseForm:"怠い",canonicalHeadword:"怠い",
+    meanings:Object.freeze({en:"sluggish; weary",'zh-TW':"倦怠的；無精打采的"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"今日は体が怠いです。",coreExampleKana:"きょうは からだが だるいです。",
+    coreExampleTranslations:Object.freeze({en:"My body feels sluggish today.",'zh-TW':"今天身體覺得很倦怠。"})
+  }),
+  draft('N4S005B004R161',{
+    romaji:"dekai",baseForm:"でかい",canonicalHeadword:"でかい",
+    meanings:Object.freeze({en:"huge; big (informal)",'zh-TW':"巨大的；很大（口語）"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"あの犬は本当にでかいです。",coreExampleKana:"あの いぬは ほんとうに でかいです。",
+    coreExampleTranslations:Object.freeze({en:"That dog is really huge.",'zh-TW':"那隻狗真的很大。"})
+  }),
+  draft('N4S005B004R165',{
+    romaji:"yabai",baseForm:"やばい",canonicalHeadword:"やばい",
+    meanings:Object.freeze({en:"risky; dangerous (informal)",'zh-TW':"危險的；不妙的（口語）"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"この道は夜になるとやばいです。",coreExampleKana:"この みちは よるに なると やばいです。",
+    coreExampleTranslations:Object.freeze({en:"This road is dangerous at night.",'zh-TW':"這條路晚上很危險。"})
+  }),
+  draft('N4S005B004R166',{
+    romaji:"meihaku",baseForm:"明白",canonicalHeadword:"明白",
+    meanings:Object.freeze({en:"clear; obvious",'zh-TW':"明白的；顯而易見的"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"理由は明白です。",coreExampleKana:"りゆうは めいはくです。",
+    coreExampleTranslations:Object.freeze({en:"The reason is obvious.",'zh-TW':"理由很明顯。"})
+  }),
+  draft('N4S005B004R167',{
+    romaji:"ayafuya",baseForm:"あやふや",canonicalHeadword:"あやふや",
+    meanings:Object.freeze({en:"vague; uncertain",'zh-TW':"模糊不清的；不確定的"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"説明があやふやで困りました。",coreExampleKana:"せつめいが あやふやで こまりました。",
+    coreExampleTranslations:Object.freeze({en:"The explanation was vague and caused trouble.",'zh-TW':"說明含糊不清，讓人很困擾。"})
+  }),
+  draft('N4S005B004R172',{
+    romaji:"zonzai",baseForm:"ぞんざい",canonicalHeadword:"ぞんざい",
+    meanings:Object.freeze({en:"rude; careless",'zh-TW':"粗魯的；草率的"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"ぞんざいな言葉遣いは避けましょう。",coreExampleKana:"ぞんざいな ことばづかいは さけましょう。",
+    coreExampleTranslations:Object.freeze({en:"Let's avoid rude language.",'zh-TW':"應避免粗魯的措辭。"})
+  }),
+  draft('N4S005B004R175',{
+    romaji:"hetoheto",baseForm:"ヘトヘト",canonicalHeadword:"ヘトヘト",
+    meanings:Object.freeze({en:"completely exhausted",'zh-TW':"筋疲力盡的"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"仕事の後はヘトヘトです。",coreExampleKana:"しごとの あとは ヘトヘトです。",
+    coreExampleTranslations:Object.freeze({en:"I'm completely exhausted after work.",'zh-TW':"工作後我筋疲力盡。"})
+  }),
+  draft('N4S005B004R180',{
+    romaji:"enerugisshu",baseForm:"エネルギッシュ",canonicalHeadword:"エネルギッシュ",
+    meanings:Object.freeze({en:"energetic; vigorous",'zh-TW':"精力充沛的"}),
+    reviewNote:'Draft: verify lexical sense, usage, register, orthography and curriculum fit against Source005.',
+    coreExampleJapanese:"彼女はいつもエネルギッシュです。",coreExampleKana:"かのじょは いつも エネルギッシュです。",
+    coreExampleTranslations:Object.freeze({en:"She is always energetic.",'zh-TW':"她總是精力充沛。"})
+  }),
   draft('N4S005B004R013',{
     romaji:'okyakusama',
     baseForm:'お客様',
