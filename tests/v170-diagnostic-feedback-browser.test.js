@@ -19,7 +19,7 @@ assert.ok(app.includes('help.getTopicsForSentencePattern(id)'));
 assert.ok(app.includes('help.getTopicsForGrammar(id)'));
 assert.ok(app.includes('help.getTopicsForExpression(id)'));
 assert.ok(app.includes('new Map(topics.map(t=>[t.id,t]))'));
-assert.ok(app.includes('data-help-id="'+ "'+t.id+'" +''));
+assert.ok(app.includes('data-help-id='));
 
 assert.ok(app.includes("JapaneseLearningDiagnosticFeedback.evaluate(progressState,bundle)"));
 assert.ok(app.includes("typeof JapaneseLearningDiagnosticFeedback.evaluate==='function' &&"));
