@@ -10,11 +10,17 @@ const excludedSourceIds=new Set(queue.records.map(r=>String(r.sourceEntryId)));
 function discover(limit=500){
   if(!Number.isSafeInteger(limit)||limit<0||limit>5000)throw new RangeError('limit must be an integer from 0 to 5000');
   const seenKeys=new Set(),seenEntries=new Set(),records=[];
+  const excludedReasons={masterOrReserveSurface:0,reserveSourceEntry:0,duplicateSurface:0,duplicateSourceEntry:0,invalidSourceRecord:0};
   let eligibleEvidenceCount=0;
   for(const source of evidence.reviewable){
-    if(!source||typeof source.entryId!=='string'||typeof source.japanese!=='string'||typeof source.kana!=='string')continue;
+    if(!source||typeof source.entryId!=='string'||!source.entryId.trim()||typeof source.japanese!=='string'||!source.japanese.trim()||typeof source.kana!=='string'||!source.kana.trim()){
+      excludedReasons.invalidSourceRecord++;continue;
+    }
     const identity=key(source),sourceId=String(source.entryId);
-    if(excludedKeys.has(identity)||excludedSourceIds.has(sourceId)||seenKeys.has(identity)||seenEntries.has(sourceId))continue;
+    if(excludedKeys.has(identity)){excludedReasons.masterOrReserveSurface++;continue;}
+    if(excludedSourceIds.has(sourceId)){excludedReasons.reserveSourceEntry++;continue;}
+    if(seenKeys.has(identity)){excludedReasons.duplicateSurface++;continue;}
+    if(seenEntries.has(sourceId)){excludedReasons.duplicateSourceEntry++;continue;}
     seenKeys.add(identity);seenEntries.add(sourceId);
     eligibleEvidenceCount++;
     if(records.length<limit)records.push(Object.freeze({
@@ -35,6 +41,7 @@ function discover(limit=500){
     returnedCount:records.length,
     requestedLimit:limit,
     records:Object.freeze(records),
+    exclusionCounts:Object.freeze(excludedReasons),
     promotionPerformed:false
   });
 }
