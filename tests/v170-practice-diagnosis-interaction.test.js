@@ -79,6 +79,24 @@ for(const locale of ['zh-TW','en','bi']){
      else assert.strictEqual(message,'');
    }
    if(hasEvidence){
+     // Unresolved controlled references must never become fabricated Help buttons.
+     context.globalThis.JapaneseHelpEngine={
+       getTopic:()=>null,
+       getTopicsForSentencePattern:()=>[],
+       getTopicsForGrammar:()=>[],
+       getTopicsForExpression:()=>[]
+     };
+     context.progressState={attempts:[]};
+     nodes.delete('#practiceDiagnosticFeedback');
+     nodes.delete('#practiceDiagnosticHelpLinks');
+     vm.runInContext('renderPractice();',context);
+     get('#practiceAnswer').value=correct?sample.correct:'飲む';
+     get('#practiceCheck').onclick();
+     assert.strictEqual(get('#practiceDiagnosticHelpLinks').hidden,true);
+     assert.strictEqual(get('#practiceDiagnosticHelpLinks').innerHTML,'');
+     assert.ok(get('#practiceDiagnosticFeedback').textContent.includes('SP000001'));
+   }
+   if(hasEvidence){
      // An incomplete optional adapter must not disrupt the core Practice workflow.
      context.JapaneseLearningDiagnosticFeedback.describe=undefined;
      context.progressState={attempts:[]};
