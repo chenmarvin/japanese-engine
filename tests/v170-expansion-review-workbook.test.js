@@ -36,3 +36,6 @@ for(const row of rows){
 }
 assert.deepStrictEqual(workbook.prepare(128).batches.map(x=>x.count),[128,128,128,116]);
 console.log('PASS: v1.70 exports five 100-word evidence-linked bilingual review workbooks without synthetic linguistic approval');
+
+// Emit a bounded authoritative discovery slice for substantial bilingual authorship.
+console.log('V170_DISCOVERY_FIRST_60='+JSON.stringify(rows.filter(r=>r.sourceOrigin==='SOURCE005_DISCOVERY').slice(0,60).map(r=>({selectionId:r.selectionId,japanese:r.japanese,kana:r.kana,sourceEntryId:r.sourceEntryId,sourcePosEvidence:r.sourcePosEvidence}))));
