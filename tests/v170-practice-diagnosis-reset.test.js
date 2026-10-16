@@ -33,7 +33,7 @@ const context={
  JapaneseProgressEngine:{record(state,q,result){records++;return {attempts:[...state.attempts,result]}}},
  JapaneseLearningProgressEvidence:{link(state){return {attemptSequence:state.attempts.length}}},
  JapaneseLearningDiagnosticFeedback:{
-  evaluate(state){diagnoses++;return {attemptSequence:state.attempts.length,outcome:'incorrect',errorCause:'unclassified',causalInferenceMade:false,referenceAvailability:'none',explanationStatus:'not-determined'}},
+  evaluate(state){diagnoses++;return {attemptSequence:state.attempts.length,outcome:'incorrect',errorCause:'unclassified',causalInferenceMade:false,referenceAvailability:'none',referenceCount:0,referenceIds:{sentencePatternIds:[],grammarPatternIds:[],expressionPatternIds:[],helpIds:[]},explanationStatus:'not-determined'}},
   describe:require('../web/learning-diagnostic-feedback.js').describe
  },
  JapanesePracticeRuleExplanationUI:{render(){}},
