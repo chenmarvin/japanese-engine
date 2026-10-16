@@ -147,7 +147,7 @@ assert.strictEqual(latest.correct,false);
 assert.strictEqual(state.attempts.length,1);
 for(const sequence of [1,3,0,'2']){
  const tampered={attempts:[secondState.attempts[0],{...secondState.attempts[1],sequence}]};
- assert.throws(()=>adapter.link(tampered,bundle),/progress attempt mismatch/);
+ assert.throws(()=>adapter.link(tampered,bundle),/progress attempt sequence history mismatch/);
 }
 for(const firstSequence of [0,2,'1',null]){
  const corrupted={attempts:[{...secondState.attempts[0],sequence:firstSequence},secondState.attempts[1]]};
