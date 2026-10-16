@@ -40,6 +40,7 @@
       if(!attempt||
          !Number.isInteger(attempt.sequence)||
          attempt.sequence<1||
+         attempt.sequence!==state.attempts.length||
          attempt.type!==exercise.type||
          attempt.vocabularyId!==exercise.vocabularyId||
          attempt.sentenceId!==exercise.sentenceId||
