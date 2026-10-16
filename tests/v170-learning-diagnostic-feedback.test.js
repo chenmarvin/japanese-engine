@@ -30,6 +30,16 @@ assert.strictEqual(JSON.stringify(state),snapshot);
 assert.ok(feedback.describe(result,'en').includes('Cause not determined'));
 assert.ok(feedback.describe(result,'zh-TW').includes('尚無法判定錯誤原因'));
 assert.ok(feedback.describe(result,'en').includes('not a confirmed error cause'));
+const listed=Object.values(result.referenceIds).flat();
+for(const id of listed){
+ assert.ok(feedback.describe(result,'en').includes(id));
+ assert.ok(feedback.describe(result,'zh-TW').includes(id));
+}
+const noRefs={...result,
+ referenceIds:{sentencePatternIds:[],grammarPatternIds:[],expressionPatternIds:[],helpIds:[]},
+ referenceCount:0,referenceAvailability:'none'};
+assert.ok(!feedback.describe(noRefs,'en').includes('Controlled IDs:'));
+assert.ok(feedback.describe(noRefs,'en').includes('No controlled learning reference identified.'));
 assert.throws(()=>feedback.describe({...result,causalInferenceMade:true},'en'),/validated/);
 assert.throws(()=>feedback.describe({...result,errorCause:'grammar'},'en'),/validated/);
 assert.throws(()=>feedback.describe({...result,referenceAvailability:'unknown'},'en'),/validated/);
