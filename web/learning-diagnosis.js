@@ -26,7 +26,19 @@
         throw new Error('valid structural evidence IDs required');
       }
     }
-    if(!Array.isArray(linkedEvidence.helpIds)) throw new Error('Help evidence IDs required');
+    if(!Array.isArray(linkedEvidence.helpIds) ||
+       linkedEvidence.helpIds.some(id=>typeof id!=='string'||!id)) {
+      throw new Error('valid Help evidence IDs required');
+    }
+    const allIds=[
+      ...structural.sentencePatternIds,
+      ...structural.grammarPatternIds,
+      ...structural.expressionPatternIds,
+      ...linkedEvidence.helpIds
+    ];
+    if(new Set(allIds).size!==allIds.length){
+      throw new Error('duplicate contextual evidence ID');
+    }
     const context=Object.freeze({
       sentencePatternIds:Object.freeze([...structural.sentencePatternIds]),
       grammarPatternIds:Object.freeze([...structural.grammarPatternIds]),
