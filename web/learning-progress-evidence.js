@@ -35,6 +35,13 @@
         throw new Error('learning evidence traceability mismatch');
       }
 
+      // Validate the recorded sequence chain, not only its final entry.
+      if(state.attempts.some((entry,index)=>
+        !entry||!Number.isInteger(entry.sequence)||entry.sequence!==index+1
+      )){
+        throw new Error('progress attempt sequence history mismatch');
+      }
+
       const attempt=state.attempts[state.attempts.length-1];
 
       if(!attempt||
