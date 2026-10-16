@@ -97,6 +97,9 @@ for(const locale of ['zh-TW','en','bi']){
      assert.ok(get('#practiceDiagnosticFeedback').textContent.includes('SP000001'));
    }
    if(hasEvidence){
+     // Reset counters to isolate the optional-adapter fallback check.
+     checks=0;records=0;saves=0;progressRenders=0;
+     evidenceRenders=0;traceLinks=0;ruleRenders=0;diagnosticCalls=0;
      // An incomplete optional adapter must not disrupt the core Practice workflow.
      context.JapaneseLearningDiagnosticFeedback.describe=undefined;
      context.progressState={attempts:[]};
