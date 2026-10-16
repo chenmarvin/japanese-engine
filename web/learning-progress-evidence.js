@@ -27,8 +27,8 @@
       const evidence=bundle.evidence;
       const trace=bundle.traceability;
 
-      if(!exercise.vocabularyId||
-         !exercise.sentenceId||
+      if(!/^V[0-9]{6}$/.test(exercise.vocabularyId)||
+         !/^S[0-9]{6}$/.test(exercise.sentenceId)||
          exercise.vocabularyId!==trace.vocabularyId||
          exercise.sentenceId!==trace.sentenceId||
          exercise.sentenceId!==evidence.sentenceId){
