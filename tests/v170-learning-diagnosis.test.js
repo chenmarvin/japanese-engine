@@ -21,7 +21,7 @@ assert.strictEqual(engine.diagnose({...base,correct:true}).outcome,'correct');
 assert.strictEqual(engine.diagnose({...base,exerciseType:'grammar-recall'}).observedMode,'grammar');
 assert.strictEqual(engine.diagnose({...base,exerciseType:'morphology-recall'}).observedMode,'morphology');
 assert.strictEqual(engine.diagnose({...base,exerciseType:'unsupported'}).observedMode,null);
-for(const bad of [null,{}, {...base,attemptSequence:0},{...base,correct:'false'},{...base,structuralIds:{}},{...base,helpIds:null}]) {
+for(const bad of [null,{}, {...base,attemptSequence:0},{...base,correct:'false'},{...base,structuralIds:{}},{...base,helpIds:null},{...base,helpIds:['']},{...base,helpIds:[42]},{...base,helpIds:['H001','H001']},{...base,structuralIds:{...base.structuralIds,sentencePatternIds:['SP000001','SP000001']}}]) {
   assert.throws(()=>engine.diagnose(bad));
 }
 console.log('PASS: v1.70 learning diagnosis links observed attempt mode and structure without inventing error causes');
