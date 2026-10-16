@@ -117,6 +117,14 @@ assert.throws(
   /evidence kinds mismatch/
 );
 
+// The last recorded attempt must match the selected form and grammar, not just V/S IDs.
+for(const [field,value] of [['formId','CF009'],['inputFormId','CF009'],['grammarPatternId','GP000001']]){
+ const altered={...bundle.exercise,[field]:value};
+ assert.throws(()=>adapter.link(state,{...bundle,exercise:altered}),/progress attempt mismatch/);
+ const matched=progress.record(original,altered,{correct:true,day:100});
+ const linked=adapter.link(matched,{...bundle,exercise:altered});
+ assert.strictEqual(linked.attemptSequence,1);
+}
 for(const [field,bad] of [['vocabularyId','V1'],['sentenceId','S1']]){
  const exercise={...bundle.exercise,[field]:bad};
  const evidence=field==='sentenceId'?{...bundle.evidence,sentenceId:bad}:bundle.evidence;
