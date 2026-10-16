@@ -496,3 +496,29 @@ assert(Object.isFrozen(crossLevelVocabulary[1]));
 console.log(
   'PASS: v0.60 adaptive execution is corpus-neutral across V000600/V000601 and does not mutate controlled N5/N4 vocabulary'
 );
+
+
+/* v1.70: observed review is opt-in, evidence-checked, due-only and deterministic. */
+const observedAnalytics=require('../web/learning-weakness-analytics.js');
+const observedEvidence=observedAnalytics.summarize({
+ attempts:reviewProgress.attempts.map((a,i)=>({...a,sequence:i+1,type:'vocabulary-recall'}))
+});
+const observedPlan=adaptive.create(reviewVocab,reviewProgress,mastery,reviewGoal,reviewRecommendations,{
+ now:reviewNow,target:5,newLimit:5,observedReview:observedEvidence
+});
+assert.strictEqual(observedPlan.vocabularyIds[0],'R1');
+assert.strictEqual(observedPlan.selections[0].reason,'observed-review');
+assert.deepStrictEqual(observedPlan.vocabularyIds,
+ adaptive.create(reviewVocab,reviewProgress,mastery,reviewGoal,reviewRecommendations,{
+  now:reviewNow,target:5,newLimit:5,observedReview:observedEvidence
+ }).vocabularyIds);
+const tamperedEvidence={reviewCandidates:observedEvidence.reviewCandidates.map(x=>({...x,correct:999}))};
+const tamperedPlan=adaptive.create(reviewVocab,reviewProgress,mastery,reviewGoal,reviewRecommendations,{
+ now:reviewNow,target:5,newLimit:5,observedReview:tamperedEvidence
+});
+assert(!tamperedPlan.selections.some(x=>x.reason==='observed-review'));
+assert.deepStrictEqual(
+ adaptive.create(reviewVocab,reviewProgress,mastery,reviewGoal,reviewRecommendations,{
+  now:reviewNow,target:5,newLimit:5
+ }).vocabularyIds,reviewNormal.vocabularyIds);
+console.log('PASS: v1.70 observed review priorities require matching recorded outcomes and due eligibility');
