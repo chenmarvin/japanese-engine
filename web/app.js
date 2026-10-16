@@ -216,9 +216,9 @@ if(helpLinksRoot && globalThis.JapaneseHelpEngine && diagnostic.referenceIds){
  const ids=diagnostic.referenceIds;
  const topics=[
   ...(ids.helpIds||[]).map(id=>help.getTopic(id)),
-  ...(ids.sentencePatternIds||[]).flatMap(id=>help.getTopicsForSentencePattern(id)),
-  ...(ids.grammarPatternIds||[]).flatMap(id=>help.getTopicsForGrammar(id)),
-  ...(ids.expressionPatternIds||[]).flatMap(id=>help.getTopicsForExpression(id))
+  ...(ids.sentencePatternIds||[]).map(id=>help.getTopicsForSentencePattern(id)).flat(),
+  ...(ids.grammarPatternIds||[]).map(id=>help.getTopicsForGrammar(id)).flat(),
+  ...(ids.expressionPatternIds||[]).map(id=>help.getTopicsForExpression(id)).flat()
  ].filter(Boolean);
  const unique=[...new Map(topics.map(t=>[t.id,t])).values()];
  helpLinksRoot.innerHTML=unique.map(t=>
