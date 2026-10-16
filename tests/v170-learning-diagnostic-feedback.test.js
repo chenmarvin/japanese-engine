@@ -33,6 +33,16 @@ assert.ok(feedback.describe(result,'en').includes('not a confirmed error cause')
 assert.throws(()=>feedback.describe({...result,causalInferenceMade:true},'en'),/validated/);
 assert.throws(()=>feedback.describe({...result,errorCause:'grammar'},'en'),/validated/);
 assert.throws(()=>feedback.describe({...result,referenceAvailability:'unknown'},'en'),/validated/);
+for(const invalid of [
+ {...result,referenceCount:result.referenceCount+1},
+ {...result,referenceCount:-1},
+ {...result,referenceCount:'1'},
+ {...result,referenceAvailability:result.referenceCount?'none':'available'},
+ {...result,referenceIds:{...result.referenceIds,helpIds:[...result.referenceIds.helpIds,'HT999999']}},
+ {...result,referenceIds:null}
+]){
+ assert.throws(()=>feedback.describe(invalid,'en'),/validated non-causal diagnostic result required/);
+}
 assert.strictEqual(progress.empty().attempts.length,0);
 const correct=progress.record(original,bundle.exercise,{correct:true,day:100});
 assert.strictEqual(feedback.evaluate(correct,bundle).outcome,'correct');
