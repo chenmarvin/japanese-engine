@@ -151,11 +151,11 @@ assert.ok(
   'progress dashboard must derive Session History momentum'
 );
 assert.ok(
-  appSource.includes('target:20,newLimit:5,momentum,scheduleResolver}'),
+  appSource.includes('target:20,newLimit:5,momentum,scheduleResolver,observedReview:observed}'),
   'progress planner must consume the derived Session History momentum'
 );
 assert.ok(
-  appSource.includes('target:10,newLimit:5,momentum:JapaneseSessionHistory.momentum(sessionHistory),scheduleResolver}'),
+  appSource.includes('target:10,newLimit:5,momentum:JapaneseSessionHistory.momentum(sessionHistory),scheduleResolver,observedReview:JapaneseLearningWeaknessAnalytics.summarize(progressState)}'),
   'planned-session creation must consume Session History momentum'
 );
 console.log('PASS: v0.45 browser wires Session History momentum into both adaptive planning paths');
