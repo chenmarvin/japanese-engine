@@ -31,7 +31,18 @@
        result.referenceIds[name].some(id=>typeof id!=='string'||!id))){
       throw new Error('validated non-causal diagnostic result required');
     }
-    const count=groups.reduce((n,name)=>n+result.referenceIds[name].length,0);
+    const patterns={
+      sentencePatternIds:/^SP[0-9]{6}$/,
+      grammarPatternIds:/^GP[0-9]{6}$/,
+      expressionPatternIds:/^EP[0-9]{6}$/,
+      helpIds:/^HT[0-9]{6}$/
+    };
+    const allIds=groups.flatMap(name=>result.referenceIds[name]);
+    if(groups.some(name=>result.referenceIds[name].some(id=>!patterns[name].test(id))) ||
+       new Set(allIds).size!==allIds.length){
+      throw new Error('validated non-causal diagnostic result required');
+    }
+    const count=allIds.length;
     if(result.referenceCount!==count ||
        result.referenceAvailability!==(count?'available':'none')){
       throw new Error('validated non-causal diagnostic result required');
