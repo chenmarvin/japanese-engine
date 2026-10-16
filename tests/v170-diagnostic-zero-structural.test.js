@@ -28,6 +28,14 @@ for(const correct of [true,false]){
     assert.deepStrictEqual(result.referenceIds.expressionPatternIds,[]);
     assert.deepStrictEqual(result.referenceIds.helpIds,ids);
     assert.ok(Object.isFrozen(result.referenceIds.helpIds));
+    const en=feedback.describe(result,'en');
+    const zh=feedback.describe(result,'zh-TW');
+    assert.strictEqual(en.includes('learning references are shown below'),ids.length>0);
+    assert.strictEqual(zh.includes('下方提供相關學習參考'),ids.length>0);
+    if(!ids.length){
+      assert.ok(en.includes('No controlled learning reference identified.'));
+      assert.ok(zh.includes('目前沒有對應的受控學習參考資料。'));
+    }
   }
   assert.strictEqual(JSON.stringify(state),before);
 }
