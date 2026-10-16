@@ -25,7 +25,11 @@
       expressionPatternIds:result.evidenceContext.expressionPatternIds,
       helpIds:result.evidenceContext.helpIds
     });
+    const referenceCount=Object.values(references)
+      .reduce((count,ids)=>count+ids.length,0);
     return Object.freeze({
+      referenceAvailability:referenceCount>0?'available':'none',
+      referenceCount,
       attemptSequence:result.attemptSequence,
       vocabularyId:result.vocabularyId,
       sentenceId:result.sentenceId,
