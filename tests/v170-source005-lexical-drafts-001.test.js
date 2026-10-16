@@ -4,10 +4,10 @@ const drafts=require('../web/data/v170-source005-lexical-drafts-001.js');
 const queue=require('../web/data/v170-source005-review-queue.js');
 const workflow=require('../web/data/v170-lexical-review-workflow.js');
 const master=require('../web/data/master-vocabulary.js');
-assert.strictEqual(drafts.records.length,2);
+assert.strictEqual(drafts.records.length,6);
 assert.strictEqual(drafts.reviewedCount,0);
 assert.strictEqual(drafts.promotedCount,0);
-assert.deepStrictEqual(drafts.records.map(r=>r.selectionId),['N4S005B004R010','N4S005B004R013']);
+assert.deepStrictEqual(drafts.records.map(r=>r.selectionId),['N4S005B004R010','N4S005B004R017','N4S005B004R023','N4S005B004R025','N4S005B004R033','N4S005B004R013']);
 for(const r of drafts.records){
   const source=queue.records.find(x=>x.selectionId===r.selectionId);
   assert.ok(source,'Missing original Source005 selection');
@@ -25,11 +25,11 @@ for(const r of drafts.records){
   assert.ok(Object.isFrozen(r));
 }
 const assessment=workflow.assess(drafts.records);
-assert.strictEqual(assessment.total,2);
+assert.strictEqual(assessment.total,6);
 assert.strictEqual(assessment.eligibleCount,0);
-assert.strictEqual(assessment.blockedCount,2);
-assert.strictEqual(assessment.blockerCounts.QUALITY_REVIEW_REQUIRED,2);
-assert.strictEqual(assessment.blockerCounts.BILINGUAL_REVIEW_REQUIRED,2);
-assert.strictEqual(assessment.blockerCounts.CORE_EXAMPLE_REVIEW_REQUIRED,2);
+assert.strictEqual(assessment.blockedCount,6);
+assert.strictEqual(assessment.blockerCounts.QUALITY_REVIEW_REQUIRED,6);
+assert.strictEqual(assessment.blockerCounts.BILINGUAL_REVIEW_REQUIRED,6);
+assert.strictEqual(assessment.blockerCounts.CORE_EXAMPLE_REVIEW_REQUIRED,6);
 assert.strictEqual(master.entries.length,1500);
-console.log('PASS: v1.70 first two bilingual lexical/example drafts are source-traceable and explicitly blocked from promotion');
+console.log('PASS: v1.70 six bilingual lexical/example drafts are source-traceable and explicitly blocked from promotion');
