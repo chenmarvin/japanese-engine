@@ -1,4 +1,4 @@
-(function(root,factory){const api=factory(root.JapaneseV170BrowserDrafts,root.JapaneseHelpEngine);if(typeof module==='object'&&module.exports)module.exports=api;root.JapaneseV170StudyUI=api;})(typeof globalThis!=='undefined'?globalThis:this,function(drafts,help){'use strict';
+(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./v170-browser-drafts.js'):root.JapaneseV170BrowserDrafts,typeof module==='object'&&module.exports?require('./help-engine.js'):root.JapaneseHelpEngine);if(typeof module==='object'&&module.exports)module.exports=api;root.JapaneseV170StudyUI=api;})(typeof globalThis!=='undefined'?globalThis:this,function(drafts,help){'use strict';
 if(!drafts||!help)throw new Error('Draft and Help data required');
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mappings={
