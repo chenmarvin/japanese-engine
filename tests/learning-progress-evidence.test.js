@@ -193,6 +193,23 @@ for(const [field,bad] of [['vocabularyId','V1'],['sentenceId','S1']]){
  assert.throws(()=>adapter.link(invalidState,invalidBundle),/learning evidence traceability mismatch/);
 }
 
+// Help traceability must agree exactly, including order and multiplicity.
+const controlledHelp=['HT000034','HT000035'];
+const helpEvidence={...bundle.evidence,
+ structuralIds:{sentencePatternIds:[],grammarPatternIds:[],expressionPatternIds:[]},
+ helpIds:controlledHelp,evidenceKinds:['contextual-help']};
+const helpBundle={...bundle,evidence:helpEvidence,
+ traceability:{...bundle.traceability,helpIds:[...controlledHelp]}};
+assert.deepStrictEqual(adapter.link(state,helpBundle).helpIds,controlledHelp);
+for(const mismatched of [
+ ['HT000035','HT000034'],['HT000034'],['HT000034','HT000036'],null
+]){
+ assert.throws(
+  ()=>adapter.link(state,{...helpBundle,traceability:{...helpBundle.traceability,helpIds:mismatched}}),
+  /Help traceability mismatch/
+ );
+}
+
 console.log(
   'PASS: v1.50 Progress Evidence links recorded attempts '+
   'to immutable Sentence and Help evidence without '+
