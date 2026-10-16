@@ -15,7 +15,7 @@ assert.strictEqual(result.afterPreviewRequired,500);
 assert.strictEqual(result.reviewRequired,true);
 assert.strictEqual(result.nextVocabularyId,'V001501');
 assert.strictEqual(result.reviewedCandidateCount,0);
-assert.strictEqual(result.blockedCandidateCount,2);
+assert.strictEqual(result.blockedCandidateCount,drafts.records.length);
 assert.strictEqual(result.canPrepareBatch,false);
 assert.strictEqual(result.vocabularyIdsAssigned,false);
 assert.strictEqual(result.coreExampleIdsAssigned,false);
