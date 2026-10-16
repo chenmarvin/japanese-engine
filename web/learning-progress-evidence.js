@@ -59,6 +59,78 @@
         throw new Error('invalid sentence evidence');
       }
 
+      const controlledGroups=[
+        ['sentencePatternIds','SP'],
+        ['grammarPatternIds','GP'],
+        ['expressionPatternIds','EP']
+      ];
+      const allReferenceIds=[];
+      for(const [name,prefix] of controlledGroups){
+        for(const id of structuralIds[name]){
+          if(typeof id!=='string'||!new RegExp('^'+prefix+'[0-9]{6}
+         JSON.stringify(trace.helpIds)!==
+         JSON.stringify(evidence.helpIds)){
+        throw new Error('Help traceability mismatch');
+      }
+
+      const ids=Object.freeze({
+        sentencePatternIds:Object.freeze([
+          ...structuralIds.sentencePatternIds
+        ]),
+        grammarPatternIds:Object.freeze([
+          ...structuralIds.grammarPatternIds
+        ]),
+        expressionPatternIds:Object.freeze([
+          ...structuralIds.expressionPatternIds
+        ])
+      });
+
+      const hasStructuralEvidence=
+        ids.sentencePatternIds.length>0||
+        ids.grammarPatternIds.length>0||
+        ids.expressionPatternIds.length>0;
+
+      const kinds=Object.freeze([
+        ...(hasStructuralEvidence?['structural']:[]),
+        ...(evidence.helpIds.length?['contextual-help']:[])
+      ]);
+
+      if(JSON.stringify(kinds)!==
+         JSON.stringify(evidence.evidenceKinds)){
+        throw new Error('evidence kinds mismatch');
+      }
+
+      return Object.freeze({
+        attemptSequence:attempt.sequence,
+        exerciseType:attempt.type,
+        vocabularyId:attempt.vocabularyId,
+        sentenceId:attempt.sentenceId,
+        correct:attempt.correct,
+        structuralIds:ids,
+        helpIds:Object.freeze([...evidence.helpIds]),
+        evidenceKinds:kinds
+      });
+    }
+
+    return Object.freeze({link});
+  }
+);
+).test(id)){
+            throw new Error('invalid controlled structural reference ID');
+          }
+          allReferenceIds.push(id);
+        }
+      }
+      for(const id of evidence.helpIds){
+        if(typeof id!=='string'||!/^H[0-9]{3,}$/.test(id)){
+          throw new Error('invalid controlled Help reference ID');
+        }
+        allReferenceIds.push(id);
+      }
+      if(new Set(allReferenceIds).size!==allReferenceIds.length){
+        throw new Error('duplicate controlled reference ID');
+      }
+
       if(!Array.isArray(trace.helpIds)||
          JSON.stringify(trace.helpIds)!==
          JSON.stringify(evidence.helpIds)){
