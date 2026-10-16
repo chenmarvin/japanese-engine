@@ -70,6 +70,9 @@ for(const locale of ['zh-TW','en','bi']){
      // An incomplete optional adapter must not disrupt the core Practice workflow.
      context.JapaneseLearningDiagnosticFeedback.describe=undefined;
      context.progressState={attempts:[]};
+     // The lightweight DOM stub does not replace child nodes when innerHTML changes.
+     // Recreate the diagnostic node as a browser would when Practice rerenders.
+     nodes.delete('#practiceDiagnosticFeedback');
      vm.runInContext('renderPractice();',context);
      assert.strictEqual(get('#practiceDiagnosticFeedback').hidden,true);
      get('#practiceAnswer').value=correct?sample.correct:'飲む';
