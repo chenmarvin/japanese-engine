@@ -15,7 +15,7 @@ function withEvidence(helpIds){
 for(const correct of [true,false]){
   const state=progress.record(progress.empty(),bundle.exercise,{correct,day:100});
   const before=JSON.stringify(state);
-  for(const ids of [[],['H001']]){
+  for(const ids of [[],['HT000034']]){
     const result=feedback.evaluate(state,withEvidence(ids));
     assert.strictEqual(result.outcome,correct?'correct':'incorrect');
     assert.strictEqual(result.errorCause,'unclassified');
@@ -32,7 +32,7 @@ for(const correct of [true,false]){
   assert.strictEqual(JSON.stringify(state),before);
 }
 assert.throws(()=>feedback.evaluate(progress.record(progress.empty(),bundle.exercise,{correct:false}),{
-  ...withEvidence(['H001']),
-  evidence:{...withEvidence(['H001']).evidence,evidenceKinds:['structural','contextual-help']}
+  ...withEvidence(['HT000034']),
+  evidence:{...withEvidence(['HT000034']).evidence,evidenceKinds:['structural','contextual-help']}
 }),/evidence kinds mismatch/);
 console.log('PASS: v1.70 no-structural-match diagnosis preserves zero SP/GP/EP evidence, optional contextual Help, and uncertainty');
