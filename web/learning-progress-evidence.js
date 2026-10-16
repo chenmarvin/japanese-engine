@@ -35,9 +35,11 @@
         throw new Error('learning evidence traceability mismatch');
       }
 
-      // Validate the recorded sequence chain, not only its final entry.
+      // Restored historical attempts may omit sequence; validate every explicit
+      // sequence without rejecting the legacy persistence contract.
       if(state.attempts.some((entry,index)=>
-        !entry||!Number.isInteger(entry.sequence)||entry.sequence!==index+1
+        !entry||(entry.sequence!==undefined&&
+          (!Number.isInteger(entry.sequence)||entry.sequence!==index+1))
       )){
         throw new Error('progress attempt sequence history mismatch');
       }
