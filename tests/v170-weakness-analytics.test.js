@@ -33,7 +33,7 @@ assert.strictEqual(analytics.summarize(progress.empty()).attempts,0);
 for(const invalid of [
  {attempts:[{...restored.attempts[0],sequence:2}]},
  {attempts:[{...restored.attempts[0],correct:'false'}]},
- {attempts:[{...restored.attempts[0],type:'unknown'}]},
+ {attempts:[{...restored.attempts[0],type:'unsupported-mode'}]},
  {attempts:[null]},
  {}
 ])assert.throws(()=>analytics.summarize(invalid),/progress attempts required|invalid progress attempt history/);
