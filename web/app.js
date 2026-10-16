@@ -203,9 +203,13 @@ if(diagnostic.attemptSequence!==progressState.attempts.length)throw new Error('p
 const diagnosticRoot=document.querySelector('#practiceDiagnosticFeedback');
 if(diagnosticRoot){
   const heading=locale==='en'?'Diagnostic feedback':'診斷回饋';
-  const uncertainty=locale==='en'
-    ?'Cause not determined from this attempt; learning references are shown below.'
-    :'單次作答尚無法判定錯誤原因；下方提供相關學習參考。';
+  const uncertainty=diagnostic.outcome==='incorrect'
+    ?(locale==='en'
+      ?'Cause not determined from this attempt; learning references are shown below.'
+      :'單次作答尚無法判定錯誤原因；下方提供相關學習參考。')
+    :(locale==='en'
+      ?'Correct response recorded; learning references are shown below.'
+      :'已記錄正確作答；下方提供相關學習參考。');
   diagnosticRoot.textContent=heading+' · '+uncertainty;
   diagnosticRoot.hidden=false;
 }
