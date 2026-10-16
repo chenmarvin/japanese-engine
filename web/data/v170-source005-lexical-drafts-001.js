@@ -38,6 +38,46 @@ const records=Object.freeze([
       'zh-TW':'孩子聽了一個鬼故事。'
     })
   }),
+  draft('N4S005B004R017',{
+    romaji:'okonomiyaki',
+    baseForm:'お好み焼き',
+    canonicalHeadword:'お好み焼き',
+    meanings:Object.freeze({en:'okonomiyaki; Japanese savory pancake','zh-TW':'大阪燒；日式鹹煎餅'}),
+    reviewNote:'Draft: verify food terminology, register, and curriculum level.',
+    coreExampleJapanese:'昼ご飯にお好み焼きを食べました。',
+    coreExampleKana:'ひるごはんに おこのみやきを たべました。',
+    coreExampleTranslations:Object.freeze({en:'I ate okonomiyaki for lunch.','zh-TW':'我午餐吃了大阪燒。'})
+  }),
+  draft('N4S005B004R023',{
+    romaji:'oshibori',
+    baseForm:'お絞り',
+    canonicalHeadword:'お絞り',
+    meanings:Object.freeze({en:'moistened hand towel served at a restaurant','zh-TW':'濕毛巾；餐前擦手巾'}),
+    reviewNote:'Draft: verify restaurant-context usage and orthographic form.',
+    coreExampleJapanese:'店員がお絞りを持ってきました。',
+    coreExampleKana:'てんいんが おしぼりを もってきました。',
+    coreExampleTranslations:Object.freeze({en:'The server brought a hand towel.','zh-TW':'店員拿來了擦手巾。'})
+  }),
+  draft('N4S005B004R025',{
+    romaji:'osan',
+    baseForm:'お産',
+    canonicalHeadword:'お産',
+    meanings:Object.freeze({en:'childbirth; giving birth','zh-TW':'分娩；生產'}),
+    reviewNote:'Draft: verify lexical register and whether this sense fits the curriculum.',
+    coreExampleJapanese:'お産のために病院へ行きました。',
+    coreExampleKana:'おさんの ために びょういんへ いきました。',
+    coreExampleTranslations:Object.freeze({en:'She went to the hospital to give birth.','zh-TW':'她為了生產去了醫院。'})
+  }),
+  draft('N4S005B004R033',{
+    romaji:'otsukai',
+    baseForm:'お使い',
+    canonicalHeadword:'お使い',
+    meanings:Object.freeze({en:'errand; going on an errand','zh-TW':'跑腿；辦事'}),
+    reviewNote:'Draft: distinguish errand sense from messenger and other dictionary senses.',
+    coreExampleJapanese:'母に頼まれてお使いに行きました。',
+    coreExampleKana:'ははに たのまれて おつかいに いきました。',
+    coreExampleTranslations:Object.freeze({en:'I went on an errand for my mother.','zh-TW':'我受媽媽所託出去跑腿。'})
+  }),
   draft('N4S005B004R013',{
     romaji:'okyakusama',
     baseForm:'お客様',
