@@ -67,7 +67,10 @@
       ?(en?'No controlled learning reference identified.':'目前沒有對應的受控學習參考資料。')
       :(en?'References provide study context, not a confirmed error cause.'
           :'學習參考僅提供複習脈絡，不代表已確認錯誤原因。');
-    return heading+' · '+outcome+' '+reference;
+    const referenceList=hasReferences
+      ?' '+(en?'Controlled IDs: ':'受控參考 ID：')+allIds.join(', ')+'.'
+      :'';
+    return heading+' · '+outcome+' '+reference+referenceList;
   }
   function evaluate(state,bundle){
     const linked=progressEvidence.link(state,bundle);
