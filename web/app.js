@@ -201,7 +201,8 @@ if(progressTrace.attemptSequence!==progressState.attempts.length)throw new Error
 // Older isolated Practice UI harnesses do not load optional v1.70 adapters.
 if(typeof JapaneseLearningDiagnosticFeedback!=='undefined' &&
    JapaneseLearningDiagnosticFeedback &&
-   typeof JapaneseLearningDiagnosticFeedback.evaluate==='function'){
+   typeof JapaneseLearningDiagnosticFeedback.evaluate==='function' &&
+   typeof JapaneseLearningDiagnosticFeedback.describe==='function'){
 const diagnostic=JapaneseLearningDiagnosticFeedback.evaluate(progressState,bundle);
 if(diagnostic.attemptSequence!==progressState.attempts.length)throw new Error('practice diagnostic trace mismatch');
 const diagnosticRoot=document.querySelector('#practiceDiagnosticFeedback');
