@@ -28,12 +28,17 @@ const context={
  document:{querySelector:get},practiceExercise:()=>bundle,JapaneseGrammarPatterns:grammar,
  practiceGrammarPatternId:'GP000001',practiceMode:'vocabulary',practiceIndex:0,
  vocab:[vocabulary],locale:'en',label:key=>key,Math,Date,
+ globalThis:{JapaneseHelpEngine:{
+  getTopic:id=>id==='HT000034'?{id}:null,
+  getTopicsForSentencePattern:id=>id==='SP000001'?[{id:'HT000034'}]:[],
+  getTopicsForGrammar:()=>[],getTopicsForExpression:()=>[]
+ }},
  JapanesePracticeEngine:{check(q,a){checks++;return practice.check(q,a)}},
  JapaneseAnswerFeedback:feedback,
  JapaneseProgressEngine:{record(state,q,result){records++;return {attempts:[...state.attempts,result]}}},
  JapaneseLearningProgressEvidence:{link(state){return {attemptSequence:state.attempts.length}}},
  JapaneseLearningDiagnosticFeedback:{
-  evaluate(state){diagnoses++;return {attemptSequence:state.attempts.length,outcome:'incorrect',errorCause:'unclassified',causalInferenceMade:false,referenceAvailability:'none',referenceCount:0,referenceIds:{sentencePatternIds:[],grammarPatternIds:[],expressionPatternIds:[],helpIds:[]},explanationStatus:'not-determined'}},
+  evaluate(state){diagnoses++;return {attemptSequence:state.attempts.length,outcome:'incorrect',errorCause:'unclassified',causalInferenceMade:false,referenceAvailability:'available',referenceCount:1,referenceIds:{sentencePatternIds:['SP000001'],grammarPatternIds:[],expressionPatternIds:[],helpIds:[]},explanationStatus:'not-determined'}},
   describe:require('../web/learning-diagnostic-feedback.js').describe
  },
  JapanesePracticeRuleExplanationUI:{render(){}},
@@ -48,9 +53,13 @@ assert.strictEqual(records,1);
 assert.strictEqual(diagnoses,1);
 assert.strictEqual(get('#practiceDiagnosticFeedback').hidden,false);
 assert.ok(get('#practiceDiagnosticFeedback').textContent.includes('Cause not determined'));
+assert.strictEqual(get('#practiceDiagnosticHelpLinks').hidden,false);
+assert.ok(get('#practiceDiagnosticHelpLinks').innerHTML.includes('data-help-id="HT000034"'));
 get('#practiceNext').onclick();
 assert.strictEqual(get('#practiceDiagnosticFeedback').hidden,true);
 assert.strictEqual(get('#practiceDiagnosticFeedback').textContent,'');
+assert.strictEqual(get('#practiceDiagnosticHelpLinks').hidden,true);
+assert.strictEqual(get('#practiceDiagnosticHelpLinks').innerHTML,'');
 assert.strictEqual(get('#practiceFeedback').textContent,'');
 assert.strictEqual(get('#practiceLearningEvidence').hidden,true);
 assert.strictEqual(get('#practiceRuleExplanation').hidden,true);
@@ -65,6 +74,8 @@ for(const [selector,expectedMode] of [['#practiceMorphology','morphology'],['#pr
   assert.strictEqual(context.practiceMode,expectedMode);
   assert.strictEqual(get('#practiceDiagnosticFeedback').hidden,true);
   assert.strictEqual(get('#practiceDiagnosticFeedback').textContent,'');
+assert.strictEqual(get('#practiceDiagnosticHelpLinks').hidden,true);
+assert.strictEqual(get('#practiceDiagnosticHelpLinks').innerHTML,'');
   assert.strictEqual(get('#practiceFeedback').textContent,'');
   assert.strictEqual(get('#practiceLearningEvidence').hidden,true);
   assert.strictEqual(get('#practiceRuleExplanation').hidden,true);
