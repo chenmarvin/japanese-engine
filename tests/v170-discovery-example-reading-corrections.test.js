@@ -7,7 +7,21 @@ const corrected={
  V170S005D000272:'ひとつの ことを きわめるには じかんが かかります。',
  V170S005D000366:'この くだものには さんみが あります。',
  V170S005D000151:'「かいてい」の よみかたを じしょで かくにんします。',
- V170S005D000198:'「つくえ」の よみかたを しらべます。'
+ V170S005D000198:'「つくえ」の よみかたを しらべます。',
+ V170S005D000061:'「あんじん」は めずらしい ひょうきです。',
+ V170S005D000144:'「われ」という ひょうきが あります。',
+ V170S005D000219:'「ぎけい」という ことばを じしょで しらべました。',
+ V170S005D000220:'「ぎし」という ことばを じしょで しらべました。',
+ V170S005D000221:'「ぎてい」という ことばを じしょで しらべました。',
+ V170S005D000222:'「ぎぼ」という ことばを じしょで しらべました。',
+ V170S005D000223:'「ぎまい」という ことばを じしょで しらべました。',
+ V170S005D000256:'「きょ」という じの よみを かくにんします。',
+ V170S005D000261:'「こう」は ふるい ぶんしょうにも でてきます。',
+ V170S005D000286:'「し」という じを ノートに かきました。',
+ V170S005D000291:'「ご」の ふるい よみかたを まなびます。',
+ V170S005D000323:'「かんえる」は ひょうきの かくにんが ひつようです。',
+ V170S005D000328:'「こうかい」は ふつうの ひょうきでは ありません。',
+ V170S005D000333:'「さゆう」の よみかたを かくにんします。'
 };
 for(const [id,kana] of Object.entries(corrected)){
  const r=byId.get(id);
@@ -19,4 +33,4 @@ for(const [id,kana] of Object.entries(corrected)){
 }
 assert.strictEqual(drafts.reviewedCount,0);
 assert.strictEqual(drafts.promotedCount,0);
-console.log('PASS: five corrected example readings retain provisional and unapproved status');
+console.log('PASS: nineteen corrected example readings retain provisional and unapproved status');
