@@ -7,7 +7,7 @@ const data=[
     "ika",
     "below; not exceeding (historical spelling)",
     "以下；不超過（舊寫法）",
-    "十人已下の会議です。",
+    "十人以下の会議です。",
     "じゅうにん いかの かいぎです。",
     "It is a meeting of ten people or fewer.",
     "這是十人以下的會議。"
@@ -17,7 +17,7 @@ const data=[
     "ijou",
     "above; at least (historical spelling)",
     "以上；至少（舊寫法）",
-    "十八歳已上が対象です。",
+    "十八歳以上が対象です。",
     "じゅうはっさい いじょうが たいしょうです。",
     "People aged eighteen or older are eligible.",
     "對象為十八歲以上者。"
@@ -27,7 +27,7 @@ const data=[
     "isu",
     "chair (historical spelling)",
     "椅子（舊寫法）",
-    "倚子に座ってください。",
+    "椅子に座ってください。",
     "いすに すわって ください。",
     "Please sit on the chair.",
     "請坐在椅子上。"
@@ -37,7 +37,7 @@ const data=[
     "isha",
     "doctor (historical glyph)",
     "醫師（舊字體）",
-    "父は醫者です。",
+    "父は医者です。",
     "ちちは いしゃです。",
     "My father is a doctor.",
     "父親是醫師。"
@@ -47,7 +47,7 @@ const data=[
     "issho",
     "together (variant spelling)",
     "一起（異體寫法）",
-    "友達と一しょに帰ります。",
+    "友達と一緒に帰ります。",
     "ともだちと いっしょに かえります。",
     "I go home with a friend.",
     "我和朋友一起回家。"
@@ -57,7 +57,7 @@ const data=[
     "eiga",
     "movie; film (historical glyph)",
     "電影（舊字體）",
-    "週末に映畫を見ます。",
+    "週末に映画を見ます。",
     "しゅうまつに えいがを みます。",
     "I watch a movie on the weekend.",
     "我週末看電影。"
@@ -67,7 +67,7 @@ const data=[
     "eki",
     "station (historical glyph)",
     "車站（舊字體）",
-    "驛で友人を待ちました。",
+    "駅で友人を待ちました。",
     "えきで ゆうじんを まちました。",
     "I waited for a friend at the station.",
     "我在車站等朋友。"
@@ -77,7 +77,7 @@ const data=[
     "en",
     "yen; circle (historical glyph)",
     "日圓；圓（舊字體）",
-    "百圓を払いました。",
+    "百円を払いました。",
     "ひゃくえんを はらいました。",
     "I paid one hundred yen.",
     "我付了一百日圓。"
@@ -87,7 +87,7 @@ const data=[
     "kitanai",
     "dirty; unclean (historical spelling)",
     "骯髒的（古式寫法）",
-    "この水は穢いです。",
+    "この水は汚いです。",
     "この みずは きたないです。",
     "This water is dirty.",
     "這水很髒。"
@@ -97,7 +97,7 @@ const data=[
     "ongaku",
     "music (historical glyph)",
     "音樂（舊字體）",
-    "音樂を聞きながら歩きます。",
+    "音楽を聞きながら歩きます。",
     "おんがくを ききながら あるきます。",
     "I walk while listening to music.",
     "我一邊聽音樂一邊走路。"
@@ -107,7 +107,7 @@ const data=[
     "kudamono",
     "fruit (historical spelling)",
     "水果（舊式寫法）",
-    "市場で菓物を買いました。",
+    "市場で果物を買いました。",
     "いちばで くだものを かいました。",
     "I bought fruit at the market.",
     "我在市場買了水果。"
