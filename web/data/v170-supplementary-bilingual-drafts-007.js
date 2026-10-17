@@ -1,17 +1,19 @@
 'use strict';
 // Provisional bilingual drafts: no reviewer approval or promotion implied.
+// Example orthography is modernized independently of frozen Source005 headwords;
+// differences remain explicit editorial review items, not automatic approvals.
 const evidence=new Map(require('./v170-distinct-candidate-pool.js').prepare(100).records.map(r=>[r.sourceEntryId,r]));
 const data=[
- ["1004690","konoaida","the other day; recently","前幾天；最近","此の間、友達に会いました。","このあいだ ともだちに あいました","I met a friend the other day.","前幾天我見了朋友。"],
- ["1004710","konogoro","these days; lately","最近；近來","此の頃は朝が涼しいです。","このごろは あさが すずしいです","Mornings have been cool lately.","最近早晨很涼爽。"],
- ["1004790","korekara","from now on; after this","從現在起；接下來","此れから勉強します。","これから べんきょうします","I will study from now on.","我接下來要讀書。"],
- ["1012810","yappari","as expected; after all","果然；還是","矢っ張り電車で行きます。","やっぱり でんしゃで いきます","I will take the train after all.","我還是搭電車去。"],
- ["1199890","kowasu","to break; to damage","弄壞；破壞","古い時計を毀してしまいました。","ふるい とけいを こわしてしまいました","I accidentally broke the old clock.","我不小心弄壞了舊時鐘。"],
- ["1199900","kowareru","to break; to stop working","壞掉；損壞","機械が毀れました。","きかいが こわれました","The machine broke down.","機器壞掉了。"],
- ["1226360","bikkuri","surprise; astonishment","吃驚；嚇一跳","大きな音に吃驚しました。","おおきな おとに びっくりしました","The loud noise startled me.","巨大的聲響嚇了我一跳。"],
- ["1257040","kenka","quarrel; fight","吵架；爭吵","兄弟が諠譁しました。","きょうだいが けんかしました","The siblings had an argument.","兄弟姊妹吵架了。"],
+ ["1004690","konoaida","the other day; recently","前幾天；最近","この間、友達に会いました。","このあいだ ともだちに あいました","I met a friend the other day.","前幾天我見了朋友。"],
+ ["1004710","konogoro","these days; lately","最近；近來","この頃は朝が涼しいです。","このごろは あさが すずしいです","Mornings have been cool lately.","最近早晨很涼爽。"],
+ ["1004790","korekara","from now on; after this","從現在起；接下來","これから勉強します。","これから べんきょうします","I will study from now on.","我接下來要讀書。"],
+ ["1012810","yappari","as expected; after all","果然；還是","やっぱり電車で行きます。","やっぱり でんしゃで いきます","I will take the train after all.","我還是搭電車去。"],
+ ["1199890","kowasu","to break; to damage","弄壞；破壞","古い時計を壊してしまいました。","ふるい とけいを こわしてしまいました","I accidentally broke the old clock.","我不小心弄壞了舊時鐘。"],
+ ["1199900","kowareru","to break; to stop working","壞掉；損壞","機械が壊れました。","きかいが こわれました","The machine broke down.","機器壞掉了。"],
+ ["1226360","bikkuri","surprise; astonishment","吃驚；嚇一跳","大きな音にびっくりしました。","おおきな おとに びっくりしました","The loud noise startled me.","巨大的聲響嚇了我一跳。"],
+ ["1257040","kenka","quarrel; fight","吵架；爭吵","兄弟がけんかしました。","きょうだいが けんかしました","The siblings had an argument.","兄弟姊妹吵架了。"],
  ["1000170","tii bakku","thong underwear; T-back","丁字褲","この店ではＴバックを売っています。","この みせでは ティーバックを うっています","This shop sells thong underwear.","這間店有賣丁字褲。"],
- ["1002530","odeko","forehead (colloquial)","額頭（口語）","お凸に汗をかきました。","おでこに あせを かきました","My forehead got sweaty.","我的額頭流汗了。"],
+ ["1002530","odeko","forehead (colloquial)","額頭（口語）","おでこに汗をかきました。","おでこに あせを かきました","My forehead got sweaty.","我的額頭流汗了。"],
  ["1002570","otsukaresama","thank you for your hard work","辛苦了","仕事の後で「お疲れ様」と言いました。","しごとの あとで おつかれさまと いいました","I said 'Thanks for your hard work' after work.","工作結束後我說了「辛苦了」。"],
  ["1002640","okaeshi","return gift; reciprocation","回禮；回報","お返しにお菓子を贈りました。","おかえしに おかしを おくりました","I gave sweets as a return gift.","我送了點心作為回禮。"],
  ["1002680","osumitsuki","official endorsement; seal of approval","認可；保證","専門家のお墨付きをもらいました。","せんもんかの おすみつきを もらいました","I received an expert's endorsement.","我得到了專家的認可。"],
