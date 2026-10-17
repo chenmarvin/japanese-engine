@@ -56,10 +56,20 @@ function reviewBatches(limit=500,batchSize=25){
  }
  return Object.freeze({batchSize,totalCandidates:queue.returnedCount,totalBatches:batches.length,batches:Object.freeze(batches),promotionPerformed:false});
 }
+function bilingualReviewHandoff(limit=500){
+ const drafts=require('./v170-supplementary-bilingual-drafts-001.js').records;
+ const packets=reviewPackets(limit).records;
+ const byId=new Map(drafts.map(d=>[d.selectionId,d]));
+ const records=packets.map(packet=>{
+  const draft=byId.get(packet.selectionId);
+  return Object.freeze({selectionId:packet.selectionId,source:packet.source,review:packet.review,bilingualDraft:draft||null,hasBilingualDraft:Boolean(draft),eligibleForPromotion:false});
+ });
+ return Object.freeze({records:Object.freeze(records),candidateCount:records.length,bilingualDraftCount:records.filter(r=>r.hasBilingualDraft).length,missingDraftCount:records.filter(r=>!r.hasBilingualDraft).length,approvedCount:0,promotionPerformed:false});
+}
 function reviewSummary(limit=500){
  const pool=prepare(limit),queue=reviewQueue(limit);
  const counts={LEXICAL_REVIEW_REQUIRED:0,ORTHOGRAPHY_REVIEW:0,HISTORICAL_ORTHOGRAPHY:0};
  for(const row of queue.records)counts[row.reviewFlag]++;
  return Object.freeze({examined:pool.examined,returnedCount:pool.returnedCount,excluded:pool.excluded,exclusionCounts:pool.exclusionCounts,reviewFlagCounts:Object.freeze(counts),pendingReviewCount:queue.records.length,approvedCount:0,promotionPerformed:false});
 }
-module.exports=Object.freeze({prepare,reviewQueue,reviewPackets,reviewSummary,reviewBatches});
+module.exports=Object.freeze({prepare,reviewQueue,reviewPackets,reviewSummary,reviewBatches,bilingualReviewHandoff});
