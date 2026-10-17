@@ -14,8 +14,9 @@ const orthographyCautions=Object.freeze({
  '1241450':'Confirm whether 琴 refers to the Japanese koto in the selected example and translation.',
  '1266510':'Technical-register word; confirm level and pedagogical suitability.'
 });
+// Drafts with orthographic cautions remain separate lexical candidates, not approved duplicates.
 const records=Object.freeze(entries.map(([sourceEntryId,romaji,en,zh,coreExampleJapanese,coreExampleKana,exampleEn,exampleZh])=>{
  const source=evidence.get(sourceEntryId);if(!source)throw new Error('Missing supplementary source '+sourceEntryId);
- return Object.freeze({selectionId:source.selectionId,sourceEntryId,japanese:source.japanese,kana:source.kana,sourcePosEvidence:source.sourcePos,romaji,meanings:Object.freeze({en,'zh-TW':zh}),coreExampleJapanese,coreExampleKana,coreExampleTranslations:Object.freeze({en:exampleEn,'zh-TW':exampleZh}),reviewNote:'Provisional bilingual example; independent lexical and orthographic review required.',orthographyCaution:orthographyCautions[sourceEntryId],status:'Draft',confidence:'Pending',curriculumDecision:'PENDING',orthographicDecision:'PENDING',lexicalDistinctnessDecision:'PENDING',romajiValidated:false,bilingualReviewed:false,coreExampleReviewed:false,reviewerEvidence:'',eligibleForPromotion:false});
+ return Object.freeze({selectionId:source.selectionId,sourceEntryId,japanese:source.japanese,kana:source.kana,sourcePosEvidence:source.sourcePos,romaji,meanings:Object.freeze({en,'zh-TW':zh}),coreExampleJapanese,coreExampleKana,coreExampleTranslations:Object.freeze({en:exampleEn,'zh-TW':exampleZh}),reviewNote:'Provisional bilingual example; independent lexical and orthographic review required.',modernSpellingReviewRequired:true,orthographyCaution:orthographyCautions[sourceEntryId],status:'Draft',confidence:'Pending',curriculumDecision:'PENDING',orthographicDecision:'PENDING',lexicalDistinctnessDecision:'PENDING',romajiValidated:false,bilingualReviewed:false,coreExampleReviewed:false,reviewerEvidence:'',eligibleForPromotion:false});
 }));
 module.exports=Object.freeze({draftSetId:'V170-SUPPLEMENTARY-BILINGUAL-DRAFT-001',reviewedCount:0,promotedCount:0,records});
