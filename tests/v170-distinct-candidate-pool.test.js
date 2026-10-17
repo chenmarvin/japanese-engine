@@ -29,6 +29,11 @@ assert.strictEqual(ranked.returnedCount,a.returnedCount);
 assert.deepStrictEqual(new Set(ranked.records.map(r=>r.selectionId)),new Set(a.records.map(r=>r.selectionId)));
 assert.strictEqual(ranked.promotionPerformed,false);
 assert(ranked.records.every((r,i)=>i===0||ranked.records[i-1].reviewFlag!=='HISTORICAL_ORTHOGRAPHY'||r.reviewFlag==='HISTORICAL_ORTHOGRAPHY'));
+const packets=pool.reviewPackets(100);
+assert.strictEqual(packets.records.length,ranked.records.length);
+assert.deepStrictEqual(packets.records.map(r=>r.selectionId),ranked.records.map(r=>r.selectionId));
+for(const p of packets.records){assert.strictEqual(p.eligibleForPromotion,false);assert.strictEqual(p.review.lexicalDistinctnessDecision,'PENDING');assert(p.source.entryId);}
+assert.strictEqual(packets.promotionPerformed,false);
 assert.throws(()=>pool.prepare(-1),RangeError);
 console.log('V170_SUPPLEMENTARY_POOL_AUDIT='+JSON.stringify({examined:a.examined,returnedCount:a.returnedCount,excluded:a.exclusionCounts,firstCandidates:a.records.slice(0,12).map(r=>({id:r.selectionId,sourceEntryId:r.sourceEntryId,japanese:r.japanese,kana:r.kana}))}));
 console.log('PASS: supplementary no-collision discovery preserves reviewer gate');
