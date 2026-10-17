@@ -32,5 +32,5 @@ for(const r of a.records){
 }
 assert.strictEqual(master.entries.length,1500);
 assert.ok(Object.isFrozen(a)&&Object.isFrozen(a.records));
-for(const invalid of [-1,1.5,5001,NaN])assert.throws(()=>discovery.discover(invalid),RangeError);
+for(const invalid of [-1,1.5,40001,NaN])assert.throws(()=>discovery.discover(invalid),RangeError);
 console.log('PASS: v1.70 discovers 500 distinct unreviewed Source005 evidence records without claiming JLPT membership or changing Master');
