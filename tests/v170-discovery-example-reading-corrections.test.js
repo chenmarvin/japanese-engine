@@ -107,6 +107,23 @@ for(const [id,[ja,kana,en]] of Object.entries(seven)){
  assert(r.coreExampleTranslations['zh-TW']);
  assert.strictEqual(r.eligibleForPromotion,false);
 }
+const expandedGlosses={
+ V170S005D000219:['older brother-in-law; stepbrother (source reading disputed)','姻親兄長；繼兄（來源讀音待核）'],
+ V170S005D000220:['older sister-in-law; stepsister (source reading disputed)','姻親姊姊；繼姊（來源讀音待核）'],
+ V170S005D000221:['younger brother-in-law; stepbrother (source reading disputed)','姻親弟弟；繼弟（來源讀音待核）'],
+ V170S005D000222:['mother-in-law; stepmother (source reading disputed)','婆婆／岳母；繼母（來源讀音待核）'],
+ V170S005D000223:['younger sister-in-law; stepsister (source reading disputed)','姻親妹妹；繼妹（來源讀音待核）'],
+ V170S005D000151:['revision; amendment (source reading disputed)','修訂；修改（來源讀音待核）'],
+ V170S005D000198:['desk; table (source reading disputed)','書桌；桌子（來源讀音待核）'],
+ V170S005D000333:['left and right; both sides (source reading disputed)','左右兩側（來源讀音待核）']
+};
+for(const [id,[en,zh]] of Object.entries(expandedGlosses)){
+ const r=byId.get(id);
+ assert(r,id+' missing');
+ assert.strictEqual(r.meanings.en,en);
+ assert.strictEqual(r.meanings['zh-TW'],zh);
+ assert.strictEqual(r.eligibleForPromotion,false);
+}
 assert.strictEqual(drafts.reviewedCount,0);
 assert.strictEqual(drafts.promotedCount,0);
 console.log('PASS: nineteen corrected example readings retain provisional and unapproved status');
