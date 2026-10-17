@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('assert');
+const register=require('../web/data/v170-editorial-issue-register.js');
+const report=register.audit();
+assert.strictEqual(report.total,500);
+assert(report.flagged>0);
+assert.strictEqual(report.flagged,report.findings.length);
+assert(report.findings.every(f=>f.selectionId&&f.sourceRef.startsWith('Source005:')&&f.flags.length>0));
+assert.strictEqual(new Set(report.findings.map(f=>f.selectionId)).size,report.flagged);
+assert(report.findings.some(f=>f.flags.includes('SUSPECT_ORTHOGRAPHY_OR_READING')));
+assert.strictEqual(report.promotionPerformed,false);
+assert.strictEqual(report.approvalImplied,false);
+assert(Object.isFrozen(report)&&Object.isFrozen(report.findings));
+console.log('PASS: 500-candidate editorial issue register highlights disputed readings without approving or altering drafts');
