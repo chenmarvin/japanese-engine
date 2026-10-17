@@ -6,7 +6,7 @@ const plan=require('../web/data/v170-expansion-review-plan.js');
 const a=workbook.prepare(),b=workbook.prepare();
 assert.deepStrictEqual(a,b);
 assert.strictEqual(a.recordCount,500);
-assert.strictEqual(a.provisionalContentCount,460);
+assert.strictEqual(a.provisionalContentCount,487);
 assert.strictEqual(a.batchCount,5);
 assert.strictEqual(a.approvalImplied,false);
 assert.strictEqual(a.promotionPerformed,false);
@@ -14,7 +14,7 @@ const rows=a.batches.flatMap(x=>x.records);
 assert.deepStrictEqual(rows.map(x=>x.selectionId),plan.allocate().batches.flatMap(x=>x.records.map(y=>y.selectionId)));
 assert.strictEqual(new Set(rows.map(x=>x.sourceRef)).size,500);
 assert.strictEqual(rows.filter(x=>x.sourceOrigin==='SOURCE005_RESERVE').length,96);
-assert.strictEqual(rows.filter(x=>x.sourceOrigin==='SOURCE005_DISCOVERY').length,404);
+assert.strictEqual(rows.filter(x=>x.sourceOrigin==='SOURCE005_DISCOVERY').length,134);
 for(const row of rows){
  assert.strictEqual(row.sourceRef,'Source005:'+row.sourceEntryId);
  assert.strictEqual(row.review.curriculumDecision,'PENDING');
@@ -54,12 +54,12 @@ console.log('PASS: supplementary workbook integrates 100 candidates with 100 pro
 
 const dashboard=workbook.reviewDashboard();
 assert.strictEqual(dashboard.mainSlots,500);
-assert.strictEqual(dashboard.mainDrafted,460);
-assert.strictEqual(dashboard.mainMissing,40);
+assert.strictEqual(dashboard.mainDrafted,487);
+assert.strictEqual(dashboard.mainMissing,13);
 assert.strictEqual(dashboard.supplementarySlots,100);
 assert.strictEqual(dashboard.supplementaryDrafted,100);
 assert.strictEqual(dashboard.mainBatches.reduce((n,b)=>n+b.assigned,0),500);
-assert.strictEqual(dashboard.mainBatches.reduce((n,b)=>n+b.drafted,0),460);
+assert.strictEqual(dashboard.mainBatches.reduce((n,b)=>n+b.drafted,0),487);
 assert.strictEqual(dashboard.newApprovals,0);
 assert.strictEqual(dashboard.promotionPerformed,false);
 assert(Object.isFrozen(dashboard)&&Object.isFrozen(dashboard.mainBatches));
