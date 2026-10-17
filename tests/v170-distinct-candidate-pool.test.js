@@ -34,6 +34,11 @@ assert.strictEqual(packets.records.length,ranked.records.length);
 assert.deepStrictEqual(packets.records.map(r=>r.selectionId),ranked.records.map(r=>r.selectionId));
 for(const p of packets.records){assert.strictEqual(p.eligibleForPromotion,false);assert.strictEqual(p.review.lexicalDistinctnessDecision,'PENDING');assert(p.source.entryId);}
 assert.strictEqual(packets.promotionPerformed,false);
+const summary=pool.reviewSummary(100);
+assert.strictEqual(summary.pendingReviewCount,100);
+assert.strictEqual(Object.values(summary.reviewFlagCounts).reduce((x,y)=>x+y,0),summary.returnedCount);
+assert.strictEqual(summary.approvedCount,0);
+assert.strictEqual(summary.promotionPerformed,false);
 assert.throws(()=>pool.prepare(-1),RangeError);
 console.log('V170_SUPPLEMENTARY_POOL_AUDIT='+JSON.stringify({examined:a.examined,returnedCount:a.returnedCount,excluded:a.exclusionCounts,firstCandidates:a.records.slice(0,12).map(r=>({id:r.selectionId,sourceEntryId:r.sourceEntryId,japanese:r.japanese,kana:r.kana}))}));
 console.log('PASS: supplementary no-collision discovery preserves reviewer gate');
