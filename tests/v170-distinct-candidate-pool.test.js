@@ -48,8 +48,8 @@ assert(batches.batches.every(b=>b.status==='PENDING_REVIEW'&&b.approvedCount===0
 assert.throws(()=>pool.reviewBatches(100,0),RangeError);
 const handoff=pool.bilingualReviewHandoff(100);
 assert.strictEqual(handoff.candidateCount,100);
-assert.strictEqual(handoff.bilingualDraftCount,4);
-assert.strictEqual(handoff.missingDraftCount,96);
+assert.strictEqual(handoff.bilingualDraftCount,20);
+assert.strictEqual(handoff.missingDraftCount,80);
 assert.deepStrictEqual(handoff.records.map(r=>r.selectionId),ranked.records.map(r=>r.selectionId));
 for(const row of handoff.records){
  assert.strictEqual(row.eligibleForPromotion,false);
