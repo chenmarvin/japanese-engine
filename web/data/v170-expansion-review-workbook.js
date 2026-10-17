@@ -70,4 +70,17 @@ function reviewDashboard(batchSize=100){
   supplementarySlots:extra.recordCount,supplementaryDrafted:supplementaryBatches.reduce((n,b)=>n+b.drafted,0),
   mainBatches,supplementaryBatches,newApprovals:0,promotionPerformed:false,approvalImplied:false});
 }
-module.exports=Object.freeze({prepare,supplementary,reviewDashboard});
+// Prioritize editorial decisions; preserve all source forms and approval gates.
+function reviewTriage(batchSize=100){
+ const rows=prepare(batchSize).batches.flatMap(b=>b.records);
+ const groups={HISTORICAL_ORTHOGRAPHY:[],SAME_KANA_COLLISION:[],DRAFT_REVIEW:[],AUTHOR_BILINGUAL_DRAFT:[]};
+ for(const row of rows){
+  const note=row.review.draftReviewNote;
+  const historical=/historical|archaic|old orthograph|variant spelling|舊|旧|異體|duplicate risk/i.test(note+' '+row.review.meanings.en);
+  const category=historical?'HISTORICAL_ORTHOGRAPHY':row.sameKanaMasterIds.length?'SAME_KANA_COLLISION':row.status==='PROVISIONAL_CONTENT_PENDING_REVIEW'?'DRAFT_REVIEW':'AUTHOR_BILINGUAL_DRAFT';
+  groups[category].push(Object.freeze({selectionId:row.selectionId,slot:row.slot,sourceRef:row.sourceRef,japanese:row.japanese,kana:row.kana,status:row.status,reviewNote:note,sameKanaMasterIds:row.sameKanaMasterIds}));
+ }
+ const queues=Object.freeze(Object.fromEntries(Object.entries(groups).map(([key,values])=>[key,Object.freeze(values)])));
+ return Object.freeze({total:rows.length,counts:Object.freeze(Object.fromEntries(Object.entries(queues).map(([key,values])=>[key,values.length]))),queues,approvalImplied:false,promotionPerformed:false});
+}
+module.exports=Object.freeze({prepare,supplementary,reviewDashboard,reviewTriage});
