@@ -60,4 +60,14 @@ function supplementary(batchSize=25,limit=100){
   return Object.freeze({selectionId:id,sourceRef:'Source005:'+item.source.entryId,japanese:item.source.japanese,kana:item.source.kana,sourcePosEvidence:item.source.posEvidence,bilingualDraft:item.bilingualDraft,review:item.review,status:item.hasBilingualDraft?'PROVISIONAL_CONTENT_PENDING_REVIEW':'AWAITING_LINGUISTIC_REVIEW',eligibleForPromotion:false});
  }))}))),approvalImplied:false,promotionPerformed:false});
 }
-module.exports=Object.freeze({prepare,supplementary});
+function reviewDashboard(batchSize=100){
+ const main=prepare(batchSize),extra=supplementary(25,100);
+ const summarize=b=>Object.freeze({batchId:b.batchId,assigned:b.records.length,drafted:b.records.filter(r=>r.status==='PROVISIONAL_CONTENT_PENDING_REVIEW').length,approved:0});
+ const mainBatches=Object.freeze(main.batches.map(summarize));
+ const supplementaryBatches=Object.freeze(extra.batches.map(summarize));
+ const mainDrafted=mainBatches.reduce((n,b)=>n+b.drafted,0);
+ return Object.freeze({target:2000,approvedBaseline:1500,mainSlots:main.recordCount,mainDrafted,mainMissing:main.recordCount-mainDrafted,
+  supplementarySlots:extra.recordCount,supplementaryDrafted:supplementaryBatches.reduce((n,b)=>n+b.drafted,0),
+  mainBatches,supplementaryBatches,newApprovals:0,promotionPerformed:false,approvalImplied:false});
+}
+module.exports=Object.freeze({prepare,supplementary,reviewDashboard});
