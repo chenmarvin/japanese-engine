@@ -25,6 +25,11 @@ for(const r of [...b,...c,...d,...e,...g,...h]){
  // Permit full written form, full kana form, or a controlled inflected surface.
  const surfaces=[r.japanese,r.kana];
  // Confirmed Source005 godan inflection: 混む / こむ -> 混みます.
+ // Multiword honorific and benefactive expressions inflect their final なる.
+ if(r.sourcePosEvidence.includes('v5r')&&r.japanese.endsWith('になる')&&r.kana.endsWith('になる')){
+  surfaces.push(r.japanese.slice(0,-2)+'なっています',r.kana.slice(0,-2)+'なっています');
+  surfaces.push(r.japanese.slice(0,-2)+'なります',r.kana.slice(0,-2)+'なります');
+ }
  if(r.sourceEntryId==='2217040'){
   assert.strictEqual(r.japanese,'御覧になる');
   assert.strictEqual(r.kana,'ごらんになる');
