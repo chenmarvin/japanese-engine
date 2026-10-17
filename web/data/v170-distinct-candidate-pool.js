@@ -46,4 +46,10 @@ function reviewPackets(limit=500){
  const queue=reviewQueue(limit);
  return Object.freeze({packetSetId:'V170-SUPPLEMENTARY-REVIEW-PACKETS',records:Object.freeze(queue.records.map(r=>Object.freeze({selectionId:r.selectionId,source:Object.freeze({sourceId:'N4-SRC-005',entryId:r.sourceEntryId,japanese:r.japanese,kana:r.kana,posEvidence:r.sourcePos}),review:Object.freeze({status:'Draft',reviewFlag:r.reviewFlag,curriculumDecision:'PENDING',orthographicDecision:'PENDING',lexicalDistinctnessDecision:'PENDING',bilingualReviewed:false,coreExampleReviewed:false,reviewerEvidence:''}),eligibleForPromotion:false}))),reviewerApprovalImplied:false,promotionPerformed:false});
 }
-module.exports=Object.freeze({prepare,reviewQueue,reviewPackets});
+function reviewSummary(limit=500){
+ const pool=prepare(limit),queue=reviewQueue(limit);
+ const counts={LEXICAL_REVIEW_REQUIRED:0,ORTHOGRAPHY_REVIEW:0,HISTORICAL_ORTHOGRAPHY:0};
+ for(const row of queue.records)counts[row.reviewFlag]++;
+ return Object.freeze({examined:pool.examined,returnedCount:pool.returnedCount,excluded:pool.excluded,exclusionCounts:pool.exclusionCounts,reviewFlagCounts:Object.freeze(counts),pendingReviewCount:queue.records.length,approvedCount:0,promotionPerformed:false});
+}
+module.exports=Object.freeze({prepare,reviewQueue,reviewPackets,reviewSummary});
