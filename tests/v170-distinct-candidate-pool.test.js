@@ -48,8 +48,8 @@ assert(batches.batches.every(b=>b.status==='PENDING_REVIEW'&&b.approvedCount===0
 assert.throws(()=>pool.reviewBatches(100,0),RangeError);
 const handoff=pool.bilingualReviewHandoff(100);
 assert.strictEqual(handoff.candidateCount,100);
-assert.strictEqual(handoff.bilingualDraftCount,79);
-assert.strictEqual(handoff.missingDraftCount,21);
+assert.strictEqual(handoff.bilingualDraftCount,100);
+assert.strictEqual(handoff.missingDraftCount,0);
 assert.deepStrictEqual(handoff.records.map(r=>r.selectionId),ranked.records.map(r=>r.selectionId));
 for(const row of handoff.records){
  assert.strictEqual(row.eligibleForPromotion,false);
@@ -61,5 +61,5 @@ console.log('V170_SUPPLEMENTARY_POOL_AUDIT='+JSON.stringify({examined:a.examined
 console.log('V170_SUPPLEMENTARY_AUTHORING_CANDIDATES='+JSON.stringify(ranked.records.slice(0,80).map(r=>({selectionId:r.selectionId,sourceEntryId:r.sourceEntryId,japanese:r.japanese,kana:r.kana,sourcePos:r.sourcePos,reviewFlag:r.reviewFlag}))));
 console.log('PASS: supplementary no-collision discovery preserves reviewer gate');
 
-const authored=new Set([1,2,3,4,5,6].flatMap(n=>require('../web/data/v170-supplementary-bilingual-drafts-'+String(n).padStart(3,'0')+'.js').records.map(r=>r.sourceEntryId)));
+const authored=new Set([1,2,3,4,5,6,7].flatMap(n=>require('../web/data/v170-supplementary-bilingual-drafts-'+String(n).padStart(3,'0')+'.js').records.map(r=>r.sourceEntryId)));
 console.log('V170_REMAINING_UNAUTHORED='+JSON.stringify(pool.prepare(100).records.filter(r=>!authored.has(r.sourceEntryId)).map(r=>({sourceEntryId:r.sourceEntryId,japanese:r.japanese,kana:r.kana,sourcePos:r.sourcePos}))));
