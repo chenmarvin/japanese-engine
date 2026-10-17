@@ -8,6 +8,8 @@ const words=new Set([...master,...reserve].map(r=>norm(r.japanese)));
 const readings=new Set([...master,...reserve].map(r=>norm(r.kana)));
 const a=pool.prepare(100),b=pool.prepare(100);
 assert.deepStrictEqual(a,b,'supplementary candidate IDs must be stable');
+assert.strictEqual(a.examined,20000,'deeper evidence window must be examined');
+assert.deepStrictEqual(pool.prepare(150).records.slice(0,100),a.records,'existing Q identifiers and records must remain stable');
 assert(a.returnedCount<=100);
 assert.strictEqual(Object.values(a.exclusionCounts).reduce((x,y)=>x+y,0),a.excluded);
 assert.strictEqual(a.exclusionCounts.frozenDiscovery,500);
