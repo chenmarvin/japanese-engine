@@ -64,3 +64,11 @@ assert.strictEqual(dashboard.newApprovals,0);
 assert.strictEqual(dashboard.promotionPerformed,false);
 assert(Object.isFrozen(dashboard)&&Object.isFrozen(dashboard.mainBatches));
 console.log('PASS: consolidated editorial dashboard reconciles 500 main slots and 100 supplementary drafts');
+
+const triage=workbook.reviewTriage();
+assert.strictEqual(triage.total,500);
+assert.strictEqual(Object.values(triage.counts).reduce((n,v)=>n+v,0),500);
+assert.strictEqual(new Set(Object.values(triage.queues).flat().map(r=>r.selectionId)).size,500);
+assert.strictEqual(triage.approvalImplied,false);
+assert.strictEqual(triage.promotionPerformed,false);
+console.log('PASS: editorial triage covers all 500 slots without implied approval');
