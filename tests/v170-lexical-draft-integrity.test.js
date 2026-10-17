@@ -2,15 +2,15 @@
 const assert=require('assert');
 const integrity=require('../web/data/v170-lexical-draft-integrity.js');
 const report=integrity.audit();
-assert.strictEqual(report.draftCount,360);
-assert.strictEqual(report.workbookCount,360);
-assert.strictEqual(report.distinctCount,360);
+assert.strictEqual(report.draftCount,378);
+assert.strictEqual(report.workbookCount,378);
+assert.strictEqual(report.distinctCount,378);
 assert.deepStrictEqual(report.issues,[]);
 assert.strictEqual(report.passed,true);
 assert.strictEqual(report.promotionPerformed,false);
 assert(report.records.every(r=>r.sourceVerified));
 assert(Object.isFrozen(report)&&Object.isFrozen(report.issues)&&Object.isFrozen(report.records));
-console.log('PASS: all 360 provisional bilingual draft records have unique authoritative Source005 identities and complete examples');
+console.log('PASS: all 378 provisional bilingual draft records have unique authoritative Source005 identities and complete examples');
 
 // Export authoritative remaining review identities in CI for content authorship.
 const queue=require('../web/data/v170-source005-review-queue.js');
