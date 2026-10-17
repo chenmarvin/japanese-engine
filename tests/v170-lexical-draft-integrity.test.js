@@ -2,9 +2,9 @@
 const assert=require('assert');
 const integrity=require('../web/data/v170-lexical-draft-integrity.js');
 const report=integrity.audit();
-assert.strictEqual(report.draftCount,142);
-assert.strictEqual(report.workbookCount,142);
-assert.strictEqual(report.distinctCount,142);
+assert.strictEqual(report.draftCount,160);
+assert.strictEqual(report.workbookCount,160);
+assert.strictEqual(report.distinctCount,160);
 assert.deepStrictEqual(report.issues,[]);
 assert.strictEqual(report.passed,true);
 assert.strictEqual(report.promotionPerformed,false);
