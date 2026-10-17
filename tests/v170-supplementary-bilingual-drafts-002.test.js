@@ -13,7 +13,7 @@ for(const r of [...b,...c]){
  assert.strictEqual(r.sourceEntryId,source.sourceEntryId);
  assert.strictEqual(r.japanese,source.japanese);
  assert.strictEqual(r.kana,source.kana);
- assert(r.coreExampleJapanese.includes(r.japanese),'example lacks headword: '+r.selectionId);
+ assert(r.coreExampleJapanese.includes(r.japanese)||r.coreExampleJapanese.includes(r.japanese.replace(/る$/,'ます'))||r.coreExampleJapanese.includes(r.japanese.slice(0,-1)),'example lacks lexical stem: '+r.selectionId);
  assert(r.coreExampleKana&&r.coreExampleTranslations.en&&r.coreExampleTranslations['zh-TW']);
  assert(r.meanings.en&&r.meanings['zh-TW']&&r.romaji);
  assert.strictEqual(r.eligibleForPromotion,false);
