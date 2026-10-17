@@ -11,6 +11,7 @@ function manifest(workbook, decisions=[]){
  if(!workbook || !Array.isArray(workbook.batches)) throw new TypeError('Workbook batches required');
  if(!Array.isArray(decisions)) throw new TypeError('Review decisions must be an array');
  const rows=workbook.batches.flatMap(b=>b.records||[]);
+ const byId=new Map(rows.map(r=>[r.selectionId,r]));
  const ids=new Set();
  for(const row of rows){
   if(!row || !row.selectionId || !row.sourceEntryId || row.sourceRef!=='Source005:'+row.sourceEntryId || ids.has(row.selectionId)) throw new Error('Invalid or duplicate workbook selection');
@@ -20,7 +21,7 @@ function manifest(workbook, decisions=[]){
  for(const d of decisions){
   if(!d || !ids.has(d.selectionId) || decisionsById.has(d.selectionId)) throw new Error('Unknown or duplicate review decision');
   if(!DECISIONS.includes(d.decision)) throw new Error('Unsupported review decision');
-  const row=rows.find(r=>r.selectionId===d.selectionId);
+  const row=byId.get(d.selectionId);
   if(d.sourceRef!==row.sourceRef) throw new Error('Review source reference mismatch');
   if(d.decision==='PENDING' && (d.reviewerId || d.reviewDate || d.evidence)) throw new Error('Pending review cannot carry approval evidence');
   if(d.decision!=='PENDING' && (!String(d.reviewerId||'').trim() || !validDate(d.reviewDate) || !String(d.evidence||'').trim())) throw new Error('Review provenance required');
@@ -32,7 +33,7 @@ function manifest(workbook, decisions=[]){
   // Editorial acceptance is not equivalent to satisfying the lexical quality gate.
   return Object.freeze({selectionId:row.selectionId,sourceRef:row.sourceRef,
    decision,reviewerId:d?.reviewerId||'',reviewDate:d?.reviewDate||'',evidence:d?.evidence||'',
-   linguisticallyReviewed:decision!=='PENDING',eligibleForPromotion:false});
+   linguisticallyReviewed:decision==='ACCEPT' || decision==='REVISE' || decision==='REJECT' || decision==='DEFER',eligibleForPromotion:false});
  });
  const counts=Object.freeze(Object.fromEntries(DECISIONS.map(k=>[k,records.filter(r=>r.decision===k).length])));
  return Object.freeze({total:records.length,counts,records:Object.freeze(records),
