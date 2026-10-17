@@ -40,6 +40,12 @@ for(const r of [...b,...c,...d,...e,...g,...h]){
   assert.strictEqual(r.kana,'こむ');
   surfaces.push('混みます','こみます');
  }
+ // Godan -る verbs: る -> り (polite), った (past), っています (progressive).
+ if(r.sourcePosEvidence.includes('v5r')&&r.japanese.endsWith('る')&&r.kana.endsWith('る')){
+  for(const ending of ['りました','った','っています']){
+   surfaces.push(r.japanese.slice(0,-1)+ending,r.kana.slice(0,-1)+ending);
+  }
+ }
  // Ichidan verbs: dictionary る -> past た / polite ます (including orthographic variants).
  if(r.sourcePosEvidence.includes('v1')&&r.japanese.endsWith('る')&&r.kana.endsWith('る')){
   surfaces.push(r.japanese.slice(0,-1)+'た',r.kana.slice(0,-1)+'た');
