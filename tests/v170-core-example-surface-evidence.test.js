@@ -7,7 +7,7 @@ assert.strictEqual(rows.length,192);
 const ids=new Set(rows.map(r=>r.selectionId));
 for(const [id,forms] of Object.entries(orthographicSurfaces)){
  assert(ids.has(id),'controlled exception must refer to actual draft '+id);
- assert(forms.length>0&&forms.every(s=>s.length>=2));
+ assert(forms.length>0&&forms.every(s=>typeof s==='string'&&s.length>=1),'explicit modern orthographic forms may be one character: '+id);
 }
 for(const id of Object.keys(verbPos))assert(ids.has(id),'generated verb must refer to actual draft '+id);
 for(const row of rows)assert(hasHeadwordEvidence(row),'unverified headword surface '+row.selectionId);
