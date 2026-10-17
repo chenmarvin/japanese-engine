@@ -24,6 +24,12 @@ for(const r of [...b,...c,...d,...e,...g,...h]){
  // A short substring of a headword is not reliable lexical evidence.
  // Permit full written form, full kana form, or a controlled inflected surface.
  const surfaces=[r.japanese,r.kana];
+ // Confirmed Source005 godan inflection: 混む / こむ -> 混みます.
+ if(r.sourceEntryId==='2849867'){
+  assert.strictEqual(r.japanese,'混む');
+  assert.strictEqual(r.kana,'こむ');
+  surfaces.push('混みます','こみます');
+ }
  if(r.japanese.endsWith('る')&&r.kana.endsWith('る')){
   surfaces.push(r.japanese.slice(0,-1)+'ます',r.kana.slice(0,-1)+'ます');
  }
