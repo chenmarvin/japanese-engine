@@ -22,4 +22,5 @@ for(const r of a.records){
  assert.strictEqual(r.eligibleForPromotion,false);
 }
 assert.throws(()=>pool.prepare(-1),RangeError);
+console.log('V170_SUPPLEMENTARY_POOL_AUDIT='+JSON.stringify({examined:a.examined,returnedCount:a.returnedCount,excluded:a.exclusionCounts,firstCandidates:a.records.slice(0,12).map(r=>({id:r.selectionId,sourceEntryId:r.sourceEntryId,japanese:r.japanese,kana:r.kana}))}));
 console.log('PASS: supplementary no-collision discovery preserves reviewer gate');
