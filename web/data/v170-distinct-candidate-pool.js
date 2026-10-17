@@ -18,7 +18,7 @@ const reviewFlags=Object.freeze({
  '1226360':'ORTHOGRAPHY_REVIEW',
  '1257040':'ORTHOGRAPHY_REVIEW'
 });
-const SCAN_LIMIT=5000;
+const SCAN_LIMIT=20000;
 function priority(flag){return flag==='LEXICAL_REVIEW_REQUIRED'?0:flag==='ORTHOGRAPHY_REVIEW'?1:2;}
 function reviewQueue(limit=500){
  const pool=prepare(limit);
@@ -26,7 +26,7 @@ function reviewQueue(limit=500){
  return Object.freeze({records:Object.freeze(records),returnedCount:records.length,reviewerApprovalImplied:false,promotionPerformed:false});
 }
 function prepare(limit=500){
- if(!Number.isSafeInteger(limit)||limit<0||limit>4500)throw new RangeError('invalid limit');
+ if(!Number.isSafeInteger(limit)||limit<0||limit>19500)throw new RangeError('invalid limit');
  const all=discover(SCAN_LIMIT).records;
  const frozen=new Set(all.slice(0,frozenDiscoveryCount).map(r=>r.sourceEntryId));
  const records=[];const exclusionCounts={frozenDiscovery:0,masterOrReserveHeadword:0,masterOrReserveReading:0,internalHeadword:0,internalReading:0};
