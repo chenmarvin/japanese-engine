@@ -1,0 +1,19 @@
+'use strict';
+const assert=require('assert');
+const pool=require('../web/data/v170-distinct-candidate-pool.js');
+const master=require('../web/data/master-vocabulary.js').entries;
+const reserve=require('../web/data/v170-source005-review-queue.js').records;
+const norm=s=>String(s).normalize('NFKC').trim();
+const words=new Set([...master,...reserve].map(r=>norm(r.japanese)));
+const readings=new Set([...master,...reserve].map(r=>norm(r.kana)));
+const a=pool.prepare(100),b=pool.prepare(100);
+assert.deepStrictEqual(a,b,'supplementary candidate IDs must be stable');
+assert(a.returnedCount<=100);
+assert.strictEqual(a.promotionPerformed,false);
+for(const r of a.records){
+ assert(!words.has(norm(r.japanese)),'headword collision '+r.selectionId);
+ assert(!readings.has(norm(r.kana)),'reading collision '+r.selectionId);
+ assert.strictEqual(r.eligibleForPromotion,false);
+}
+assert.throws(()=>pool.prepare(-1),RangeError);
+console.log('PASS: supplementary no-collision discovery preserves reviewer gate');
