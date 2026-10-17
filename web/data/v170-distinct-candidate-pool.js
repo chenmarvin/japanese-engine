@@ -19,6 +19,12 @@ const reviewFlags=Object.freeze({
  '1257040':'ORTHOGRAPHY_REVIEW'
 });
 const SCAN_LIMIT=5000;
+function priority(flag){return flag==='LEXICAL_REVIEW_REQUIRED'?0:flag==='ORTHOGRAPHY_REVIEW'?1:2;}
+function reviewQueue(limit=500){
+ const pool=prepare(limit);
+ const records=pool.records.map((r,index)=>Object.freeze({...r,sourceOrder:index+1})).sort((a,b)=>priority(a.reviewFlag)-priority(b.reviewFlag)||a.sourceOrder-b.sourceOrder);
+ return Object.freeze({records:Object.freeze(records),returnedCount:records.length,reviewerApprovalImplied:false,promotionPerformed:false});
+}
 function prepare(limit=500){
  if(!Number.isSafeInteger(limit)||limit<0||limit>4500)throw new RangeError('invalid limit');
  const all=discover(SCAN_LIMIT).records;
@@ -36,4 +42,4 @@ function prepare(limit=500){
  }
  return Object.freeze({examined:all.length,excluded:Object.values(exclusionCounts).reduce((a,b)=>a+b,0),exclusionCounts:Object.freeze(exclusionCounts),returnedCount:records.length,records:Object.freeze(records),screeningOnly:true,promotionPerformed:false});
 }
-module.exports=Object.freeze({prepare});
+module.exports=Object.freeze({prepare,reviewQueue});
