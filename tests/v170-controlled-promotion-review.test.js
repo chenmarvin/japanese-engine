@@ -28,4 +28,8 @@ assert(discoveryResult.results[0].blockers.includes('EDITORIAL_ACCEPTANCE_REQUIR
 assert(discoveryResult.results[0].blockers.includes('CURRICULUM_ACCEPTANCE_REQUIRED'));
 assert(!discoveryResult.results[0].blockers.includes('DISCOVERY_PROMOTION_GATE_NOT_IMPLEMENTED'));
 assert.strictEqual(discoveryResult.eligible,0);
+const tamperedDiscovery={...discovery,sourceEntryId:'NOT_SOURCE',reviewSourceRef:'Source005:NOT_SOURCE'};
+const tamperedResult=review.assess(source,[],[tamperedDiscovery]);
+assert(tamperedResult.results[0].blockers.includes('SOURCE_IDENTITY_MISMATCH'));
+assert(tamperedResult.results[0].blockers.includes('SOURCE_REFERENCE_REQUIRED'));
 console.log('PASS: independent editorial and lexical gates block unreviewed promotion across reserve/discovery sources');
