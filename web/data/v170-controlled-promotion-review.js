@@ -1,0 +1,29 @@
+'use strict';
+// Read-only promotion readiness: editorial acceptance AND existing lexical gate.
+const gate=require('./v170-lexical-quality-gate.js');
+const queue=require('./v170-source005-review-queue.js');
+const reserveIds=new Set(queue.records.map(r=>r.selectionId));
+function assess(workbook,decisions=[],proposals=[]){
+ const {manifest}=require('./v170-linguistic-review-manifest.js');
+ if(!Array.isArray(proposals))throw new TypeError('Proposals must be an array');
+ const review=manifest(workbook,decisions);
+ const byId=new Map(review.records.map(r=>[r.selectionId,r]));
+ const seen=new Set();
+ const results=proposals.map(proposal=>{
+  const id=proposal&&proposal.selectionId;
+  if(!byId.has(id))throw new Error('Proposal outside review workbook');
+  if(seen.has(id))throw new Error('Duplicate promotion proposal');
+  seen.add(id);
+  const editorial=byId.get(id);
+  const blockers=[];
+  if(editorial.decision!=='ACCEPT')blockers.push('EDITORIAL_ACCEPTANCE_REQUIRED');
+  if(!reserveIds.has(id))blockers.push('DISCOVERY_PROMOTION_GATE_NOT_IMPLEMENTED');
+  else blockers.push(...gate.evaluate(proposal).blockers);
+  // Do not infer review provenance from the lexical proposal; both gates are independent.
+  return Object.freeze({selectionId:id,eligible:blockers.length===0,blockers:Object.freeze([...new Set(blockers)])});
+ });
+ return Object.freeze({reviewCoverage:review.reviewCoverage,proposed:results.length,
+  eligible:results.filter(r=>r.eligible).length,blocked:results.filter(r=>!r.eligible).length,
+  results:Object.freeze(results),promotionPerformed:false,vocabularyIdsAssigned:false,coreExampleIdsAssigned:false});
+}
+module.exports=Object.freeze({assess});
