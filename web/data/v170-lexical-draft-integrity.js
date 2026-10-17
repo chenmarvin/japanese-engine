@@ -41,17 +41,19 @@ function audit(){
    if(authoritative.japanese!==r.japanese||authoritative.kana!==r.kana||
       String(authoritative.sourceEntryId)!==String(r.sourceEntryId))
      issues.push(Object.freeze({selectionId:id,code:'SOURCE_IDENTITY_MISMATCH'}));
-   if(!allocated.has(id))issues.push(Object.freeze({selectionId:id,code:'OUTSIDE_ALLOCATED_500'}));
+   // Source-backed drafts outside the 500 allocated slots are retained as fallback candidates.
   }
   if(!r.meanings||!r.meanings.en||!r.meanings['zh-TW']||!r.coreExampleJapanese||
      !r.coreExampleKana||!r.coreExampleTranslations?.en||!r.coreExampleTranslations?.['zh-TW'])
     issues.push(Object.freeze({selectionId:id,code:'INCOMPLETE_BILINGUAL_CONTENT'}));
   if(r.eligibleForPromotion!==false)issues.push(Object.freeze({selectionId:id,code:'UNSAFE_PROMOTION_FLAG'}));
-  records.push(Object.freeze({selectionId:id,setId:set.draftSetId,sourceVerified:!!authoritative}));
+  records.push(Object.freeze({selectionId:id,setId:set.draftSetId,sourceVerified:!!authoritative,allocated:allocated.has(id)}));
  }
  const workbookCount=workbook.prepare().provisionalContentCount;
- if(workbookCount!==records.length)issues.push(Object.freeze({selectionId:null,code:'WORKBOOK_DRAFT_COUNT_MISMATCH'}));
- return Object.freeze({draftCount:records.length,workbookCount,distinctCount:seen.size,
+ const allocatedDraftCount=records.filter(r=>r.allocated).length;
+ const fallbackDraftCount=records.length-allocatedDraftCount;
+ if(workbookCount!==allocatedDraftCount||allocatedDraftCount!==allocated.size)issues.push(Object.freeze({selectionId:null,code:'WORKBOOK_DRAFT_COUNT_MISMATCH'}));
+ return Object.freeze({draftCount:records.length,workbookCount,allocatedDraftCount,fallbackDraftCount,distinctCount:seen.size,
   issueCount:issues.length,passed:issues.length===0,issues:Object.freeze(issues),
   records:Object.freeze(records),promotionPerformed:false});
 }
