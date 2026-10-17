@@ -6,8 +6,8 @@ const corrected={
  V170S005D000176:'かみが やぶれる おとが しました。',
  V170S005D000272:'ひとつの ことを きわめるには じかんが かかります。',
  V170S005D000366:'この くだものには さんみが あります。',
- V170S005D000151:'「かいてい」の よみかたを じしょで かくにんします。',
- V170S005D000198:'「つくえ」の よみかたを しらべます。',
+ V170S005D000151:'きそくの かいていについて はなしあいました。',
+ V170S005D000198:'つくえの うえに ほんが あります。',
  V170S005D000061:'「あんじん」は めずらしい ひょうきです。',
  V170S005D000144:'「われ」という ひょうきが あります。',
  V170S005D000219:'ぎけいは とうきょうに すんでいます。',
@@ -15,13 +15,13 @@ const corrected={
  V170S005D000221:'ぎていは だいがくせいです。',
  V170S005D000222:'ぎぼに てがみを かきました。',
  V170S005D000223:'ぎまいは おんがくが すきです。',
- V170S005D000256:'「きょ」という じの よみを かくにんします。',
+ V170S005D000256:'かれの はなしには きょぎが ありました。',
  V170S005D000261:'「こう」は ふるい ぶんしょうにも でてきます。',
  V170S005D000286:'「し」という じを ノートに かきました。',
  V170S005D000291:'「ご」の ふるい よみかたを まなびます。',
  V170S005D000323:'「かんえる」という ひょうきは かくにんが ひつようです。',
  V170S005D000328:'「こうかい」という ひょうきは ふつうでは ありません。',
- V170S005D000333:'「さゆう」の よみかたを かくにんします。'
+ V170S005D000333:'さゆうを よく みてください。'
 };
 for(const [id,kana] of Object.entries(corrected)){
  const r=byId.get(id);
@@ -55,6 +55,21 @@ for(const [id,[ja,kana,en]] of Object.entries(additional)){
  assert(r,id+' missing');
  assert.strictEqual(r.coreExampleJapanese,ja);
  assert.strictEqual(r.coreExampleKana,kana);
+ assert.strictEqual(r.coreExampleTranslations.en,en);
+ assert(r.coreExampleTranslations['zh-TW']);
+ assert.strictEqual(r.eligibleForPromotion,false);
+}
+const practical={
+ V170S005D000151:['規則の改定について話し合いました。','We discussed revising the rules.'],
+ V170S005D000198:['机の上に本があります。','There is a book on the desk.'],
+ V170S005D000333:['左右をよく見てください。','Please look carefully to your left and right.'],
+ V170S005D000225:['お客さんが来ました。','A guest has arrived.'],
+ V170S005D000256:['彼の話には虚偽がありました。','His account contained falsehoods.']
+};
+for(const [id,[ja,en]] of Object.entries(practical)){
+ const r=byId.get(id);
+ assert(r,id+' missing');
+ assert.strictEqual(r.coreExampleJapanese,ja);
  assert.strictEqual(r.coreExampleTranslations.en,en);
  assert(r.coreExampleTranslations['zh-TW']);
  assert.strictEqual(r.eligibleForPromotion,false);
