@@ -50,4 +50,14 @@ function prepare(batchSize=100){
   provisionalContentCount:batches.flatMap(b=>b.records).filter(r=>r.status==='PROVISIONAL_CONTENT_PENDING_REVIEW').length,
   batches:Object.freeze(batches),approvalImplied:false,promotionPerformed:false});
 }
-module.exports=Object.freeze({prepare});
+function supplementary(batchSize=25,limit=100){
+ const pool=require('./v170-distinct-candidate-pool.js');
+ const batches=pool.reviewBatches(limit,batchSize);
+ const handoff=pool.bilingualReviewHandoff(limit);
+ const byId=new Map(handoff.records.map(r=>[r.selectionId,r]));
+ return Object.freeze({workbookId:'V170-SUPPLEMENTARY-REVIEW-WORKBOOK',batchCount:batches.totalBatches,recordCount:handoff.candidateCount,provisionalContentCount:handoff.bilingualDraftCount,awaitingContentCount:handoff.missingDraftCount,batches:Object.freeze(batches.batches.map(batch=>Object.freeze({batchId:batch.batchId,records:Object.freeze(batch.selectionIds.map(id=>{
+  const item=byId.get(id);if(!item)throw new Error('Missing supplementary review '+id);
+  return Object.freeze({selectionId:id,sourceRef:'Source005:'+item.source.entryId,japanese:item.source.japanese,kana:item.source.kana,sourcePosEvidence:item.source.posEvidence,bilingualDraft:item.bilingualDraft,review:item.review,status:item.hasBilingualDraft?'PROVISIONAL_CONTENT_PENDING_REVIEW':'AWAITING_LINGUISTIC_REVIEW',eligibleForPromotion:false});
+ }))}))),approvalImplied:false,promotionPerformed:false});
+}
+module.exports=Object.freeze({prepare,supplementary});
