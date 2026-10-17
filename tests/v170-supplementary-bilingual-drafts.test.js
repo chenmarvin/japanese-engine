@@ -13,6 +13,7 @@ for(const r of drafts.records){
  assert(r.coreExampleJapanese.includes(r.japanese),'missing exact source headword');
  assert(r.coreExampleKana&&r.coreExampleTranslations.en&&r.coreExampleTranslations['zh-TW']);
  assert(r.meanings.en&&r.meanings['zh-TW']);
+ assert(typeof r.orthographyCaution==='string'&&r.orthographyCaution.length>20);
  assert.strictEqual(r.eligibleForPromotion,false);
  assert.strictEqual(r.lexicalDistinctnessDecision,'PENDING');
  assert.strictEqual(r.bilingualReviewed,false);
