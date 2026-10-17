@@ -10,11 +10,10 @@ function audit(){
   const flags=[];
   const meaning=row.review.meanings.en+' '+row.review.meanings['zh-TW'];
   const note=row.review.draftReviewNote||'';
-  if(suspicious.test(meaning+' '+note) && suspicious.test(meaning))flags.push('SUSPECT_ORTHOGRAPHY_OR_READING');
-  if(!row.review.coreExampleJapanese.includes(row.japanese))flags.push('HEADWORD_NOT_LITERAL_IN_EXAMPLE');
+  if(suspicious.test(meaning))flags.push('SUSPECT_ORTHOGRAPHY_OR_READING');
   if(row.review.coreExampleJapanese && !row.review.coreExampleKana)flags.push('EXAMPLE_KANA_MISSING');
   // A provisional example about a different lexeme must not be treated as a core example.
-  if(row.review.coreExampleJapanese && !row.review.coreExampleJapanese.includes(row.japanese))
+  if(!row.review.coreExampleJapanese || !row.review.coreExampleJapanese.includes(row.japanese))
    flags.push('CORE_EXAMPLE_LEXEME_MISMATCH');
   // These terms indicate that the supplied reading or form is disputed even when
   // the illustrative sentence has been corrected. They require independent evidence.
