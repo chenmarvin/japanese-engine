@@ -2,9 +2,9 @@
 // Provisional bilingual drafts: no reviewer approval or promotion implied.
 const evidence=new Map(require('./v170-distinct-candidate-pool.js').prepare(100).records.map(r=>[r.sourceEntryId,r]));
 const data=[
- ["1004690","kono aida","the other day; recently","前幾天；最近","此の間、友達に会いました。","このあいだ ともだちに あいました","I met a friend the other day.","前幾天我見了朋友。"],
- ["1004710","kono goro","these days; lately","最近；近來","此の頃は朝が涼しいです。","このごろは あさが すずしいです","Mornings have been cool lately.","最近早晨很涼爽。"],
- ["1004790","kore kara","from now on; after this","從現在起；接下來","此れから勉強します。","これから べんきょうします","I will study from now on.","我接下來要讀書。"],
+ ["1004690","konoaida","the other day; recently","前幾天；最近","此の間、友達に会いました。","このあいだ ともだちに あいました","I met a friend the other day.","前幾天我見了朋友。"],
+ ["1004710","konogoro","these days; lately","最近；近來","此の頃は朝が涼しいです。","このごろは あさが すずしいです","Mornings have been cool lately.","最近早晨很涼爽。"],
+ ["1004790","korekara","from now on; after this","從現在起；接下來","此れから勉強します。","これから べんきょうします","I will study from now on.","我接下來要讀書。"],
  ["1012810","yappari","as expected; after all","果然；還是","矢っ張り電車で行きます。","やっぱり でんしゃで いきます","I will take the train after all.","我還是搭電車去。"],
  ["1199890","kowasu","to break; to damage","弄壞；破壞","古い時計を毀してしまいました。","ふるい とけいを こわしてしまいました","I accidentally broke the old clock.","我不小心弄壞了舊時鐘。"],
  ["1199900","kowareru","to break; to stop working","壞掉；損壞","機械が毀れました。","きかいが こわれました","The machine broke down.","機器壞掉了。"],
