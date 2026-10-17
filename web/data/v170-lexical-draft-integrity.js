@@ -16,7 +16,8 @@ const draftSets=[
  require('./v170-discovery-lexical-drafts-007.js'),
  require('./v170-discovery-lexical-drafts-008.js'),
  require('./v170-discovery-lexical-drafts-009.js'),
- require('./v170-discovery-lexical-drafts-010.js')
+ require('./v170-discovery-lexical-drafts-010.js'),
+ require('./v170-discovery-lexical-drafts-011.js')
 ];
 function audit(){
  const source=new Map(inventory.plan().records.map(r=>[r.selectionId,r]));
