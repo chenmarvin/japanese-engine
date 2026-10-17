@@ -20,7 +20,10 @@ for(const r of a.records){
  assert(!words.has(norm(r.japanese)),'headword collision '+r.selectionId);
  assert(!readings.has(norm(r.kana)),'reading collision '+r.selectionId);
  assert.strictEqual(r.eligibleForPromotion,false);
+ assert(typeof r.reviewFlag==='string'&&r.reviewFlag.length>0);
 }
+assert.strictEqual(a.records[0].reviewFlag,'HISTORICAL_ORTHOGRAPHY');
+assert.strictEqual(a.records[3].reviewFlag,'HISTORICAL_ORTHOGRAPHY');
 assert.throws(()=>pool.prepare(-1),RangeError);
 console.log('V170_SUPPLEMENTARY_POOL_AUDIT='+JSON.stringify({examined:a.examined,returnedCount:a.returnedCount,excluded:a.exclusionCounts,firstCandidates:a.records.slice(0,12).map(r=>({id:r.selectionId,sourceEntryId:r.sourceEntryId,japanese:r.japanese,kana:r.kana}))}));
 console.log('PASS: supplementary no-collision discovery preserves reviewer gate');
