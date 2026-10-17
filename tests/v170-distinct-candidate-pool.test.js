@@ -60,3 +60,6 @@ assert.throws(()=>pool.prepare(-1),RangeError);
 console.log('V170_SUPPLEMENTARY_POOL_AUDIT='+JSON.stringify({examined:a.examined,returnedCount:a.returnedCount,excluded:a.exclusionCounts,firstCandidates:a.records.slice(0,12).map(r=>({id:r.selectionId,sourceEntryId:r.sourceEntryId,japanese:r.japanese,kana:r.kana}))}));
 console.log('V170_SUPPLEMENTARY_AUTHORING_CANDIDATES='+JSON.stringify(ranked.records.slice(0,80).map(r=>({selectionId:r.selectionId,sourceEntryId:r.sourceEntryId,japanese:r.japanese,kana:r.kana,sourcePos:r.sourcePos,reviewFlag:r.reviewFlag}))));
 console.log('PASS: supplementary no-collision discovery preserves reviewer gate');
+
+const authored=new Set([1,2,3,4,5,6].flatMap(n=>require('../web/data/v170-supplementary-bilingual-drafts-'+String(n).padStart(3,'0')+'.js').records.map(r=>r.sourceEntryId)));
+console.log('V170_REMAINING_UNAUTHORED='+JSON.stringify(pool.prepare(100).records.filter(r=>!authored.has(r.sourceEntryId)).map(r=>({sourceEntryId:r.sourceEntryId,japanese:r.japanese,kana:r.kana,sourcePos:r.sourcePos}))));
