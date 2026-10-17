@@ -8,7 +8,7 @@ const data=[
  ['1472270','haiken','to look at; to see (humble)','拜讀；拜見（謙讓語）','資料を拜見しました。','しりょうを はいけんしました。','I reviewed the materials.','我拜讀了資料。'],
  ['1529550','nakunaru','to disappear; to be lost','不見；遺失','財布が失くなりました。','さいふが なくなりました。','My wallet went missing.','我的錢包不見了。'],
  ['1593480','kowai','scary; frightening','可怕；令人害怕','この映画は恐いです。','この えいがは こわいです。','This movie is scary.','這部電影很可怕。'],
- ['1599760','nioi','smell; odor','氣味；味道','台所からいい臭いがします。','だいどころから いい においが します。','A nice smell is coming from the kitchen.','廚房傳來好聞的味道。'],
+ ['1599760','nioi','smell; odor','氣味；味道','台所から嫌な臭いがします。','だいどころから いやな においが します。','An unpleasant smell is coming from the kitchen.','廚房傳來難聞的氣味。'],
  ['1609350','umare','birth; birthplace (suffix)','出生；出身','私は台湾生れです。','わたしは たいわんうまれです。','I was born in Taiwan.','我出生於臺灣。'],
  ['1000620','iyaiya','no, no; reluctantly','不不；不情願地','否々、そうではありません。','いやいや そうでは ありません。','No, no, that is not the case.','不不，並不是那樣。'],
  ['1001050','uneri','undulation; swell','起伏；波浪','海に大きな畝りがあります。','うみに おおきな うねりが あります。','There are large swells in the sea.','海面有很大的湧浪。'],
