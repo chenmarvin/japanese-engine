@@ -22,7 +22,7 @@ const data=[
  ["1002840","kachikachi","hard; rigid; ticking","硬邦邦；喀噠喀噠","パンがカチカチになりました。","パンが カチカチに なりました","The bread became rock hard.","麵包變得硬邦邦。"],
  ["1002910","katto","suddenly; in a flash (anger)","突然發怒；猛然","彼はカッとなって怒りました。","かれは カッとなって おこりました","He suddenly lost his temper.","他突然發起脾氣。"],
  ["1002940","kana","I wonder (sentence-ending particle)","不知道……呢（句末助詞）","この道でいいかな。","この みちで いいかな","I wonder if this is the right road.","不知道走這條路對不對。"],
- ["1002950","kanawanai","cannot compete; unbearable","敵不過；受不了","暑さには敵いません。","あつさには かないません","I cannot stand the heat.","我受不了這種炎熱。"]
+ ["1002950","kanawanai","cannot compete; unbearable","敵不過；受不了","暑さには敵わない。","あつさには かなわない","I cannot stand the heat.","我受不了這種炎熱。"]
 ];
 const records=Object.freeze(data.map(([sourceEntryId,romaji,en,zh,coreExampleJapanese,coreExampleKana,exampleEn,exampleZh])=>{const r=evidence.get(sourceEntryId);if(!r)throw new Error('Unverified Source005 candidate '+sourceEntryId);return Object.freeze({selectionId:r.selectionId,sourceEntryId,japanese:r.japanese,kana:r.kana,sourcePosEvidence:r.sourcePos,romaji,meanings:Object.freeze({en,'zh-TW':zh}),coreExampleJapanese,coreExampleKana,coreExampleTranslations:Object.freeze({en:exampleEn,'zh-TW':exampleZh}),reviewNote:'Editorial draft only; modern spelling, distinctness, register, bilingual accuracy and pedagogy require reviewer signoff.',status:'Draft',confidence:'Pending',curriculumDecision:'PENDING',orthographicDecision:'PENDING',lexicalDistinctnessDecision:'PENDING',modernSpellingReviewRequired:true,romajiValidated:false,bilingualReviewed:false,coreExampleReviewed:false,reviewerEvidence:'',eligibleForPromotion:false});}));
 module.exports=Object.freeze({draftSetId:'V170-SUPPLEMENTARY-BILINGUAL-DRAFT-007',reviewedCount:0,promotedCount:0,records});
