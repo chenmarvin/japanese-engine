@@ -40,3 +40,14 @@ console.log('PASS: v1.70 exports five 100-word evidence-linked bilingual review 
 
 // Emit a bounded authoritative discovery slice for substantial bilingual authorship.
 console.log('V170_DISCOVERY_FIRST_60='+JSON.stringify(rows.filter(r=>r.sourceOrigin==='SOURCE005_DISCOVERY').slice(0,60).map(r=>({selectionId:r.selectionId,japanese:r.japanese,kana:r.kana,sourceEntryId:r.sourceEntryId,sourcePosEvidence:r.sourcePosEvidence}))));
+
+const supplementary=require('../web/data/v170-expansion-review-workbook.js').supplementary(25,100);
+assert.strictEqual(supplementary.recordCount,100);
+assert.strictEqual(supplementary.provisionalContentCount,4);
+assert.strictEqual(supplementary.awaitingContentCount,96);
+assert.strictEqual(supplementary.batchCount,4);
+const supplementaryRows=supplementary.batches.flatMap(b=>b.records);
+assert.strictEqual(new Set(supplementaryRows.map(r=>r.selectionId)).size,100);
+assert(supplementaryRows.every(r=>r.eligibleForPromotion===false&&r.review.curriculumDecision==='PENDING'));
+assert.strictEqual(supplementary.promotionPerformed,false);
+console.log('PASS: supplementary workbook integrates 100 candidates with 4 provisional bilingual drafts');
