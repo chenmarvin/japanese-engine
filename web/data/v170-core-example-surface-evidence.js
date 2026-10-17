@@ -26,7 +26,28 @@ const orthographicSurfaces=Object.freeze({
  'V170S005D000108':Object.freeze(['円']),
  'V170S005D000111':Object.freeze(['汚い']),
  'V170S005D000117':Object.freeze(['音楽']),
- 'V170S005D000131':Object.freeze(['果物'])
+ 'V170S005D000131':Object.freeze(['果物']),
+ 'V170S005D000001':Object.freeze(['彼処']),
+ 'V170S005D000002':Object.freeze(['彼の']),
+ 'V170S005D000003':Object.freeze(['彼']),
+ 'V170S005D000004':Object.freeze(['居らっしゃる']),
+ 'V170S005D000006':Object.freeze(['御菓子']),
+ 'V170S005D000007':Object.freeze(['御願いします']),
+ 'V170S005D000008':Object.freeze(['御金']),
+ 'V170S005D000009':Object.freeze(['御兄さん']),
+ 'V170S005D000010':Object.freeze(['お姐さん']),
+ 'V170S005D000011':Object.freeze(['御手洗']),
+ 'V170S005D000012':Object.freeze(['御巡りさん']),
+ 'V170S005D000013':Object.freeze(['御嬢さん']),
+ 'V170S005D000014':Object.freeze(['お祖父さん']),
+ 'V170S005D000015':Object.freeze(['お祖母さん']),
+ 'V170S005D000016':Object.freeze(['お早うございます']),
+ 'V170S005D000017':Object.freeze(['御宅']),
+ 'V170S005D000018':Object.freeze(['御茶']),
+ 'V170S005D000019':Object.freeze(['御土産']),
+ 'V170S005D000020':Object.freeze(['御父さん']),
+ 'V170S005D000021':Object.freeze(['お中']),
+ 'V170S005D000022':Object.freeze(['御母さん'])
 });
 function evidence(row){
  const example=row?.review?.coreExampleJapanese;
