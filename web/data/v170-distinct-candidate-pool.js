@@ -7,6 +7,17 @@ const norm=x=>String(x).normalize('NFKC').trim();
 const words=new Set([...master,...reserve].map(r=>norm(r.japanese)));
 const readings=new Set([...master,...reserve].map(r=>norm(r.kana)));
 const frozenDiscoveryCount=500;
+// Explicit review flags only. These do not change candidate identity or imply approval.
+const reviewFlags=Object.freeze({
+ '1004690':'HISTORICAL_ORTHOGRAPHY',
+ '1004710':'HISTORICAL_ORTHOGRAPHY',
+ '1004790':'HISTORICAL_ORTHOGRAPHY',
+ '1012810':'HISTORICAL_ORTHOGRAPHY',
+ '1199890':'HISTORICAL_ORTHOGRAPHY',
+ '1199900':'HISTORICAL_ORTHOGRAPHY',
+ '1226360':'ORTHOGRAPHY_REVIEW',
+ '1257040':'ORTHOGRAPHY_REVIEW'
+});
 const SCAN_LIMIT=5000;
 function prepare(limit=500){
  if(!Number.isSafeInteger(limit)||limit<0||limit>4500)throw new RangeError('invalid limit');
@@ -21,7 +32,7 @@ function prepare(limit=500){
   if(seenWords.has(norm(r.japanese))){exclusionCounts.internalHeadword++;continue;}
   if(seenReadings.has(norm(r.kana))){exclusionCounts.internalReading++;continue;}
   seenWords.add(norm(r.japanese));seenReadings.add(norm(r.kana));
-  if(records.length<limit)records.push(Object.freeze({selectionId:'V170S005Q'+String(records.length+1).padStart(6,'0'),sourceEntryId:r.sourceEntryId,japanese:r.japanese,kana:r.kana,sourcePos:r.sourcePos,status:'PENDING_REVIEW',eligibleForPromotion:false}));
+  if(records.length<limit)records.push(Object.freeze({selectionId:'V170S005Q'+String(records.length+1).padStart(6,'0'),sourceEntryId:r.sourceEntryId,japanese:r.japanese,kana:r.kana,sourcePos:r.sourcePos,reviewFlag:reviewFlags[r.sourceEntryId]||'LEXICAL_REVIEW_REQUIRED',status:'PENDING_REVIEW',eligibleForPromotion:false}));
  }
  return Object.freeze({examined:all.length,excluded:Object.values(exclusionCounts).reduce((a,b)=>a+b,0),exclusionCounts:Object.freeze(exclusionCounts),returnedCount:records.length,records:Object.freeze(records),screeningOnly:true,promotionPerformed:false});
 }
