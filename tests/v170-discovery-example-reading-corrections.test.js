@@ -74,6 +74,21 @@ for(const [id,[ja,en]] of Object.entries(practical)){
  assert(r.coreExampleTranslations['zh-TW']);
  assert.strictEqual(r.eligibleForPromotion,false);
 }
+const glosses={
+ V170S005D000176:['to tear; to rip (source reading conflicts with written form)','撕裂；破掉（來源讀音與字形不符）'],
+ V170S005D000272:['to master; to pursue thoroughly (source reading disputed)','精通；鑽研到底（來源讀音待核）'],
+ V170S005D000334:['listed on the left (formal document reference)','左列所示（正式文件用語）'],
+ V170S005D000061:['source gloss: peace of mind (kanji and reading require verification)','來源釋義：安心（漢字與讀音均待核）'],
+ V170S005D000347:['source gloss: spouse (character and reading require verification)','來源釋義：配偶（字形與讀音均待核）']
+};
+for(const [id,[en,zh]] of Object.entries(glosses)){
+ const r=byId.get(id);
+ assert(r,id+' missing');
+ assert.strictEqual(r.meanings.en,en);
+ assert.strictEqual(r.meanings['zh-TW'],zh);
+ assert.strictEqual(r.curriculumDecision,'PENDING');
+ assert.strictEqual(r.eligibleForPromotion,false);
+}
 assert.strictEqual(drafts.reviewedCount,0);
 assert.strictEqual(drafts.promotedCount,0);
 console.log('PASS: nineteen corrected example readings retain provisional and unapproved status');
