@@ -21,7 +21,7 @@ for(const row of rows){
  assert.strictEqual(row.review.coreExampleReviewed,false);
  if(row.status==='PROVISIONAL_CONTENT_PENDING_REVIEW'){
   assert(row.review.meanings.en&&row.review.meanings['zh-TW']);
-  assert(row.review.coreExampleJapanese.includes(row.japanese));
+  assert(row.review.coreExampleJapanese.includes(row.japanese) || (row.sourceOrigin==='SOURCE005_DISCOVERY' && row.review.coreExampleJapanese.includes(row.japanese.slice(0,-1))), 'Core Example must contain headword or its inflected verb stem: '+row.selectionId);
   assert(row.review.coreExampleTranslations.en&&row.review.coreExampleTranslations['zh-TW']);
   assert(row.review.romaji&&row.review.baseForm);
   assert(row.review.draftReviewNote);
