@@ -14,7 +14,19 @@ const verbPos=Object.freeze({
 // Orthography and semantic irregularities require explicit, traceable evidence.
 const orthographicSurfaces=Object.freeze({
  'V170S005D000118':Object.freeze(['下がりました']),
- 'V170S005D000147':Object.freeze(['会社'])
+ 'V170S005D000147':Object.freeze(['会社']),
+ // Modern teaching surfaces for historical Source005 headwords; no lexical approval implied.
+ 'V170S005D000064':Object.freeze(['以下']),
+ 'V170S005D000065':Object.freeze(['以上']),
+ 'V170S005D000072':Object.freeze(['椅子']),
+ 'V170S005D000084':Object.freeze(['医者']),
+ 'V170S005D000087':Object.freeze(['一緒']),
+ 'V170S005D000103':Object.freeze(['映画']),
+ 'V170S005D000107':Object.freeze(['駅']),
+ 'V170S005D000108':Object.freeze(['円']),
+ 'V170S005D000111':Object.freeze(['汚い']),
+ 'V170S005D000117':Object.freeze(['音楽']),
+ 'V170S005D000131':Object.freeze(['果物'])
 });
 function evidence(row){
  const example=row?.review?.coreExampleJapanese;
