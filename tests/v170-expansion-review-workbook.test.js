@@ -51,3 +51,16 @@ assert.strictEqual(new Set(supplementaryRows.map(r=>r.selectionId)).size,100);
 assert(supplementaryRows.every(r=>r.eligibleForPromotion===false&&r.review.curriculumDecision==='PENDING'));
 assert.strictEqual(supplementary.promotionPerformed,false);
 console.log('PASS: supplementary workbook integrates 100 candidates with 100 provisional bilingual drafts');
+
+const dashboard=workbook.reviewDashboard();
+assert.strictEqual(dashboard.mainSlots,500);
+assert.strictEqual(dashboard.mainDrafted,192);
+assert.strictEqual(dashboard.mainMissing,308);
+assert.strictEqual(dashboard.supplementarySlots,100);
+assert.strictEqual(dashboard.supplementaryDrafted,100);
+assert.strictEqual(dashboard.mainBatches.reduce((n,b)=>n+b.assigned,0),500);
+assert.strictEqual(dashboard.mainBatches.reduce((n,b)=>n+b.drafted,0),192);
+assert.strictEqual(dashboard.newApprovals,0);
+assert.strictEqual(dashboard.promotionPerformed,false);
+assert(Object.isFrozen(dashboard)&&Object.isFrozen(dashboard.mainBatches));
+console.log('PASS: consolidated editorial dashboard reconciles 500 main slots and 100 supplementary drafts');
