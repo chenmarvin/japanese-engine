@@ -2,6 +2,7 @@
 // Read-only promotion readiness: editorial acceptance AND existing lexical gate.
 const gate=require('./v170-lexical-quality-gate.js');
 const queue=require('./v170-source005-review-queue.js');
+const staged=require('./v170-staged-review-workflow.js');
 const reserveIds=new Set(queue.records.map(r=>r.selectionId));
 function assess(workbook,decisions=[],proposals=[]){
  const {manifest}=require('./v170-linguistic-review-manifest.js');
@@ -17,8 +18,10 @@ function assess(workbook,decisions=[],proposals=[]){
   const editorial=byId.get(id);
   const blockers=[];
   if(editorial.decision!=='ACCEPT')blockers.push('EDITORIAL_ACCEPTANCE_REQUIRED');
-  if(!reserveIds.has(id))blockers.push('DISCOVERY_PROMOTION_GATE_NOT_IMPLEMENTED');
-  else blockers.push(...gate.evaluate(proposal).blockers);
+  if(!reserveIds.has(id)){
+   const stagedResult=staged.assess([proposal],500).results[0];
+   blockers.push(...stagedResult.blockers);
+  }else blockers.push(...gate.evaluate(proposal).blockers);
   // Do not infer review provenance from the lexical proposal; both gates are independent.
   return Object.freeze({selectionId:id,eligible:blockers.length===0,blockers:Object.freeze([...new Set(blockers)])});
  });
