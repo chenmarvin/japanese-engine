@@ -8,17 +8,17 @@ const corrected={
  V170S005D000366:'この くだものには さんみが あります。',
  V170S005D000151:'きそくの かいていについて はなしあいました。',
  V170S005D000198:'つくえの うえに ほんが あります。',
- V170S005D000061:'「あんじん」は めずらしい ひょうきです。',
- V170S005D000144:'「われ」という ひょうきが あります。',
+ V170S005D000061:'「あんじん」の よみかたを かくにんします。',
+ V170S005D000144:'「われ」という じの よみかたを しらべます。',
  V170S005D000219:'ぎけいは とうきょうに すんでいます。',
  V170S005D000220:'ぎしは りょうりが じょうずです。',
  V170S005D000221:'ぎていは だいがくせいです。',
  V170S005D000222:'ぎぼに てがみを かきました。',
  V170S005D000223:'ぎまいは おんがくが すきです。',
  V170S005D000256:'かれの はなしには きょぎが ありました。',
- V170S005D000261:'「こう」は ふるい ぶんしょうにも でてきます。',
- V170S005D000286:'「し」という じを ノートに かきました。',
- V170S005D000291:'「ご」の ふるい よみかたを まなびます。',
+ V170S005D000261:'こうえんで ともだちに あいました。',
+ V170S005D000286:'かしを ノートに かきました。',
+ V170S005D000291:'いつつの りんごを かいました。',
  V170S005D000323:'「かんえる」という ひょうきは かくにんが ひつようです。',
  V170S005D000328:'「こうかい」という ひょうきは ふつうでは ありません。',
  V170S005D000333:'さゆうを よく みてください。'
@@ -87,6 +87,24 @@ for(const [id,[en,zh]] of Object.entries(glosses)){
  assert.strictEqual(r.meanings.en,en);
  assert.strictEqual(r.meanings['zh-TW'],zh);
  assert.strictEqual(r.curriculumDecision,'PENDING');
+ assert.strictEqual(r.eligibleForPromotion,false);
+}
+const seven={
+ V170S005D000061:['「安神」の読み方を確認します。','「あんじん」の よみかたを かくにんします。','I will verify the reading of 安神.'],
+ V170S005D000144:['「我」という字の読み方を調べます。','「われ」という じの よみかたを しらべます。','I will look up how the character 我 is read.'],
+ V170S005D000158:['外に出てください。','そとに でてください。','Please go outside.'],
+ V170S005D000261:['公園で友達に会いました。','こうえんで ともだちに あいました。','I met a friend at the park.'],
+ V170S005D000286:['歌詞をノートに書きました。','かしを ノートに かきました。','I wrote the song lyrics in my notebook.'],
+ V170S005D000291:['五つのりんごを買いました。','いつつの りんごを かいました。','I bought five apples.'],
+ V170S005D000347:['「具」という字の意味を調べます。','「ぐ」という じの いみを しらべます。','I will check the meaning of the character 具.']
+};
+for(const [id,[ja,kana,en]] of Object.entries(seven)){
+ const r=byId.get(id);
+ assert(r,id+' missing');
+ assert.strictEqual(r.coreExampleJapanese,ja);
+ assert.strictEqual(r.coreExampleKana,kana);
+ assert.strictEqual(r.coreExampleTranslations.en,en);
+ assert(r.coreExampleTranslations['zh-TW']);
  assert.strictEqual(r.eligibleForPromotion,false);
 }
 assert.strictEqual(drafts.reviewedCount,0);
