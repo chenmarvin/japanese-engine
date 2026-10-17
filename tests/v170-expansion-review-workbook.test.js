@@ -5,7 +5,7 @@ const plan=require('../web/data/v170-expansion-review-plan.js');
 const a=workbook.prepare(),b=workbook.prepare();
 assert.deepStrictEqual(a,b);
 assert.strictEqual(a.recordCount,500);
-assert.strictEqual(a.provisionalContentCount,119);
+assert.strictEqual(a.provisionalContentCount,142);
 assert.strictEqual(a.batchCount,5);
 assert.strictEqual(a.approvalImplied,false);
 assert.strictEqual(a.promotionPerformed,false);
