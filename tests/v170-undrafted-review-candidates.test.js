@@ -9,8 +9,8 @@ const drafts=workbook.prepare().batches.flatMap(b=>b.records).filter(r=>r.status
 const draftedIds=new Set(drafts.map(r=>r.selectionId));
 const sourceById=new Map(all.map(p=>[p.selectionId,p.source]));
 assert.strictEqual(report.totalSourcePackets,500);
-assert.strictEqual(report.alreadyDrafted,221);
-assert.strictEqual(report.remaining,279);
+assert.strictEqual(report.alreadyDrafted,239);
+assert.strictEqual(report.remaining,261);
 assert.strictEqual(report.records.length,report.remaining);
 assert.strictEqual(new Set(report.records.map(r=>r.selectionId)).size,report.remaining);
 for(const r of report.records){
@@ -25,4 +25,4 @@ for(const r of report.records){
 assert.strictEqual(report.promotionPerformed,false);
 assert.deepStrictEqual(queue.prepare(),report);
 console.log('V170_UNDRAFTED_NEXT_80='+JSON.stringify(report.records.slice(0,80).map(r=>({id:r.selectionId,japanese:r.japanese,kana:r.kana}))));
-console.log('PASS: undrafted queue matches authoritative Source005 packets and excludes all 221 existing discovery drafts');
+console.log('PASS: undrafted queue matches authoritative Source005 packets and excludes all 239 existing discovery drafts');
