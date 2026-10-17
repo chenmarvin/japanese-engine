@@ -5,12 +5,14 @@ const a=require('../web/data/v170-supplementary-bilingual-drafts-001.js').record
 const b=require('../web/data/v170-supplementary-bilingual-drafts-002.js').records;
 const c=require('../web/data/v170-supplementary-bilingual-drafts-003.js').records;
 const d=require('../web/data/v170-supplementary-bilingual-drafts-004.js').records;
+const e=require('../web/data/v170-supplementary-bilingual-drafts-005.js').records;
 const evidence=new Map(pool.prepare(100).records.map(r=>[r.selectionId,r]));
 assert.strictEqual(b.length,16);
 assert.strictEqual(c.length,16);
 assert.strictEqual(d.length,16);
-assert.strictEqual(new Set([...a,...b,...c,...d].map(r=>r.selectionId)).size,52);
-for(const r of [...b,...c,...d]){
+assert.strictEqual(e.length,16);
+assert.strictEqual(new Set([...a,...b,...c,...d,...e].map(r=>r.selectionId)).size,68);
+for(const r of [...b,...c,...d,...e]){
  const source=evidence.get(r.selectionId);assert(source,'source not in screened pool');
  assert.strictEqual(r.sourceEntryId,source.sourceEntryId);
  assert.strictEqual(r.japanese,source.japanese);
@@ -23,4 +25,4 @@ for(const r of [...b,...c,...d]){
  assert.strictEqual(r.modernSpellingReviewRequired,true);
  assert.strictEqual(r.curriculumDecision,'PENDING');
 }
-console.log('PASS: 48 additional bilingual lexical drafts are traceable and unapproved');
+console.log('PASS: 64 additional bilingual lexical drafts are traceable and unapproved');
