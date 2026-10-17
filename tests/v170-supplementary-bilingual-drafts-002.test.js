@@ -21,7 +21,16 @@ for(const r of [...b,...c,...d,...e,...g,...h]){
  assert.strictEqual(r.sourceEntryId,source.sourceEntryId);
  assert.strictEqual(r.japanese,source.japanese);
  assert.strictEqual(r.kana,source.kana);
- assert(r.coreExampleJapanese.includes(r.japanese)||r.coreExampleJapanese.includes(r.japanese.replace(/る$/,'ます'))||r.coreExampleJapanese.includes(r.japanese.slice(0,-1))||r.coreExampleJapanese.includes(r.kana),'example lacks lexical stem: '+r.selectionId);
+ // A short substring of a headword is not reliable lexical evidence.
+ // Permit full written form, full kana form, or a controlled inflected surface.
+ const surfaces=[r.japanese,r.kana];
+ if(r.japanese.endsWith('る')&&r.kana.endsWith('る')){
+  surfaces.push(r.japanese.slice(0,-1)+'ます',r.kana.slice(0,-1)+'ます');
+ }
+ if(r.japanese.endsWith('ない')&&r.kana.endsWith('ない')){
+  surfaces.push(r.japanese.slice(0,-2)+'ません',r.kana.slice(0,-2)+'ません');
+ }
+ assert(surfaces.some(surface=>surface.length>=2&&r.coreExampleJapanese.includes(surface)), 'example lacks lexical evidence: '+r.selectionId);
  assert(r.coreExampleKana&&r.coreExampleTranslations.en&&r.coreExampleTranslations['zh-TW']);
  assert(r.meanings.en&&r.meanings['zh-TW']&&r.romaji);
  assert.strictEqual(r.eligibleForPromotion,false);
