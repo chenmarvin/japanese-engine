@@ -46,6 +46,16 @@ assert.strictEqual(batches.totalBatches,4);
 assert.deepStrictEqual(batches.batches.flatMap(b=>b.selectionIds),ranked.records.map(r=>r.selectionId));
 assert(batches.batches.every(b=>b.status==='PENDING_REVIEW'&&b.approvedCount===0));
 assert.throws(()=>pool.reviewBatches(100,0),RangeError);
+const handoff=pool.bilingualReviewHandoff(100);
+assert.strictEqual(handoff.candidateCount,100);
+assert.strictEqual(handoff.bilingualDraftCount,4);
+assert.strictEqual(handoff.missingDraftCount,96);
+assert.deepStrictEqual(handoff.records.map(r=>r.selectionId),ranked.records.map(r=>r.selectionId));
+for(const row of handoff.records){
+ assert.strictEqual(row.eligibleForPromotion,false);
+ if(row.hasBilingualDraft){assert.strictEqual(row.source.entryId,row.bilingualDraft.sourceEntryId);assert.strictEqual(row.bilingualDraft.bilingualReviewed,false);}
+}
+assert.strictEqual(handoff.promotionPerformed,false);
 assert.throws(()=>pool.prepare(-1),RangeError);
 console.log('V170_SUPPLEMENTARY_POOL_AUDIT='+JSON.stringify({examined:a.examined,returnedCount:a.returnedCount,excluded:a.exclusionCounts,firstCandidates:a.records.slice(0,12).map(r=>({id:r.selectionId,sourceEntryId:r.sourceEntryId,japanese:r.japanese,kana:r.kana}))}));
 console.log('PASS: supplementary no-collision discovery preserves reviewer gate');
