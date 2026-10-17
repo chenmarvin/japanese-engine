@@ -2,6 +2,7 @@
 // Reconcile human-edited review submissions with the 500-slot milestone workbook.
 // This module only reports evidence and blockers. It never approves or promotes.
 const workbook=require('./v170-expansion-review-workbook.js');
+const {evidence:coreExampleEvidence}=require('./v170-core-example-surface-evidence.js');
 const valid=s=>typeof s==='string'&&s.trim().length>0;
 const date=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&
  !Number.isNaN(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
@@ -29,7 +30,7 @@ function reconcile(submissions=[],batchSize=100){
    if(!['NOT_APPLICABLE','REVIEWED_DISTINCT'].includes(r.sameKanaDecision))blockers.push('SAME_KANA_REVIEW_REQUIRED');
    if(!valid(r.romaji)||r.romajiValidated!==true||!valid(r.baseForm))blockers.push('ROMAJI_BASE_FORM_REVIEW_REQUIRED');
    if(!r.meanings||!valid(r.meanings.en)||!valid(r.meanings['zh-TW'])||r.bilingualReviewed!==true)blockers.push('BILINGUAL_REVIEW_REQUIRED');
-   if(!valid(r.coreExampleJapanese)||!r.coreExampleJapanese.includes(base.japanese)||!valid(r.coreExampleKana)||
+   if(!coreExampleEvidence({...base,review:{coreExampleJapanese:r.coreExampleJapanese}}).valid||!valid(r.coreExampleKana)||
       !r.coreExampleTranslations||!valid(r.coreExampleTranslations.en)||!valid(r.coreExampleTranslations['zh-TW'])||
       r.coreExampleReviewed!==true)blockers.push('CORE_EXAMPLE_REVIEW_REQUIRED');
    if(!valid(r.reviewerId)||!date(r.reviewDate)||!valid(r.reviewerEvidence)||!valid(r.reviewNote)||
