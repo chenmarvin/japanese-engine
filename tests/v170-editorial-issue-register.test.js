@@ -9,6 +9,7 @@ assert(report.findings.every(f=>f.selectionId&&f.sourceRef.startsWith('Source005
 assert.strictEqual(new Set(report.findings.map(f=>f.selectionId)).size,report.flagged);
 assert(report.findings.some(f=>f.flags.includes('SUSPECT_ORTHOGRAPHY_OR_READING')));
 assert(report.findings.some(f=>f.flags.includes('LEXICAL_SOURCE_REVIEW_REQUIRED')));
+assert(report.findings.every(f=>!f.flags.includes('HEADWORD_NOT_LITERAL_IN_EXAMPLE')));
 assert(report.findings.some(f=>f.flags.includes('CORE_EXAMPLE_LEXEME_MISMATCH')));
 const disputed=report.findings.find(f=>f.selectionId==='V170S005D000198');
 assert(disputed && disputed.flags.includes('LEXICAL_SOURCE_REVIEW_REQUIRED'));
