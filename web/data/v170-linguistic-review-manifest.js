@@ -13,9 +13,11 @@ function manifest(workbook, decisions=[]){
  const rows=workbook.batches.flatMap(b=>b.records||[]);
  const byId=new Map(rows.map(r=>[r.selectionId,r]));
  const ids=new Set();
+ const sourceRefs=new Set();
  for(const row of rows){
-  if(!row || !row.selectionId || !row.sourceEntryId || row.sourceRef!=='Source005:'+row.sourceEntryId || ids.has(row.selectionId)) throw new Error('Invalid or duplicate workbook selection');
+  if(!row || !row.selectionId || !row.sourceEntryId || row.sourceRef!=='Source005:'+row.sourceEntryId || ids.has(row.selectionId) || sourceRefs.has(row.sourceRef)) throw new Error('Invalid or duplicate workbook selection');
   ids.add(row.selectionId);
+  sourceRefs.add(row.sourceRef);
  }
  const decisionsById=new Map();
  for(const d of decisions){
@@ -36,7 +38,8 @@ function manifest(workbook, decisions=[]){
    linguisticallyReviewed:decision==='ACCEPT' || decision==='REVISE' || decision==='REJECT' || decision==='DEFER',eligibleForPromotion:false});
  });
  const counts=Object.freeze(Object.fromEntries(DECISIONS.map(k=>[k,records.filter(r=>r.decision===k).length])));
+ const reviewCoverage=Object.freeze({total:records.length,reviewed:records.length-counts.PENDING,pending:counts.PENDING,accepted:counts.ACCEPT,requiresRevision:counts.REVISE,rejected:counts.REJECT,deferred:counts.DEFER,complete:counts.PENDING===0});
  return Object.freeze({total:records.length,counts,records:Object.freeze(records),
-  approvalImplied:false,promotionPerformed:false});
+  reviewCoverage,approvalImplied:false,promotionPerformed:false});
 }
 module.exports=Object.freeze({DECISIONS,manifest});
