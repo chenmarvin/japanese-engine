@@ -12,7 +12,7 @@ assert(report.findings.some(f=>f.flags.includes('LEXICAL_SOURCE_REVIEW_REQUIRED'
 assert(report.findings.some(f=>f.flags.includes('CORE_EXAMPLE_LEXEME_MISMATCH')));
 const disputed=report.findings.find(f=>f.selectionId==='V170S005D000198');
 assert(disputed && disputed.flags.includes('LEXICAL_SOURCE_REVIEW_REQUIRED'));
-assert(disputed.flags.includes('CORE_EXAMPLE_LEXEME_MISMATCH'));
+assert(!disputed.flags.includes('CORE_EXAMPLE_LEXEME_MISMATCH'), 'A corrected desk example must not be flagged as missing its headword');
 assert(!disputed.flags.includes('EXAMPLE_KANA_MISSING'));
 assert.strictEqual(report.promotionPerformed,false);
 assert.strictEqual(report.approvalImplied,false);
