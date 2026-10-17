@@ -6,7 +6,7 @@ const plan=require('../web/data/v170-expansion-review-plan.js');
 const a=workbook.prepare(),b=workbook.prepare();
 assert.deepStrictEqual(a,b);
 assert.strictEqual(a.recordCount,500);
-assert.strictEqual(a.provisionalContentCount,267);
+assert.strictEqual(a.provisionalContentCount,292);
 assert.strictEqual(a.batchCount,5);
 assert.strictEqual(a.approvalImplied,false);
 assert.strictEqual(a.promotionPerformed,false);
@@ -54,12 +54,12 @@ console.log('PASS: supplementary workbook integrates 100 candidates with 100 pro
 
 const dashboard=workbook.reviewDashboard();
 assert.strictEqual(dashboard.mainSlots,500);
-assert.strictEqual(dashboard.mainDrafted,267);
-assert.strictEqual(dashboard.mainMissing,233);
+assert.strictEqual(dashboard.mainDrafted,292);
+assert.strictEqual(dashboard.mainMissing,208);
 assert.strictEqual(dashboard.supplementarySlots,100);
 assert.strictEqual(dashboard.supplementaryDrafted,100);
 assert.strictEqual(dashboard.mainBatches.reduce((n,b)=>n+b.assigned,0),500);
-assert.strictEqual(dashboard.mainBatches.reduce((n,b)=>n+b.drafted,0),267);
+assert.strictEqual(dashboard.mainBatches.reduce((n,b)=>n+b.drafted,0),292);
 assert.strictEqual(dashboard.newApprovals,0);
 assert.strictEqual(dashboard.promotionPerformed,false);
 assert(Object.isFrozen(dashboard)&&Object.isFrozen(dashboard.mainBatches));
