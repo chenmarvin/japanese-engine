@@ -17,5 +17,8 @@ assert.strictEqual(reviewed.records[0].eligibleForPromotion,false);
 assert.throws(()=>manifest(source,[{selectionId:id,decision:'ACCEPT'}]),/provenance/);
 assert.throws(()=>manifest(source,[{selectionId:id,decision:'REJECT',reviewerId:'x',reviewDate:'2026-10-18',evidence:'x'},{selectionId:id,decision:'DEFER',reviewerId:'x',reviewDate:'2026-10-18',evidence:'x'}]),/duplicate/);
 assert.throws(()=>manifest(source,[{selectionId:'NOT_REGISTERED',decision:'ACCEPT'}]),/Unknown/);
+assert.throws(()=>manifest(source,[{selectionId:id,decision:'ACCEPT',reviewerId:'x',reviewDate:'2026-02-30',evidence:'x'}]),/provenance/);
+assert.throws(()=>manifest(source,[{selectionId:id,decision:'ACCEPT',reviewerId:'x',reviewDate:'2026-13-01',evidence:'x'}]),/provenance/);
+assert.throws(()=>manifest(source,[{selectionId:id,decision:'ACCEPT',reviewerId:'x',reviewDate:'2026-10-18',evidence:'x'},{selectionId:id,decision:'ACCEPT',reviewerId:'x',reviewDate:'2026-10-18',evidence:'x'}]),/duplicate/);
 assert(Object.isFrozen(reviewed)&&Object.isFrozen(reviewed.records)&&Object.isFrozen(reviewed.counts));
 console.log('PASS: 500-row linguistic review manifest records evidence without synthetic approval or promotion');
