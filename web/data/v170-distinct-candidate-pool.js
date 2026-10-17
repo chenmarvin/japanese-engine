@@ -57,7 +57,8 @@ function reviewBatches(limit=500,batchSize=25){
  return Object.freeze({batchSize,totalCandidates:queue.returnedCount,totalBatches:batches.length,batches:Object.freeze(batches),promotionPerformed:false});
 }
 function bilingualReviewHandoff(limit=500){
- const drafts=require('./v170-supplementary-bilingual-drafts-001.js').records;
+ const drafts=[...require('./v170-supplementary-bilingual-drafts-001.js').records,...require('./v170-supplementary-bilingual-drafts-002.js').records];
+ if(new Set(drafts.map(d=>d.selectionId)).size!==drafts.length)throw new Error('Duplicate supplementary bilingual draft');
  const packets=reviewPackets(limit).records;
  const byId=new Map(drafts.map(d=>[d.selectionId,d]));
  const records=packets.map(packet=>{
