@@ -42,4 +42,8 @@ function prepare(limit=500){
  }
  return Object.freeze({examined:all.length,excluded:Object.values(exclusionCounts).reduce((a,b)=>a+b,0),exclusionCounts:Object.freeze(exclusionCounts),returnedCount:records.length,records:Object.freeze(records),screeningOnly:true,promotionPerformed:false});
 }
-module.exports=Object.freeze({prepare,reviewQueue});
+function reviewPackets(limit=500){
+ const queue=reviewQueue(limit);
+ return Object.freeze({packetSetId:'V170-SUPPLEMENTARY-REVIEW-PACKETS',records:Object.freeze(queue.records.map(r=>Object.freeze({selectionId:r.selectionId,source:Object.freeze({sourceId:'N4-SRC-005',entryId:r.sourceEntryId,japanese:r.japanese,kana:r.kana,posEvidence:r.sourcePos}),review:Object.freeze({status:'Draft',reviewFlag:r.reviewFlag,curriculumDecision:'PENDING',orthographicDecision:'PENDING',lexicalDistinctnessDecision:'PENDING',bilingualReviewed:false,coreExampleReviewed:false,reviewerEvidence:''}),eligibleForPromotion:false}))),reviewerApprovalImplied:false,promotionPerformed:false});
+}
+module.exports=Object.freeze({prepare,reviewQueue,reviewPackets});
