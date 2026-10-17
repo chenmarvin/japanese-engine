@@ -43,11 +43,11 @@ console.log('V170_DISCOVERY_FIRST_60='+JSON.stringify(rows.filter(r=>r.sourceOri
 
 const supplementary=require('../web/data/v170-expansion-review-workbook.js').supplementary(25,100);
 assert.strictEqual(supplementary.recordCount,100);
-assert.strictEqual(supplementary.provisionalContentCount,52);
-assert.strictEqual(supplementary.awaitingContentCount,48);
+assert.strictEqual(supplementary.provisionalContentCount,68);
+assert.strictEqual(supplementary.awaitingContentCount,32);
 assert.strictEqual(supplementary.batchCount,4);
 const supplementaryRows=supplementary.batches.flatMap(b=>b.records);
 assert.strictEqual(new Set(supplementaryRows.map(r=>r.selectionId)).size,100);
 assert(supplementaryRows.every(r=>r.eligibleForPromotion===false&&r.review.curriculumDecision==='PENDING'));
 assert.strictEqual(supplementary.promotionPerformed,false);
-console.log('PASS: supplementary workbook integrates 100 candidates with 52 provisional bilingual drafts');
+console.log('PASS: supplementary workbook integrates 100 candidates with 68 provisional bilingual drafts');
