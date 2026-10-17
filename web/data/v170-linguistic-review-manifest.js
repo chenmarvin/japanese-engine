@@ -13,13 +13,16 @@ function manifest(workbook, decisions=[]){
  const rows=workbook.batches.flatMap(b=>b.records||[]);
  const ids=new Set();
  for(const row of rows){
-  if(!row || !row.selectionId || ids.has(row.selectionId)) throw new Error('Invalid or duplicate workbook selection');
+  if(!row || !row.selectionId || !row.sourceEntryId || row.sourceRef!=='Source005:'+row.sourceEntryId || ids.has(row.selectionId)) throw new Error('Invalid or duplicate workbook selection');
   ids.add(row.selectionId);
  }
  const decisionsById=new Map();
  for(const d of decisions){
   if(!d || !ids.has(d.selectionId) || decisionsById.has(d.selectionId)) throw new Error('Unknown or duplicate review decision');
   if(!DECISIONS.includes(d.decision)) throw new Error('Unsupported review decision');
+  const row=rows.find(r=>r.selectionId===d.selectionId);
+  if(d.sourceRef!==row.sourceRef) throw new Error('Review source reference mismatch');
+  if(d.decision==='PENDING' && (d.reviewerId || d.reviewDate || d.evidence)) throw new Error('Pending review cannot carry approval evidence');
   if(d.decision!=='PENDING' && (!String(d.reviewerId||'').trim() || !validDate(d.reviewDate) || !String(d.evidence||'').trim())) throw new Error('Review provenance required');
   decisionsById.set(d.selectionId,d);
  }
