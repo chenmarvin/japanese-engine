@@ -44,6 +44,21 @@ for(const [id,[japanese,en]] of Object.entries(usage)){
  assert.strictEqual(r.coreExampleTranslations.en,en);
  assert(r.coreExampleTranslations['zh-TW']);
 }
+const additional={
+ V170S005D000305:['侯爵は城に住んでいました。','こうしゃくは しろに すんでいました。','The marquis lived in a castle.'],
+ V170S005D000315:['幸運を祈っています。','こううんを いのっています。','I wish you good luck.'],
+ V170S005D000319:['江戸時代の歴史を学びます。','えどじだいの れきしを まなびます。','I study the history of the Edo period.'],
+ V170S005D000334:['左記の住所をご確認ください。','さきの じゅうしょを ごかくにんください。','Please confirm the address shown on the left.']
+};
+for(const [id,[ja,kana,en]] of Object.entries(additional)){
+ const r=byId.get(id);
+ assert(r,id+' missing');
+ assert.strictEqual(r.coreExampleJapanese,ja);
+ assert.strictEqual(r.coreExampleKana,kana);
+ assert.strictEqual(r.coreExampleTranslations.en,en);
+ assert(r.coreExampleTranslations['zh-TW']);
+ assert.strictEqual(r.eligibleForPromotion,false);
+}
 assert.strictEqual(drafts.reviewedCount,0);
 assert.strictEqual(drafts.promotedCount,0);
 console.log('PASS: nineteen corrected example readings retain provisional and unapproved status');
