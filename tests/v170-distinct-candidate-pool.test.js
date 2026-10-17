@@ -24,6 +24,11 @@ for(const r of a.records){
 }
 assert.strictEqual(a.records[0].reviewFlag,'HISTORICAL_ORTHOGRAPHY');
 assert.strictEqual(a.records[3].reviewFlag,'HISTORICAL_ORTHOGRAPHY');
+const ranked=pool.reviewQueue(100);
+assert.strictEqual(ranked.returnedCount,a.returnedCount);
+assert.deepStrictEqual(new Set(ranked.records.map(r=>r.selectionId)),new Set(a.records.map(r=>r.selectionId)));
+assert.strictEqual(ranked.promotionPerformed,false);
+assert(ranked.records.every((r,i)=>i===0||ranked.records[i-1].reviewFlag!=='HISTORICAL_ORTHOGRAPHY'||r.reviewFlag==='HISTORICAL_ORTHOGRAPHY'));
 assert.throws(()=>pool.prepare(-1),RangeError);
 console.log('V170_SUPPLEMENTARY_POOL_AUDIT='+JSON.stringify({examined:a.examined,returnedCount:a.returnedCount,excluded:a.exclusionCounts,firstCandidates:a.records.slice(0,12).map(r=>({id:r.selectionId,sourceEntryId:r.sourceEntryId,japanese:r.japanese,kana:r.kana}))}));
 console.log('PASS: supplementary no-collision discovery preserves reviewer gate');
