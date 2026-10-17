@@ -40,6 +40,11 @@ for(const r of [...b,...c,...d,...e,...g,...h]){
   assert.strictEqual(r.kana,'こむ');
   surfaces.push('混みます','こみます');
  }
+ // Ichidan verbs: dictionary る -> past た / polite ます (including orthographic variants).
+ if(r.sourcePosEvidence.includes('v1')&&r.japanese.endsWith('る')&&r.kana.endsWith('る')){
+  surfaces.push(r.japanese.slice(0,-1)+'た',r.kana.slice(0,-1)+'た');
+  surfaces.push(r.japanese.slice(0,-1)+'ました',r.kana.slice(0,-1)+'ました');
+ }
  if(r.japanese.endsWith('る')&&r.kana.endsWith('る')){
   surfaces.push(r.japanese.slice(0,-1)+'ます',r.kana.slice(0,-1)+'ます');
  }
