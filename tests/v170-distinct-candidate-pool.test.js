@@ -10,7 +10,11 @@ const a=pool.prepare(100),b=pool.prepare(100);
 assert.deepStrictEqual(a,b,'supplementary candidate IDs must be stable');
 assert(a.returnedCount<=100);
 assert.strictEqual(a.promotionPerformed,false);
+const internalWords=new Set(),internalReadings=new Set();
 for(const r of a.records){
+ assert(!internalWords.has(norm(r.japanese)),'internal headword collision');
+ assert(!internalReadings.has(norm(r.kana)),'internal reading collision');
+ internalWords.add(norm(r.japanese));internalReadings.add(norm(r.kana));
  assert(!words.has(norm(r.japanese)),'headword collision '+r.selectionId);
  assert(!readings.has(norm(r.kana)),'reading collision '+r.selectionId);
  assert.strictEqual(r.eligibleForPromotion,false);
