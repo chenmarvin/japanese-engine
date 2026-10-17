@@ -7,6 +7,7 @@ const surfaces=Object.freeze({
  'V170S005D000095':Object.freeze(['引越します']),
  'V170S005D000104':Object.freeze(['游いで']),
  'V170S005D000114':Object.freeze(['圧しました']),
+ 'V170S005D000138':Object.freeze(['苛めて']),
  'V170S005D000146':Object.freeze(['逢いました']),
  'V170S005D000077':Object.freeze(['移しました']),
  'V170S005D000078':Object.freeze(['遷りました']),
