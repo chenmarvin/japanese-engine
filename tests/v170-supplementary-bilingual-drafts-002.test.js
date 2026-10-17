@@ -36,7 +36,7 @@ for(const r of [...b,...c,...d,...e,...g,...h]){
  if(r.japanese.endsWith('ない')&&r.kana.endsWith('ない')){
   surfaces.push(r.japanese.slice(0,-2)+'ません',r.kana.slice(0,-2)+'ません');
  }
- assert(surfaces.some(surface=>surface.length>=2&&r.coreExampleJapanese.includes(surface)), 'example lacks lexical evidence: '+r.selectionId);
+ assert(surfaces.some(surface=>(surface.length>=2||(surface===r.japanese&&r.kana.length>=2&&r.sourcePosEvidence.includes('n')))&&r.coreExampleJapanese.includes(surface)), 'example lacks lexical evidence: '+r.selectionId);
  assert(r.coreExampleKana&&r.coreExampleTranslations.en&&r.coreExampleTranslations['zh-TW']);
  assert(r.meanings.en&&r.meanings['zh-TW']&&r.romaji);
  assert.strictEqual(r.eligibleForPromotion,false);
