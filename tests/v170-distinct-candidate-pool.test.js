@@ -9,6 +9,8 @@ const readings=new Set([...master,...reserve].map(r=>norm(r.kana)));
 const a=pool.prepare(100),b=pool.prepare(100);
 assert.deepStrictEqual(a,b,'supplementary candidate IDs must be stable');
 assert(a.returnedCount<=100);
+assert.strictEqual(Object.values(a.exclusionCounts).reduce((x,y)=>x+y,0),a.excluded);
+assert.strictEqual(a.exclusionCounts.frozenDiscovery,500);
 assert.strictEqual(a.promotionPerformed,false);
 const internalWords=new Set(),internalReadings=new Set();
 for(const r of a.records){
