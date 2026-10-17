@@ -3,7 +3,9 @@
 const gate=require('./v170-lexical-quality-gate.js');
 const queue=require('./v170-source005-review-queue.js');
 const staged=require('./v170-staged-review-workflow.js');
+const staging=require('./v170-source005-review-staging.js');
 const reserveIds=new Set(queue.records.map(r=>r.selectionId));
+const stagedIds=new Set(staging.stage(500).records.map(r=>r.selectionId));
 function assess(workbook,decisions=[],proposals=[]){
  const {manifest}=require('./v170-linguistic-review-manifest.js');
  if(!Array.isArray(proposals))throw new TypeError('Proposals must be an array');
@@ -19,8 +21,11 @@ function assess(workbook,decisions=[],proposals=[]){
   const blockers=[];
   if(editorial.decision!=='ACCEPT')blockers.push('EDITORIAL_ACCEPTANCE_REQUIRED');
   if(!reserveIds.has(id)){
-   const stagedResult=staged.assess([proposal],500).results[0];
-   blockers.push(...stagedResult.blockers);
+   if(!stagedIds.has(id)) blockers.push('UNKNOWN_STAGED_SELECTION');
+   else {
+    const stagedResult=staged.assess([proposal],500).results[0];
+    blockers.push(...stagedResult.blockers);
+   }
   }else blockers.push(...gate.evaluate(proposal).blockers);
   // Do not infer review provenance from the lexical proposal; both gates are independent.
   return Object.freeze({selectionId:id,eligible:blockers.length===0,blockers:Object.freeze([...new Set(blockers)])});
