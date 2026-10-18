@@ -12,6 +12,7 @@ assert.strictEqual(a.riskFlagged+a.riskUnflagged,500);
 assert.strictEqual(a.riskOutstanding,a.riskFlagged);
 assert.strictEqual(a.riskResolved,0);
 assert.strictEqual(a.riskResolutionsUnapplied,0);
+assert(!a.blockers.includes('LINGUISTIC_CORRECTIONS_UNAPPLIED'));
 assert.strictEqual(a.approvedNewEntries,0);
 assert.strictEqual(a.approvedTotal,1500);
 assert.strictEqual(a.readyForRelease,false);
