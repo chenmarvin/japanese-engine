@@ -15,6 +15,10 @@ assert.strictEqual(resolution.assess([]).resolved,0);
 assert.throws(()=>resolution.assess([{...base,resolvedReasons:[]}]),/All flagged/);
 assert.throws(()=>resolution.assess([{...base,resolvedReasons:[...base.resolvedReasons,...base.resolvedReasons]}]),/All flagged/);
 assert.throws(()=>resolution.assess([{...base,evidence:''}]),/evidence/);
+for(const field of ['reviewerId','evidence','sourceCitation']){
+ assert.throws(()=>resolution.assess([{...base,[field]:{untrusted:true}}]),/evidence/,'non-text provenance '+field);
+ assert.throws(()=>resolution.assess([{...base,[field]:42}]),/evidence/,'numeric provenance '+field);
+}
 assert.throws(()=>resolution.assess([base,base]),/Duplicate/);
 assert.strictEqual(resolution.assess([base]).resolved,1);
 assert.throws(()=>resolution.assess([{...base,sourceKana:'WRONG'}]),/snapshot mismatch/);
