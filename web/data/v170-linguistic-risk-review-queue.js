@@ -20,7 +20,7 @@ function prepare(resolutions=[],batchSize=25){
   if(item.disposition!=='CORRECTED')return true;
   const row=byId.get(id);
   return row && row.review.canonicalHeadword===item.correctedHeadword &&
-   row.review.coreExampleJapanese===item.correctedExample && row.kana===item.correctedKana;
+   row.review.coreExampleJapanese===item.correctedExample && row.review.correctedKana===item.correctedKana;
  }));
  const records=triage.prepare().records.filter(r=>!closed.has(r.selectionId)).map(r=>{
   const source=byId.get(r.selectionId);
