@@ -26,6 +26,11 @@ const proposal={selectionId:row.selectionId,sourceEntryId:row.sourceEntryId,sour
 assert(promotion.assess(source,decisions,[proposal]).results[0].blockers.includes('LINGUISTIC_RISK_REQUIRES_RESOLUTION'));
 assert(!promotion.assess(source,decisions,[proposal],[base]).results[0].blockers.includes('LINGUISTIC_RISK_REQUIRES_RESOLUTION'));
 assert.strictEqual(promotion.assess(source,decisions,[proposal],[base]).promotionPerformed,false);
+const correction={...base,disposition:'CORRECTED',correctedHeadword:'改訂',correctedKana:'かいてい',correctedExample:'改訂します'};
+const correctedAssessment=promotion.assess(source,decisions,[proposal],[correction]);
+assert(correctedAssessment.results[0].blockers.includes('LINGUISTIC_CORRECTION_NOT_APPLIED'));
+assert(!correctedAssessment.results[0].blockers.includes('LINGUISTIC_RISK_REQUIRES_RESOLUTION'));
+assert.strictEqual(correctedAssessment.eligible,0);
 const corrected={...base,disposition:'CORRECTED',correctedHeadword:'改訂',correctedKana:'かいてい',correctedExample:'改訂します'};
 const unapplied=promotion.assess(source,decisions,[proposal],[corrected]);
 assert(unapplied.results[0].blockers.includes('LINGUISTIC_CORRECTION_NOT_APPLIED'));
