@@ -23,6 +23,11 @@ assert.throws(()=>resolution.assess([base,base]),/Duplicate/);
 assert.strictEqual(resolution.assess([base]).resolved,1);
 assert.throws(()=>resolution.assess([{...base,sourceKana:'WRONG'}]),/snapshot mismatch/);
 assert.throws(()=>resolution.assess([{...base,disposition:'CORRECTED'}]),/Corrected headword/);
+for(const field of ['correctedHeadword','correctedKana','correctedExample']){
+ const corrected={...base,disposition:'CORRECTED',correctedHeadword:'改訂',correctedKana:'かいてい',correctedExample:'改訂します'};
+ assert.throws(()=>resolution.assess([{...corrected,[field]:{untrusted:true}}]),/Corrected headword/,'non-text correction '+field);
+ assert.throws(()=>resolution.assess([{...corrected,[field]:42}]),/Corrected headword/,'numeric correction '+field);
+}
 assert.throws(()=>resolution.assess([{...base,disposition:'CORRECTED',correctedHeadword:'改訂',correctedKana:'かいてい',correctedExample:'違う例文'}]),/must contain corrected headword/);
 assert.throws(()=>resolution.assess([{...base,disposition:'CORRECTED',correctedHeadword:flagged.japanese,correctedKana:flagged.kana,correctedExample:flagged.japanese+'です'}]),/must change/);
 assert.strictEqual(resolution.assess([{...base,disposition:'CORRECTED',correctedHeadword:'改訂',correctedKana:'かいてい',correctedExample:'改訂します'}]).resolved,1);
