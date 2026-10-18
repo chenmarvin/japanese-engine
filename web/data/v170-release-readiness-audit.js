@@ -17,13 +17,18 @@ function audit(decisions=[],riskResolutions=[],proposals=[]){
  const byReason={};
  for(const risk of risks.records)for(const reason of risk.reasons)byReason[reason]=(byReason[reason]||0)+1;
  const unflagged=rows.length-risks.flaggedCount;
+ const promotionBlockerCounts={};
+ for(const result of readiness.results)for(const blocker of result.blockers)
+  promotionBlockerCounts[blocker]=(promotionBlockerCounts[blocker]||0)+1;
+ const reviewDecisionCounts=Object.freeze({...manifest.counts});
  return Object.freeze({
   target:2000,approvedBaseline:1500,allocated:rows.length,
   provisional:source.provisionalContentCount,editorialAccepted:manifest.counts.ACCEPT,
   riskFlagged:risks.flaggedCount,riskUnflagged:unflagged,
   riskResolved:outstandingQueue.resolved,riskOutstanding:outstandingQueue.outstanding,
   riskResolutionsUnapplied:outstandingQueue.unappliedCorrections,
-  riskReasons:Object.freeze(byReason),proposed:readiness.proposed,
+  riskReasons:Object.freeze(byReason),reviewDecisionCounts,
+  promotionBlockerCounts:Object.freeze(promotionBlockerCounts),proposed:readiness.proposed,
   promotionEligible:readiness.eligible,promotionBlocked:readiness.blocked,
   approvedNewEntries:0,approvedTotal:1500,
   promotionPerformed:false,approvalImplied:false,
