@@ -13,6 +13,7 @@ const base={selectionId:flagged.selectionId,disposition:'VERIFIED_AS_IS',reviewe
  reviewDate:'2026-10-18',evidence:'Fixture evidence only',sourceCitation:'Fixture source only',sourceHeadword:flagged.japanese,sourceKana:flagged.kana,resolvedReasons:[...flagged.reasons]};
 assert.strictEqual(resolution.assess([]).resolved,0);
 assert.throws(()=>resolution.assess([{...base,resolvedReasons:[]}]),/All flagged/);
+assert.throws(()=>resolution.assess([{...base,resolvedReasons:[...base.resolvedReasons,...base.resolvedReasons]}]),/All flagged/);
 assert.throws(()=>resolution.assess([{...base,evidence:''}]),/evidence/);
 assert.throws(()=>resolution.assess([base,base]),/Duplicate/);
 assert.strictEqual(resolution.assess([base]).resolved,1);
