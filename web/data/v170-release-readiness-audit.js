@@ -12,7 +12,7 @@ function audit(decisions=[],riskResolutions=[],proposals=[]){
  const manifest=review.manifest(source,decisions);
  const risks=triage.prepare();
  const closed=resolution.assess(riskResolutions);
- const outstandingQueue=riskQueue.prepare(riskResolutions);
+ const outstandingQueue=riskQueue.prepare(riskResolutions,25,proposals);
  const readiness=promotion.assess(source,decisions,proposals,riskResolutions);
  const byReason={};
  for(const risk of risks.records)for(const reason of risk.reasons)byReason[reason]=(byReason[reason]||0)+1;
