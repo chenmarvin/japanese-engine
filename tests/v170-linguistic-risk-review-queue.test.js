@@ -1,0 +1,28 @@
+'use strict';
+const assert=require('assert');
+const queue=require('../web/data/v170-linguistic-risk-review-queue.js');
+const triage=require('../web/data/v170-linguistic-risk-triage.js');
+const result=queue.prepare();
+assert.strictEqual(result.totalFlagged,triage.prepare().flaggedCount);
+assert.strictEqual(result.outstanding,result.totalFlagged);
+assert.strictEqual(result.resolved,0);
+assert.strictEqual(result.batchCount,Math.ceil(result.outstanding/25));
+const rows=result.batches.flatMap(b=>b.records);
+assert.strictEqual(rows.length,result.outstanding);
+assert.strictEqual(new Set(rows.map(r=>r.selectionId)).size,rows.length);
+assert(rows.every(r=>r.sourceRef&&r.coreExampleJapanese&&r.reviewActions.length===r.reasons.length));
+assert(rows.every(r=>r.eligibleForPromotion===false));
+assert(rows.every((r,i)=>!i||rows[i-1].priority<=r.priority));
+assert.deepStrictEqual(result,queue.prepare());
+assert.throws(()=>queue.prepare([],0),/Batch size/);
+assert.throws(()=>queue.prepare([],501),/Batch size/);
+const first=triage.prepare().records[0];
+const fixture={selectionId:first.selectionId,sourceHeadword:first.japanese,sourceKana:first.kana,
+ disposition:'VERIFIED_AS_IS',reviewerId:'test-reviewer',reviewDate:'2026-10-18',
+ sourceCitation:'Fixture reference only',evidence:'Fixture evidence only',resolvedReasons:[...first.reasons]};
+const after=queue.prepare([fixture],25);
+assert.strictEqual(after.outstanding,result.outstanding-1);
+assert(!after.batches.flatMap(b=>b.records).some(r=>r.selectionId===first.selectionId));
+assert.strictEqual(after.promotionPerformed,false);
+console.log('V170_RISK_REVIEW_QUEUE='+JSON.stringify({totalFlagged:result.totalFlagged,batches:result.batchCount,firstBatch:result.batches[0].records.map(r=>r.selectionId)}));
+console.log('PASS: deterministic priority risk review batches preserve source evidence and never promote');
