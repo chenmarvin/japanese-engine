@@ -40,4 +40,19 @@ const records=Object.freeze(proposed.map(([n,suggestedHeadword,suggestedKana,rea
   decision:'PENDING',requiresIndependentDictionaryEvidence:true,
   requiresExampleRevalidation:true,eligibleForPromotion:false});
 }));
-module.exports=Object.freeze({records,reviewedCount:0,promotedCount:0});
+function reviewPacket(){
+ const rows=new Map(require('./v170-expansion-review-workbook.js').prepare().batches.flatMap(b=>b.records).map(r=>[r.selectionId,r]));
+ const issues=new Map(require('./v170-editorial-issue-register.js').audit().findings.map(f=>[f.selectionId,f]));
+ const reviewRows=records.map(p=>{
+  const row=rows.get(p.selectionId);
+  if(!row||row.sourceRef!==p.sourceRef||row.japanese!==p.sourceHeadword||row.kana!==p.sourceKana)throw new Error('Source identity drift: '+p.selectionId);
+  return Object.freeze({...p,
+   changeType:p.suggestedHeadword!==p.sourceHeadword?'HEADWORD_CHANGE':p.suggestedKana!==p.sourceKana?'READING_CHANGE':'REGISTER_OR_SENSE_REVIEW',
+   currentDraft:Object.freeze({meanings:row.review.meanings,exampleJapanese:row.review.coreExampleJapanese,
+    exampleKana:row.review.coreExampleKana,exampleTranslations:row.review.coreExampleTranslations}),
+   issueFlags:Object.freeze([...(issues.get(p.selectionId)?.flags||[])]),
+   reviewerEvidence:'',reviewerId:'',reviewDate:'',reviewStatus:'PENDING'});
+ });
+ return Object.freeze({total:reviewRows.length,records:Object.freeze(reviewRows),approvalImplied:false,promotionPerformed:false});
+}
+module.exports=Object.freeze({records,reviewPacket,reviewedCount:0,promotedCount:0});
