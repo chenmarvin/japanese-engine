@@ -5,12 +5,14 @@ const triage=require('./v170-linguistic-risk-triage.js');
 const resolution=require('./v170-linguistic-risk-resolution.js');
 const review=require('./v170-linguistic-review-manifest.js');
 const promotion=require('./v170-controlled-promotion-review.js');
+const riskQueue=require('./v170-linguistic-risk-review-queue.js');
 function audit(decisions=[],riskResolutions=[],proposals=[]){
  const source=workbook.prepare();
  const rows=source.batches.flatMap(b=>b.records);
  const manifest=review.manifest(source,decisions);
  const risks=triage.prepare();
  const closed=resolution.assess(riskResolutions);
+ const outstandingQueue=riskQueue.prepare(riskResolutions);
  const readiness=promotion.assess(source,decisions,proposals,riskResolutions);
  const byReason={};
  for(const risk of risks.records)for(const reason of risk.reasons)byReason[reason]=(byReason[reason]||0)+1;
@@ -19,7 +21,8 @@ function audit(decisions=[],riskResolutions=[],proposals=[]){
   target:2000,approvedBaseline:1500,allocated:rows.length,
   provisional:source.provisionalContentCount,editorialAccepted:manifest.counts.ACCEPT,
   riskFlagged:risks.flaggedCount,riskUnflagged:unflagged,
-  riskResolved:closed.resolved,riskOutstanding:closed.unresolved,
+  riskResolved:outstandingQueue.resolved,riskOutstanding:outstandingQueue.outstanding,
+  riskResolutionsUnapplied:outstandingQueue.unappliedCorrections,
   riskReasons:Object.freeze(byReason),proposed:readiness.proposed,
   promotionEligible:readiness.eligible,promotionBlocked:readiness.blocked,
   approvedNewEntries:0,approvedTotal:1500,
@@ -28,7 +31,8 @@ function audit(decisions=[],riskResolutions=[],proposals=[]){
   blockers:Object.freeze([
    ...(source.provisionalContentCount!==500?['INCOMPLETE_DRAFT_COVERAGE']:[]),
    ...(manifest.counts.ACCEPT!==500?['EDITORIAL_REVIEW_INCOMPLETE']:[]),
-   ...(closed.unresolved?['LINGUISTIC_RISKS_UNRESOLVED']:[]),
+   ...(outstandingQueue.outstanding?['LINGUISTIC_RISKS_UNRESOLVED']:[]),
+   ...(outstandingQueue.unappliedCorrections?['LINGUISTIC_CORRECTIONS_UNAPPLIED']:[]),
    ...(readiness.eligible!==500?['CONTROLLED_PROMOTION_INCOMPLETE']:[])
   ])
  });
