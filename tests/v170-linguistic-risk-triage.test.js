@@ -14,6 +14,20 @@ for(const r of a.records){assert(r.japanese&&r.kana&&r.reasons.length);assert.st
 for(const id of ['V170S005D000151','V170S005D000176','V170S005D000217','V170S005D000238','V170S005D000272','V170S005D000328','V170S005D000366','V170S005D000391','V170S005D000395']){
  assert(a.records.some(r=>r.selectionId===id),'missing known editorial risk '+id);
 }
+for(const [id,reason] of Object.entries({
+ V170S005D000286:'SOURCE_READING_CONFLICT',
+ V170S005D000291:'SOURCE_READING_CONFLICT',
+ V170S005D000376:'SOURCE_READING_CONFLICT',
+ V170S005D000396:'SOURCE_READING_CONFLICT',
+ V170S005D000398:'NONSTANDARD_ORTHOGRAPHY',
+ V170S005D000373:'NONSTANDARD_ORTHOGRAPHY',
+ V170S005D000374:'NONSTANDARD_ORTHOGRAPHY',
+ V170S005D000384:'NONSTANDARD_ORTHOGRAPHY',
+ V170S005D000386:'NONSTANDARD_ORTHOGRAPHY'
+})){
+ assert.strictEqual(triage.known[id],reason,'controlled risk classification '+id);
+ assert(a.records.some(r=>r.selectionId===id&&r.reasons.includes(reason)),'risk must be queued '+id);
+}
 assert.strictEqual(triage.known.V170S005D000410,'NONSTANDARD_ORTHOGRAPHY');
 assert.strictEqual(triage.known.V170S005D000395,'NONSTANDARD_ORTHOGRAPHY');
 assert.strictEqual(triage.known.V170S005D000391,'HEADWORD_SURFACE_REQUIRES_INSPECTION');
