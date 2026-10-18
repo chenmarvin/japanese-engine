@@ -28,6 +28,23 @@ for(const id of ['V170S005D000225','V170S005D000261','V170S005D000286','V170S005
 }
 assert(report.findings.every(f=>!f.flags.includes('SINGLE_KANJI_EMBEDDED_EXAMPLE_REVIEW')||!f.flags.includes('CORE_EXAMPLE_LEXEME_MISMATCH')));
 assert(report.findings.some(f=>f.selectionId==='V170S005D000291'&&f.flags.includes('SINGLE_KANJI_EMBEDDED_EXAMPLE_REVIEW')), '五つ must remain a review heuristic, not an automatic rejection');
+const first=register.reviewQueue(25);
+const second=register.reviewQueue(25,25);
+const all=register.reviewQueue(500);
+assert.strictEqual(first.records.length,25);
+assert.strictEqual(second.records.length,25);
+assert.strictEqual(all.records.length,report.flagged);
+assert.strictEqual(new Set(all.records.map(r=>r.selectionId)).size,report.flagged);
+assert(first.records.every(r=>r.priority>=second.records[0].priority));
+assert.deepStrictEqual([...first.records,...second.records].map(r=>r.selectionId),all.records.slice(0,50).map(r=>r.selectionId));
+assert(all.records.every((r,i)=>i===0||all.records[i-1].priority>=r.priority));
+assert(all.records.every(r=>r.sourceRef.startsWith('Source005:')&&r.flags.length>0));
+assert.strictEqual(all.approvalImplied,false);
+assert.strictEqual(all.promotionPerformed,false);
+assert(Object.isFrozen(all.records)&&Object.isFrozen(all.records[0]));
+assert.throws(()=>register.reviewQueue(0),/limit/);
+assert.throws(()=>register.reviewQueue(501),/limit/);
+assert.throws(()=>register.reviewQueue(10,-1),/offset/);
 assert.strictEqual(report.promotionPerformed,false);
 assert.strictEqual(report.approvalImplied,false);
 assert(Object.isFrozen(report)&&Object.isFrozen(report.findings));
