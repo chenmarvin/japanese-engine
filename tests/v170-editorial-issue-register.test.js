@@ -103,6 +103,17 @@ assert(streams.lanes.EXAMPLE_REPAIR.every(r=>r.flags.some(flag=>['CORE_EXAMPLE_L
 assert(streams.lanes.ROUTINE_LINGUISTIC_REVIEW.every(r=>!r.flags.some(flag=>['LEXICAL_SOURCE_REVIEW_REQUIRED','SUSPECT_ORTHOGRAPHY_OR_READING','CORE_EXAMPLE_LEXEME_MISMATCH','EXAMPLE_KANA_MISSING','SINGLE_KANJI_EMBEDDED_EXAMPLE_REVIEW'].includes(flag))));
 assert(Object.isFrozen(streams.counts)&&Object.values(streams.lanes).every(Object.isFrozen));
 assert.strictEqual(streams.promotionPerformed,false);
+const proposals=require('../web/data/v170-source005-correction-proposals.js');
+assert.strictEqual(proposals.records.length,26);
+assert.strictEqual(new Set(proposals.records.map(r=>r.selectionId)).size,26);
+assert(proposals.records.every(r=>r.sourceRef.startsWith('Source005:')&&r.suggestedHeadword&&r.suggestedKana&&r.decision==='PENDING'&&r.requiresIndependentDictionaryEvidence&&r.requiresExampleRevalidation&&!r.eligibleForPromotion));
+assert.strictEqual(proposals.reviewedCount,0);
+assert.strictEqual(proposals.promotedCount,0);
+const correctionDesk=proposals.records.find(r=>r.selectionId==='V170S005D000198');
+assert.strictEqual(correctionDesk.sourceHeadword,'机');
+assert.strictEqual(correctionDesk.suggestedKana,'つくえ');
+const correctionOrthography=proposals.records.find(r=>r.selectionId==='V170S005D000323');
+assert.strictEqual(correctionOrthography.suggestedHeadword,'考える');
 assert.strictEqual(report.promotionPerformed,false);
 assert.strictEqual(report.approvalImplied,false);
 assert(Object.isFrozen(report)&&Object.isFrozen(report.findings));
