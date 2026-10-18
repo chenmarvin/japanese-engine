@@ -10,6 +10,7 @@ assert.strictEqual(a.promotionPerformed,false);
 assert(a.flaggedCount>=10);
 assert.strictEqual(a.flaggedCount,a.records.length);
 assert.strictEqual(new Set(a.records.map(r=>r.selectionId)).size,a.flaggedCount);
+for(const r of a.records)assert.strictEqual(new Set(r.reasons).size,r.reasons.length,'duplicate risk reason '+r.selectionId);
 for(const r of a.records){assert(r.japanese&&r.kana&&r.reasons.length);assert.strictEqual(r.reviewerApproved,false);assert.strictEqual(r.eligibleForPromotion,false);assert(Object.isFrozen(r)&&Object.isFrozen(r.reasons));}
 for(const id of ['V170S005D000151','V170S005D000176','V170S005D000217','V170S005D000238','V170S005D000272','V170S005D000328','V170S005D000366','V170S005D000391','V170S005D000395']){
  assert(a.records.some(r=>r.selectionId===id),'missing known editorial risk '+id);
