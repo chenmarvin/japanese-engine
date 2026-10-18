@@ -12,9 +12,18 @@ function audit(){
   const note=row.review.draftReviewNote||'';
   if(suspicious.test(meaning))flags.push('SUSPECT_ORTHOGRAPHY_OR_READING');
   if(row.review.coreExampleJapanese && !row.review.coreExampleKana)flags.push('EXAMPLE_KANA_MISSING');
-  // A provisional example about a different lexeme must not be treated as a core example.
-  if(!row.review.coreExampleJapanese || !row.review.coreExampleJapanese.includes(row.japanese))
+  // Literal inclusion is necessary, but not sufficient: a single-kanji headword
+  // appearing only inside a longer compound is not proof of standalone usage.
+  const example=row.review.coreExampleJapanese;
+  if(!example || !example.includes(row.japanese))
    flags.push('CORE_EXAMPLE_LEXEME_MISMATCH');
+  else if(row.japanese.length===1 &&
+   [...example.matchAll(new RegExp(row.japanese,'gu'))].every(match=>{
+    const i=match.index;
+    const adjacent=/[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}]/u;
+    return (i>0&&adjacent.test(example[i-1])) ||
+     (i+row.japanese.length<example.length&&adjacent.test(example[i+row.japanese.length]));
+   })) flags.push('SINGLE_KANJI_ONLY_IN_COMPOUND');
   // These terms indicate that the supplied reading or form is disputed even when
   // the illustrative sentence has been corrected. They require independent evidence.
   if(/reading disputed|source reading|needs review|unusual|archaic|nonstandard|variant|historical|rare reading|待核|罕見|古語|非標準|異讀|異體/i.test(meaning))
