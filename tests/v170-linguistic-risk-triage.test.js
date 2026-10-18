@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('assert');
+const triage=require('../web/data/v170-linguistic-risk-triage.js');
+const a=triage.prepare();
+assert.deepStrictEqual(triage.prepare(),a);
+assert.strictEqual(a.totalAllocated,500);
+assert.strictEqual(a.provisional,500);
+assert.strictEqual(a.approvalImplied,false);
+assert.strictEqual(a.promotionPerformed,false);
+assert(a.flaggedCount>=10);
+assert.strictEqual(a.flaggedCount,a.records.length);
+assert.strictEqual(new Set(a.records.map(r=>r.selectionId)).size,a.flaggedCount);
+for(const r of a.records){assert(r.japanese&&r.kana&&r.reasons.length);assert.strictEqual(r.reviewerApproved,false);assert.strictEqual(r.eligibleForPromotion,false);assert(Object.isFrozen(r)&&Object.isFrozen(r.reasons));}
+for(const id of ['V170S005D000151','V170S005D000176','V170S005D000217','V170S005D000238','V170S005D000272','V170S005D000328','V170S005D000366']){
+ assert(a.records.some(r=>r.selectionId===id),'missing known editorial risk '+id);
+}
+console.log('V170_LINGUISTIC_RISK_TRIAGE='+JSON.stringify({flaggedCount:a.flaggedCount,records:a.records}));
+console.log('PASS: 500 provisional drafts receive deterministic editorial risk triage without promotion');
