@@ -36,4 +36,17 @@ assert.strictEqual(validDate.coreExampleIdsAssigned,false);
 assert.strictEqual(JSON.stringify(master.entries),snapshot);
 assert.ok(Object.isFrozen(validDate)&&Object.isFrozen(validDate.results));
 assert.throws(()=>workflow.assess(null),TypeError);
+const stagedCorrection={selectionId:first.selectionId,disposition:'CORRECTED',
+ correctedHeadword:'revised-headword',correctedKana:'revised-reading',
+ correctedExample:'revised-headword example'};
+const correctedStaged={...forged,reviewDate:'2026-10-16',
+ canonicalHeadword:stagedCorrection.correctedHeadword,
+ correctedKana:stagedCorrection.correctedKana,
+ coreExampleJapanese:stagedCorrection.correctedExample};
+const stagedResult=workflow.assess([correctedStaged],2,stagedCorrection);
+assert.strictEqual(stagedResult.readyCount,1);
+assert.strictEqual(stagedResult.promotionPerformed,false);
+assert(workflow.assess([correctedStaged],2).results[0].blockers.includes('ORTHOGRAPHIC_REVIEW_REQUIRED'));
+assert(workflow.assess([{...correctedStaged,kana:stagedCorrection.correctedKana}],2,stagedCorrection).results[0].blockers.includes('SOURCE_IDENTITY_MISMATCH'));
+assert(workflow.assess([{...correctedStaged,correctedKana:'wrong'}],2,stagedCorrection).results[0].blockers.includes('LINGUISTIC_CORRECTION_NOT_APPLIED'));
 console.log('PASS: v1.70 staged reviews require explicit linguistic evidence, reject forgery/errors, and never promote');
