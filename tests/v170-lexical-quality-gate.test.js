@@ -56,4 +56,18 @@ assert.ok(!gate.evaluate({...good,reviewDate:'2000-02-29'}).blockers.includes('R
 assert.ok(gate.evaluate({...good,reviewDate:'1900-02-29'}).blockers.includes('REVIEW_PROVENANCE_REQUIRED'));
 assert.ok(gate.evaluate({...good,exampleReviewEvidence:''}).blockers.includes('REVIEW_PROVENANCE_REQUIRED'));
 assert.strictEqual(queue.records[0].eligibleForPromotion,false,'Review queue must not mutate');
+const correction={selectionId:first.selectionId,disposition:'CORRECTED',
+ correctedHeadword:'revised-headword',correctedKana:'revised-reading',
+ correctedExample:'revised-headword example'};
+const correctedProposal={...good,canonicalHeadword:correction.correctedHeadword,
+ correctedKana:correction.correctedKana,coreExampleJapanese:correction.correctedExample};
+const correctedResult=gate.evaluate(correctedProposal,correction);
+assert(!correctedResult.blockers.includes('CANONICAL_HEADWORD_REVIEW_REQUIRED'));
+assert(!correctedResult.blockers.includes('LINGUISTIC_CORRECTION_NOT_APPLIED'));
+assert(!correctedResult.blockers.includes('CORE_EXAMPLE_TARGET_MISSING'));
+assert.strictEqual(correctedResult.eligible,!first.exactMasterCollision);
+assert(gate.evaluate(correctedProposal).blockers.includes('CANONICAL_HEADWORD_REVIEW_REQUIRED'));
+assert(gate.evaluate({...correctedProposal,kana:correction.correctedKana},correction).blockers.includes('SOURCE_IDENTITY_MISMATCH'));
+assert(gate.evaluate({...correctedProposal,correctedKana:'wrong'},correction).blockers.includes('LINGUISTIC_CORRECTION_NOT_APPLIED'));
+assert(gate.evaluate({...correctedProposal,coreExampleJapanese:'wrong'},correction).blockers.includes('CORE_EXAMPLE_TARGET_MISSING'));
 console.log('PASS: v1.70 lexical-quality gate rejects unreviewed and mismatched candidates, requires bilingual/example evidence and preserves queue immutability');
