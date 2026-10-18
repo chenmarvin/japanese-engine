@@ -32,5 +32,13 @@ assert.strictEqual(pendingCorrection.unappliedCorrections,1);
 assert.strictEqual(pendingCorrection.resolved,0);
 assert.strictEqual(pendingCorrection.outstanding,result.outstanding);
 assert(pendingCorrection.batches.flatMap(b=>b.records).some(r=>r.selectionId===first.selectionId));
+
+const proposal={selectionId:first.selectionId,canonicalHeadword:corrected.correctedHeadword,kana:corrected.correctedKana,coreExampleJapanese:corrected.correctedExample};
+const reconciled=queue.prepare([corrected],25,[proposal]);
+assert.strictEqual(reconciled.unappliedCorrections,0);
+assert.strictEqual(reconciled.resolved,1);
+assert.strictEqual(reconciled.outstanding,result.outstanding-1);
+assert.strictEqual(reconciled.promotionPerformed,false);
+assert.throws(()=>queue.prepare([],25,[proposal,proposal]),/Duplicate correction proposal/);
 console.log('V170_RISK_REVIEW_QUEUE='+JSON.stringify({totalFlagged:result.totalFlagged,batches:result.batchCount,firstBatch:result.batches[0].records.map(r=>r.selectionId)}));
 console.log('PASS: deterministic priority risk review batches preserve source evidence and never promote');
