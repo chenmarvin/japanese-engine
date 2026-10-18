@@ -66,4 +66,25 @@ function reviewQueue(limit=50,offset=0){
    })
   }))),approvalImplied:false,promotionPerformed:false});
 }
-module.exports=Object.freeze({audit,reviewQueue});
+// Full handoff includes unflagged candidates; no flag never means approval.
+function fullReviewQueue(limit=100,offset=0){
+ if(!Number.isSafeInteger(limit)||limit<1||limit>500)throw new RangeError('Review queue limit must be 1..500');
+ if(!Number.isSafeInteger(offset)||offset<0)throw new RangeError('Review queue offset must be nonnegative');
+ const rows=workbook.prepare().batches.flatMap(b=>b.records);
+ const flagged=reviewQueue(500).records;
+ const ids=new Set(flagged.map(r=>r.selectionId));
+ const remaining=rows.filter(r=>!ids.has(r.selectionId)).sort((a,b)=>a.selectionId.localeCompare(b.selectionId)).map(r=>Object.freeze({
+  selectionId:r.selectionId,sourceRef:r.sourceRef,japanese:r.japanese,kana:r.kana,
+  flags:Object.freeze([]),priority:0,note:r.review.draftReviewNote||'',
+  draft:Object.freeze({meanings:Object.freeze({...r.review.meanings}),
+   coreExampleJapanese:r.review.coreExampleJapanese,coreExampleKana:r.review.coreExampleKana,
+   coreExampleTranslations:Object.freeze({...r.review.coreExampleTranslations}),
+   draftReviewNote:r.review.draftReviewNote||''})
+ }));
+ const records=[...flagged,...remaining];
+ if(records.length!==rows.length||new Set(records.map(r=>r.selectionId)).size!==rows.length)throw new Error('Review handoff coverage mismatch');
+ return Object.freeze({total:rows.length,flagged:flagged.length,unflagged:remaining.length,
+  offset,limit,records:Object.freeze(records.slice(offset,offset+limit)),
+  approvalImplied:false,promotionPerformed:false});
+}
+module.exports=Object.freeze({audit,reviewQueue,fullReviewQueue});
