@@ -10,12 +10,17 @@ assert(flagged);
 const row=source.batches.flatMap(b=>b.records).find(r=>r.selectionId===flagged.selectionId);
 assert(row);
 const base={selectionId:flagged.selectionId,disposition:'VERIFIED_AS_IS',reviewerId:'fixture-reviewer',
- reviewDate:'2026-10-18',evidence:'Fixture evidence only',sourceCitation:'Fixture source only',resolvedReasons:[...flagged.reasons]};
+ reviewDate:'2026-10-18',evidence:'Fixture evidence only',sourceCitation:'Fixture source only',sourceHeadword:flagged.japanese,sourceKana:flagged.kana,resolvedReasons:[...flagged.reasons]};
 assert.strictEqual(resolution.assess([]).resolved,0);
 assert.throws(()=>resolution.assess([{...base,resolvedReasons:[]}]),/All flagged/);
 assert.throws(()=>resolution.assess([{...base,evidence:''}]),/evidence/);
 assert.throws(()=>resolution.assess([base,base]),/Duplicate/);
 assert.strictEqual(resolution.assess([base]).resolved,1);
+assert.throws(()=>resolution.assess([{...base,sourceKana:'WRONG'}]),/snapshot mismatch/);
+assert.throws(()=>resolution.assess([{...base,disposition:'CORRECTED'}]),/Corrected headword/);
+assert.throws(()=>resolution.assess([{...base,disposition:'CORRECTED',correctedHeadword:'改訂',correctedKana:'かいてい',correctedExample:'違う例文'}]),/must contain corrected headword/);
+assert.throws(()=>resolution.assess([{...base,disposition:'CORRECTED',correctedHeadword:flagged.japanese,correctedKana:flagged.kana,correctedExample:flagged.japanese+'です'}]),/must change/);
+assert.strictEqual(resolution.assess([{...base,disposition:'CORRECTED',correctedHeadword:'改訂',correctedKana:'かいてい',correctedExample:'改訂します'}]).resolved,1);
 const decisions=[{selectionId:row.selectionId,sourceRef:row.sourceRef,decision:'ACCEPT',reviewerId:'fixture-reviewer',reviewDate:'2026-10-18',evidence:'Fixture only'}];
 const proposal={selectionId:row.selectionId,sourceEntryId:row.sourceEntryId,sourceRef:row.sourceRef,reviewSourceRef:row.sourceRef};
 assert(promotion.assess(source,decisions,[proposal]).results[0].blockers.includes('LINGUISTIC_RISK_REQUIRES_RESOLUTION'));
