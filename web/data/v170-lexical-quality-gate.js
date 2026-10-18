@@ -15,7 +15,7 @@ const validIsoDate = value => {
   return day<=days[month-1];
 };
 
-function evaluate(record) {
+function evaluate(record,correction=null) {
   const blockers = [];
   if(!record || !valid(record.selectionId) || !byId.has(record.selectionId)) {
     return Object.freeze({eligible:false,blockers:Object.freeze(['UNKNOWN_SELECTION'])});
@@ -36,7 +36,10 @@ function evaluate(record) {
   }
   if(!allowedPos.has(source.controlledPos)) blockers.push('UNSUPPORTED_CONTROLLED_POS');
   if(record.curriculumDecision !== 'ACCEPT') blockers.push('CURRICULUM_ACCEPTANCE_REQUIRED');
-  if(record.canonicalHeadword !== source.japanese) blockers.push('CANONICAL_HEADWORD_REVIEW_REQUIRED');
+  const corrected=correction&&correction.disposition==='CORRECTED'&&correction.selectionId===record.selectionId;
+  const expectedHeadword=corrected?correction.correctedHeadword:source.japanese;
+  if(record.canonicalHeadword !== expectedHeadword) blockers.push('CANONICAL_HEADWORD_REVIEW_REQUIRED');
+  if(corrected && (record.correctedKana!==correction.correctedKana || record.coreExampleJapanese!==correction.correctedExample)) blockers.push('LINGUISTIC_CORRECTION_NOT_APPLIED');
   if(record.orthographicDecision !== 'REVIEWED_CANONICAL') blockers.push('ORTHOGRAPHIC_REVIEW_REQUIRED');
   if(record.registerDecision !== 'REVIEWED_APPROPRIATE') blockers.push('REGISTER_REVIEW_REQUIRED');
   if(record.status !== 'Reviewed' || record.confidence !== 'High') blockers.push('QUALITY_REVIEW_REQUIRED');
@@ -50,7 +53,7 @@ function evaluate(record) {
      !valid(record.reviewSourceRef) || !valid(record.exampleReviewEvidence)) {
     blockers.push('REVIEW_PROVENANCE_REQUIRED');
   }
-  if(!valid(record.coreExampleJapanese) || !record.coreExampleJapanese.includes(source.japanese)) {
+  if(!valid(record.coreExampleJapanese) || !record.coreExampleJapanese.includes(expectedHeadword)) {
     blockers.push('CORE_EXAMPLE_TARGET_MISSING');
   }
   if(!valid(record.coreExampleJapanese) || !valid(record.coreExampleKana) ||
