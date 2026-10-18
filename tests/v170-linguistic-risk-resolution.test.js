@@ -34,7 +34,7 @@ assert.strictEqual(correctedAssessment.eligible,0);
 const corrected={...base,disposition:'CORRECTED',correctedHeadword:'改訂',correctedKana:'かいてい',correctedExample:'改訂します'};
 const unapplied=promotion.assess(source,decisions,[proposal],[corrected]);
 assert(unapplied.results[0].blockers.includes('LINGUISTIC_CORRECTION_NOT_APPLIED'));
-const applied={...proposal,canonicalHeadword:'改訂',kana:'かいてい',coreExampleJapanese:'改訂します'};
+const applied={...proposal,canonicalHeadword:'改訂',correctedKana:'かいてい',coreExampleJapanese:'改訂します'};
 const appliedResult=promotion.assess(source,decisions,[applied],[corrected]);
 assert(!appliedResult.results[0].blockers.includes('LINGUISTIC_CORRECTION_NOT_APPLIED'));
 assert.strictEqual(appliedResult.promotionPerformed,false);
