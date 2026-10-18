@@ -38,4 +38,9 @@ const applied={...proposal,canonicalHeadword:'改訂',correctedKana:'かいて�
 const appliedResult=promotion.assess(source,decisions,[applied],[corrected]);
 assert(!appliedResult.results[0].blockers.includes('LINGUISTIC_CORRECTION_NOT_APPLIED'));
 assert.strictEqual(appliedResult.promotionPerformed,false);
+const forged={...applied,japanese:'改訂',kana:'かいてい'};
+const forgedResult=promotion.assess(source,decisions,[forged],[corrected]);
+assert(forgedResult.results[0].blockers.includes('SOURCE_IDENTITY_MISMATCH'));
+assert.strictEqual(forgedResult.eligible,0);
+assert.strictEqual(forgedResult.promotionPerformed,false);
 console.log('PASS: documented per-reason risk closure is independently gated and never promotes vocabulary');
