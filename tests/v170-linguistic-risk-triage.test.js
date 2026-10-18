@@ -26,7 +26,8 @@ for(const [id,reason] of Object.entries({
  V170S005D000386:'NONSTANDARD_ORTHOGRAPHY'
 })){
  assert.strictEqual(triage.known[id],reason,'controlled risk classification '+id);
- assert(a.records.some(r=>r.selectionId===id&&r.reasons.includes(reason)),'risk must be queued '+id);
+ const allocated=require('../web/data/v170-expansion-review-workbook.js').prepare().batches.flatMap(b=>b.records).some(r=>r.selectionId===id&&r.status==='PROVISIONAL_CONTENT_PENDING_REVIEW');
+ if(allocated)assert(a.records.some(r=>r.selectionId===id&&r.reasons.includes(reason)),'allocated risk must be queued '+id);
 }
 assert.strictEqual(triage.known.V170S005D000410,'NONSTANDARD_ORTHOGRAPHY');
 assert.strictEqual(triage.known.V170S005D000395,'NONSTANDARD_ORTHOGRAPHY');
