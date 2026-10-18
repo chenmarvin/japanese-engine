@@ -16,6 +16,7 @@ function assess(workbook,decisions=[],proposals=[],riskResolutions=[]){
  const riskById=new Map(triage.prepare().records.map(r=>[r.selectionId,r]));
  riskResolution.assess(riskResolutions);
  const resolvedRiskById=new Map(riskResolutions.map(r=>[r.selectionId,r]));
+ const rowsById=new Map(workbook.batches.flatMap(b=>b.records||[]).map(r=>[r.selectionId,r]));
  const seen=new Set();
  const results=proposals.map(proposal=>{
   const id=proposal&&proposal.selectionId;
