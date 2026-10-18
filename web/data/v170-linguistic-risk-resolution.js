@@ -16,12 +16,21 @@ function assess(resolutions=[]){
    throw new Error('Independent linguistic review evidence required');
   if(!/^\d{4}-\d{2}-\d{2}$/.test(item.reviewDate||'')||!Number.isFinite(Date.parse(item.reviewDate))||new Date(item.reviewDate).toISOString().slice(0,10)!==item.reviewDate)
    throw new Error('Valid linguistic review date required');
-  const expected=byId.get(item.selectionId).reasons;
+  const risk=byId.get(item.selectionId);
+  if(item.sourceHeadword!==risk.japanese || item.sourceKana!==risk.kana)
+   throw new Error('Linguistic risk source snapshot mismatch');
+  const expected=risk.reasons;
   if(!Array.isArray(item.resolvedReasons)||new Set(item.resolvedReasons).size!==expected.length||
      expected.some(reason=>!item.resolvedReasons.includes(reason)))
    throw new Error('All flagged linguistic risk reasons must be resolved');
-  if(item.disposition==='CORRECTED' && (!String(item.correctedHeadword||'').trim()||!String(item.correctedExample||'').trim()))
-   throw new Error('Corrected headword and example evidence required');
+  if(item.disposition==='CORRECTED'){
+   if(!String(item.correctedHeadword||'').trim()||!String(item.correctedKana||'').trim()||!String(item.correctedExample||'').trim())
+    throw new Error('Corrected headword, kana and example evidence required');
+   if(!item.correctedExample.includes(item.correctedHeadword))
+    throw new Error('Corrected example must contain corrected headword');
+   if(item.correctedHeadword===risk.japanese && item.correctedKana===risk.kana)
+    throw new Error('Correction must change the source headword or reading');
+  }
   resolved.add(item.selectionId);
  }
  return Object.freeze({totalFlagged:risks.length,resolved:resolved.size,unresolved:risks.length-resolved.size,
