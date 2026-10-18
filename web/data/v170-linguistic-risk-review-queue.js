@@ -36,6 +36,9 @@ function prepare(resolutions=[],batchSize=25,proposals=[]){
   return Object.freeze({selectionId:r.selectionId,sourceRef:source.sourceRef,
    japanese:r.japanese,kana:r.kana,coreExampleJapanese:source.review.coreExampleJapanese,
    coreExampleKana:source.review.coreExampleKana,
+   draftReviewNote:source.review.draftReviewNote,
+   meanings:source.review.meanings,
+   coreExampleTranslations:source.review.coreExampleTranslations,
    reasons,priority:Math.min(...reasons.map(reason=>priority[reason]??99)),
    reviewActions:Object.freeze(reasons.map(reason=>actions[reason]||'Review flagged linguistic evidence.')),
    status:'REQUIRES_LINGUISTIC_REVIEW',eligibleForPromotion:false});
