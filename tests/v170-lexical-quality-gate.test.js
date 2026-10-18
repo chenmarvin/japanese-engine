@@ -70,4 +70,5 @@ assert(gate.evaluate(correctedProposal).blockers.includes('CANONICAL_HEADWORD_RE
 assert(gate.evaluate({...correctedProposal,kana:correction.correctedKana},correction).blockers.includes('SOURCE_IDENTITY_MISMATCH'));
 assert(gate.evaluate({...correctedProposal,correctedKana:'wrong'},correction).blockers.includes('LINGUISTIC_CORRECTION_NOT_APPLIED'));
 assert(gate.evaluate({...correctedProposal,coreExampleJapanese:'wrong'},correction).blockers.includes('CORE_EXAMPLE_TARGET_MISSING'));
+assert(gate.evaluate({...good,correctedKana:'unreviewed-reading'}).blockers.includes('UNDOCUMENTED_READING_CHANGE'));
 console.log('PASS: v1.70 lexical-quality gate rejects unreviewed and mismatched candidates, requires bilingual/example evidence and preserves queue immutability');
