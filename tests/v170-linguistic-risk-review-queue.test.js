@@ -33,7 +33,7 @@ assert.strictEqual(pendingCorrection.resolved,0);
 assert.strictEqual(pendingCorrection.outstanding,result.outstanding);
 assert(pendingCorrection.batches.flatMap(b=>b.records).some(r=>r.selectionId===first.selectionId));
 
-const proposal={selectionId:first.selectionId,canonicalHeadword:corrected.correctedHeadword,kana:corrected.correctedKana,coreExampleJapanese:corrected.correctedExample};
+const proposal={selectionId:first.selectionId,canonicalHeadword:corrected.correctedHeadword,correctedKana:corrected.correctedKana,coreExampleJapanese:corrected.correctedExample};
 const reconciled=queue.prepare([corrected],25,[proposal]);
 assert.strictEqual(reconciled.unappliedCorrections,0);
 assert.strictEqual(reconciled.resolved,1);
