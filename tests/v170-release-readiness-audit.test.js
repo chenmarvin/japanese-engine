@@ -22,5 +22,23 @@ assert(a.blockers.includes('LINGUISTIC_RISKS_UNRESOLVED'));
 assert(a.blockers.includes('CONTROLLED_PROMOTION_INCOMPLETE'));
 assert.deepStrictEqual(a,audit());
 assert(Object.isFrozen(a)&&Object.isFrozen(a.blockers)&&Object.isFrozen(a.riskReasons));
+const risk=require('../web/data/v170-linguistic-risk-triage.js');
+const firstRisk=risk.prepare().records[0];
+const resolution={selectionId:firstRisk.selectionId,disposition:'CORRECTED',
+ sourceHeadword:firstRisk.japanese,sourceKana:firstRisk.kana,
+ correctedHeadword:'改訂',correctedKana:'かいてい',correctedExample:'改訂します',
+ reviewerId:'fixture',reviewDate:'2026-10-18',evidence:'Test fixture only',
+ sourceCitation:'Test fixture only',resolvedReasons:[...firstRisk.reasons]};
+const unresolvedAudit=audit([], [resolution]);
+assert.strictEqual(unresolvedAudit.riskResolutionsUnapplied,1);
+assert.strictEqual(unresolvedAudit.riskOutstanding,a.riskOutstanding);
+assert(unresolvedAudit.blockers.includes('LINGUISTIC_CORRECTIONS_UNAPPLIED'));
+const matchingProposal={selectionId:firstRisk.selectionId,
+ canonicalHeadword:'改訂',kana:'かいてい',coreExampleJapanese:'改訂します'};
+const matchedAudit=audit([], [resolution], [matchingProposal]);
+assert.strictEqual(matchedAudit.riskResolutionsUnapplied,0);
+assert.strictEqual(matchedAudit.riskOutstanding,a.riskOutstanding-1);
+assert.strictEqual(matchedAudit.promotionPerformed,false);
+assert.strictEqual(matchedAudit.approvedTotal,1500);
 console.log('V170_RELEASE_READINESS='+JSON.stringify(a));
 console.log('PASS: release readiness reports draft, review and risk coverage without inferring approval');
