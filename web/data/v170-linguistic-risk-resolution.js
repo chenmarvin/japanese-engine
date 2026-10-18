@@ -20,7 +20,8 @@ function assess(resolutions=[]){
   if(item.sourceHeadword!==risk.japanese || item.sourceKana!==risk.kana)
    throw new Error('Linguistic risk source snapshot mismatch');
   const expected=risk.reasons;
-  if(!Array.isArray(item.resolvedReasons)||new Set(item.resolvedReasons).size!==expected.length||
+  if(!Array.isArray(item.resolvedReasons)||item.resolvedReasons.length!==expected.length||
+     new Set(item.resolvedReasons).size!==expected.length||
      expected.some(reason=>!item.resolvedReasons.includes(reason)))
    throw new Error('All flagged linguistic risk reasons must be resolved');
   if(item.disposition==='CORRECTED'){
