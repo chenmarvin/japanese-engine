@@ -12,8 +12,9 @@ function audit(){
   const note=row.review.draftReviewNote||'';
   if(suspicious.test(meaning))flags.push('SUSPECT_ORTHOGRAPHY_OR_READING');
   if(row.review.coreExampleJapanese && !row.review.coreExampleKana)flags.push('EXAMPLE_KANA_MISSING');
-  // Literal inclusion is necessary, but not sufficient: a single-kanji headword
-  // appearing only inside a longer compound is not proof of standalone usage.
+  // A character embedded in a longer expression is only a triage signal.
+  // It does not prove a lexical mismatch: okurigana, counters and honorifics
+  // can be valid, so a reviewer must adjudicate this heuristic flag.
   const example=row.review.coreExampleJapanese;
   if(!example || !example.includes(row.japanese))
    flags.push('CORE_EXAMPLE_LEXEME_MISMATCH');
@@ -23,7 +24,7 @@ function audit(){
     const adjacent=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
     return (i>0&&adjacent.test(example[i-1])) ||
      (i+row.japanese.length<example.length&&adjacent.test(example[i+row.japanese.length]));
-   })) flags.push('SINGLE_KANJI_ONLY_IN_COMPOUND');
+   })) flags.push('SINGLE_KANJI_EMBEDDED_EXAMPLE_REVIEW');
   // These terms indicate that the supplied reading or form is disputed even when
   // the illustrative sentence has been corrected. They require independent evidence.
   if(/reading disputed|source reading|needs review|unusual|archaic|nonstandard|variant|historical|rare reading|待核|罕見|古語|非標準|異讀|異體/i.test(meaning))
