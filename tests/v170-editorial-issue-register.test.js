@@ -80,6 +80,18 @@ assert.strictEqual(reviewedResult.counts.PENDING,499);
 assert.strictEqual(reviewedResult.promotionPerformed,false);
 assert.throws(()=>handoff.evaluate([{...firstPacket,decision:'ACCEPT'}]),/provenance/);
 assert.throws(()=>handoff.evaluate([{...firstPacket,sourceRef:'Source005:WRONG',decision:'REJECT',reviewerId:'r',reviewDate:'2026-10-18',evidence:'x'}]),/source reference mismatch/);
+const secondPacket=handoff.prepare(100,100).records[0].reviewDecision;
+const multi=handoff.evaluateBatches([
+ [{...firstPacket,decision:'REVISE',reviewerId:'reviewer-test',reviewDate:'2026-10-18',evidence:'Requires correction'}],
+ [{...secondPacket,decision:'DEFER',reviewerId:'reviewer-test',reviewDate:'2026-10-18',evidence:'Awaiting dictionary source'}]
+]);
+assert.strictEqual(multi.counts.REVISE,1);
+assert.strictEqual(multi.counts.DEFER,1);
+assert.strictEqual(multi.counts.PENDING,498);
+assert.strictEqual(multi.promotionPerformed,false);
+assert.throws(()=>handoff.evaluateBatches([[firstPacket],[firstPacket]]),/Duplicate/);
+assert.throws(()=>handoff.evaluateBatches([{}]),/array/);
+assert.throws(()=>handoff.evaluateBatches([[{...firstPacket,sourceRef:'Source005:BAD',decision:'ACCEPT',reviewerId:'r',reviewDate:'2026-10-18',evidence:'x'}]]),/source reference mismatch/);
 assert.strictEqual(report.promotionPerformed,false);
 assert.strictEqual(report.approvalImplied,false);
 assert(Object.isFrozen(report)&&Object.isFrozen(report.findings));
