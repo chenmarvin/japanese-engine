@@ -49,13 +49,21 @@ function reviewQueue(limit=50,offset=0){
  if(!Number.isSafeInteger(limit)||limit<1||limit>500)throw new RangeError('Review queue limit must be 1..500');
  if(!Number.isSafeInteger(offset)||offset<0)throw new RangeError('Review queue offset must be nonnegative');
  const report=audit();
+ const sourceRows=new Map(workbook.prepare().batches.flatMap(batch=>batch.records).map(row=>[row.selectionId,row]));
  const ordered=[...report.findings].sort((a,b)=>{
   const score=x=>Math.max(0,...x.flags.map(flag=>severity[flag]||0));
   return score(b)-score(a)||a.selectionId.localeCompare(b.selectionId);
  });
  return Object.freeze({total:report.total,flagged:report.flagged,offset,limit,
   records:Object.freeze(ordered.slice(offset,offset+limit).map(item=>Object.freeze({
-   ...item,priority:Math.max(0,...item.flags.map(flag=>severity[flag]||0))
+   ...item,priority:Math.max(0,...item.flags.map(flag=>severity[flag]||0)),
+   draft:Object.freeze({
+    meanings:Object.freeze({...sourceRows.get(item.selectionId).review.meanings}),
+    coreExampleJapanese:sourceRows.get(item.selectionId).review.coreExampleJapanese,
+    coreExampleKana:sourceRows.get(item.selectionId).review.coreExampleKana,
+    coreExampleTranslations:Object.freeze({...sourceRows.get(item.selectionId).review.coreExampleTranslations}),
+    draftReviewNote:sourceRows.get(item.selectionId).review.draftReviewNote||''
+   })
   }))),approvalImplied:false,promotionPerformed:false});
 }
 module.exports=Object.freeze({audit,reviewQueue});
