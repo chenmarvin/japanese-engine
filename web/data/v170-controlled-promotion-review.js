@@ -1,6 +1,7 @@
 'use strict';
 // Read-only promotion readiness: editorial acceptance AND existing lexical gate.
 const gate=require('./v170-lexical-quality-gate.js');
+const triage=require('./v170-linguistic-risk-triage.js');
 const queue=require('./v170-source005-review-queue.js');
 const staged=require('./v170-staged-review-workflow.js');
 const staging=require('./v170-source005-review-staging.js');
@@ -11,6 +12,7 @@ function assess(workbook,decisions=[],proposals=[]){
  if(!Array.isArray(proposals))throw new TypeError('Proposals must be an array');
  const review=manifest(workbook,decisions);
  const byId=new Map(review.records.map(r=>[r.selectionId,r]));
+ const riskById=new Map(triage.prepare().records.map(r=>[r.selectionId,r]));
  const seen=new Set();
  const results=proposals.map(proposal=>{
   const id=proposal&&proposal.selectionId;
@@ -20,6 +22,7 @@ function assess(workbook,decisions=[],proposals=[]){
   const editorial=byId.get(id);
   const blockers=[];
   if(editorial.decision!=='ACCEPT')blockers.push('EDITORIAL_ACCEPTANCE_REQUIRED');
+  if(riskById.has(id))blockers.push('LINGUISTIC_RISK_REQUIRES_RESOLUTION');
   if(!reserveIds.has(id)){
    if(!stagedIds.has(id)) blockers.push('UNKNOWN_STAGED_SELECTION');
    else {
