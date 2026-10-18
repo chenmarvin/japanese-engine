@@ -1,0 +1,24 @@
+'use strict';
+const assert=require('assert');
+const risk=require('../web/data/v170-linguistic-risk-triage.js');
+const resolution=require('../web/data/v170-linguistic-risk-resolution.js');
+const promotion=require('../web/data/v170-controlled-promotion-review.js');
+const workbook=require('../web/data/v170-expansion-review-workbook.js');
+const source=workbook.prepare();
+const flagged=risk.prepare().records[0];
+assert(flagged);
+const row=source.batches.flatMap(b=>b.records).find(r=>r.selectionId===flagged.selectionId);
+assert(row);
+const base={selectionId:flagged.selectionId,disposition:'VERIFIED_AS_IS',reviewerId:'fixture-reviewer',
+ reviewDate:'2026-10-18',evidence:'Fixture evidence only',sourceCitation:'Fixture source only',resolvedReasons:[...flagged.reasons]};
+assert.strictEqual(resolution.assess([]).resolved,0);
+assert.throws(()=>resolution.assess([{...base,resolvedReasons:[]}]),/All flagged/);
+assert.throws(()=>resolution.assess([{...base,evidence:''}]),/evidence/);
+assert.throws(()=>resolution.assess([base,base]),/Duplicate/);
+assert.strictEqual(resolution.assess([base]).resolved,1);
+const decisions=[{selectionId:row.selectionId,sourceRef:row.sourceRef,decision:'ACCEPT',reviewerId:'fixture-reviewer',reviewDate:'2026-10-18',evidence:'Fixture only'}];
+const proposal={selectionId:row.selectionId,sourceEntryId:row.sourceEntryId,sourceRef:row.sourceRef,reviewSourceRef:row.sourceRef};
+assert(promotion.assess(source,decisions,[proposal]).results[0].blockers.includes('LINGUISTIC_RISK_REQUIRES_RESOLUTION'));
+assert(!promotion.assess(source,decisions,[proposal],[base]).results[0].blockers.includes('LINGUISTIC_RISK_REQUIRES_RESOLUTION'));
+assert.strictEqual(promotion.assess(source,decisions,[proposal],[base]).promotionPerformed,false);
+console.log('PASS: documented per-reason risk closure is independently gated and never promotes vocabulary');
