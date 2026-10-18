@@ -49,4 +49,5 @@ assert.strictEqual(stagedResult.promotionPerformed,false);
 assert(workflow.assess([correctedStaged],2).results[0].blockers.includes('ORTHOGRAPHIC_REVIEW_REQUIRED'));
 assert(workflow.assess([{...correctedStaged,kana:stagedCorrection.correctedKana}],2,stagedCorrection).results[0].blockers.includes('SOURCE_IDENTITY_MISMATCH'));
 assert(workflow.assess([{...correctedStaged,correctedKana:'wrong'}],2,stagedCorrection).results[0].blockers.includes('LINGUISTIC_CORRECTION_NOT_APPLIED'));
+assert(workflow.assess([{...forged,reviewDate:'2026-10-16',correctedKana:'unreviewed-reading'}],2).results[0].blockers.includes('UNDOCUMENTED_READING_CHANGE'));
 console.log('PASS: v1.70 staged reviews require explicit linguistic evidence, reject forgery/errors, and never promote');
