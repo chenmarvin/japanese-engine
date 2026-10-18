@@ -31,6 +31,9 @@ function audit(){
    flags.push('LEXICAL_SOURCE_REVIEW_REQUIRED');
   if(flags.length)findings.push(Object.freeze({selectionId:row.selectionId,sourceRef:row.sourceRef,japanese:row.japanese,kana:row.kana,flags:Object.freeze(flags),note}));
  }
- return Object.freeze({total:rows.length,flagged:findings.length,findings:Object.freeze(findings),promotionPerformed:false,approvalImplied:false});
+ const counts={};
+ for(const finding of findings)for(const flag of finding.flags)counts[flag]=(counts[flag]||0)+1;
+ const bySource=Object.freeze(Object.fromEntries([...new Set(rows.map(r=>r.sourceOrigin))].map(origin=>[origin,Object.freeze({total:rows.filter(r=>r.sourceOrigin===origin).length,flagged:findings.filter(f=>rows.some(r=>r.selectionId===f.selectionId&&r.sourceOrigin===origin)).length})])));
+ return Object.freeze({total:rows.length,flagged:findings.length,unflagged:rows.length-findings.length,flagCounts:Object.freeze(counts),bySource,findings:Object.freeze(findings),promotionPerformed:false,approvalImplied:false});
 }
 module.exports=Object.freeze({audit});
