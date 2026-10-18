@@ -11,6 +11,7 @@ assert(a.riskFlagged>=10);
 assert.strictEqual(a.riskFlagged+a.riskUnflagged,500);
 assert.strictEqual(a.riskOutstanding,a.riskFlagged);
 assert.strictEqual(a.riskResolved,0);
+assert.strictEqual(a.riskResolutionsUnapplied,0);
 assert.strictEqual(a.approvedNewEntries,0);
 assert.strictEqual(a.approvedTotal,1500);
 assert.strictEqual(a.readyForRelease,false);
