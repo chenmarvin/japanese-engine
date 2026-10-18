@@ -9,18 +9,25 @@ const actions=Object.freeze({
  NONSTANDARD_ORTHOGRAPHY:'Confirm contemporary orthography and record whether the historical or variant spelling is retained.',
  HEADWORD_SURFACE_REQUIRES_INSPECTION:'Check the example for an appropriate inflected or alternate headword surface and validate its kana and translations.'
 });
-function prepare(resolutions=[],batchSize=25){
+function prepare(resolutions=[],batchSize=25,proposals=[]){
+ if(!Array.isArray(proposals))throw new TypeError('Promotion proposals must be an array');
  if(!Number.isInteger(batchSize)||batchSize<1||batchSize>500)throw new RangeError('Batch size must be 1..500');
  const rows=workbook.prepare().batches.flatMap(b=>b.records);
  const byId=new Map(rows.map(r=>[r.selectionId,r]));
+ const proposed=new Map();
+ for(const proposal of proposals){
+  if(!proposal||!byId.has(proposal.selectionId))throw new Error('Proposal outside review workbook');
+  if(proposed.has(proposal.selectionId))throw new Error('Duplicate correction proposal');
+  proposed.set(proposal.selectionId,proposal);
+ }
  const validated=new Set(resolution.assess(resolutions).resolvedIds);
  const byResolution=new Map(resolutions.map(item=>[item.selectionId,item]));
  const closed=new Set([...validated].filter(id=>{
   const item=byResolution.get(id);
   if(item.disposition!=='CORRECTED')return true;
-  const row=byId.get(id);
-  return row && row.review.canonicalHeadword===item.correctedHeadword &&
-   row.review.coreExampleJapanese===item.correctedExample && row.review.correctedKana===item.correctedKana;
+  const proposal=proposed.get(id);
+  return proposal && proposal.canonicalHeadword===item.correctedHeadword &&
+   proposal.coreExampleJapanese===item.correctedExample && proposal.kana===item.correctedKana;
  }));
  const records=triage.prepare().records.filter(r=>!closed.has(r.selectionId)).map(r=>{
   const source=byId.get(r.selectionId);
