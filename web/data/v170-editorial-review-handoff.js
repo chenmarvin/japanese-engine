@@ -17,4 +17,19 @@ function evaluate(decisions=[]){
  return Object.freeze({reviewCoverage:result.reviewCoverage,counts:result.counts,
   records:result.records,approvalImplied:false,promotionPerformed:false});
 }
-module.exports=Object.freeze({prepare,evaluate});
+// Reconcile independently reviewed batches; conflicting IDs are never silently overwritten.
+function evaluateBatches(batches=[]){
+ if(!Array.isArray(batches))throw new TypeError('Review batches must be an array');
+ const decisions=[];
+ const ids=new Set();
+ for(const batch of batches){
+  if(!Array.isArray(batch))throw new TypeError('Each review batch must be an array');
+  for(const decision of batch){
+   if(!decision||!decision.selectionId||ids.has(decision.selectionId))throw new Error('Duplicate or invalid review selection');
+   ids.add(decision.selectionId);
+   decisions.push(decision);
+  }
+ }
+ return evaluate(decisions);
+}
+module.exports=Object.freeze({prepare,evaluate,evaluateBatches});
