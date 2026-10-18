@@ -13,7 +13,15 @@ function prepare(resolutions=[],batchSize=25){
  if(!Number.isInteger(batchSize)||batchSize<1||batchSize>500)throw new RangeError('Batch size must be 1..500');
  const rows=workbook.prepare().batches.flatMap(b=>b.records);
  const byId=new Map(rows.map(r=>[r.selectionId,r]));
- const closed=new Set(resolution.assess(resolutions).resolvedIds);
+ const validated=new Set(resolution.assess(resolutions).resolvedIds);
+ const byResolution=new Map(resolutions.map(item=>[item.selectionId,item]));
+ const closed=new Set([...validated].filter(id=>{
+  const item=byResolution.get(id);
+  if(item.disposition!=='CORRECTED')return true;
+  const row=byId.get(id);
+  return row && row.review.canonicalHeadword===item.correctedHeadword &&
+   row.review.coreExampleJapanese===item.correctedExample && row.kana===item.correctedKana;
+ }));
  const records=triage.prepare().records.filter(r=>!closed.has(r.selectionId)).map(r=>{
   const source=byId.get(r.selectionId);
   if(!source)throw new Error('Risk not in controlled workbook');
@@ -31,7 +39,8 @@ function prepare(resolutions=[],batchSize=25){
   batches.push(Object.freeze({batchId:'V170-LINGUISTIC-RISK-'+String(batches.length+1).padStart(3,'0'),count:items.length,records:items}));
  }
  return Object.freeze({totalFlagged:triage.prepare().flaggedCount,resolved:closed.size,
-  outstanding:records.length,batchSize,batchCount:batches.length,batches:Object.freeze(batches),
+  outstanding:records.length,unappliedCorrections:validated.size-closed.size,
+  batchSize,batchCount:batches.length,batches:Object.freeze(batches),
   approvalImplied:false,promotionPerformed:false});
 }
 module.exports=Object.freeze({prepare,priority,actions});
