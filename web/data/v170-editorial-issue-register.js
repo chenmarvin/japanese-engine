@@ -6,6 +6,7 @@ const suspicious=/historical|archaic|unusual|rare reading|reading disputed|sourc
 function audit(){
  const rows=workbook.prepare().batches.flatMap(b=>b.records);
  const findings=[];
+ const sourceById=new Map(rows.map(r=>[r.selectionId,r.sourceOrigin]));
  for(const row of rows){
   const flags=[];
   const meaning=row.review.meanings.en+' '+row.review.meanings['zh-TW'];
@@ -33,7 +34,28 @@ function audit(){
  }
  const counts={};
  for(const finding of findings)for(const flag of finding.flags)counts[flag]=(counts[flag]||0)+1;
- const bySource=Object.freeze(Object.fromEntries([...new Set(rows.map(r=>r.sourceOrigin))].map(origin=>[origin,Object.freeze({total:rows.filter(r=>r.sourceOrigin===origin).length,flagged:findings.filter(f=>rows.some(r=>r.selectionId===f.selectionId&&r.sourceOrigin===origin)).length})])));
+ const bySource=Object.freeze(Object.fromEntries([...new Set(rows.map(r=>r.sourceOrigin))].map(origin=>[origin,Object.freeze({total:rows.filter(r=>r.sourceOrigin===origin).length,flagged:findings.filter(f=>sourceById.get(f.selectionId)===origin).length})])));
  return Object.freeze({total:rows.length,flagged:findings.length,unflagged:rows.length-findings.length,flagCounts:Object.freeze(counts),bySource,findings:Object.freeze(findings),promotionPerformed:false,approvalImplied:false});
 }
-module.exports=Object.freeze({audit});
+// Stable, bounded handoff for reviewers. Priority is an ordering aid, never an approval.
+const severity=Object.freeze({
+ LEXICAL_SOURCE_REVIEW_REQUIRED:100,
+ SUSPECT_ORTHOGRAPHY_OR_READING:80,
+ CORE_EXAMPLE_LEXEME_MISMATCH:60,
+ EXAMPLE_KANA_MISSING:50,
+ SINGLE_KANJI_EMBEDDED_EXAMPLE_REVIEW:20
+});
+function reviewQueue(limit=50,offset=0){
+ if(!Number.isSafeInteger(limit)||limit<1||limit>500)throw new RangeError('Review queue limit must be 1..500');
+ if(!Number.isSafeInteger(offset)||offset<0)throw new RangeError('Review queue offset must be nonnegative');
+ const report=audit();
+ const ordered=[...report.findings].sort((a,b)=>{
+  const score=x=>Math.max(0,...x.flags.map(flag=>severity[flag]||0));
+  return score(b)-score(a)||a.selectionId.localeCompare(b.selectionId);
+ });
+ return Object.freeze({total:report.total,flagged:report.flagged,offset,limit,
+  records:Object.freeze(ordered.slice(offset,offset+limit).map(item=>Object.freeze({
+   ...item,priority:Math.max(0,...item.flags.map(flag=>severity[flag]||0))
+  }))),approvalImplied:false,promotionPerformed:false});
+}
+module.exports=Object.freeze({audit,reviewQueue});
