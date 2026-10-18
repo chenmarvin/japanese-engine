@@ -13,6 +13,15 @@ const rows=result.batches.flatMap(b=>b.records);
 assert.strictEqual(rows.length,result.outstanding);
 assert.strictEqual(new Set(rows.map(r=>r.selectionId)).size,rows.length);
 assert(rows.every(r=>r.sourceRef&&r.coreExampleJapanese&&r.reviewActions.length===r.reasons.length));
+const workbookRows=new Map(require('../web/data/v170-expansion-review-workbook.js').prepare().batches.flatMap(b=>b.records).map(r=>[r.selectionId,r]));
+for(const item of rows){
+ const original=workbookRows.get(item.selectionId);
+ assert(original,'risk must belong to review workbook');
+ assert.strictEqual(item.draftReviewNote,original.review.draftReviewNote);
+ assert.deepStrictEqual(item.meanings,original.review.meanings);
+ assert.deepStrictEqual(item.coreExampleTranslations,original.review.coreExampleTranslations);
+ assert(Object.isFrozen(item.meanings)&&Object.isFrozen(item.coreExampleTranslations));
+}
 assert(rows.every(r=>r.eligibleForPromotion===false));
 assert(rows.every(r=>new Set(r.reasons).size===r.reasons.length),'queue must not duplicate linguistic reasons');
 assert(rows.every(r=>r.reasons.every(reason=>Object.hasOwn(queue.actions,reason))),'all queued risks require explicit review instructions');
