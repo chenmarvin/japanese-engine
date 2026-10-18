@@ -6,6 +6,8 @@ const result=queue.prepare();
 assert.strictEqual(result.totalFlagged,triage.prepare().flaggedCount);
 assert.strictEqual(result.outstanding,result.totalFlagged);
 assert.strictEqual(result.resolved,0);
+assert.strictEqual(result.unappliedCorrections,0);
+
 assert.strictEqual(result.batchCount,Math.ceil(result.outstanding/25));
 const rows=result.batches.flatMap(b=>b.records);
 assert.strictEqual(rows.length,result.outstanding);
