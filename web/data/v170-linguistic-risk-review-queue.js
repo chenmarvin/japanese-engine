@@ -1,0 +1,37 @@
+'use strict';
+// Editorial work queue. Classification is triage, not linguistic certification.
+const workbook=require('./v170-expansion-review-workbook.js');
+const triage=require('./v170-linguistic-risk-triage.js');
+const resolution=require('./v170-linguistic-risk-resolution.js');
+const priority=Object.freeze({SOURCE_READING_CONFLICT:0,NONSTANDARD_ORTHOGRAPHY:1,HEADWORD_SURFACE_REQUIRES_INSPECTION:2});
+const actions=Object.freeze({
+ SOURCE_READING_CONFLICT:'Verify the source reading against a cited authoritative Japanese dictionary and correct the draft if needed.',
+ NONSTANDARD_ORTHOGRAPHY:'Confirm contemporary orthography and record whether the historical or variant spelling is retained.',
+ HEADWORD_SURFACE_REQUIRES_INSPECTION:'Check the example for an appropriate inflected or alternate headword surface and validate its kana and translations.'
+});
+function prepare(resolutions=[],batchSize=25){
+ if(!Number.isInteger(batchSize)||batchSize<1||batchSize>500)throw new RangeError('Batch size must be 1..500');
+ const rows=workbook.prepare().batches.flatMap(b=>b.records);
+ const byId=new Map(rows.map(r=>[r.selectionId,r]));
+ const closed=new Set(resolution.assess(resolutions).resolvedIds);
+ const records=triage.prepare().records.filter(r=>!closed.has(r.selectionId)).map(r=>{
+  const source=byId.get(r.selectionId);
+  if(!source)throw new Error('Risk not in controlled workbook');
+  const reasons=Object.freeze([...r.reasons].sort((a,b)=>(priority[a]??99)-(priority[b]??99)));
+  return Object.freeze({selectionId:r.selectionId,sourceRef:source.sourceRef,
+   japanese:r.japanese,kana:r.kana,coreExampleJapanese:source.review.coreExampleJapanese,
+   coreExampleKana:source.review.coreExampleKana,
+   reasons,priority:Math.min(...reasons.map(reason=>priority[reason]??99)),
+   reviewActions:Object.freeze(reasons.map(reason=>actions[reason]||'Review flagged linguistic evidence.')),
+   status:'REQUIRES_LINGUISTIC_REVIEW',eligibleForPromotion:false});
+ }).sort((a,b)=>a.priority-b.priority||a.selectionId.localeCompare(b.selectionId));
+ const batches=[];
+ for(let i=0;i<records.length;i+=batchSize){
+  const items=Object.freeze(records.slice(i,i+batchSize));
+  batches.push(Object.freeze({batchId:'V170-LINGUISTIC-RISK-'+String(batches.length+1).padStart(3,'0'),count:items.length,records:items}));
+ }
+ return Object.freeze({totalFlagged:triage.prepare().flaggedCount,resolved:closed.size,
+  outstanding:records.length,batchSize,batchCount:batches.length,batches:Object.freeze(batches),
+  approvalImplied:false,promotionPerformed:false});
+}
+module.exports=Object.freeze({prepare,priority,actions});
