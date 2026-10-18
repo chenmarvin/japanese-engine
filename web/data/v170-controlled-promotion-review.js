@@ -14,7 +14,8 @@ function assess(workbook,decisions=[],proposals=[],riskResolutions=[]){
  const review=manifest(workbook,decisions);
  const byId=new Map(review.records.map(r=>[r.selectionId,r]));
  const riskById=new Map(triage.prepare().records.map(r=>[r.selectionId,r]));
- const resolvedRiskIds=new Set(riskResolution.assess(riskResolutions).resolvedIds);
+ riskResolution.assess(riskResolutions);
+ const resolvedRiskById=new Map(riskResolutions.map(r=>[r.selectionId,r]));
  const seen=new Set();
  const results=proposals.map(proposal=>{
   const id=proposal&&proposal.selectionId;
@@ -24,7 +25,15 @@ function assess(workbook,decisions=[],proposals=[],riskResolutions=[]){
   const editorial=byId.get(id);
   const blockers=[];
   if(editorial.decision!=='ACCEPT')blockers.push('EDITORIAL_ACCEPTANCE_REQUIRED');
-  if(riskById.has(id)&&!resolvedRiskIds.has(id))blockers.push('LINGUISTIC_RISK_REQUIRES_RESOLUTION');
+  if(riskById.has(id)){
+   const resolution=resolvedRiskById.get(id);
+   if(!resolution)blockers.push('LINGUISTIC_RISK_REQUIRES_RESOLUTION');
+   else if(resolution.disposition==='CORRECTED' &&
+    (proposal.canonicalHeadword!==resolution.correctedHeadword ||
+     proposal.kana!==resolution.correctedKana ||
+     proposal.coreExampleJapanese!==resolution.correctedExample))
+    blockers.push('LINGUISTIC_CORRECTION_NOT_APPLIED');
+  }
   if(!reserveIds.has(id)){
    if(!stagedIds.has(id)) blockers.push('UNKNOWN_STAGED_SELECTION');
    else {
