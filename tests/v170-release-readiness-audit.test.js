@@ -33,7 +33,8 @@ const unresolvedAudit=audit([], [resolution]);
 assert.strictEqual(unresolvedAudit.riskResolutionsUnapplied,1);
 assert.strictEqual(unresolvedAudit.riskOutstanding,a.riskOutstanding);
 assert(unresolvedAudit.blockers.includes('LINGUISTIC_CORRECTIONS_UNAPPLIED'));
-const matchingProposal={selectionId:firstRisk.selectionId,
+const sourceRow=require('../web/data/v170-expansion-review-workbook.js').prepare().batches.flatMap(b=>b.records).find(r=>r.selectionId===firstRisk.selectionId);
+const matchingProposal={selectionId:firstRisk.selectionId,sourceEntryId:sourceRow.sourceEntryId,japanese:sourceRow.japanese,kana:sourceRow.kana,reviewSourceRef:sourceRow.sourceRef,
  canonicalHeadword:'改訂',correctedKana:'かいてい',coreExampleJapanese:'改訂します'};
 const matchedAudit=audit([], [resolution], [matchingProposal]);
 assert.strictEqual(matchedAudit.riskResolutionsUnapplied,0);
