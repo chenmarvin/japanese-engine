@@ -34,7 +34,7 @@ assert.strictEqual(unresolvedAudit.riskResolutionsUnapplied,1);
 assert.strictEqual(unresolvedAudit.riskOutstanding,a.riskOutstanding);
 assert(unresolvedAudit.blockers.includes('LINGUISTIC_CORRECTIONS_UNAPPLIED'));
 const matchingProposal={selectionId:firstRisk.selectionId,
- canonicalHeadword:'改訂',kana:'かいてい',coreExampleJapanese:'改訂します'};
+ canonicalHeadword:'改訂',correctedKana:'かいてい',coreExampleJapanese:'改訂します'};
 const matchedAudit=audit([], [resolution], [matchingProposal]);
 assert.strictEqual(matchedAudit.riskResolutionsUnapplied,0);
 assert.strictEqual(matchedAudit.riskOutstanding,a.riskOutstanding-1);
