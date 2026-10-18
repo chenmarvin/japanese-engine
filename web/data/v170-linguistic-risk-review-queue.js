@@ -27,7 +27,7 @@ function prepare(resolutions=[],batchSize=25,proposals=[]){
   if(item.disposition!=='CORRECTED')return true;
   const proposal=proposed.get(id);
   return proposal && proposal.canonicalHeadword===item.correctedHeadword &&
-   proposal.coreExampleJapanese===item.correctedExample && proposal.kana===item.correctedKana;
+   proposal.coreExampleJapanese===item.correctedExample && proposal.correctedKana===item.correctedKana;
  }));
  const records=triage.prepare().records.filter(r=>!closed.has(r.selectionId)).map(r=>{
   const source=byId.get(r.selectionId);
