@@ -32,4 +32,22 @@ function evaluateBatches(batches=[]){
  }
  return evaluate(decisions);
 }
-module.exports=Object.freeze({prepare,evaluate,evaluateBatches});
+// Partition all 500 candidates into source-risk, example-risk and routine lanes.
+// Lanes are triage guidance, not acceptance or rejection.
+function workstreams(){
+ const rows=queue.fullReviewQueue(500).records;
+ const groups={SOURCE_READING_OR_ORTHOGRAPHY:[],EXAMPLE_REPAIR:[],ROUTINE_LINGUISTIC_REVIEW:[]};
+ for(const row of rows){
+  const sourceRisk=row.flags.some(flag=>flag==='LEXICAL_SOURCE_REVIEW_REQUIRED'||flag==='SUSPECT_ORTHOGRAPHY_OR_READING');
+  const exampleRisk=row.flags.some(flag=>flag==='CORE_EXAMPLE_LEXEME_MISMATCH'||flag==='EXAMPLE_KANA_MISSING'||flag==='SINGLE_KANJI_EMBEDDED_EXAMPLE_REVIEW');
+  const lane=sourceRisk?'SOURCE_READING_OR_ORTHOGRAPHY':exampleRisk?'EXAMPLE_REPAIR':'ROUTINE_LINGUISTIC_REVIEW';
+  groups[lane].push(Object.freeze({...row,lane,reviewDecision:Object.freeze({
+   selectionId:row.selectionId,sourceRef:row.sourceRef,decision:'PENDING',
+   reviewerId:'',reviewDate:'',evidence:''})}));
+ }
+ const lanes=Object.freeze(Object.fromEntries(Object.entries(groups).map(([key,value])=>[key,Object.freeze(value)])));
+ const counts=Object.freeze(Object.fromEntries(Object.entries(lanes).map(([key,value])=>[key,value.length])));
+ if(Object.values(counts).reduce((a,b)=>a+b,0)!==500)throw new Error('Editorial workstream coverage mismatch');
+ return Object.freeze({total:500,counts,lanes,approvalImplied:false,promotionPerformed:false});
+}
+module.exports=Object.freeze({prepare,evaluate,evaluateBatches,workstreams});
