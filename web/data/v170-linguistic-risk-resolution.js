@@ -27,7 +27,9 @@ function assess(resolutions=[]){
      expected.some(reason=>!item.resolvedReasons.includes(reason)))
    throw new Error('All flagged linguistic risk reasons must be resolved');
   if(item.disposition==='CORRECTED'){
-   if(!String(item.correctedHeadword||'').trim()||!String(item.correctedKana||'').trim()||!String(item.correctedExample||'').trim())
+   if(typeof item.correctedHeadword!=='string'||!item.correctedHeadword.trim()||
+      typeof item.correctedKana!=='string'||!item.correctedKana.trim()||
+      typeof item.correctedExample!=='string'||!item.correctedExample.trim())
     throw new Error('Corrected headword, kana and example evidence required');
    if(!item.correctedExample.includes(item.correctedHeadword))
     throw new Error('Corrected example must contain corrected headword');
