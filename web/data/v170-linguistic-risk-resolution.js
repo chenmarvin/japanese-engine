@@ -1,0 +1,30 @@
+'use strict';
+// Risk closure requires independent, documented linguistic evidence.
+const triage=require('./v170-linguistic-risk-triage.js');
+const allowed=Object.freeze(['CORRECTED','VERIFIED_AS_IS']);
+function assess(resolutions=[]){
+ if(!Array.isArray(resolutions))throw new TypeError('Risk resolutions must be an array');
+ const risks=triage.prepare().records;
+ const byId=new Map(risks.map(r=>[r.selectionId,r]));
+ const seen=new Set(),resolved=new Set();
+ for(const item of resolutions){
+  if(!item || !byId.has(item.selectionId))throw new Error('Unknown linguistic risk selection');
+  if(seen.has(item.selectionId))throw new Error('Duplicate linguistic risk resolution');
+  seen.add(item.selectionId);
+  if(!allowed.includes(item.disposition))throw new Error('Invalid linguistic risk disposition');
+  if(!String(item.reviewerId||'').trim()||!String(item.evidence||'').trim()||!String(item.sourceCitation||'').trim())
+   throw new Error('Independent linguistic review evidence required');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(item.reviewDate||'')||!Number.isFinite(Date.parse(item.reviewDate))||new Date(item.reviewDate).toISOString().slice(0,10)!==item.reviewDate)
+   throw new Error('Valid linguistic review date required');
+  const expected=byId.get(item.selectionId).reasons;
+  if(!Array.isArray(item.resolvedReasons)||new Set(item.resolvedReasons).size!==expected.length||
+     expected.some(reason=>!item.resolvedReasons.includes(reason)))
+   throw new Error('All flagged linguistic risk reasons must be resolved');
+  if(item.disposition==='CORRECTED' && (!String(item.correctedHeadword||'').trim()||!String(item.correctedExample||'').trim()))
+   throw new Error('Corrected headword and example evidence required');
+  resolved.add(item.selectionId);
+ }
+ return Object.freeze({totalFlagged:risks.length,resolved:resolved.size,unresolved:risks.length-resolved.size,
+  resolvedIds:Object.freeze([...resolved]),promotionPerformed:false,approvalImplied:false});
+}
+module.exports=Object.freeze({assess,allowed});
