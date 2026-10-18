@@ -1,7 +1,6 @@
 'use strict';
 // Deterministic editorial risk triage. Flags are NOT linguistic approval decisions.
 const workbook=require('./v170-expansion-review-workbook.js');
-const packets=require('./v170-review-packets.js');
 const known=Object.freeze({
  V170S005D000286:'SOURCE_READING_CONFLICT',
  V170S005D000291:'SOURCE_READING_CONFLICT',
@@ -36,14 +35,13 @@ const known=Object.freeze({
 });
 function prepare(){
  const rows=workbook.prepare().batches.flatMap(b=>b.records);
- const source=new Map(packets.prepare().records.map(p=>[p.selectionId,p.source]));
  const flagged=[];
  for(const row of rows){
   if(row.status!=='PROVISIONAL_CONTENT_PENDING_REVIEW')continue;
   const reasons=[];
   if(known[row.selectionId])reasons.push(known[row.selectionId]);
   if(!row.review.coreExampleJapanese.includes(row.japanese) && !reasons.includes('HEADWORD_SURFACE_REQUIRES_INSPECTION'))reasons.push('HEADWORD_SURFACE_REQUIRES_INSPECTION');
-  if(reasons.length)flagged.push(Object.freeze({selectionId:row.selectionId,japanese:row.japanese,kana:source.get(row.selectionId)?.kana||'',reasons:Object.freeze(reasons),reviewerApproved:false,eligibleForPromotion:false}));
+  if(reasons.length)flagged.push(Object.freeze({selectionId:row.selectionId,japanese:row.japanese,kana:row.kana,reasons:Object.freeze(reasons),reviewerApproved:false,eligibleForPromotion:false}));
  }
  return Object.freeze({totalAllocated:rows.length,provisional:rows.filter(r=>r.status==='PROVISIONAL_CONTENT_PENDING_REVIEW').length,flaggedCount:flagged.length,records:Object.freeze(flagged),approvalImplied:false,promotionPerformed:false});
 }
