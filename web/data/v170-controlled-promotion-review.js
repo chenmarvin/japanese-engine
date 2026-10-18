@@ -31,17 +31,17 @@ function assess(workbook,decisions=[],proposals=[],riskResolutions=[]){
    if(!resolution)blockers.push('LINGUISTIC_RISK_REQUIRES_RESOLUTION');
    else if(resolution.disposition==='CORRECTED' &&
     (proposal.canonicalHeadword!==resolution.correctedHeadword ||
-     proposal.kana!==resolution.correctedKana ||
+     proposal.correctedKana!==resolution.correctedKana ||
      proposal.coreExampleJapanese!==resolution.correctedExample))
     blockers.push('LINGUISTIC_CORRECTION_NOT_APPLIED');
   }
   if(!reserveIds.has(id)){
    if(!stagedIds.has(id)) blockers.push('UNKNOWN_STAGED_SELECTION');
    else {
-    const stagedResult=staged.assess([proposal],500).results[0];
+    const stagedResult=staged.assess([proposal],500,resolvedRiskById.get(id)||null).results[0];
     blockers.push(...stagedResult.blockers);
    }
-  }else blockers.push(...gate.evaluate(proposal).blockers);
+  }else blockers.push(...gate.evaluate(proposal,resolvedRiskById.get(id)||null).blockers);
   // Do not infer review provenance from the lexical proposal; both gates are independent.
   return Object.freeze({selectionId:id,eligible:blockers.length===0,blockers:Object.freeze([...new Set(blockers)])});
  });
