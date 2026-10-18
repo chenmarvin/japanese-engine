@@ -32,7 +32,7 @@ function prepare(batchSize=100){
     sourcePosEvidence:Object.freeze([...(slot.sourceOrigin==='SOURCE005_RESERVE'?(source.controlledPos?[source.controlledPos]:[]):source.posEvidence)]),
     sameKanaMasterIds:Object.freeze([...sameKana]),
     review:Object.freeze({
-     controlledPos:null,canonicalHeadword:draft?.canonicalHeadword||'',romaji:draft?.romaji||'',baseForm:draft?.baseForm||'',
+     controlledPos:null,canonicalHeadword:draft?.canonicalHeadword||'',correctedKana:draft?.correctedKana||'',romaji:draft?.romaji||'',baseForm:draft?.baseForm||'',
      meanings:Object.freeze({en:draft?.meanings?.en||'','zh-TW':draft?.meanings?.['zh-TW']||''}),
      curriculumDecision:'PENDING',orthographicDecision:'PENDING',
      registerDecision:'PENDING',sameKanaDecision:'PENDING',
