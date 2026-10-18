@@ -6,7 +6,7 @@ const valid=s=>typeof s==='string'&&s.trim().length>0;
 const iso=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&
  !Number.isNaN(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
 const pos=new Set(['N','V1','V2','V3','A-i','A-na','ADV','CONJ','EXP']);
-function assess(proposals,limit=500){
+function assess(proposals,limit=500,correction=null){
  if(!Array.isArray(proposals))throw new TypeError('proposals must be an array');
  const staged=staging.stage(limit),byId=new Map(staged.records.map(r=>[r.selectionId,r]));
  const counts=new Map();
@@ -21,7 +21,9 @@ function assess(proposals,limit=500){
      if(r.reviewSourceRef!=='Source005:'+source.sourceEntryId)blockers.push('SOURCE_REFERENCE_REQUIRED');
      if(r.curriculumDecision!=='ACCEPT')blockers.push('CURRICULUM_ACCEPTANCE_REQUIRED');
      if(!pos.has(r.controlledPos))blockers.push('CONTROLLED_POS_REVIEW_REQUIRED');
-     if(r.canonicalHeadword!==source.japanese||r.orthographicDecision!=='REVIEWED_CANONICAL')
+     const corrected=correction&&correction.disposition==='CORRECTED'&&correction.selectionId===r.selectionId;
+     const expectedHeadword=corrected?correction.correctedHeadword:source.japanese;
+     if(r.canonicalHeadword!==expectedHeadword||r.orthographicDecision!=='REVIEWED_CANONICAL')
        blockers.push('ORTHOGRAPHIC_REVIEW_REQUIRED');
      if(r.registerDecision!=='REVIEWED_APPROPRIATE')blockers.push('REGISTER_REVIEW_REQUIRED');
      if(r.status!=='Reviewed'||r.confidence!=='High')blockers.push('QUALITY_REVIEW_REQUIRED');
@@ -31,7 +33,8 @@ function assess(proposals,limit=500){
        blockers.push('BILINGUAL_REVIEW_REQUIRED');
      if(!valid(r.reviewerId)||!iso(r.reviewDate)||!valid(r.reviewerEvidence)||!valid(r.reviewNote)||
         !valid(r.exampleReviewEvidence))blockers.push('REVIEW_PROVENANCE_REQUIRED');
-     if(!valid(r.coreExampleJapanese)||!r.coreExampleJapanese.includes(source.japanese)||
+     if(corrected&&(r.correctedKana!==correction.correctedKana||r.coreExampleJapanese!==correction.correctedExample)) blockers.push('LINGUISTIC_CORRECTION_NOT_APPLIED');
+     if(!valid(r.coreExampleJapanese)||!r.coreExampleJapanese.includes(expectedHeadword)||
         !valid(r.coreExampleKana)||!r.coreExampleTranslations||
         !valid(r.coreExampleTranslations.en)||!valid(r.coreExampleTranslations['zh-TW'])||
         r.coreExampleReviewed!==true)blockers.push('CORE_EXAMPLE_REVIEW_REQUIRED');
