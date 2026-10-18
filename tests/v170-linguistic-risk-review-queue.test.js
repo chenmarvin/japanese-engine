@@ -14,6 +14,8 @@ assert.strictEqual(rows.length,result.outstanding);
 assert.strictEqual(new Set(rows.map(r=>r.selectionId)).size,rows.length);
 assert(rows.every(r=>r.sourceRef&&r.coreExampleJapanese&&r.reviewActions.length===r.reasons.length));
 assert(rows.every(r=>r.eligibleForPromotion===false));
+assert(rows.every(r=>new Set(r.reasons).size===r.reasons.length),'queue must not duplicate linguistic reasons');
+assert(rows.every(r=>r.reasons.every(reason=>Object.hasOwn(queue.actions,reason))),'all queued risks require explicit review instructions');
 assert(rows.every((r,i)=>!i||rows[i-1].priority<=r.priority));
 assert.deepStrictEqual(result,queue.prepare());
 assert.throws(()=>queue.prepare([],0),/Batch size/);
