@@ -26,7 +26,7 @@ function prepare(resolutions=[],batchSize=25,proposals=[]){
   const item=byResolution.get(id);
   if(item.disposition!=='CORRECTED')return true;
   const proposal=proposed.get(id);
-  return proposal && proposal.canonicalHeadword===item.correctedHeadword &&
+  return proposal && proposal.sourceEntryId===byId.get(id).sourceEntryId && proposal.japanese===byId.get(id).japanese && proposal.kana===byId.get(id).kana && proposal.reviewSourceRef===byId.get(id).sourceRef && proposal.canonicalHeadword===item.correctedHeadword &&
    proposal.coreExampleJapanese===item.correctedExample && proposal.correctedKana===item.correctedKana;
  }));
  const records=triage.prepare().records.filter(r=>!closed.has(r.selectionId)).map(r=>{
