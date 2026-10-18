@@ -20,7 +20,7 @@ function audit(){
   else if(row.japanese.length===1 &&
    [...example.matchAll(new RegExp(row.japanese,'gu'))].every(match=>{
     const i=match.index;
-    const adjacent=/[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}]/u;
+    const adjacent=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
     return (i>0&&adjacent.test(example[i-1])) ||
      (i+row.japanese.length<example.length&&adjacent.test(example[i+row.japanese.length]));
    })) flags.push('SINGLE_KANJI_ONLY_IN_COMPOUND');
