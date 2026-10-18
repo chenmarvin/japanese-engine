@@ -12,7 +12,9 @@ function assess(resolutions=[]){
   if(seen.has(item.selectionId))throw new Error('Duplicate linguistic risk resolution');
   seen.add(item.selectionId);
   if(!allowed.includes(item.disposition))throw new Error('Invalid linguistic risk disposition');
-  if(!String(item.reviewerId||'').trim()||!String(item.evidence||'').trim()||!String(item.sourceCitation||'').trim())
+  if(typeof item.reviewerId!=='string'||!item.reviewerId.trim()||
+     typeof item.evidence!=='string'||!item.evidence.trim()||
+     typeof item.sourceCitation!=='string'||!item.sourceCitation.trim())
    throw new Error('Independent linguistic review evidence required');
   if(!/^\d{4}-\d{2}-\d{2}$/.test(item.reviewDate||'')||!Number.isFinite(Date.parse(item.reviewDate))||new Date(item.reviewDate).toISOString().slice(0,10)!==item.reviewDate)
    throw new Error('Valid linguistic review date required');
