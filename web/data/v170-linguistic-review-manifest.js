@@ -26,7 +26,8 @@ function manifest(workbook, decisions=[]){
   const row=byId.get(d.selectionId);
   if(d.sourceRef!==row.sourceRef) throw new Error('Review source reference mismatch');
   if(d.decision==='PENDING' && (d.reviewerId || d.reviewDate || d.evidence)) throw new Error('Pending review cannot carry approval evidence');
-  if(d.decision!=='PENDING' && (!String(d.reviewerId||'').trim() || !validDate(d.reviewDate) || !String(d.evidence||'').trim())) throw new Error('Review provenance required');
+  if(d.decision!=='PENDING' && (typeof d.reviewerId!=='string'||!d.reviewerId.trim()||
+   !validDate(d.reviewDate)||typeof d.evidence!=='string'||!d.evidence.trim())) throw new Error('Review provenance required');
   decisionsById.set(d.selectionId,d);
  }
  const records=rows.map(row=>{
