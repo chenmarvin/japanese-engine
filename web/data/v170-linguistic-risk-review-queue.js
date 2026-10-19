@@ -3,8 +3,9 @@
 const workbook=require('./v170-expansion-review-workbook.js');
 const triage=require('./v170-linguistic-risk-triage.js');
 const resolution=require('./v170-linguistic-risk-resolution.js');
-const priority=Object.freeze({SOURCE_READING_CONFLICT:0,NONSTANDARD_ORTHOGRAPHY:1,HEADWORD_SURFACE_REQUIRES_INSPECTION:2});
+const priority=Object.freeze({EXAMPLE_READING_REQUIRES_REVIEW:0,SOURCE_READING_CONFLICT:0,NONSTANDARD_ORTHOGRAPHY:1,HEADWORD_SURFACE_REQUIRES_INSPECTION:2});
 const actions=Object.freeze({
+ EXAMPLE_READING_REQUIRES_REVIEW:'Verify the complete example kana against the Japanese sentence and controlled conjugation evidence; a provisional repair is not independent review.',
  SOURCE_READING_CONFLICT:'Verify the source reading against a cited authoritative Japanese dictionary and correct the draft if needed.',
  NONSTANDARD_ORTHOGRAPHY:'Confirm contemporary orthography and record whether the historical or variant spelling is retained.',
  HEADWORD_SURFACE_REQUIRES_INSPECTION:'Check the example for an appropriate inflected or alternate headword surface and validate its kana and translations.'

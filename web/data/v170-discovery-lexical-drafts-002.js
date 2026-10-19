@@ -178,7 +178,7 @@ const data=[
     "flowers and birds",
     "花鳥",
     "この絵には花鳥が描かれています。",
-    "この えには かちょうが えがれて います。",
+    "この えには かちょうが えがかれて います。",
     "Flowers and birds are depicted in this painting.",
     "這幅畫描繪了花鳥。"
   ],
@@ -241,7 +241,7 @@ const records=Object.freeze(data.map(([number,romaji,en,zh,coreExampleJapanese,c
   sourcePosEvidence:Object.freeze([...r.posEvidence]),romaji,baseForm:r.japanese,canonicalHeadword:r.japanese,
   meanings:Object.freeze({en,'zh-TW':zh}),coreExampleJapanese,coreExampleKana,
   coreExampleTranslations:Object.freeze({en:exampleEn,'zh-TW':exampleZh}),
-  reviewNote:'Provisional discovery draft: confirm distinct lexical sense, orthography and curriculum suitability.',
+  reviewNote:'Provisional discovery draft: confirm distinct lexical sense, orthography and curriculum suitability.'+(number===136?' Provisional example-kana repair: 描かれています is えがかれています, derived through CF011 passive and CF009 te-form. Dictionary: https://kotobank.jp/word/%E6%8F%8F%E3%81%8F-444016 (accessed 2026-10-19). Independent example review remains pending.':''),
   status:'Draft',confidence:'Pending',curriculumDecision:'PENDING',orthographicDecision:'PENDING',registerDecision:'PENDING',sameKanaDecision:'PENDING',
   romajiValidated:false,bilingualReviewed:false,coreExampleReviewed:false,reviewerEvidence:'',eligibleForPromotion:false});
 }));

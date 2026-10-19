@@ -15,10 +15,15 @@ placement, lexical distinctness, or an approved vocabulary addition.
 | V170S005D000272 極める | きめる | きわめる / kiwameru | [漢字ペディア](https://www.kanjipedia.jp/kotoba/0001580300): the reading for reaching an extreme, applied to the mastery context. Other senses require separate review. |
 | V170S005D000333 左右 | そう | さゆう / sayuu | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E5%B7%A6%E5%8F%B3-508717): the contemporary reading for looking left and right. そう remains a documented older reading. |
 | V170S005D000366 酸味 | すみ | さんみ / sanmi | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E9%85%B8%E5%91%B3-514910): align romanization with さんみ already used in the example. すみ is also dictionary-attested and is not declared invalid. |
+| V170S005D000219 義兄 | あに | ぎけい / gikei | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E7%BE%A9%E5%85%84-473096): align romanization with the dictionary headword reading already used in the brother-in-law example. Source alternatives remain pending adjudication. |
+| V170S005D000220 義姉 | あね | ぎし / gishi | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E7%BE%A9%E5%A7%89-473470): align with the sister-in-law example reading. |
+| V170S005D000221 義弟 | おとうと | ぎてい / gitei | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E7%BE%A9%E5%BC%9F-474878): align with the younger brother-in-law example reading. |
+| V170S005D000222 義母 | はは | ぎぼ / gibo | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E7%BE%A9%E6%AF%8D-475582): align with the mother-in-law example reading; the dictionary includes other non-biological mother relationships. |
+| V170S005D000223 義妹 | いもうと | ぎまい / gimai | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E7%BE%A9%E5%A6%B9-475672): align with the younger sister-in-law example reading. |
 
 The amendments preserve `japanese`, `kana`, `sourceEntryId`, selection IDs, and
 the original Japanese examples. `correctedKana` records the provisional contextual
-reading separately. All eight romanizations now follow that reading; the 鬼 and 境
+reading separately. All thirteen romanizations now follow that reading; the 鬼 and 境
 example kana are also amended. Other bilingual meanings and translations are
 unchanged and remain pending review.
 
@@ -26,9 +31,28 @@ unchanged and remain pending review.
 romanization, and example context before applying an amendment. It refuses to
 apply to reviewed or validated content. No reviewer identity, validation flag,
 linguistic risk resolution, editorial acceptance, or promotion is generated.
-All 53 existing risk flags remain open, including these eight source-reading flags.
+All 54 tracked risk flags remain open, including these thirteen source-reading flags and the example-reading flag below.
 
-Verification: `tests/v170-provisional-reading-amendments.test.js` checks the eight
+Verification: `tests/v170-provisional-reading-amendments.test.js` checks the thirteen
 contextual readings, source preservation, dictionary locators, drift rejection,
 and pending status. Strict browser-generation CI compares the generated records
 with the live workbook; the all-500/all-20 practice regression remains required.
+
+
+## Additional example-kana repair
+
+V170S005D000136 retains source 花鳥/かちょう and Japanese example
+`この絵には花鳥が描かれています。`. Its kana is now
+`この えには かちょうが えがかれて います。`, replacing the missing-kana
+form `えがれて`. The [dictionary entry for 描く](https://kotobank.jp/word/%E6%8F%8F%E3%81%8F-444016)
+(accessed 2026-10-19) supports えがく as a godan verb. The existing Conjugation
+Engine supplies CF011 描かれる/えがかれる, followed by CF009
+描かれて/えがかれて for the derived ichidan passive. This does not create a
+new grammar or conjugation entity or declare the alternative reading かく invalid.
+
+`tests/v170-example-kana-repair.test.js` verifies that derivation, the authored
+and browser readings, source identity, pending flags, and localized notices.
+The newly tracked `EXAMPLE_READING_REQUIRES_REVIEW` flag persists after the
+provisional repair. Independent reviewers must validate the entire example;
+the amendment is not a risk-resolution decision. The tracked total rises from
+53 to 54 because this previously unflagged issue is now included.

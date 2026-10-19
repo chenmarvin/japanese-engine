@@ -11,6 +11,7 @@ const mappings={
 function topicsFor(r){return (mappings[r.canonicalHeadword]||[]).map(k=>help.getTopic(k)).filter(Boolean);}
 function filter(query){const q=String(query||'').trim().toLowerCase();return drafts.records.filter(r=>!q||[r.selectionId,r.canonicalHeadword,r.romaji,r.correctedKana,r.meanings.en,r.meanings['zh-TW'],r.coreExampleJapanese].some(x=>String(x||'').toLowerCase().includes(q)));}
 const riskLabels=Object.freeze({
+ EXAMPLE_READING_REQUIRES_REVIEW:Object.freeze({en:'example reading needs verification','zh-TW':'例句讀音尚待核對'}),
  SOURCE_READING_CONFLICT:Object.freeze({en:'source reading needs verification','zh-TW':'來源讀音存在衝突，尚待核對'}),
  NONSTANDARD_ORTHOGRAPHY:Object.freeze({en:'nonstandard spelling needs verification','zh-TW':'非標準表記尚待核對'}),
  HEADWORD_SURFACE_REQUIRES_INSPECTION:Object.freeze({en:'headword form in the example needs verification','zh-TW':'例句中的詞形尚待核對'})

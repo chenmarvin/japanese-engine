@@ -8,6 +8,11 @@ const expected = [
   [176, '破れる', 'われる', 'wareru', 'やぶれる', 'yabureru'],
   [198, '机', 'つき', 'tsuki', 'つくえ', 'tsukue'],
   [217, '鬼', 'き', 'ki', 'おに', 'oni'],
+  [219, '義兄', 'あに', 'ani', 'ぎけい', 'gikei'],
+  [220, '義姉', 'あね', 'ane', 'ぎし', 'gishi'],
+  [221, '義弟', 'おとうと', 'otouto', 'ぎてい', 'gitei'],
+  [222, '義母', 'はは', 'haha', 'ぎぼ', 'gibo'],
+  [223, '義妹', 'いもうと', 'imouto', 'ぎまい', 'gimai'],
   [238, '境', 'きょう', 'kyou', 'さかい', 'sakai'],
   [272, '極める', 'きめる', 'kimeru', 'きわめる', 'kiwameru'],
   [333, '左右', 'そう', 'sou', 'さゆう', 'sayuu'],
@@ -70,4 +75,4 @@ for (const number of [151, 333, 366]) {
 }
 assert.strictEqual(amendments.approvalImplied, false);
 assert.strictEqual(amendments.promotionPerformed, false);
-console.log('PASS: eight cited contextual reading amendments preserve source readings, pending gates and unresolved risks');
+console.log('PASS: thirteen cited contextual reading amendments preserve source readings, pending gates and unresolved risks');
