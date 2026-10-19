@@ -1,8 +1,8 @@
 'use strict';
 // Portable reviewer handoff: blank evidence fields never constitute approval.
 const queue=require('./v170-linguistic-risk-review-queue.js');
-function prepare(batchSize=25){
- const review=queue.prepare([],batchSize);
+function prepare(batchSize=25,resolutions=[],proposals=[]){
+ const review=queue.prepare(resolutions,batchSize,proposals);
  const batches=review.batches.map(batch=>Object.freeze({
   batchId:batch.batchId,
   records:Object.freeze(batch.records.map(row=>Object.freeze({
@@ -18,7 +18,8 @@ function prepare(batchSize=25){
    eligibleForPromotion:false
   })))
  }));
- return Object.freeze({totalFlagged:review.totalFlagged,batchCount:batches.length,
+ return Object.freeze({totalFlagged:review.totalFlagged,outstanding:review.outstanding,
+  resolved:review.resolved,unappliedCorrections:review.unappliedCorrections,batchCount:batches.length,
   batches:Object.freeze(batches),approvalImplied:false,promotionPerformed:false});
 }
 module.exports=Object.freeze({prepare});
