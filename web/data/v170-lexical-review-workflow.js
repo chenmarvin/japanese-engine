@@ -3,11 +3,13 @@
 // Deterministic review-workflow summary. It does not promote vocabulary.
 const queue = require('./v170-source005-review-queue.js');
 const gate = require('./v170-lexical-quality-gate.js');
+const canonical = require('./v170-canonical-collision-gate.js');
 const key = r => JSON.stringify([r.japanese.normalize('NFKC').trim(),r.kana.normalize('NFKC').trim()]);
 const queueById = new Map(queue.records.map(r => [r.selectionId,r]));
 
 function assess(proposals) {
   if(!Array.isArray(proposals)) throw new TypeError('Review proposals must be an array');
+  const duplicateCanonical = new Set(canonical.duplicateIndices(proposals));
   const idCounts = new Map();
   const surfaceCounts = new Map();
   const entryCounts = new Map();
@@ -27,6 +29,7 @@ function assess(proposals) {
     const id = proposal && proposal.selectionId;
     const source = queueById.get(id);
     const blockers = [...gate.evaluate(proposal).blockers];
+    if(duplicateCanonical.has(index)) blockers.push('DUPLICATE_CANONICAL_PROPOSAL');
     if(idCounts.get(id)>1) blockers.push('DUPLICATE_SELECTION_REVIEW');
     if(source) {
       if(surfaceCounts.get(key(source))>1) blockers.push('DUPLICATE_REVIEW_SURFACE');

@@ -2,6 +2,7 @@
 // Auditable staged-candidate decisions. No reviewer claims or promotion are inferred.
 const staging=require('./v170-source005-review-staging.js');
 const quality=require('./v170-lexical-quality-gate.js');
+const canonical=require('./v170-canonical-collision-gate.js');
 const valid=s=>typeof s==='string'&&s.trim().length>0;
 const iso=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&
  !Number.isNaN(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
@@ -9,12 +10,15 @@ const pos=new Set(['N','V1','V2','V3','A-i','A-na','ADV','CONJ','EXP']);
 function assess(proposals,limit=500,correction=null){
  if(!Array.isArray(proposals))throw new TypeError('proposals must be an array');
  const staged=staging.stage(limit),byId=new Map(staged.records.map(r=>[r.selectionId,r]));
+ const duplicateCanonical=new Set(canonical.duplicateIndices(proposals));
  const counts=new Map();
  for(const r of proposals)if(r&&valid(r.selectionId))counts.set(r.selectionId,(counts.get(r.selectionId)||0)+1);
  const results=proposals.map((r,index)=>{
    const source=r&&byId.get(r.selectionId),blockers=[];
    if(!source){blockers.push('UNKNOWN_STAGED_SELECTION');}
    else{
+     blockers.push(...canonical.inspect(r,'REVIEWED_DISTINCT').blockers);
+     if(duplicateCanonical.has(index))blockers.push('DUPLICATE_CANONICAL_PROPOSAL');
      if(counts.get(r.selectionId)>1)blockers.push('DUPLICATE_STAGED_DECISION');
      if(r.sourceEntryId!==source.sourceEntryId||r.japanese!==source.japanese||r.kana!==source.kana)
        blockers.push('SOURCE_IDENTITY_MISMATCH');

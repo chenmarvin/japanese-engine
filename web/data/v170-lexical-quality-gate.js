@@ -3,6 +3,7 @@
 // Pure lexical-quality gate for the v1.70 review queue.
 // A selected source record is never accepted merely by appearing here.
 const queue = require('./v170-source005-review-queue.js');
+const canonical = require('./v170-canonical-collision-gate.js');
 const allowedPos = new Set(['N','V1','V2','V3','A-i','A-na','ADV','CONJ','EXP']);
 const byId = new Map(queue.records.map(r => [r.selectionId,r]));
 const valid = s => typeof s === 'string' && s.trim().length > 0;
@@ -21,6 +22,7 @@ function evaluate(record,correction=null) {
     return Object.freeze({eligible:false,blockers:Object.freeze(['UNKNOWN_SELECTION'])});
   }
   const source = byId.get(record.selectionId);
+  blockers.push(...canonical.inspect(record).blockers);
   if(record.sourceEntryId !== source.sourceEntryId ||
      record.japanese !== source.japanese ||
      record.kana !== source.kana ||

@@ -1,6 +1,7 @@
 'use strict';
 // Read-only promotion readiness: editorial acceptance AND existing lexical gate.
 const gate=require('./v170-lexical-quality-gate.js');
+const canonical=require('./v170-canonical-collision-gate.js');
 const triage=require('./v170-linguistic-risk-triage.js');
 const riskResolution=require('./v170-linguistic-risk-resolution.js');
 const queue=require('./v170-source005-review-queue.js');
@@ -18,13 +19,15 @@ function assess(workbook,decisions=[],proposals=[],riskResolutions=[]){
  const resolvedRiskById=new Map(riskResolutions.map(r=>[r.selectionId,r]));
  const rowsById=new Map(workbook.batches.flatMap(b=>b.records||[]).map(r=>[r.selectionId,r]));
  const seen=new Set();
- const results=proposals.map(proposal=>{
+ const duplicateCanonical=new Set(canonical.duplicateIndices(proposals));
+ const results=proposals.map((proposal,index)=>{
   const id=proposal&&proposal.selectionId;
   if(!byId.has(id))throw new Error('Proposal outside review workbook');
   if(seen.has(id))throw new Error('Duplicate promotion proposal');
   seen.add(id);
   const editorial=byId.get(id);
   const blockers=[];
+  if(duplicateCanonical.has(index))blockers.push('DUPLICATE_CANONICAL_PROPOSAL');
   if(editorial.decision!=='ACCEPT')blockers.push('EDITORIAL_ACCEPTANCE_REQUIRED');
   if(riskById.has(id)){
    const resolution=resolvedRiskById.get(id);

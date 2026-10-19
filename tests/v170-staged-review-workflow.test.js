@@ -25,7 +25,7 @@ const forged={...first,controlledPos:'N',status:'Reviewed',confidence:'High',
  reviewNote:'review note',exampleReviewEvidence:'example evidence',
  coreExampleJapanese:first.japanese+'です。',coreExampleKana:first.kana+'です。',
  coreExampleTranslations:{en:'Example.', 'zh-TW':'例句。'},coreExampleReviewed:true,
- sameKanaDecision:'NOT_APPLICABLE',reviewSourceRef:'Source005:'+first.sourceEntryId};
+ sameKanaDecision:'REVIEWED_DISTINCT',reviewSourceRef:'Source005:'+first.sourceEntryId};
 const invalidDate=workflow.assess([forged],2);
 assert.ok(invalidDate.results[0].blockers.includes('REVIEW_PROVENANCE_REQUIRED'));
 const validDate=workflow.assess([{...forged,reviewDate:'2026-10-16'}],2);
