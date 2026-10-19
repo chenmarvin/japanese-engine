@@ -1,24 +1,25 @@
 'use strict';
 const assert=require('assert');
 const preview=require('../web/data/v170-draft-study-preview.js');
-const drafts=require('../web/data/v170-source005-lexical-drafts-001.js');
+const workbook=require('../web/data/v170-expansion-review-workbook.js');
+const sourceRows=workbook.prepare().batches.flatMap(b=>b.records);
 const help=require('../web/help-topics.js');
 const master=require('../web/data/master-vocabulary.js');
 const before=JSON.stringify(master);
 const rows=preview.list();
-assert.strictEqual(rows.length,50);
-assert.strictEqual(new Set(rows.map(r=>r.selectionId)).size,50);
+assert.strictEqual(rows.length,500);
+assert.strictEqual(new Set(rows.map(r=>r.selectionId)).size,500);
 assert(Object.isFrozen(rows));
 let linked=0;
 for(const row of rows){
- const source=drafts.records.find(r=>r.selectionId===row.selectionId);
+ const source=sourceRows.find(r=>r.selectionId===row.selectionId);
  assert(source);
  assert.strictEqual(row.sourceEntryId,source.sourceEntryId);
  assert.strictEqual(row.reviewStatus,'DRAFT_NOT_APPROVED');
  assert.strictEqual(row.eligibleForPromotion,false);
- assert.strictEqual(row.example.japanese,source.coreExampleJapanese);
- assert.strictEqual(row.example.kana,source.coreExampleKana);
- assert.strictEqual(row.example.translations.en,source.coreExampleTranslations.en);
+ assert.strictEqual(row.example.japanese,source.review.coreExampleJapanese);
+ assert.strictEqual(row.example.kana,source.review.coreExampleKana);
+ assert.strictEqual(row.example.translations.en,source.review.coreExampleTranslations.en);
  assert.strictEqual(row.example.translations['zh-TW'],source.coreExampleTranslations['zh-TW']);
  assert(Object.isFrozen(row));
  assert(Object.isFrozen(row.example));
@@ -33,4 +34,4 @@ for(const row of rows){
 assert.strictEqual(preview.get('INVALID'),null);
 assert(linked>=20,'Expected meaningful contextual Help links');
 assert.strictEqual(JSON.stringify(master),before,'Preview must not mutate approved Master Vocabulary');
-console.log('PASS: 50 unapproved bilingual study previews link to controlled Help without promotion');
+console.log('PASS: 500 unapproved bilingual study previews link to controlled Help without promotion');
