@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, feature/v1.70-integrated-learning]
   workflow_dispatch:
 
 permissions:
