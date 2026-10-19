@@ -73,3 +73,57 @@ assert.throws(()=>handoff.importReviewed(result,[{...editable,review:{...editabl
 assert.throws(()=>handoff.importReviewed(result,[{...editable,review:{...editable.review,disposition:'PENDING'}}]),/disposition required/);
 assert.throws(()=>handoff.prepare(0),/Batch size/);
 console.log('PASS: evidence-first reviewer handoff preserves all flagged source and bilingual fields without approvals');
+
+
+// Real-corpus file/CLI round trip. Reviewer declarations exist only in temporary
+// fixtures and are never saved as production editorial decisions.
+const fs=require('fs');
+const os=require('os');
+const path=require('path');
+const {spawnSync}=require('child_process');
+const {exportReview}=require('../scripts/v170-export-linguistic-review.js');
+const {assessReviewFiles}=require('../scripts/v170-assess-linguistic-review.js');
+const master=require('../web/data/master-vocabulary.js');
+const masterBefore=JSON.stringify(master.entries);
+const folder=fs.mkdtempSync(path.join(os.tmpdir(),'v170-review-roundtrip-'));
+try{
+ const dossier=path.join(folder,'dossier.json'),reviewed=path.join(folder,'reviewed.json');
+ const report=path.join(folder,'report.json');
+ exportReview(dossier);
+ fs.writeFileSync(reviewed,JSON.stringify([editable]));
+ const inputsBefore=[dossier,reviewed].map(file=>fs.readFileSync(file,'utf8'));
+ const summary=assessReviewFiles(dossier,reviewed,report);
+ assert.strictEqual(summary.importedCount,1);
+ const parsed=JSON.parse(fs.readFileSync(report,'utf8'));
+ assert.strictEqual(parsed.assessment.riskResolved,1);
+ assert.strictEqual(parsed.assessment.riskOutstanding,source.outstanding-1);
+ assert.strictEqual(parsed.remainingReview.outstanding,source.outstanding-1);
+ assert.strictEqual(parsed.assessment.approvedTotal,1500);
+ assert.strictEqual(parsed.assessment.reviewDecisionCounts.PENDING,500);
+ assert.strictEqual(parsed.assessment.promotionEligible,0);
+ assert.strictEqual(parsed.assessment.readyForRelease,false);
+ assert.strictEqual(parsed.approvalImplied,false);
+ assert.strictEqual(parsed.promotionPerformed,false);
+ assert.deepStrictEqual([dossier,reviewed].map(file=>fs.readFileSync(file,'utf8')),inputsBefore);
+ assert.throws(()=>assessReviewFiles(dossier,reviewed,report),/EEXIST/);
+ const cliReport=path.join(folder,'cli-report.json');
+ const cli=spawnSync(process.execPath,[path.join(__dirname,'../scripts/v170-assess-linguistic-review.js'),dossier,reviewed,cliReport],{encoding:'utf8'});
+ assert.strictEqual(cli.status,0,cli.stderr);
+ assert.strictEqual(JSON.parse(cli.stdout).riskOutstanding,source.outstanding-1);
+ assert.deepStrictEqual(JSON.parse(fs.readFileSync(cliReport,'utf8')),parsed);
+ const corrected={...editable,review:{...editable.review,disposition:'CORRECTED',
+  correctedHeadword:editable.sourceHeadword,correctedKana:editable.sourceKana,
+  correctedExample:editable.draftExample,correctedExampleKana:editable.draftExampleKana+' '}};
+ fs.writeFileSync(reviewed,JSON.stringify([corrected]));
+ const correctionReport=path.join(folder,'correction-report.json');
+ assessReviewFiles(dossier,reviewed,correctionReport);
+ const unapplied=JSON.parse(fs.readFileSync(correctionReport,'utf8'));
+ assert.strictEqual(unapplied.assessment.unappliedCorrections,1);
+ assert.strictEqual(unapplied.assessment.riskResolved,0);
+ assert.strictEqual(unapplied.assessment.riskOutstanding,source.outstanding);
+ assert.strictEqual(unapplied.assessment.promotionEligible,0);
+ assert.strictEqual(unapplied.promotionPerformed,false);
+ assert.deepStrictEqual(handoff.prepare(),result,'File assessment must not modify the live queue');
+ assert.strictEqual(JSON.stringify(master.entries),masterBefore);
+}finally{fs.rmSync(folder,{recursive:true,force:true});}
+console.log('PASS: reviewer export-to-assessment CLI round trip uses live risk/readiness gates without applying reviews or promoting vocabulary');

@@ -55,3 +55,18 @@ Imported resolutions retain sourceExample and sourceExampleKana for both disposi
 VERIFIED_AS_IS applies to the example that was reviewed. Reserve/staged gates and controlled promotion assessment report LINGUISTIC_REVIEW_CONTENT_MISMATCH if a proposal changes its Japanese or kana. Risk-queue closure also rejects such a proposal, or one with changed source identity/reference. An as-is review may still resolve the current live risk without a promotion proposal. The existing unappliedCorrections count includes submitted reviews whose proposal no longer matches.
 
 Legacy direct callers that omit both example snapshot fields remain compatible. This is an explicit compatibility limit: only snapshot-bearing resolutions, including every portable import, carry this additional binding. Meaning, translation and other proposal changes still require the independent editorial/lexical review gates; this check specifically binds example Japanese and kana and does not authenticate reviewer identities.
+
+## Assess reviewer files without applying them
+
+Export the current dossier, then give the reviewer its complete records. Save completed records as a JSON array in a separate file, preserving every source/content field and editing only `review`. Do not fabricate reviewer identities or evidence to satisfy the gates.
+
+```sh
+node scripts/v170-export-linguistic-review.js dossier.json
+npm run v170:assess-review -- dossier.json reviewed-records.json assessment.json
+```
+
+The equivalent direct command is `node scripts/v170-assess-linguistic-review.js HANDOFF.json REVIEWED_RECORDS.json REPORT.json [DECISIONS.json] [PROPOSALS.json]`. The optional files must be JSON arrays accepted by the existing editorial manifest and lexical proposal gates. To assess proposals without editorial decisions, supply a file containing `[]` in the decisions position. No input or output file is overwritten. Invalid JSON, evidence, schema, stale snapshots or review decisions prevent report creation. Exit codes: 0 for a completed assessment (even when readiness is blocked), 1 for validation/I/O failure, 2 for invalid argument count.
+
+The report uses V170-LINGUISTIC-REVIEW-ASSESSMENT-1 and includes assessed counts/blockers, imported resolutions with their source example snapshots, and the remaining review queue. The terminal prints only a report path/count summary. `remainingReview` is informational; the original exported dossier remains the input baseline for accumulated completed records. A correction without a matching proposal remains outstanding. Empty reviewed arrays produce a baseline report; they do not imply review completion.
+
+This command writes only the requested assessment file. It does not apply reviews to the workbook, change source data or Master Vocabulary, close production risks, or promote vocabulary. Reported reviewer outcomes are conditional on supplied evidence, not authenticated approvals. Preserve the original dossier and completed records alongside the report for review.

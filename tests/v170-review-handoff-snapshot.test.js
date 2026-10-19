@@ -154,3 +154,102 @@ for (const disposition of ['VERIFIED_AS_IS', 'CORRECTED']) {
     assert.throws(() => resolution.assess([{...reviewed, ...change}]), /example source snapshot mismatch/);
 }
 console.log('PASS: imported as-is and corrected evidence cannot be replayed after example text or kana changes');
+
+// Portable file assessment uses actual import/resolution logic with process-local
+// reviewer fixtures. The full-corpus companion test exercises real readiness.
+const os = require('os');
+liveRows = [clone(first), clone(second)];
+let forwarded;
+const assessmentQueue = {prepare: (resolutions = []) => {
+  const closed = new Set(resolution.assess(resolutions).resolvedIds);
+  const remaining = liveRows.filter(row => !closed.has(row.selectionId));
+  return {totalFlagged: liveRows.length, outstanding: remaining.length,
+    resolved: closed.size, unappliedCorrections: 0,
+    batches: remaining.length ? [{batchId: 'FIXTURE-ONLY', records: remaining}] : []};
+}};
+const fileHandoff = load('v170-linguistic-review-handoff.js', {
+  './v170-linguistic-risk-review-queue.js': assessmentQueue,
+  './v170-linguistic-risk-resolution.js': resolution,
+  './v170-release-readiness-audit.js': {audit: (decisions, resolutions, proposals) => {
+    forwarded = {decisions, resolutions, proposals};
+    return {reviewDecisionCounts: {PENDING: 500}, promotionBlockerCounts: {},
+      promotionEligible: 0, readyForRelease: false, approvedTotal: 1500};
+  }}
+});
+const cliModule = {exports: {}};
+const cliPath = path.join(__dirname, '../scripts/v170-assess-linguistic-review.js');
+vm.runInNewContext(fs.readFileSync(cliPath, 'utf8'), {module: cliModule,
+  require: name => name === '../web/data/v170-linguistic-review-handoff.js' ? fileHandoff : require(name)},
+  {filename: cliPath});
+const assessFiles = cliModule.exports.assessReviewFiles;
+function runAssessmentCli(args) {
+  const mainModule = {exports: {}}, output = [], errors = [];
+  const mainRequire = name => name === '../web/data/v170-linguistic-review-handoff.js' ? fileHandoff : require(name);
+  mainRequire.main = mainModule;
+  const cliProcess = {argv: ['node', cliPath, ...args], exitCode: 0};
+  vm.runInNewContext(fs.readFileSync(cliPath, 'utf8'), {module: mainModule,
+    require: mainRequire, process: cliProcess,
+    console: {log: value => output.push(value), error: value => errors.push(value)}}, {filename: cliPath});
+  return {status: cliProcess.exitCode, stdout: output.join('\n'), stderr: errors.join('\n')};
+}
+const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'v170-assessment-'));
+try {
+  const input = path.join(folder, 'handoff.json'), edits = path.join(folder, 'edits.json');
+  const output = path.join(folder, 'report.json');
+  const decisions = path.join(folder, 'decisions.json'), proposals = path.join(folder, 'proposals.json');
+  const write = (file, data) => fs.writeFileSync(file, JSON.stringify(data));
+  const baseline = {schema: 'V170-LINGUISTIC-REVIEW-HANDOFF-2', ...clone(exported)};
+  write(input, baseline); write(edits, [completed()]);
+  write(decisions, [{fixture: 'decision forwarding only'}]); write(proposals, [{fixture: 'proposal forwarding only'}]);
+  const bytes = [input, edits, decisions, proposals].map(file => fs.readFileSync(file, 'utf8'));
+  const summary = assessFiles(input, edits, output, decisions, proposals);
+  assert.strictEqual(summary.importedCount, 1);
+  const report = JSON.parse(fs.readFileSync(output, 'utf8'));
+  assert.strictEqual(report.schema, 'V170-LINGUISTIC-REVIEW-ASSESSMENT-1');
+  assert.strictEqual(report.mode, 'READ_ONLY_ASSESSMENT');
+  assert.strictEqual(report.assessment.riskResolved, 1);
+  assert.strictEqual(report.remainingReview.outstanding, 1);
+  assert.strictEqual(report.resolutions[0].sourceExampleKana, first.coreExampleKana);
+  assert.strictEqual(report.promotionPerformed, false);
+  assert.strictEqual(report.approvalImplied, false);
+  assert.strictEqual(forwarded.decisions[0].fixture, 'decision forwarding only');
+  assert.strictEqual(forwarded.proposals[0].fixture, 'proposal forwarding only');
+  assert.throws(() => assessFiles(input, edits, output), /EEXIST/);
+  assert.throws(() => assessFiles(input, edits, input), /EEXIST/);
+  assert.deepStrictEqual([input, edits, decisions, proposals].map(file => fs.readFileSync(file, 'utf8')), bytes);
+  const cliOutput = path.join(folder, 'cli-output.json');
+  const cliSuccess = runAssessmentCli([input, edits, cliOutput]);
+  assert.strictEqual(cliSuccess.status, 0);
+  assert.strictEqual(JSON.parse(cliSuccess.stdout).importedCount, 1);
+  assert.strictEqual(JSON.parse(fs.readFileSync(cliOutput, 'utf8')).promotionPerformed, false);
+  const invalidOutput = path.join(folder, 'invalid-report.json');
+  for (const bad of [[], [{...completed(), sourceKana: 'FORGED'}], [completed(), completed()],
+    [{...completed(), review: {...completed().review, evidence: ''}}], {}]) {
+    write(edits, bad);
+    if (Array.isArray(bad) && !bad.length) {
+      assert.strictEqual(assessFiles(input, edits, invalidOutput).importedCount, 0);
+      fs.unlinkSync(invalidOutput);
+    } else assert.throws(() => assessFiles(input, edits, invalidOutput));
+    assert(!fs.existsSync(invalidOutput));
+  }
+  fs.writeFileSync(edits, '{bad json');
+  assert.throws(() => assessFiles(input, edits, invalidOutput), /Reviewed records:/);
+  write(edits, [completed()]);
+  write(input, {...baseline, schema: 'OLD'});
+  assert.throws(() => assessFiles(input, edits, invalidOutput), /schema/);
+  write(input, baseline);
+  write(decisions, {});
+  assert.throws(() => assessFiles(input, edits, invalidOutput, decisions), /JSON array/);
+  assert.throws(() => assessFiles(input, edits, ''), /Output path/);
+  assert.throws(() => assessFiles(path.join(folder, 'missing'), edits, invalidOutput), /Handoff:/);
+  assert(!fs.existsSync(invalidOutput));
+  for (const args of [[], ['one', 'two'], ['1', '2', '3', '4', '5', '6']]) {
+    const result = runAssessmentCli(args);
+    assert.strictEqual(result.status, 2);
+    assert(result.stderr.includes('Usage:'));
+  }
+  const failed = runAssessmentCli(['missing', 'missing', invalidOutput]);
+  assert.strictEqual(failed.status, 1);
+  assert(failed.stderr.includes('Handoff:'));
+} finally {fs.rmSync(folder, {recursive: true, force: true});}
+console.log('PASS: read-only reviewer file assessment validates evidence and JSON, forwards inputs and protects existing files');
