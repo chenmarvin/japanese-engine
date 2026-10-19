@@ -38,6 +38,10 @@ function assess(proposals,limit=500,correction=null){
      if(!valid(r.reviewerId)||!iso(r.reviewDate)||!valid(r.reviewerEvidence)||!valid(r.reviewNote)||
         !valid(r.exampleReviewEvidence))blockers.push('REVIEW_PROVENANCE_REQUIRED');
      if(!corrected&&valid(r.correctedKana)&&r.correctedKana!==source.kana) blockers.push('UNDOCUMENTED_READING_CHANGE');
+  if(correction&&correction.selectionId===r.selectionId&&correction.disposition==='VERIFIED_AS_IS'&&
+     ((correction.sourceExample!==undefined&&r.coreExampleJapanese!==correction.sourceExample)||
+      (correction.sourceExampleKana!==undefined&&r.coreExampleKana!==correction.sourceExampleKana)))
+    blockers.push('LINGUISTIC_REVIEW_CONTENT_MISMATCH');
      if(corrected&&(r.correctedKana!==correction.correctedKana||r.coreExampleJapanese!==correction.correctedExample || (correction.correctedExampleKana!==undefined && r.coreExampleKana!==correction.correctedExampleKana))) blockers.push('LINGUISTIC_CORRECTION_NOT_APPLIED');
      if(!valid(r.coreExampleJapanese)||!r.coreExampleJapanese.includes(expectedHeadword)||
         !valid(r.coreExampleKana)||!r.coreExampleTranslations||

@@ -138,3 +138,19 @@ assert.strictEqual(resolution.assess([readingRisk]).resolved, 1);
 assert.throws(() => resolution.assess([{...readingRisk, correctedHeadword: '新表記',
   correctedExample: '新表記です。', correctedExampleKana: undefined}]), /example kana required/);
 console.log('PASS: example-only corrections require current snapshots, complete reading and independent evidence; no-op and stale corrections fail');
+// Assessment must recheck imported evidence after import, for both dispositions.
+const verifiedExample = {...readingRisk, disposition: 'VERIFIED_AS_IS'};
+assert.strictEqual(resolution.assess([verifiedExample]).resolved, 1);
+for (const disposition of ['VERIFIED_AS_IS', 'CORRECTED']) {
+  const reviewed = {...readingRisk, disposition};
+  for (const field of ['coreExampleJapanese', 'coreExampleKana']) {
+    const saved = liveRows[0][field];
+    liveRows[0][field] = 'Changed after review import';
+    assert.throws(() => resolution.assess([reviewed]), /example source snapshot mismatch/);
+    liveRows[0][field] = saved;
+  }
+  for (const change of [{sourceExample: undefined}, {sourceExampleKana: undefined},
+    {sourceExample: ''}, {sourceExampleKana: ''}])
+    assert.throws(() => resolution.assess([{...reviewed, ...change}]), /example source snapshot mismatch/);
+}
+console.log('PASS: imported as-is and corrected evidence cannot be replayed after example text or kana changes');

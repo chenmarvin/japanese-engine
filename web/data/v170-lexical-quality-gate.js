@@ -42,6 +42,10 @@ function evaluate(record,correction=null) {
   const expectedHeadword=corrected?correction.correctedHeadword:source.japanese;
   if(record.canonicalHeadword !== expectedHeadword) blockers.push('CANONICAL_HEADWORD_REVIEW_REQUIRED');
   if(!corrected && valid(record.correctedKana) && record.correctedKana!==source.kana) blockers.push('UNDOCUMENTED_READING_CHANGE');
+  if(correction&&correction.selectionId===record.selectionId&&correction.disposition==='VERIFIED_AS_IS'&&
+     ((correction.sourceExample!==undefined&&record.coreExampleJapanese!==correction.sourceExample)||
+      (correction.sourceExampleKana!==undefined&&record.coreExampleKana!==correction.sourceExampleKana)))
+    blockers.push('LINGUISTIC_REVIEW_CONTENT_MISMATCH');
   if(corrected && (record.correctedKana!==correction.correctedKana || record.coreExampleJapanese!==correction.correctedExample || (correction.correctedExampleKana!==undefined && record.coreExampleKana!==correction.correctedExampleKana))) blockers.push('LINGUISTIC_CORRECTION_NOT_APPLIED');
   if(record.orthographicDecision !== 'REVIEWED_CANONICAL') blockers.push('ORTHOGRAPHIC_REVIEW_REQUIRED');
   if(record.registerDecision !== 'REVIEWED_APPROPRIATE') blockers.push('REGISTER_REVIEW_REQUIRED');

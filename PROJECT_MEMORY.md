@@ -10,7 +10,7 @@
 
 > **Current v1.70 development handoff (2026-10-19):** Published baseline is v1.60.0 at `main` commit `4bcb5ca0c6d1ff5655ede4b46239f872600aeecb`. Active draft PR #79 uses `feature/v1.70-integrated-learning`. The main workbook and generated browser preview contain **500 provisional entries**, exposed as **20 selectable practice batches of 25**. The supplementary workbook contains 100 separate provisional entries. Master Vocabulary remains **1,500**, with **zero new approvals or promotions**. Independent linguistic adjudication remains pending; structural tests do not establish linguistic accuracy. See `docs/v1.70-provisional-learning-milestone.md` for the controlled milestone and verification commands.
 >
-> Practice retains answered-question feedback across search/language changes until Next, labels all batches with one-based ranges, and rejects answers after session completion. The browser interaction regression exercises all 500 entries and all 20 batches without persistent progress APIs. Latest verified pre-change full CI: `a06f1c676af11a8d2ac9df69648f6bd39bd5b1ce`, PR run 39194952204 and push run 39194949103. New implementation work requires CI on its own commit. No merge, tag, release, version change, or provisional promotion is authorized by this handoff.
+> Practice retains answered-question feedback across search/language changes until Next, labels all batches with one-based ranges, and rejects answers after session completion. The browser interaction regression exercises all 500 entries and all 20 batches without persistent progress APIs. Latest verified pre-change full CI: `aaa98d69566b0ed747dc096c1f0202980f0d4445`, PR run 39195438653 and push run 39195434580. New implementation work requires CI on its own commit. No merge, tag, release, version change, or provisional promotion is authorized by this handoff.
 >
 > Known linguistic risks now travel with the generated preview and appear on cards, questions, and feedback in EN/zh-TW. The current 54 flags cover 18 source-reading conflicts, 8 nonstandard spellings, 27 example/headword surface checks, and one newly tracked example-reading check. All 500 entries still await independent linguistic review; these notices neither resolve risks nor approve vocabulary. Strict generation CI checks every preview risk array against authoritative triage.
 >
@@ -23,6 +23,8 @@
 > Reviewer dossiers now export snapshot version 2, including amended readings/romanization, source POS evidence, and canonical collision IDs. Imports bind all source/content fields to both the export baseline and current live risk queue; stale version 1 exports require regeneration. See `docs/development/v170-review-handoff-snapshots.md`. Snapshot agreement is not reviewer authentication or linguistic approval.
 >
 > Example-only linguistic corrections now require the current example Japanese/kana snapshot and complete corrected example kana. Every downstream gate and queue closure checks application of that reading. All 54 production risks remain unresolved; process-local regression declarations supply no editorial approvals.
+>
+> Snapshot-bearing resolutions are rechecked against current examples on every assessment. Verified-as-is evidence cannot authorize a different proposed example Japanese/kana, and queue closure also checks proposal source identity. Legacy direct resolutions without snapshots remain compatible; portable imports always carry them.
 >
 > Git commits/tags and verified tests are stronger evidence than stale prose. Read recent `docs/development/implementation-log.md` as well.
 

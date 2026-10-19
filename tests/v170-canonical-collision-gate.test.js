@@ -151,10 +151,36 @@ assert.strictEqual(riskQueue.prepare([exampleCorrection], 25, [unappliedExample]
 assert.strictEqual(riskQueue.prepare([exampleCorrection], 25, [appliedExample]).resolved, 1);
 const examplePromotion = loadGate('v170-controlled-promotion-review.js', {
   './v170-source005-review-queue.js': queue, './v170-source005-review-staging.js': staging,
-  './v170-lexical-quality-gate.js': reserve, './v170-staged-review-workflow.js': staged,
+  './v170-lexical-quality-gate.js': {evaluate: () => ({eligible: true, blockers: []})}, './v170-staged-review-workflow.js': staged,
   './v170-linguistic-risk-triage.js': riskFixture,
   './v170-linguistic-risk-resolution.js': resolutionFixture
 });
 assert(examplePromotion.assess(sourceWorkbook, [], [unappliedExample], [exampleCorrection]).results[0].blockers.includes('LINGUISTIC_CORRECTION_NOT_APPLIED'));
 assert(!examplePromotion.assess(sourceWorkbook, [], [appliedExample], [exampleCorrection]).results[0].blockers.includes('LINGUISTIC_CORRECTION_NOT_APPLIED'));
 console.log('PASS: queue closure and controlled promotion require applied example kana');
+// A reviewed-as-is example is evidence for that text/reading, not a replacement.
+const asIs = {selectionId: source.selectionId, disposition: 'VERIFIED_AS_IS',
+  sourceExample: reserveProposal.coreExampleJapanese, sourceExampleKana: reserveProposal.coreExampleKana};
+assert.strictEqual(riskQueue.prepare([asIs]).resolved, 1, 'Live as-is review needs no correction proposal');
+assert.strictEqual(riskQueue.prepare([asIs], 25, [reserveProposal]).resolved, 1);
+for (const change of [{coreExampleJapanese: source.japanese + '別の例です。'},
+  {coreExampleKana: 'べつの れいです。'}]) {
+  for (const [gate, input] of [[reserve, reserveProposal], [staged, stagedProposal]]) {
+    const review = {...asIs, selectionId: input.selectionId};
+    const inspect = value => gate === reserve ? gate.evaluate(value, review) : gate.assess([value], 500, review).results[0];
+    assert(!inspect(input).blockers.includes('LINGUISTIC_REVIEW_CONTENT_MISMATCH'));
+    assert(inspect({...input, ...change}).blockers.includes('LINGUISTIC_REVIEW_CONTENT_MISMATCH'));
+  }
+  const changed = {...reserveProposal, ...change};
+  assert.strictEqual(riskQueue.prepare([asIs], 25, [changed]).resolved, 0);
+  assert.strictEqual(riskQueue.prepare([asIs], 25, [changed]).outstanding, 1);
+  assert(examplePromotion.assess(sourceWorkbook, [], [changed], [asIs]).results[0].blockers.includes('LINGUISTIC_REVIEW_CONTENT_MISMATCH'));
+}
+assert(!examplePromotion.assess(sourceWorkbook, [], [reserveProposal], [asIs]).results[0].blockers.includes('LINGUISTIC_REVIEW_CONTENT_MISMATCH'));
+assert.strictEqual(JSON.stringify(master.entries), before);
+console.log('PASS: verified-as-is examples stay bound through reserve, staged, queue and controlled promotion checks');
+
+for (const change of [{sourceEntryId: 'OTHER'}, {japanese: '別語'}, {kana: 'べつご'},
+  {reviewSourceRef: 'Source005:OTHER'}]) {
+  assert.strictEqual(riskQueue.prepare([asIs], 25, [{...reserveProposal, ...change}]).resolved, 0);
+}

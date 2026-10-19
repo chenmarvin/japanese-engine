@@ -26,8 +26,13 @@ function prepare(resolutions=[],batchSize=25,proposals=[]){
  const byResolution=new Map(resolutions.map(item=>[item.selectionId,item]));
  const closed=new Set([...validated].filter(id=>{
   const item=byResolution.get(id);
-  if(item.disposition!=='CORRECTED')return true;
   const proposal=proposed.get(id);
+  if(proposal&&(proposal.sourceEntryId!==byId.get(id).sourceEntryId||
+   proposal.japanese!==byId.get(id).japanese||proposal.kana!==byId.get(id).kana||
+   proposal.reviewSourceRef!==byId.get(id).sourceRef))return false;
+  if(item.disposition!=='CORRECTED')return !proposal||
+   ((item.sourceExample===undefined||proposal.coreExampleJapanese===item.sourceExample)&&
+    (item.sourceExampleKana===undefined||proposal.coreExampleKana===item.sourceExampleKana));
   return proposal && proposal.sourceEntryId===byId.get(id).sourceEntryId && proposal.japanese===byId.get(id).japanese && proposal.kana===byId.get(id).kana && proposal.reviewSourceRef===byId.get(id).sourceRef && proposal.canonicalHeadword===item.correctedHeadword &&
    (item.correctedExampleKana===undefined || proposal.coreExampleKana===item.correctedExampleKana) && proposal.coreExampleJapanese===item.correctedExample && proposal.correctedKana===item.correctedKana;
  }));

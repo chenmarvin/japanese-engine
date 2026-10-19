@@ -21,6 +21,14 @@ function assess(resolutions=[]){
   const risk=byId.get(item.selectionId);
   if(item.sourceHeadword!==risk.japanese || item.sourceKana!==risk.kana)
    throw new Error('Linguistic risk source snapshot mismatch');
+  // Portable imports retain the reviewed example. Bind it again at assessment
+  // time so a completed review cannot be replayed after a later draft edit.
+  if(item.sourceExample!==undefined||item.sourceExampleKana!==undefined){
+   if(typeof item.sourceExample!=='string'||!item.sourceExample.trim()||
+      typeof item.sourceExampleKana!=='string'||!item.sourceExampleKana.trim()||
+      item.sourceExample!==risk.coreExampleJapanese||item.sourceExampleKana!==risk.coreExampleKana)
+    throw new Error('Linguistic example source snapshot mismatch');
+  }
   const expected=risk.reasons;
   if(!Array.isArray(item.resolvedReasons)||item.resolvedReasons.length!==expected.length||
      new Set(item.resolvedReasons).size!==expected.length||
