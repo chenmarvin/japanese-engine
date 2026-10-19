@@ -20,7 +20,7 @@ for(const row of rows){
  assert.strictEqual(row.example.japanese,source.review.coreExampleJapanese);
  assert.strictEqual(row.example.kana,source.review.coreExampleKana);
  assert.strictEqual(row.example.translations.en,source.review.coreExampleTranslations.en);
- assert.strictEqual(row.example.translations['zh-TW'],source.coreExampleTranslations['zh-TW']);
+ assert.strictEqual(row.example.translations['zh-TW'],source.review.coreExampleTranslations['zh-TW']);
  assert(Object.isFrozen(row));
  assert(Object.isFrozen(row.example));
  assert(Object.isFrozen(row.helpTopics));
