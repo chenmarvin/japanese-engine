@@ -18,6 +18,11 @@ assert.strictEqual(reviewed.counts.PENDING,499);
 assert.deepStrictEqual([reviewed.reviewCoverage.accepted,reviewed.reviewCoverage.reviewed,reviewed.reviewCoverage.pending],[1,1,499]);
 assert.strictEqual(reviewed.records[0].eligibleForPromotion,false);
 assert.throws(()=>manifest(source,[{selectionId:id,sourceRef,decision:'ACCEPT'}]),/provenance/);
+for(const field of ['reviewerId','evidence']){
+ const valid={selectionId:id,sourceRef,decision:'ACCEPT',reviewerId:'linguist-01',reviewDate:'2026-10-18',evidence:'Fixture editorial review'};
+ assert.throws(()=>manifest(source,[{...valid,[field]:{untrusted:true}}]),/provenance/,'non-text '+field);
+ assert.throws(()=>manifest(source,[{...valid,[field]:42}]),/provenance/,'numeric '+field);
+}
 assert.throws(()=>manifest(source,[{selectionId:id,sourceRef,decision:'REJECT',reviewerId:'x',reviewDate:'2026-10-18',evidence:'x'},{selectionId:id,sourceRef,decision:'DEFER',reviewerId:'x',reviewDate:'2026-10-18',evidence:'x'}]),/duplicate/);
 assert.throws(()=>manifest(source,[{selectionId:'NOT_REGISTERED',decision:'ACCEPT'}]),/Unknown/);
 assert.throws(()=>manifest(source,[{selectionId:id,sourceRef,decision:'ACCEPT',reviewerId:'x',reviewDate:'2026-02-30',evidence:'x'}]),/provenance/);
