@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   regression:
@@ -26,3 +26,15 @@ jobs:
           node-version: '22'
       - name: Run complete test suite
         run: npm test
+      - name: Synchronize provisional browser corpus on development branch
+        if: github.ref == 'refs/heads/feature/v1.70-integrated-learning'
+        run: |
+          node scripts/v170-generate-browser-drafts.js
+          V170_REQUIRE_GENERATED_BROWSER=1 node tests/v170-generate-browser-drafts.test.js
+          node tests/v170-browser-study-ui.test.js
+          if git diff --quiet -- web/v170-browser-drafts.js; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/v170-browser-drafts.js
+          git commit -m "build(v1.70): publish 500 provisional browser study entries"
+          git push origin HEAD:feature/v1.70-integrated-learning
