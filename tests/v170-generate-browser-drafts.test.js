@@ -6,6 +6,8 @@ const path=require('path');
 const {generate}=require('../scripts/v170-generate-browser-drafts.js');
 const master=require('../web/data/master-vocabulary.js');
 const triage=require('../web/data/v170-linguistic-risk-triage.js');
+const workbook=require('../web/data/v170-expansion-review-workbook.js');
+const rows=new Map(workbook.prepare().batches.flatMap(b=>b.records).map(r=>[r.selectionId,r]));
 const risks=new Map(triage.prepare().records.map(r=>[r.selectionId,r.reasons]));
 const baseline=JSON.stringify(master);
 const source=generate();
@@ -20,6 +22,8 @@ assert.strictEqual(new Set(data.records.map(r=>r.selectionId)).size,500);
 assert.strictEqual(data.reviewStatus,'DRAFT_NOT_APPROVED');
 for(const row of data.records){
  assert.strictEqual(row.status,'Draft');
+ assert.strictEqual(row.correctedKana,rows.get(row.selectionId).review.correctedKana);
+ assert.strictEqual(row.romaji,rows.get(row.selectionId).review.romaji);
  assert(Array.isArray(row.linguisticRisks));
  assert(Object.isFrozen(row.linguisticRisks));
  assert.deepStrictEqual(Array.from(row.linguisticRisks),risks.get(row.selectionId)||[],'Browser risk flags must match authoritative triage '+row.selectionId);

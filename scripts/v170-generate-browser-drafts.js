@@ -22,7 +22,7 @@ function generate(){
    canonicalHeadword:v.canonicalHeadword||r.japanese,meanings:v.meanings,
    reviewNote:v.draftReviewNote,coreExampleJapanese:v.coreExampleJapanese,
    coreExampleKana:v.coreExampleKana,coreExampleTranslations:v.coreExampleTranslations,
-   status:'Draft',eligibleForPromotion:false,linguisticRisks:[...(risks.get(r.selectionId)||[])]};
+   status:'Draft',eligibleForPromotion:false,linguisticRisks:[...(risks.get(r.selectionId)||[])],correctedKana:v.correctedKana||''};
  });
  const payload=JSON.stringify(records);
  return '// Generated from v170-expansion-review-workbook.js; do not edit independently.\n'+
