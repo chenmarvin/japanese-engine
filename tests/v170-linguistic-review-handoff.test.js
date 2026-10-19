@@ -6,6 +6,9 @@ const result=handoff.prepare();
 const source=queue.prepare();
 assert.strictEqual(result.totalFlagged,source.totalFlagged);
 assert.strictEqual(result.batchCount,source.batchCount);
+assert.strictEqual(result.outstanding,source.outstanding);
+assert.strictEqual(result.resolved,0);
+assert.strictEqual(result.unappliedCorrections,0);
 const rows=result.batches.flatMap(b=>b.records);
 const original=source.batches.flatMap(b=>b.records);
 assert.strictEqual(rows.length,original.length);
@@ -30,5 +33,15 @@ for(let i=0;i<rows.length;i++){
 assert.strictEqual(result.approvalImplied,false);
 assert.strictEqual(result.promotionPerformed,false);
 assert.deepStrictEqual(result,handoff.prepare());
+const first=original[0];
+const verified={selectionId:first.selectionId,sourceHeadword:first.japanese,sourceKana:first.kana,
+ disposition:'VERIFIED_AS_IS',reviewerId:'fixture-reviewer',reviewDate:'2026-10-18',
+ sourceCitation:'Fixture source only',evidence:'Fixture review only',resolvedReasons:[...first.reasons]};
+const after=handoff.prepare(25,[verified]);
+assert.strictEqual(after.resolved,1);
+assert.strictEqual(after.outstanding,result.outstanding-1);
+assert(!after.batches.flatMap(b=>b.records).some(r=>r.selectionId===first.selectionId));
+assert.strictEqual(after.promotionPerformed,false);
+assert.throws(()=>handoff.prepare(25,[{...verified,sourceKana:'FORGED'}]),/snapshot mismatch/);
 assert.throws(()=>handoff.prepare(0),/Batch size/);
 console.log('PASS: evidence-first reviewer handoff preserves all flagged source and bilingual fields without approvals');
