@@ -35,3 +35,57 @@ assert.throws(()=>manifest(duplicateSource),/duplicate workbook selection/);
 assert(Object.isFrozen(reviewed.reviewCoverage));
 assert(Object.isFrozen(reviewed)&&Object.isFrozen(reviewed.records)&&Object.isFrozen(reviewed.counts));
 console.log('PASS: 500-row linguistic review manifest records evidence without synthetic approval or promotion');
+
+
+const handoff=require('../web/data/v170-editorial-review-dossier.js');
+const triage=require('../web/data/v170-linguistic-risk-triage.js');
+const dossier=handoff.prepare();
+const all=dossier.batches.flatMap(batch=>batch.records);
+assert.strictEqual(dossier.recordCount,500);
+assert.strictEqual(dossier.batchCount,20);
+assert(dossier.batches.every(batch=>batch.records.length===25));
+assert.deepStrictEqual(all.map(row=>row.selectionId),source.batches.flatMap(batch=>batch.records).map(row=>row.selectionId));
+const risks=new Map(triage.prepare().records.map(row=>[row.selectionId,row.reasons]));
+assert.strictEqual(all.filter(row=>row.linguisticRisks.length).length,54);
+for(const row of all){
+ assert.deepStrictEqual(row.linguisticRisks,risks.get(row.selectionId)||[]);
+ assert(row.source.review.meanings.en&&row.source.review.meanings['zh-TW']);
+ assert(row.source.review.coreExampleJapanese&&row.source.review.coreExampleKana);
+ assert(row.source.review.coreExampleTranslations.en&&row.source.review.coreExampleTranslations['zh-TW']);
+ assert.strictEqual(row.review.decision,'PENDING');
+ assert.strictEqual(row.eligibleForPromotion,false);
+}
+const fs=require('fs'),os=require('os'),path=require('path');
+const {spawnSync}=require('child_process');
+const files=require('../scripts/v170-editorial-review.js');
+const {exportReview}=require('../scripts/v170-export-linguistic-review.js');
+const {assessReviewFiles}=require('../scripts/v170-assess-linguistic-review.js');
+const master=require('../web/data/master-vocabulary.js');
+const before=JSON.stringify(master.entries);
+const folder=fs.mkdtempSync(path.join(os.tmpdir(),'v170-all-editorial-'));
+try{
+ const exported=path.join(folder,'editorial.json'),returned=path.join(folder,'returned.json'),decisions=path.join(folder,'decisions.json');
+ const summary=files.exportReview(exported);
+ assert.strictEqual(summary.records,500);assert.strictEqual(summary.batches,20);
+ const completed={...all[0],review:{decision:'ACCEPT',reviewerId:'fixture-only',
+  reviewDate:'2026-10-19',evidence:'Process-local fixture, not production approval'}};
+ fs.writeFileSync(returned,JSON.stringify([completed]));
+ const cli=spawnSync(process.execPath,[path.join(__dirname,'../scripts/v170-editorial-review.js'),'assess',exported,returned,decisions],{encoding:'utf8'});
+ assert.strictEqual(cli.status,0,cli.stderr);
+ assert.strictEqual(JSON.parse(cli.stdout).reviewCoverage.pending,499);
+ const parsed=JSON.parse(fs.readFileSync(decisions,'utf8'));
+ assert.strictEqual(parsed.length,1);assert.strictEqual(parsed[0].decision,'ACCEPT');
+ const riskDossier=path.join(folder,'risk.json'),riskReturned=path.join(folder,'risk-returned.json'),report=path.join(folder,'report.json');
+ exportReview(riskDossier);fs.writeFileSync(riskReturned,'[]');
+ assessReviewFiles(riskDossier,riskReturned,report,decisions);
+ const assessed=JSON.parse(fs.readFileSync(report,'utf8'));
+ assert.strictEqual(assessed.assessment.reviewDecisionCounts.ACCEPT,1);
+ assert.strictEqual(assessed.assessment.reviewDecisionCounts.PENDING,499);
+ assert.strictEqual(assessed.assessment.riskOutstanding,54);
+ assert.strictEqual(assessed.assessment.approvedTotal,1500);
+ assert.strictEqual(assessed.assessment.promotionEligible,0);
+ assert.strictEqual(assessed.promotionPerformed,false);
+ assert.deepStrictEqual(handoff.prepare(),dossier);
+ assert.strictEqual(JSON.stringify(master.entries),before);
+}finally{fs.rmSync(folder,{recursive:true,force:true});}
+console.log('PASS: 500-entry editorial dossier provides 20 complete batches; returned decisions feed read-only risk assessment without closing risks or promotion');
