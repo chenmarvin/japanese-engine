@@ -1,0 +1,34 @@
+'use strict';
+const assert=require('assert');
+const handoff=require('../web/data/v170-linguistic-review-handoff.js');
+const queue=require('../web/data/v170-linguistic-risk-review-queue.js');
+const result=handoff.prepare();
+const source=queue.prepare();
+assert.strictEqual(result.totalFlagged,source.totalFlagged);
+assert.strictEqual(result.batchCount,source.batchCount);
+const rows=result.batches.flatMap(b=>b.records);
+const original=source.batches.flatMap(b=>b.records);
+assert.strictEqual(rows.length,original.length);
+assert.strictEqual(new Set(rows.map(r=>r.selectionId)).size,rows.length);
+for(let i=0;i<rows.length;i++){
+ const r=rows[i],s=original[i];
+ assert.strictEqual(r.selectionId,s.selectionId);
+ assert.strictEqual(r.sourceHeadword,s.japanese);
+ assert.strictEqual(r.sourceKana,s.kana);
+ assert.strictEqual(r.draftExample,s.coreExampleJapanese);
+ assert.deepStrictEqual(r.draftMeanings,s.meanings);
+ assert.deepStrictEqual(r.draftExampleTranslations,s.coreExampleTranslations);
+ assert.deepStrictEqual(r.flaggedReasons,s.reasons);
+ assert.deepStrictEqual(r.reviewActions,s.reviewActions);
+ assert.strictEqual(r.review.disposition,'PENDING');
+ assert.strictEqual(r.review.sourceCitation,'');
+ assert.strictEqual(r.review.evidence,'');
+ assert.deepStrictEqual(r.review.resolvedReasons,[]);
+ assert.strictEqual(r.eligibleForPromotion,false);
+ assert(Object.isFrozen(r)&&Object.isFrozen(r.review)&&Object.isFrozen(r.review.resolvedReasons));
+}
+assert.strictEqual(result.approvalImplied,false);
+assert.strictEqual(result.promotionPerformed,false);
+assert.deepStrictEqual(result,handoff.prepare());
+assert.throws(()=>handoff.prepare(0),/Batch size/);
+console.log('PASS: evidence-first reviewer handoff preserves all flagged source and bilingual fields without approvals');
