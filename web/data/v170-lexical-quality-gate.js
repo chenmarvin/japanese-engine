@@ -45,6 +45,10 @@ function evaluate(record,correction=null) {
    review:record}))blockers.push('CORE_EXAMPLE_LEXEME_MISMATCH');
   if(record.canonicalHeadword !== expectedHeadword) blockers.push('CANONICAL_HEADWORD_REVIEW_REQUIRED');
   if(!corrected && valid(record.correctedKana) && record.correctedKana!==source.kana) blockers.push('UNDOCUMENTED_READING_CHANGE');
+  if(correction&&correction.selectionId===record.selectionId&&
+   ((correction.sourceMeanings!==undefined&&['en','zh-TW'].some(locale=>record.meanings?.[locale]!==correction.sourceMeanings?.[locale]))||
+    (correction.sourceExampleTranslations!==undefined&&['en','zh-TW'].some(locale=>record.coreExampleTranslations?.[locale]!==correction.sourceExampleTranslations?.[locale]))))
+   blockers.push('LINGUISTIC_REVIEW_CONTENT_MISMATCH');
   if(correction&&correction.selectionId===record.selectionId&&correction.disposition==='VERIFIED_AS_IS'&&
      ((correction.sourceExample!==undefined&&record.coreExampleJapanese!==correction.sourceExample)||
       (correction.sourceExampleKana!==undefined&&record.coreExampleKana!==correction.sourceExampleKana)))

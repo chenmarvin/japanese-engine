@@ -72,12 +72,14 @@ function importReviewed(handoff,reviewedRecords=[]){
    correctedHeadword:item.review.correctedHeadword,
    correctedKana:item.review.correctedKana,correctedExample:item.review.correctedExample,
    sourceExample:item.draftExample,sourceExampleKana:item.draftExampleKana,
+   ...(item.flaggedReasons.includes('MEANING_REQUIRES_REVIEW')?{sourceMeanings:item.draftMeanings,sourceExampleTranslations:item.draftExampleTranslations}:{}),
    ...(item.review.correctedExampleKana ? {correctedExampleKana:item.review.correctedExampleKana} : {})
   });
  }
  require('./v170-linguistic-risk-resolution.js').assess(resolutions);
  return Object.freeze({resolutions:Object.freeze(resolutions.map(r=>Object.freeze({...r,
-  resolvedReasons:Object.freeze([...r.resolvedReasons])}))),approvalImplied:false,promotionPerformed:false});
+  resolvedReasons:Object.freeze([...r.resolvedReasons]),
+  ...(r.sourceMeanings?{sourceMeanings:Object.freeze({...r.sourceMeanings}),sourceExampleTranslations:Object.freeze({...r.sourceExampleTranslations})}:{})}))),approvalImplied:false,promotionPerformed:false});
 }
 function assessReviewed(handoff,reviewedRecords=[],decisions=[],proposals=[]){
  const imported=importReviewed(handoff,reviewedRecords);

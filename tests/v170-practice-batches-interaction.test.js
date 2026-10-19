@@ -151,8 +151,9 @@ for (const batch of ui.reviewBatches(25)) {
   assert(view.quiz.innerHTML.includes('Review complete'));
 }
 assert.strictEqual(visited.size, 500);
-assert.strictEqual(data.records.filter(r => r.linguisticRisks.length).length, 61);
+assert.strictEqual(data.records.filter(r => r.linguisticRisks.length).length, 63);
 for (const [reason, en, zh] of [
+  ['MEANING_REQUIRES_REVIEW', 'meaning and translation need verification', '詞義與翻譯尚待核對'],
   ['EXAMPLE_READING_REQUIRES_REVIEW', 'example reading needs verification', '例句讀音尚待核對'],
   ['SOURCE_READING_CONFLICT', 'source reading needs verification', '來源讀音存在衝突'],
   ['NONSTANDARD_ORTHOGRAPHY', 'nonstandard spelling needs verification', '非標準表記'],

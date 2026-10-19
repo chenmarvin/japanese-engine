@@ -4,8 +4,9 @@ const workbook=require('./v170-expansion-review-workbook.js');
 const triage=require('./v170-linguistic-risk-triage.js');
 const resolution=require('./v170-linguistic-risk-resolution.js');
 const canonical=require('./v170-canonical-collision-gate.js');
-const priority=Object.freeze({EXAMPLE_READING_REQUIRES_REVIEW:0,SOURCE_READING_CONFLICT:0,NONSTANDARD_ORTHOGRAPHY:1,HEADWORD_SURFACE_REQUIRES_INSPECTION:2});
+const priority=Object.freeze({MEANING_REQUIRES_REVIEW:0,EXAMPLE_READING_REQUIRES_REVIEW:0,SOURCE_READING_CONFLICT:0,NONSTANDARD_ORTHOGRAPHY:1,HEADWORD_SURFACE_REQUIRES_INSPECTION:2});
 const actions=Object.freeze({
+ MEANING_REQUIRES_REVIEW:'Verify the selected lexical sense and both meanings/translations against cited dictionary evidence; preserve documented alternative senses and independently review any provisional repair.',
  EXAMPLE_READING_REQUIRES_REVIEW:'Verify the complete example kana against the Japanese sentence and controlled conjugation evidence; a provisional repair is not independent review.',
  SOURCE_READING_CONFLICT:'Verify the source reading against a cited authoritative Japanese dictionary and correct the draft if needed.',
  NONSTANDARD_ORTHOGRAPHY:'Confirm contemporary orthography and record whether the historical or variant spelling is retained.',
@@ -30,6 +31,8 @@ function prepare(resolutions=[],batchSize=25,proposals=[]){
   if(proposal&&(proposal.sourceEntryId!==byId.get(id).sourceEntryId||
    proposal.japanese!==byId.get(id).japanese||proposal.kana!==byId.get(id).kana||
    proposal.reviewSourceRef!==byId.get(id).sourceRef))return false;
+  if(proposal&&((item.sourceMeanings!==undefined&&['en','zh-TW'].some(locale=>proposal.meanings?.[locale]!==item.sourceMeanings?.[locale]))||
+   (item.sourceExampleTranslations!==undefined&&['en','zh-TW'].some(locale=>proposal.coreExampleTranslations?.[locale]!==item.sourceExampleTranslations?.[locale]))))return false;
   if(item.disposition!=='CORRECTED')return !proposal||
    ((item.sourceExample===undefined||proposal.coreExampleJapanese===item.sourceExample)&&
     (item.sourceExampleKana===undefined||proposal.coreExampleKana===item.sourceExampleKana));

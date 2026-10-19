@@ -36,7 +36,7 @@ unchanged and remain pending review.
 romanization, and example context before applying an amendment. It refuses to
 apply to reviewed or validated content. No reviewer identity, validation flag,
 linguistic risk resolution, editorial acceptance, or promotion is generated.
-All 61 tracked risk entries remain open, including these eighteen source-reading flags and the example-reading flag below.
+All 63 tracked risk entries remain open, including these eighteen source-reading flags and the example-reading flag below.
 
 Verification: `tests/v170-provisional-reading-amendments.test.js` checks the eighteen
 contextual readings, source preservation, dictionary locators, drift rejection,
@@ -69,7 +69,7 @@ The 我 draft previously glossed its source あれ as the demonstrative that, bu
 
 The standalone 弓 example now uses ゆみを instead of ゆを, with yumi romanization and contextual kana ゆみ. The original source ゆ remains unchanged and is dictionary-attested chiefly in compounds. The existing archery meanings and translations remain unchanged.
 
-Both previously unflagged entries now retain SOURCE_READING_CONFLICT flags despite these authored repairs. Current triage is 61 unresolved entries with 62 reasons: 23 source-reading, 8 orthographic, 30 surface and 1 example-reading reason; 詞 has overlapping reading/surface reasons. No production editorial decision or resolution was supplied. Old dossiers containing either changed entry must be regenerated and reviewed against current content.
+Both previously unflagged entries now retain SOURCE_READING_CONFLICT flags despite these authored repairs. Current triage is 63 unresolved entries with 64 reasons: 23 source-reading, 8 orthographic, 30 surface, 1 example-reading and 2 meaning reasons; 詞 has overlapping reading/surface reasons. No production editorial decision or resolution was supplied. Old dossiers containing either changed entry must be regenerated and reviewed against current content.
 
 
 ## 客, 結う and 門 contextual alignment (2026-10-19)

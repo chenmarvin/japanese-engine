@@ -184,3 +184,22 @@ for (const change of [{sourceEntryId: 'OTHER'}, {japanese: '別語'}, {kana: '�
   {reviewSourceRef: 'Source005:OTHER'}]) {
   assert.strictEqual(riskQueue.prepare([asIs], 25, [{...reserveProposal, ...change}]).resolved, 0);
 }
+
+const bilingualReview={...asIs,sourceMeanings:reserveProposal.meanings,
+ sourceExampleTranslations:reserveProposal.coreExampleTranslations};
+for(const disposition of ['VERIFIED_AS_IS','CORRECTED']){
+ const reviewed={...bilingualReview,disposition,correctedHeadword:source.japanese,
+  correctedKana:source.kana,correctedExample:reserveProposal.coreExampleJapanese};
+ for(const field of ['meanings','coreExampleTranslations'])for(const locale of ['en','zh-TW']){
+  for(const [gate,input] of [[reserve,reserveProposal],[staged,stagedProposal]]){
+   const correction={...reviewed,selectionId:input.selectionId};
+   const record={...input,correctedKana:source.kana,[field]:{...input[field],[locale]:'Unreviewed change'}};
+   const result=gate===reserve?gate.evaluate(record,correction):gate.assess([record],500,correction).results[0];
+   assert(result.blockers.includes('LINGUISTIC_REVIEW_CONTENT_MISMATCH'));
+  }
+  const changed={...reserveProposal,correctedKana:source.kana,[field]:{...reserveProposal[field],[locale]:'Unreviewed change'}};
+  assert.strictEqual(riskQueue.prepare([reviewed],25,[changed]).resolved,0);
+  assert(examplePromotion.assess(sourceWorkbook,[],[changed],[reviewed]).results[0].blockers.includes('LINGUISTIC_REVIEW_CONTENT_MISMATCH'));
+ }
+}
+console.log('PASS: reviewed bilingual meaning/translation snapshots remain bound through both dispositions and all readiness paths');

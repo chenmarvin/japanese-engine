@@ -22,6 +22,6 @@ Reserve and staged quality gates reject these unsupported examples with CORE_EXA
 
 All 500 allocated examples remain in the audit: 497 have existing dictionary/generated/orthographic surface evidence, and three are explicit known review gaps. This count describes structural surface evidence, not 497 linguistically approved entries. The denominator remains 500; failed examples are never dropped to improve the coverage percentage.
 
-Current triage has 61 flagged entries and 62 reason assignments: 23 source-reading, 8 orthographic, 30 surface and 1 example-reading reasons. 詞 has both a source-reading and surface flag. 虚 and 公 are newly included; none of the 59 previous risk entries is closed. All 500 editorial decisions remain pending, and Master Vocabulary remains 1,500.
+Current triage has 63 flagged entries and 64 reason assignments: 23 source-reading, 8 orthographic, 30 surface, 1 example-reading and 2 meaning reasons. 詞 has both a source-reading and surface flag. 虚 and 公 are newly included; none of the 59 previous risk entries is closed. All 500 editorial decisions remain pending, and Master Vocabulary remains 1,500.
 
 The portable compound regression covers all three cases, repeated/standalone occurrences, different IDs/readings, valid counterexamples, both lexical gates, controlled readiness, editorial triage and preview metadata. The full-corpus surface regression explicitly enumerates the three gaps while auditing all 500 entries. Tests use process-local declarations only; no production evidence or approvals are applied.

@@ -34,6 +34,12 @@ function assess(resolutions=[]){
      new Set(item.resolvedReasons).size!==expected.length||
      expected.some(reason=>!item.resolvedReasons.includes(reason)))
    throw new Error('All flagged linguistic risk reasons must be resolved');
+  if(expected.includes('MEANING_REQUIRES_REVIEW')){
+   const same=(actual,source)=>actual&&source&&['en','zh-TW'].every(locale=>
+    typeof actual[locale]==='string'&&actual[locale].trim()&&actual[locale]===source[locale]);
+   if(!same(item.sourceMeanings,risk.meanings)||!same(item.sourceExampleTranslations,risk.coreExampleTranslations))
+    throw new Error('Linguistic meaning source snapshot mismatch');
+  }
   if(item.disposition==='CORRECTED'){
    if(typeof item.correctedHeadword!=='string'||!item.correctedHeadword.trim()||
       typeof item.correctedKana!=='string'||!item.correctedKana.trim()||

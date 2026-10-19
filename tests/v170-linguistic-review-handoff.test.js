@@ -127,3 +127,17 @@ try{
  assert.strictEqual(JSON.stringify(master.entries),masterBefore);
 }finally{fs.rmSync(folder,{recursive:true,force:true});}
 console.log('PASS: reviewer export-to-assessment CLI round trip uses live risk/readiness gates without applying reviews or promoting vocabulary');
+for(const selectionId of ['V170S005D000245','V170S005D000402']){
+ const row=rows.find(item=>item.selectionId===selectionId);
+ assert(row.flaggedReasons.includes('MEANING_REQUIRES_REVIEW'));
+ const returned={...row,review:{...row.review,disposition:'VERIFIED_AS_IS',reviewerId:'fixture-only',
+  reviewDate:'2026-10-19',sourceCitation:'Fixture only',evidence:'Fixture only',resolvedReasons:[...row.flaggedReasons]}};
+ const imported=handoff.importReviewed(result,[returned]).resolutions[0];
+ assert.deepStrictEqual(imported.sourceMeanings,row.draftMeanings);
+ assert.deepStrictEqual(imported.sourceExampleTranslations,row.draftExampleTranslations);
+ assert(Object.isFrozen(imported.sourceMeanings)&&Object.isFrozen(imported.sourceExampleTranslations));
+ assert.strictEqual(require('../web/data/v170-linguistic-risk-resolution.js').assess([imported]).resolved,1);
+ assert.throws(()=>require('../web/data/v170-linguistic-risk-resolution.js').assess([{...imported,
+  sourceMeanings:{...imported.sourceMeanings,en:'Unreviewed change'}}]),/meaning source snapshot mismatch/);
+}
+console.log('PASS: real meaning-review imports retain immutable current bilingual snapshots and reject altered evidence');

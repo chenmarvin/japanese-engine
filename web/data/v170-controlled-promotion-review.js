@@ -32,6 +32,10 @@ function assess(workbook,decisions=[],proposals=[],riskResolutions=[]){
   if(riskById.has(id)){
    const resolution=resolvedRiskById.get(id);
    if(!resolution)blockers.push('LINGUISTIC_RISK_REQUIRES_RESOLUTION');
+   else if(
+    ((resolution.sourceMeanings!==undefined&&['en','zh-TW'].some(locale=>proposal.meanings?.[locale]!==resolution.sourceMeanings?.[locale]))||
+     (resolution.sourceExampleTranslations!==undefined&&['en','zh-TW'].some(locale=>proposal.coreExampleTranslations?.[locale]!==resolution.sourceExampleTranslations?.[locale]))))
+    blockers.push('LINGUISTIC_REVIEW_CONTENT_MISMATCH');
    else if(resolution.disposition==='VERIFIED_AS_IS'&&
     ((resolution.sourceExample!==undefined&&proposal.coreExampleJapanese!==resolution.sourceExample)||
      (resolution.sourceExampleKana!==undefined&&proposal.coreExampleKana!==resolution.sourceExampleKana)))
