@@ -3,6 +3,7 @@
 const workbook=require('./v170-expansion-review-workbook.js');
 const triage=require('./v170-linguistic-risk-triage.js');
 const resolution=require('./v170-linguistic-risk-resolution.js');
+const canonical=require('./v170-canonical-collision-gate.js');
 const priority=Object.freeze({EXAMPLE_READING_REQUIRES_REVIEW:0,SOURCE_READING_CONFLICT:0,NONSTANDARD_ORTHOGRAPHY:1,HEADWORD_SURFACE_REQUIRES_INSPECTION:2});
 const actions=Object.freeze({
  EXAMPLE_READING_REQUIRES_REVIEW:'Verify the complete example kana against the Japanese sentence and controlled conjugation evidence; a provisional repair is not independent review.',
@@ -33,9 +34,17 @@ function prepare(resolutions=[],batchSize=25,proposals=[]){
  const records=triage.prepare().records.filter(r=>!closed.has(r.selectionId)).map(r=>{
   const source=byId.get(r.selectionId);
   if(!source)throw new Error('Risk not in controlled workbook');
+  const draftHeadword=source.review.canonicalHeadword||source.japanese;
+  const draftKana=source.review.correctedKana||source.kana;
+  const collision=canonical.inspect({canonicalHeadword:draftHeadword,kana:draftKana});
   const reasons=Object.freeze([...r.reasons].sort((a,b)=>(priority[a]??99)-(priority[b]??99)));
   return Object.freeze({selectionId:r.selectionId,sourceRef:source.sourceRef,
-   japanese:r.japanese,kana:r.kana,coreExampleJapanese:source.review.coreExampleJapanese,
+   japanese:r.japanese,kana:r.kana,
+   draftHeadword,draftKana,draftRomaji:source.review.romaji||'',
+   sourcePosEvidence:Object.freeze([...(source.sourcePosEvidence||[])]),
+   sourceSameKanaMasterIds:Object.freeze([...(source.sameKanaMasterIds||[])]),
+   canonicalMasterIds:collision.exactMasterIds,canonicalSameKanaMasterIds:collision.sameKanaMasterIds,
+   coreExampleJapanese:source.review.coreExampleJapanese,
    coreExampleKana:source.review.coreExampleKana,
    draftReviewNote:source.review.draftReviewNote,
    meanings:source.review.meanings,

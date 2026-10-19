@@ -2,6 +2,7 @@
 const assert=require('assert');
 const queue=require('../web/data/v170-linguistic-risk-review-queue.js');
 const triage=require('../web/data/v170-linguistic-risk-triage.js');
+const canonical=require('../web/data/v170-canonical-collision-gate.js');
 const result=queue.prepare();
 assert.strictEqual(result.totalFlagged,triage.prepare().flaggedCount);
 assert.strictEqual(result.outstanding,result.totalFlagged);
@@ -18,6 +19,15 @@ for(const item of rows){
  const original=workbookRows.get(item.selectionId);
  assert(original,'risk must belong to review workbook');
  assert.strictEqual(item.draftReviewNote,original.review.draftReviewNote);
+ assert.strictEqual(item.draftHeadword,original.review.canonicalHeadword||original.japanese);
+ assert.strictEqual(item.draftKana,original.review.correctedKana||original.kana);
+ assert.strictEqual(item.draftRomaji,original.review.romaji);
+ assert.deepStrictEqual(item.sourcePosEvidence,original.sourcePosEvidence);
+ assert.deepStrictEqual(item.sourceSameKanaMasterIds,original.sameKanaMasterIds);
+ const collision=canonical.inspect({canonicalHeadword:item.draftHeadword,kana:item.draftKana});
+ assert.deepStrictEqual(item.canonicalMasterIds,collision.exactMasterIds);
+ assert.deepStrictEqual(item.canonicalSameKanaMasterIds,collision.sameKanaMasterIds);
+ for(const field of ['sourcePosEvidence','sourceSameKanaMasterIds','canonicalMasterIds','canonicalSameKanaMasterIds'])assert(Object.isFrozen(item[field]));
  assert.deepStrictEqual(item.meanings,original.review.meanings);
  assert.deepStrictEqual(item.coreExampleTranslations,original.review.coreExampleTranslations);
  assert(Object.isFrozen(item.meanings)&&Object.isFrozen(item.coreExampleTranslations));

@@ -70,6 +70,7 @@ assert(triage.prepare().records[0].reasons.includes('EXAMPLE_READING_REQUIRES_RE
 const queue = load('v170-linguistic-risk-review-queue.js', {
   './v170-expansion-review-workbook.js': workbook,
   './v170-linguistic-risk-triage.js': triage,
+  './v170-canonical-collision-gate.js': require('../web/data/v170-canonical-collision-gate.js'),
   './v170-linguistic-risk-resolution.js': {assess: () => ({resolvedIds: []})}
 });
 const pending = queue.prepare();

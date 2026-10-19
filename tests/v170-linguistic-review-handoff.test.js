@@ -4,6 +4,7 @@ const handoff=require('../web/data/v170-linguistic-review-handoff.js');
 const queue=require('../web/data/v170-linguistic-risk-review-queue.js');
 const result=handoff.prepare();
 const source=queue.prepare();
+assert.strictEqual(result.snapshotVersion,2);
 assert.strictEqual(result.totalFlagged,source.totalFlagged);
 assert.strictEqual(result.batchCount,source.batchCount);
 assert.strictEqual(result.outstanding,source.outstanding);
@@ -18,6 +19,10 @@ for(let i=0;i<rows.length;i++){
  assert.strictEqual(r.selectionId,s.selectionId);
  assert.strictEqual(r.sourceHeadword,s.japanese);
  assert.strictEqual(r.sourceKana,s.kana);
+ for(const field of ['draftHeadword','draftKana','draftRomaji'])assert.strictEqual(r[field],s[field]);
+ for(const field of ['sourcePosEvidence','sourceSameKanaMasterIds','canonicalMasterIds','canonicalSameKanaMasterIds']){
+  assert.deepStrictEqual(r[field],s[field]);assert(Object.isFrozen(r[field]));
+ }
  assert.strictEqual(r.draftExample,s.coreExampleJapanese);
  assert.deepStrictEqual(r.draftMeanings,s.meanings);
  assert.deepStrictEqual(r.draftExampleTranslations,s.coreExampleTranslations);
