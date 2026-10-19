@@ -29,6 +29,21 @@ function importReviewed(handoff,reviewedRecords=[]){
  return Object.freeze({resolutions:Object.freeze(resolutions.map(r=>Object.freeze({...r,
   resolvedReasons:Object.freeze([...r.resolvedReasons])}))),approvalImplied:false,promotionPerformed:false});
 }
+function assessReviewed(handoff,reviewedRecords=[],decisions=[],proposals=[]){
+ const imported=importReviewed(handoff,reviewedRecords);
+ const readiness=require('./v170-release-readiness-audit.js').audit(
+  decisions,imported.resolutions,proposals);
+ const next=prepare(25,imported.resolutions,proposals);
+ return Object.freeze({importedCount:imported.resolutions.length,
+  riskOutstanding:next.outstanding,riskResolved:next.resolved,
+  unappliedCorrections:next.unappliedCorrections,
+  reviewDecisionCounts:readiness.reviewDecisionCounts,
+  promotionBlockerCounts:readiness.promotionBlockerCounts,
+  promotionEligible:readiness.promotionEligible,
+  readyForRelease:readiness.readyForRelease,
+  approvedTotal:readiness.approvedTotal,
+  approvalImplied:false,promotionPerformed:false});
+}
 function prepare(batchSize=25,resolutions=[],proposals=[]){
  const review=queue.prepare(resolutions,batchSize,proposals);
  const batches=review.batches.map(batch=>Object.freeze({
@@ -50,4 +65,4 @@ function prepare(batchSize=25,resolutions=[],proposals=[]){
   resolved:review.resolved,unappliedCorrections:review.unappliedCorrections,batchCount:batches.length,
   batches:Object.freeze(batches),approvalImplied:false,promotionPerformed:false});
 }
-module.exports=Object.freeze({prepare,importReviewed});
+module.exports=Object.freeze({prepare,importReviewed,assessReviewed});
