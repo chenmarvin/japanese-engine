@@ -121,3 +121,40 @@ assert(stagedDuplicate.results.every(r => r.blockers.includes('DUPLICATE_CANONIC
 assert.strictEqual(JSON.stringify(master.entries), before);
 assert.strictEqual(master.entries.length, 1500);
 console.log('PASS: canonical corrections cannot bypass Master collisions, same-kana review, or mixed-batch uniqueness; Master unchanged');
+
+// Applying Japanese text alone cannot satisfy a reviewed example-kana repair.
+for (const [gate, input] of [[reserve, reserveProposal], [staged, stagedProposal]]) {
+  const correction = {selectionId: input.selectionId, disposition: 'CORRECTED',
+    correctedHeadword: input.canonicalHeadword, correctedKana: input.kana,
+    correctedExample: input.coreExampleJapanese, correctedExampleKana: 'かんがえる じかんです。'};
+  const unapplied = {...input, correctedKana: input.kana};
+  const assess = record => gate === reserve ? gate.evaluate(record, correction) : gate.assess([record], 500, correction).results[0];
+  assert(assess(unapplied).blockers.includes('LINGUISTIC_CORRECTION_NOT_APPLIED'));
+  assert(!assess({...unapplied, coreExampleKana: correction.correctedExampleKana}).blockers.includes('LINGUISTIC_CORRECTION_NOT_APPLIED'));
+}
+console.log('PASS: reserve and staged review require applied corrected example kana');
+const exampleCorrection = {selectionId: source.selectionId, disposition: 'CORRECTED',
+  correctedHeadword: source.japanese, correctedKana: source.kana,
+  correctedExample: reserveProposal.coreExampleJapanese, correctedExampleKana: 'かんがえる じかんです。'};
+const riskFixture = {prepare: () => ({records: [{...source, reasons: ['EXAMPLE_READING_REQUIRES_REVIEW']}]})};
+const resolutionFixture = {assess: () => ({resolvedIds: [source.selectionId]})};
+const sourceWorkbook = {batches: [{records: [{...source,
+  sourceRef: reserveProposal.reviewSourceRef, review: reserveProposal}]}]};
+const riskQueue = loadGate('v170-linguistic-risk-review-queue.js', {
+  './v170-expansion-review-workbook.js': {prepare: () => sourceWorkbook},
+  './v170-linguistic-risk-triage.js': riskFixture,
+  './v170-linguistic-risk-resolution.js': resolutionFixture
+});
+const unappliedExample = {...reserveProposal, correctedKana: source.kana};
+const appliedExample = {...unappliedExample, coreExampleKana: exampleCorrection.correctedExampleKana};
+assert.strictEqual(riskQueue.prepare([exampleCorrection], 25, [unappliedExample]).unappliedCorrections, 1);
+assert.strictEqual(riskQueue.prepare([exampleCorrection], 25, [appliedExample]).resolved, 1);
+const examplePromotion = loadGate('v170-controlled-promotion-review.js', {
+  './v170-source005-review-queue.js': queue, './v170-source005-review-staging.js': staging,
+  './v170-lexical-quality-gate.js': reserve, './v170-staged-review-workflow.js': staged,
+  './v170-linguistic-risk-triage.js': riskFixture,
+  './v170-linguistic-risk-resolution.js': resolutionFixture
+});
+assert(examplePromotion.assess(sourceWorkbook, [], [unappliedExample], [exampleCorrection]).results[0].blockers.includes('LINGUISTIC_CORRECTION_NOT_APPLIED'));
+assert(!examplePromotion.assess(sourceWorkbook, [], [appliedExample], [exampleCorrection]).results[0].blockers.includes('LINGUISTIC_CORRECTION_NOT_APPLIED'));
+console.log('PASS: queue closure and controlled promotion require applied example kana');

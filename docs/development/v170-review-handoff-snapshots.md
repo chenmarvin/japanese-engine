@@ -41,3 +41,9 @@ decisions are supplied by the regression fixtures.
 both locales, changed and stale content, forged baselines, collision changes,
 partial reviews, old versions, duplicates, and input immutability. Existing handoff,
 export, risk-queue and full-suite tests exercise the live workbook integration.
+
+## Example-only corrections
+
+Snapshot v2 now includes a blank editable `review.correctedExampleKana`. A CORRECTED review may retain the original headword and vocabulary kana while correcting example Japanese or kana. Such reviews, and every correction covering EXAMPLE_READING_REQUIRES_REVIEW, require a nonempty complete corrected example kana and an exact current Japanese/kana example snapshot. Imports derive `sourceExample` and `sourceExampleKana` from the already bound dossier. Direct resolution callers must supply those fields themselves. A no-op correction is rejected. Existing lexical-only corrections remain compatible when correctedExampleKana is omitted; supplying it activates the same snapshot checks.
+
+Reserve/staged gates, controlled promotion assessment and risk-queue closure require any supplied corrected example kana to match the proposal. A documented correction cannot close the queue while its kana remains unapplied. Reviewer identity, date, citation, evidence and complete reason coverage remain mandatory. These checks do not authenticate a reviewer, establish linguistic accuracy, or promote vocabulary.

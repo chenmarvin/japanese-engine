@@ -33,8 +33,17 @@ function assess(resolutions=[]){
     throw new Error('Corrected headword, kana and example evidence required');
    if(!item.correctedExample.includes(item.correctedHeadword))
     throw new Error('Corrected example must contain corrected headword');
-   if(item.correctedHeadword===risk.japanese && item.correctedKana===risk.kana)
-    throw new Error('Correction must change the source headword or reading');
+   const exampleOnly=item.correctedHeadword===risk.japanese && item.correctedKana===risk.kana;
+   const needsExampleEvidence=exampleOnly||expected.includes('EXAMPLE_READING_REQUIRES_REVIEW')||item.correctedExampleKana!==undefined;
+   if(needsExampleEvidence){
+    if(typeof item.correctedExampleKana!=='string'||!item.correctedExampleKana.trim())
+     throw new Error('Correction must change reviewed content; corrected example kana required');
+    if(typeof risk.coreExampleJapanese!=='string'||typeof risk.coreExampleKana!=='string'||
+       item.sourceExample!==risk.coreExampleJapanese||item.sourceExampleKana!==risk.coreExampleKana)
+     throw new Error('Linguistic example source snapshot mismatch');
+    if(exampleOnly&&item.correctedExample===risk.coreExampleJapanese&&item.correctedExampleKana===risk.coreExampleKana)
+     throw new Error('Correction must change the source headword, reading or example');
+   }
   }
   resolved.add(item.selectionId);
  }
@@ -42,3 +51,4 @@ function assess(resolutions=[]){
   resolvedIds:Object.freeze([...resolved]),promotionPerformed:false,approvalImplied:false});
 }
 module.exports=Object.freeze({assess,allowed});
+

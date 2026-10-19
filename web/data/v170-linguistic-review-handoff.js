@@ -15,7 +15,7 @@ function reviewerRow(row){
   flaggedReasons:row.reasons,reviewActions:row.reviewActions,
   review:Object.freeze({disposition:'PENDING',reviewerId:'',reviewDate:'',
    sourceCitation:'',evidence:'',resolvedReasons:Object.freeze([]),
-   correctedHeadword:'',correctedKana:'',correctedExample:''}),
+   correctedHeadword:'',correctedKana:'',correctedExample:'',correctedExampleKana:''}),
   eligibleForPromotion:false
  });
 }
@@ -70,7 +70,9 @@ function importReviewed(handoff,reviewedRecords=[]){
    reviewDate:item.review.reviewDate,sourceCitation:item.review.sourceCitation,
    evidence:item.review.evidence,resolvedReasons:item.review.resolvedReasons,
    correctedHeadword:item.review.correctedHeadword,
-   correctedKana:item.review.correctedKana,correctedExample:item.review.correctedExample
+   correctedKana:item.review.correctedKana,correctedExample:item.review.correctedExample,
+   sourceExample:item.draftExample,sourceExampleKana:item.draftExampleKana,
+   ...(item.review.correctedExampleKana ? {correctedExampleKana:item.review.correctedExampleKana} : {})
   });
  }
  require('./v170-linguistic-risk-resolution.js').assess(resolutions);

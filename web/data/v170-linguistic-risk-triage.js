@@ -42,7 +42,7 @@ function prepare(){
   const reasons=[];
   if(known[row.selectionId])reasons.push(known[row.selectionId]);
   if(!row.review.coreExampleJapanese.includes(row.japanese) && !reasons.includes('HEADWORD_SURFACE_REQUIRES_INSPECTION'))reasons.push('HEADWORD_SURFACE_REQUIRES_INSPECTION');
-  if(reasons.length)flagged.push(Object.freeze({selectionId:row.selectionId,japanese:row.japanese,kana:row.kana,reasons:Object.freeze(reasons),reviewerApproved:false,eligibleForPromotion:false}));
+  if(reasons.length)flagged.push(Object.freeze({selectionId:row.selectionId,japanese:row.japanese,kana:row.kana,coreExampleJapanese:row.review.coreExampleJapanese,coreExampleKana:row.review.coreExampleKana,reasons:Object.freeze(reasons),reviewerApproved:false,eligibleForPromotion:false}));
  }
  return Object.freeze({totalAllocated:rows.length,provisional:rows.filter(r=>r.status==='PROVISIONAL_CONTENT_PENDING_REVIEW').length,flaggedCount:flagged.length,records:Object.freeze(flagged),approvalImplied:false,promotionPerformed:false});
 }

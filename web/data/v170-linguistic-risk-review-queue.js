@@ -29,7 +29,7 @@ function prepare(resolutions=[],batchSize=25,proposals=[]){
   if(item.disposition!=='CORRECTED')return true;
   const proposal=proposed.get(id);
   return proposal && proposal.sourceEntryId===byId.get(id).sourceEntryId && proposal.japanese===byId.get(id).japanese && proposal.kana===byId.get(id).kana && proposal.reviewSourceRef===byId.get(id).sourceRef && proposal.canonicalHeadword===item.correctedHeadword &&
-   proposal.coreExampleJapanese===item.correctedExample && proposal.correctedKana===item.correctedKana;
+   (item.correctedExampleKana===undefined || proposal.coreExampleKana===item.correctedExampleKana) && proposal.coreExampleJapanese===item.correctedExample && proposal.correctedKana===item.correctedKana;
  }));
  const records=triage.prepare().records.filter(r=>!closed.has(r.selectionId)).map(r=>{
   const source=byId.get(r.selectionId);

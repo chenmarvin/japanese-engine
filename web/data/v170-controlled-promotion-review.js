@@ -35,7 +35,7 @@ function assess(workbook,decisions=[],proposals=[],riskResolutions=[]){
    else if(resolution.disposition==='CORRECTED' &&
     (proposal.canonicalHeadword!==resolution.correctedHeadword ||
      proposal.correctedKana!==resolution.correctedKana ||
-     proposal.coreExampleJapanese!==resolution.correctedExample))
+     proposal.coreExampleJapanese!==resolution.correctedExample || (resolution.correctedExampleKana!==undefined && proposal.coreExampleKana!==resolution.correctedExampleKana)))
     blockers.push('LINGUISTIC_CORRECTION_NOT_APPLIED');
   }
   if(!reserveIds.has(id)){

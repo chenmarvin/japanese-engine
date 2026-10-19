@@ -30,7 +30,7 @@ const second = {...clone(first), selectionId: 'V170S005D000217', sourceRef: 'Sou
   japanese: '鬼', kana: 'き', draftHeadword: '鬼', draftKana: 'おに', draftRomaji: 'oni'};
 let liveRows = [clone(first), clone(second)];
 const triage = {prepare: () => ({records: liveRows.map(r => ({
-  selectionId: r.selectionId, japanese: r.japanese, kana: r.kana, reasons: r.reasons
+  selectionId: r.selectionId, japanese: r.japanese, kana: r.kana, coreExampleJapanese: r.coreExampleJapanese, coreExampleKana: r.coreExampleKana, reasons: r.reasons
 }))})};
 const resolution = load('v170-linguistic-risk-resolution.js', {'./v170-linguistic-risk-triage.js': triage});
 const queue = {prepare: () => ({totalFlagged: liveRows.length, outstanding: liveRows.length,
@@ -117,3 +117,24 @@ assert(Object.isFrozen(imported.resolutions[0].resolvedReasons));
 assert.strictEqual(imported.approvalImplied, false);
 assert.strictEqual(imported.promotionPerformed, false);
 console.log('PASS: reviewer imports bind complete current content and collision evidence; stale/forged snapshots fail without promotions');
+
+// Example-only corrections must carry the current example snapshot and reading.
+const exampleReview = completed();
+exampleReview.review = {...exampleReview.review, disposition: 'CORRECTED',
+  correctedHeadword: first.japanese, correctedKana: first.kana,
+  correctedExample: first.coreExampleJapanese, correctedExampleKana: 'きそくの かいていに ついて はなしあいました。'};
+const exampleResolution = handoff.importReviewed(exported, [exampleReview]).resolutions[0];
+assert.strictEqual(exampleResolution.sourceExampleKana, first.coreExampleKana);
+assert.strictEqual(exampleResolution.correctedExampleKana, exampleReview.review.correctedExampleKana);
+assert.strictEqual(resolution.assess([exampleResolution]).resolved, 1);
+for (const change of [
+  {correctedExampleKana: ''}, {correctedExampleKana: undefined},
+  {sourceExample: 'stale'}, {sourceExampleKana: 'stale'},
+  {correctedExampleKana: first.coreExampleKana}, {evidence: ''}, {resolvedReasons: []}
+]) assert.throws(() => resolution.assess([{...exampleResolution, ...change}]));
+liveRows[0].reasons = ['EXAMPLE_READING_REQUIRES_REVIEW'];
+const readingRisk = {...exampleResolution, resolvedReasons: [...liveRows[0].reasons]};
+assert.strictEqual(resolution.assess([readingRisk]).resolved, 1);
+assert.throws(() => resolution.assess([{...readingRisk, correctedHeadword: '新表記',
+  correctedExample: '新表記です。', correctedExampleKana: undefined}]), /example kana required/);
+console.log('PASS: example-only corrections require current snapshots, complete reading and independent evidence; no-op and stale corrections fail');
