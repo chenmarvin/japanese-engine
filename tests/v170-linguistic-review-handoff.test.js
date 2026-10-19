@@ -43,5 +43,18 @@ assert.strictEqual(after.outstanding,result.outstanding-1);
 assert(!after.batches.flatMap(b=>b.records).some(r=>r.selectionId===first.selectionId));
 assert.strictEqual(after.promotionPerformed,false);
 assert.throws(()=>handoff.prepare(25,[{...verified,sourceKana:'FORGED'}]),/snapshot mismatch/);
+const editable={...rows[0],review:{...rows[0].review,
+ disposition:'VERIFIED_AS_IS',reviewerId:'fixture-reviewer',reviewDate:'2026-10-18',
+ sourceCitation:'Fixture citation',evidence:'Fixture evidence',
+ resolvedReasons:[...rows[0].flaggedReasons]}};
+const imported=handoff.importReviewed(result,[editable]);
+assert.strictEqual(imported.resolutions.length,1);
+assert.deepStrictEqual(imported.resolutions[0].resolvedReasons,rows[0].flaggedReasons);
+assert.strictEqual(imported.promotionPerformed,false);
+assert(Object.isFrozen(imported.resolutions[0]));
+assert.throws(()=>handoff.importReviewed(result,[{...editable,sourceKana:'FORGED'}]),/snapshot mismatch/);
+assert.throws(()=>handoff.importReviewed(result,[editable,editable]),/duplicate/);
+assert.throws(()=>handoff.importReviewed(result,[{...editable,review:{...editable.review,evidence:''}}]),/evidence required/);
+assert.throws(()=>handoff.importReviewed(result,[{...editable,review:{...editable.review,disposition:'PENDING'}}]),/disposition required/);
 assert.throws(()=>handoff.prepare(0),/Batch size/);
 console.log('PASS: evidence-first reviewer handoff preserves all flagged source and bilingual fields without approvals');
