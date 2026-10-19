@@ -2,15 +2,19 @@
 
 **Purpose:** Current cross-session handoff context for humans and coding agents.  
 **Repository:** `chenmarvin/japanese-engine`  
-**Current integration baseline:** `main` @ `37abb2920ecd069d10492de94838a9d62bccaad3`  
+**Current integration baseline:** `main` @ `4bcb5ca0c6d1ff5655ede4b46239f872600aeecb`  
 **R6-004 documentation integration:** PR #59 merged into `main` as `37abb2920ecd069d10492de94838a9d62bccaad3`  
-**Current package:** `1.60.0` (development identity; **not a published v1.60 release**)  
-**Latest published release:** `v1.50.0` (historical tag and release preserved)  
-**Last synchronized:** 2026-10-15
+**Current package:** `1.60.0` (published baseline; v1.70 remains provisional development)  
+**Latest published baseline:** `v1.60.0` (historical tags and releases preserved)  
+**Last synchronized:** 2026-10-19
 
-> **Current v1.70 development handoff (2026-10-16):** Published baseline is v1.60.0 at `main` commit `4bcb5ca0c6d1ff5655ede4b46239f872600aeecb`. Active draft PR #79 uses `feature/v1.70-integrated-learning`. The Source005 96-record reserve review queue, batch lexical-quality workflow, and two bilingual draft records are implemented; **no v1.70 vocabulary or Core Example promotions have occurred**. The frozen first-1500 prefix is protected while future append-only expansion is permitted. Review provenance now validates actual calendar dates. Confirm latest CI on the branch before promotion, merge or release. The older v1.60 status prose below is historical and may be stale.\n\n> Git commits/tags and verified tests are stronger evidence than stale prose. Read recent `docs/development/implementation-log.md` as well.
+> **Current v1.70 development handoff (2026-10-19):** Published baseline is v1.60.0 at `main` commit `4bcb5ca0c6d1ff5655ede4b46239f872600aeecb`. Active draft PR #79 uses `feature/v1.70-integrated-learning`. The main workbook and generated browser preview contain **500 provisional entries**, exposed as **20 selectable practice batches of 25**. The supplementary workbook contains 100 separate provisional entries. Master Vocabulary remains **1,500**, with **zero new approvals or promotions**. Independent linguistic adjudication remains pending; structural tests do not establish linguistic accuracy. See `docs/v1.70-provisional-learning-milestone.md` for the controlled milestone and verification commands.
+>
+> Practice retains answered-question feedback across search/language changes until Next, labels all batches with one-based ranges, and rejects answers after session completion. The browser interaction regression exercises all 500 entries and all 20 batches without persistent progress APIs. Latest verified pre-change full CI: `f3537098ef68019c53c71156604daa871108933a`, run 39187658683. New implementation work requires CI on its own commit. No merge, tag, release, version change, or provisional promotion is authorized by this handoff.
+>
+> Git commits/tags and verified tests are stronger evidence than stale prose. Read recent `docs/development/implementation-log.md` as well.
 
-## Current v1.60 status (2026-10-15)
+## Historical v1.60 status (2026-10-15)
 
 - R6-001 Source005 traceability: merged PR #56.
 - R6-002 controlled requirements baseline: merged PR #57; `docs/requirements/v1.60-requirements.md` retains its approved acceptance criteria.

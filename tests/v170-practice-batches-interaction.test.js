@@ -1,0 +1,200 @@
+'use strict';
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+// Run the real browser exports. Storage writes and approved progress APIs are
+// deliberately absent: provisional practice must work without touching either.
+const sandbox = {};
+for (const file of ['v170-browser-drafts.js', 'help-topics.js', 'help-engine.js', 'v170-study-ui.js']) {
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../web', file), 'utf8'), sandbox);
+}
+const data = sandbox.JapaneseV170BrowserDrafts;
+const ui = sandbox.JapaneseV170StudyUI;
+
+// Minimal DOM fixture for the selectors/events used by mount; no source-string
+// assertions. Each innerHTML assignment replaces child elements and listeners.
+class Element {
+  constructor() {
+    this.listeners = new Map();
+    this.children = new Map();
+    this.dataset = {};
+    this.value = '';
+    this.textContent = '';
+    this.disabled = false;
+    this.hidden = false;
+  }
+  addEventListener(name, listener) {
+    if (!this.listeners.has(name)) this.listeners.set(name, []);
+    this.listeners.get(name).push(listener);
+  }
+  dispatch(name) {
+    if (name === 'click' && this.disabled) return;
+    for (const listener of this.listeners.get(name) || []) listener({target: this});
+  }
+  set innerHTML(value) {
+    this.html = value;
+    this.children.clear();
+    this.answers = [];
+    for (const match of value.matchAll(/<(button|p|select)\b([^>]*)>/g)) {
+      const [, tag, attrs] = match;
+      const begin = match.index + match[0].length;
+      const tags = new RegExp('<(/?)' + tag + '\\b[^>]*>', 'g');
+      tags.lastIndex = begin;
+      let depth = 1, end = begin, closing;
+      while ((closing = tags.exec(value))) {
+        depth += closing[1] ? -1 : 1;
+        if (depth === 0) { end = closing.index; break; }
+      }
+      const body = value.slice(begin, end);
+      const child = new Element();
+      child.html = body;
+      child.textContent = body;
+      const id = attrs.match(/\bid="([^"]+)"/);
+      if (id) this.children.set('#' + id[1], child);
+      const answer = attrs.match(/data-draft-answer="(\d+)"/);
+      if (answer) {
+        child.dataset.draftAnswer = answer[1];
+        this.answers.push(child);
+      }
+      if (tag === 'select') {
+        child.options = [...body.matchAll(/<option value="([^"]+)"( selected)?>([^<]+)<\/option>/g)]
+          .map(m => ({value: m[1], selected: !!m[2], label: m[3]}));
+        child.value = child.options.find(o => o.selected)?.value || child.options[0]?.value || '';
+      }
+    }
+  }
+  get innerHTML() { return this.html || ''; }
+  querySelector(selector) { return this.children.get(selector) || null; }
+  querySelectorAll(selector) { return selector === '[data-draft-answer]' ? this.answers : []; }
+}
+
+function mount() {
+  const elements = new Map(['v170Preview', 'v170PreviewSearch', 'v170PreviewCount',
+    'v170PreviewList', 'v170PreviewMore', 'v170PreviewQuiz', 'locale']
+    .map(id => ['#' + id, new Element()]));
+  const doc = {querySelector: selector => elements.get(selector) || null};
+  const locale = doc.querySelector('#locale');
+  locale.value = 'en';
+  assert.strictEqual(ui.mount(doc), true);
+  const quiz = doc.querySelector('#v170PreviewQuiz');
+  return {
+    doc, quiz, locale,
+    click: selector => {
+      const element = quiz.querySelector(selector);
+      assert(element, 'Missing control ' + selector);
+      element.dispatch('click');
+    },
+    select: start => {
+      const picker = quiz.querySelector('#v170QuizBatch');
+      picker.value = String(start);
+      picker.dispatch('change');
+    },
+    answer: (index, correct) => {
+      const q = ui.buildQuestion(index);
+      const option = q.options.findIndex(value => (value === q.correct) === correct);
+      assert(option >= 0);
+      quiz.querySelectorAll('[data-draft-answer]')[option].dispatch('click');
+    }
+  };
+}
+
+assert.strictEqual(data.records.length, 500);
+assert.strictEqual(data.reviewStatus, 'DRAFT_NOT_APPROVED');
+assert.strictEqual(new Set(data.records.map(r => r.selectionId)).size, 500);
+const visited = new Set();
+const view = mount();
+for (const batch of ui.reviewBatches(25)) {
+  view.select(batch.start);
+  const picker = view.quiz.querySelector('#v170QuizBatch');
+  assert.strictEqual(picker.options.length, 20);
+  assert.strictEqual(picker.options[batch.number - 1].label, `${batch.start + 1}–${batch.end}`);
+  for (let index = batch.start; index < batch.end; index++) {
+    const record = data.records[index];
+    assert(!visited.has(record.selectionId));
+    visited.add(record.selectionId);
+    assert.strictEqual(record.status, 'Draft');
+    assert.strictEqual(record.eligibleForPromotion, false);
+    assert(Object.isFrozen(record) && Object.isFrozen(record.meanings) && Object.isFrozen(record.coreExampleTranslations));
+    const question = ui.buildQuestion(index);
+    assert.strictEqual(question.selectionId, record.selectionId);
+    assert.strictEqual(question.options.length, 4);
+    assert.strictEqual(new Set(question.options).size, 4);
+    assert(question.options.includes(question.correct));
+    for (const locale of ['en', 'zh-TW', 'bi']) {
+      const explanation = ui.explainAnswer(index, locale);
+      assert.strictEqual(explanation.selectionId, record.selectionId);
+      assert.strictEqual(explanation.example, record.coreExampleJapanese);
+      assert.strictEqual(explanation.reading, record.coreExampleKana);
+      assert(explanation.meaning.trim() && explanation.translation.trim());
+      assert(ui.renderRow(record, locale).includes('not approved'));
+    }
+    const next = view.quiz.querySelector('#v170QuizNext');
+    assert.strictEqual(next.disabled, true);
+    // An unanswered Next must not advance the current question.
+    view.click('#v170QuizNext');
+    assert(view.quiz.innerHTML.includes(question.prompt));
+    view.answer(index, true);
+    const score = view.quiz.querySelector('#v170QuizScore').textContent;
+    view.answer(index, false);
+    assert.strictEqual(view.quiz.querySelector('#v170QuizScore').textContent, score, 'Duplicate answer counted');
+    view.click('#v170QuizNext');
+  }
+  assert(!view.quiz.querySelector('#v170QuizNext'));
+  assert(view.quiz.querySelector('#v170QuizAnalytics').textContent.includes('25/25'));
+  assert(view.quiz.innerHTML.includes('Review complete'));
+}
+assert.strictEqual(visited.size, 500);
+// The final batch wraps to the first; restarting does not keep old attempts.
+view.click('#v170QuizNextBatch');
+assert.strictEqual(view.quiz.querySelector('#v170QuizBatch').value, '0');
+assert(view.quiz.querySelector('#v170QuizScore').textContent.startsWith('0 / 0'));
+
+// Feedback must remain on the answered question until Next, including after
+// changing the language/search on the last question or during a retry.
+view.select(475);
+view.answer(475, false);
+for (const locale of ['zh-TW', 'bi', 'en']) {
+  view.locale.value = locale;
+  view.locale.dispatch('change');
+  assert.strictEqual(view.quiz.dataset.answered, 'yes');
+  assert(view.quiz.querySelector('#v170QuizFeedback').innerHTML.includes(data.records[475].coreExampleJapanese));
+  assert.strictEqual(view.quiz.querySelector('#v170QuizNext').disabled, false);
+  view.answer(475, true);
+  assert(view.quiz.querySelector('#v170QuizScore').textContent.startsWith('0 / 1'));
+}
+const search = view.doc.querySelector('#v170PreviewSearch');
+search.value = 'no-such-draft-query';
+search.dispatch('input');
+assert(view.quiz.querySelector('#v170QuizFeedback').innerHTML.includes(data.records[475].coreExampleJapanese));
+view.click('#v170QuizNext');
+for (let index = 476; index < 500; index++) {
+  view.answer(index, true);
+  view.locale.dispatch('change');
+  assert(view.quiz.querySelector('#v170QuizFeedback').innerHTML.includes(data.records[index].coreExampleJapanese));
+  view.click('#v170QuizNext');
+}
+view.answer(475, true);
+view.locale.dispatch('change');
+assert(view.quiz.querySelector('#v170QuizFeedback').innerHTML.includes(data.records[475].coreExampleJapanese));
+view.click('#v170QuizNext');
+assert(view.quiz.innerHTML.includes('Review complete'));
+assert(view.quiz.querySelector('#v170QuizAnalytics').textContent.includes('25/26'));
+view.click('#v170QuizRestart');
+assert.strictEqual(view.quiz.querySelector('#v170QuizBatch').value, '475');
+assert(view.quiz.querySelector('#v170QuizScore').textContent.startsWith('0 / 0'));
+view.select(0);
+assert(view.quiz.querySelector('#v170QuizScore').textContent.startsWith('0 / 0'));
+
+const session = ui.createReviewSession(1, 499);
+assert.strictEqual(session.answer(499, true), true);
+const completed = JSON.stringify(session.summary());
+for (const index of [null, undefined, 499, -1, NaN, '499']) {
+  assert.strictEqual(session.answer(index, true), false);
+  assert.strictEqual(JSON.stringify(session.summary()), completed);
+}
+assert(Object.isFrozen(session.summary().reviewCounts[0]));
+assert.strictEqual(ui.analyzeReviewSession(session).scope, 'unrecorded-draft-preview');
+assert.strictEqual(ui.analyzeReviewSession(session).inferredWeaknesses.length, 0);
+console.log('PASS: all 500 provisional entries across 20 selectable batches; feedback, retry, restart, wrap, duplicate and completion guards; no persistent progress');
