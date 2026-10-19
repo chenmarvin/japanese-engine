@@ -117,6 +117,8 @@ for (const batch of ui.reviewBatches(25)) {
     assert.strictEqual(record.status, 'Draft');
     assert.strictEqual(record.eligibleForPromotion, false);
     assert(Object.isFrozen(record) && Object.isFrozen(record.meanings) && Object.isFrozen(record.coreExampleTranslations));
+    assert(Object.isFrozen(record.linguisticRisks));
+    assert(Array.isArray(record.linguisticRisks));
     const question = ui.buildQuestion(index);
     assert.strictEqual(question.selectionId, record.selectionId);
     assert.strictEqual(question.options.length, 4);
@@ -129,6 +131,9 @@ for (const batch of ui.reviewBatches(25)) {
       assert.strictEqual(explanation.reading, record.coreExampleKana);
       assert(explanation.meaning.trim() && explanation.translation.trim());
       assert(ui.renderRow(record, locale).includes('not approved'));
+      assert.strictEqual(explanation.reviewNotice, ui.reviewNotice(record, locale));
+      assert(ui.renderRow(record, locale).includes(ui.reviewNotice(record, locale)));
+      assert(explanation.reviewNotice.includes(locale === 'en' ? 'Linguistic review pending' : '語言內容尚待審核'));
     }
     const next = view.quiz.querySelector('#v170QuizNext');
     assert.strictEqual(next.disabled, true);
@@ -146,6 +151,40 @@ for (const batch of ui.reviewBatches(25)) {
   assert(view.quiz.innerHTML.includes('Review complete'));
 }
 assert.strictEqual(visited.size, 500);
+assert.strictEqual(data.records.filter(r => r.linguisticRisks.length).length, 53);
+for (const [reason, en, zh] of [
+  ['SOURCE_READING_CONFLICT', 'source reading needs verification', '來源讀音存在衝突'],
+  ['NONSTANDARD_ORTHOGRAPHY', 'nonstandard spelling needs verification', '非標準表記'],
+  ['HEADWORD_SURFACE_REQUIRES_INSPECTION', 'headword form in the example needs verification', '例句中的詞形']
+]) {
+  const record = data.records.find(r => r.linguisticRisks.includes(reason));
+  assert(record, 'Missing controlled risk fixture ' + reason);
+  const index = data.records.indexOf(record);
+  for (const locale of ['en', 'zh-TW', 'bi']) {
+    view.select(Math.floor(index / 25) * 25);
+    for (let cursor = Math.floor(index / 25) * 25; cursor < index; cursor++) {
+      view.answer(cursor, true);
+      view.click('#v170QuizNext');
+    }
+    view.locale.value = locale;
+    view.locale.dispatch('change');
+    const notice = ui.reviewNotice(record, locale);
+    if (locale !== 'zh-TW') assert(notice.includes(en));
+    if (locale !== 'en') assert(notice.includes(zh));
+    assert(view.quiz.innerHTML.includes(notice), 'Question must expose the known risk');
+    view.answer(index, true);
+    assert(view.quiz.querySelector('#v170QuizFeedback').innerHTML.includes(notice), 'Feedback must retain the known risk');
+  }
+}
+const unknown = {linguisticRisks: ['UNRECOGNIZED_RISK']};
+assert(ui.reviewNotice(unknown, 'en').includes('unresolved language issue'));
+assert(!ui.reviewNotice(unknown, 'en').includes('UNRECOGNIZED_RISK'));
+const unflagged = data.records.find(r => !r.linguisticRisks.length);
+assert.strictEqual(ui.reviewNotice(unflagged, 'en'), 'Linguistic review pending.');
+assert(!ui.reviewNotice(unflagged, 'en').includes('verified'));
+view.select(475);
+for (let index = 475; index < 500; index++) { view.answer(index, true); view.click('#v170QuizNext'); }
+
 // The final batch wraps to the first; restarting does not keep old attempts.
 view.click('#v170QuizNextBatch');
 assert.strictEqual(view.quiz.querySelector('#v170QuizBatch').value, '0');

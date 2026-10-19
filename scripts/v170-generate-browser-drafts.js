@@ -4,10 +4,12 @@
 const fs=require('fs');
 const path=require('path');
 const workbook=require('../web/data/v170-expansion-review-workbook.js');
+const triage=require('../web/data/v170-linguistic-risk-triage.js');
 function generate(){
  const rows=workbook.prepare().batches.flatMap(b=>b.records);
  if(rows.length!==500||new Set(rows.map(r=>r.selectionId)).size!==500)
   throw new Error('Expected exactly 500 distinct provisional entries');
+ const risks=new Map(triage.prepare().records.map(r=>[r.selectionId,r.reasons]));
  const records=rows.map(r=>{
   if(r.status!=='PROVISIONAL_CONTENT_PENDING_REVIEW')throw new Error('Nonprovisional row');
   const v=r.review;
@@ -20,12 +22,12 @@ function generate(){
    canonicalHeadword:v.canonicalHeadword||r.japanese,meanings:v.meanings,
    reviewNote:v.draftReviewNote,coreExampleJapanese:v.coreExampleJapanese,
    coreExampleKana:v.coreExampleKana,coreExampleTranslations:v.coreExampleTranslations,
-   status:'Draft',eligibleForPromotion:false};
+   status:'Draft',eligibleForPromotion:false,linguisticRisks:[...(risks.get(r.selectionId)||[])]};
  });
  const payload=JSON.stringify(records);
  return '// Generated from v170-expansion-review-workbook.js; do not edit independently.\n'+
  '(function(root,factory){const api=factory();if(typeof module===\'object\'&&module.exports)module.exports=api;root.JapaneseV170BrowserDrafts=api;})(typeof globalThis!==\'undefined\'?globalThis:this,function(){\'use strict\';\n'+
- 'const records=Object.freeze('+payload+'.map(r=>Object.freeze({...r,meanings:Object.freeze(r.meanings),coreExampleTranslations:Object.freeze(r.coreExampleTranslations)})));\n'+
+ 'const records=Object.freeze('+payload+'.map(r=>Object.freeze({...r,meanings:Object.freeze(r.meanings),coreExampleTranslations:Object.freeze(r.coreExampleTranslations),linguisticRisks:Object.freeze(r.linguisticRisks)})));\n'+
  'return Object.freeze({records,reviewStatus:\'DRAFT_NOT_APPROVED\'});});\n';
 }
 function write(file=path.resolve(__dirname,'../web/v170-browser-drafts.js')){
