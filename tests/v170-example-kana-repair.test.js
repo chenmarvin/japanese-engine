@@ -64,7 +64,8 @@ const source = {selectionId: id, sourceRef: 'Source005:fixture', japanese: 'èŠ±é
     draftReviewNote: draft.reviewNote
   }};
 const workbook = {prepare: () => ({batches: [{records: [source]}]})};
-const triage = load('v170-linguistic-risk-triage.js', {'./v170-expansion-review-workbook.js': workbook});
+const triage = load('v170-linguistic-risk-triage.js', {'./v170-expansion-review-workbook.js': workbook,
+ './v170-core-example-surface-evidence.js': require('../web/data/v170-core-example-surface-evidence.js')});
 assert(triage.prepare().records[0].reasons.includes('EXAMPLE_READING_REQUIRES_REVIEW'),
   'Applying a provisional repair must not close the independent review flag');
 const queue = load('v170-linguistic-risk-review-queue.js', {

@@ -4,6 +4,7 @@
 // A selected source record is never accepted merely by appearing here.
 const queue = require('./v170-source005-review-queue.js');
 const canonical = require('./v170-canonical-collision-gate.js');
+const {compoundOnly}=require('./v170-core-example-surface-evidence.js');
 const allowedPos = new Set(['N','V1','V2','V3','A-i','A-na','ADV','CONJ','EXP']);
 const byId = new Map(queue.records.map(r => [r.selectionId,r]));
 const valid = s => typeof s === 'string' && s.trim().length > 0;
@@ -40,6 +41,8 @@ function evaluate(record,correction=null) {
   if(record.curriculumDecision !== 'ACCEPT') blockers.push('CURRICULUM_ACCEPTANCE_REQUIRED');
   const corrected=correction&&correction.disposition==='CORRECTED'&&correction.selectionId===record.selectionId;
   const expectedHeadword=corrected?correction.correctedHeadword:source.japanese;
+  if(compoundOnly({japanese:expectedHeadword,kana:corrected?correction.correctedKana:source.kana,
+   review:record}))blockers.push('CORE_EXAMPLE_LEXEME_MISMATCH');
   if(record.canonicalHeadword !== expectedHeadword) blockers.push('CANONICAL_HEADWORD_REVIEW_REQUIRED');
   if(!corrected && valid(record.correctedKana) && record.correctedKana!==source.kana) blockers.push('UNDOCUMENTED_READING_CHANGE');
   if(correction&&correction.selectionId===record.selectionId&&correction.disposition==='VERIFIED_AS_IS'&&

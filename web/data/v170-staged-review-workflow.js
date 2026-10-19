@@ -3,6 +3,7 @@
 const staging=require('./v170-source005-review-staging.js');
 const quality=require('./v170-lexical-quality-gate.js');
 const canonical=require('./v170-canonical-collision-gate.js');
+const {compoundOnly}=require('./v170-core-example-surface-evidence.js');
 const valid=s=>typeof s==='string'&&s.trim().length>0;
 const iso=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&
  !Number.isNaN(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
@@ -27,6 +28,8 @@ function assess(proposals,limit=500,correction=null){
      if(!pos.has(r.controlledPos))blockers.push('CONTROLLED_POS_REVIEW_REQUIRED');
      const corrected=correction&&correction.disposition==='CORRECTED'&&correction.selectionId===r.selectionId;
      const expectedHeadword=corrected?correction.correctedHeadword:source.japanese;
+  if(compoundOnly({japanese:expectedHeadword,kana:corrected?correction.correctedKana:source.kana,
+   review:r}))blockers.push('CORE_EXAMPLE_LEXEME_MISMATCH');
      if(r.canonicalHeadword!==expectedHeadword||r.orthographicDecision!=='REVIEWED_CANONICAL')
        blockers.push('ORTHOGRAPHIC_REVIEW_REQUIRED');
      if(r.registerDecision!=='REVIEWED_APPROPRIATE')blockers.push('REGISTER_REVIEW_REQUIRED');

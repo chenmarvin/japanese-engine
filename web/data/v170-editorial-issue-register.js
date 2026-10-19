@@ -2,6 +2,7 @@
 // Editorial issue register. Flags suspicious Source005 draft metadata for human adjudication.
 // This is a triage report, not an automatic correction or linguistic approval.
 const workbook=require('./v170-expansion-review-workbook.js');
+const {compoundOnly}=require('./v170-core-example-surface-evidence.js');
 const suspicious=/historical|archaic|unusual|rare reading|reading disputed|source reading|nonstandard|variant orthograph|old orthograph|needs review|待核|罕見|古語|非標準|異讀|異體/i;
 function audit(){
  const rows=workbook.prepare().batches.flatMap(b=>b.records);
@@ -17,7 +18,7 @@ function audit(){
   // It does not prove a lexical mismatch: okurigana, counters and honorifics
   // can be valid, so a reviewer must adjudicate this heuristic flag.
   const example=row.review.coreExampleJapanese;
-  if(!example || !example.includes(row.japanese))
+  if(!example || !example.includes(row.japanese) || compoundOnly(row))
    flags.push('CORE_EXAMPLE_LEXEME_MISMATCH');
   else if(row.japanese.length===1 &&
    [...example.matchAll(new RegExp(row.japanese,'gu'))].every(match=>{
@@ -88,3 +89,4 @@ function fullReviewQueue(limit=100,offset=0){
   approvalImplied:false,promotionPerformed:false});
 }
 module.exports=Object.freeze({audit,reviewQueue,fullReviewQueue});
+

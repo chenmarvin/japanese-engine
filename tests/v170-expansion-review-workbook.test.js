@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('assert');
 const workbook=require('../web/data/v170-expansion-review-workbook.js');
-const {hasHeadwordEvidence}=require('../web/data/v170-core-example-surface-evidence.js');
+const {hasHeadwordEvidence,evidence}=require('../web/data/v170-core-example-surface-evidence.js');
 const plan=require('../web/data/v170-expansion-review-plan.js');
 const a=workbook.prepare(),b=workbook.prepare();
 assert.deepStrictEqual(a,b);
@@ -15,6 +15,8 @@ assert.deepStrictEqual(rows.map(x=>x.selectionId),plan.allocate().batches.flatMa
 assert.strictEqual(new Set(rows.map(x=>x.sourceRef)).size,500);
 assert.strictEqual(rows.filter(x=>x.sourceOrigin==='SOURCE005_RESERVE').length,96);
 assert.strictEqual(rows.filter(x=>x.sourceOrigin==='SOURCE005_DISCOVERY').length,404);
+const knownGaps=new Set(['V170S005D000256','V170S005D000261','V170S005D000286']);
+assert.deepStrictEqual(rows.filter(row=>!hasHeadwordEvidence(row)).map(row=>row.selectionId).sort(),[...knownGaps].sort());
 for(const row of rows){
  assert.strictEqual(row.sourceRef,'Source005:'+row.sourceEntryId);
  assert.strictEqual(row.review.curriculumDecision,'PENDING');
@@ -22,7 +24,8 @@ for(const row of rows){
  assert.strictEqual(row.review.coreExampleReviewed,false);
  if(row.status==='PROVISIONAL_CONTENT_PENDING_REVIEW'){
   assert(row.review.meanings.en&&row.review.meanings['zh-TW']);
-  assert(hasHeadwordEvidence(row), 'Core Example must contain headword or controlled surface: '+row.selectionId);
+  if(knownGaps.has(row.selectionId))assert.strictEqual(evidence(row).kind,'COMPOUND_ONLY_REQUIRES_REVIEW');
+  else assert(hasHeadwordEvidence(row), 'Unexplained Core Example evidence gap: '+row.selectionId);
   assert(row.review.coreExampleTranslations.en&&row.review.coreExampleTranslations['zh-TW']);
   assert(row.review.romaji&&row.review.baseForm);
   assert(row.review.draftReviewNote);
@@ -72,3 +75,4 @@ assert.strictEqual(new Set(Object.values(triage.queues).flat().map(r=>r.selectio
 assert.strictEqual(triage.approvalImplied,false);
 assert.strictEqual(triage.promotionPerformed,false);
 console.log('PASS: editorial triage covers all 500 slots without implied approval');
+

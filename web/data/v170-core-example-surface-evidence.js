@@ -28,10 +28,33 @@ const orthographicSurfaces=Object.freeze({
  'V170S005D000117':Object.freeze(['音楽']),
  'V170S005D000131':Object.freeze(['果物'])
 });
+// Controlled lexical mismatches, not a general Japanese tokenizer. A source
+// lexeme is unsupported when every occurrence belongs to a different compound.
+const compoundCases=Object.freeze([
+ Object.freeze({headword:'公',kana:'きみ',compound:'公園'}),
+ Object.freeze({headword:'虚',kana:'そら',compound:'虚偽'}),
+ Object.freeze({headword:'詞',kana:'ことば',compound:'歌詞'})
+]);
+function compoundOnly(row){
+ const word=row?.japanese,kana=row?.correctedKana||row?.kana;
+ const example=row?.review?.coreExampleJapanese;
+ if(typeof word!=='string'||!word||typeof example!=='string')return false;
+ const cases=compoundCases.filter(item=>item.headword===word&&item.kana===kana);
+ if(!cases.length)return false;
+ const positions=[];
+ for(let index=example.indexOf(word);index>=0;index=example.indexOf(word,index+word.length))positions.push(index);
+ return positions.length>0&&positions.every(index=>cases.some(item=>{
+  for(let start=example.indexOf(item.compound);start>=0;start=example.indexOf(item.compound,start+1)){
+   if(index>=start&&index+word.length<=start+item.compound.length)return true;
+  }
+  return false;
+ }));
+}
 function evidence(row){
  const example=row?.review?.coreExampleJapanese;
  const word=row?.japanese;
  if(typeof example!=='string'||typeof word!=='string'||!example||!word)return Object.freeze({valid:false,kind:'INVALID_INPUT'});
+ if(compoundOnly(row))return Object.freeze({valid:false,kind:'COMPOUND_ONLY_REQUIRES_REVIEW'});
  if(example.includes(word))return Object.freeze({valid:true,kind:'DICTIONARY'});
  const pos=verbPos[row.selectionId];
  if(pos){
@@ -43,4 +66,5 @@ function evidence(row){
  return Object.freeze({valid:false,kind:'NO_EVIDENCE'});
 }
 function hasHeadwordEvidence(row){return evidence(row).valid;}
-module.exports=Object.freeze({hasHeadwordEvidence,evidence,verbPos,orthographicSurfaces});
+module.exports=Object.freeze({hasHeadwordEvidence,evidence,verbPos,orthographicSurfaces,compoundOnly,compoundCases});
+

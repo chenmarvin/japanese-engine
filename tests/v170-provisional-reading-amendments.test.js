@@ -127,7 +127,9 @@ for (const number of [144, 225, 230, 273, 290]) {
 }
 const moduleFixture = {exports: {}};
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../web/data/v170-linguistic-risk-triage.js'), 'utf8'), {
-  module: moduleFixture, require: () => ({prepare: () => ({batches: [{records: sources}]})})
+  module: moduleFixture, require: name => name === './v170-core-example-surface-evidence.js'
+    ? require('../web/data/v170-core-example-surface-evidence.js')
+    : ({prepare: () => ({batches: [{records: sources}]})})
 });
 const risks = moduleFixture.exports.prepare();
 assert.strictEqual(risks.flaggedCount, 5);

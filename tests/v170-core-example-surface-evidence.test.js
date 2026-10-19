@@ -10,10 +10,14 @@ for(const [id,forms] of Object.entries(orthographicSurfaces)){
  assert(forms.length>0&&forms.every(s=>typeof s==='string'&&s.length>=1),'explicit modern orthographic forms may be one character: '+id);
 }
 for(const id of Object.keys(verbPos))assert(ids.has(id),'generated verb must refer to actual draft '+id);
-for(const row of rows)assert(hasHeadwordEvidence(row),'unverified headword surface '+row.selectionId);
+const gaps=rows.filter(row=>!hasHeadwordEvidence(row));
+assert.deepStrictEqual(gaps.map(row=>row.selectionId).sort(),['V170S005D000256','V170S005D000261','V170S005D000286']);
+assert(gaps.every(row=>evidence(row).kind==='COMPOUND_ONLY_REQUIRES_REVIEW'));
+assert.strictEqual(rows.filter(hasHeadwordEvidence).length+gaps.length,500);
 assert.strictEqual(evidence(rows.find(r=>r.selectionId==='V170S005D000096')).kind,'GENERATED_CONJUGATION');
 assert.strictEqual(hasHeadwordEvidence({selectionId:'V170S005D000155',japanese:'空ける',review:{coreExampleJapanese:'窓を開けてください。'}}),false);
 assert.strictEqual(hasHeadwordEvidence({selectionId:'V170S005D000147',japanese:'會社',review:{coreExampleJapanese:'会社で働きます。'}}),true);
 assert.strictEqual(hasHeadwordEvidence({selectionId:'V170S005D000102',japanese:'映る',review:{coreExampleJapanese:'山が映っています。'}}),true);
 assert.strictEqual(hasHeadwordEvidence({selectionId:'V170S005D000102',japanese:'映る',review:{coreExampleJapanese:'映像を見ます。'}}),false);
-console.log('PASS: 500 Core Examples retain explicit dictionary, inflection or spelling evidence');
+console.log('PASS: all 500 Core Examples audited; 497 retain surface evidence and 3 compound-only cases remain explicit review gaps');
+
