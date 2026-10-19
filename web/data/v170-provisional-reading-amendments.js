@@ -2,6 +2,10 @@
 // Dictionary-backed draft authorship, not independent editorial sign-off.
 // Source identities/readings and all review gates remain unchanged.
 const data = [
+  [144, '我', 'あれ', 'are', 'われ', 'ware',
+    '「我」という字の読み方を調べます。', '「われ」という じの よみかたを しらべます。',
+    'https://kotobank.jp/word/%E6%88%91-456341', 'デジタル大辞泉・精選版 日本国語大辞典（コトバンク）',
+    'Align the pronoun reading with われ explicitly quoted in the example; the bilingual gloss is I/self, not the demonstrative that. The dictionary also documents the historical first-person あれ reading.'],
   [151, '改定', 'かいじょう', 'kaijou', 'かいてい', 'kaitei',
     '規則の改定について話し合いました。', 'きそくの かいていについて はなしあいました。',
     'https://kotobank.jp/word/%E6%94%B9%E5%AE%9A-458041', 'デジタル大辞泉・精選版 日本国語大辞典（コトバンク）',
@@ -38,6 +42,10 @@ const data = [
     '義妹は音楽が好きです。', 'ぎまいは おんがくが すきです。',
     'https://kotobank.jp/word/%E7%BE%A9%E5%A6%B9-475672', 'デジタル大辞泉・精選版 日本国語大辞典（コトバンク）',
     'Align romanization to the dictionary headword reading already used in this sister-in-law example; source alternatives remain pending adjudication.'],
+  [230, '弓', 'ゆ', 'yu', 'ゆみ', 'yumi',
+    '弓を使う競技を見ました。', 'ゆみを つかう きょうぎを みました。',
+    'https://kotobank.jp/word/%E5%BC%93-145366', 'デジタル大辞泉・精選版 日本国語大辞典（コトバンク）',
+    'Use the standalone archery noun reading ゆみ in this example; the dictionary also documents ゆ chiefly as a compound-forming reading.'],
   [238, '境', 'きょう', 'kyou', 'さかい', 'sakai',
     '国と国の境について調べます。', 'くにと くにの さかいについて しらべます。',
     'https://www.kanjipedia.jp/sakuin/doukunigi/items/0002556100', '漢字ペディア（日本漢字能力検定協会）',

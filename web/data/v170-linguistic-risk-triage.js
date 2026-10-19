@@ -2,6 +2,8 @@
 // Deterministic editorial risk triage. Flags are NOT linguistic approval decisions.
 const workbook=require('./v170-expansion-review-workbook.js');
 const known=Object.freeze({
+ V170S005D000144:'SOURCE_READING_CONFLICT',
+ V170S005D000230:'SOURCE_READING_CONFLICT',
  V170S005D000136:'EXAMPLE_READING_REQUIRES_REVIEW',
  V170S005D000286:'SOURCE_READING_CONFLICT',
  V170S005D000291:'SOURCE_READING_CONFLICT',

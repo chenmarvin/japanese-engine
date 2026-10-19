@@ -46,7 +46,7 @@ assert.strictEqual(dossier.batchCount,20);
 assert(dossier.batches.every(batch=>batch.records.length===25));
 assert.deepStrictEqual(all.map(row=>row.selectionId),source.batches.flatMap(batch=>batch.records).map(row=>row.selectionId));
 const risks=new Map(triage.prepare().records.map(row=>[row.selectionId,row.reasons]));
-assert.strictEqual(all.filter(row=>row.linguisticRisks.length).length,54);
+assert.strictEqual(all.filter(row=>row.linguisticRisks.length).length,56);
 for(const row of all){
  assert.deepStrictEqual(row.linguisticRisks,risks.get(row.selectionId)||[]);
  assert(row.source.review.meanings.en&&row.source.review.meanings['zh-TW']);
@@ -81,7 +81,7 @@ try{
  const assessed=JSON.parse(fs.readFileSync(report,'utf8'));
  assert.strictEqual(assessed.assessment.reviewDecisionCounts.ACCEPT,1);
  assert.strictEqual(assessed.assessment.reviewDecisionCounts.PENDING,499);
- assert.strictEqual(assessed.assessment.riskOutstanding,54);
+ assert.strictEqual(assessed.assessment.riskOutstanding,56);
  assert.strictEqual(assessed.assessment.approvedTotal,1500);
  assert.strictEqual(assessed.assessment.promotionEligible,0);
  assert.strictEqual(assessed.promotionPerformed,false);

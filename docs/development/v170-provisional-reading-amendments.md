@@ -7,6 +7,8 @@ placement, lexical distinctness, or an approved vocabulary addition.
 
 | Selection | Source reading retained | Draft reading / romanization | Dictionary evidence and context |
 | --- | --- | --- | --- |
+| V170S005D000144 我 | あれ | われ / ware | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E6%88%91-456341): align with われ explicitly quoted in the example; the pronoun means I/self, not demonstrative that. Historical あれ is also a first-person pronoun reading. |
+| V170S005D000230 弓 | ゆ | ゆみ / yumi | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E5%BC%93-145366): use the standalone bow reading; ゆ is documented chiefly as a compound-forming reading, not declared nonexistent. |
 | V170S005D000151 改定 | かいじょう | かいてい / kaitei | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E6%94%B9%E5%AE%9A-458041): use the contemporary reading for revising rules. The source reading is also documented historically. |
 | V170S005D000176 破れる | われる | やぶれる / yabureru | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E7%A0%B4%E3%82%8C%E3%82%8B-649020): intransitive tearing, matching the paper example. |
 | V170S005D000198 机 | つき | つくえ / tsukue | [漢字ペディア](https://www.kanjipedia.jp/kotoba/0001184800): the standalone desk reading matches the example. |
@@ -23,7 +25,7 @@ placement, lexical distinctness, or an approved vocabulary addition.
 
 The amendments preserve `japanese`, `kana`, `sourceEntryId`, selection IDs, and
 the original Japanese examples. `correctedKana` records the provisional contextual
-reading separately. All thirteen romanizations now follow that reading; the 鬼 and 境
+reading separately. All fifteen romanizations now follow that reading; the 鬼 and 境
 example kana are also amended. Other bilingual meanings and translations are
 unchanged and remain pending review.
 
@@ -31,9 +33,9 @@ unchanged and remain pending review.
 romanization, and example context before applying an amendment. It refuses to
 apply to reviewed or validated content. No reviewer identity, validation flag,
 linguistic risk resolution, editorial acceptance, or promotion is generated.
-All 54 tracked risk flags remain open, including these thirteen source-reading flags and the example-reading flag below.
+All 56 tracked risk flags remain open, including these fifteen source-reading flags and the example-reading flag below.
 
-Verification: `tests/v170-provisional-reading-amendments.test.js` checks the thirteen
+Verification: `tests/v170-provisional-reading-amendments.test.js` checks the fifteen
 contextual readings, source preservation, dictionary locators, drift rejection,
 and pending status. Strict browser-generation CI compares the generated records
 with the live workbook; the all-500/all-20 practice regression remains required.
@@ -56,3 +58,12 @@ The newly tracked `EXAMPLE_READING_REQUIRES_REVIEW` flag persists after the
 provisional repair. Independent reviewers must validate the entire example;
 the amendment is not a risk-resolution decision. The tracked total rises from
 53 to 54 because this previously unflagged issue is now included.
+
+
+## 我 and 弓 provisional repair (2026-10-19)
+
+The 我 draft previously glossed its source あれ as the demonstrative that, but the dictionary documents 我/あれ as a historical first-person pronoun. Its example already explicitly quotes われ. The draft now uses われ/ware and aligned EN I/self and zh-TW 我/自己 glosses marked as a literary pronoun. The Japanese example and its translations remain unchanged; it is still a metalinguistic example requiring editorial adjudication, not a claim of everyday register or curriculum suitability.
+
+The standalone 弓 example now uses ゆみを instead of ゆを, with yumi romanization and contextual kana ゆみ. The original source ゆ remains unchanged and is dictionary-attested chiefly in compounds. The existing archery meanings and translations remain unchanged.
+
+Both previously unflagged entries now retain SOURCE_READING_CONFLICT flags despite these authored repairs. Current triage is 56 unresolved entries: 20 source-reading conflicts, 8 orthographic cases, 27 headword/example surface checks and 1 example-reading check. No production editorial decision or resolution was supplied. Old dossiers containing either changed entry must be regenerated and reviewed against current content.

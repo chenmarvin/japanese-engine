@@ -4,6 +4,7 @@ const amendments = require('../web/data/v170-provisional-reading-amendments.js')
 const browser = require('../web/v170-browser-drafts.js');
 const ui = require('../web/v170-study-ui.js');
 const expected = [
+  [144, '我', 'あれ', 'are', 'われ', 'ware'],
   [151, '改定', 'かいじょう', 'kaijou', 'かいてい', 'kaitei'],
   [176, '破れる', 'われる', 'wareru', 'やぶれる', 'yabureru'],
   [198, '机', 'つき', 'tsuki', 'つくえ', 'tsukue'],
@@ -13,6 +14,7 @@ const expected = [
   [221, '義弟', 'おとうと', 'otouto', 'ぎてい', 'gitei'],
   [222, '義母', 'はは', 'haha', 'ぎぼ', 'gibo'],
   [223, '義妹', 'いもうと', 'imouto', 'ぎまい', 'gimai'],
+  [230, '弓', 'ゆ', 'yu', 'ゆみ', 'yumi'],
   [238, '境', 'きょう', 'kyou', 'さかい', 'sakai'],
   [272, '極める', 'きめる', 'kimeru', 'きわめる', 'kiwameru'],
   [333, '左右', 'そう', 'sou', 'さゆう', 'sayuu'],
@@ -75,4 +77,57 @@ for (const number of [151, 333, 366]) {
 }
 assert.strictEqual(amendments.approvalImplied, false);
 assert.strictEqual(amendments.promotionPerformed, false);
-console.log('PASS: thirteen cited contextual reading amendments preserve source readings, pending gates and unresolved risks');
+console.log('PASS: fifteen cited contextual reading amendments preserve source readings, pending gates and unresolved risks');
+
+const pronoun = browser.records.find(row => row.selectionId === 'V170S005D000144');
+assert.strictEqual(pronoun.meanings.en, 'I; self (literary pronoun)');
+assert.strictEqual(pronoun.meanings['zh-TW'], '我；自己（書面語代詞）');
+assert(!pronoun.meanings.en.includes('that'));
+const bow = browser.records.find(row => row.selectionId === 'V170S005D000230');
+assert.strictEqual(bow.coreExampleKana, 'ゆみを つかう きょうぎを みました。');
+assert(!bow.coreExampleKana.startsWith('ゆを'));
+
+// Execute the actual authoring modules; the browser-only assertions above must
+// not mask a draft/source integration failure. Full CI supplies real packets.
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const byAmendment = new Map(amendments.records.map(row => [row.selectionId, row]));
+const packets = browser.records.map(row => ({selectionId: row.selectionId, source: {
+  entryId: 'fixture-' + row.selectionId,
+  japanese: byAmendment.get(row.selectionId)?.sourceHeadword || row.canonicalHeadword,
+  kana: byAmendment.get(row.selectionId)?.sourceKana || 'fixture-reading', posEvidence: ['noun']
+}}));
+const authored = [];
+for (const name of ['v170-discovery-lexical-drafts-011.js', 'v170-discovery-lexical-drafts-019.js']) {
+  const module = {exports: {}}, filename = path.join(__dirname, '../web/data', name);
+  vm.runInNewContext(fs.readFileSync(filename, 'utf8'), {module, require: dependency => {
+    if (dependency === './v170-review-packets.js') return {prepare: () => ({records: packets})};
+    if (dependency === './v170-provisional-reading-amendments.js') return amendments;
+    throw new Error('Unexpected dependency ' + dependency);
+  }}, {filename});
+  authored.push(...module.exports.records);
+}
+const sources = [];
+for (const number of [144, 230]) {
+  const id = 'V170S005D' + String(number).padStart(6, '0');
+  const draft = authored.find(row => row.selectionId === id);
+  const preview = browser.records.find(row => row.selectionId === id);
+  const amendment = byAmendment.get(id);
+  assert.strictEqual(draft.kana, amendment.sourceKana, 'Keep original source reading');
+  for (const key of ['romaji', 'correctedKana', 'coreExampleJapanese', 'coreExampleKana'])
+    assert.strictEqual(draft[key], preview[key]);
+  assert.strictEqual(JSON.stringify(draft.meanings), JSON.stringify(preview.meanings));
+  for (const key of ['romajiValidated', 'bilingualReviewed', 'coreExampleReviewed', 'eligibleForPromotion'])
+    assert.strictEqual(draft[key], false);
+  assert.strictEqual(draft.curriculumDecision, 'PENDING');
+  sources.push({selectionId: id, japanese: draft.japanese, kana: draft.kana,
+    status: 'PROVISIONAL_CONTENT_PENDING_REVIEW', review: draft});
+}
+const moduleFixture = {exports: {}};
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../web/data/v170-linguistic-risk-triage.js'), 'utf8'), {
+  module: moduleFixture, require: () => ({prepare: () => ({batches: [{records: sources}]})})
+});
+const risks = moduleFixture.exports.prepare();
+assert.strictEqual(risks.flaggedCount, 2);
+assert(risks.records.every(row => row.reasons.includes('SOURCE_READING_CONFLICT')));
+assert.strictEqual(risks.promotionPerformed, false);
+console.log('PASS: authored 我 and 弓 repairs preserve original source evidence and acquire persistent pending-review flags');
