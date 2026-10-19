@@ -1,6 +1,6 @@
 # v1.70 editorial review of all 500 provisional entries
 
-All 500 allocated entries require editorial decisions. The separate linguistic-risk dossier covers only 56 flagged entries; the other 444 are not implicitly approved. This workflow prepares and assesses editorial evidence without applying it to production data.
+All 500 allocated entries require editorial decisions. The separate linguistic-risk dossier covers only 59 flagged entries; the other 441 are not implicitly approved. This workflow prepares and assesses editorial evidence without applying it to production data.
 
 ## Export and return a dossier
 
@@ -32,6 +32,6 @@ Export/assessment exclusively creates its requested output; it does not overwrit
 
 No workbook, Master entry, production review decision or linguistic resolution is changed. Decisions are conditional on supplied reviewer evidence; snapshot agreement does not authenticate reviewers or establish linguistic accuracy. The exported decision array is bound to content when imported: regenerate/reassess returned records after relevant content changes rather than replaying an old decision array against new material. Direct legacy manifest callers still validate source identity and provenance only.
 
-`tests/v170-editorial-review-handoff.test.js` covers portable content binding, both locales, stale/forged exports, independent provenance, partial reviews, CLI paths and file protection. The registered manifest integration test checks all 500 entries, 20 batches, all 56 risk flags and the real editorial-to-risk CLI handoff while preserving the live queue and Master. Test reviewer declarations are temporary fixtures, not production approval records.
+`tests/v170-editorial-review-handoff.test.js` covers portable content binding, both locales, stale/forged exports, independent provenance, partial reviews, CLI paths and file protection. The registered manifest integration test checks all 500 entries, 20 batches, all 59 risk flags and the real editorial-to-risk CLI handoff while preserving the live queue and Master. Test reviewer declarations are temporary fixtures, not production approval records.
 
 The new snapshot/file API is implemented in `web/data/v170-editorial-review-dossier.js`. The established `v170-editorial-review-handoff.js` packet pagination, evaluation and workstream API remains unchanged.

@@ -14,9 +14,12 @@ const expected = [
   [221, '義弟', 'おとうと', 'otouto', 'ぎてい', 'gitei'],
   [222, '義母', 'はは', 'haha', 'ぎぼ', 'gibo'],
   [223, '義妹', 'いもうと', 'imouto', 'ぎまい', 'gimai'],
+  [225, '客', 'かく', 'kaku', 'きゃく', 'kyaku'],
   [230, '弓', 'ゆ', 'yu', 'ゆみ', 'yumi'],
   [238, '境', 'きょう', 'kyou', 'さかい', 'sakai'],
   [272, '極める', 'きめる', 'kimeru', 'きわめる', 'kiwameru'],
+  [273, '結う', 'いう', 'iu', 'ゆう', 'yuu'],
+  [290, '門', 'と', 'to', 'もん', 'mon'],
   [333, '左右', 'そう', 'sou', 'さゆう', 'sayuu'],
   [366, '酸味', 'すみ', 'sumi', 'さんみ', 'sanmi']
 ];
@@ -77,7 +80,7 @@ for (const number of [151, 333, 366]) {
 }
 assert.strictEqual(amendments.approvalImplied, false);
 assert.strictEqual(amendments.promotionPerformed, false);
-console.log('PASS: fifteen cited contextual reading amendments preserve source readings, pending gates and unresolved risks');
+console.log('PASS: eighteen cited contextual reading amendments preserve source readings, pending gates and unresolved risks');
 
 const pronoun = browser.records.find(row => row.selectionId === 'V170S005D000144');
 assert.strictEqual(pronoun.meanings.en, 'I; self (literary pronoun)');
@@ -97,7 +100,7 @@ const packets = browser.records.map(row => ({selectionId: row.selectionId, sourc
   kana: byAmendment.get(row.selectionId)?.sourceKana || 'fixture-reading', posEvidence: ['noun']
 }}));
 const authored = [];
-for (const name of ['v170-discovery-lexical-drafts-011.js', 'v170-discovery-lexical-drafts-019.js']) {
+for (const name of ['v170-discovery-lexical-drafts-011.js', 'v170-discovery-lexical-drafts-019.js', 'v170-discovery-lexical-drafts-013.js', 'v170-discovery-lexical-drafts-014.js']) {
   const module = {exports: {}}, filename = path.join(__dirname, '../web/data', name);
   vm.runInNewContext(fs.readFileSync(filename, 'utf8'), {module, require: dependency => {
     if (dependency === './v170-review-packets.js') return {prepare: () => ({records: packets})};
@@ -107,7 +110,7 @@ for (const name of ['v170-discovery-lexical-drafts-011.js', 'v170-discovery-lexi
   authored.push(...module.exports.records);
 }
 const sources = [];
-for (const number of [144, 230]) {
+for (const number of [144, 225, 230, 273, 290]) {
   const id = 'V170S005D' + String(number).padStart(6, '0');
   const draft = authored.find(row => row.selectionId === id);
   const preview = browser.records.find(row => row.selectionId === id);
@@ -127,7 +130,17 @@ vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../web/data/v170-lingui
   module: moduleFixture, require: () => ({prepare: () => ({batches: [{records: sources}]})})
 });
 const risks = moduleFixture.exports.prepare();
-assert.strictEqual(risks.flaggedCount, 2);
+assert.strictEqual(risks.flaggedCount, 5);
 assert(risks.records.every(row => row.reasons.includes('SOURCE_READING_CONFLICT')));
 assert.strictEqual(risks.promotionPerformed, false);
-console.log('PASS: authored 我 and 弓 repairs preserve original source evidence and acquire persistent pending-review flags');
+console.log('PASS: authored 我, 客, 弓, 結う and 門 repairs preserve original source evidence and acquire persistent pending-review flags');
+
+for (const [number, reading] of [[225, 'おきゃくさんが きました。'],
+  [273, 'かみを ゆう しごとを しています。'], [290, 'おおきな もんを とおりました。']]) {
+  const id = 'V170S005D' + String(number).padStart(6, '0');
+  const record = browser.records.find(row => row.selectionId === id);
+  assert.strictEqual(record.coreExampleKana, reading);
+}
+const guest = browser.records.find(row => row.selectionId === 'V170S005D000225');
+assert.strictEqual(guest.meanings.en, 'guest; visitor');
+assert.strictEqual(guest.meanings['zh-TW'], '客人；訪客');

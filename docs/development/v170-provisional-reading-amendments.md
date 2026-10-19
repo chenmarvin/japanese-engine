@@ -8,6 +8,9 @@ placement, lexical distinctness, or an approved vocabulary addition.
 | Selection | Source reading retained | Draft reading / romanization | Dictionary evidence and context |
 | --- | --- | --- | --- |
 | V170S005D000144 我 | あれ | われ / ware | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E6%88%91-456341): align with われ explicitly quoted in the example; the pronoun means I/self, not demonstrative that. Historical あれ is also a first-person pronoun reading. |
+| V170S005D000225 客 | かく | きゃく / kyaku | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E5%AE%A2-459984): align romanization with おきゃくさん in the guest example. かく remains dictionary-attested literary usage. |
+| V170S005D000273 結う | いう | ゆう / yuu | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E7%B5%90%E3%81%86-650165): use the headword reading for tying hair; the dictionary also records the alternative いう form. |
+| V170S005D000290 門 | と | もん / mon | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E9%96%80-143120): choose もん for the gate one passes through; source と remains preserved for separate adjudication. |
 | V170S005D000230 弓 | ゆ | ゆみ / yumi | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E5%BC%93-145366): use the standalone bow reading; ゆ is documented chiefly as a compound-forming reading, not declared nonexistent. |
 | V170S005D000151 改定 | かいじょう | かいてい / kaitei | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E6%94%B9%E5%AE%9A-458041): use the contemporary reading for revising rules. The source reading is also documented historically. |
 | V170S005D000176 破れる | われる | やぶれる / yabureru | [大辞泉・日本国語大辞典](https://kotobank.jp/word/%E7%A0%B4%E3%82%8C%E3%82%8B-649020): intransitive tearing, matching the paper example. |
@@ -25,7 +28,7 @@ placement, lexical distinctness, or an approved vocabulary addition.
 
 The amendments preserve `japanese`, `kana`, `sourceEntryId`, selection IDs, and
 the original Japanese examples. `correctedKana` records the provisional contextual
-reading separately. All fifteen romanizations now follow that reading; the 鬼 and 境
+reading separately. All eighteen romanizations now follow that reading; the 鬼 and 境
 example kana are also amended. Other bilingual meanings and translations are
 unchanged and remain pending review.
 
@@ -33,9 +36,9 @@ unchanged and remain pending review.
 romanization, and example context before applying an amendment. It refuses to
 apply to reviewed or validated content. No reviewer identity, validation flag,
 linguistic risk resolution, editorial acceptance, or promotion is generated.
-All 56 tracked risk flags remain open, including these fifteen source-reading flags and the example-reading flag below.
+All 59 tracked risk flags remain open, including these eighteen source-reading flags and the example-reading flag below.
 
-Verification: `tests/v170-provisional-reading-amendments.test.js` checks the fifteen
+Verification: `tests/v170-provisional-reading-amendments.test.js` checks the eighteen
 contextual readings, source preservation, dictionary locators, drift rejection,
 and pending status. Strict browser-generation CI compares the generated records
 with the live workbook; the all-500/all-20 practice regression remains required.
@@ -66,4 +69,11 @@ The 我 draft previously glossed its source あれ as the demonstrative that, bu
 
 The standalone 弓 example now uses ゆみを instead of ゆを, with yumi romanization and contextual kana ゆみ. The original source ゆ remains unchanged and is dictionary-attested chiefly in compounds. The existing archery meanings and translations remain unchanged.
 
-Both previously unflagged entries now retain SOURCE_READING_CONFLICT flags despite these authored repairs. Current triage is 56 unresolved entries: 20 source-reading conflicts, 8 orthographic cases, 27 headword/example surface checks and 1 example-reading check. No production editorial decision or resolution was supplied. Old dossiers containing either changed entry must be regenerated and reviewed against current content.
+Both previously unflagged entries now retain SOURCE_READING_CONFLICT flags despite these authored repairs. Current triage is 59 unresolved entries: 23 source-reading conflicts, 8 orthographic cases, 27 headword/example surface checks and 1 example-reading check. No production editorial decision or resolution was supplied. Old dossiers containing either changed entry must be regenerated and reviewed against current content.
+
+
+## 客, 結う and 門 contextual alignment (2026-10-19)
+
+The 客 draft now uses kyaku and contextual きゃく, matching お客さん/おきゃくさん already present in its example. The bilingual guest/visitor gloss no longer describes the selected contextual reading as rare; source かく remains intact. The 結う hair-tying example now uses ゆう/yuu and かみを ゆう, while preserving original source いう. The 門 example now uses もん/mon and おおきな もんを, while preserving original source と. Japanese examples and their bilingual translations are unchanged.
+
+These three previously unflagged entries now carry persistent SOURCE_READING_CONFLICT flags, increasing the tracked inventory from 56 to 59 (23 source-reading, 8 orthographic, 27 surface and 1 example-reading). None was approved or resolved by the amendments. Existing dossier snapshots for the affected records must be regenerated before review import.
