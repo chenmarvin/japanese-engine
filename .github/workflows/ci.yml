@@ -41,4 +41,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add web/v170-browser-drafts.js
           git commit -m "build(v1.70): publish 500 provisional browser study entries"
+          git fetch origin feature/v1.70-integrated-learning
+          git rebase origin/feature/v1.70-integrated-learning
           git push origin HEAD:feature/v1.70-integrated-learning
