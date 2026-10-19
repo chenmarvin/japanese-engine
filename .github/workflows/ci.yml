@@ -25,13 +25,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Generate provisional browser corpus on development branch
+        if: github.event.pull_request.head.ref == 'feature/v1.70-integrated-learning' || github.ref_name == 'feature/v1.70-integrated-learning'
+        run: |
+          node scripts/v170-generate-browser-drafts.js
+          V170_REQUIRE_GENERATED_BROWSER=1 node tests/v170-generate-browser-drafts.test.js
       - name: Run complete test suite
         run: npm test
       - name: Synchronize provisional browser corpus on development branch
         if: github.event.pull_request.head.ref == 'feature/v1.70-integrated-learning' || github.ref_name == 'feature/v1.70-integrated-learning'
         run: |
-          node scripts/v170-generate-browser-drafts.js
-          V170_REQUIRE_GENERATED_BROWSER=1 node tests/v170-generate-browser-drafts.test.js
           node tests/v170-browser-study-ui.test.js
           if git diff --quiet -- web/v170-browser-drafts.js; then exit 0; fi
           git config user.name "github-actions[bot]"
