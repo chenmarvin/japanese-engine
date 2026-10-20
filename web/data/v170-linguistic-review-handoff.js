@@ -1,7 +1,7 @@
 'use strict';
 // Portable reviewer handoff: blank evidence fields never constitute approval.
 const queue=require('./v170-linguistic-risk-review-queue.js');
-const SNAPSHOT_VERSION=2;
+const SNAPSHOT_VERSION=3;
 function reviewerRow(row){
  return Object.freeze({
   selectionId:row.selectionId,sourceRef:row.sourceRef,
@@ -10,6 +10,7 @@ function reviewerRow(row){
   draftHeadword:row.draftHeadword,draftKana:row.draftKana,draftRomaji:row.draftRomaji,
   canonicalMasterIds:row.canonicalMasterIds,canonicalSameKanaMasterIds:row.canonicalSameKanaMasterIds,
   draftExample:row.coreExampleJapanese,draftExampleKana:row.coreExampleKana,
+  compoundOnlyExample:row.compoundOnlyExample,
   draftMeanings:row.meanings,draftExampleTranslations:row.coreExampleTranslations,
   draftReviewNote:row.draftReviewNote,
   flaggedReasons:row.reasons,reviewActions:row.reviewActions,
@@ -27,7 +28,7 @@ function snapshot(row){
   row.sourcePosEvidence,row.sourceSameKanaMasterIds,
   row.draftHeadword,row.draftKana,row.draftRomaji,
   row.canonicalMasterIds,row.canonicalSameKanaMasterIds,
-  row.draftExample,row.draftExampleKana,
+  row.draftExample,row.draftExampleKana,row.compoundOnlyExample,
   row.draftMeanings?.en,row.draftMeanings?.['zh-TW'],
   row.draftExampleTranslations?.en,row.draftExampleTranslations?.['zh-TW'],
   row.draftReviewNote,row.flaggedReasons,row.reviewActions,row.eligibleForPromotion
