@@ -19,6 +19,8 @@ for(const item of rows){
  const original=workbookRows.get(item.selectionId);
  assert(original,'risk must belong to review workbook');
  assert.strictEqual(item.draftReviewNote,original.review.draftReviewNote);
+ assert.strictEqual(typeof item.compoundOnlyExample,'boolean');
+ assert.strictEqual(item.compoundOnlyExample,triage.prepare().records.find(r=>r.selectionId===item.selectionId).compoundOnlyExample);
  assert.strictEqual(item.draftHeadword,original.review.canonicalHeadword||original.japanese);
  assert.strictEqual(item.draftKana,original.review.correctedKana||original.kana);
  assert.strictEqual(item.draftRomaji,original.review.romaji);
