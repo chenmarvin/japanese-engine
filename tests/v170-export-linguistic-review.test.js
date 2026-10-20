@@ -10,8 +10,8 @@ try{
  const report=exportReview(output);
  const parsed=JSON.parse(fs.readFileSync(output,'utf8'));
  const records=parsed.batches.flatMap(b=>b.records);
- assert.strictEqual(parsed.schema,'V170-LINGUISTIC-REVIEW-HANDOFF-2');
- assert.strictEqual(parsed.snapshotVersion,2);
+ assert.strictEqual(parsed.schema,'V170-LINGUISTIC-REVIEW-HANDOFF-3');
+ assert.strictEqual(parsed.snapshotVersion,3);
  assert(records.every(r=>r.draftHeadword&&r.draftKana&&r.draftRomaji&&Array.isArray(r.canonicalMasterIds)&&Array.isArray(r.canonicalSameKanaMasterIds)));
  assert.strictEqual(parsed.approvedVocabularyBaseline,1500);
  assert.strictEqual(report.records,records.length);
