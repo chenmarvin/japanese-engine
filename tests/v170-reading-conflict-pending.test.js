@@ -30,6 +30,13 @@ for(const [suffix,headword,disposition] of expected){
 }
 assert(browser.records.find(row=>row.selectionId==='V170S005D000286')
  .linguisticRisks.includes('HEADWORD_SURFACE_REQUIRES_INSPECTION'));
+const verified=adjudication.records.find(row=>row.selectionId==='V170S005D000396');
+assert.equal(verified.pendingEvidence.dictionaryVerified,true);
+assert.equal(verified.pendingEvidence.dictionaryEvidence,'https://www.kanjipedia.jp/kotoba/0002868600');
+assert(verified.pendingEvidence.requires.includes('formal-register'));
+assert(verified.pendingEvidence.requires.includes('curriculum-suitability'));
+assert.equal(verified.reviewerApproved,false);
+assert.equal(verified.eligibleForPromotion,false);
 assert.deepEqual(adjudication.prepare().records,adjudication.records);
 assert.equal(adjudication.records.filter(row=>row.pendingEvidence).length,5);
 assert(adjudication.records.filter(row=>row.pendingEvidence).every(row=>row.reviewerApproved===false&&row.eligibleForPromotion===false));
