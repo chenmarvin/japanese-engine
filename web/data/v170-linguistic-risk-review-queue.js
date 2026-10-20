@@ -47,7 +47,7 @@ function prepare(resolutions=[],batchSize=25,proposals=[]){
   const collision=canonical.inspect({canonicalHeadword:draftHeadword,kana:draftKana});
   const reasons=Object.freeze([...r.reasons].sort((a,b)=>(priority[a]??99)-(priority[b]??99)));
   return Object.freeze({selectionId:r.selectionId,sourceRef:source.sourceRef,
-   japanese:r.japanese,kana:r.kana,
+   japanese:r.japanese,kana:r.kana,compoundOnlyExample:r.compoundOnlyExample,
    draftHeadword,draftKana,draftRomaji:source.review.romaji||'',
    sourcePosEvidence:Object.freeze([...(source.sourcePosEvidence||[])]),
    sourceSameKanaMasterIds:Object.freeze([...(source.sameKanaMasterIds||[])]),
