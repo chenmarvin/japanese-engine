@@ -16,7 +16,7 @@ function readArray(filename,label){
 function assessReviewFiles(handoffPath,reviewedPath,outputPath,decisionsPath,proposalsPath){
  if(!valid(outputPath))throw new TypeError('Output path required');
  const exported=readJson(handoffPath,'Handoff');
- if(!exported||exported.schema!=='V170-LINGUISTIC-REVIEW-HANDOFF-2')
+ if(!exported||exported.schema!=='V170-LINGUISTIC-REVIEW-HANDOFF-3')
   throw new Error('Unsupported handoff schema; export a fresh handoff');
  const reviewed=readArray(reviewedPath,'Reviewed records');
  const decisions=decisionsPath===undefined?[]:readArray(decisionsPath,'Editorial decisions');
