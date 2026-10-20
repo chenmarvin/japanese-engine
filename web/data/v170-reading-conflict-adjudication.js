@@ -10,7 +10,7 @@ const blocked=Object.freeze({
  V170S005D000376:'児/こ: metalinguistic sentence does not establish ordinary standalone lexical usage.'
 });
 const verification=Object.freeze({
- V170S005D000396:'事由/じゆう: verify documented grounds/reason sense and example; do not presume a spelling defect.'
+ V170S005D000396:'事由/じゆう: 漢字ペディア confirms the reading and 欠席の事由 usage; editorial register and curriculum review remain pending.'
 });
 // Proposed review routes are evidence tasks, not applied spelling/reading changes.
 const pendingReview=Object.freeze({
