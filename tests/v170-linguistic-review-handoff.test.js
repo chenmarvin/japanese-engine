@@ -4,7 +4,7 @@ const handoff=require('../web/data/v170-linguistic-review-handoff.js');
 const queue=require('../web/data/v170-linguistic-risk-review-queue.js');
 const result=handoff.prepare();
 const source=queue.prepare();
-assert.strictEqual(result.snapshotVersion,2);
+assert.strictEqual(result.snapshotVersion,3);
 assert.strictEqual(result.totalFlagged,source.totalFlagged);
 assert.strictEqual(result.batchCount,source.batchCount);
 assert.strictEqual(result.outstanding,source.outstanding);
@@ -24,6 +24,7 @@ for(let i=0;i<rows.length;i++){
   assert.deepStrictEqual(r[field],s[field]);assert(Object.isFrozen(r[field]));
  }
  assert.strictEqual(r.draftExample,s.coreExampleJapanese);
+ assert.strictEqual(r.compoundOnlyExample,s.compoundOnlyExample);
  assert.deepStrictEqual(r.draftMeanings,s.meanings);
  assert.deepStrictEqual(r.draftExampleTranslations,s.coreExampleTranslations);
  assert.deepStrictEqual(r.flaggedReasons,s.reasons);
@@ -36,6 +37,10 @@ for(let i=0;i<rows.length;i++){
  assert(Object.isFrozen(r)&&Object.isFrozen(r.review)&&Object.isFrozen(r.review.resolvedReasons));
 }
 assert.strictEqual(result.approvalImplied,false);
+assert.throws(()=>handoff.importReviewed({...result,snapshotVersion:2},[]),/Unsupported reviewer handoff snapshot version/);
+const compoundRow=rows.find(r=>r.compoundOnlyExample===true);
+assert(compoundRow,'Expected at least one compound-only flagged example');
+assert.throws(()=>handoff.importReviewed(result,[{...compoundRow,compoundOnlyExample:false,review:{...compoundRow.review,disposition:'VERIFIED_AS_IS'}}]),/snapshot mismatch/);
 assert.strictEqual(result.promotionPerformed,false);
 assert.deepStrictEqual(result,handoff.prepare());
 const first=original[0];
