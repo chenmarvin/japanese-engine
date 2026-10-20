@@ -17,6 +17,12 @@ for(const [suffix,headword,disposition] of expected){
  assert.equal(decision.sourceHeadword,headword);
  assert.equal(decision.disposition,disposition);
  assert.equal(decision.proposedKana,null);
+ assert(decision.pendingEvidence,'Missing actionable evidence checklist: '+selectionId);
+ assert(decision.pendingEvidence.issue);
+ assert(decision.pendingEvidence.nextAction.length>30);
+ assert(decision.pendingEvidence.requires.length>=4);
+ assert.equal(new Set(decision.pendingEvidence.requires).size,decision.pendingEvidence.requires.length);
+
  assert.equal(preview.canonicalHeadword,headword);
  assert(preview.linguisticRisks.includes('SOURCE_READING_CONFLICT'));
  assert.equal(preview.eligibleForPromotion,false);
@@ -25,6 +31,8 @@ for(const [suffix,headword,disposition] of expected){
 assert(browser.records.find(row=>row.selectionId==='V170S005D000286')
  .linguisticRisks.includes('HEADWORD_SURFACE_REQUIRES_INSPECTION'));
 assert.deepEqual(adjudication.prepare().records,adjudication.records);
+assert.equal(adjudication.records.filter(row=>row.pendingEvidence).length,5);
+assert(adjudication.records.filter(row=>row.pendingEvidence).every(row=>row.reviewerApproved===false&&row.eligibleForPromotion===false));
 assert.equal(adjudication.approvalImplied,false);
 assert.equal(adjudication.promotionPerformed,false);
 console.log('PASS: five unresolved Source005 reading conflicts preserve identity and pending evidence gates');
