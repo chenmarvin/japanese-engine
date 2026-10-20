@@ -20,6 +20,15 @@ assert.equal(ji.sourceKana,'こ');
 assert.equal(ji.exampleJapanese,'児という漢字を練習しました。');
 assert.equal(ji.exampleKana,'じという かんじを れんしゅうしました。');
 assert.equal(ji.disposition,'BLOCKED_LEXICAL_EVIDENCE');
+const jiyuu=packet.records.find(r=>r.sourceHeadword==='事由');
+assert.equal(jiyuu.dictionaryVerified,true);
+assert.equal(jiyuu.dictionaryEvidence,'https://www.kanjipedia.jp/kotoba/0002868600');
+assert(jiyuu.evidenceRequirements.includes('curriculum-suitability'));
+assert.equal(jiyuu.eligibleForPromotion,false);
+for(const row of packet.records.filter(r=>r.sourceHeadword!=='事由')){
+ assert.equal(row.dictionaryVerified,false);
+ assert.equal(row.dictionaryEvidence,null);
+}
 assert.deepEqual(packet.prepare().records,packet.records);
 assert.equal(packet.approvalImplied,false);
 assert.equal(packet.promotionPerformed,false);
