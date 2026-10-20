@@ -43,7 +43,7 @@ function assess(resolutions=[]){
   // An unrelated compound does not prove the standalone lexical reading.
   // Such a gap must not be closed by VERIFY_AS_IS alone.
   if(item.disposition==='VERIFIED_AS_IS' &&
-     ['V170S005D000256','V170S005D000261','V170S005D000286'].includes(item.selectionId) &&
+     risk.compoundOnlyExample===true &&
      expected.includes('HEADWORD_SURFACE_REQUIRES_INSPECTION'))
    throw new Error('Compound-only example requires correction or deferral');
   if(item.disposition==='CORRECTED'){
