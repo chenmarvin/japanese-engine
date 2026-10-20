@@ -40,6 +40,12 @@ function assess(resolutions=[]){
    if(!same(item.sourceMeanings,risk.meanings)||!same(item.sourceExampleTranslations,risk.coreExampleTranslations))
     throw new Error('Linguistic meaning source snapshot mismatch');
   }
+  // An unrelated compound does not prove the standalone lexical reading.
+  // Such a gap must not be closed by VERIFY_AS_IS alone.
+  if(item.disposition==='VERIFIED_AS_IS' &&
+     ['V170S005D000256','V170S005D000261','V170S005D000286'].includes(item.selectionId) &&
+     expected.includes('HEADWORD_SURFACE_REQUIRES_INSPECTION'))
+   throw new Error('Compound-only example requires correction or deferral');
   if(item.disposition==='CORRECTED'){
    if(typeof item.correctedHeadword!=='string'||!item.correctedHeadword.trim()||
       typeof item.correctedKana!=='string'||!item.correctedKana.trim()||

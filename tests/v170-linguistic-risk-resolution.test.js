@@ -53,4 +53,14 @@ const forgedResult=promotion.assess(source,decisions,[forged],[corrected]);
 assert(forgedResult.results[0].blockers.includes('SOURCE_IDENTITY_MISMATCH'));
 assert.strictEqual(forgedResult.eligible,0);
 assert.strictEqual(forgedResult.promotionPerformed,false);
+// Compound-only cases must remain open even with otherwise complete metadata.
+for(const id of ['V170S005D000256','V170S005D000261','V170S005D000286']){
+ const flaggedCompound=risk.prepare().records.find(r=>r.selectionId===id);
+ assert(flaggedCompound,'Missing compound-only risk '+id);
+ const attempted={selectionId:id,disposition:'VERIFIED_AS_IS',reviewerId:'fixture-reviewer',
+  reviewDate:'2026-10-18',evidence:'Fixture evidence only',sourceCitation:'Fixture source only',
+  sourceHeadword:flaggedCompound.japanese,sourceKana:flaggedCompound.kana,
+  resolvedReasons:[...flaggedCompound.reasons]};
+ assert.throws(()=>resolution.assess([attempted]),/Compound-only example requires correction or deferral/);
+}
 console.log('PASS: documented per-reason risk closure is independently gated and never promotes vocabulary');
