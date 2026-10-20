@@ -12,6 +12,14 @@ const blocked=Object.freeze({
 const verification=Object.freeze({
  V170S005D000396:'事由/じゆう: verify documented grounds/reason sense and example; do not presume a spelling defect.'
 });
+// Proposed review routes are evidence tasks, not applied spelling/reading changes.
+const pendingReview=Object.freeze({
+ V170S005D000286:Object.freeze({issue:'COMPOUND_ONLY',nextAction:'Check whether standalone 詞/ことば is defensible; otherwise select an independently attested lexical unit and author a matching example.',requires:['dictionary-headword','reading','standalone-example','bilingual-sense']}),
+ V170S005D000291:Object.freeze({issue:'MORPHOLOGICAL_BOUNDARY',nextAction:'Distinguish 五/いつ from the attested 五つ/いつつ unit; choose an independently supported lexical entry.',requires:['dictionary-headword','reading','lexical-boundary','example-kana']}),
+ V170S005D000347:Object.freeze({issue:'SOURCE_HEADWORD_GLOSS_CONFLICT',nextAction:'Verify Source005 source identity and spouse gloss before proposing any replacement of 具; retain both spellings in the evidence record.',requires:['source-provenance','dictionary-headword','reading','bilingual-sense']}),
+ V170S005D000376:Object.freeze({issue:'META_ONLY_EXAMPLE',nextAction:'Establish an attested ordinary lexical usage of 児/こ or reclassify it as a bound form; replace the metalinguistic example only after verification.',requires:['dictionary-headword','morphological-role','ordinary-example','example-kana']}),
+ V170S005D000396:Object.freeze({issue:'SENSE_AND_REGISTER_VERIFICATION',nextAction:'Verify 事由/じゆう in the grounds-for-absence example and check formal register and bilingual sense; preserve the draft if supported.',requires:['dictionary-headword','formal-register','bilingual-sense','example-kana']})
+});
 function prepare(){
  const flagged=triage.prepare().records.filter(row=>row.reasons.includes('SOURCE_READING_CONFLICT'));
  const byAmendment=new Map(amendments.records.map(row=>[row.selectionId,row]));
@@ -27,11 +35,13 @@ function prepare(){
    selectionId:row.selectionId,sourceHeadword:row.japanese,sourceKana:row.kana,
    proposedKana:amendment?amendment.correctedKana:null,
    disposition,reviewInstruction:instruction||amendment.rationale,
+   pendingEvidence:pendingReview[row.selectionId]||null,
    reviewerApproved:false,eligibleForPromotion:false
   });
  });
  if(records.length!==23||byAmendment.size!==18||records.length!==new Set(records.map(row=>row.selectionId)).size)
   throw new Error('Reading conflict inventory cardinality changed; reassess all entries');
+ for(const id of Object.keys(pendingReview))if(!blocked[id]&&!verification[id])throw new Error('Pending review route has no unresolved conflict: '+id);
  for(const id of [...Object.keys(blocked),...Object.keys(verification)])
   if(!records.some(row=>row.selectionId===id))throw new Error('Expected source-reading risk missing: '+id);
  return Object.freeze({records:Object.freeze(records),amendedCount:byAmendment.size,
