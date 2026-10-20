@@ -146,3 +146,27 @@ for (const [number, reading] of [[225, 'おきゃくさんが きました。'],
 const guest = browser.records.find(row => row.selectionId === 'V170S005D000225');
 assert.strictEqual(guest.meanings.en, 'guest; visitor');
 assert.strictEqual(guest.meanings['zh-TW'], '客人；訪客');
+
+const adjudication = require('../web/data/v170-reading-conflict-adjudication.js');
+const conflictIds = new Set(require('../web/data/v170-linguistic-risk-triage.js')
+  .prepare().records.filter(row => row.reasons.includes('SOURCE_READING_CONFLICT'))
+  .map(row => row.selectionId));
+assert.strictEqual(adjudication.records.length, 23);
+assert.deepStrictEqual(new Set(adjudication.records.map(row => row.selectionId)), conflictIds);
+assert.strictEqual(adjudication.amendedCount, amendments.records.length);
+assert.strictEqual(adjudication.blockedCount, 4);
+assert.strictEqual(adjudication.verificationCount, 1);
+assert(adjudication.records.every(row => row.eligibleForPromotion === false &&
+  row.reviewerApproved === false));
+for (const row of adjudication.records) {
+  const preview = browser.records.find(item => item.selectionId === row.selectionId);
+  assert(preview, 'Adjudication must refer to live provisional record');
+  assert.strictEqual(preview.japanese, row.sourceHeadword);
+  assert.strictEqual(preview.kana, row.sourceKana);
+  if (row.disposition === 'PROVISIONAL_CONTEXTUAL_AMENDMENT') {
+    const amendment = amendments.records.find(item => item.selectionId === row.selectionId);
+    assert(amendment, 'Amended record must have matching authoring data');
+    assert.strictEqual(row.proposedKana, amendment.correctedKana);
+  }
+}
+console.log('PASS: all 23 source-reading conflicts mapped to non-promoting adjudication states');
