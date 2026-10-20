@@ -18,7 +18,7 @@ const pendingReview=Object.freeze({
  V170S005D000291:Object.freeze({issue:'MORPHOLOGICAL_BOUNDARY',nextAction:'Distinguish 五/いつ from the attested 五つ/いつつ unit; choose an independently supported lexical entry.',requires:['dictionary-headword','reading','lexical-boundary','example-kana']}),
  V170S005D000347:Object.freeze({issue:'SOURCE_HEADWORD_GLOSS_CONFLICT',nextAction:'Verify Source005 source identity and spouse gloss before proposing any replacement of 具; retain both spellings in the evidence record.',requires:['source-provenance','dictionary-headword','reading','bilingual-sense']}),
  V170S005D000376:Object.freeze({issue:'META_ONLY_EXAMPLE',nextAction:'Establish an attested ordinary lexical usage of 児/こ or reclassify it as a bound form; replace the metalinguistic example only after verification.',requires:['dictionary-headword','morphological-role','ordinary-example','example-kana']}),
- V170S005D000396:Object.freeze({issue:'SENSE_AND_REGISTER_VERIFICATION',nextAction:'Verify 事由/じゆう in the grounds-for-absence example and check formal register and bilingual sense; preserve the draft if supported.',requires:['dictionary-headword','formal-register','bilingual-sense','example-kana']})
+ V170S005D000396:Object.freeze({issue:'SENSE_AND_REGISTER_VERIFICATION',nextAction:'Dictionary headword, reading, meaning and 欠席の事由 usage verified; check register, JLPT suitability and bilingual wording before editorial sign-off.',requires:['formal-register','curriculum-suitability','bilingual-sense','example-kana'],dictionaryEvidence:'https://www.kanjipedia.jp/kotoba/0002868600',dictionaryVerified:true})
 });
 function prepare(){
  const flagged=triage.prepare().records.filter(row=>row.reasons.includes('SOURCE_READING_CONFLICT'));
