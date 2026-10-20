@@ -15,6 +15,11 @@ for(const row of packet.records){
  assert.equal(row.reviewerApproved,false);
  assert.equal(row.eligibleForPromotion,false);
 }
+const ji=packet.records.find(r=>r.sourceHeadword==='児');
+assert.equal(ji.sourceKana,'こ');
+assert.equal(ji.exampleJapanese,'児という漢字を練習しました。');
+assert.equal(ji.exampleKana,'じという かんじを れんしゅうしました。');
+assert.equal(ji.disposition,'BLOCKED_LEXICAL_EVIDENCE');
 assert.deepEqual(packet.prepare().records,packet.records);
 assert.equal(packet.approvalImplied,false);
 assert.equal(packet.promotionPerformed,false);
