@@ -24,6 +24,8 @@ function prepare(){
    exampleTranslations:review.coreExampleTranslations,
    issue:decision.pendingEvidence.issue,disposition:decision.disposition,
    evidenceRequirements:decision.pendingEvidence.requires,
+   dictionaryEvidence:decision.pendingEvidence.dictionaryEvidence||null,
+   dictionaryVerified:decision.pendingEvidence.dictionaryVerified===true,
    reviewerAction:decision.pendingEvidence.nextAction,
    riskReasons:triage.reasons,sourcePreserved:true,
    reviewerApproved:false,eligibleForPromotion:false
