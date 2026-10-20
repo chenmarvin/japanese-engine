@@ -161,8 +161,8 @@ assert(adjudication.records.every(row => row.eligibleForPromotion === false &&
 for (const row of adjudication.records) {
   const preview = browser.records.find(item => item.selectionId === row.selectionId);
   assert(preview, 'Adjudication must refer to live provisional record');
-  assert.strictEqual(preview.japanese, row.sourceHeadword);
-  assert.strictEqual(preview.kana, row.sourceKana);
+  assert.strictEqual(preview.canonicalHeadword, row.sourceHeadword);
+  assert(preview.linguisticRisks.includes('SOURCE_READING_CONFLICT'), 'Risk must remain pending');
   if (row.disposition === 'PROVISIONAL_CONTEXTUAL_AMENDMENT') {
     const amendment = amendments.records.find(item => item.selectionId === row.selectionId);
     assert(amendment, 'Amended record must have matching authoring data');
