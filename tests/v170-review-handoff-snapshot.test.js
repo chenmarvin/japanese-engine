@@ -41,7 +41,7 @@ const handoff = load('v170-linguistic-review-handoff.js', {
   './v170-linguistic-risk-resolution.js': resolution
 });
 const exported = handoff.prepare();
-assert.strictEqual(exported.snapshotVersion, 2);
+assert.strictEqual(exported.snapshotVersion, 3);
 const original = exported.batches[0].records[0];
 assert.strictEqual(original.sourceKana, 'かいじょう');
 assert.strictEqual(original.draftKana, 'かいてい');
@@ -101,7 +101,7 @@ liveRows = [clone(second)];
 assert.throws(() => handoff.importReviewed(exported, [completed()]), /snapshot mismatch/);
 liveRows = [clone(first), clone(second)];
 
-for (const version of [undefined, 1, '2']) {
+for (const version of [undefined, 1, 2, '2', '3']) {
   assert.throws(() => handoff.importReviewed({...exported, snapshotVersion: version}, [completed()]), /export a fresh handoff/);
 }
 const duplicateId = clone(exported);
@@ -198,7 +198,7 @@ try {
   const output = path.join(folder, 'report.json');
   const decisions = path.join(folder, 'decisions.json'), proposals = path.join(folder, 'proposals.json');
   const write = (file, data) => fs.writeFileSync(file, JSON.stringify(data));
-  const baseline = {schema: 'V170-LINGUISTIC-REVIEW-HANDOFF-2', ...clone(exported)};
+  const baseline = {schema: 'V170-LINGUISTIC-REVIEW-HANDOFF-3', ...clone(exported)};
   write(input, baseline); write(edits, [completed()]);
   write(decisions, [{fixture: 'decision forwarding only'}]); write(proposals, [{fixture: 'proposal forwarding only'}]);
   const bytes = [input, edits, decisions, proposals].map(file => fs.readFileSync(file, 'utf8'));
