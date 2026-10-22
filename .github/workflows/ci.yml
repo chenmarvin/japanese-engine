@@ -34,6 +34,8 @@ jobs:
         run: npm test
       - name: Verify consolidated 500-entry editorial coverage
         run: node tests/v170-consolidated-editorial-coverage.test.js
+      - name: Verify consolidated linguistic remediation worklist
+        run: node tests/v170-linguistic-remediation-plan.test.js
       - name: Synchronize provisional browser corpus on development branch
         if: github.event.pull_request.head.ref == 'feature/v1.70-integrated-learning' || github.ref_name == 'feature/v1.70-integrated-learning'
         run: |
