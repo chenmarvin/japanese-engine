@@ -8,6 +8,7 @@ const plans=require('./v170-ai-full-entry-assessment-data.js');
 const secondSelections=require('./n4-source005-selection-batch004.js');
 const secondPlans=require('./v170-ai-full-entry-assessment-data-002.js');
 const thirdPlans=require('./v170-ai-full-entry-assessment-data-003.js');
+const fourthPlans=require('./v170-ai-full-entry-assessment-data-004.js');
 const master=require('./master-vocabulary.js');
 function freeze(value){
  if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}
@@ -16,9 +17,11 @@ function freeze(value){
 freeze(plans);
 freeze(secondPlans);
 freeze(thirdPlans);
+freeze(fourthPlans);
 const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41434022fb7385'}],
  [2,{plans:secondPlans,offset:25,baseline:'052bd52f7ac5ab85efabe6b50b73440a82d595f4'}],
- [3,{plans:thirdPlans,offset:50,baseline:'6db03bf64eed363fd6061496ab4fd49c361a1cd0'}]]);
+ [3,{plans:thirdPlans,offset:50,baseline:'6db03bf64eed363fd6061496ab4fd49c361a1cd0'}],
+ [4,{plans:fourthPlans,offset:75,baseline:'960b933d5feb84c81492480d8f1ade0ed6b63e67'}]]);
 const selectionSources={'./n4-source005-selection-batch003.js':selections.records,
  './n4-source005-selection-batch004.js':secondSelections.selections};
 function stable(value){
@@ -37,6 +40,9 @@ function prepare(batchNumber=1){
  if(!same(rows.slice(batch.offset,batch.offset+25).map(row=>row.selectionId),plans.map(plan=>plan.selectionId)))
   throw new Error('Practice batch '+batchNumber+' allocation changed; reassess');
  const risks=new Map(triage.prepare().records.map(row=>[row.selectionId,row.reasons]));
+ // Discovery packets preserve raw Source005 POS, not an invented controlled decision.
+ const packetSelections=plans.some(p=>p.selectionSourcePath==='./v170-review-packets.js')?
+  require('./v170-review-packets.js').prepare().records.map(p=>({selectionId:p.selectionId,...p.source})):null;
  const records=plans.map(plan=>{
   const row=rows.find(row=>row.selectionId===plan.selectionId),draft=row?.review;
   const source=row&&Object.fromEntries(Object.keys(plan.expectedSource).map(key=>[key,row[key]]));
@@ -46,7 +52,7 @@ function prepare(batchNumber=1){
    coreExampleTranslations:draft.coreExampleTranslations,status:'Draft',eligibleForPromotion:false,
    linguisticRisks:risks.get(row.selectionId)||[],correctedKana:draft.correctedKana||''};
   if(!row||!same(source,plan.expectedSource)||!same(snapshot,plan.expectedDraft)||
-   !same(selectionSources[plan.selectionSourcePath||'./n4-source005-selection-batch003.js'].find(s=>(s.selectionId||s.reviewId)===plan.selectionId),plan.expectedSelection)||
+   !same((plan.selectionSourcePath==='./v170-review-packets.js'?packetSelections:selectionSources[plan.selectionSourcePath||'./n4-source005-selection-batch003.js']).find(s=>(s.selectionId||s.reviewId)===plan.selectionId),plan.expectedSelection)||
    row.status!=='PROVISIONAL_CONTENT_PENDING_REVIEW'||row.eligibleForPromotion!==false||draft.reviewerApproved!==false)
    throw new Error('AI full-entry source/draft/risk snapshot changed; reassess '+plan.selectionId);
   const collision=canonical.inspect({canonicalHeadword:snapshot.canonicalHeadword,kana:snapshot.correctedKana||row.kana});
@@ -69,7 +75,7 @@ function prepare(batchNumber=1){
   if(plan.recommendation==='AI_RECOMMEND_ACCEPT'&&(
    !plan.citations.some(c=>c.type==='DICTIONARY'&&c.verifiedOn&&c.url)||
    plan.citations.some(c=>c.type==='UNVERIFIED')||
-   Object.values(dimensions).some(d=>['CORRECTION_PROPOSED','DEFER_FOR_EVIDENCE'].includes(d.finding))))
+   Object.values(dimensions).some(d=>/^(CORRECTION_|DEFER_FOR_EVIDENCE$)/.test(d.finding))))
    throw new Error('Unresolved evidence cannot yield an acceptance recommendation');
   return {selectionId:row.selectionId,sourceRef:row.sourceRef,sourceSnapshot:row,
    reviewerType:'AI',reviewerId:'GPT-6',assessmentDate:'2026-10-23',
