@@ -9,6 +9,20 @@ const readiness=require('../web/data/v170-release-readiness-audit.js');
 const before=JSON.stringify(master.entries),sourceBefore=JSON.stringify(workbook.prepare());
 const report=assessment.prepare();
 const reading=assessment.prepareReading();
+const priority=assessment.preparePriority();
+assert.strictEqual(assessment.validate(priority).recommendations,5);
+const allRecords=[...report.records,...reading.records,...priority.records];
+assert.strictEqual(new Set(allRecords.map(row=>row.selectionId)).size,23);
+const conflicts=require('../web/data/v170-linguistic-risk-triage.js').prepare().records.filter(row=>row.reasons.includes('SOURCE_READING_CONFLICT'));
+assert.deepStrictEqual(allRecords.map(row=>row.selectionId).sort(),conflicts.map(row=>row.selectionId).sort());
+for(const row of priority.records){
+ assert.strictEqual(row.sourceRef,'Source005:'+row.sourceSnapshot.sourceEntryId);
+ assert.strictEqual(row.original.sourceKana,row.sourceSnapshot.kana);
+ assert.strictEqual(row.proposed.kana,row.sourceSnapshot.kana);
+ assert.strictEqual(row.recommendation,'DEFER_FOR_EVIDENCE');
+ assert.throws(()=>manifest.manifest(workbook.prepare(),[row]),/Unsupported review decision/);
+ assert.throws(()=>resolution.assess([row]),/disposition/);
+}
 assert.strictEqual(assessment.validate(reading).recommendations,15);
 assert.strictEqual(reading.entriesWithoutThisScopedAssessment,485);
 const assessedIds=[...report.records,...reading.records].map(row=>row.selectionId);
@@ -31,5 +45,7 @@ assert.strictEqual(JSON.stringify(master.entries),before);
 assert.strictEqual(JSON.stringify(workbook.prepare()),sourceBefore);
 console.log('V170_AI_ASSESSMENT_REPORT='+JSON.stringify(report));
 console.log('V170_AI_READING_ASSESSMENT_REPORT='+JSON.stringify(reading));
+console.log('V170_AI_PRIORITY_ASSESSMENT_REPORT='+JSON.stringify(priority));
+console.log('PASS: five priority deferrals complete disjoint scoped coverage of all 23 source-reading conflicts; 477 entries remain without an AI assessment and all 500 decisions stay pending');
 console.log('PASS: fifteen cited reading-only AI recommendations complete scoped coverage of all 18 amendments; zero full-entry approvals or risk closures');
 console.log('PASS: three cited AI duplicate recommendations match the live 500-entry workbook and 1500-entry Master without approving, resolving or promoting');
