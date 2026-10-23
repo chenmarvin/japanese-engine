@@ -14,6 +14,7 @@ const sixthPlans=require('./v170-ai-full-entry-assessment-data-006.js');
 const seventhPlans=require('./v170-ai-full-entry-assessment-data-007.js');
 const eighthPlans=require('./v170-ai-full-entry-assessment-data-008.js');
 const ninthPlans=require('./v170-ai-full-entry-assessment-data-009.js');
+const tenthPlans=require('./v170-ai-full-entry-assessment-data-010.js');
 const master=require('./master-vocabulary.js');
 function freeze(value){
  if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}
@@ -28,6 +29,7 @@ freeze(sixthPlans);
 freeze(seventhPlans);
 freeze(eighthPlans);
 freeze(ninthPlans);
+freeze(tenthPlans);
 const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41434022fb7385'}],
  [2,{plans:secondPlans,offset:25,baseline:'052bd52f7ac5ab85efabe6b50b73440a82d595f4'}],
  [3,{plans:thirdPlans,offset:50,baseline:'6db03bf64eed363fd6061496ab4fd49c361a1cd0'}],
@@ -36,7 +38,8 @@ const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41
  [6,{plans:sixthPlans,offset:125,baseline:'de33c07efe82920e828d1b400f5f905845b1169a'}],
  [7,{plans:seventhPlans,offset:150,baseline:'572a37f4f22874f82b8ba2482381abc61471aa6d'}],
  [8,{plans:eighthPlans,offset:175,baseline:'47c6818464c7fbd013cb3e9e1b06b9c2f9d1156a'}],
- [9,{plans:ninthPlans,offset:200,baseline:'235851a139dfe89ca7b5f668bd3af65e71a24364'}]]);
+ [9,{plans:ninthPlans,offset:200,baseline:'235851a139dfe89ca7b5f668bd3af65e71a24364'}],
+ [10,{plans:tenthPlans,offset:225,baseline:'7667d7030a2c987deca6c1081efceae4a38af736'}]]);
 const selectionSources={'./n4-source005-selection-batch003.js':selections.records,
  './n4-source005-selection-batch004.js':secondSelections.selections};
 function stable(value){
@@ -72,6 +75,9 @@ function prepare(batchNumber=1){
    row.status!=='PROVISIONAL_CONTENT_PENDING_REVIEW'||row.eligibleForPromotion!==false||draft.reviewerApproved!==false)
    throw new Error('AI full-entry source/draft/risk snapshot changed; reassess '+plan.selectionId);
   const collision=canonical.inspect({canonicalHeadword:snapshot.canonicalHeadword,kana:snapshot.correctedKana||row.kana});
+  if(snapshot.correctedKana&&snapshot.linguisticRisks.includes('SOURCE_READING_CONFLICT')&&
+   !['DEFER_FOR_EVIDENCE','REJECT_CANDIDATE'].includes(plan.recommendation))
+   throw new Error('Pending source-reading amendment requires full-entry deferral or rejection');
   if(!same(collision,plan.expectedCollision)||
    (collision.blockers.length&&!['DEFER_FOR_EVIDENCE','REJECT_CANDIDATE'].includes(plan.recommendation)))
    throw new Error('AI full-entry collision changed; reassess '+plan.selectionId);
@@ -91,9 +97,11 @@ function prepare(batchNumber=1){
     throw new Error('Master locale evidence limitation changed or omitted');
    if(localeLimitations.length&&comparison.evidenceScope!=='SELECTED_SENSE_IDENTITY_ONLY')
     throw new Error('Unverified Master meanings cannot establish complete bilingual equivalence');
-   if(!['DUPLICATE_SELECTED_SENSE','DISTINCT_HOMOPHONE','DISTINCT_SELECTED_SENSES','RELATED_POLYSEMOUS_SENSES','RELATED_DOMAIN_SENSES','AMBIGUOUS_SOURCE_SENSE','AMBIGUOUS_SOURCE_READING'].includes(comparison.relationship)||
+   if(!['DUPLICATE_SELECTED_SENSE','DISTINCT_HOMOPHONE','DISTINCT_SELECTED_SENSES','RELATED_POLYSEMOUS_SENSES','RELATED_DOMAIN_SENSES','NO_CURRENT_SAME_KANA_MATCH','AMBIGUOUS_SOURCE_SENSE','AMBIGUOUS_SOURCE_READING'].includes(comparison.relationship)||
     !same(comparison.masterIds,(related||[]).map(row=>row.id))||
-    !comparison.masterIds.length||comparison.masterIds.some(id=>!collision.sameKanaMasterIds.includes(id))||
+    (comparison.relationship==='NO_CURRENT_SAME_KANA_MATCH'?
+     comparison.masterIds.length!==0||collision.sameKanaMasterIds.length!==0:!comparison.masterIds.length)||
+    comparison.masterIds.some(id=>!collision.sameKanaMasterIds.includes(id))||
     typeof comparison.rationale!=='string'||!comparison.rationale.trim()||comparison.adjudicated!==false)
     throw new Error('Invalid authored Master sense comparison');
    if(plan.recommendation==='REJECT_CANDIDATE'&&comparison.relationship!=='DUPLICATE_SELECTED_SENSE')
@@ -115,9 +123,10 @@ function prepare(batchNumber=1){
      (limitations.length&&item.evidenceScope!=='SELECTED_SENSE_IDENTITY_ONLY'))
      throw new Error('Additional Master locale evidence limitation changed');
     if(!['RELATED_SELECTED_SENSES','DISTINCT_SELECTED_SENSES'].includes(item.relationship)||
-     !['SAME_KANA','DIFFERENT_KANA_SEMANTIC_OVERLAP'].includes(item.basis)||
+     !['SAME_KANA','DIFFERENT_KANA_SEMANTIC_OVERLAP','ORIGINAL_SOURCE_KANA'].includes(item.basis)||
      (item.basis==='SAME_KANA'&&!collision.sameKanaMasterIds.includes(current.id))||
      (item.basis==='DIFFERENT_KANA_SEMANTIC_OVERLAP'&&(current.kana===collision.kana||item.relationship!=='RELATED_SELECTED_SENSES'))||
+     (item.basis==='ORIGINAL_SOURCE_KANA'&&(current.kana!==row.kana||row.kana===collision.kana||snapshot.correctedKana!==collision.kana))||
      typeof item.rationale!=='string'||!item.rationale.trim()||item.adjudicated!==false)
      throw new Error('Invalid additional Master sense comparison');
     if(item.relationship==='RELATED_SELECTED_SENSES'&&plan.recommendation!=='DEFER_FOR_EVIDENCE')
@@ -148,17 +157,19 @@ function prepare(batchNumber=1){
   if(usage){
    const japanese=Object.hasOwn(plan.proposedChanges,'coreExampleJapanese')?plan.proposedChanges.coreExampleJapanese:snapshot.coreExampleJapanese;
    const kana=Object.hasOwn(plan.proposedChanges,'coreExampleKana')?plan.proposedChanges.coreExampleKana:snapshot.coreExampleKana;
-   if(usage.kind!=='BOUND_SUFFIX_IN_EXAMPLE'||usage.sourceHeadword!==row.japanese||usage.sourceKana!==row.kana||
-    usage.sourcePos!=='suf'||!row.sourcePosEvidence.includes('suf')||
+   const expectedPos=usage.kind==='BOUND_SUFFIX_IN_EXAMPLE'?'suf':usage.kind==='COUNTER_IN_NUMERAL_EXAMPLE'?'ctr':null;
+   if(!expectedPos||usage.sourceHeadword!==row.japanese||usage.sourceKana!==row.kana||
+    usage.sourcePos!==expectedPos||!row.sourcePosEvidence.includes(expectedPos)||
     typeof usage.exampleJapaneseSegment!=='string'||usage.exampleJapaneseSegment.length<=row.japanese.length||
     !usage.exampleJapaneseSegment.endsWith(row.japanese)||typeof japanese!=='string'||!japanese.includes(usage.exampleJapaneseSegment)||
     typeof usage.exampleKanaSegment!=='string'||usage.exampleKanaSegment.length<=row.kana.length||
     !usage.exampleKanaSegment.endsWith(row.kana)||typeof kana!=='string'||!kana.includes(usage.exampleKanaSegment)||
+    (expectedPos==='ctr'&&!/^[〇零一二三四五六七八九十百千万億兆0-9０-９]+$/.test(usage.exampleJapaneseSegment.slice(0,-row.japanese.length)))||
     usage.standaloneEvidenceClaimed!==false||usage.adjudicated!==false||
     typeof usage.rationale!=='string'||!usage.rationale.trim()||
     !plan.citations.some(c=>c.type==='DICTIONARY'&&c.url===usage.dictionaryUrl&&c.verifiedOn))
-    throw new Error('Invalid bound suffix usage evidence; no standalone approval is implied');
-   if(plan.recommendation!=='DEFER_FOR_EVIDENCE')throw new Error('Bound suffix placement remains pending; defer');
+    throw new Error('Invalid '+(expectedPos==='ctr'?'counter':'bound suffix')+' usage evidence; no standalone approval is implied');
+   if(plan.recommendation!=='DEFER_FOR_EVIDENCE')throw new Error((expectedPos==='ctr'?'Counter':'Bound suffix')+' placement remains pending; defer');
   }
   if(display){
    if(display.dictionary!=='JMdict'||display.sourceEntryId!==row.sourceEntryId||display.sourceForm!==row.japanese||
@@ -192,7 +203,9 @@ function prepare(batchNumber=1){
    modelProvenance:{family:'GPT-6',agent:'Codex',exactModelId:'NOT_EXPOSED',session:'2026-10-23 full-entry practice batch '+batchNumber},
    assessmentScope:'FULL_ENTRY_AI_ASSESSMENT',issueCategory:plan.issueCategory,
    original:{sourceHeadword:row.japanese,sourceKana:row.kana,draft:plan.expectedDraft},
-   proposed:{headword:row.japanese,kana:row.kana,draft:{...plan.expectedDraft,...plan.proposedChanges},
+   proposed:{headword:snapshot.canonicalHeadword,kana:snapshot.correctedKana||row.kana,draft:{...plan.expectedDraft,...plan.proposedChanges},
+    ...(snapshot.correctedKana?{existingReadingAmendment:{sourceKana:row.kana,effectiveKana:snapshot.correctedKana,
+     status:'PREEXISTING_CONTEXTUAL_AMENDMENT_NOT_EDITORIAL_ACCEPT',appliedByThisAssessment:false,sourcePreserved:true}}:{}),
     changes:plan.proposedChanges,sourcePreserved:true,contentChangeApplied:false},
    recommendation:plan.recommendation,confidence:plan.confidence,dimensions,
    rationale:plan.rationale,citations:plan.citations,remainingEvidence:plan.remainingEvidence,
@@ -233,6 +246,8 @@ function coverage(){
   peerComparisonSelectionIds:records.filter(row=>row.dimensions.collisions.relatedProvisionalComparisons?.length).map(row=>row.selectionId),
   additionalMasterComparisonSelectionIds:records.filter(row=>row.dimensions.collisions.additionalMasterComparisons?.length).map(row=>row.selectionId),
   boundSuffixEvidenceSelectionIds:records.filter(row=>row.dimensions.japaneseExample.targetUsageEvidence?.kind==='BOUND_SUFFIX_IN_EXAMPLE').map(row=>row.selectionId),
+  counterUsageEvidenceSelectionIds:records.filter(row=>row.dimensions.japaneseExample.targetUsageEvidence?.kind==='COUNTER_IN_NUMERAL_EXAMPLE').map(row=>row.selectionId),
+  existingReadingAmendmentSelectionIds:records.filter(row=>row.proposed.existingReadingAmendment).map(row=>row.selectionId),
   searchOnlyFormSelectionIds:records.filter(row=>row.dimensions.orthographyPos.headwordDisplayEvidence?.status==='SEARCH_ONLY_KANJI_FORM').map(row=>row.selectionId),
   deferredSelectionIds:records.filter(row=>row.recommendation==='DEFER_FOR_EVIDENCE').map(row=>row.selectionId),
   rejectedSelectionIds:records.filter(row=>row.recommendation==='REJECT_CANDIDATE').map(row=>row.selectionId),
