@@ -8,10 +8,16 @@ const resolution=require('../web/data/v170-linguistic-risk-resolution.js');
 const readiness=require('../web/data/v170-release-readiness-audit.js');
 const before=JSON.stringify(master.entries),sourceBefore=JSON.stringify(workbook.prepare());
 const report=assessment.prepare();
+const reading=assessment.prepareReading();
+assert.strictEqual(assessment.validate(reading).recommendations,15);
+assert.strictEqual(reading.entriesWithoutThisScopedAssessment,485);
+const assessedIds=[...report.records,...reading.records].map(row=>row.selectionId);
+assert.strictEqual(new Set(assessedIds).size,18);
+assert.deepStrictEqual(assessedIds.sort(),require('../web/data/v170-provisional-reading-amendments.js').records.map(row=>row.selectionId).sort());
 assert.strictEqual(report.totalAllocated,500);
 assert.deepStrictEqual(report.records.map(row=>row.proposed.masterId),['V000147','V000758','V001437']);
 assert.strictEqual(assessment.validate(report).recommendations,3);
-for(const row of report.records){
+for(const row of [...report.records,...reading.records]){
  assert.strictEqual(row.sourceRef,'Source005:'+row.sourceSnapshot.sourceEntryId);
  assert.strictEqual(row.original.sourceKana,row.sourceSnapshot.kana);
  assert(row.original.sourceKana!==row.proposed.kana);
@@ -24,4 +30,6 @@ assert.strictEqual(readiness.audit().riskResolved,0);
 assert.strictEqual(JSON.stringify(master.entries),before);
 assert.strictEqual(JSON.stringify(workbook.prepare()),sourceBefore);
 console.log('V170_AI_ASSESSMENT_REPORT='+JSON.stringify(report));
+console.log('V170_AI_READING_ASSESSMENT_REPORT='+JSON.stringify(reading));
+console.log('PASS: fifteen cited reading-only AI recommendations complete scoped coverage of all 18 amendments; zero full-entry approvals or risk closures');
 console.log('PASS: three cited AI duplicate recommendations match the live 500-entry workbook and 1500-entry Master without approving, resolving or promoting');
