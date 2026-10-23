@@ -12,12 +12,15 @@ const reading=assessment.prepareReading();
 const priority=assessment.preparePriority();
 const full=assessment.prepareFullEntry();
 const full2=assessment.prepareFullEntry(2),coverage=assessment.fullEntryCoverage();
-const full3=assessment.prepareFullEntry(3),full4=assessment.prepareFullEntry(4);
+const full3=assessment.prepareFullEntry(3),full4=assessment.prepareFullEntry(4),full5=assessment.prepareFullEntry(5);
+assert.strictEqual(assessment.validate(full5).fullEntryAssessments,25);
+assert.deepStrictEqual(full5.records.map(row=>row.selectionId),workbook.prepare().batches.flatMap(batch=>batch.records).slice(100,125).map(row=>row.selectionId));
+assert.deepStrictEqual(full5.recommendationCounts,{AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:3,REJECT_CANDIDATE:22});
 assert.strictEqual(assessment.validate(full4).fullEntryAssessments,25);
 assert.deepStrictEqual(full4.records.map(row=>row.selectionId),workbook.prepare().batches.flatMap(batch=>batch.records).slice(75,100).map(row=>row.selectionId));
 assert.deepStrictEqual(full4.recommendationCounts,{AI_RECOMMEND_ACCEPT:18,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:3,REJECT_CANDIDATE:4});
 const packetSources=new Map(require('../web/data/v170-review-packets.js').prepare().records.map(p=>[p.selectionId,p.source]));
-for(const row of full4.records.slice(21)){
+for(const row of [...full4.records.slice(21),...full5.records]){
  const packet=packetSources.get(row.selectionId);
  assert.deepStrictEqual(row.sourceSnapshot.sourcePosEvidence,packet.posEvidence);
  assert.deepStrictEqual(row.dimensions.sourceTraceability.sourceSelection,{selectionId:row.selectionId,...packet});
@@ -31,8 +34,8 @@ assert.strictEqual(full3.recommendationCounts.AI_RECOMMEND_CORRECT,3);
 assert.strictEqual(full3.recommendationCounts.DEFER_FOR_EVIDENCE,2);
 assert.strictEqual(full3.recommendationCounts.REJECT_CANDIDATE,1);
 assert.strictEqual(assessment.validate(full2).fullEntryAssessments,25);
-assert.strictEqual(assessment.validate(coverage).fullEntryAssessments,100);
-assert.strictEqual(coverage.entriesWithoutFullEntryAssessment,400);
+assert.strictEqual(assessment.validate(coverage).fullEntryAssessments,125);
+assert.strictEqual(coverage.entriesWithoutFullEntryAssessment,375);
 assert.deepStrictEqual(full2.records.map(row=>row.selectionId),workbook.prepare().batches.flatMap(batch=>batch.records).slice(25,50).map(row=>row.selectionId));
 assert.strictEqual(full2.recommendationCounts.AI_RECOMMEND_ACCEPT,21);
 assert.strictEqual(full2.recommendationCounts.AI_RECOMMEND_CORRECT,1);
@@ -50,7 +53,8 @@ assert.strictEqual(new Set([...allRecords,...full.records].map(row=>row.selectio
 assert.strictEqual(new Set([...allRecords,...full.records,...full2.records].map(row=>row.selectionId)).size,73);
 assert.strictEqual(new Set([...allRecords,...full.records,...full2.records,...full3.records].map(row=>row.selectionId)).size,98);
 assert.strictEqual(new Set([...allRecords,...full.records,...full2.records,...full3.records,...full4.records].map(row=>row.selectionId)).size,123);
-for(const row of [...full.records,...full2.records,...full3.records,...full4.records]){
+assert.strictEqual(new Set([...allRecords,...full.records,...full2.records,...full3.records,...full4.records,...full5.records].map(row=>row.selectionId)).size,148);
+for(const row of [...full.records,...full2.records,...full3.records,...full4.records,...full5.records]){
  assert.strictEqual(row.sourceRef,'Source005:'+row.sourceSnapshot.sourceEntryId);
  assert.strictEqual(Object.keys(row.dimensions).length,11);
  assert.throws(()=>manifest.manifest(workbook.prepare(),[row]),/Unsupported review decision/);
@@ -93,9 +97,10 @@ console.log('V170_AI_FULL_ENTRY_ASSESSMENT_REPORT='+JSON.stringify(full));
 console.log('V170_AI_FULL_ENTRY_BATCH2_REPORT='+JSON.stringify(full2));
 console.log('V170_AI_FULL_ENTRY_BATCH3_REPORT='+JSON.stringify(full3));
 console.log('V170_AI_FULL_ENTRY_BATCH4_REPORT='+JSON.stringify(full4));
+console.log('V170_AI_FULL_ENTRY_BATCH5_REPORT='+JSON.stringify(full5));
 console.log('V170_AI_FULL_ENTRY_COVERAGE_REPORT='+JSON.stringify(coverage));
-console.log('PASS: four practice batches have 100 full-entry AI assessments; 80 acceptance recommendations, six proposed corrections, nine deferrals, five rejection recommendations, 400 without full-entry assessments and zero production decisions');
+console.log('PASS: five practice batches have 125 full-entry AI assessments; 80 acceptance recommendations, six proposed corrections, twelve deferrals, twenty-seven rejection recommendations, 375 without full-entry assessments and zero production decisions');
 console.log('PASS: first 25-entry practice batch has 25 full-entry AI assessments across 11 dimensions; 22 acceptance recommendations, two proposed corrections, one deferral and zero production decisions');
-console.log('PASS: five priority deferrals complete scoped coverage of all 23 source-reading conflicts; with 100 full-entry assessments, 123 distinct entries have AI recommendations and 377 have none; all 500 decisions stay pending');
+console.log('PASS: five priority deferrals complete scoped coverage of all 23 source-reading conflicts; with 125 full-entry assessments, 148 distinct entries have AI recommendations and 352 have none; all 500 decisions stay pending');
 console.log('PASS: fifteen cited reading-only AI recommendations complete scoped coverage of all 18 amendments; zero full-entry approvals or risk closures');
 console.log('PASS: three cited AI duplicate recommendations match the live 500-entry workbook and 1500-entry Master without approving, resolving or promoting');

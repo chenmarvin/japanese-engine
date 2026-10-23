@@ -9,6 +9,7 @@ const secondSelections=require('./n4-source005-selection-batch004.js');
 const secondPlans=require('./v170-ai-full-entry-assessment-data-002.js');
 const thirdPlans=require('./v170-ai-full-entry-assessment-data-003.js');
 const fourthPlans=require('./v170-ai-full-entry-assessment-data-004.js');
+const fifthPlans=require('./v170-ai-full-entry-assessment-data-005.js');
 const master=require('./master-vocabulary.js');
 function freeze(value){
  if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}
@@ -18,10 +19,12 @@ freeze(plans);
 freeze(secondPlans);
 freeze(thirdPlans);
 freeze(fourthPlans);
+freeze(fifthPlans);
 const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41434022fb7385'}],
  [2,{plans:secondPlans,offset:25,baseline:'052bd52f7ac5ab85efabe6b50b73440a82d595f4'}],
  [3,{plans:thirdPlans,offset:50,baseline:'6db03bf64eed363fd6061496ab4fd49c361a1cd0'}],
- [4,{plans:fourthPlans,offset:75,baseline:'960b933d5feb84c81492480d8f1ade0ed6b63e67'}]]);
+ [4,{plans:fourthPlans,offset:75,baseline:'960b933d5feb84c81492480d8f1ade0ed6b63e67'}],
+ [5,{plans:fifthPlans,offset:100,baseline:'c5498473d7994c0e4387622a062a23bd4ad00fe5'}]]);
 const selectionSources={'./n4-source005-selection-batch003.js':selections.records,
  './n4-source005-selection-batch004.js':secondSelections.selections};
 function stable(value){
@@ -65,9 +68,21 @@ function prepare(batchNumber=1){
    if(!same(current,expected))throw new Error('AI full-entry related Master snapshot changed; reassess '+plan.selectionId);
    return current;
   });
+  const comparison=plan.masterComparison;
+  if(batchNumber===5&&!comparison)throw new Error('Missing authored Master sense comparison');
+  if(comparison){
+   if(!['DUPLICATE_SELECTED_SENSE','DISTINCT_HOMOPHONE','AMBIGUOUS_SOURCE_SENSE'].includes(comparison.relationship)||
+    !same(comparison.masterIds,(related||[]).map(row=>row.id))||
+    !comparison.masterIds.length||comparison.masterIds.some(id=>!collision.sameKanaMasterIds.includes(id))||
+    typeof comparison.rationale!=='string'||!comparison.rationale.trim()||comparison.adjudicated!==false)
+    throw new Error('Invalid authored Master sense comparison');
+   if(plan.recommendation==='REJECT_CANDIDATE'&&comparison.relationship!=='DUPLICATE_SELECTED_SENSE')
+    throw new Error('Distinct or ambiguous homophones require adjudication, not duplicate rejection');
+  }
   const dimensions={...plan.dimensions,
    collisions:{finding:collision.blockers.length?'CANONICAL_REVIEW_REQUIRED':'NO_CURRENT_CANONICAL_COLLISION',basis:'REPOSITORY_COMPARISON',evidence:collision,
     rationale:'Exact headword/kana and same-kana comparison against the current Master; synonym overlap is not ruled out.',
+    ...(comparison?{authoredComparison:comparison}:{}),
     ...(related?{relatedMasterSnapshots:related,relatedEvidenceScope:'Authored family/semantic comparisons, not exact canonical duplicates or automatic rejection.'}:{})},
    sourceTraceability:{finding:'REPOSITORY_MATCH',basis:'REPOSITORY_COMPARISON',sourceRef:row.sourceRef,
     sourceSelection:plan.expectedSelection,rationale:'Exact source identity, POS and retained-selection metadata match. Selection is not lexical acceptance or assigned JLPT membership.'}};

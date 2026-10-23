@@ -5,7 +5,8 @@ const firstPlans=require('../web/data/v170-ai-full-entry-assessment-data.js');
 const secondPlans=require('../web/data/v170-ai-full-entry-assessment-data-002.js');
 const thirdPlans=require('../web/data/v170-ai-full-entry-assessment-data-003.js');
 const fourthPlans=require('../web/data/v170-ai-full-entry-assessment-data-004.js');
-const plans=[...firstPlans,...secondPlans,...thirdPlans,...fourthPlans],byId=new Map(plans.map(p=>[p.selectionId,p]));
+const fifthPlans=require('../web/data/v170-ai-full-entry-assessment-data-005.js');
+const plans=[...firstPlans,...secondPlans,...thirdPlans,...fourthPlans,...fifthPlans],byId=new Map(plans.map(p=>[p.selectionId,p]));
 const browser=require('../web/v170-browser-drafts.js'),master=require('../web/data/master-vocabulary.js');
 const source3={records:plans.filter(p=>!p.selectionSourcePath||p.selectionSourcePath.endsWith('003.js')).map(p=>clone(p.expectedSelection))};
 const source4={selections:plans.filter(p=>p.selectionSourcePath?.endsWith('004.js')).map(p=>clone(p.expectedSelection))};
@@ -35,14 +36,14 @@ assert.strictEqual(report.records.length,25);assert.strictEqual(report.practiceB
 assert.strictEqual(report.entriesWithoutThisFullEntryBatch,475);
 assert.strictEqual(Object.hasOwn(report,'entriesWithoutFullEntryAssessment'),false);
 assert.strictEqual(JSON.stringify(report.recommendationCounts),JSON.stringify({AI_RECOMMEND_ACCEPT:21,AI_RECOMMEND_CORRECT:1,DEFER_FOR_EVIDENCE:3,REJECT_CANDIDATE:0}));
-assert.strictEqual(summary.fullEntryAssessmentCount,100);assert.strictEqual(summary.entriesWithoutFullEntryAssessment,400);
+assert.strictEqual(summary.fullEntryAssessmentCount,125);assert.strictEqual(summary.entriesWithoutFullEntryAssessment,375);
 assert.strictEqual(summary.recommendationCounts.AI_RECOMMEND_ACCEPT,80);
-assert.strictEqual(summary.correctionSelectionIds.length,6);assert.strictEqual(summary.deferredSelectionIds.length,9);
-assert.strictEqual(summary.rejectedSelectionIds.length,5);
+assert.strictEqual(summary.correctionSelectionIds.length,6);assert.strictEqual(summary.deferredSelectionIds.length,12);
+assert.strictEqual(summary.rejectedSelectionIds.length,27);
 assert.strictEqual(summary.fullEntryApprovals,0);assert.strictEqual(summary.editorialDecisions,0);
-assert.strictEqual(assessment.validateCoverage(clone(summary)).fullEntryAssessments,100);
+assert.strictEqual(assessment.validateCoverage(clone(summary)).fullEntryAssessments,125);
 assert.strictEqual(assessment.validate(clone(report)).riskClosures,0);
-assert.throws(()=>assessment.prepare(5),/Unsupported/);assert.throws(()=>assessment.prepare('2'),/Unsupported/);
+assert.throws(()=>assessment.prepare(6),/Unsupported/);assert.throws(()=>assessment.prepare('2'),/Unsupported/);
 for(const row of report.records){
  assert.strictEqual(row.assessmentScope,'FULL_ENTRY_AI_ASSESSMENT');assert.strictEqual(row.reviewerType,'AI');
  assert.strictEqual(Object.keys(row.dimensions).length,11);assert.strictEqual(row.reviewerApproved,false);
@@ -80,9 +81,9 @@ const api={prepareFullEntry:assessment.prepare,fullEntryCoverage:assessment.cove
 const script=load('scripts/v170-export-ai-assessment.js',{fs,'../web/data/v170-ai-editorial-assessment.js':api});
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'v170-full2-'));
 try{
- for(const [selector,count] of [['full-entry',25],['full-entry-2',25],['full-entry-coverage',100]]){
+ for(const [selector,count] of [['full-entry',25],['full-entry-2',25],['full-entry-coverage',125]]){
   const file=path.join(dir,selector+'.json');assert.strictEqual(script.exportAssessment(file,selector).recommendations,count);
   api.validate(JSON.parse(fs.readFileSync(file,'utf8')));assert.throws(()=>script.exportAssessment(file,selector),/EEXIST/);
  }
 }finally{fs.rmSync(dir,{recursive:true,force:true});}
-console.log('PASS: batch 2 remains stable while 100-entry coverage preserves six corrections, nine deferrals, five rejection recommendations and zero approvals');
+console.log('PASS: batch 2 remains stable while 125-entry coverage preserves six corrections, twelve deferrals, twenty-seven rejection recommendations and zero approvals');

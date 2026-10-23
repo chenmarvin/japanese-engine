@@ -2,7 +2,7 @@
 const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm'),os=require('os');
 const clone=value=>JSON.parse(JSON.stringify(value));
 const p1=require('../web/data/v170-ai-full-entry-assessment-data.js'),p2=require('../web/data/v170-ai-full-entry-assessment-data-002.js');
-const p3=require('../web/data/v170-ai-full-entry-assessment-data-003.js'),p4=require('../web/data/v170-ai-full-entry-assessment-data-004.js'),plans=[...p1,...p2,...p3,...p4],byId=new Map(plans.map(p=>[p.selectionId,p]));
+const p3=require('../web/data/v170-ai-full-entry-assessment-data-003.js'),p4=require('../web/data/v170-ai-full-entry-assessment-data-004.js'),p5=require('../web/data/v170-ai-full-entry-assessment-data-005.js'),plans=[...p1,...p2,...p3,...p4,...p5],byId=new Map(plans.map(p=>[p.selectionId,p]));
 const source3={records:plans.filter(p=>!p.selectionSourcePath||p.selectionSourcePath.endsWith('003.js')).map(p=>clone(p.expectedSelection))};
 const source4={selections:plans.filter(p=>p.selectionSourcePath?.endsWith('004.js')).map(p=>clone(p.expectedSelection))};
 const master={entries:clone(require('../web/data/master-vocabulary.js').entries)};
@@ -28,7 +28,7 @@ const assessment=load('web/data/v170-ai-full-entry-assessment.js',bindings),befo
 const report=assessment.prepare(3),coverage=assessment.coverage();
 assert.strictEqual(report.records.length,25);assert.strictEqual(report.entriesWithoutThisFullEntryBatch,475);
 assert.strictEqual(JSON.stringify(report.recommendationCounts),JSON.stringify({AI_RECOMMEND_ACCEPT:19,AI_RECOMMEND_CORRECT:3,DEFER_FOR_EVIDENCE:2,REJECT_CANDIDATE:1}));
-assert.strictEqual(coverage.fullEntryAssessmentCount,100);assert.strictEqual(coverage.entriesWithoutFullEntryAssessment,400);
+assert.strictEqual(coverage.fullEntryAssessmentCount,125);assert.strictEqual(coverage.entriesWithoutFullEntryAssessment,375);
 assert.strictEqual(coverage.rejectedSelectionIds[0],'N4S005B004R113');
 assert.strictEqual(assessment.validate(clone(report)).editorialDecisions,0);
 const duplicate=report.records.find(r=>r.selectionId==='N4S005B004R113');
