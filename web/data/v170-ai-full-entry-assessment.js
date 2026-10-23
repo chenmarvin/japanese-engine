@@ -12,6 +12,7 @@ const fourthPlans=require('./v170-ai-full-entry-assessment-data-004.js');
 const fifthPlans=require('./v170-ai-full-entry-assessment-data-005.js');
 const sixthPlans=require('./v170-ai-full-entry-assessment-data-006.js');
 const seventhPlans=require('./v170-ai-full-entry-assessment-data-007.js');
+const eighthPlans=require('./v170-ai-full-entry-assessment-data-008.js');
 const master=require('./master-vocabulary.js');
 function freeze(value){
  if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}
@@ -24,13 +25,15 @@ freeze(fourthPlans);
 freeze(fifthPlans);
 freeze(sixthPlans);
 freeze(seventhPlans);
+freeze(eighthPlans);
 const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41434022fb7385'}],
  [2,{plans:secondPlans,offset:25,baseline:'052bd52f7ac5ab85efabe6b50b73440a82d595f4'}],
  [3,{plans:thirdPlans,offset:50,baseline:'6db03bf64eed363fd6061496ab4fd49c361a1cd0'}],
  [4,{plans:fourthPlans,offset:75,baseline:'960b933d5feb84c81492480d8f1ade0ed6b63e67'}],
  [5,{plans:fifthPlans,offset:100,baseline:'c5498473d7994c0e4387622a062a23bd4ad00fe5'}],
  [6,{plans:sixthPlans,offset:125,baseline:'de33c07efe82920e828d1b400f5f905845b1169a'}],
- [7,{plans:seventhPlans,offset:150,baseline:'572a37f4f22874f82b8ba2482381abc61471aa6d'}]]);
+ [7,{plans:seventhPlans,offset:150,baseline:'572a37f4f22874f82b8ba2482381abc61471aa6d'}],
+ [8,{plans:eighthPlans,offset:175,baseline:'47c6818464c7fbd013cb3e9e1b06b9c2f9d1156a'}]]);
 const selectionSources={'./n4-source005-selection-batch003.js':selections.records,
  './n4-source005-selection-batch004.js':secondSelections.selections};
 function stable(value){
@@ -53,7 +56,7 @@ function prepare(batchNumber=1){
  const packetSelections=plans.some(p=>p.selectionSourcePath==='./v170-review-packets.js')?
   require('./v170-review-packets.js').prepare().records.map(p=>({selectionId:p.selectionId,...p.source})):null;
  const records=plans.map(plan=>{
-  if(batchNumber===7&&!plan.expectedWorkbookRow)throw new Error('Missing native workbook snapshot');
+  if(batchNumber>=7&&!plan.expectedWorkbookRow)throw new Error('Missing native workbook snapshot');
   const row=rows.find(row=>row.selectionId===plan.selectionId),draft=row?.review;
   const source=row&&Object.fromEntries(Object.keys(plan.expectedSource).map(key=>[key,row[key]]));
   const snapshot=draft&&{selectionId:row.selectionId,romaji:draft.romaji,baseForm:draft.baseForm,
@@ -76,7 +79,7 @@ function prepare(batchNumber=1){
    return current;
   });
   const comparison=plan.masterComparison;
-  if([5,6,7].includes(batchNumber)&&!comparison)throw new Error('Missing authored Master sense comparison');
+  if(batchNumber>=5&&!comparison)throw new Error('Missing authored Master sense comparison');
   if(comparison){
    const localeLimitations=(related||[]).flatMap(row=>Object.entries(row.meanings)
     .filter(([locale,value])=>!value.trim()||/^待審[:：]/.test(value))
@@ -85,7 +88,7 @@ function prepare(batchNumber=1){
     throw new Error('Master locale evidence limitation changed or omitted');
    if(localeLimitations.length&&comparison.evidenceScope!=='SELECTED_SENSE_IDENTITY_ONLY')
     throw new Error('Unverified Master meanings cannot establish complete bilingual equivalence');
-   if(!['DUPLICATE_SELECTED_SENSE','DISTINCT_HOMOPHONE','AMBIGUOUS_SOURCE_SENSE','AMBIGUOUS_SOURCE_READING'].includes(comparison.relationship)||
+   if(!['DUPLICATE_SELECTED_SENSE','DISTINCT_HOMOPHONE','DISTINCT_SELECTED_SENSES','RELATED_POLYSEMOUS_SENSES','AMBIGUOUS_SOURCE_SENSE','AMBIGUOUS_SOURCE_READING'].includes(comparison.relationship)||
     !same(comparison.masterIds,(related||[]).map(row=>row.id))||
     !comparison.masterIds.length||comparison.masterIds.some(id=>!collision.sameKanaMasterIds.includes(id))||
     typeof comparison.rationale!=='string'||!comparison.rationale.trim()||comparison.adjudicated!==false)
@@ -93,6 +96,34 @@ function prepare(batchNumber=1){
    if(plan.recommendation==='REJECT_CANDIDATE'&&comparison.relationship!=='DUPLICATE_SELECTED_SENSE')
     throw new Error('Distinct or ambiguous homophones require adjudication, not duplicate rejection');
   }
+  // Different readings can still overlap semantically; mixed homophones need per-identity comparisons.
+  const additional=plan.additionalMasterComparisons;
+  if(additional){
+   const ids=additional.map(c=>c.masterSnapshot?.id);
+   if(!additional.length||new Set(ids).size!==ids.length||ids.some(id=>comparison?.masterIds.includes(id)))
+    throw new Error('Invalid additional Master comparison identities');
+   for(const item of additional){
+    const entry=master.entries.find(row=>row.id===item.masterSnapshot?.id);
+    const current=entry&&{id:entry.id,japanese:entry.japanese,kana:entry.kana,pos:entry.pos,meanings:entry.meanings};
+    if(!current||!same(current,item.masterSnapshot))throw new Error('Additional Master snapshot changed; reassess '+plan.selectionId);
+    const limitations=Object.entries(current.meanings).filter(([locale,value])=>!value.trim()||/^待審[:：]/.test(value))
+     .map(([locale,value])=>({masterId:current.id,locale,value,status:'EXISTING_MASTER_MEANING_UNVERIFIED'}));
+    if(!same(item.masterLocaleLimitations,limitations)||
+     (limitations.length&&item.evidenceScope!=='SELECTED_SENSE_IDENTITY_ONLY'))
+     throw new Error('Additional Master locale evidence limitation changed');
+    if(!['RELATED_SELECTED_SENSES','DISTINCT_SELECTED_SENSES'].includes(item.relationship)||
+     !['SAME_KANA','DIFFERENT_KANA_SEMANTIC_OVERLAP'].includes(item.basis)||
+     (item.basis==='SAME_KANA'&&!collision.sameKanaMasterIds.includes(current.id))||
+     (item.basis==='DIFFERENT_KANA_SEMANTIC_OVERLAP'&&(current.kana===collision.kana||item.relationship!=='RELATED_SELECTED_SENSES'))||
+     typeof item.rationale!=='string'||!item.rationale.trim()||item.adjudicated!==false)
+     throw new Error('Invalid additional Master sense comparison');
+    if(item.relationship==='RELATED_SELECTED_SENSES'&&plan.recommendation!=='DEFER_FOR_EVIDENCE')
+     throw new Error('Unadjudicated semantic overlap requires deferral');
+   }
+  }
+  if(batchNumber>=8&&!same([...comparison.masterIds,...(additional||[])
+   .filter(item=>item.basis==='SAME_KANA').map(item=>item.masterSnapshot.id)].sort(),[...collision.sameKanaMasterIds].sort()))
+   throw new Error('Incomplete same-kana Master comparisons; reassess '+plan.selectionId);
   const peers=plan.provisionalPeerComparisons;
   if(peers){
    if(!peers.length||new Set(peers.map(peer=>peer.selectionId)).size!==peers.length)
@@ -113,6 +144,7 @@ function prepare(batchNumber=1){
     rationale:'Exact headword/kana and same-kana comparison against the current Master; synonym overlap is not ruled out.',
     ...(comparison?{authoredComparison:comparison}:{}),
     ...(peers?{relatedProvisionalComparisons:peers}:{}),
+    ...(additional?{additionalMasterComparisons:additional}:{}),
     ...(related?{relatedMasterSnapshots:related,relatedEvidenceScope:'Authored family/semantic comparisons, not exact canonical duplicates or automatic rejection.'}:{})},
    sourceTraceability:{finding:'REPOSITORY_MATCH',basis:'REPOSITORY_COMPARISON',sourceRef:row.sourceRef,
     sourceSelection:plan.expectedSelection,rationale:'Exact source identity, POS and retained-selection metadata match. Selection is not lexical acceptance or assigned JLPT membership.'}};
@@ -166,9 +198,11 @@ function coverage(){
   correctionSelectionIds:records.filter(row=>row.recommendation==='AI_RECOMMEND_CORRECT').map(row=>row.selectionId),
   proposedChangeSelectionIds:records.filter(row=>Object.keys(row.proposed.changes).length).map(row=>row.selectionId),
   peerComparisonSelectionIds:records.filter(row=>row.dimensions.collisions.relatedProvisionalComparisons?.length).map(row=>row.selectionId),
+  additionalMasterComparisonSelectionIds:records.filter(row=>row.dimensions.collisions.additionalMasterComparisons?.length).map(row=>row.selectionId),
   deferredSelectionIds:records.filter(row=>row.recommendation==='DEFER_FOR_EVIDENCE').map(row=>row.selectionId),
   rejectedSelectionIds:records.filter(row=>row.recommendation==='REJECT_CANDIDATE').map(row=>row.selectionId),
-  masterMeaningLimitationSelectionIds:records.filter(row=>row.dimensions.collisions.authoredComparison?.masterLocaleLimitations?.length).map(row=>row.selectionId),
+  masterMeaningLimitationSelectionIds:records.filter(row=>row.dimensions.collisions.authoredComparison?.masterLocaleLimitations?.length||
+   row.dimensions.collisions.additionalMasterComparisons?.some(item=>item.masterLocaleLimitations.length)).map(row=>row.selectionId),
   fullEntryApprovals:0,editorialDecisions:0,riskClosures:0,approvalImplied:false,promotionPerformed:false});
 }
 function validateCoverage(report){

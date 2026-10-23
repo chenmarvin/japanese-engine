@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm'),os=require('os');
 const clone=x=>JSON.parse(JSON.stringify(x));
-const groups=['','-002','-003','-004','-005','-006','-007'].map(s=>require('../web/data/v170-ai-full-entry-assessment-data'+s+'.js'));
+const groups=['','-002','-003','-004','-005','-006','-007','-008'].map(s=>require('../web/data/v170-ai-full-entry-assessment-data'+s+'.js'));
 const plans=groups.flat(),byId=new Map(plans.map(p=>[p.selectionId,p]));
 const source3={records:plans.filter(p=>!p.selectionSourcePath||p.selectionSourcePath.endsWith('003.js')).map(p=>clone(p.expectedSelection))};
 const source4={selections:plans.filter(p=>p.selectionSourcePath==='./n4-source005-selection-batch004.js').map(p=>clone(p.expectedSelection))};
@@ -21,13 +21,13 @@ const a=load('web/data/v170-ai-full-entry-assessment.js'),before=JSON.stringify(
 const report=a.prepare(7),coverage=a.coverage();
 assert.strictEqual(report.fullEntryAssessmentCount,25);
 assert.strictEqual(JSON.stringify(report.recommendationCounts),JSON.stringify({AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:13,REJECT_CANDIDATE:12}));
-assert.strictEqual(coverage.fullEntryAssessmentCount,175);assert.strictEqual(coverage.entriesWithoutFullEntryAssessment,325);
-assert.strictEqual(JSON.stringify(coverage.recommendationCounts),JSON.stringify({AI_RECOMMEND_ACCEPT:80,AI_RECOMMEND_CORRECT:6,DEFER_FOR_EVIDENCE:27,REJECT_CANDIDATE:62}));
-assert.strictEqual(coverage.correctionSelectionIds.length,6);assert.strictEqual(coverage.proposedChangeSelectionIds.length,8);
-assert.strictEqual(JSON.stringify(coverage.peerComparisonSelectionIds),JSON.stringify(['V170S005D000067','V170S005D000068','V170S005D000075','V170S005D000076']));
-assert.strictEqual(coverage.masterMeaningLimitationSelectionIds.length,4);
+assert.strictEqual(coverage.fullEntryAssessmentCount,200);assert.strictEqual(coverage.entriesWithoutFullEntryAssessment,300);
+assert.strictEqual(JSON.stringify(coverage.recommendationCounts),JSON.stringify({AI_RECOMMEND_ACCEPT:80,AI_RECOMMEND_CORRECT:6,DEFER_FOR_EVIDENCE:39,REJECT_CANDIDATE:75}));
+assert.strictEqual(coverage.correctionSelectionIds.length,6);assert.strictEqual(coverage.proposedChangeSelectionIds.length,9);
+assert.strictEqual(JSON.stringify(coverage.peerComparisonSelectionIds),JSON.stringify(['V170S005D000067','V170S005D000068','V170S005D000075','V170S005D000076','V170S005D000080']));
+assert.strictEqual(coverage.masterMeaningLimitationSelectionIds.length,7);
 assert.strictEqual(a.validate(clone(report)).editorialDecisions,0);assert.strictEqual(a.validateCoverage(clone(coverage)).riskClosures,0);
-assert.throws(()=>a.prepare(8),/Unsupported/);
+assert.throws(()=>a.prepare(9),/Unsupported/);
 const rec=i=>report.records[i];
 assert.strictEqual(rec(1).original.sourceHeadword,'ＦＡＸ');assert.strictEqual(rec(1).proposed.headword,'ＦＡＸ');assert.strictEqual(rec(1).dimensions.collisions.evidence.headword,'FAX');
 for(const i of [1,16]){const c=rec(i).dimensions.collisions.authoredComparison;assert.strictEqual(c.evidenceScope,'SELECTED_SENSE_IDENTITY_ONLY');assert.strictEqual(c.masterLocaleLimitations[0].status,'EXISTING_MASTER_MEANING_UNVERIFIED');}
@@ -50,6 +50,6 @@ const risk=risks.find(r=>r.selectionId===rec(9).selectionId),oldRisk=clone(risk)
 for(const field of ['proposedChangeSelectionIds','peerComparisonSelectionIds','masterMeaningLimitationSelectionIds']){const fake=clone(coverage);fake[field]=[];assert.throws(()=>a.validateCoverage(fake),/changed or stale/);}
 const api={prepareFullEntry:a.prepare,fullEntryCoverage:a.coverage,validate:r=>r.schema==='V170-AI-FULL-ENTRY-COVERAGE-1'?a.validateCoverage(r):a.validate(r)};
 const cli=load('scripts/v170-export-ai-assessment.js',{fs,'../web/data/v170-ai-editorial-assessment.js':api}),dir=fs.mkdtempSync(path.join(os.tmpdir(),'v170-full7-'));
-try{for(const [selector,count]of [['full-entry-7',25],['full-entry-coverage',175]]){const file=path.join(dir,selector+'.json');assert.strictEqual(cli.exportAssessment(file,selector).recommendations,count);api.validate(JSON.parse(fs.readFileSync(file,'utf8')));assert.throws(()=>cli.exportAssessment(file,selector),/EEXIST/);}}finally{fs.rmSync(dir,{recursive:true,force:true});}
+try{for(const [selector,count]of [['full-entry-7',25],['full-entry-coverage',200]]){const file=path.join(dir,selector+'.json');assert.strictEqual(cli.exportAssessment(file,selector).recommendations,count);api.validate(JSON.parse(fs.readFileSync(file,'utf8')));assert.throws(()=>cli.exportAssessment(file,selector),/EEXIST/);}}finally{fs.rmSync(dir,{recursive:true,force:true});}
 assert.strictEqual(JSON.stringify({rows,packets,master,risks}),before);
 console.log('PASS: batch 7 preserves distinct homophones, four pending peer comparisons, five risk flags, full native source snapshots, two additional unapplied proposals under deferral, and unverified Master locales');
