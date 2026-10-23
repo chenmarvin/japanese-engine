@@ -57,3 +57,5 @@ Focused tests cover missing dimensions, fabricated JLPT levels, forged recommend
 - **Zero full-entry editorial approvals**, **500 PENDING editorial decisions**, **63 unresolved linguistic risks**, **1,500 approved Master entries** and **20 provisional practice batches**.
 
 Next assess practice batch 2 in full, retain all unresolved findings and do not apply a recommendation as an editorial signature. The first batch covers general-purpose selection materialization, not complete source XML revalidation or certified N4 membership. No source/draft content, allocation, published version, merge, tag, release or promotion is changed or authorized by this report.
+
+The above counts describe batch 1 at authorship. For current cross-batch totals use the `full-entry-coverage` export and [batch 2 report](v170-ai-full-entry-batch-2-2026-10-23.md). The original per-report `entriesWithoutFullEntryAssessment` field means entries outside that report; its historical format is preserved.
