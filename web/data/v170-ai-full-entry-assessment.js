@@ -10,6 +10,7 @@ const secondPlans=require('./v170-ai-full-entry-assessment-data-002.js');
 const thirdPlans=require('./v170-ai-full-entry-assessment-data-003.js');
 const fourthPlans=require('./v170-ai-full-entry-assessment-data-004.js');
 const fifthPlans=require('./v170-ai-full-entry-assessment-data-005.js');
+const sixthPlans=require('./v170-ai-full-entry-assessment-data-006.js');
 const master=require('./master-vocabulary.js');
 function freeze(value){
  if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}
@@ -20,11 +21,13 @@ freeze(secondPlans);
 freeze(thirdPlans);
 freeze(fourthPlans);
 freeze(fifthPlans);
+freeze(sixthPlans);
 const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41434022fb7385'}],
  [2,{plans:secondPlans,offset:25,baseline:'052bd52f7ac5ab85efabe6b50b73440a82d595f4'}],
  [3,{plans:thirdPlans,offset:50,baseline:'6db03bf64eed363fd6061496ab4fd49c361a1cd0'}],
  [4,{plans:fourthPlans,offset:75,baseline:'960b933d5feb84c81492480d8f1ade0ed6b63e67'}],
- [5,{plans:fifthPlans,offset:100,baseline:'c5498473d7994c0e4387622a062a23bd4ad00fe5'}]]);
+ [5,{plans:fifthPlans,offset:100,baseline:'c5498473d7994c0e4387622a062a23bd4ad00fe5'}],
+ [6,{plans:sixthPlans,offset:125,baseline:'de33c07efe82920e828d1b400f5f905845b1169a'}]]);
 const selectionSources={'./n4-source005-selection-batch003.js':selections.records,
  './n4-source005-selection-batch004.js':secondSelections.selections};
 function stable(value){
@@ -69,9 +72,16 @@ function prepare(batchNumber=1){
    return current;
   });
   const comparison=plan.masterComparison;
-  if(batchNumber===5&&!comparison)throw new Error('Missing authored Master sense comparison');
+  if([5,6].includes(batchNumber)&&!comparison)throw new Error('Missing authored Master sense comparison');
   if(comparison){
-   if(!['DUPLICATE_SELECTED_SENSE','DISTINCT_HOMOPHONE','AMBIGUOUS_SOURCE_SENSE'].includes(comparison.relationship)||
+   const localeLimitations=(related||[]).flatMap(row=>Object.entries(row.meanings)
+    .filter(([locale,value])=>!value.trim()||/^待審[:：]/.test(value))
+    .map(([locale,value])=>({masterId:row.id,locale,value,status:'EXISTING_MASTER_MEANING_UNVERIFIED'})));
+   if(!same(comparison.masterLocaleLimitations||[],localeLimitations))
+    throw new Error('Master locale evidence limitation changed or omitted');
+   if(localeLimitations.length&&comparison.evidenceScope!=='SELECTED_SENSE_IDENTITY_ONLY')
+    throw new Error('Unverified Master meanings cannot establish complete bilingual equivalence');
+   if(!['DUPLICATE_SELECTED_SENSE','DISTINCT_HOMOPHONE','AMBIGUOUS_SOURCE_SENSE','AMBIGUOUS_SOURCE_READING'].includes(comparison.relationship)||
     !same(comparison.masterIds,(related||[]).map(row=>row.id))||
     !comparison.masterIds.length||comparison.masterIds.some(id=>!collision.sameKanaMasterIds.includes(id))||
     typeof comparison.rationale!=='string'||!comparison.rationale.trim()||comparison.adjudicated!==false)
@@ -136,6 +146,7 @@ function coverage(){
   correctionSelectionIds:records.filter(row=>row.recommendation==='AI_RECOMMEND_CORRECT').map(row=>row.selectionId),
   deferredSelectionIds:records.filter(row=>row.recommendation==='DEFER_FOR_EVIDENCE').map(row=>row.selectionId),
   rejectedSelectionIds:records.filter(row=>row.recommendation==='REJECT_CANDIDATE').map(row=>row.selectionId),
+  masterMeaningLimitationSelectionIds:records.filter(row=>row.dimensions.collisions.authoredComparison?.masterLocaleLimitations?.length).map(row=>row.selectionId),
   fullEntryApprovals:0,editorialDecisions:0,riskClosures:0,approvalImplied:false,promotionPerformed:false});
 }
 function validateCoverage(report){

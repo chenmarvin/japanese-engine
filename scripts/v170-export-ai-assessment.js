@@ -2,14 +2,14 @@
 const fs=require('fs');
 function exportAssessment(outputPath,batch='duplicates'){
  if(typeof outputPath!=='string'||!outputPath.trim())throw new TypeError('Output path required');
- if(!['duplicates','reading','priority','full-entry','full-entry-2','full-entry-3','full-entry-4','full-entry-5','full-entry-coverage'].includes(batch))throw new TypeError('Unsupported AI assessment batch');
+ if(!['duplicates','reading','priority','full-entry','full-entry-2','full-entry-3','full-entry-4','full-entry-5','full-entry-6','full-entry-coverage'].includes(batch))throw new TypeError('Unsupported AI assessment batch');
  const assessment=require('../web/data/v170-ai-editorial-assessment.js');
- const report=batch==='full-entry-coverage'?assessment.fullEntryCoverage():batch==='full-entry-5'?assessment.prepareFullEntry(5):batch==='full-entry-4'?assessment.prepareFullEntry(4):batch==='full-entry-3'?assessment.prepareFullEntry(3):batch==='full-entry-2'?assessment.prepareFullEntry(2):batch==='full-entry'?assessment.prepareFullEntry():batch==='priority'?assessment.preparePriority():batch==='reading'?assessment.prepareReading():assessment.prepare();assessment.validate(report);
+ const report=batch==='full-entry-coverage'?assessment.fullEntryCoverage():batch==='full-entry-6'?assessment.prepareFullEntry(6):batch==='full-entry-5'?assessment.prepareFullEntry(5):batch==='full-entry-4'?assessment.prepareFullEntry(4):batch==='full-entry-3'?assessment.prepareFullEntry(3):batch==='full-entry-2'?assessment.prepareFullEntry(2):batch==='full-entry'?assessment.prepareFullEntry():batch==='priority'?assessment.preparePriority():batch==='reading'?assessment.prepareReading():assessment.prepare();assessment.validate(report);
  fs.writeFileSync(outputPath,JSON.stringify(report,null,2)+'\n',{encoding:'utf8',flag:'wx'});
  return {path:outputPath,recommendations:report.recommendationCount,editorialDecisions:0,promotionPerformed:false};
 }
 if(require.main===module){
- if(![3,4].includes(process.argv.length)){console.error('Usage: node scripts/v170-export-ai-assessment.js OUTPUT.json [duplicates|reading|priority|full-entry|full-entry-2|full-entry-3|full-entry-4|full-entry-5|full-entry-coverage]');process.exitCode=2;}
+ if(![3,4].includes(process.argv.length)){console.error('Usage: node scripts/v170-export-ai-assessment.js OUTPUT.json [duplicates|reading|priority|full-entry|full-entry-2|full-entry-3|full-entry-4|full-entry-5|full-entry-6|full-entry-coverage]');process.exitCode=2;}
  else try{console.log(JSON.stringify(exportAssessment(process.argv[2],process.argv[3])));}
  catch(error){console.error(error.message);process.exitCode=1;}
 }
