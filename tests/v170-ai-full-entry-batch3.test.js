@@ -2,15 +2,16 @@
 const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm'),os=require('os');
 const clone=value=>JSON.parse(JSON.stringify(value));
 const p1=require('../web/data/v170-ai-full-entry-assessment-data.js'),p2=require('../web/data/v170-ai-full-entry-assessment-data-002.js');
-const p3=require('../web/data/v170-ai-full-entry-assessment-data-003.js'),p4=require('../web/data/v170-ai-full-entry-assessment-data-004.js'),p5=require('../web/data/v170-ai-full-entry-assessment-data-005.js'),p6=require('../web/data/v170-ai-full-entry-assessment-data-006.js'),plans=[...p1,...p2,...p3,...p4,...p5,...p6],byId=new Map(plans.map(p=>[p.selectionId,p]));
+const p3=require('../web/data/v170-ai-full-entry-assessment-data-003.js'),p4=require('../web/data/v170-ai-full-entry-assessment-data-004.js'),p5=require('../web/data/v170-ai-full-entry-assessment-data-005.js'),p6=require('../web/data/v170-ai-full-entry-assessment-data-006.js'),p7=require('../web/data/v170-ai-full-entry-assessment-data-007.js'),plans=[...p1,...p2,...p3,...p4,...p5,...p6,...p7],byId=new Map(plans.map(p=>[p.selectionId,p]));
 const source3={records:plans.filter(p=>!p.selectionSourcePath||p.selectionSourcePath.endsWith('003.js')).map(p=>clone(p.expectedSelection))};
 const source4={selections:plans.filter(p=>p.selectionSourcePath?.endsWith('004.js')).map(p=>clone(p.expectedSelection))};
 const master={entries:clone(require('../web/data/master-vocabulary.js').entries)};
 const canonical=require('../web/data/v170-canonical-collision-gate.js'),browser=require('../web/v170-browser-drafts.js');
-const rows=browser.records.map(d=>({selectionId:d.selectionId,...clone(byId.get(d.selectionId)?.expectedSource||{}),
+const rows=browser.records.map(d=>byId.get(d.selectionId)?.expectedWorkbookRow?clone(byId.get(d.selectionId).expectedWorkbookRow):({selectionId:d.selectionId,...clone(byId.get(d.selectionId)?.expectedSource||{}),
  status:'PROVISIONAL_CONTENT_PENDING_REVIEW',eligibleForPromotion:false,
  review:{...clone(d),draftReviewNote:d.reviewNote,reviewerApproved:false}}));
-let collisionChanged=false,riskRows=[];
+const baseRisks=plans.filter(p=>p.expectedDraft.linguisticRisks.length).map(p=>({selectionId:p.selectionId,reasons:clone(p.expectedDraft.linguisticRisks)}));
+let collisionChanged=false,riskRows=clone(baseRisks);
 function load(filename,bindings){
  const file=path.join(__dirname,'..',filename),module={exports:{}};
  vm.runInNewContext(fs.readFileSync(file,'utf8'),{module,require:name=>Object.hasOwn(bindings,name)?bindings[name]:require(path.resolve(path.dirname(file),name))},{filename:file});
@@ -28,7 +29,7 @@ const assessment=load('web/data/v170-ai-full-entry-assessment.js',bindings),befo
 const report=assessment.prepare(3),coverage=assessment.coverage();
 assert.strictEqual(report.records.length,25);assert.strictEqual(report.entriesWithoutThisFullEntryBatch,475);
 assert.strictEqual(JSON.stringify(report.recommendationCounts),JSON.stringify({AI_RECOMMEND_ACCEPT:19,AI_RECOMMEND_CORRECT:3,DEFER_FOR_EVIDENCE:2,REJECT_CANDIDATE:1}));
-assert.strictEqual(coverage.fullEntryAssessmentCount,150);assert.strictEqual(coverage.entriesWithoutFullEntryAssessment,350);
+assert.strictEqual(coverage.fullEntryAssessmentCount,175);assert.strictEqual(coverage.entriesWithoutFullEntryAssessment,325);
 assert.strictEqual(coverage.rejectedSelectionIds[0],'N4S005B004R113');
 assert.strictEqual(assessment.validate(clone(report)).editorialDecisions,0);
 const duplicate=report.records.find(r=>r.selectionId==='N4S005B004R113');
@@ -65,7 +66,7 @@ const m=master.entries.find(r=>r.id==='V001399'),saved=clone(m);m.meanings.en='c
 assert.throws(()=>assessment.prepare(3),/related Master snapshot changed/);Object.assign(m,saved);
 const target=rows[50],old=clone(target);target.review.coreExampleKana='changed';
 assert.throws(()=>assessment.coverage(),/snapshot changed/);Object.assign(target,old);
-riskRows=[{selectionId:target.selectionId,reasons:['NEW_RISK']}];assert.throws(()=>assessment.coverage(),/snapshot changed/);riskRows=[];
+riskRows=[{selectionId:target.selectionId,reasons:['NEW_RISK']}];assert.throws(()=>assessment.coverage(),/snapshot changed/);riskRows=clone(baseRisks);
 [rows[50],rows[51]]=[rows[51],rows[50]];assert.throws(()=>assessment.prepare(3),/allocation changed/);[rows[50],rows[51]]=[rows[51],rows[50]];
 const changed=clone(coverage);changed.rejectedSelectionIds=[];assert.throws(()=>assessment.validateCoverage(changed),/changed or stale/);
 assert.strictEqual(JSON.stringify(rows),before);

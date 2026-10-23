@@ -7,19 +7,22 @@ const thirdPlans=require('../web/data/v170-ai-full-entry-assessment-data-003.js'
 const fourthPlans=require('../web/data/v170-ai-full-entry-assessment-data-004.js');
 const fifthPlans=require('../web/data/v170-ai-full-entry-assessment-data-005.js');
 const sixthPlans=require('../web/data/v170-ai-full-entry-assessment-data-006.js');
-const plans=[...firstPlans,...secondPlans,...thirdPlans,...fourthPlans,...fifthPlans,...sixthPlans],byId=new Map(plans.map(p=>[p.selectionId,p]));
+const seventhPlans=require('../web/data/v170-ai-full-entry-assessment-data-007.js');
+const plans=[...firstPlans,...secondPlans,...thirdPlans,...fourthPlans,...fifthPlans,...sixthPlans,...seventhPlans],byId=new Map(plans.map(p=>[p.selectionId,p]));
 const browser=require('../web/v170-browser-drafts.js'),master=require('../web/data/master-vocabulary.js');
 const source3={records:plans.filter(p=>!p.selectionSourcePath||p.selectionSourcePath.endsWith('003.js')).map(p=>clone(p.expectedSelection))};
 const source4={selections:plans.filter(p=>p.selectionSourcePath?.endsWith('004.js')).map(p=>clone(p.expectedSelection))};
 const masterFixture={entries:clone(master.entries)};
 let rows=browser.records.map(draft=>{
  const plan=byId.get(draft.selectionId),sourceEntryId='fixture-'+draft.selectionId;
+ if(plan?.expectedWorkbookRow)return clone(plan.expectedWorkbookRow);
  return {selectionId:draft.selectionId,sourceEntryId,sourceRef:'Source005:'+sourceEntryId,
   japanese:draft.canonicalHeadword,kana:'fixture',...clone(plan?.expectedSource||{}),
   status:'PROVISIONAL_CONTENT_PENDING_REVIEW',eligibleForPromotion:false,
   review:{...clone(draft),draftReviewNote:draft.reviewNote,reviewerApproved:false}};
 });
-let riskRows=[];
+const baseRisks=plans.filter(p=>p.expectedDraft.linguisticRisks.length).map(p=>({selectionId:p.selectionId,reasons:clone(p.expectedDraft.linguisticRisks)}));
+let riskRows=clone(baseRisks);
 function load(filename,bindings){
  const file=path.join(__dirname,'..',filename),module={exports:{}};
  vm.runInNewContext(fs.readFileSync(file,'utf8'),{module,require:name=>Object.hasOwn(bindings,name)?bindings[name]:require(path.resolve(path.dirname(file),name))},{filename:file});
@@ -37,14 +40,14 @@ assert.strictEqual(report.records.length,25);assert.strictEqual(report.practiceB
 assert.strictEqual(report.entriesWithoutThisFullEntryBatch,475);
 assert.strictEqual(Object.hasOwn(report,'entriesWithoutFullEntryAssessment'),false);
 assert.strictEqual(JSON.stringify(report.recommendationCounts),JSON.stringify({AI_RECOMMEND_ACCEPT:21,AI_RECOMMEND_CORRECT:1,DEFER_FOR_EVIDENCE:3,REJECT_CANDIDATE:0}));
-assert.strictEqual(summary.fullEntryAssessmentCount,150);assert.strictEqual(summary.entriesWithoutFullEntryAssessment,350);
+assert.strictEqual(summary.fullEntryAssessmentCount,175);assert.strictEqual(summary.entriesWithoutFullEntryAssessment,325);
 assert.strictEqual(summary.recommendationCounts.AI_RECOMMEND_ACCEPT,80);
-assert.strictEqual(summary.correctionSelectionIds.length,6);assert.strictEqual(summary.deferredSelectionIds.length,14);
-assert.strictEqual(summary.rejectedSelectionIds.length,50);
+assert.strictEqual(summary.correctionSelectionIds.length,6);assert.strictEqual(summary.deferredSelectionIds.length,27);
+assert.strictEqual(summary.rejectedSelectionIds.length,62);
 assert.strictEqual(summary.fullEntryApprovals,0);assert.strictEqual(summary.editorialDecisions,0);
-assert.strictEqual(assessment.validateCoverage(clone(summary)).fullEntryAssessments,150);
+assert.strictEqual(assessment.validateCoverage(clone(summary)).fullEntryAssessments,175);
 assert.strictEqual(assessment.validate(clone(report)).riskClosures,0);
-assert.throws(()=>assessment.prepare(7),/Unsupported/);assert.throws(()=>assessment.prepare('2'),/Unsupported/);
+assert.throws(()=>assessment.prepare(8),/Unsupported/);assert.throws(()=>assessment.prepare('2'),/Unsupported/);
 for(const row of report.records){
  assert.strictEqual(row.assessmentScope,'FULL_ENTRY_AI_ASSESSMENT');assert.strictEqual(row.reviewerType,'AI');
  assert.strictEqual(Object.keys(row.dimensions).length,11);assert.strictEqual(row.reviewerApproved,false);
@@ -73,7 +76,7 @@ target.review.coreExampleTranslations.en='changed';assert.throws(()=>assessment.
 source4.selections[0].sourceGloss='changed';assert.throws(()=>assessment.prepare(2),/snapshot changed/);source4.selections[0]=clone(secondPlans[4].expectedSelection);
 const related=masterFixture.entries.find(r=>r.id==='V000758'),old=clone(related);
 related.meanings.en='changed';assert.throws(()=>assessment.prepare(2),/related Master snapshot changed/);Object.assign(related,old);
-riskRows=[{selectionId:target.selectionId,reasons:['NEW_RISK']}];assert.throws(()=>assessment.coverage(),/snapshot changed/);riskRows=[];
+riskRows=[{selectionId:target.selectionId,reasons:['NEW_RISK']}];assert.throws(()=>assessment.coverage(),/snapshot changed/);riskRows=clone(baseRisks);
 rows[0].review.romaji='changed';assert.throws(()=>assessment.coverage(),/snapshot changed/);rows[0].review.romaji=firstPlans[0].expectedDraft.romaji;
 [rows[25],rows[26]]=[rows[26],rows[25]];assert.throws(()=>assessment.prepare(2),/allocation changed/);[rows[25],rows[26]]=[rows[26],rows[25]];
 assert.strictEqual(JSON.stringify(rows),before);assert.strictEqual(JSON.stringify(assessment.prepare()),JSON.stringify(first));
@@ -82,9 +85,9 @@ const api={prepareFullEntry:assessment.prepare,fullEntryCoverage:assessment.cove
 const script=load('scripts/v170-export-ai-assessment.js',{fs,'../web/data/v170-ai-editorial-assessment.js':api});
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'v170-full2-'));
 try{
- for(const [selector,count] of [['full-entry',25],['full-entry-2',25],['full-entry-coverage',150]]){
+ for(const [selector,count] of [['full-entry',25],['full-entry-2',25],['full-entry-coverage',175]]){
   const file=path.join(dir,selector+'.json');assert.strictEqual(script.exportAssessment(file,selector).recommendations,count);
   api.validate(JSON.parse(fs.readFileSync(file,'utf8')));assert.throws(()=>script.exportAssessment(file,selector),/EEXIST/);
  }
 }finally{fs.rmSync(dir,{recursive:true,force:true});}
-console.log('PASS: batch 2 remains stable while 150-entry coverage preserves six corrections, fourteen deferrals, fifty rejection recommendations and zero approvals');
+console.log('PASS: batch 2 remains stable while 175-entry coverage preserves six primary correction recommendations, twenty-seven deferrals, sixty-two rejection recommendations and zero approvals');

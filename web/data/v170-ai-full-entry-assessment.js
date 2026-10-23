@@ -11,6 +11,7 @@ const thirdPlans=require('./v170-ai-full-entry-assessment-data-003.js');
 const fourthPlans=require('./v170-ai-full-entry-assessment-data-004.js');
 const fifthPlans=require('./v170-ai-full-entry-assessment-data-005.js');
 const sixthPlans=require('./v170-ai-full-entry-assessment-data-006.js');
+const seventhPlans=require('./v170-ai-full-entry-assessment-data-007.js');
 const master=require('./master-vocabulary.js');
 function freeze(value){
  if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}
@@ -22,12 +23,14 @@ freeze(thirdPlans);
 freeze(fourthPlans);
 freeze(fifthPlans);
 freeze(sixthPlans);
+freeze(seventhPlans);
 const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41434022fb7385'}],
  [2,{plans:secondPlans,offset:25,baseline:'052bd52f7ac5ab85efabe6b50b73440a82d595f4'}],
  [3,{plans:thirdPlans,offset:50,baseline:'6db03bf64eed363fd6061496ab4fd49c361a1cd0'}],
  [4,{plans:fourthPlans,offset:75,baseline:'960b933d5feb84c81492480d8f1ade0ed6b63e67'}],
  [5,{plans:fifthPlans,offset:100,baseline:'c5498473d7994c0e4387622a062a23bd4ad00fe5'}],
- [6,{plans:sixthPlans,offset:125,baseline:'de33c07efe82920e828d1b400f5f905845b1169a'}]]);
+ [6,{plans:sixthPlans,offset:125,baseline:'de33c07efe82920e828d1b400f5f905845b1169a'}],
+ [7,{plans:seventhPlans,offset:150,baseline:'572a37f4f22874f82b8ba2482381abc61471aa6d'}]]);
 const selectionSources={'./n4-source005-selection-batch003.js':selections.records,
  './n4-source005-selection-batch004.js':secondSelections.selections};
 function stable(value){
@@ -50,6 +53,7 @@ function prepare(batchNumber=1){
  const packetSelections=plans.some(p=>p.selectionSourcePath==='./v170-review-packets.js')?
   require('./v170-review-packets.js').prepare().records.map(p=>({selectionId:p.selectionId,...p.source})):null;
  const records=plans.map(plan=>{
+  if(batchNumber===7&&!plan.expectedWorkbookRow)throw new Error('Missing native workbook snapshot');
   const row=rows.find(row=>row.selectionId===plan.selectionId),draft=row?.review;
   const source=row&&Object.fromEntries(Object.keys(plan.expectedSource).map(key=>[key,row[key]]));
   const snapshot=draft&&{selectionId:row.selectionId,romaji:draft.romaji,baseForm:draft.baseForm,
@@ -57,7 +61,7 @@ function prepare(batchNumber=1){
    coreExampleJapanese:draft.coreExampleJapanese,coreExampleKana:draft.coreExampleKana,
    coreExampleTranslations:draft.coreExampleTranslations,status:'Draft',eligibleForPromotion:false,
    linguisticRisks:risks.get(row.selectionId)||[],correctedKana:draft.correctedKana||''};
-  if(!row||!same(source,plan.expectedSource)||!same(snapshot,plan.expectedDraft)||
+  if(!row||(plan.expectedWorkbookRow&&!same(row,plan.expectedWorkbookRow))||!same(source,plan.expectedSource)||!same(snapshot,plan.expectedDraft)||
    !same((plan.selectionSourcePath==='./v170-review-packets.js'?packetSelections:selectionSources[plan.selectionSourcePath||'./n4-source005-selection-batch003.js']).find(s=>(s.selectionId||s.reviewId)===plan.selectionId),plan.expectedSelection)||
    row.status!=='PROVISIONAL_CONTENT_PENDING_REVIEW'||row.eligibleForPromotion!==false||draft.reviewerApproved!==false)
    throw new Error('AI full-entry source/draft/risk snapshot changed; reassess '+plan.selectionId);
@@ -72,7 +76,7 @@ function prepare(batchNumber=1){
    return current;
   });
   const comparison=plan.masterComparison;
-  if([5,6].includes(batchNumber)&&!comparison)throw new Error('Missing authored Master sense comparison');
+  if([5,6,7].includes(batchNumber)&&!comparison)throw new Error('Missing authored Master sense comparison');
   if(comparison){
    const localeLimitations=(related||[]).flatMap(row=>Object.entries(row.meanings)
     .filter(([locale,value])=>!value.trim()||/^待審[:：]/.test(value))
@@ -89,10 +93,26 @@ function prepare(batchNumber=1){
    if(plan.recommendation==='REJECT_CANDIDATE'&&comparison.relationship!=='DUPLICATE_SELECTED_SENSE')
     throw new Error('Distinct or ambiguous homophones require adjudication, not duplicate rejection');
   }
+  const peers=plan.provisionalPeerComparisons;
+  if(peers){
+   if(!peers.length||new Set(peers.map(peer=>peer.selectionId)).size!==peers.length)
+    throw new Error('Invalid provisional peer comparison');
+   for(const peer of peers){
+    const current=rows.find(row=>row.selectionId===peer.selectionId);
+    if(peer.selectionId===plan.selectionId||!current||!same(current,peer.sourceSnapshot)||
+     !same(risks.get(peer.selectionId)||[],peer.linguisticRisks)||
+     !['RELATED_SELECTED_SENSES','OVERLAPPING_SELECTED_SENSES'].includes(peer.relationship)||
+     typeof peer.rationale!=='string'||!peer.rationale.trim()||peer.adjudicated!==false)
+     throw new Error('Provisional peer snapshot or relationship changed; reassess '+plan.selectionId);
+   }
+   if(plan.recommendation==='REJECT_CANDIDATE')
+    throw new Error('Unadjudicated provisional peers require a separate-slot decision before rejection');
+  }
   const dimensions={...plan.dimensions,
    collisions:{finding:collision.blockers.length?'CANONICAL_REVIEW_REQUIRED':'NO_CURRENT_CANONICAL_COLLISION',basis:'REPOSITORY_COMPARISON',evidence:collision,
     rationale:'Exact headword/kana and same-kana comparison against the current Master; synonym overlap is not ruled out.',
     ...(comparison?{authoredComparison:comparison}:{}),
+    ...(peers?{relatedProvisionalComparisons:peers}:{}),
     ...(related?{relatedMasterSnapshots:related,relatedEvidenceScope:'Authored family/semantic comparisons, not exact canonical duplicates or automatic rejection.'}:{})},
    sourceTraceability:{finding:'REPOSITORY_MATCH',basis:'REPOSITORY_COMPARISON',sourceRef:row.sourceRef,
     sourceSelection:plan.expectedSelection,rationale:'Exact source identity, POS and retained-selection metadata match. Selection is not lexical acceptance or assigned JLPT membership.'}};
@@ -144,6 +164,8 @@ function coverage(){
   batchIds:reports.map(report=>report.batchId),totalAllocated:500,recommendationCount:records.length,
   fullEntryAssessmentCount:ids.size,entriesWithoutFullEntryAssessment:500-ids.size,recommendationCounts,
   correctionSelectionIds:records.filter(row=>row.recommendation==='AI_RECOMMEND_CORRECT').map(row=>row.selectionId),
+  proposedChangeSelectionIds:records.filter(row=>Object.keys(row.proposed.changes).length).map(row=>row.selectionId),
+  peerComparisonSelectionIds:records.filter(row=>row.dimensions.collisions.relatedProvisionalComparisons?.length).map(row=>row.selectionId),
   deferredSelectionIds:records.filter(row=>row.recommendation==='DEFER_FOR_EVIDENCE').map(row=>row.selectionId),
   rejectedSelectionIds:records.filter(row=>row.recommendation==='REJECT_CANDIDATE').map(row=>row.selectionId),
   masterMeaningLimitationSelectionIds:records.filter(row=>row.dimensions.collisions.authoredComparison?.masterLocaleLimitations?.length).map(row=>row.selectionId),

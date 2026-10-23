@@ -1,15 +1,16 @@
 'use strict';
 const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm'),os=require('os');
 const clone=x=>JSON.parse(JSON.stringify(x));
-const groups=['','-002','-003','-004','-005','-006'].map(s=>require('../web/data/v170-ai-full-entry-assessment-data'+s+'.js'));
+const groups=['','-002','-003','-004','-005','-006','-007'].map(s=>require('../web/data/v170-ai-full-entry-assessment-data'+s+'.js'));
 const plans=groups.flat(),byId=new Map(plans.map(p=>[p.selectionId,p]));
 const source3={records:plans.filter(p=>!p.selectionSourcePath||p.selectionSourcePath.endsWith('003.js')).map(p=>clone(p.expectedSelection))};
 const source4={selections:plans.filter(p=>p.selectionSourcePath==='./n4-source005-selection-batch004.js').map(p=>clone(p.expectedSelection))};
 const packets=plans.filter(p=>p.selectionSourcePath==='./v170-review-packets.js').map(p=>{const {selectionId,...source}=clone(p.expectedSelection);return {selectionId,source};});
 const browser=require('../web/v170-browser-drafts.js'),canonical=require('../web/data/v170-canonical-collision-gate.js');
 const master={entries:clone(require('../web/data/master-vocabulary.js').entries)};
-const rows=browser.records.map(d=>({selectionId:d.selectionId,...clone(byId.get(d.selectionId)?.expectedSource||{}),status:'PROVISIONAL_CONTENT_PENDING_REVIEW',eligibleForPromotion:false,review:{...clone(d),draftReviewNote:d.reviewNote,reviewerApproved:false}}));
-let risks=[],changedCollision=false;
+const rows=browser.records.map(d=>byId.get(d.selectionId)?.expectedWorkbookRow?clone(byId.get(d.selectionId).expectedWorkbookRow):({selectionId:d.selectionId,...clone(byId.get(d.selectionId)?.expectedSource||{}),status:'PROVISIONAL_CONTENT_PENDING_REVIEW',eligibleForPromotion:false,review:{...clone(d),draftReviewNote:d.reviewNote,reviewerApproved:false}}));
+const baseRisks=plans.filter(p=>p.expectedDraft.linguisticRisks.length).map(p=>({selectionId:p.selectionId,reasons:clone(p.expectedDraft.linguisticRisks)}));
+let risks=clone(baseRisks),changedCollision=false;
 const bindings={
  './v170-expansion-review-workbook.js':{prepare:()=>({batches:[{records:rows}]})},
  './v170-linguistic-risk-triage.js':{prepare:()=>({records:risks})},
@@ -22,8 +23,8 @@ const a=load('web/data/v170-ai-full-entry-assessment.js'),before=JSON.stringify(
 const report=a.prepare(4),coverage=a.coverage();
 assert.strictEqual(JSON.stringify(report.recommendationCounts),JSON.stringify({AI_RECOMMEND_ACCEPT:18,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:3,REJECT_CANDIDATE:4}));
 assert.strictEqual(report.fullEntryAssessmentCount,25);assert.strictEqual(report.entriesWithoutThisFullEntryBatch,475);
-assert.strictEqual(coverage.fullEntryAssessmentCount,150);assert.strictEqual(coverage.entriesWithoutFullEntryAssessment,350);
-assert.strictEqual(JSON.stringify(coverage.recommendationCounts),JSON.stringify({AI_RECOMMEND_ACCEPT:80,AI_RECOMMEND_CORRECT:6,DEFER_FOR_EVIDENCE:14,REJECT_CANDIDATE:50}));
+assert.strictEqual(coverage.fullEntryAssessmentCount,175);assert.strictEqual(coverage.entriesWithoutFullEntryAssessment,325);
+assert.strictEqual(JSON.stringify(coverage.recommendationCounts),JSON.stringify({AI_RECOMMEND_ACCEPT:80,AI_RECOMMEND_CORRECT:6,DEFER_FOR_EVIDENCE:27,REJECT_CANDIDATE:62}));
 assert.strictEqual(a.validate(clone(report)).editorialDecisions,0);assert.strictEqual(a.validateCoverage(clone(coverage)).riskClosures,0);
 for(const [i,id,pos]of [[21,'V000212',['n','pn']],[22,'V000512',['adj-pn']],[23,'V000513',['n','pn']],[24,'V000644',['aux-v','v5aru','vi']]]){
  const row=report.records[i];assert.strictEqual(row.recommendation,'REJECT_CANDIDATE');assert.strictEqual(row.sourceSnapshot.sourceOrigin,'SOURCE005_DISCOVERY');
@@ -43,13 +44,13 @@ for(const field of ['posEvidence','entryId','sourceCategory','kana']){const old=
 for(const id of ['V000212','V000512','V000513','V000644','V000563']){const m=master.entries.find(x=>x.id===id),old=clone(m);m.meanings.en='changed';assert.throws(()=>a.prepare(4),/related Master snapshot changed/);Object.assign(m,old);}
 changedCollision=true;assert.throws(()=>a.prepare(4),/collision changed/);changedCollision=false;
 const target=rows[96],old=clone(target);target.sourcePosEvidence=['V1'];assert.throws(()=>a.coverage(),/snapshot changed/);Object.assign(target,old);
-risks=[{selectionId:target.selectionId,reasons:['NEW_RISK']}];assert.throws(()=>a.coverage(),/snapshot changed/);risks=[];
+risks=[{selectionId:target.selectionId,reasons:['NEW_RISK']}];assert.throws(()=>a.coverage(),/snapshot changed/);risks=clone(baseRisks);
 [rows[95],rows[96]]=[rows[96],rows[95]];assert.throws(()=>a.prepare(4),/allocation changed/);[rows[95],rows[96]]=[rows[96],rows[95]];
 const unsafe=clone(groups[3]);unsafe[24].recommendation='AI_RECOMMEND_ACCEPT';assert.throws(()=>load('web/data/v170-ai-full-entry-assessment.js',{'./v170-ai-full-entry-assessment-data-004.js':unsafe}).prepare(4),/collision changed/);
 // A newly authored correction-required finding cannot evade the positive gate under a different correction label.
 const correction=clone(groups[3]);correction[1].dimensions.orthographyPos.finding='CORRECTION_REQUIRED_FOR_REUSE';assert.throws(()=>load('web/data/v170-ai-full-entry-assessment.js',{'./v170-ai-full-entry-assessment-data-004.js':correction}).prepare(4),/Unresolved evidence/);
 const api={prepareFullEntry:a.prepare,fullEntryCoverage:a.coverage,validate:r=>r.schema==='V170-AI-FULL-ENTRY-COVERAGE-1'?a.validateCoverage(r):a.validate(r)};
 const cli=load('scripts/v170-export-ai-assessment.js',{fs,'../web/data/v170-ai-editorial-assessment.js':api}),dir=fs.mkdtempSync(path.join(os.tmpdir(),'v170-full4-'));
-try{for(const [selector,count]of [['full-entry-4',25],['full-entry-coverage',150]]){const file=path.join(dir,selector+'.json');assert.strictEqual(cli.exportAssessment(file,selector).recommendations,count);api.validate(JSON.parse(fs.readFileSync(file,'utf8')));assert.throws(()=>cli.exportAssessment(file,selector),/EEXIST/);}}finally{fs.rmSync(dir,{recursive:true,force:true});}
+try{for(const [selector,count]of [['full-entry-4',25],['full-entry-coverage',175]]){const file=path.join(dir,selector+'.json');assert.strictEqual(cli.exportAssessment(file,selector).recommendations,count);api.validate(JSON.parse(fs.readFileSync(file,'utf8')));assert.throws(()=>cli.exportAssessment(file,selector),/EEXIST/);}}finally{fs.rmSync(dir,{recursive:true,force:true});}
 assert.strictEqual(JSON.stringify({rows,packets,master}),before);
 console.log('PASS: batch 4 binds reserve/discovery source formats and raw POS, preserves four duplicate blockers and three deferrals, and guards correction-required findings without editorial approval');
