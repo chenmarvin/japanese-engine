@@ -73,7 +73,7 @@ function validate(report){
  if(!report||report.schema!==SCHEMA)throw new Error('Unsupported AI assessment schema');
  if(report.batchId==='V170-AI-CONTEXTUAL-READINGS-001')return require('./v170-ai-reading-assessment.js').validate(report);
  if(report.batchId==='V170-AI-PRIORITY-LEXICAL-001')return require('./v170-ai-priority-assessment.js').validate(report);
- if(['V170-AI-FULL-ENTRY-001','V170-AI-FULL-ENTRY-002','V170-AI-FULL-ENTRY-003','V170-AI-FULL-ENTRY-004','V170-AI-FULL-ENTRY-005','V170-AI-FULL-ENTRY-006','V170-AI-FULL-ENTRY-007','V170-AI-FULL-ENTRY-008'].includes(report.batchId))return require('./v170-ai-full-entry-assessment.js').validate(report);
+ if(['V170-AI-FULL-ENTRY-001','V170-AI-FULL-ENTRY-002','V170-AI-FULL-ENTRY-003','V170-AI-FULL-ENTRY-004','V170-AI-FULL-ENTRY-005','V170-AI-FULL-ENTRY-006','V170-AI-FULL-ENTRY-007','V170-AI-FULL-ENTRY-008','V170-AI-FULL-ENTRY-009'].includes(report.batchId))return require('./v170-ai-full-entry-assessment.js').validate(report);
  if(!same(report,prepare()))throw new Error('AI assessment content/provenance changed or stale; reassess');
  return Object.freeze({recommendations:report.records.length,editorialDecisions:0,riskClosures:0,promotionPerformed:false});
 }
