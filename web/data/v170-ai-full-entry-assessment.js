@@ -7,6 +7,7 @@ const selections=require('./n4-source005-selection-batch003.js');
 const plans=require('./v170-ai-full-entry-assessment-data.js');
 const secondSelections=require('./n4-source005-selection-batch004.js');
 const secondPlans=require('./v170-ai-full-entry-assessment-data-002.js');
+const thirdPlans=require('./v170-ai-full-entry-assessment-data-003.js');
 const master=require('./master-vocabulary.js');
 function freeze(value){
  if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}
@@ -14,8 +15,10 @@ function freeze(value){
 }
 freeze(plans);
 freeze(secondPlans);
+freeze(thirdPlans);
 const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41434022fb7385'}],
- [2,{plans:secondPlans,offset:25,baseline:'052bd52f7ac5ab85efabe6b50b73440a82d595f4'}]]);
+ [2,{plans:secondPlans,offset:25,baseline:'052bd52f7ac5ab85efabe6b50b73440a82d595f4'}],
+ [3,{plans:thirdPlans,offset:50,baseline:'6db03bf64eed363fd6061496ab4fd49c361a1cd0'}]]);
 const selectionSources={'./n4-source005-selection-batch003.js':selections.records,
  './n4-source005-selection-batch004.js':secondSelections.selections};
 function stable(value){
@@ -47,7 +50,8 @@ function prepare(batchNumber=1){
    row.status!=='PROVISIONAL_CONTENT_PENDING_REVIEW'||row.eligibleForPromotion!==false||draft.reviewerApproved!==false)
    throw new Error('AI full-entry source/draft/risk snapshot changed; reassess '+plan.selectionId);
   const collision=canonical.inspect({canonicalHeadword:snapshot.canonicalHeadword,kana:snapshot.correctedKana||row.kana});
-  if(!same(collision,plan.expectedCollision)||collision.blockers.length)
+  if(!same(collision,plan.expectedCollision)||
+   (collision.blockers.length&&!['DEFER_FOR_EVIDENCE','REJECT_CANDIDATE'].includes(plan.recommendation)))
    throw new Error('AI full-entry collision changed; reassess '+plan.selectionId);
   const related=plan.relatedMasterSnapshots?.map(expected=>{
    const entry=master.entries.find(row=>row.id===expected.id);
@@ -56,13 +60,16 @@ function prepare(batchNumber=1){
    return current;
   });
   const dimensions={...plan.dimensions,
-   collisions:{finding:'NO_CURRENT_CANONICAL_COLLISION',basis:'REPOSITORY_COMPARISON',evidence:collision,
+   collisions:{finding:collision.blockers.length?'CANONICAL_REVIEW_REQUIRED':'NO_CURRENT_CANONICAL_COLLISION',basis:'REPOSITORY_COMPARISON',evidence:collision,
     rationale:'Exact headword/kana and same-kana comparison against the current Master; synonym overlap is not ruled out.',
     ...(related?{relatedMasterSnapshots:related,relatedEvidenceScope:'Authored family/semantic comparisons, not exact canonical duplicates or automatic rejection.'}:{})},
    sourceTraceability:{finding:'REPOSITORY_MATCH',basis:'REPOSITORY_COMPARISON',sourceRef:row.sourceRef,
     sourceSelection:plan.expectedSelection,rationale:'Exact source identity, POS and retained-selection metadata match. Selection is not lexical acceptance or assigned JLPT membership.'}};
   if(!same(Object.keys(dimensions).sort(),[...requiredDimensions].sort()))throw new Error('Missing assessment dimension');
-  if(plan.recommendation==='AI_RECOMMEND_ACCEPT'&&Object.values(dimensions).some(d=>['CORRECTION_PROPOSED','DEFER_FOR_EVIDENCE'].includes(d.finding)))
+  if(plan.recommendation==='AI_RECOMMEND_ACCEPT'&&(
+   !plan.citations.some(c=>c.type==='DICTIONARY'&&c.verifiedOn&&c.url)||
+   plan.citations.some(c=>c.type==='UNVERIFIED')||
+   Object.values(dimensions).some(d=>['CORRECTION_PROPOSED','DEFER_FOR_EVIDENCE'].includes(d.finding))))
    throw new Error('Unresolved evidence cannot yield an acceptance recommendation');
   return {selectionId:row.selectionId,sourceRef:row.sourceRef,sourceSnapshot:row,
    reviewerType:'AI',reviewerId:'GPT-6',assessmentDate:'2026-10-23',
@@ -107,6 +114,7 @@ function coverage(){
   fullEntryAssessmentCount:ids.size,entriesWithoutFullEntryAssessment:500-ids.size,recommendationCounts,
   correctionSelectionIds:records.filter(row=>row.recommendation==='AI_RECOMMEND_CORRECT').map(row=>row.selectionId),
   deferredSelectionIds:records.filter(row=>row.recommendation==='DEFER_FOR_EVIDENCE').map(row=>row.selectionId),
+  rejectedSelectionIds:records.filter(row=>row.recommendation==='REJECT_CANDIDATE').map(row=>row.selectionId),
   fullEntryApprovals:0,editorialDecisions:0,riskClosures:0,approvalImplied:false,promotionPerformed:false});
 }
 function validateCoverage(report){
