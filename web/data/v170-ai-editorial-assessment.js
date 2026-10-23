@@ -72,8 +72,10 @@ function validate(report){
  if(!report||report.schema!==SCHEMA)throw new Error('Unsupported AI assessment schema');
  if(report.batchId==='V170-AI-CONTEXTUAL-READINGS-001')return require('./v170-ai-reading-assessment.js').validate(report);
  if(report.batchId==='V170-AI-PRIORITY-LEXICAL-001')return require('./v170-ai-priority-assessment.js').validate(report);
+ if(report.batchId==='V170-AI-FULL-ENTRY-001')return require('./v170-ai-full-entry-assessment.js').validate(report);
  if(!same(report,prepare()))throw new Error('AI assessment content/provenance changed or stale; reassess');
  return Object.freeze({recommendations:report.records.length,editorialDecisions:0,riskClosures:0,promotionPerformed:false});
 }
 module.exports=Object.freeze({prepare,prepareReading:()=>require('./v170-ai-reading-assessment.js').prepare(),
- preparePriority:()=>require('./v170-ai-priority-assessment.js').prepare(),validate});
+ preparePriority:()=>require('./v170-ai-priority-assessment.js').prepare(),
+ prepareFullEntry:()=>require('./v170-ai-full-entry-assessment.js').prepare(),validate});

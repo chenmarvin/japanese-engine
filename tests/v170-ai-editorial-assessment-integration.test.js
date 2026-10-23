@@ -10,9 +10,23 @@ const before=JSON.stringify(master.entries),sourceBefore=JSON.stringify(workbook
 const report=assessment.prepare();
 const reading=assessment.prepareReading();
 const priority=assessment.preparePriority();
+const full=assessment.prepareFullEntry();
+assert.strictEqual(assessment.validate(full).fullEntryAssessments,25);
+assert.deepStrictEqual(full.records.map(row=>row.selectionId),workbook.prepare().batches.flatMap(batch=>batch.records).slice(0,25).map(row=>row.selectionId));
+assert.strictEqual(full.recommendationCounts.AI_RECOMMEND_ACCEPT,22);
+assert.strictEqual(full.recommendationCounts.AI_RECOMMEND_CORRECT,2);
+assert.strictEqual(full.recommendationCounts.DEFER_FOR_EVIDENCE,1);
+assert.strictEqual(full.entriesWithoutFullEntryAssessment,475);
 assert.strictEqual(assessment.validate(priority).recommendations,5);
 const allRecords=[...report.records,...reading.records,...priority.records];
 assert.strictEqual(new Set(allRecords.map(row=>row.selectionId)).size,23);
+assert.strictEqual(new Set([...allRecords,...full.records].map(row=>row.selectionId)).size,48);
+for(const row of full.records){
+ assert.strictEqual(row.sourceRef,'Source005:'+row.sourceSnapshot.sourceEntryId);
+ assert.strictEqual(Object.keys(row.dimensions).length,11);
+ assert.throws(()=>manifest.manifest(workbook.prepare(),[row]),/Unsupported review decision/);
+ assert.throws(()=>resolution.assess([row]),/Unknown linguistic risk selection/);
+}
 const conflicts=require('../web/data/v170-linguistic-risk-triage.js').prepare().records.filter(row=>row.reasons.includes('SOURCE_READING_CONFLICT'));
 assert.deepStrictEqual(allRecords.map(row=>row.selectionId).sort(),conflicts.map(row=>row.selectionId).sort());
 for(const row of priority.records){
@@ -46,6 +60,8 @@ assert.strictEqual(JSON.stringify(workbook.prepare()),sourceBefore);
 console.log('V170_AI_ASSESSMENT_REPORT='+JSON.stringify(report));
 console.log('V170_AI_READING_ASSESSMENT_REPORT='+JSON.stringify(reading));
 console.log('V170_AI_PRIORITY_ASSESSMENT_REPORT='+JSON.stringify(priority));
-console.log('PASS: five priority deferrals complete disjoint scoped coverage of all 23 source-reading conflicts; 477 entries remain without an AI assessment and all 500 decisions stay pending');
+console.log('V170_AI_FULL_ENTRY_ASSESSMENT_REPORT='+JSON.stringify(full));
+console.log('PASS: first 25-entry practice batch has 25 full-entry AI assessments across 11 dimensions; 22 acceptance recommendations, two proposed corrections, one deferral and zero production decisions');
+console.log('PASS: five priority deferrals complete scoped coverage of all 23 source-reading conflicts; with 25 full-entry assessments, 48 distinct entries have AI recommendations and 452 have none; all 500 decisions stay pending');
 console.log('PASS: fifteen cited reading-only AI recommendations complete scoped coverage of all 18 amendments; zero full-entry approvals or risk closures');
 console.log('PASS: three cited AI duplicate recommendations match the live 500-entry workbook and 1500-entry Master without approving, resolving or promoting');
