@@ -22,6 +22,9 @@ const fourteenthPlans=require('./v170-ai-full-entry-assessment-data-014.js');
 const fifteenthPlans=require('./v170-ai-full-entry-assessment-data-015.js');
 const sixteenthPlans=require('./v170-ai-full-entry-assessment-data-016.js');
 const seventeenthPlans=require('./v170-ai-full-entry-assessment-data-017.js');
+const eighteenthPlans=require('./v170-ai-full-entry-assessment-data-018.js');
+const nineteenthPlans=require('./v170-ai-full-entry-assessment-data-019.js');
+const twentiethPlans=require('./v170-ai-full-entry-assessment-data-020.js');
 const exampleSurface=require('./v170-core-example-surface-evidence.js');
 const senseAmendments=require('./v170-provisional-sense-amendments.js').records;
 const master=require('./master-vocabulary.js');
@@ -46,6 +49,9 @@ freeze(fourteenthPlans);
 freeze(fifteenthPlans);
 freeze(sixteenthPlans);
 freeze(seventeenthPlans);
+freeze(eighteenthPlans);
+freeze(nineteenthPlans);
+freeze(twentiethPlans);
 const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41434022fb7385'}],
  [2,{plans:secondPlans,offset:25,baseline:'052bd52f7ac5ab85efabe6b50b73440a82d595f4'}],
  [3,{plans:thirdPlans,offset:50,baseline:'6db03bf64eed363fd6061496ab4fd49c361a1cd0'}],
@@ -62,7 +68,10 @@ const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41
  [14,{plans:fourteenthPlans,offset:325,baseline:'a2363206810af9c55ae15e74f46f4e8926bd5314',date:'2026-10-24'}],
  [15,{plans:fifteenthPlans,offset:350,baseline:'86f04f87a7958a491579f4e41557519d0a7ec635',date:'2026-10-24'}],
  [16,{plans:sixteenthPlans,offset:375,baseline:'c32f658398cf61dda5054e5aeb0916eb47f3cbc9',date:'2026-10-24'}],
- [17,{plans:seventeenthPlans,offset:400,baseline:'5a2c7a5ad392e26e44f72bf8a22c83d57fedaaac',date:'2026-10-24'}]]);
+ [17,{plans:seventeenthPlans,offset:400,baseline:'5a2c7a5ad392e26e44f72bf8a22c83d57fedaaac',date:'2026-10-24'}],
+ [18,{plans:eighteenthPlans,offset:425,baseline:'818025f1de15908f07acd6f9c71f881875babbd6',date:'2026-10-24'}],
+ [19,{plans:nineteenthPlans,offset:450,baseline:'818025f1de15908f07acd6f9c71f881875babbd6',date:'2026-10-24'}],
+ [20,{plans:twentiethPlans,offset:475,baseline:'818025f1de15908f07acd6f9c71f881875babbd6',date:'2026-10-24'}]]);
 const selectionSources={'./n4-source005-selection-batch003.js':selections.records,
  './n4-source005-selection-batch004.js':secondSelections.selections};
 function stable(value){
@@ -217,6 +226,29 @@ function prepare(batchNumber=1){
     throw new Error('Invalid current numeral/lexeme evidence; preserve source reading and separate dictionary scopes');
    if(plan.recommendation!=='DEFER_FOR_EVIDENCE')throw new Error('Current numeral/lexeme placement remains pending; defer');
   }
+  // A current mirror's form/sense restriction cannot be flattened into a source-wide lexical license.
+  // This controlled case preserves the unavailable original Source005 restriction metadata explicitly.
+  const restrictedSource=row.sourceEntryId==='1294330'&&row.japanese==='具'&&row.kana==='つま';
+  const restriction=plan.sourceSenseRestrictionEvidence;
+  if(restrictedSource||restriction){
+   if(!restrictedSource||!restriction||restriction.kind!=='MIRROR_SELECTED_SENSE_FORM_RESTRICTION'||
+    restriction.scope!=='CURRENT_MIRROR_SELECTED_SENSE_ONLY'||restriction.dictionary!=='JMdict'||
+    restriction.access!=='TAKOBOTO_MIRROR'||restriction.sourceEntryId!==row.sourceEntryId||
+    restriction.sourceForm!==row.japanese||restriction.sourceKana!==row.kana||
+    restriction.restrictedSenseGloss!=='wife'||!same(restriction.senseRestrictedToForms,['妻'])||
+    restriction.sourceFormLicensedForSelectedSense!==false||restriction.originalSource005Restrictions!=='NOT_RECONSTRUCTED'||
+    restriction.primaryVerification!=='UNVERIFIED_SITE_ACCESS'||restriction.sourcePreserved!==true||restriction.adjudicated!==false||
+    restriction.mirrorUrl!=='https://takoboto.jp/?w=1294330'||
+    restriction.primaryUrl!=='https://www.edrdg.org/jmwsgi/entr.py?q=1294330&sid=&svc=jmdict'||
+    !snapshot.linguisticRisks.includes('SOURCE_READING_CONFLICT')||snapshot.correctedKana||
+    Object.hasOwn(plan.proposedChanges,'correctedKana')||Object.hasOwn(plan.proposedChanges,'canonicalHeadword')||
+    !plan.citations.some(c=>c.type==='DICTIONARY'&&c.url===restriction.mirrorUrl&&c.verifiedOn)||
+    !plan.citations.some(c=>c.type==='UNVERIFIED'&&c.url===restriction.primaryUrl&&c.verifiedOn===null)||
+    plan.citations.some(c=>c.url===restriction.primaryUrl&&(c.type!=='UNVERIFIED'||c.verifiedOn!==null))||
+    typeof restriction.rationale!=='string'||!restriction.rationale.trim())
+    throw new Error('Invalid source sense restriction evidence; preserve mirror scope and unverified original licensing');
+   if(plan.recommendation!=='DEFER_FOR_EVIDENCE')throw new Error('Source sense restriction remains pending; defer');
+  }
   const usage=plan.targetUsageEvidence,display=plan.headwordDisplayEvidence,contextual=plan.contextualSuffixEvidence;
   if(plan.dimensions.exampleKana.finding==='CONTEXTUAL_SUFFIX_READING_DEFERRED'&&!contextual)
    throw new Error('Missing contextual suffix reading evidence');
@@ -246,6 +278,11 @@ function prepare(batchNumber=1){
    const kana=Object.hasOwn(plan.proposedChanges,'coreExampleKana')?plan.proposedChanges.coreExampleKana:snapshot.coreExampleKana;
    const expectedPos=usage.kind==='BOUND_SUFFIX_IN_EXAMPLE'?'suf':usage.kind==='COUNTER_IN_NUMERAL_EXAMPLE'?'ctr':usage.kind==='BOUND_PREFIX_IN_EXAMPLE'?'pref':null;
    const prefix=expectedPos==='pref';
+   if(batchNumber>=18){
+    const proposed=Object.hasOwn(plan.proposedChanges,'coreExampleJapanese')||Object.hasOwn(plan.proposedChanges,'coreExampleKana');
+    if(usage.exampleScope!==(proposed?'PROPOSED_EXAMPLE_ONLY':'CURRENT_DRAFT_EXAMPLE_ONLY'))
+     throw new Error('Bound usage evidence must distinguish current from unapplied proposed example');
+   }
    if(!expectedPos||usage.sourceHeadword!==row.japanese||usage.sourceKana!==row.kana||
     usage.sourcePos!==expectedPos||!row.sourcePosEvidence.includes(expectedPos)||
     typeof usage.exampleJapaneseSegment!=='string'||usage.exampleJapaneseSegment.length<=row.japanese.length||
@@ -270,6 +307,7 @@ function prepare(batchNumber=1){
     throw new Error('Search-only form evidence cannot approve regular display');
   }
   const dimensions={...plan.dimensions,
+   ...(restriction?{meanings:{...plan.dimensions.meanings,sourceSenseRestrictionEvidence:restriction}}:{}),
    ...(numeral?{exampleKana:{...plan.dimensions.exampleKana,numeralLexemeEvidence:numeral}}:{}),
    ...((usage||contextual||compoundEvidence)?{japaneseExample:{...plan.dimensions.japaneseExample,...(compoundEvidence?{compoundOnlyEvidence:{...compoundEvidence,assessmentScope:'CURRENT_DRAFT_EXAMPLE_ONLY',standaloneEvidenceClaimed:false,sourcePreserved:true}}:{}),...(usage?{targetUsageEvidence:usage}:{}),...(contextual?{contextualSuffixEvidence:contextual}:{})}}:{}),
    ...(display?{orthographyPos:{...plan.dimensions.orthographyPos,headwordDisplayEvidence:display}}:{}),
@@ -344,6 +382,7 @@ function coverage(){
   numeralLexemeEvidenceSelectionIds:records.filter(row=>row.dimensions.exampleKana.numeralLexemeEvidence).map(row=>row.selectionId),
   compoundOnlyExampleSelectionIds:records.filter(row=>row.dimensions.japaneseExample.compoundOnlyEvidence).map(row=>row.selectionId),
   existingSenseAmendmentSelectionIds:records.filter(row=>row.proposed.existingSenseAmendment).map(row=>row.selectionId),
+  sourceSenseRestrictionSelectionIds:records.filter(row=>row.dimensions.meanings.sourceSenseRestrictionEvidence).map(row=>row.selectionId),
   searchOnlyFormSelectionIds:records.filter(row=>row.dimensions.orthographyPos.headwordDisplayEvidence?.status==='SEARCH_ONLY_KANJI_FORM').map(row=>row.selectionId),
   deferredSelectionIds:records.filter(row=>row.recommendation==='DEFER_FOR_EVIDENCE').map(row=>row.selectionId),
   rejectedSelectionIds:records.filter(row=>row.recommendation==='REJECT_CANDIDATE').map(row=>row.selectionId),

@@ -12,7 +12,8 @@ const reading=assessment.prepareReading();
 const priority=assessment.preparePriority();
 const full=assessment.prepareFullEntry();
 const full2=assessment.prepareFullEntry(2),coverage=assessment.fullEntryCoverage();
-const full3=assessment.prepareFullEntry(3),full4=assessment.prepareFullEntry(4),full5=assessment.prepareFullEntry(5),full6=assessment.prepareFullEntry(6),full7=assessment.prepareFullEntry(7),full8=assessment.prepareFullEntry(8),full9=assessment.prepareFullEntry(9),full10=assessment.prepareFullEntry(10),full11=assessment.prepareFullEntry(11),full12=assessment.prepareFullEntry(12),full13=assessment.prepareFullEntry(13),full14=assessment.prepareFullEntry(14),full15=assessment.prepareFullEntry(15),full16=assessment.prepareFullEntry(16),full17=assessment.prepareFullEntry(17);
+const full3=assessment.prepareFullEntry(3),full4=assessment.prepareFullEntry(4),full5=assessment.prepareFullEntry(5),full6=assessment.prepareFullEntry(6),full7=assessment.prepareFullEntry(7),full8=assessment.prepareFullEntry(8),full9=assessment.prepareFullEntry(9),full10=assessment.prepareFullEntry(10),full11=assessment.prepareFullEntry(11),full12=assessment.prepareFullEntry(12),full13=assessment.prepareFullEntry(13),full14=assessment.prepareFullEntry(14),full15=assessment.prepareFullEntry(15),full16=assessment.prepareFullEntry(16),full17=assessment.prepareFullEntry(17),full18=assessment.prepareFullEntry(18),full19=assessment.prepareFullEntry(19),full20=assessment.prepareFullEntry(20);
+for(const [n,b]of [[18,full18],[19,full19],[20,full20]]){assert.strictEqual(assessment.validate(b).fullEntryAssessments,25);assert.deepStrictEqual(b.records.map(r=>r.selectionId),workbook.prepare().batches.flatMap(b=>b.records).slice((n-1)*25,n*25).map(r=>r.selectionId));assert.deepStrictEqual(b.recommendationCounts,{AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:n===18?14:15,REJECT_CANDIDATE:n===18?11:10});}
 assert.strictEqual(assessment.validate(full17).fullEntryAssessments,25);
 assert.deepStrictEqual(full17.records.map(row=>row.selectionId),workbook.prepare().batches.flatMap(batch=>batch.records).slice(400,425).map(row=>row.selectionId));
 assert.deepStrictEqual(full17.recommendationCounts,{AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:19,REJECT_CANDIDATE:6});
@@ -27,7 +28,7 @@ assert.deepStrictEqual(coverage.compoundOnlyExampleSelectionIds,['V170S005D00025
 assert.strictEqual(assessment.validate(full14).fullEntryAssessments,25);
 assert.deepStrictEqual(full14.records.map(row=>row.selectionId),workbook.prepare().batches.flatMap(batch=>batch.records).slice(325,350).map(row=>row.selectionId));
 assert.deepStrictEqual(full14.recommendationCounts,{AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:18,REJECT_CANDIDATE:7});
-assert.deepStrictEqual(coverage.existingSenseAmendmentSelectionIds,['V170S005D000245']);
+assert.deepStrictEqual(coverage.existingSenseAmendmentSelectionIds,["V170S005D000245","V170S005D000402"]);
 assert.strictEqual(assessment.validate(full13).fullEntryAssessments,25);
 assert.deepStrictEqual(full13.records.map(row=>row.selectionId),workbook.prepare().batches.flatMap(batch=>batch.records).slice(300,325).map(row=>row.selectionId));
 assert.deepStrictEqual(full13.recommendationCounts,{AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:16,REJECT_CANDIDATE:9});
@@ -38,30 +39,30 @@ assert.deepStrictEqual(full12.recommendationCounts,{AI_RECOMMEND_ACCEPT:0,AI_REC
 assert.strictEqual(assessment.validate(full11).fullEntryAssessments,25);
 assert.deepStrictEqual(full11.records.map(row=>row.selectionId),workbook.prepare().batches.flatMap(batch=>batch.records).slice(250,275).map(row=>row.selectionId));
 assert.deepStrictEqual(full11.recommendationCounts,{AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:15,REJECT_CANDIDATE:10});
-assert.deepStrictEqual(coverage.boundPrefixEvidenceSelectionIds,['V170S005D000161','V170S005D000197','V170S005D000232','V170S005D000298']);
+assert.deepStrictEqual(coverage.boundPrefixEvidenceSelectionIds,["V170S005D000161","V170S005D000197","V170S005D000232","V170S005D000298","V170S005D000340"]);
 assert.strictEqual(assessment.validate(full10).fullEntryAssessments,25);
 assert.deepStrictEqual(full10.records.map(row=>row.selectionId),workbook.prepare().batches.flatMap(batch=>batch.records).slice(225,250).map(row=>row.selectionId));
 assert.deepStrictEqual(full10.recommendationCounts,{AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:17,REJECT_CANDIDATE:8});
-assert.deepStrictEqual(coverage.counterUsageEvidenceSelectionIds,['V170S005D000145','V170S005D000287']);
-assert.deepStrictEqual(coverage.existingReadingAmendmentSelectionIds,['V170S005D000144','V170S005D000151','V170S005D000176','V170S005D000198','V170S005D000217','V170S005D000219','V170S005D000220','V170S005D000221','V170S005D000222','V170S005D000223','V170S005D000225','V170S005D000230','V170S005D000238','V170S005D000272','V170S005D000273','V170S005D000290']);
+assert.deepStrictEqual(coverage.counterUsageEvidenceSelectionIds,["V170S005D000145","V170S005D000287","V170S005D000348","V170S005D000390"]);
+assert.deepStrictEqual(coverage.existingReadingAmendmentSelectionIds,["V170S005D000144","V170S005D000151","V170S005D000176","V170S005D000198","V170S005D000217","V170S005D000219","V170S005D000220","V170S005D000221","V170S005D000222","V170S005D000223","V170S005D000225","V170S005D000230","V170S005D000238","V170S005D000272","V170S005D000273","V170S005D000290","V170S005D000333","V170S005D000366"]);
 assert.strictEqual(assessment.validate(full9).fullEntryAssessments,25);
 assert.deepStrictEqual(full9.records.map(row=>row.selectionId),workbook.prepare().batches.flatMap(batch=>batch.records).slice(200,225).map(row=>row.selectionId));
 assert.deepStrictEqual(full9.recommendationCounts,{AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:13,REJECT_CANDIDATE:12});
 assert.deepStrictEqual(coverage.boundSuffixEvidenceSelectionIds,['V170S005D000128']);
-assert.deepStrictEqual(coverage.searchOnlyFormSelectionIds,['V170S005D000126','V170S005D000192','V170S005D000195','V170S005D000208','V170S005D000240','V170S005D000243','V170S005D000278','V170S005D000280','V170S005D000283','V170S005D000285','V170S005D000306','V170S005D000316','V170S005D000328']);
+assert.deepStrictEqual(coverage.searchOnlyFormSelectionIds,["V170S005D000126","V170S005D000192","V170S005D000195","V170S005D000208","V170S005D000240","V170S005D000243","V170S005D000278","V170S005D000280","V170S005D000283","V170S005D000285","V170S005D000306","V170S005D000316","V170S005D000328","V170S005D000341","V170S005D000342","V170S005D000343","V170S005D000350"]);
 assert.strictEqual(assessment.validate(full8).fullEntryAssessments,25);
 assert.deepStrictEqual(full8.records.map(row=>row.selectionId),workbook.prepare().batches.flatMap(batch=>batch.records).slice(175,200).map(row=>row.selectionId));
 assert.deepStrictEqual(full8.recommendationCounts,{AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:12,REJECT_CANDIDATE:13});
-assert.deepStrictEqual(coverage.additionalMasterComparisonSelectionIds,['V170S005D000083','V170S005D000094','V170S005D000127','V170S005D000128','V170S005D000134','V170S005D000135','V170S005D000144','V170S005D000148','V170S005D000151','V170S005D000158','V170S005D000165','V170S005D000176','V170S005D000183','V170S005D000196','V170S005D000197','V170S005D000203','V170S005D000206','V170S005D000207','V170S005D000211','V170S005D000214','V170S005D000217','V170S005D000219','V170S005D000220','V170S005D000221','V170S005D000222','V170S005D000223','V170S005D000225','V170S005D000230','V170S005D000232','V170S005D000238','V170S005D000241','V170S005D000242','V170S005D000255','V170S005D000272','V170S005D000273','V170S005D000290','V170S005D000291','V170S005D000295','V170S005D000303','V170S005D000309','V170S005D000322','V170S005D000325']);
+assert.deepStrictEqual(coverage.additionalMasterComparisonSelectionIds,["V170S005D000083","V170S005D000094","V170S005D000127","V170S005D000128","V170S005D000134","V170S005D000135","V170S005D000144","V170S005D000148","V170S005D000151","V170S005D000158","V170S005D000165","V170S005D000176","V170S005D000183","V170S005D000196","V170S005D000197","V170S005D000203","V170S005D000206","V170S005D000207","V170S005D000211","V170S005D000214","V170S005D000217","V170S005D000219","V170S005D000220","V170S005D000221","V170S005D000222","V170S005D000223","V170S005D000225","V170S005D000230","V170S005D000232","V170S005D000238","V170S005D000241","V170S005D000242","V170S005D000255","V170S005D000272","V170S005D000273","V170S005D000290","V170S005D000291","V170S005D000295","V170S005D000303","V170S005D000309","V170S005D000322","V170S005D000325","V170S005D000333","V170S005D000350","V170S005D000352","V170S005D000361","V170S005D000366","V170S005D000367","V170S005D000392","V170S005D000396","V170S005D000403"]);
 assert.strictEqual(assessment.validate(full7).fullEntryAssessments,25);
 assert.deepStrictEqual(full7.records.map(row=>row.selectionId),workbook.prepare().batches.flatMap(batch=>batch.records).slice(150,175).map(row=>row.selectionId));
 assert.deepStrictEqual(full7.recommendationCounts,{AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:13,REJECT_CANDIDATE:12});
-assert.strictEqual(coverage.proposedChangeSelectionIds.length,40);
-assert.deepStrictEqual(coverage.peerComparisonSelectionIds,['V170S005D000067','V170S005D000068','V170S005D000075','V170S005D000076','V170S005D000080','V170S005D000127','V170S005D000128','V170S005D000139','V170S005D000140','V170S005D000141','V170S005D000142','V170S005D000215','V170S005D000216','V170S005D000227','V170S005D000228','V170S005D000238','V170S005D000239','V170S005D000244','V170S005D000245','V170S005D000246','V170S005D000270','V170S005D000271','V170S005D000286','V170S005D000291','V170S005D000303','V170S005D000307']);
+assert.strictEqual(coverage.proposedChangeSelectionIds.length,46);
+assert.deepStrictEqual(coverage.peerComparisonSelectionIds,["V170S005D000067","V170S005D000068","V170S005D000075","V170S005D000076","V170S005D000080","V170S005D000127","V170S005D000128","V170S005D000139","V170S005D000140","V170S005D000141","V170S005D000142","V170S005D000215","V170S005D000216","V170S005D000227","V170S005D000228","V170S005D000238","V170S005D000239","V170S005D000244","V170S005D000245","V170S005D000246","V170S005D000270","V170S005D000271","V170S005D000286","V170S005D000291","V170S005D000303","V170S005D000307"]);
 assert.strictEqual(assessment.validate(full6).fullEntryAssessments,25);
 assert.deepStrictEqual(full6.records.map(row=>row.selectionId),workbook.prepare().batches.flatMap(batch=>batch.records).slice(125,150).map(row=>row.selectionId));
 assert.deepStrictEqual(full6.recommendationCounts,{AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:2,REJECT_CANDIDATE:23});
-assert.deepStrictEqual(coverage.masterMeaningLimitationSelectionIds,['V170S005D000043','V170S005D000044','V170S005D000056','V170S005D000071','V170S005D000093','V170S005D000095','V170S005D000097','V170S005D000153','V170S005D000176','V170S005D000189','V170S005D000193','V170S005D000196','V170S005D000218','V170S005D000226','V170S005D000230','V170S005D000267','V170S005D000280','V170S005D000320']);
+assert.deepStrictEqual(coverage.masterMeaningLimitationSelectionIds,["V170S005D000043","V170S005D000044","V170S005D000056","V170S005D000071","V170S005D000093","V170S005D000095","V170S005D000097","V170S005D000153","V170S005D000176","V170S005D000189","V170S005D000193","V170S005D000196","V170S005D000218","V170S005D000226","V170S005D000230","V170S005D000267","V170S005D000280","V170S005D000320","V170S005D000344","V170S005D000363","V170S005D000369","V170S005D000381","V170S005D000384","V170S005D000386","V170S005D000392","V170S005D000396"]);
 assert.strictEqual(assessment.validate(full5).fullEntryAssessments,25);
 assert.deepStrictEqual(full5.records.map(row=>row.selectionId),workbook.prepare().batches.flatMap(batch=>batch.records).slice(100,125).map(row=>row.selectionId));
 assert.deepStrictEqual(full5.recommendationCounts,{AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:3,REJECT_CANDIDATE:22});
@@ -69,7 +70,7 @@ assert.strictEqual(assessment.validate(full4).fullEntryAssessments,25);
 assert.deepStrictEqual(full4.records.map(row=>row.selectionId),workbook.prepare().batches.flatMap(batch=>batch.records).slice(75,100).map(row=>row.selectionId));
 assert.deepStrictEqual(full4.recommendationCounts,{AI_RECOMMEND_ACCEPT:18,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:3,REJECT_CANDIDATE:4});
 const packetSources=new Map(require('../web/data/v170-review-packets.js').prepare().records.map(p=>[p.selectionId,p.source]));
-for(const row of [...full4.records.slice(21),...full5.records,...full6.records,...full7.records,...full8.records,...full9.records,...full10.records,...full11.records,...full12.records,...full13.records,...full14.records,...full15.records,...full16.records,...full17.records]){
+for(const row of [...full4.records.slice(21),...full5.records,...full6.records,...full7.records,...full8.records,...full9.records,...full10.records,...full11.records,...full12.records,...full13.records,...full14.records,...full15.records,...full16.records,...full17.records,...full18.records,...full19.records,...full20.records]){
  const packet=packetSources.get(row.selectionId);
  assert.deepStrictEqual(row.sourceSnapshot.sourcePosEvidence,packet.posEvidence);
  assert.deepStrictEqual(row.dimensions.sourceTraceability.sourceSelection,{selectionId:row.selectionId,...packet});
@@ -83,8 +84,8 @@ assert.strictEqual(full3.recommendationCounts.AI_RECOMMEND_CORRECT,3);
 assert.strictEqual(full3.recommendationCounts.DEFER_FOR_EVIDENCE,2);
 assert.strictEqual(full3.recommendationCounts.REJECT_CANDIDATE,1);
 assert.strictEqual(assessment.validate(full2).fullEntryAssessments,25);
-assert.strictEqual(assessment.validate(coverage).fullEntryAssessments,425);
-assert.strictEqual(coverage.entriesWithoutFullEntryAssessment,75);
+assert.strictEqual(assessment.validate(coverage).fullEntryAssessments,500);
+assert.strictEqual(coverage.entriesWithoutFullEntryAssessment,0);
 assert.deepStrictEqual(full2.records.map(row=>row.selectionId),workbook.prepare().batches.flatMap(batch=>batch.records).slice(25,50).map(row=>row.selectionId));
 assert.strictEqual(full2.recommendationCounts.AI_RECOMMEND_ACCEPT,21);
 assert.strictEqual(full2.recommendationCounts.AI_RECOMMEND_CORRECT,1);
@@ -104,7 +105,7 @@ assert.strictEqual(new Set([...allRecords,...full.records,...full2.records,...fu
 assert.strictEqual(new Set([...allRecords,...full.records,...full2.records,...full3.records,...full4.records].map(row=>row.selectionId)).size,123);
 assert.strictEqual(new Set([...allRecords,...full.records,...full2.records,...full3.records,...full4.records,...full5.records].map(row=>row.selectionId)).size,148);
 assert.strictEqual(new Set([...allRecords,...full.records,...full2.records,...full3.records,...full4.records,...full5.records,...full6.records].map(row=>row.selectionId)).size,173);
-for(const row of [...full.records,...full2.records,...full3.records,...full4.records,...full5.records,...full6.records,...full7.records,...full8.records,...full9.records,...full10.records,...full11.records,...full12.records,...full13.records,...full14.records,...full15.records,...full16.records,...full17.records]){
+for(const row of [...full.records,...full2.records,...full3.records,...full4.records,...full5.records,...full6.records,...full7.records,...full8.records,...full9.records,...full10.records,...full11.records,...full12.records,...full13.records,...full14.records,...full15.records,...full16.records,...full17.records,...full18.records,...full19.records,...full20.records]){
  assert.strictEqual(row.sourceRef,'Source005:'+row.sourceSnapshot.sourceEntryId);
  assert.strictEqual(Object.keys(row.dimensions).length,11);
  assert.throws(()=>manifest.manifest(workbook.prepare(),[row]),/Unsupported review decision/);
@@ -113,14 +114,16 @@ for(const row of [...full.records,...full2.records,...full3.records,...full4.rec
 assert.strictEqual(new Set([...allRecords,...full.records,...full2.records,...full3.records,...full4.records,...full5.records,...full6.records,...full7.records].map(row=>row.selectionId)).size,198);
 assert.strictEqual(new Set([...allRecords,...full.records,...full2.records,...full3.records,...full4.records,...full5.records,...full6.records,...full7.records,...full8.records].map(row=>row.selectionId)).size,223);
 assert.strictEqual(new Set([...allRecords,...full.records,...full2.records,...full3.records,...full4.records,...full5.records,...full6.records,...full7.records,...full8.records,...full9.records].map(row=>row.selectionId)).size,248);
-const fullIds=new Set([...full.records,...full2.records,...full3.records,...full4.records,...full5.records,...full6.records,...full7.records,...full8.records,...full9.records,...full10.records,...full11.records,...full12.records,...full13.records,...full14.records,...full15.records,...full16.records,...full17.records].map(row=>row.selectionId));
+const fullIds=new Set([...full.records,...full2.records,...full3.records,...full4.records,...full5.records,...full6.records,...full7.records,...full8.records,...full9.records,...full10.records,...full11.records,...full12.records,...full13.records,...full14.records,...full15.records,...full16.records,...full17.records,...full18.records,...full19.records,...full20.records].map(row=>row.selectionId));
 const limitedIds=new Set(allRecords.map(row=>row.selectionId));
 const scopeCoverage={schema:'V170-AI-SCOPE-COVERAGE-1',totalAllocated:500,fullEntryAssessmentCount:fullIds.size,
  limitedScopeAssessmentCount:limitedIds.size,overlapSelectionIds:[...limitedIds].filter(id=>fullIds.has(id)).sort(),
  distinctEntriesWithAnyAI:new Set([...fullIds,...limitedIds]).size,entriesWithoutAnyAI:500-new Set([...fullIds,...limitedIds]).size,
  fullEntryApprovals:0,editorialDecisions:0,riskClosures:0,promotionPerformed:false};
-assert.deepStrictEqual(scopeCoverage.overlapSelectionIds,['V170S005D000144','V170S005D000151','V170S005D000176','V170S005D000198','V170S005D000217','V170S005D000219','V170S005D000220','V170S005D000221','V170S005D000222','V170S005D000223','V170S005D000225','V170S005D000230','V170S005D000238','V170S005D000272','V170S005D000273','V170S005D000286','V170S005D000290','V170S005D000291']);
-assert.strictEqual(scopeCoverage.distinctEntriesWithAnyAI,430);assert.strictEqual(scopeCoverage.entriesWithoutAnyAI,70);
+assert.deepStrictEqual(scopeCoverage.overlapSelectionIds,["V170S005D000144","V170S005D000151","V170S005D000176","V170S005D000198","V170S005D000217","V170S005D000219","V170S005D000220","V170S005D000221","V170S005D000222","V170S005D000223","V170S005D000225","V170S005D000230","V170S005D000238","V170S005D000272","V170S005D000273","V170S005D000286","V170S005D000290","V170S005D000291","V170S005D000333","V170S005D000347","V170S005D000366","V170S005D000376","V170S005D000396"]);
+assert.strictEqual(scopeCoverage.distinctEntriesWithAnyAI,500);assert.strictEqual(scopeCoverage.entriesWithoutAnyAI,0);
+assert.deepStrictEqual(coverage.sourceSenseRestrictionSelectionIds,['V170S005D000347']);
+for(const id of ['V170S005D000286','V170S005D000291','V170S005D000347','V170S005D000376','V170S005D000396']){const row=[...full16.records,...full18.records,...full19.records,...full20.records].find(r=>r.selectionId===id);assert.strictEqual(row.assessmentScope,'FULL_ENTRY_AI_ASSESSMENT');assert.strictEqual(row.recommendation,'DEFER_FOR_EVIDENCE');}
 const conflicts=require('../web/data/v170-linguistic-risk-triage.js').prepare().records.filter(row=>row.reasons.includes('SOURCE_READING_CONFLICT'));
 assert.deepStrictEqual(allRecords.map(row=>row.selectionId).sort(),conflicts.map(row=>row.selectionId).sort());
 for(const row of priority.records){
@@ -149,18 +152,18 @@ for(const row of [...report.records,...reading.records]){
 // Source-only handoff for the next batch is not assessed coverage or an editorial decision.
 const nextRows=workbook.prepare().batches.flatMap(batch=>batch.records).slice(coverage.fullEntryAssessmentCount,coverage.fullEntryAssessmentCount+25);
 const nextSourceHandoff={schema:'V170-AI-SOURCE-HANDOFF-1',scope:'EVIDENCE_ONLY_NOT_ASSESSED',
- nextPracticeBatchNumber:18,recordCount:nextRows.length,assessmentPerformed:false,approvalImplied:false,promotionPerformed:false,
+ nextPracticeBatchNumber:null,recordCount:nextRows.length,assessmentPerformed:false,approvalImplied:false,promotionPerformed:false,
  records:nextRows.map(row=>({sourceSnapshot:row,packetSource:packetSources.get(row.selectionId)}))};
-assert.strictEqual(nextSourceHandoff.recordCount,25);
-assert.strictEqual(new Set(nextRows.map(row=>row.selectionId)).size,25);
-const assessedSelectionIds=new Set([...full.records,...full2.records,...full3.records,...full4.records,...full5.records,...full6.records,...full7.records,...full8.records,...full9.records,...full10.records,...full11.records,...full12.records,...full13.records,...full14.records,...full15.records,...full16.records,...full17.records].map(row=>row.selectionId));
+assert.strictEqual(nextSourceHandoff.recordCount,0);
+assert.strictEqual(new Set(nextRows.map(row=>row.selectionId)).size,0);
+const assessedSelectionIds=new Set([...full.records,...full2.records,...full3.records,...full4.records,...full5.records,...full6.records,...full7.records,...full8.records,...full9.records,...full10.records,...full11.records,...full12.records,...full13.records,...full14.records,...full15.records,...full16.records,...full17.records,...full18.records,...full19.records,...full20.records].map(row=>row.selectionId));
 const remainingRows=workbook.prepare().batches.flatMap(batch=>batch.records).slice(coverage.fullEntryAssessmentCount);
 const remainingSourceHandoff={schema:'V170-AI-REMAINING-SOURCE-HANDOFF-1',scope:'EVIDENCE_ONLY_NOT_ASSESSED',
- firstPracticeBatchNumber:18,lastPracticeBatchNumber:20,recordCount:remainingRows.length,
+ firstPracticeBatchNumber:null,lastPracticeBatchNumber:null,recordCount:remainingRows.length,
  assessmentPerformed:false,approvalImplied:false,promotionPerformed:false,
  records:remainingRows.map(row=>({sourceSnapshot:row,packetSource:packetSources.get(row.selectionId)}))};
-assert.strictEqual(remainingSourceHandoff.recordCount,75);
-assert.strictEqual(new Set(remainingRows.map(row=>row.selectionId)).size,75);
+assert.strictEqual(remainingSourceHandoff.recordCount,0);
+assert.strictEqual(new Set(remainingRows.map(row=>row.selectionId)).size,0);
 assert(remainingRows.every(row=>!assessedSelectionIds.has(row.selectionId)));
 assert.deepStrictEqual(remainingSourceHandoff.records.slice(0,25),nextSourceHandoff.records);
 assert(nextRows.every(row=>!assessedSelectionIds.has(row.selectionId)));
@@ -191,6 +194,7 @@ console.log('V170_AI_FULL_ENTRY_BATCH6_REPORT='+JSON.stringify(full6));
 console.log('V170_AI_FULL_ENTRY_BATCH7_REPORT='+JSON.stringify(full7));
 console.log('V170_AI_FULL_ENTRY_BATCH8_REPORT='+JSON.stringify(full8));
 console.log('V170_AI_FULL_ENTRY_BATCH9_REPORT='+JSON.stringify(full9));
+for(const [n,b]of [[18,full18],[19,full19],[20,full20]])console.log('V170_AI_FULL_ENTRY_BATCH'+n+'_REPORT='+JSON.stringify(b));
 console.log('V170_AI_FULL_ENTRY_BATCH17_REPORT='+JSON.stringify(full17));
 console.log('V170_AI_FULL_ENTRY_BATCH16_REPORT='+JSON.stringify(full16));
 console.log('V170_AI_FULL_ENTRY_BATCH15_REPORT='+JSON.stringify(full15));
@@ -203,8 +207,8 @@ console.log('V170_AI_SCOPE_COVERAGE_REPORT='+JSON.stringify(scopeCoverage));
 console.log('V170_AI_REMAINING_SOURCE_HANDOFF='+JSON.stringify(remainingSourceHandoff));
 console.log('V170_AI_NEXT_SOURCE_HANDOFF='+JSON.stringify(nextSourceHandoff));
 console.log('V170_AI_FULL_ENTRY_COVERAGE_REPORT='+JSON.stringify(coverage));
-console.log('PASS: seventeen practice batches have 425 full-entry AI assessments; 80 acceptance recommendations, six primary correction recommendations, 177 deferrals, 162 rejection recommendations, 40 unapplied proposals in total, 75 without full-entry assessments and zero production decisions');
+console.log('PASS: twenty practice batches have 500 full-entry AI assessments; 80 acceptance recommendations, six primary correction recommendations, 221 deferrals, 193 rejection recommendations, 46 unapplied proposals in total, zero without full-entry assessments and zero production decisions');
 console.log('PASS: first 25-entry practice batch has 25 full-entry AI assessments across 11 dimensions; 22 acceptance recommendations, two proposed corrections, one deferral and zero production decisions');
-console.log('PASS: five priority deferrals complete scoped coverage of all 23 source-reading conflicts; with 425 full-entry assessments and eighteen overlaps with 23 limited assessments, 430 distinct entries have AI recommendations and 70 have none; all 500 decisions stay pending');
+console.log('PASS: five priority deferrals complete scoped coverage of all 23 source-reading conflicts; with 500 full-entry assessments and all 23 limited assessments overlapping, 500 distinct entries have AI recommendations and zero have none; all 500 decisions stay pending');
 console.log('PASS: fifteen cited reading-only AI recommendations complete scoped coverage of all 18 amendments; zero full-entry approvals or risk closures');
 console.log('PASS: three cited AI duplicate recommendations match the live 500-entry workbook and 1500-entry Master without approving, resolving or promoting');
