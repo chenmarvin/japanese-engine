@@ -69,6 +69,7 @@ function prepare(){
   records,approvalImplied:false,promotionPerformed:false})));
 }
 function validate(report){
+ if(report?.schema==='V170-AI-PROPOSAL-RECHECK-1')return require('./v170-ai-proposal-recheck.js').validate(report);
  if(report?.schema==='V170-AI-FULL-ENTRY-COVERAGE-1')return require('./v170-ai-full-entry-assessment.js').validateCoverage(report);
  if(!report||report.schema!==SCHEMA)throw new Error('Unsupported AI assessment schema');
  if(report.batchId==='V170-AI-CONTEXTUAL-READINGS-001')return require('./v170-ai-reading-assessment.js').validate(report);
@@ -77,7 +78,7 @@ function validate(report){
  if(!same(report,prepare()))throw new Error('AI assessment content/provenance changed or stale; reassess');
  return Object.freeze({recommendations:report.records.length,editorialDecisions:0,riskClosures:0,promotionPerformed:false});
 }
-module.exports=Object.freeze({prepare,prepareReading:()=>require('./v170-ai-reading-assessment.js').prepare(),
+module.exports=Object.freeze({prepare,prepareProposalRecheck:()=>require('./v170-ai-proposal-recheck.js').prepare(),prepareReading:()=>require('./v170-ai-reading-assessment.js').prepare(),
  preparePriority:()=>require('./v170-ai-priority-assessment.js').prepare(),
  prepareFullEntry:(batchNumber=1)=>require('./v170-ai-full-entry-assessment.js').prepare(batchNumber),
  fullEntryCoverage:()=>require('./v170-ai-full-entry-assessment.js').coverage(),validate});
