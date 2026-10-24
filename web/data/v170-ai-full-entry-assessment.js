@@ -17,6 +17,7 @@ const ninthPlans=require('./v170-ai-full-entry-assessment-data-009.js');
 const tenthPlans=require('./v170-ai-full-entry-assessment-data-010.js');
 const eleventhPlans=require('./v170-ai-full-entry-assessment-data-011.js');
 const twelfthPlans=require('./v170-ai-full-entry-assessment-data-012.js');
+const thirteenthPlans=require('./v170-ai-full-entry-assessment-data-013.js');
 const master=require('./master-vocabulary.js');
 function freeze(value){
  if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}
@@ -34,6 +35,7 @@ freeze(ninthPlans);
 freeze(tenthPlans);
 freeze(eleventhPlans);
 freeze(twelfthPlans);
+freeze(thirteenthPlans);
 const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41434022fb7385'}],
  [2,{plans:secondPlans,offset:25,baseline:'052bd52f7ac5ab85efabe6b50b73440a82d595f4'}],
  [3,{plans:thirdPlans,offset:50,baseline:'6db03bf64eed363fd6061496ab4fd49c361a1cd0'}],
@@ -45,7 +47,8 @@ const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41
  [9,{plans:ninthPlans,offset:200,baseline:'235851a139dfe89ca7b5f668bd3af65e71a24364'}],
  [10,{plans:tenthPlans,offset:225,baseline:'7667d7030a2c987deca6c1081efceae4a38af736'}],
  [11,{plans:eleventhPlans,offset:250,baseline:'3f0e37105796bc4ab18c7da387904c452fff0d37',date:'2026-10-24'}],
- [12,{plans:twelfthPlans,offset:275,baseline:'0c5912814721b6238c00e5b211aed9128ebcf13f',date:'2026-10-24'}]]);
+ [12,{plans:twelfthPlans,offset:275,baseline:'0c5912814721b6238c00e5b211aed9128ebcf13f',date:'2026-10-24'}],
+ [13,{plans:thirteenthPlans,offset:300,baseline:'d62873838ce336ac355ce3b93b4202ebb71e0667',date:'2026-10-24'}]]);
 const selectionSources={'./n4-source005-selection-batch003.js':selections.records,
  './n4-source005-selection-batch004.js':secondSelections.selections};
 function stable(value){
@@ -157,7 +160,26 @@ function prepare(batchNumber=1){
    if(plan.recommendation==='REJECT_CANDIDATE')
     throw new Error('Unadjudicated provisional peers require a separate-slot decision before rejection');
   }
-  const usage=plan.targetUsageEvidence,display=plan.headwordDisplayEvidence;
+  const usage=plan.targetUsageEvidence,display=plan.headwordDisplayEvidence,contextual=plan.contextualSuffixEvidence;
+  if(plan.dimensions.exampleKana.finding==='CONTEXTUAL_SUFFIX_READING_DEFERRED'&&!contextual)
+   throw new Error('Missing contextual suffix reading evidence');
+  if(contextual){
+   // A dictionary-attested suffix reading in the retained example does not amend the source noun.
+   if(contextual.kind!=='VOICED_SUFFIX_IN_CURRENT_EXAMPLE'||contextual.scope!=='CURRENT_DRAFT_EXAMPLE_ONLY'||
+    contextual.sourceHeadword!==row.japanese||contextual.sourceKana!==row.kana||contextual.sourcePos!=='n'||
+    !row.sourcePosEvidence.includes('n')||snapshot.correctedKana||
+    Object.hasOwn(plan.proposedChanges,'correctedKana')||Object.hasOwn(plan.proposedChanges,'canonicalHeadword')||
+    typeof contextual.contextualKana!=='string'||!contextual.contextualKana.trim()||contextual.contextualKana===row.kana||
+    typeof contextual.exampleJapaneseSegment!=='string'||contextual.exampleJapaneseSegment.length<=row.japanese.length||
+    !contextual.exampleJapaneseSegment.endsWith(row.japanese)||!snapshot.coreExampleJapanese.includes(contextual.exampleJapaneseSegment)||
+    typeof contextual.exampleKanaSegment!=='string'||contextual.exampleKanaSegment.length<=contextual.contextualKana.length||
+    !contextual.exampleKanaSegment.endsWith(contextual.contextualKana)||!snapshot.coreExampleKana.includes(contextual.exampleKanaSegment)||
+    contextual.standaloneEvidenceClaimed!==false||contextual.canonicalReadingChangeApplied!==false||contextual.adjudicated!==false||
+    typeof contextual.rationale!=='string'||!contextual.rationale.trim()||
+    !plan.citations.some(c=>c.type==='DICTIONARY'&&c.url===contextual.dictionaryUrl&&c.verifiedOn))
+    throw new Error('Invalid contextual suffix evidence; retained source noun reading must remain unchanged');
+   if(plan.recommendation!=='DEFER_FOR_EVIDENCE')throw new Error('Contextual suffix reading and noun-example placement remain pending; defer');
+  }
   if(batchNumber>=9&&row.sourcePosEvidence.length===1&&row.sourcePosEvidence[0]==='suf'&&!usage)
    throw new Error('Missing bound suffix usage evidence');
   if(batchNumber>=11&&row.sourcePosEvidence.length===1&&row.sourcePosEvidence[0]==='pref'&&!usage)
@@ -191,7 +213,7 @@ function prepare(batchNumber=1){
     throw new Error('Search-only form evidence cannot approve regular display');
   }
   const dimensions={...plan.dimensions,
-   ...(usage?{japaneseExample:{...plan.dimensions.japaneseExample,targetUsageEvidence:usage}}:{}),
+   ...((usage||contextual)?{japaneseExample:{...plan.dimensions.japaneseExample,...(usage?{targetUsageEvidence:usage}:{}),...(contextual?{contextualSuffixEvidence:contextual}:{})}}:{}),
    ...(display?{orthographyPos:{...plan.dimensions.orthographyPos,headwordDisplayEvidence:display}}:{}),
    collisions:{finding:collision.blockers.length?'CANONICAL_REVIEW_REQUIRED':'NO_CURRENT_CANONICAL_COLLISION',basis:'REPOSITORY_COMPARISON',evidence:collision,
     rationale:'Exact headword/kana and same-kana comparison against the current Master; synonym overlap is not ruled out.',
@@ -256,6 +278,7 @@ function coverage(){
   additionalMasterComparisonSelectionIds:records.filter(row=>row.dimensions.collisions.additionalMasterComparisons?.length).map(row=>row.selectionId),
   boundSuffixEvidenceSelectionIds:records.filter(row=>row.dimensions.japaneseExample.targetUsageEvidence?.kind==='BOUND_SUFFIX_IN_EXAMPLE').map(row=>row.selectionId),
   boundPrefixEvidenceSelectionIds:records.filter(row=>row.dimensions.japaneseExample.targetUsageEvidence?.kind==='BOUND_PREFIX_IN_EXAMPLE').map(row=>row.selectionId),
+  contextualSuffixEvidenceSelectionIds:records.filter(row=>row.dimensions.japaneseExample.contextualSuffixEvidence?.kind==='VOICED_SUFFIX_IN_CURRENT_EXAMPLE').map(row=>row.selectionId),
   counterUsageEvidenceSelectionIds:records.filter(row=>row.dimensions.japaneseExample.targetUsageEvidence?.kind==='COUNTER_IN_NUMERAL_EXAMPLE').map(row=>row.selectionId),
   existingReadingAmendmentSelectionIds:records.filter(row=>row.proposed.existingReadingAmendment).map(row=>row.selectionId),
   searchOnlyFormSelectionIds:records.filter(row=>row.dimensions.orthographyPos.headwordDisplayEvidence?.status==='SEARCH_ONLY_KANJI_FORM').map(row=>row.selectionId),

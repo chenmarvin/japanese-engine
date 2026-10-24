@@ -1,5 +1,7 @@
 # Full-entry AI assessment: practice batch 12
 
+Historical batch-12 coverage; see [batch 13](v170-ai-full-entry-batch-13-2026-10-24.md) for current scope and overlap-aware counts.
+
 Assessment and evidence-inspection date: 2026-10-24 UTC. Reviewer type AI, reviewer ID GPT-6, agent Codex, serving-model ID NOT_EXPOSED. Follows [AI editorial governance](../v170-ai-linguistic-editorial-governance.md). Scope: exactly workbook positions 276–300, V170S005D000180–V170S005D000204. All 25 entries were considered across 11 dimensions: headword/kana, romaji, orthography/POS, meanings, Japanese example, complete example kana, English, Traditional Chinese, curriculum/register, collisions and source traceability. Confidence MEDIUM; exact JLPT level UNVERIFIED. These are **AI recommendations**, not human review, editorial ACCEPT, risk closures or promotion.
 
 | Original identity / selection | AI recommendation | Inspected lexical/usage scope and limitation |
