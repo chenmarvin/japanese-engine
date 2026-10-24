@@ -209,6 +209,47 @@ assert.strictEqual(readiness.audit().reviewDecisionCounts.PENDING,500);
 assert.strictEqual(readiness.audit().riskResolved,0);
 assert.strictEqual(JSON.stringify(master.entries),before);
 assert.strictEqual(JSON.stringify(workbook.prepare()),sourceBefore);
+assert.deepStrictEqual(coverage.historicalUsageEvidenceSelectionIds,['V170S005D000346']);
+const historicalRecord=full18.records.find(r=>r.selectionId==='V170S005D000346');
+assert.strictEqual(historicalRecord.dimensions.headwordKana.historicalUsageEvidence.quoteWithReading,'最后（さいご）の一人');
+assert.strictEqual(historicalRecord.dimensions.headwordKana.historicalUsageEvidence.printedEditionInspected,false);
+assert(historicalRecord.citations.some(c=>c.type==='UNVERIFIED'&&c.verifiedOn===null));
+assert.strictEqual(historicalRecord.recommendation,'DEFER_FOR_EVIDENCE');
+const frozenSource=require('../web/data/n4-source-snapshot-005.js');
+const pairLayer=require('../web/data/n4-source005-pair-metadata.js');
+const inspectedIds=['V170S005D000286','V170S005D000291','V170S005D000347','V170S005D000376','V170S005D000396','V170S005D000346'];
+const rawKeys=['entryId','japanese','kana','commonEvidence','pos','misc','field','dialect'];
+const pairKeys=['entryId','japanese','kana','commonEvidence','snapshotPos','snapshotMisc','snapshotField','snapshotDialect','pairPos','pairMisc','pairField','pairDialect','metadataDiffers'];
+const sourceCapabilityRecords=inspectedIds.map(id=>{
+ const entry=fullById.get(id),s=entry.sourceSnapshot;
+ const raw=frozenSource.records.find(r=>String(r.entryId)===s.sourceEntryId&&r.japanese===s.japanese&&r.kana===s.kana);
+ const pair=pairLayer.records.find(r=>String(r.entryId)===s.sourceEntryId&&r.japanese===s.japanese&&r.kana===s.kana);
+ assert(raw&&pair,'Missing exact frozen source/pair record '+id);
+ assert.deepStrictEqual(Object.keys(raw).sort(),[...rawKeys].sort());
+ assert.deepStrictEqual(Object.keys(pair).sort(),[...pairKeys].sort());
+ assert.strictEqual(entry.recommendation,'DEFER_FOR_EVIDENCE');
+ assert.strictEqual(entry.reviewerApproved,false);
+ const saved=JSON.stringify({raw,pair});
+ const result={selectionId:id,sourceRef:s.sourceRef,rawSnapshotRecord:JSON.parse(JSON.stringify(raw)),pairMetadataRecord:JSON.parse(JSON.stringify(pair)),
+  inspectedLayers:['web/data/n4-source-snapshot-005.js','web/data/n4-source005-pair-metadata.js'],
+  storedRawSnapshotFields:Object.keys(raw),storedPairMetadataFields:Object.keys(pair),
+  currentDraftMeanings:entry.original.draft.meanings,draftGlossProvenance:'PROVISIONAL_BILINGUAL_DRAFT_NOT_RAW_SNAPSHOT_GLOSS',
+  bilingualGlossesStored:false,senseRestrictionFieldsStored:false,upstreamJMdictEntryRecovered:false,
+  originalSenseLicensingReconstructed:false,editorialDecision:'PENDING',sourceMutationPerformed:false};
+ assert.strictEqual(JSON.stringify({raw,pair}),saved);
+ return result;
+});
+const sourceCapabilityReport={schema:'V170-AI-SOURCE-CAPABILITY-1',scope:'SIX_FROZEN_RECORDS_AND_PAIR_METADATA_ONLY',
+ recordCount:6,assessmentPerformed:false,newFullEntryAssessments:0,records:sourceCapabilityRecords,
+ limitation:'These exact frozen records preserve identity and tags, not original upstream gloss/sense-restriction payloads. Absence in these two layers does not establish absence in the original dictionary.',
+ approvalImplied:false,sourceMutationPerformed:false,promotionPerformed:false};
+assert.strictEqual(sourceCapabilityRecords.length,6);
+assert.strictEqual(new Set(sourceCapabilityRecords.map(r=>r.sourceRef)).size,6);
+assert.strictEqual(readiness.audit().approvedTotal,1500);
+assert.strictEqual(readiness.audit().reviewDecisionCounts.PENDING,500);
+assert.strictEqual(readiness.audit().riskResolved,0);
+console.log('V170_AI_SOURCE_CAPABILITY_REPORT='+JSON.stringify(sourceCapabilityReport));
+console.log('PASS: six exact frozen Source005/pair metadata records preserve tags without fabricating absent gloss/sense-restriction payloads or reconstructing original licensing');
 console.log('V170_AI_PROPOSAL_RECHECK_REPORT='+JSON.stringify(proposalRechecks));
 console.log('PASS: 46 scoped AI proposal rechecks leave all 500 full-entry assessments, 1500 Master entries and 500 pending editorial decisions unchanged');
 console.log('V170_AI_ASSESSMENT_REPORT='+JSON.stringify(report));

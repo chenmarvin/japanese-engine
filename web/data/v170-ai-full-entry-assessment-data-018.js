@@ -3465,13 +3465,48 @@ module.exports = [
         "path": "web/data/master-vocabulary.js",
         "assessedAgainstCommit": "818025f1de15908f07acd6f9c71f881875babbd6",
         "summary": "Current V000806 identity/POS/meanings bound to the report; existing locale placeholders remain unverified."
+      },
+      {
+        "type": "PRIMARY_TEXT_TRANSCRIPTION",
+        "url": "https://www.aozora.gr.jp/cards/000081/files/50766_40548.html",
+        "dictionary": "青空文庫・宮沢賢治「イギリス海岸」digital transcription",
+        "verifiedOn": "2026-10-24",
+        "summary": "Inspected exact 最后（さいご）の一人 occurrence in the digital transcription. Footer reports base edition イーハトーボ農学校の春, 角川文庫／角川書店, 1996-03-25; the printed edition itself was not inspected. Not a modern dictionary or original Source005 licensing verification."
       }
     ],
     "rationale": "GPT-6 AI recommendation: defer exact-form licensing and selected-sense identity; preserve source/current last-person example. No additional-slot rejection or unattested-form claim.",
     "remainingEvidence": [
       "Independent editorial source/POS/register/curriculum and separate-slot decision remains pending.",
-      "Obtain independently inspectable exact 最后/さいご spelling/sense evidence; failed retrieval is not proof of invalidity."
-    ]
+      "Obtain independently inspectable exact 最后/さいご spelling/sense evidence; failed retrieval is not proof of invalidity.",
+      "Historical 最后/さいご occurrence is now attested in an inspected Aozora transcription. Exact modern dictionary spelling/sense licensing, source-version applicability, regular display, curriculum and editorial decisions remain pending; do not erase the earlier failed lookup."
+    ],
+    "historicalUsageEvidence": {
+      "kind": "EXACT_FORM_READING_TEXT_ATTESTATION",
+      "scope": "SINGLE_AOZORA_TRANSCRIPTION_OCCURRENCE",
+      "sourceEntryId": "1293810",
+      "sourceForm": "最后",
+      "sourceKana": "さいご",
+      "workTitle": "イギリス海岸",
+      "author": "宮沢賢治",
+      "quoteWithReading": "最后（さいご）の一人",
+      "sourceUrl": "https://www.aozora.gr.jp/cards/000081/files/50766_40548.html",
+      "evidenceStatus": "ATTESTED_IN_DIGITAL_TRANSCRIPTION",
+      "evidenceAddedAgainstCommit": "490a6f2f30c3f9b86569d0b30862835e21f1e8a3",
+      "inspectedOn": "2026-10-24",
+      "transcriptionReportedBaseEdition": {
+        "title": "イーハトーボ農学校の春",
+        "publisher": "角川文庫、角川書店",
+        "publicationDate": "1996-03-25"
+      },
+      "printedEditionInspected": false,
+      "originalSource005Licensing": "NOT_RECONSTRUCTED",
+      "modernUseFrequency": "UNVERIFIED",
+      "regularDisplayApproved": false,
+      "currentDraftChangeApplied": false,
+      "sourcePreserved": true,
+      "adjudicated": false,
+      "rationale": "The inspected Aozora transcription explicitly pairs 最后 with ruby さいご in 最后の一人, selecting the last person in a group. This is historical literary occurrence evidence, not direct inspection of an autograph/printed base edition, modern frequency or original Source005/JMdict sense licensing. The existing failed JapanDict lookup remains UNVERIFIED and all editorial/variant/curriculum decisions stay pending."
+    }
   },
   {
     "selectionId": "V170S005D000347",

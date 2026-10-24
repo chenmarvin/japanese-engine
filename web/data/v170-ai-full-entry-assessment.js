@@ -226,6 +226,30 @@ function prepare(batchNumber=1){
     throw new Error('Invalid current numeral/lexeme evidence; preserve source reading and separate dictionary scopes');
    if(plan.recommendation!=='DEFER_FOR_EVIDENCE')throw new Error('Current numeral/lexeme placement remains pending; defer');
   }
+  // Literary occurrence is separate from modern dictionary licensing and current source applicability.
+  const historicalCase=row.sourceEntryId==='1293810'&&row.japanese==='最后'&&row.kana==='さいご';
+  const historical=plan.historicalUsageEvidence;
+  if(historicalCase||historical){
+   if(!historicalCase||!historical||historical.kind!=='EXACT_FORM_READING_TEXT_ATTESTATION'||
+    historical.scope!=='SINGLE_AOZORA_TRANSCRIPTION_OCCURRENCE'||historical.sourceEntryId!==row.sourceEntryId||
+    historical.sourceForm!==row.japanese||historical.sourceKana!==row.kana||
+    historical.workTitle!=='イギリス海岸'||historical.author!=='宮沢賢治'||
+    historical.quoteWithReading!=='最后（さいご）の一人'||
+    historical.sourceUrl!=='https://www.aozora.gr.jp/cards/000081/files/50766_40548.html'||
+    historical.evidenceStatus!=='ATTESTED_IN_DIGITAL_TRANSCRIPTION'||historical.inspectedOn!=='2026-10-24'||
+    historical.evidenceAddedAgainstCommit!=='490a6f2f30c3f9b86569d0b30862835e21f1e8a3'||
+    !same(historical.transcriptionReportedBaseEdition,{title:'イーハトーボ農学校の春',publisher:'角川文庫、角川書店',publicationDate:'1996-03-25'})||
+    historical.printedEditionInspected!==false||historical.originalSource005Licensing!=='NOT_RECONSTRUCTED'||
+    historical.modernUseFrequency!=='UNVERIFIED'||historical.regularDisplayApproved!==false||
+    historical.currentDraftChangeApplied!==false||historical.sourcePreserved!==true||historical.adjudicated!==false||
+    Object.hasOwn(plan.proposedChanges,'canonicalHeadword')||Object.hasOwn(plan.proposedChanges,'correctedKana')||
+    (typeof historical.rationale!=='string'||!historical.rationale.trim())||
+    !plan.citations.some(c=>c.type==='PRIMARY_TEXT_TRANSCRIPTION'&&c.url===historical.sourceUrl&&c.verifiedOn===historical.inspectedOn)||
+    plan.citations.some(c=>c.url===historical.sourceUrl&&c.type!=='PRIMARY_TEXT_TRANSCRIPTION')||
+    !plan.citations.some(c=>c.type==='UNVERIFIED'&&c.url==='https://www.japandict.com/最后'&&c.verifiedOn===null))
+    throw new Error('Invalid historical usage evidence; preserve transcription-only scope and failed lookup');
+   if(plan.recommendation!=='DEFER_FOR_EVIDENCE')throw new Error('Historical attestation does not adjudicate modern/source licensing; defer');
+  }
   // A current mirror's form/sense restriction cannot be flattened into a source-wide lexical license.
   // This controlled case preserves the unavailable original Source005 restriction metadata explicitly.
   const restrictedSource=row.sourceEntryId==='1294330'&&row.japanese==='具'&&row.kana==='つま';
@@ -307,6 +331,7 @@ function prepare(batchNumber=1){
     throw new Error('Search-only form evidence cannot approve regular display');
   }
   const dimensions={...plan.dimensions,
+   ...(historical?{headwordKana:{...plan.dimensions.headwordKana,historicalUsageEvidence:historical}}:{}),
    ...(restriction?{meanings:{...plan.dimensions.meanings,sourceSenseRestrictionEvidence:restriction}}:{}),
    ...(numeral?{exampleKana:{...plan.dimensions.exampleKana,numeralLexemeEvidence:numeral}}:{}),
    ...((usage||contextual||compoundEvidence)?{japaneseExample:{...plan.dimensions.japaneseExample,...(compoundEvidence?{compoundOnlyEvidence:{...compoundEvidence,assessmentScope:'CURRENT_DRAFT_EXAMPLE_ONLY',standaloneEvidenceClaimed:false,sourcePreserved:true}}:{}),...(usage?{targetUsageEvidence:usage}:{}),...(contextual?{contextualSuffixEvidence:contextual}:{})}}:{}),
@@ -383,6 +408,7 @@ function coverage(){
   compoundOnlyExampleSelectionIds:records.filter(row=>row.dimensions.japaneseExample.compoundOnlyEvidence).map(row=>row.selectionId),
   existingSenseAmendmentSelectionIds:records.filter(row=>row.proposed.existingSenseAmendment).map(row=>row.selectionId),
   sourceSenseRestrictionSelectionIds:records.filter(row=>row.dimensions.meanings.sourceSenseRestrictionEvidence).map(row=>row.selectionId),
+  historicalUsageEvidenceSelectionIds:records.filter(row=>row.dimensions.headwordKana.historicalUsageEvidence).map(row=>row.selectionId),
   searchOnlyFormSelectionIds:records.filter(row=>row.dimensions.orthographyPos.headwordDisplayEvidence?.status==='SEARCH_ONLY_KANJI_FORM').map(row=>row.selectionId),
   deferredSelectionIds:records.filter(row=>row.recommendation==='DEFER_FOR_EVIDENCE').map(row=>row.selectionId),
   rejectedSelectionIds:records.filter(row=>row.recommendation==='REJECT_CANDIDATE').map(row=>row.selectionId),

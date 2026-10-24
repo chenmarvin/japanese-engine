@@ -1,5 +1,7 @@
 # Full-entry AI assessment: final 75 entries and 500-entry corpus handoff
 
+Subsequent evidence: [historical 最后 attestation and source-layer boundaries](v170-historical-attestation-source-boundaries-2026-10-24.md) adds an inspected literary occurrence while retaining the original failed dictionary lookup and pending modern/source licensing. Earlier counts and retrieval failures below remain historical evidence.
+
 Assessment date: 2026-10-24 UTC. **GPT-6 AI recommendations**, reviewerType AI, reviewerId GPT-6, agent Codex, serving-model ID NOT_EXPOSED. This report follows [AI editorial governance](../v170-ai-linguistic-editorial-governance.md). It is not human review, editorial ACCEPT, risk closure or permission to promote.
 
 Exact new scope: **75 entries**, practice batches **18–20**, positions **426–500**, discovery selections **V170S005D000330–V170S005D000404**. All eleven dimensions were individually considered: headword/kana, romaji, orthography/POS, bilingual meanings, Japanese core example, complete example kana, English, Traditional Chinese, curriculum/register, collisions and source traceability. Full-entry means all dimensions were considered, not all issues resolved. Confidence MEDIUM; exact JLPT membership UNVERIFIED. Example naturalness and translations are explicitly AI judgments, not dictionary-certified translations.
