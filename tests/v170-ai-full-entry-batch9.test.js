@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm'),os=require('os');
 const clone=x=>JSON.parse(JSON.stringify(x));
-const groups=['','-002','-003','-004','-005','-006','-007','-008','-009','-010','-011','-012','-013'].map(s=>require('../web/data/v170-ai-full-entry-assessment-data'+s+'.js'));
+const groups=['','-002','-003','-004','-005','-006','-007','-008','-009','-010','-011','-012','-013','-014'].map(s=>require('../web/data/v170-ai-full-entry-assessment-data'+s+'.js'));
 const plans=groups.flat(),byId=new Map(plans.map(p=>[p.selectionId,p]));
 const source3={records:plans.filter(p=>!p.selectionSourcePath||p.selectionSourcePath.endsWith('003.js')).map(p=>clone(p.expectedSelection))};
 const source4={selections:plans.filter(p=>p.selectionSourcePath==='./n4-source005-selection-batch004.js').map(p=>clone(p.expectedSelection))};
@@ -21,12 +21,12 @@ const a=load('web/data/v170-ai-full-entry-assessment.js'),before=JSON.stringify(
 const report=a.prepare(9),coverage=a.coverage(),rec=i=>report.records[i];
 assert.strictEqual(report.fullEntryAssessmentCount,25);
 assert.strictEqual(JSON.stringify(report.recommendationCounts),JSON.stringify({AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:13,REJECT_CANDIDATE:12}));
-assert.strictEqual(coverage.fullEntryAssessmentCount,325);assert.strictEqual(coverage.entriesWithoutFullEntryAssessment,175);
-assert.strictEqual(JSON.stringify(coverage.recommendationCounts),JSON.stringify({AI_RECOMMEND_ACCEPT:80,AI_RECOMMEND_CORRECT:6,DEFER_FOR_EVIDENCE:116,REJECT_CANDIDATE:123}));
-assert.strictEqual(coverage.correctionSelectionIds.length,6);assert.strictEqual(coverage.proposedChangeSelectionIds.length,25);
-assert.strictEqual(coverage.peerComparisonSelectionIds.length,15);assert.strictEqual(coverage.additionalMasterComparisonSelectionIds.length,27);assert.strictEqual(coverage.masterMeaningLimitationSelectionIds.length,14);
-assert.strictEqual(coverage.boundSuffixEvidenceSelectionIds.join(','),'V170S005D000128');assert.strictEqual(coverage.searchOnlyFormSelectionIds.join(','),'V170S005D000126,V170S005D000192,V170S005D000195,V170S005D000208');
-assert.strictEqual(a.validate(clone(report)).editorialDecisions,0);assert.strictEqual(a.validateCoverage(clone(coverage)).riskClosures,0);assert.throws(()=>a.prepare(14),/Unsupported/);
+assert.strictEqual(coverage.fullEntryAssessmentCount,350);assert.strictEqual(coverage.entriesWithoutFullEntryAssessment,150);
+assert.strictEqual(JSON.stringify(coverage.recommendationCounts),JSON.stringify({AI_RECOMMEND_ACCEPT:80,AI_RECOMMEND_CORRECT:6,DEFER_FOR_EVIDENCE:134,REJECT_CANDIDATE:130}));
+assert.strictEqual(coverage.correctionSelectionIds.length,6);assert.strictEqual(coverage.proposedChangeSelectionIds.length,28);
+assert.strictEqual(coverage.peerComparisonSelectionIds.length,20);assert.strictEqual(coverage.additionalMasterComparisonSelectionIds.length,32);assert.strictEqual(coverage.masterMeaningLimitationSelectionIds.length,15);
+assert.strictEqual(coverage.boundSuffixEvidenceSelectionIds.join(','),'V170S005D000128');assert.strictEqual(coverage.searchOnlyFormSelectionIds.join(','),'V170S005D000126,V170S005D000192,V170S005D000195,V170S005D000208,V170S005D000240,V170S005D000243');
+assert.strictEqual(a.validate(clone(report)).editorialDecisions,0);assert.strictEqual(a.validateCoverage(clone(coverage)).riskClosures,0);assert.throws(()=>a.prepare(15),/Unsupported/);
 assert.strictEqual(rec(15).dimensions.collisions.authoredComparison.relationship,'RELATED_DOMAIN_SENSES');assert.strictEqual(rec(15).recommendation,'DEFER_FOR_EVIDENCE');
 const noun=rec(22),suffix=rec(23),usage=suffix.dimensions.japaneseExample.targetUsageEvidence;
 assert.strictEqual(noun.dimensions.collisions.authoredComparison.relationship,'RELATED_POLYSEMOUS_SENSES');
@@ -57,6 +57,6 @@ for(const alter of [r=>r.records[23].dimensions.japaneseExample.targetUsageEvide
 for(const field of ['boundSuffixEvidenceSelectionIds','searchOnlyFormSelectionIds','proposedChangeSelectionIds','peerComparisonSelectionIds','additionalMasterComparisonSelectionIds']){const changed=clone(coverage);changed[field]=[];assert.throws(()=>a.validateCoverage(changed),/changed or stale/);}
 const api={prepareFullEntry:a.prepare,fullEntryCoverage:a.coverage,validate:r=>r.schema==='V170-AI-FULL-ENTRY-COVERAGE-1'?a.validateCoverage(r):a.validate(r)};
 const cli=load('scripts/v170-export-ai-assessment.js',{fs,'../web/data/v170-ai-editorial-assessment.js':api}),dir=fs.mkdtempSync(path.join(os.tmpdir(),'v170-full9-'));
-try{for(const [selector,count]of [['full-entry-9',25],['full-entry-coverage',325]]){const file=path.join(dir,selector+'.json');assert.strictEqual(cli.exportAssessment(file,selector).recommendations,count);api.validate(JSON.parse(fs.readFileSync(file,'utf8')));assert.throws(()=>cli.exportAssessment(file,selector),/EEXIST/);}}finally{fs.rmSync(dir,{recursive:true,force:true});}
+try{for(const [selector,count]of [['full-entry-9',25],['full-entry-coverage',350]]){const file=path.join(dir,selector+'.json');assert.strictEqual(cli.exportAssessment(file,selector).recommendations,count);api.validate(JSON.parse(fs.readFileSync(file,'utf8')));assert.throws(()=>cli.exportAssessment(file,selector),/EEXIST/);}}finally{fs.rmSync(dir,{recursive:true,force:true});}
 assert.strictEqual(JSON.stringify({rows,packets,master,risks}),before);
 console.log('PASS: batch 9 distinguishes bound suffix evidence, search-only form status, domain/household relationships and seven pending flags; 250 full-entry AI assessments with fifteen unapplied proposals and no editorial decisions');

@@ -18,6 +18,8 @@ const tenthPlans=require('./v170-ai-full-entry-assessment-data-010.js');
 const eleventhPlans=require('./v170-ai-full-entry-assessment-data-011.js');
 const twelfthPlans=require('./v170-ai-full-entry-assessment-data-012.js');
 const thirteenthPlans=require('./v170-ai-full-entry-assessment-data-013.js');
+const fourteenthPlans=require('./v170-ai-full-entry-assessment-data-014.js');
+const senseAmendments=require('./v170-provisional-sense-amendments.js').records;
 const master=require('./master-vocabulary.js');
 function freeze(value){
  if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}
@@ -36,6 +38,7 @@ freeze(tenthPlans);
 freeze(eleventhPlans);
 freeze(twelfthPlans);
 freeze(thirteenthPlans);
+freeze(fourteenthPlans);
 const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41434022fb7385'}],
  [2,{plans:secondPlans,offset:25,baseline:'052bd52f7ac5ab85efabe6b50b73440a82d595f4'}],
  [3,{plans:thirdPlans,offset:50,baseline:'6db03bf64eed363fd6061496ab4fd49c361a1cd0'}],
@@ -48,7 +51,8 @@ const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41
  [10,{plans:tenthPlans,offset:225,baseline:'7667d7030a2c987deca6c1081efceae4a38af736'}],
  [11,{plans:eleventhPlans,offset:250,baseline:'3f0e37105796bc4ab18c7da387904c452fff0d37',date:'2026-10-24'}],
  [12,{plans:twelfthPlans,offset:275,baseline:'0c5912814721b6238c00e5b211aed9128ebcf13f',date:'2026-10-24'}],
- [13,{plans:thirteenthPlans,offset:300,baseline:'d62873838ce336ac355ce3b93b4202ebb71e0667',date:'2026-10-24'}]]);
+ [13,{plans:thirteenthPlans,offset:300,baseline:'d62873838ce336ac355ce3b93b4202ebb71e0667',date:'2026-10-24'}],
+ [14,{plans:fourteenthPlans,offset:325,baseline:'a2363206810af9c55ae15e74f46f4e8926bd5314',date:'2026-10-24'}]]);
 const selectionSources={'./n4-source005-selection-batch003.js':selections.records,
  './n4-source005-selection-batch004.js':secondSelections.selections};
 function stable(value){
@@ -87,6 +91,17 @@ function prepare(batchNumber=1){
   if(snapshot.correctedKana&&snapshot.linguisticRisks.includes('SOURCE_READING_CONFLICT')&&
    !['DEFER_FOR_EVIDENCE','REJECT_CANDIDATE'].includes(plan.recommendation))
    throw new Error('Pending source-reading amendment requires full-entry deferral or rejection');
+  const sense=senseAmendments.find(item=>item.selectionId===plan.selectionId);
+  if(sense||plan.expectedSenseAmendment){
+   if(!sense||!same(sense,plan.expectedSenseAmendment)||sense.headword!==snapshot.canonicalHeadword||
+    sense.kana!==(snapshot.correctedKana||row.kana)||!same(sense.meanings,snapshot.meanings)||
+    !same(sense.translations,snapshot.coreExampleTranslations)||sense.exampleJapanese!==snapshot.coreExampleJapanese||
+    sense.exampleKana!==snapshot.coreExampleKana||sense.status!=='PROVISIONAL_AMENDMENT_PENDING_REVIEW'||
+    sense.reviewerApproved!==false||sense.eligibleForPromotion!==false||!snapshot.linguisticRisks.includes('MEANING_REQUIRES_REVIEW'))
+    throw new Error('Existing sense amendment evidence changed; reassess '+plan.selectionId);
+   if(!['DEFER_FOR_EVIDENCE','REJECT_CANDIDATE'].includes(plan.recommendation))
+    throw new Error('Pending sense amendment requires full-entry deferral or rejection');
+  }
   if(!same(collision,plan.expectedCollision)||
    (collision.blockers.length&&!['DEFER_FOR_EVIDENCE','REJECT_CANDIDATE'].includes(plan.recommendation)))
    throw new Error('AI full-entry collision changed; reassess '+plan.selectionId);
@@ -237,6 +252,8 @@ function prepare(batchNumber=1){
    proposed:{headword:snapshot.canonicalHeadword,kana:snapshot.correctedKana||row.kana,draft:{...plan.expectedDraft,...plan.proposedChanges},
     ...(snapshot.correctedKana?{existingReadingAmendment:{sourceKana:row.kana,effectiveKana:snapshot.correctedKana,
      status:'PREEXISTING_CONTEXTUAL_AMENDMENT_NOT_EDITORIAL_ACCEPT',appliedByThisAssessment:false,sourcePreserved:true}}:{}),
+    ...(sense?{existingSenseAmendment:{evidence:sense,status:'PREEXISTING_SENSE_AMENDMENT_NOT_EDITORIAL_ACCEPT',
+     appliedByThisAssessment:false,sourcePreserved:true}}:{}),
     changes:plan.proposedChanges,sourcePreserved:true,contentChangeApplied:false},
    recommendation:plan.recommendation,confidence:plan.confidence,dimensions,
    rationale:plan.rationale,citations:plan.citations,remainingEvidence:plan.remainingEvidence,
@@ -281,6 +298,7 @@ function coverage(){
   contextualSuffixEvidenceSelectionIds:records.filter(row=>row.dimensions.japaneseExample.contextualSuffixEvidence?.kind==='VOICED_SUFFIX_IN_CURRENT_EXAMPLE').map(row=>row.selectionId),
   counterUsageEvidenceSelectionIds:records.filter(row=>row.dimensions.japaneseExample.targetUsageEvidence?.kind==='COUNTER_IN_NUMERAL_EXAMPLE').map(row=>row.selectionId),
   existingReadingAmendmentSelectionIds:records.filter(row=>row.proposed.existingReadingAmendment).map(row=>row.selectionId),
+  existingSenseAmendmentSelectionIds:records.filter(row=>row.proposed.existingSenseAmendment).map(row=>row.selectionId),
   searchOnlyFormSelectionIds:records.filter(row=>row.dimensions.orthographyPos.headwordDisplayEvidence?.status==='SEARCH_ONLY_KANJI_FORM').map(row=>row.selectionId),
   deferredSelectionIds:records.filter(row=>row.recommendation==='DEFER_FOR_EVIDENCE').map(row=>row.selectionId),
   rejectedSelectionIds:records.filter(row=>row.recommendation==='REJECT_CANDIDATE').map(row=>row.selectionId),
