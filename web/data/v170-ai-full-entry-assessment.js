@@ -19,6 +19,8 @@ const eleventhPlans=require('./v170-ai-full-entry-assessment-data-011.js');
 const twelfthPlans=require('./v170-ai-full-entry-assessment-data-012.js');
 const thirteenthPlans=require('./v170-ai-full-entry-assessment-data-013.js');
 const fourteenthPlans=require('./v170-ai-full-entry-assessment-data-014.js');
+const fifteenthPlans=require('./v170-ai-full-entry-assessment-data-015.js');
+const exampleSurface=require('./v170-core-example-surface-evidence.js');
 const senseAmendments=require('./v170-provisional-sense-amendments.js').records;
 const master=require('./master-vocabulary.js');
 function freeze(value){
@@ -39,6 +41,7 @@ freeze(eleventhPlans);
 freeze(twelfthPlans);
 freeze(thirteenthPlans);
 freeze(fourteenthPlans);
+freeze(fifteenthPlans);
 const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41434022fb7385'}],
  [2,{plans:secondPlans,offset:25,baseline:'052bd52f7ac5ab85efabe6b50b73440a82d595f4'}],
  [3,{plans:thirdPlans,offset:50,baseline:'6db03bf64eed363fd6061496ab4fd49c361a1cd0'}],
@@ -52,7 +55,8 @@ const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41
  [11,{plans:eleventhPlans,offset:250,baseline:'3f0e37105796bc4ab18c7da387904c452fff0d37',date:'2026-10-24'}],
  [12,{plans:twelfthPlans,offset:275,baseline:'0c5912814721b6238c00e5b211aed9128ebcf13f',date:'2026-10-24'}],
  [13,{plans:thirteenthPlans,offset:300,baseline:'d62873838ce336ac355ce3b93b4202ebb71e0667',date:'2026-10-24'}],
- [14,{plans:fourteenthPlans,offset:325,baseline:'a2363206810af9c55ae15e74f46f4e8926bd5314',date:'2026-10-24'}]]);
+ [14,{plans:fourteenthPlans,offset:325,baseline:'a2363206810af9c55ae15e74f46f4e8926bd5314',date:'2026-10-24'}],
+ [15,{plans:fifteenthPlans,offset:350,baseline:'86f04f87a7958a491579f4e41557519d0a7ec635',date:'2026-10-24'}]]);
 const selectionSources={'./n4-source005-selection-batch003.js':selections.records,
  './n4-source005-selection-batch004.js':secondSelections.selections};
 function stable(value){
@@ -101,6 +105,20 @@ function prepare(batchNumber=1){
     throw new Error('Existing sense amendment evidence changed; reassess '+plan.selectionId);
    if(!['DEFER_FOR_EVIDENCE','REJECT_CANDIDATE'].includes(plan.recommendation))
     throw new Error('Pending sense amendment requires full-entry deferral or rejection');
+  }
+  // Bind the existing pure lexical-gap detector to the retained current example, not an unapplied proposal.
+  const currentExample={...row,correctedKana:snapshot.correctedKana};
+  const compoundOnly=exampleSurface.compoundOnly(currentExample);
+  const compoundEvidence=compoundOnly?{
+   surfaceEvidence:exampleSurface.evidence(currentExample),
+   controlledCases:exampleSurface.compoundCases.filter(c=>c.headword===row.japanese&&c.kana===(snapshot.correctedKana||row.kana)),
+   exampleJapanese:snapshot.coreExampleJapanese,exampleKana:snapshot.coreExampleKana}:null;
+  if(compoundOnly||plan.expectedCompoundExampleEvidence){
+   if(!compoundOnly||!same(compoundEvidence,plan.expectedCompoundExampleEvidence)||
+    !snapshot.linguisticRisks.includes('HEADWORD_SURFACE_REQUIRES_INSPECTION'))
+    throw new Error('Current compound-only example evidence changed; reassess '+plan.selectionId);
+   if(!['DEFER_FOR_EVIDENCE','REJECT_CANDIDATE'].includes(plan.recommendation))
+    throw new Error('Compound-only example requires full-entry deferral or rejection');
   }
   if(!same(collision,plan.expectedCollision)||
    (collision.blockers.length&&!['DEFER_FOR_EVIDENCE','REJECT_CANDIDATE'].includes(plan.recommendation)))
@@ -228,7 +246,7 @@ function prepare(batchNumber=1){
     throw new Error('Search-only form evidence cannot approve regular display');
   }
   const dimensions={...plan.dimensions,
-   ...((usage||contextual)?{japaneseExample:{...plan.dimensions.japaneseExample,...(usage?{targetUsageEvidence:usage}:{}),...(contextual?{contextualSuffixEvidence:contextual}:{})}}:{}),
+   ...((usage||contextual||compoundEvidence)?{japaneseExample:{...plan.dimensions.japaneseExample,...(compoundEvidence?{compoundOnlyEvidence:{...compoundEvidence,assessmentScope:'CURRENT_DRAFT_EXAMPLE_ONLY',standaloneEvidenceClaimed:false,sourcePreserved:true}}:{}),...(usage?{targetUsageEvidence:usage}:{}),...(contextual?{contextualSuffixEvidence:contextual}:{})}}:{}),
    ...(display?{orthographyPos:{...plan.dimensions.orthographyPos,headwordDisplayEvidence:display}}:{}),
    collisions:{finding:collision.blockers.length?'CANONICAL_REVIEW_REQUIRED':'NO_CURRENT_CANONICAL_COLLISION',basis:'REPOSITORY_COMPARISON',evidence:collision,
     rationale:'Exact headword/kana and same-kana comparison against the current Master; synonym overlap is not ruled out.',
@@ -298,6 +316,7 @@ function coverage(){
   contextualSuffixEvidenceSelectionIds:records.filter(row=>row.dimensions.japaneseExample.contextualSuffixEvidence?.kind==='VOICED_SUFFIX_IN_CURRENT_EXAMPLE').map(row=>row.selectionId),
   counterUsageEvidenceSelectionIds:records.filter(row=>row.dimensions.japaneseExample.targetUsageEvidence?.kind==='COUNTER_IN_NUMERAL_EXAMPLE').map(row=>row.selectionId),
   existingReadingAmendmentSelectionIds:records.filter(row=>row.proposed.existingReadingAmendment).map(row=>row.selectionId),
+  compoundOnlyExampleSelectionIds:records.filter(row=>row.dimensions.japaneseExample.compoundOnlyEvidence).map(row=>row.selectionId),
   existingSenseAmendmentSelectionIds:records.filter(row=>row.proposed.existingSenseAmendment).map(row=>row.selectionId),
   searchOnlyFormSelectionIds:records.filter(row=>row.dimensions.orthographyPos.headwordDisplayEvidence?.status==='SEARCH_ONLY_KANJI_FORM').map(row=>row.selectionId),
   deferredSelectionIds:records.filter(row=>row.recommendation==='DEFER_FOR_EVIDENCE').map(row=>row.selectionId),
