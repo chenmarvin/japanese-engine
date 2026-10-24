@@ -248,6 +248,47 @@ assert.strictEqual(new Set(sourceCapabilityRecords.map(r=>r.sourceRef)).size,6);
 assert.strictEqual(readiness.audit().approvedTotal,1500);
 assert.strictEqual(readiness.audit().reviewDecisionCounts.PENDING,500);
 assert.strictEqual(readiness.audit().riskResolved,0);
+const editorialPacket=require('../web/data/v170-ai-editorial-packet.js');
+const ownerPacket=editorialPacket.prepare();
+assert.strictEqual(editorialPacket.validate(ownerPacket).entries,500);
+assert.strictEqual(ownerPacket.approvedMasterCount,1500);
+assert.strictEqual(ownerPacket.practiceBatchCount,20);
+assert.strictEqual(ownerPacket.pendingEditorialDecisions,500);
+assert.strictEqual(ownerPacket.flaggedEntryCount,63);
+assert.strictEqual(ownerPacket.riskAssignmentCount,64);
+assert.strictEqual(ownerPacket.unappliedProposalBearingEntries,46);
+assert.strictEqual(ownerPacket.revisedAIProposalSelectionIds.length,4);
+assert.strictEqual(ownerPacket.newFullEntryAssessments,0);
+assert.strictEqual(ownerPacket.newLinguisticAssessments,0);
+assert.deepStrictEqual(ownerPacket.primaryAIRecommendationCounts,coverage.recommendationCounts);
+assert.deepStrictEqual(ownerPacket.records.map(r=>r.selectionId),[...fullById.keys()]);
+const liveWorkbook=workbook.prepare();
+for(const row of ownerPacket.records){
+ assert.deepStrictEqual(row.fullEntryAssessment,fullById.get(row.selectionId));
+ assert.strictEqual(row.editorialDecision,'PENDING');
+ assert.strictEqual(row.reviewerApproved,false);
+ assert.strictEqual(row.currentDraftChangeApplied,false);
+ assert.deepStrictEqual(row.linguisticRisks,fullById.get(row.selectionId).original.draft.linguisticRisks);
+ assert.throws(()=>manifest.manifest(liveWorkbook,[row]),/Unsupported review decision/);
+ assert.throws(()=>resolution.assess([row]),row.linguisticRisks.length?/disposition/:/Unknown linguistic risk selection/);
+}
+assert.strictEqual(readiness.audit().approvedTotal,1500);
+assert.strictEqual(readiness.audit().reviewDecisionCounts.PENDING,500);
+assert.strictEqual(readiness.audit().riskResolved,0);
+assert.strictEqual(JSON.stringify(master.entries),before);
+assert.strictEqual(JSON.stringify(workbook.prepare()),sourceBefore);
+const ownerPacketSummary={schema:ownerPacket.schema,totalAllocated:ownerPacket.totalAllocated,
+ entries:ownerPacket.records.length,batches:ownerPacket.practiceBatchCount,
+ fullEntryAssessmentCount:ownerPacket.fullEntryAssessmentCount,distinctEntriesWithAnyAI:ownerPacket.distinctEntriesWithAnyAI,
+ newFullEntryAssessments:ownerPacket.newFullEntryAssessments,newLinguisticAssessments:ownerPacket.newLinguisticAssessments,
+ primaryAIRecommendationCounts:ownerPacket.primaryAIRecommendationCounts,
+ unappliedProposalBearingEntries:ownerPacket.unappliedProposalBearingEntries,
+ scopedProposalRecheckCount:ownerPacket.scopedProposalRecheckCount,revisedAIProposalSelectionIds:ownerPacket.revisedAIProposalSelectionIds,
+ approvedMasterCount:ownerPacket.approvedMasterCount,pendingEditorialDecisions:ownerPacket.pendingEditorialDecisions,
+ flaggedEntryCount:ownerPacket.flaggedEntryCount,riskAssignmentCount:ownerPacket.riskAssignmentCount,
+ currentDraftChanges:0,sourceMutations:0,riskClosures:0,approvalImplied:false,promotionPerformed:false};
+console.log('V170_AI_EDITORIAL_PACKET_SUMMARY='+JSON.stringify(ownerPacketSummary));
+console.log('PASS: read-only owner packet joins all 500 current/source assessments and 46 unapplied proposal versions across 20 batches without fabricating editorial decisions');
 console.log('V170_AI_SOURCE_CAPABILITY_REPORT='+JSON.stringify(sourceCapabilityReport));
 console.log('PASS: six exact frozen Source005/pair metadata records preserve tags without fabricating absent gloss/sense-restriction payloads or reconstructing original licensing');
 console.log('V170_AI_PROPOSAL_RECHECK_REPORT='+JSON.stringify(proposalRechecks));

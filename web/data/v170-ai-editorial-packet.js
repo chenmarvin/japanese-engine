@@ -1,0 +1,127 @@
+'use strict';
+// Read-only compilation of existing AI evidence for owner editorial review, never a decision importer.
+const full=require('./v170-ai-full-entry-assessment.js');
+const rechecks=require('./v170-ai-proposal-recheck.js');
+const master=require('./master-vocabulary.js');
+const schema='V170-AI-EDITORIAL-PACKET-1';
+const baseline='57e6676993e0d9129dfc35929c884c8ad4be5a91';
+const clone=x=>JSON.parse(JSON.stringify(x));
+function stable(x){return Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;}
+const same=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
+function freeze(x){if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x);}return x;}
+const fields=['meanings.en','meanings.zh-TW','coreExampleJapanese','coreExampleKana','coreExampleTranslations.en','coreExampleTranslations.zh-TW'];
+const value=(object,key)=>key.split('.').reduce((x,k)=>x?.[k],object);
+function prepare(){
+ const coverage=full.coverage(),batches=Array.from({length:20},(_,i)=>full.prepare(i+1));
+ const scoped=rechecks.prepare();rechecks.validate(scoped);
+ const all=batches.flatMap(b=>b.records),ids=new Set(all.map(r=>r.selectionId));
+ const actualCounts={AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:0,REJECT_CANDIDATE:0};
+ for(const row of all){if(!Object.hasOwn(actualCounts,row.recommendation))throw new Error('Unknown primary AI recommendation');actualCounts[row.recommendation]++;}
+ const actualProposalIds=all.filter(r=>Object.keys(r.proposed.changes).length).map(r=>r.selectionId);
+ if(master.entries.length!==1500||coverage.fullEntryAssessmentCount!==500||coverage.entriesWithoutFullEntryAssessment!==0||
+  ids.size!==500||all.length!==500||batches.some((b,i)=>b.practiceBatchNumber!==i+1||b.records.length!==25)||
+  !same(actualCounts,coverage.recommendationCounts)||!same(actualProposalIds,coverage.proposedChangeSelectionIds)||
+  scoped.fullEntryAssessmentIncrement!==0||scoped.fullEntryAssessmentCount!==500||
+  !same(scoped.primaryFullEntryRecommendationCounts,coverage.recommendationCounts)||
+  !same(scoped.records.map(r=>r.selectionId),coverage.proposedChangeSelectionIds))
+  throw new Error('Editorial packet scope or proposal coverage changed; regenerate from current evidence');
+ const byProposal=new Map(scoped.records.map(r=>[r.selectionId,r]));
+ const records=all.map((assessment,index)=>{
+  const check=byProposal.get(assessment.selectionId),current=assessment.original.draft;
+  if(assessment.assessmentScope!=='FULL_ENTRY_AI_ASSESSMENT'||assessment.reviewerType!=='AI'||
+   assessment.reviewerId!=='GPT-6'||assessment.reviewerApproved!==false||assessment.eligibleForPromotion!==false||
+   assessment.sourceSnapshot.status!=='PROVISIONAL_CONTENT_PENDING_REVIEW'||
+   assessment.proposed.contentChangeApplied!==false||assessment.proposed.sourcePreserved!==true||
+   (check&&(!same(check.baseFullEntryAssessment,assessment)||check.currentDraftChangeApplied!==false||
+    check.editorialDecision!=='PENDING'||check.reviewerApproved!==false)))
+   throw new Error('Editorial packet current/source/proposal evidence changed; reassess '+assessment.selectionId);
+  const candidate=clone(check?check.effectiveProposedDraft:assessment.proposed.draft);
+  if(!same(candidate.linguisticRisks,current.linguisticRisks)||candidate.canonicalHeadword!==current.canonicalHeadword||
+   candidate.correctedKana!==current.correctedKana||candidate.status!=='Draft'||candidate.eligibleForPromotion!==false||
+   fields.some(key=>typeof value(current,key)!=='string'||!value(current,key).trim()||
+    typeof value(candidate,key)!=='string'||!value(candidate,key).trim()))
+   throw new Error('Editorial packet cannot change identity/flags or omit bilingual candidate content');
+  const originalCandidate=clone(assessment.proposed.draft);
+  return {
+   ordinal:index+1,practiceBatchNumber:Math.floor(index/25)+1,selectionId:assessment.selectionId,sourceRef:assessment.sourceRef,
+   identity:{sourceHeadword:assessment.original.sourceHeadword,sourceKana:assessment.original.sourceKana,
+    currentHeadword:current.canonicalHeadword,currentKana:current.correctedKana||assessment.original.sourceKana,
+    romaji:current.romaji,rawSourcePos:clone(assessment.sourceSnapshot.sourcePosEvidence)},
+   primaryAIRecommendation:assessment.recommendation,primaryAIConfidence:assessment.confidence,
+   editorialDecision:'PENDING',reviewerApproved:false,eligibleForPromotion:false,
+   currentDraft:clone(current),originalAIProposal:clone(assessment.proposed.changes),
+   candidateDraft:candidate,proposalVersion:check?.proposalDisposition||'NO_UNAPPLIED_AI_PROPOSAL',
+   fieldComparisons:fields.map(field=>({field,current:value(current,field),originalAICandidate:value(originalCandidate,field),
+    candidate:value(candidate,field),changed:!same(value(current,field),value(candidate,field)),
+    revisedAfterFullEntryAssessment:!same(value(originalCandidate,field),value(candidate,field))})),
+   linguisticRisks:clone(current.linguisticRisks),canonicalBlockers:clone(assessment.dimensions.collisions.evidence.blockers),
+   unverifiedCitations:clone(assessment.citations.filter(c=>c.type==='UNVERIFIED')),
+   exampleEvidenceScope:check?.exampleEvidenceScope||'SEE_ORIGINAL_FULL_ENTRY_DIMENSIONS',
+   fullEntryAssessment:clone(assessment),scopedProposalRecheck:check?clone(check):null,
+   currentDraftChangeApplied:false,sourceMutationPerformed:false,riskClosureApplied:false,promotionPerformed:false
+  };
+ });
+ const flagged=records.filter(r=>r.linguisticRisks.length),proposed=records.filter(r=>r.scopedProposalRecheck);
+ if(proposed.length!==coverage.proposedChangeSelectionIds.length||new Set(records.map(r=>r.sourceRef)).size!==500)
+  throw new Error('Editorial packet duplicate source identity or missing proposal recheck');
+ return freeze({schema,purpose:'OWNER_EDITORIAL_REVIEW_OF_EXISTING_AI_RECOMMENDATIONS',
+  sourceEvidenceBaselineCommit:baseline,totalAllocated:500,practiceBatchCount:20,recordsPerBatch:25,
+  fullEntryAssessmentCount:500,distinctEntriesWithAnyAI:500,newFullEntryAssessments:0,newLinguisticAssessments:0,
+  primaryAIRecommendationCounts:clone(coverage.recommendationCounts),
+  approvedMasterCount:master.entries.length,
+  scopedProposalRecheckCount:scoped.scopedProposalRecheckCount,unappliedProposalBearingEntries:proposed.length,
+  revisedAIProposalSelectionIds:clone(scoped.revisedAIProposalSelectionIds),
+  pendingEditorialDecisions:500,flaggedEntryCount:flagged.length,riskAssignmentCount:flagged.reduce((n,r)=>n+r.linguisticRisks.length,0),
+  batchSummaries:batches.map((b,i)=>({practiceBatchNumber:i+1,firstOrdinal:i*25+1,lastOrdinal:(i+1)*25,
+   selectionIds:b.records.map(r=>r.selectionId),primaryAIRecommendationCounts:clone(b.recommendationCounts)})),
+  existingReadingAmendmentSelectionIds:clone(coverage.existingReadingAmendmentSelectionIds),
+  existingSenseAmendmentSelectionIds:clone(coverage.existingSenseAmendmentSelectionIds),
+  historicalUsageEvidenceSelectionIds:clone(coverage.historicalUsageEvidenceSelectionIds),
+  sourceSenseRestrictionSelectionIds:clone(coverage.sourceSenseRestrictionSelectionIds),
+  priorityStatus:clone(scoped.priorityStatus),records,
+  editorialDecisionsApplied:0,currentDraftChanges:0,sourceMutations:0,riskClosures:0,approvalImplied:false,promotionPerformed:false,
+  limitations:['This packet compiles existing evidence and adds no new linguistic or full-entry assessments.',
+   'Primary AI recommendations, scoped proposal rechecks and pending editorial decisions are separate.',
+   'The four revised candidates remain within the same 46 proposal-bearing entries; no proposal is applied.',
+   'Current/source and original/revised AI proposal snapshots are preserved; compilation is not reviewer authentication.',
+   'Master-variant reuse, form mentions, bound/compound contexts and historical attestations do not become ordinary lexical approval.',
+   'Original upstream sense licensing and unresolved source/display/curriculum decisions remain pending.']});
+}
+function validate(packet){if(!packet||packet.schema!==schema||!same(packet,prepare()))throw new Error('Editorial packet changed or stale; regenerate');
+ return Object.freeze({entries:500,batches:20,proposalRechecks:packet.scopedProposalRecheckCount,newFullEntryAssessments:0,
+  pendingEditorialDecisions:500,editorialDecisionsApplied:0,currentDraftChanges:0,promotionPerformed:false});}
+function cell(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\|/g,'\\|').replace(/`/g,'\\`').replace(/\r?\n/g,' / ');}
+function renderMarkdown(packet){
+ validate(packet);
+ const labels={'meanings.en':'Meaning EN','meanings.zh-TW':'Meaning zh-TW',coreExampleJapanese:'Example Japanese',
+  coreExampleKana:'Example kana','coreExampleTranslations.en':'Example EN','coreExampleTranslations.zh-TW':'Example zh-TW'};
+ const out=['# Japanese Engine v1.70 editorial review packet','',
+  '**Existing GPT-6 AI recommendations; all 500 editorial decisions PENDING. No proposal applied.**','',
+  'Scope: 500 full-entry assessments, 20 batches of 25, 46 scoped proposal rechecks, four AI-only revision versions. This compilation adds zero assessments.',
+  'Approved Master remains '+packet.approvedMasterCount+'; the 500 entries here remain provisional. All '+packet.flaggedEntryCount+' flagged entries / '+packet.riskAssignmentCount+' assignments remain pending.','',
+  '| Primary AI recommendation | Count |','| --- | ---: |',
+  ...Object.entries(packet.primaryAIRecommendationCounts).map(([key,count])=>'| '+key+' | '+count+' |'),'',
+  'The candidate column shows unapplied proposed wording. Full eleven-dimension evidence, retained citations and original proposal versions remain in the matching JSON packet.',
+  'A retained/revised proposal is not editorial ACCEPT. Source flags, dictionary limitations and variant/curriculum decisions remain pending.',''];
+ for(const batch of packet.batchSummaries){out.push('## Practice batch '+batch.practiceBatchNumber+' — entries '+batch.firstOrdinal+'–'+batch.lastOrdinal,'');
+  for(const row of packet.records.slice(batch.firstOrdinal-1,batch.lastOrdinal)){
+   out.push('### '+row.ordinal+'. '+cell(row.identity.sourceHeadword)+' / '+cell(row.identity.sourceKana)+' — '+row.selectionId,'',
+    'Source: '+cell(row.sourceRef)+'. Current reading: '+cell(row.identity.currentKana)+'; romaji: '+cell(row.identity.romaji)+'. Raw POS: '+cell(row.identity.rawSourcePos.join('/'))+'.',
+    'Primary AI recommendation: **'+row.primaryAIRecommendation+'**. Editorial decision: **PENDING**. Proposal: '+row.proposalVersion+'.',
+    'Pending flags: '+(row.linguisticRisks.length?row.linguisticRisks.map(cell).join(', '):'none in heuristic triage; editorial review still pending')+'.',
+    'Example scope: '+row.exampleEvidenceScope+'.','',
+    '| Field | Current draft | Unapplied candidate |','| --- | --- | --- |',
+    ...row.fieldComparisons.map(f=>'| '+labels[f.field]+' | '+cell(f.current)+' | '+cell(f.candidate)+' |'),'');
+   if(row.proposalVersion==='REVISE_AI_PROPOSAL')out.push('Prior AI proposal version preserved; scoped revision changes:','',
+    '| Field | Earlier AI candidate | Revised AI candidate |','| --- | --- | --- |',
+    ...row.fieldComparisons.filter(f=>f.revisedAfterFullEntryAssessment).map(f=>'| '+labels[f.field]+' | '+cell(f.originalAICandidate)+' | '+cell(f.candidate)+' |'),'');
+   out.push('AI rationale: '+cell(row.scopedProposalRecheck?.rationale||row.fullEntryAssessment.rationale),'',
+    'Remaining evidence: '+row.fullEntryAssessment.remainingEvidence.map(cell).join(' '),'');
+   if(row.unverifiedCitations.length)out.push('UNVERIFIED evidence: '+row.unverifiedCitations.map(c=>cell(c.url||c.summary)).join('; '),'');
+  }
+ }
+ out.push('## Review boundary','',...packet.limitations.map(x=>'- '+cell(x)),'',
+  'This packet is read-only review material. It cannot be imported as completed legacy editorial/risk decisions and does not authorize promotion.','');
+ return out.join('\n');
+}
+module.exports=Object.freeze({prepare,validate,renderMarkdown});

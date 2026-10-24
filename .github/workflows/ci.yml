@@ -36,6 +36,21 @@ jobs:
         run: node tests/v170-consolidated-editorial-coverage.test.js
       - name: Verify consolidated linguistic remediation worklist
         run: node tests/v170-linguistic-remediation-plan.test.js
+      - name: Export read-only AI editorial review packet
+        if: github.event.pull_request.head.ref == 'feature/v1.70-integrated-learning' || github.ref_name == 'feature/v1.70-integrated-learning'
+        run: |
+          mkdir -p review-output
+          node scripts/v170-export-ai-editorial-packet.js review-output/editorial-packet.json json
+          node scripts/v170-export-ai-editorial-packet.js review-output/editorial-packet.md markdown
+          sha256sum review-output/editorial-packet.json review-output/editorial-packet.md
+      - name: Upload read-only AI editorial review packet
+        if: github.event.pull_request.head.ref == 'feature/v1.70-integrated-learning' || github.ref_name == 'feature/v1.70-integrated-learning'
+        uses: actions/upload-artifact@v4
+        with:
+          name: v170-ai-editorial-review-packet-${{ github.run_id }}
+          path: review-output/
+          retention-days: 30
+          if-no-files-found: error
       - name: Synchronize provisional browser corpus on development branch
         if: github.event.pull_request.head.ref == 'feature/v1.70-integrated-learning' || github.ref_name == 'feature/v1.70-integrated-learning'
         run: |
