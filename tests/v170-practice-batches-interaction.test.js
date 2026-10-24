@@ -102,6 +102,8 @@ function mount() {
 
 assert.strictEqual(data.records.length, 500);
 assert.strictEqual(data.reviewStatus, 'DRAFT_NOT_APPROVED');
+assert(Object.isFrozen(data.sourceReadings));
+assert.strictEqual(Object.keys(data.sourceReadings).length, 500);
 assert.strictEqual(new Set(data.records.map(r => r.selectionId)).size, 500);
 const visited = new Set();
 const view = mount();
@@ -120,6 +122,16 @@ for (const batch of ui.reviewBatches(25)) {
     assert(Object.isFrozen(record.linguisticRisks));
     assert(Array.isArray(record.linguisticRisks));
     const question = ui.buildQuestion(index);
+    const reading = ui.readingFor(record);
+    assert.strictEqual(reading.sourceKana, data.sourceReadings[record.selectionId]);
+    assert.strictEqual(reading.draftKana, record.correctedKana || reading.sourceKana);
+    assert(Object.isFrozen(reading));
+    assert.strictEqual(question.headwordReading.sourceKana, reading.sourceKana);
+    assert.strictEqual(question.headwordReading.draftKana, reading.draftKana);
+    assert(view.quiz.innerHTML.includes('<span lang="ja">' + reading.draftKana + '</span>'));
+    for (const query of [reading.sourceKana, reading.draftKana]) {
+      assert(ui.filter(query).some(r => r.selectionId === record.selectionId), 'Kana lookup omitted ' + record.selectionId);
+    }
     assert.strictEqual(question.selectionId, record.selectionId);
     assert.strictEqual(question.options.length, 4);
     assert.strictEqual(new Set(question.options).size, 4);
@@ -129,6 +141,15 @@ for (const batch of ui.reviewBatches(25)) {
       assert.strictEqual(explanation.selectionId, record.selectionId);
       assert.strictEqual(explanation.example, record.coreExampleJapanese);
       assert.strictEqual(explanation.reading, record.coreExampleKana);
+      assert.strictEqual(explanation.headwordReading.draftKana, reading.draftKana);
+      assert.strictEqual(explanation.headwordReading.sourceKana, reading.sourceKana);
+      const card = ui.renderRow(record, locale);
+      assert(card.includes('<span lang="ja">' + reading.draftKana + '</span>'));
+      assert(card.includes(locale === 'en' ? 'Draft reading' : '草稿讀音'));
+      if (reading.amended) {
+        assert(card.includes(locale === 'en' ? 'Original source reading' : '原始來源讀音'));
+        assert(card.includes('<span lang="ja">' + reading.sourceKana + '</span>'));
+      }
       assert(explanation.meaning.trim() && explanation.translation.trim());
       assert(ui.renderRow(record, locale).includes('not approved'));
       assert.strictEqual(explanation.reviewNotice, ui.reviewNotice(record, locale));
@@ -141,6 +162,7 @@ for (const batch of ui.reviewBatches(25)) {
     view.click('#v170QuizNext');
     assert(view.quiz.innerHTML.includes(question.prompt));
     view.answer(index, true);
+    assert(view.quiz.querySelector('#v170QuizFeedback').innerHTML.includes('<span lang="ja">' + reading.draftKana + '</span>'));
     const score = view.quiz.querySelector('#v170QuizScore').textContent;
     view.answer(index, false);
     assert.strictEqual(view.quiz.querySelector('#v170QuizScore').textContent, score, 'Duplicate answer counted');
@@ -151,6 +173,20 @@ for (const batch of ui.reviewBatches(25)) {
   assert(view.quiz.innerHTML.includes('Review complete'));
 }
 assert.strictEqual(visited.size, 500);
+assert.strictEqual(data.records.filter(r => ui.readingFor(r).amended).length, 18);
+for (const query of ['えんかつ', 'エンカツ', 'ｴﾝｶﾂ', '  ENKATSU  ']) {
+  assert(ui.filter(query).some(r => r.selectionId === 'N4S005B003-208'));
+}
+for (const query of ['そう', 'さゆう', 'サユウ']) {
+  assert(ui.filter(query).some(r => r.selectionId === 'V170S005D000333'));
+}
+// Search normalization must not rewrite katakana source evidence.
+assert.strictEqual(data.sourceReadings.N4S005B004R084, 'サボる');
+assert.strictEqual(ui.readingFor(data.records.find(r => r.selectionId === 'N4S005B004R084')).sourceKana, 'サボる');
+assert.throws(() => ui.readingFor({selectionId: 'MISSING'}), /Missing original source reading/);
+const unsafeReading = {...data.records[0], correctedKana: '<script>bad</script>'};
+assert(!ui.renderRow(unsafeReading, 'en').includes('<script>'));
+assert(ui.renderRow(unsafeReading, 'en').includes('&lt;script&gt;bad&lt;/script&gt;'));
 assert.strictEqual(data.records.filter(r => r.linguisticRisks.length).length, 63);
 for (const [reason, en, zh] of [
   ['MEANING_REQUIRES_REVIEW', 'meaning and translation need verification', '詞義與翻譯尚待核對'],
@@ -176,6 +212,13 @@ for (const [reason, en, zh] of [
     assert(view.quiz.innerHTML.includes(notice), 'Question must expose the known risk');
     view.answer(index, true);
     assert(view.quiz.querySelector('#v170QuizFeedback').innerHTML.includes(notice), 'Feedback must retain the known risk');
+    const reading = ui.readingFor(record);
+    const feedback = view.quiz.querySelector('#v170QuizFeedback').innerHTML;
+    assert(feedback.includes(locale === 'en' ? 'Draft reading' : '草稿讀音'));
+    if (reading.amended) {
+      assert(feedback.includes(locale === 'en' ? 'Original source reading' : '原始來源讀音'));
+      assert(feedback.includes('<span lang="ja">' + reading.sourceKana + '</span>'));
+    }
   }
 }
 const unknown = {linguisticRisks: ['UNRECOGNIZED_RISK']};

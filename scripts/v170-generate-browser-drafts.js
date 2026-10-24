@@ -24,11 +24,14 @@ function generate(){
    coreExampleKana:v.coreExampleKana,coreExampleTranslations:v.coreExampleTranslations,
    status:'Draft',eligibleForPromotion:false,linguisticRisks:[...(risks.get(r.selectionId)||[])],correctedKana:v.correctedKana||''};
  });
+ // Keep original kana separate from effective draft fields and review snapshots.
+ const sourceReadings=Object.fromEntries(rows.map(r=>[r.selectionId,r.kana]));
  const payload=JSON.stringify(records);
  return '// Generated from v170-expansion-review-workbook.js; do not edit independently.\n'+
  '(function(root,factory){const api=factory();if(typeof module===\'object\'&&module.exports)module.exports=api;root.JapaneseV170BrowserDrafts=api;})(typeof globalThis!==\'undefined\'?globalThis:this,function(){\'use strict\';\n'+
  'const records=Object.freeze('+payload+'.map(r=>Object.freeze({...r,meanings:Object.freeze(r.meanings),coreExampleTranslations:Object.freeze(r.coreExampleTranslations),linguisticRisks:Object.freeze(r.linguisticRisks)})));\n'+
- 'return Object.freeze({records,reviewStatus:\'DRAFT_NOT_APPROVED\'});});\n';
+ 'const sourceReadings=Object.freeze('+JSON.stringify(sourceReadings)+');\n'+
+ 'return Object.freeze({records,sourceReadings,reviewStatus:\'DRAFT_NOT_APPROVED\'});});\n';
 }
 function write(file=path.resolve(__dirname,'../web/v170-browser-drafts.js')){
  const content=generate();

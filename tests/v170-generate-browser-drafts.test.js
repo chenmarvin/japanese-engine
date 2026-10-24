@@ -20,7 +20,10 @@ const data=sandbox.module.exports;
 assert.strictEqual(data.records.length,500);
 assert.strictEqual(new Set(data.records.map(r=>r.selectionId)).size,500);
 assert.strictEqual(data.reviewStatus,'DRAFT_NOT_APPROVED');
+assert(Object.isFrozen(data.sourceReadings));
+assert.deepStrictEqual(Object.keys(data.sourceReadings).sort(),[...rows.keys()].sort());
 for(const row of data.records){
+ assert.strictEqual(data.sourceReadings[row.selectionId],rows.get(row.selectionId).kana,'Original source kana must survive generation '+row.selectionId);
  assert.strictEqual(row.status,'Draft');
  assert.strictEqual(row.correctedKana,rows.get(row.selectionId).review.correctedKana);
  assert.strictEqual(row.romaji,rows.get(row.selectionId).review.romaji);
@@ -34,4 +37,9 @@ for(const row of data.records){
 }
 assert.strictEqual(data.records.filter(r=>r.linguisticRisks.length).length,triage.prepare().flaggedCount);
 assert.strictEqual(JSON.stringify(master),baseline);
+const amended=data.records.filter(r=>r.correctedKana&&r.correctedKana!==data.sourceReadings[r.selectionId]);
+assert.strictEqual(amended.length,18);
+console.log('V170_BROWSER_READING_SUMMARY='+JSON.stringify({entries:data.records.length,sourceReadings:Object.keys(data.sourceReadings).length,
+ originalKanaMatchesWorkbook:true,amendedReadings:amended.length,flaggedEntries:data.records.filter(r=>r.linguisticRisks.length).length,
+ approvedMasterEntries:master.entries.length,newLinguisticAssessments:0,sourceMutations:0,editorialDecisionsApplied:0,promotionPerformed:false}));
 console.log('PASS: generated browser corpus contains 500 bilingual provisional words without approval');
