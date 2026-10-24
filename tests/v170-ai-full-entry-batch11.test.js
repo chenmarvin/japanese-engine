@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm'),os=require('os');
 const clone=x=>JSON.parse(JSON.stringify(x));
-const groups=['','-002','-003','-004','-005','-006','-007','-008','-009','-010','-011','-012','-013','-014','-015'].map(s=>require('../web/data/v170-ai-full-entry-assessment-data'+s+'.js'));
+const groups=['','-002','-003','-004','-005','-006','-007','-008','-009','-010','-011','-012','-013','-014','-015','-016'].map(s=>require('../web/data/v170-ai-full-entry-assessment-data'+s+'.js'));
 const plans=groups.flat(),byId=new Map(plans.map(p=>[p.selectionId,p]));
 const source3={records:plans.filter(p=>!p.selectionSourcePath||p.selectionSourcePath.endsWith('003.js')).map(p=>clone(p.expectedSelection))};
 const source4={selections:plans.filter(p=>p.selectionSourcePath==='./n4-source005-selection-batch004.js').map(p=>clone(p.expectedSelection))};
@@ -22,12 +22,12 @@ const report=a.prepare(11),coverage=a.coverage(),rec=i=>report.records[i];
 assert.strictEqual(report.assessmentDate,'2026-10-24');
 assert.strictEqual(report.assessedAgainstCommit,'3f0e37105796bc4ab18c7da387904c452fff0d37');
 assert.strictEqual(JSON.stringify(report.recommendationCounts),JSON.stringify({AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:15,REJECT_CANDIDATE:10}));
-assert.strictEqual(coverage.fullEntryAssessmentCount,375);assert.strictEqual(coverage.entriesWithoutFullEntryAssessment,125);
-assert.strictEqual(JSON.stringify(coverage.recommendationCounts),JSON.stringify({AI_RECOMMEND_ACCEPT:80,AI_RECOMMEND_CORRECT:6,DEFER_FOR_EVIDENCE:149,REJECT_CANDIDATE:140}));
-assert.strictEqual(coverage.proposedChangeSelectionIds.length,31);assert.strictEqual(coverage.correctionSelectionIds.length,6);
-assert.strictEqual(coverage.boundPrefixEvidenceSelectionIds.join(','),'V170S005D000161,V170S005D000197,V170S005D000232');
-assert.strictEqual(coverage.additionalMasterComparisonSelectionIds.length,35);assert.strictEqual(coverage.masterMeaningLimitationSelectionIds.length,16);
-assert.strictEqual(a.validate(clone(report)).fullEntryAssessments,25);assert.strictEqual(a.validateCoverage(clone(coverage)).editorialDecisions,0);assert.throws(()=>a.prepare(16),/Unsupported/);
+assert.strictEqual(coverage.fullEntryAssessmentCount,400);assert.strictEqual(coverage.entriesWithoutFullEntryAssessment,100);
+assert.strictEqual(JSON.stringify(coverage.recommendationCounts),JSON.stringify({AI_RECOMMEND_ACCEPT:80,AI_RECOMMEND_CORRECT:6,DEFER_FOR_EVIDENCE:158,REJECT_CANDIDATE:156}));
+assert.strictEqual(coverage.proposedChangeSelectionIds.length,34);assert.strictEqual(coverage.correctionSelectionIds.length,6);
+assert.strictEqual(coverage.boundPrefixEvidenceSelectionIds.join(','),'V170S005D000161,V170S005D000197,V170S005D000232,V170S005D000298');
+assert.strictEqual(coverage.additionalMasterComparisonSelectionIds.length,39);assert.strictEqual(coverage.masterMeaningLimitationSelectionIds.length,17);
+assert.strictEqual(a.validate(clone(report)).fullEntryAssessments,25);assert.strictEqual(a.validateCoverage(clone(coverage)).editorialDecisions,0);assert.throws(()=>a.prepare(17),/Unsupported/);
 const prefix=rec(6).dimensions.japaneseExample.targetUsageEvidence;
 assert.strictEqual(prefix.kind,'BOUND_PREFIX_IN_EXAMPLE');assert.strictEqual(prefix.sourcePos,'pref');assert.strictEqual(prefix.exampleJapaneseSegment,'各教室');assert.strictEqual(prefix.exampleKanaSegment,'かくきょうしつ');assert.strictEqual(prefix.standaloneEvidenceClaimed,false);
 assert.strictEqual(rec(0).dimensions.collisions.authoredComparison.relationship,'RELATED_POLYSEMOUS_SENSES');assert.strictEqual(rec(0).original.draft.coreExampleJapanese,'窓を空けてください。');assert.strictEqual(rec(0).proposed.changes.coreExampleJapanese,'部屋を空けてください。');assert(rec(0).original.draft.linguisticRisks.includes('HEADWORD_SURFACE_REQUIRES_INSPECTION'));
@@ -50,9 +50,9 @@ refuse(p=>{p[0].proposedChanges.coreExampleKana='まどを あけて くださ�
 for(const alter of [r=>r.records[6].dimensions.japaneseExample.targetUsageEvidence.standaloneEvidenceClaimed=true,r=>r.records[21].proposed.kana='われる',r=>r.records[21].dimensions.collisions.additionalMasterComparisons[0].masterLocaleLimitations=[],r=>r.records[0].original.draft.linguisticRisks=[]]){const changed=clone(report);alter(changed);assert.throws(()=>a.validate(changed),/changed or stale/);}
 for(const field of ['boundPrefixEvidenceSelectionIds','existingReadingAmendmentSelectionIds','proposedChangeSelectionIds']){const changed=clone(coverage);changed[field]=[];assert.throws(()=>a.validateCoverage(changed),/changed or stale/);}
 const limited=[...require('../web/data/v170-ai-duplicate-assessment-data'),...require('../web/data/v170-ai-reading-assessment-data'),...require('../web/data/v170-ai-priority-assessment-data')].map(p=>p.selectionId),fullIds=new Set(plans.map(p=>p.selectionId));
-assert.strictEqual(limited.filter(id=>fullIds.has(id)).sort().join(','),'V170S005D000144,V170S005D000151,V170S005D000176,V170S005D000198,V170S005D000217,V170S005D000219,V170S005D000220,V170S005D000221,V170S005D000222,V170S005D000223,V170S005D000225,V170S005D000230,V170S005D000238,V170S005D000272,V170S005D000273');assert.strictEqual(new Set([...limited,...fullIds]).size,383);
+assert.strictEqual(limited.filter(id=>fullIds.has(id)).sort().join(','),'V170S005D000144,V170S005D000151,V170S005D000176,V170S005D000198,V170S005D000217,V170S005D000219,V170S005D000220,V170S005D000221,V170S005D000222,V170S005D000223,V170S005D000225,V170S005D000230,V170S005D000238,V170S005D000272,V170S005D000273,V170S005D000286,V170S005D000290,V170S005D000291');assert.strictEqual(new Set([...limited,...fullIds]).size,405);
 const api={prepareFullEntry:a.prepare,fullEntryCoverage:a.coverage,validate:r=>r.schema==='V170-AI-FULL-ENTRY-COVERAGE-1'?a.validateCoverage(r):a.validate(r)},cli=load('scripts/v170-export-ai-assessment.js',{fs,'../web/data/v170-ai-editorial-assessment.js':api}),dir=fs.mkdtempSync(path.join(os.tmpdir(),'v170-full11-'));
-try{for(const [selector,count]of [['full-entry-11',25],['full-entry-coverage',375]]){const file=path.join(dir,selector+'.json');assert.strictEqual(cli.exportAssessment(file,selector).recommendations,count);api.validate(JSON.parse(fs.readFileSync(file,'utf8')));assert.throws(()=>cli.exportAssessment(file,selector),/EEXIST/);}}finally{fs.rmSync(dir,{recursive:true,force:true});}
+try{for(const [selector,count]of [['full-entry-11',25],['full-entry-coverage',400]]){const file=path.join(dir,selector+'.json');assert.strictEqual(cli.exportAssessment(file,selector).recommendations,count);api.validate(JSON.parse(fs.readFileSync(file,'utf8')));assert.throws(()=>cli.exportAssessment(file,selector),/EEXIST/);}}finally{fs.rmSync(dir,{recursive:true,force:true});}
 assert.strictEqual(a.prepare(10).assessmentDate,'2026-10-23');
 assert.strictEqual(JSON.stringify({rows,packets,master,risks}),before);
-console.log('PASS: batch 11 binds prefix host evidence, original/amended readings, nine locale limitations and five unapplied proposals; 375 full-entry AI assessments, 383 distinct any-AI entries, zero editorial decisions');
+console.log('PASS: batch 11 binds prefix host evidence, original/amended readings, nine locale limitations and five unapplied proposals; 400 full-entry AI assessments, 405 distinct any-AI entries, zero editorial decisions');
