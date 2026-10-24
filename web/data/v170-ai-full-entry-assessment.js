@@ -21,6 +21,7 @@ const thirteenthPlans=require('./v170-ai-full-entry-assessment-data-013.js');
 const fourteenthPlans=require('./v170-ai-full-entry-assessment-data-014.js');
 const fifteenthPlans=require('./v170-ai-full-entry-assessment-data-015.js');
 const sixteenthPlans=require('./v170-ai-full-entry-assessment-data-016.js');
+const seventeenthPlans=require('./v170-ai-full-entry-assessment-data-017.js');
 const exampleSurface=require('./v170-core-example-surface-evidence.js');
 const senseAmendments=require('./v170-provisional-sense-amendments.js').records;
 const master=require('./master-vocabulary.js');
@@ -44,6 +45,7 @@ freeze(thirteenthPlans);
 freeze(fourteenthPlans);
 freeze(fifteenthPlans);
 freeze(sixteenthPlans);
+freeze(seventeenthPlans);
 const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41434022fb7385'}],
  [2,{plans:secondPlans,offset:25,baseline:'052bd52f7ac5ab85efabe6b50b73440a82d595f4'}],
  [3,{plans:thirdPlans,offset:50,baseline:'6db03bf64eed363fd6061496ab4fd49c361a1cd0'}],
@@ -59,7 +61,8 @@ const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41
  [13,{plans:thirteenthPlans,offset:300,baseline:'d62873838ce336ac355ce3b93b4202ebb71e0667',date:'2026-10-24'}],
  [14,{plans:fourteenthPlans,offset:325,baseline:'a2363206810af9c55ae15e74f46f4e8926bd5314',date:'2026-10-24'}],
  [15,{plans:fifteenthPlans,offset:350,baseline:'86f04f87a7958a491579f4e41557519d0a7ec635',date:'2026-10-24'}],
- [16,{plans:sixteenthPlans,offset:375,baseline:'c32f658398cf61dda5054e5aeb0916eb47f3cbc9',date:'2026-10-24'}]]);
+ [16,{plans:sixteenthPlans,offset:375,baseline:'c32f658398cf61dda5054e5aeb0916eb47f3cbc9',date:'2026-10-24'}],
+ [17,{plans:seventeenthPlans,offset:400,baseline:'5a2c7a5ad392e26e44f72bf8a22c83d57fedaaac',date:'2026-10-24'}]]);
 const selectionSources={'./n4-source005-selection-batch003.js':selections.records,
  './n4-source005-selection-batch004.js':secondSelections.selections};
 function stable(value){
