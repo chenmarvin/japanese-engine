@@ -15,6 +15,7 @@ const seventhPlans=require('./v170-ai-full-entry-assessment-data-007.js');
 const eighthPlans=require('./v170-ai-full-entry-assessment-data-008.js');
 const ninthPlans=require('./v170-ai-full-entry-assessment-data-009.js');
 const tenthPlans=require('./v170-ai-full-entry-assessment-data-010.js');
+const eleventhPlans=require('./v170-ai-full-entry-assessment-data-011.js');
 const master=require('./master-vocabulary.js');
 function freeze(value){
  if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}
@@ -30,6 +31,7 @@ freeze(seventhPlans);
 freeze(eighthPlans);
 freeze(ninthPlans);
 freeze(tenthPlans);
+freeze(eleventhPlans);
 const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41434022fb7385'}],
  [2,{plans:secondPlans,offset:25,baseline:'052bd52f7ac5ab85efabe6b50b73440a82d595f4'}],
  [3,{plans:thirdPlans,offset:50,baseline:'6db03bf64eed363fd6061496ab4fd49c361a1cd0'}],
@@ -39,7 +41,8 @@ const batches=new Map([[1,{plans,offset:0,baseline:'0d98eaa8ea373463d6baca690a41
  [7,{plans:seventhPlans,offset:150,baseline:'572a37f4f22874f82b8ba2482381abc61471aa6d'}],
  [8,{plans:eighthPlans,offset:175,baseline:'47c6818464c7fbd013cb3e9e1b06b9c2f9d1156a'}],
  [9,{plans:ninthPlans,offset:200,baseline:'235851a139dfe89ca7b5f668bd3af65e71a24364'}],
- [10,{plans:tenthPlans,offset:225,baseline:'7667d7030a2c987deca6c1081efceae4a38af736'}]]);
+ [10,{plans:tenthPlans,offset:225,baseline:'7667d7030a2c987deca6c1081efceae4a38af736'}],
+ [11,{plans:eleventhPlans,offset:250,baseline:'3f0e37105796bc4ab18c7da387904c452fff0d37',date:'2026-10-24'}]]);
 const selectionSources={'./n4-source005-selection-batch003.js':selections.records,
  './n4-source005-selection-batch004.js':secondSelections.selections};
 function stable(value){
@@ -154,22 +157,25 @@ function prepare(batchNumber=1){
   const usage=plan.targetUsageEvidence,display=plan.headwordDisplayEvidence;
   if(batchNumber>=9&&row.sourcePosEvidence.length===1&&row.sourcePosEvidence[0]==='suf'&&!usage)
    throw new Error('Missing bound suffix usage evidence');
+  if(batchNumber>=11&&row.sourcePosEvidence.length===1&&row.sourcePosEvidence[0]==='pref'&&!usage)
+   throw new Error('Missing bound prefix usage evidence');
   if(usage){
    const japanese=Object.hasOwn(plan.proposedChanges,'coreExampleJapanese')?plan.proposedChanges.coreExampleJapanese:snapshot.coreExampleJapanese;
    const kana=Object.hasOwn(plan.proposedChanges,'coreExampleKana')?plan.proposedChanges.coreExampleKana:snapshot.coreExampleKana;
-   const expectedPos=usage.kind==='BOUND_SUFFIX_IN_EXAMPLE'?'suf':usage.kind==='COUNTER_IN_NUMERAL_EXAMPLE'?'ctr':null;
+   const expectedPos=usage.kind==='BOUND_SUFFIX_IN_EXAMPLE'?'suf':usage.kind==='COUNTER_IN_NUMERAL_EXAMPLE'?'ctr':usage.kind==='BOUND_PREFIX_IN_EXAMPLE'?'pref':null;
+   const prefix=expectedPos==='pref';
    if(!expectedPos||usage.sourceHeadword!==row.japanese||usage.sourceKana!==row.kana||
     usage.sourcePos!==expectedPos||!row.sourcePosEvidence.includes(expectedPos)||
     typeof usage.exampleJapaneseSegment!=='string'||usage.exampleJapaneseSegment.length<=row.japanese.length||
-    !usage.exampleJapaneseSegment.endsWith(row.japanese)||typeof japanese!=='string'||!japanese.includes(usage.exampleJapaneseSegment)||
+    !(prefix?usage.exampleJapaneseSegment.startsWith(row.japanese):usage.exampleJapaneseSegment.endsWith(row.japanese))||typeof japanese!=='string'||!japanese.includes(usage.exampleJapaneseSegment)||
     typeof usage.exampleKanaSegment!=='string'||usage.exampleKanaSegment.length<=row.kana.length||
-    !usage.exampleKanaSegment.endsWith(row.kana)||typeof kana!=='string'||!kana.includes(usage.exampleKanaSegment)||
+    !(prefix?usage.exampleKanaSegment.startsWith(row.kana):usage.exampleKanaSegment.endsWith(row.kana))||typeof kana!=='string'||!kana.includes(usage.exampleKanaSegment)||
     (expectedPos==='ctr'&&!/^[〇零一二三四五六七八九十百千万億兆0-9０-９]+$/.test(usage.exampleJapaneseSegment.slice(0,-row.japanese.length)))||
     usage.standaloneEvidenceClaimed!==false||usage.adjudicated!==false||
     typeof usage.rationale!=='string'||!usage.rationale.trim()||
     !plan.citations.some(c=>c.type==='DICTIONARY'&&c.url===usage.dictionaryUrl&&c.verifiedOn))
-    throw new Error('Invalid '+(expectedPos==='ctr'?'counter':'bound suffix')+' usage evidence; no standalone approval is implied');
-   if(plan.recommendation!=='DEFER_FOR_EVIDENCE')throw new Error((expectedPos==='ctr'?'Counter':'Bound suffix')+' placement remains pending; defer');
+    throw new Error('Invalid '+(expectedPos==='ctr'?'counter':prefix?'bound prefix':'bound suffix')+' usage evidence; no standalone approval is implied');
+   if(plan.recommendation!=='DEFER_FOR_EVIDENCE')throw new Error((expectedPos==='ctr'?'Counter':prefix?'Bound prefix':'Bound suffix')+' placement remains pending; defer');
   }
   if(display){
    if(display.dictionary!=='JMdict'||display.sourceEntryId!==row.sourceEntryId||display.sourceForm!==row.japanese||
@@ -199,8 +205,8 @@ function prepare(batchNumber=1){
    Object.values(dimensions).some(d=>/^(CORRECTION_|DEFER_FOR_EVIDENCE$)/.test(d.finding))))
    throw new Error('Unresolved evidence cannot yield an acceptance recommendation');
   return {selectionId:row.selectionId,sourceRef:row.sourceRef,sourceSnapshot:row,
-   reviewerType:'AI',reviewerId:'GPT-6',assessmentDate:'2026-10-23',
-   modelProvenance:{family:'GPT-6',agent:'Codex',exactModelId:'NOT_EXPOSED',session:'2026-10-23 full-entry practice batch '+batchNumber},
+   reviewerType:'AI',reviewerId:'GPT-6',assessmentDate:batch.date||'2026-10-23',
+   modelProvenance:{family:'GPT-6',agent:'Codex',exactModelId:'NOT_EXPOSED',session:(batch.date||'2026-10-23')+' full-entry practice batch '+batchNumber},
    assessmentScope:'FULL_ENTRY_AI_ASSESSMENT',issueCategory:plan.issueCategory,
    original:{sourceHeadword:row.japanese,sourceKana:row.kana,draft:plan.expectedDraft},
    proposed:{headword:snapshot.canonicalHeadword,kana:snapshot.correctedKana||row.kana,draft:{...plan.expectedDraft,...plan.proposedChanges},
@@ -219,7 +225,7 @@ function prepare(batchNumber=1){
  const recommendationCounts={AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:0,REJECT_CANDIDATE:0};
  records.forEach(row=>recommendationCounts[row.recommendation]++);
  return freeze(JSON.parse(JSON.stringify({schema:'V170-AI-EDITORIAL-ASSESSMENT-1',
-  batchId:'V170-AI-FULL-ENTRY-'+String(batchNumber).padStart(3,'0'),practiceBatchNumber:batchNumber,assessmentDate:'2026-10-23',
+  batchId:'V170-AI-FULL-ENTRY-'+String(batchNumber).padStart(3,'0'),practiceBatchNumber:batchNumber,assessmentDate:batch.date||'2026-10-23',
   assessedAgainstCommit:batch.baseline,totalAllocated:500,
   recommendationCount:records.length,fullEntryAssessmentCount:records.length,
   entriesWithoutThisScopedAssessment:500-records.length,
@@ -246,6 +252,7 @@ function coverage(){
   peerComparisonSelectionIds:records.filter(row=>row.dimensions.collisions.relatedProvisionalComparisons?.length).map(row=>row.selectionId),
   additionalMasterComparisonSelectionIds:records.filter(row=>row.dimensions.collisions.additionalMasterComparisons?.length).map(row=>row.selectionId),
   boundSuffixEvidenceSelectionIds:records.filter(row=>row.dimensions.japaneseExample.targetUsageEvidence?.kind==='BOUND_SUFFIX_IN_EXAMPLE').map(row=>row.selectionId),
+  boundPrefixEvidenceSelectionIds:records.filter(row=>row.dimensions.japaneseExample.targetUsageEvidence?.kind==='BOUND_PREFIX_IN_EXAMPLE').map(row=>row.selectionId),
   counterUsageEvidenceSelectionIds:records.filter(row=>row.dimensions.japaneseExample.targetUsageEvidence?.kind==='COUNTER_IN_NUMERAL_EXAMPLE').map(row=>row.selectionId),
   existingReadingAmendmentSelectionIds:records.filter(row=>row.proposed.existingReadingAmendment).map(row=>row.selectionId),
   searchOnlyFormSelectionIds:records.filter(row=>row.dimensions.orthographyPos.headwordDisplayEvidence?.status==='SEARCH_ONLY_KANJI_FORM').map(row=>row.selectionId),
