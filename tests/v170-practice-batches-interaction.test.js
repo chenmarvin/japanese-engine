@@ -79,6 +79,14 @@ class Element {
   querySelectorAll(selector) { return selector === '[data-draft-answer]' ? this.answers : []; }
 }
 
+const answerLabel = (record, locale) => locale === 'en' ? record.meanings.en
+  : locale === 'bi' ? record.meanings['zh-TW'] + ' / ' + record.meanings.en : record.meanings['zh-TW'];
+const escaped = value => value.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function assertDisplayedOptions(view, question) {
+  assert.deepStrictEqual(view.quiz.querySelectorAll('[data-draft-answer]').map(button => button.innerHTML),
+    Array.from(question.options, escaped), 'Displayed options must match the selected language in stable order');
+}
+
 function mount() {
   const elements = new Map(['v170Preview', 'v170PreviewSearch', 'v170PreviewCount',
     'v170PreviewList', 'v170PreviewMore', 'v170PreviewQuiz', 'locale']
@@ -101,7 +109,7 @@ function mount() {
       picker.dispatch('change');
     },
     answer: (index, correct) => {
-      const q = ui.buildQuestion(index);
+      const q = ui.buildQuestion(index, locale.value);
       const option = q.options.findIndex(value => (value === q.correct) === correct);
       assert(option >= 0);
       quiz.querySelectorAll('[data-draft-answer]')[option].dispatch('click');
@@ -126,7 +134,9 @@ for (const batch of ui.reviewBatches(25)) {
   for (const locale of ['zh-TW', 'bi', 'en']) {
     view.locale.value = locale;
     view.locale.dispatch('change');
-    assert.strictEqual(optionMarkup(), initialOptions, 'Language rerender reordered options');
+    const question = ui.buildQuestion(batch.start, locale);
+    assert.deepStrictEqual(Array.from(question.optionSelectionIds), Array.from(ui.buildQuestion(batch.start).optionSelectionIds));
+    assertDisplayedOptions(view, question);
   }
   const searchControl = view.doc.querySelector('#v170PreviewSearch');
   searchControl.value = 'no-matching-vocabulary';
@@ -169,6 +179,23 @@ for (const batch of ui.reviewBatches(25)) {
       assert.strictEqual(ui.checkAnswer(index, option).approved, false);
     }
     for (const locale of ['en', 'zh-TW', 'bi']) {
+      const localized = ui.buildQuestion(index, locale);
+      assert.strictEqual(localized.locale, locale);
+      assert.strictEqual(localized.correct, answerLabel(record, locale));
+      assert(Object.isFrozen(localized.optionSelectionIds));
+      assert.deepStrictEqual(Array.from(localized.optionSelectionIds), Array.from(question.optionSelectionIds));
+      assert.strictEqual(new Set(localized.options).size, 4);
+      assert.strictEqual(localized.options.indexOf(localized.correct), correctPosition);
+      assert.strictEqual(JSON.stringify(localized), JSON.stringify(reloaded.JapaneseV170StudyUI.buildQuestion(index, locale)));
+      localized.optionSelectionIds.forEach((id, position) => {
+        const optionRecord = data.records.find(r => r.selectionId === id);
+        assert.strictEqual(localized.options[position], answerLabel(optionRecord, locale));
+        const grade = ui.checkAnswer(index, localized.options[position], locale);
+        assert.strictEqual(grade.correct, id === record.selectionId);
+        assert.strictEqual(grade.expected, localized.correct);
+        assert.strictEqual(grade.recorded, false);
+        assert.strictEqual(grade.approved, false);
+      });
       const explanation = ui.explainAnswer(index, locale);
       assert.strictEqual(explanation.selectionId, record.selectionId);
       assert.strictEqual(explanation.example, record.coreExampleJapanese);
@@ -205,6 +232,38 @@ for (const batch of ui.reviewBatches(25)) {
   assert(view.quiz.innerHTML.includes('Review complete'));
 }
 assert.strictEqual(visited.size, 500);
+// Exercise the mounted picker, grading and completion for every batch/language.
+// One deliberate first-pass miss per batch also verifies localized retry grading.
+let localizedMountedAnswers = 0;
+for (const locale of ['en', 'zh-TW', 'bi']) {
+  const localizedView = mount();
+  localizedView.locale.value = locale;
+  localizedView.locale.dispatch('change');
+  for (const batch of ui.reviewBatches(25)) {
+    localizedView.select(batch.start);
+    for (let index = batch.start; index < batch.end; index++) {
+      const question = ui.buildQuestion(index, locale);
+      assertDisplayedOptions(localizedView, question);
+      localizedView.answer(index, index !== batch.start);
+      localizedMountedAnswers++;
+      const expectedCorrect = index - batch.start;
+      assert(localizedView.quiz.querySelector('#v170QuizScore').textContent.startsWith(expectedCorrect + ' / ' + (expectedCorrect + 1)));
+      assert(localizedView.quiz.querySelector('#v170QuizFeedback').innerHTML.includes(escaped(question.correct)));
+      localizedView.click('#v170QuizNext');
+    }
+    assertDisplayedOptions(localizedView, ui.buildQuestion(batch.start, locale));
+    localizedView.answer(batch.start, true);
+    localizedMountedAnswers++;
+    localizedView.click('#v170QuizNext');
+    assert(localizedView.quiz.innerHTML.includes('Review complete'));
+    assert(localizedView.quiz.querySelector('#v170QuizAnalytics').textContent.includes('25/26'));
+  }
+}
+assert.strictEqual(localizedMountedAnswers, 1560);
+assert.throws(() => ui.buildQuestion(0, 'unsupported'), /Unsupported practice locale/);
+assert.throws(() => ui.checkAnswer(0, '', 'unsupported'), /Unsupported practice locale/);
+assert.strictEqual(ui.buildQuestion(500, 'zh-TW'), null);
+assert.strictEqual(ui.checkAnswer(500, '', 'bi'), null);
 assert.strictEqual(correctPositions.reduce((n, count) => n + count, 0), 500);
 assert(correctPositions.every(count => count > 0), 'Every correct-answer position must occur');
 assert(correctPositions.some(count => count < 500), 'Correct answer cannot always occupy the first position');
@@ -342,5 +401,10 @@ assert.strictEqual(JSON.stringify(data), dataBefore);
 console.log('V170_PRACTICE_OPTION_ORDER_SUMMARY=' + JSON.stringify({entries:500,batches:20,optionsPerQuestion:4,
   correctOptionPositions:correctPositions,firstButtonOnlyCorrect:firstOnlyCorrect,allOptionGradesChecked:2000,
   independentReloadStable:true,rerenderStable:true,globalRandomUsed:false,newLinguisticAssessments:0,
+  editorialDecisionsApplied:0,persistentProgressRecorded:false,promotionPerformed:false}));
+console.log('V170_PRACTICE_LOCALIZATION_SUMMARY=' + JSON.stringify({entries:500,batchesPerLocale:20,
+  locales:['en','zh-TW','bi'],allLocalizedOptionGradesChecked:6000,mountedFirstPassAnswers:1500,
+  mountedRetryAnswers:60,uniqueLabelsInEveryLocale:true,stableOptionIdentitiesAcrossLocales:true,
+  independentReloadStable:true,englishDefaultCompatible:true,newLinguisticAssessments:0,
   editorialDecisionsApplied:0,persistentProgressRecorded:false,promotionPerformed:false}));
 console.log('PASS: all 500 provisional entries across 20 selectable batches; feedback, retry, restart, wrap, duplicate and completion guards; no persistent progress');
