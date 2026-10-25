@@ -42,7 +42,8 @@ jobs:
           mkdir -p review-output
           node scripts/v170-export-ai-editorial-packet.js review-output/editorial-packet.json json
           node scripts/v170-export-ai-editorial-packet.js review-output/editorial-packet.md markdown
-          sha256sum review-output/editorial-packet.json review-output/editorial-packet.md
+          node scripts/v170-export-ai-assessment.js review-output/priority-orthography.json priority-orthography
+          sha256sum review-output/editorial-packet.json review-output/editorial-packet.md review-output/priority-orthography.json
       - name: Upload read-only AI editorial review packet
         if: github.event.pull_request.head.ref == 'feature/v1.70-integrated-learning' || github.ref_name == 'feature/v1.70-integrated-learning'
         uses: actions/upload-artifact@v4

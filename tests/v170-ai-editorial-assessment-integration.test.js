@@ -193,6 +193,29 @@ assert.strictEqual(proposalRechecks.citationRepairSelectionIds.length,1);
 assert.deepStrictEqual(proposalRechecks.primaryFullEntryRecommendationCounts,coverage.recommendationCounts);
 assert.deepStrictEqual(proposalRechecks.records.map(r=>r.selectionId),coverage.proposedChangeSelectionIds);
 const fullById=new Map(Array.from({length:20},(_,i)=>assessment.prepareFullEntry(i+1)).flatMap(b=>b.records).map(r=>[r.selectionId,r]));
+const orthography=assessment.preparePriorityOrthography();
+assert.strictEqual(assessment.validate(orthography).recommendations,5);
+assert.strictEqual(orthography.fullEntryAssessmentIncrement,0);
+assert.strictEqual(orthography.distinctEntryCoverageIncrement,0);
+assert.strictEqual(orthography.entriesWithoutThisScopedAssessment,495);
+assert.deepStrictEqual(orthography.records.map(r=>r.selectionId),priority.records.map(r=>r.selectionId));
+assert.deepStrictEqual(orthography.readingFindingCounts,{READING_NOT_LISTED_IN_MAIN_TABLE:3,READING_LISTED_IN_MAIN_TABLE:1,COMPONENT_READINGS_AND_WORD_EXAMPLE_LISTED:1});
+for(const row of orthography.records){
+ const fullEntry=fullById.get(row.selectionId);
+ assert.deepStrictEqual(row.sourceSnapshot,fullEntry.sourceSnapshot);
+ assert.deepStrictEqual(row.original,fullEntry.original);
+ assert.deepStrictEqual(row.canonicalSnapshot,fullEntry.dimensions.collisions.evidence);
+ assert.strictEqual(fullEntry.recommendation,'DEFER_FOR_EVIDENCE');
+ assert.strictEqual(row.assessmentScope,'PRIORITY_ORTHOGRAPHY_ONLY');
+ assert.strictEqual(row.recommendation,'DEFER_FOR_EVIDENCE');
+ assert.strictEqual(row.editorialDecision,'PENDING');
+ assert.strictEqual(row.reviewerType,'AI');
+ assert.strictEqual(row.reviewerApproved,false);
+ assert.throws(()=>manifest.manifest(workbook.prepare(),[row]),/Unsupported review decision/);
+ assert.throws(()=>resolution.assess([row]),/disposition/);
+}
+console.log('V170_AI_PRIORITY_ORTHOGRAPHY_REPORT='+JSON.stringify(orthography));
+console.log('PASS: five source-bound orthographic AI recommendations add zero full-entry/union coverage, approvals or risk closures');
 for(const row of proposalRechecks.records){
  assert.deepStrictEqual(row.baseFullEntryAssessment,fullById.get(row.selectionId));
  assert.strictEqual(row.recommendation,'DEFER_FOR_EVIDENCE');
