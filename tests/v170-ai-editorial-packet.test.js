@@ -87,5 +87,50 @@ const markdown=owner.renderMarkdown(review);assert(markdown.includes('Additional
 const escaped=packet({'./v170-ai-full-entry-assessment.js':fakeFull(bs=>{const row=bs[0].records[0];row.original.draft.meanings.en='x | y\n<script>unsafe</script>';row.proposed.draft.meanings.en=row.original.draft.meanings.en;})});const safeMarkdown=escaped.renderMarkdown(escaped.prepare());assert(safeMarkdown.includes('x \\| y / &lt;script&gt;unsafe&lt;/script&gt;'));assert(!safeMarkdown.includes('<script>'));
 const cli=load('scripts/v170-export-ai-editorial-packet.js',{fs,'../web/data/v170-ai-editorial-packet.js':owner}),dir=fs.mkdtempSync(path.join(os.tmpdir(),'v170-owner-packet-'));try{for(const format of ['json','markdown']){const target=path.join(dir,format==='json'?'packet.json':'packet.md');const exported=cli.exportPacket(target,format);assert.strictEqual(exported.entries,500);assert.strictEqual(exported.proposalRechecks,46);assert.strictEqual(exported.scopedExampleProposals,2);assert.strictEqual(exported.scopedExamplesOnOriginalProposalEntries,1);assert.strictEqual(exported.scopedExamplesOutsideOriginalProposalEntries,1);assert.strictEqual(exported.unappliedProposalBearingEntries,47);const saved=fs.readFileSync(target,'utf8');if(format==='json')assert.strictEqual(owner.validate(JSON.parse(saved)).proposalRechecks,46);else assert.strictEqual(saved,markdown);assert.throws(()=>cli.exportPacket(target,format),/EEXIST/);assert.strictEqual(fs.readFileSync(target,'utf8'),saved);}assert.throws(()=>cli.exportPacket(path.join(dir,'bad'),'html'),/Format/);}finally{fs.rmSync(dir,{recursive:true,force:true});}
 assert.strictEqual(JSON.stringify({rows,packets,master,risks}),proposalBefore);assert.strictEqual(JSON.stringify(a.coverage()),JSON.stringify(baseCoverage));
+// Focused five-case handoff must preserve full packet evidence without changing
+// the full-corpus denominator or turning navigation links into verification.
+const sourcePacketApi={prepare:()=>review,validate:r=>assert.strictEqual(r,review)};
+const docket=load('web/data/v170-ai-priority-docket.js',{'./v170-ai-editorial-packet.js':sourcePacketApi});
+const focus=docket.prepare(),focusBefore=JSON.stringify(review);
+assert.strictEqual(docket.validate(focus).priorityEntries,5);assert.strictEqual(focus.fullEntryAssessmentReferences,5);
+assert.strictEqual(focus.fullCorpus.provisionalEntries,500);assert.strictEqual(focus.fullCorpus.approvedMaster,1500);
+assert.strictEqual(focus.priorityScope.proposalBearingEntries,3);assert.strictEqual(focus.priorityScope.scopedExampleProposals,2);
+assert.strictEqual(focus.priorityScope.riskAssignments,6);assert.strictEqual(focus.fullCorpus.unappliedProposalBearingEntries,47);
+assert.strictEqual(focus.selectionIds.join(','),'V170S005D000286,V170S005D000291,V170S005D000347,V170S005D000376,V170S005D000396');
+assert.strictEqual(JSON.stringify(focus.records),JSON.stringify(focus.selectionIds.map(id=>rec(id))));
+assert(focus.evidenceLinkInventory.every(r=>r.links.length&&r.urlPresenceImpliesInspection===false));
+assert(focus.evidenceLinkInventory.find(r=>r.selectionId==='V170S005D000347').links.some(r=>r.url.includes('ritsumei.repo')));
+assert(Object.isFrozen(focus.records[0].currentDraft.meanings));
+for(const change of [r=>r.fullCorpus.provisionalEntries=5,r=>r.fullEntryAssessmentReferences=500,
+ r=>r.newLinguisticAssessments=5,r=>r.priorityScope.proposalBearingEntries=47,r=>r.records[0].editorialDecision='ACCEPT',
+ r=>r.records[1].currentDraft.coreExampleJapanese=r.records[1].candidateDraft.coreExampleJapanese,
+ r=>r.records[2].scopedGuSenseBoundaryAssessment.failedReferences[1].verifiedOn='2026-10-25',
+ r=>r.records[3].fullEntryAssessment.citations[0].verifiedOn='2026-10-25',
+ r=>r.evidenceLinkInventory[0].urlPresenceImpliesInspection=true,r=>r.promotionPerformed=true]){
+ const changed=clone(focus);change(changed);assert.throws(()=>docket.validate(changed),/changed or stale/);
+}
+for(const change of [r=>r.pendingEditorialDecisions=499,r=>r.unappliedProposalBearingEntries=48,
+ r=>r.records.find(x=>x.selectionId==='V170S005D000291').reviewerApproved=true]){
+ const changed=clone(review);change(changed);
+ const badDocket=load('web/data/v170-ai-priority-docket.js',{'./v170-ai-editorial-packet.js':{prepare:()=>changed,validate:()=>({})}});
+ assert.throws(()=>badDocket.prepare(),/corpus\/status\/route changed/);
+}
+const focusMarkdown=docket.renderMarkdown(focus);
+assert.strictEqual((focusMarkdown.match(/^## [^B]/gm)||[]).length,5);
+assert(focusMarkdown.includes('URL presence does not establish inspection'));assert(focusMarkdown.includes('500 provisional entries'));
+assert(focusMarkdown.includes('「五、む、なな、や」と声に出して数えました。'));assert(focusMarkdown.includes('五つのりんごを買いました。'));
+assert(focusMarkdown.includes('6 assignments'));assert(focusMarkdown.includes('zero new assessments or lookups'));
+const focusCli=load('scripts/v170-export-ai-priority-docket.js',{fs,'../web/data/v170-ai-priority-docket.js':docket});
+const focusDir=fs.mkdtempSync(path.join(os.tmpdir(),'v170-priority-docket-'));
+try{for(const format of ['json','markdown']){
+ const target=path.join(focusDir,format==='json'?'priority.json':'priority.md');
+ const exported=focusCli.exportDocket(target,format);assert.strictEqual(exported.priorityEntries,5);
+ assert.strictEqual(exported.priorityProposalBearingEntries,3);assert.strictEqual(exported.fullCorpusProposalBearingEntries,47);
+ const saved=fs.readFileSync(target,'utf8');
+ if(format==='json')assert.strictEqual(docket.validate(JSON.parse(saved)).newLinguisticAssessments,0);else assert.strictEqual(saved,focusMarkdown);
+ assert.throws(()=>focusCli.exportDocket(target,format),/EEXIST/);assert.strictEqual(fs.readFileSync(target,'utf8'),saved);
+}assert.throws(()=>focusCli.exportDocket(path.join(focusDir,'bad'),'html'),/Format/);}finally{fs.rmSync(focusDir,{recursive:true,force:true});}
+assert.strictEqual(JSON.stringify(review),focusBefore);
+console.log('PASS: five-priority docket preserves complete source/current/proposal evidence and scope denominators, rejects stale/forged decisions and exports without overwrite');
 console.log('PASS: read-only editorial packet joins 500 full-entry AI records, 20 batches and 46 proposal versions with two scoped example proposals on one original and one additional entry (47 unapplied entries); compilation adds no assessments, draft changes or editorial decisions');
 

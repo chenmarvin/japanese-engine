@@ -471,6 +471,21 @@ const ownerPacketSummary={schema:ownerPacket.schema,totalAllocated:ownerPacket.t
  flaggedEntryCount:ownerPacket.flaggedEntryCount,riskAssignmentCount:ownerPacket.riskAssignmentCount,
  currentDraftChanges:0,sourceMutations:0,riskClosures:0,approvalImplied:false,promotionPerformed:false};
 console.log('V170_AI_EDITORIAL_PACKET_SUMMARY='+JSON.stringify(ownerPacketSummary));
+const priorityDocketModule=require('../web/data/v170-ai-priority-docket.js');
+const priorityDocket=priorityDocketModule.prepare();
+assert.strictEqual(priorityDocketModule.validate(priorityDocket).priorityEntries,5);
+assert.deepStrictEqual(priorityDocket.records,priorityDocket.selectionIds.map(id=>ownerPacket.records.find(r=>r.selectionId===id)));
+assert.strictEqual(priorityDocket.fullCorpus.pendingEditorialDecisions,500);
+assert.strictEqual(priorityDocket.priorityScope.pendingEditorialDecisions,5);
+assert.strictEqual(priorityDocket.priorityScope.proposalBearingEntries,3);assert.strictEqual(priorityDocket.priorityScope.riskAssignments,6);
+for(const row of priorityDocket.records){
+ assert.throws(()=>manifest.manifest(workbook.prepare(),[row]),/Unsupported review decision/);
+ assert.throws(()=>resolution.assess([row]),/disposition/);
+}
+console.log('V170_AI_PRIORITY_DOCKET_SUMMARY='+JSON.stringify({schema:priorityDocket.schema,selectionIds:priorityDocket.selectionIds,
+ priorityEntries:priorityDocket.priorityEntries,fullEntryAssessmentReferences:priorityDocket.fullEntryAssessmentReferences,
+ fullCorpus:priorityDocket.fullCorpus,priorityScope:priorityDocket.priorityScope,newLinguisticAssessments:0,newFullEntryAssessments:0,
+ freshLookups:0,editorialDecisionsApplied:0,currentDraftChanges:0,sourceMutations:0,riskClosures:0,promotionPerformed:false}));
 console.log('PASS: read-only owner packet joins all 500 current/source assessments, 46 original proposals and one separate scoped example (47 unapplied entries) across 20 batches without fabricating editorial decisions');
 console.log('V170_AI_SOURCE_CAPABILITY_REPORT='+JSON.stringify(sourceCapabilityReport));
 console.log('PASS: six exact frozen Source005/pair metadata records preserve tags without fabricating absent gloss/sense-restriction payloads or reconstructing original licensing');

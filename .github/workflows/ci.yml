@@ -43,7 +43,9 @@ jobs:
           node scripts/v170-export-ai-editorial-packet.js review-output/editorial-packet.json json
           node scripts/v170-export-ai-editorial-packet.js review-output/editorial-packet.md markdown
           node scripts/v170-export-ai-assessment.js review-output/priority-orthography.json priority-orthography
-          sha256sum review-output/editorial-packet.json review-output/editorial-packet.md review-output/priority-orthography.json
+          node scripts/v170-export-ai-priority-docket.js review-output/priority-docket.json json
+          node scripts/v170-export-ai-priority-docket.js review-output/priority-docket.md markdown
+          sha256sum review-output/editorial-packet.json review-output/editorial-packet.md review-output/priority-orthography.json review-output/priority-docket.json review-output/priority-docket.md
       - name: Upload read-only AI editorial review packet
         if: github.event.pull_request.head.ref == 'feature/v1.70-integrated-learning' || github.ref_name == 'feature/v1.70-integrated-learning'
         uses: actions/upload-artifact@v4

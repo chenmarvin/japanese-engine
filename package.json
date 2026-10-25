@@ -3,6 +3,7 @@
   "version": "1.60.0",
   "private": true,
   "scripts": {
+    "v170:export-priority-docket": "node scripts/v170-export-ai-priority-docket.js",
     "v170:export-ai-editorial-packet": "node scripts/v170-export-ai-editorial-packet.js",
     "v170:export-ai-assessment": "node scripts/v170-export-ai-assessment.js",
     "v170:editorial-review": "node scripts/v170-editorial-review.js",
