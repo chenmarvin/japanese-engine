@@ -225,6 +225,15 @@ console.log('V170_AI_PRIORITY_REMEDIATION_HANDOFF_REPORT='+JSON.stringify({prior
  totalAllocated:500,approvedMaster:1500,pendingEditorialDecisions:500,flaggedEntries:63,riskAssignments:64,
  records:currentPriorityPacket.records.map(r=>({...r,historicalBlockedProposal:currentBlockedRoutes.records.find(b=>b.selectionId===r.selectionId)?.historicalProposal||null})),
  sourceMutations:0,currentDraftChanges:0,riskClosures:0,promotionPerformed:false}));
+const kotobaProposalModule=require('../web/data/v170-ai-kotoba-example-proposal.js');
+const kotobaScopedProposal=kotobaProposalModule.prepare(fullById.get('V170S005D000286'));
+assert.strictEqual(kotobaProposalModule.validate(kotobaScopedProposal,fullById.get('V170S005D000286')).recommendations,1);
+assert.strictEqual(kotobaScopedProposal.proposed.changes.coreExampleJapanese,'俳句に使う詞を選びました。');
+assert.deepStrictEqual(kotobaScopedProposal.originalFullEntryProposal,{});
+assert.deepStrictEqual(kotobaScopedProposal.proposed.candidateDraft.linguisticRisks,['SOURCE_READING_CONFLICT','HEADWORD_SURFACE_REQUIRES_INSPECTION']);
+assert.throws(()=>manifest.manifest(workbook.prepare(),[kotobaScopedProposal]),/Unsupported review decision/);
+assert.throws(()=>resolution.assess([kotobaScopedProposal]),/disposition/);
+console.log('V170_AI_KOTOBA_EXAMPLE_PROPOSAL_REPORT='+JSON.stringify(kotobaScopedProposal));
 const koVariantModule=require('../web/data/v170-ai-ko-variant-assessment.js');
 const koFull=fullById.get('V170S005D000376'),koVariant=koVariantModule.prepare(koFull);
 assert.strictEqual(koVariantModule.validate(koVariant,koFull).recommendations,1);
@@ -352,7 +361,12 @@ assert.strictEqual(ownerPacket.practiceBatchCount,20);
 assert.strictEqual(ownerPacket.pendingEditorialDecisions,500);
 assert.strictEqual(ownerPacket.flaggedEntryCount,63);
 assert.strictEqual(ownerPacket.riskAssignmentCount,64);
-assert.strictEqual(ownerPacket.unappliedProposalBearingEntries,46);
+assert.strictEqual(ownerPacket.unappliedProposalBearingEntries,47);
+assert.strictEqual(ownerPacket.originalFullEntryProposalBearingEntries,46);assert.strictEqual(ownerPacket.scopedExampleProposalCount,1);
+assert.strictEqual(ownerPacket.unappliedProposalSelectionIds.length,47);
+assert.deepStrictEqual(ownerPacket.scopedExampleProposalSelectionIds,['V170S005D000286']);
+assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000286').scopedExampleProposal,kotobaScopedProposal);
+assert.strictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000286').candidateDraft.coreExampleJapanese,'俳句に使う詞を選びました。');
 assert.strictEqual(ownerPacket.revisedAIProposalSelectionIds.length,4);
 assert.strictEqual(ownerPacket.newFullEntryAssessments,0);
 assert.strictEqual(ownerPacket.newLinguisticAssessments,0);
@@ -396,13 +410,14 @@ const ownerPacketSummary={schema:ownerPacket.schema,totalAllocated:ownerPacket.t
  fullEntryAssessmentCount:ownerPacket.fullEntryAssessmentCount,distinctEntriesWithAnyAI:ownerPacket.distinctEntriesWithAnyAI,
  newFullEntryAssessments:ownerPacket.newFullEntryAssessments,newLinguisticAssessments:ownerPacket.newLinguisticAssessments,
  primaryAIRecommendationCounts:ownerPacket.primaryAIRecommendationCounts,
- unappliedProposalBearingEntries:ownerPacket.unappliedProposalBearingEntries,
+ unappliedProposalBearingEntries:ownerPacket.unappliedProposalBearingEntries,originalFullEntryProposalBearingEntries:ownerPacket.originalFullEntryProposalBearingEntries,
+ scopedExampleProposalCount:ownerPacket.scopedExampleProposalCount,
  scopedProposalRecheckCount:ownerPacket.scopedProposalRecheckCount,revisedAIProposalSelectionIds:ownerPacket.revisedAIProposalSelectionIds,
  approvedMasterCount:ownerPacket.approvedMasterCount,pendingEditorialDecisions:ownerPacket.pendingEditorialDecisions,
  flaggedEntryCount:ownerPacket.flaggedEntryCount,riskAssignmentCount:ownerPacket.riskAssignmentCount,
  currentDraftChanges:0,sourceMutations:0,riskClosures:0,approvalImplied:false,promotionPerformed:false};
 console.log('V170_AI_EDITORIAL_PACKET_SUMMARY='+JSON.stringify(ownerPacketSummary));
-console.log('PASS: read-only owner packet joins all 500 current/source assessments and 46 unapplied proposal versions across 20 batches without fabricating editorial decisions');
+console.log('PASS: read-only owner packet joins all 500 current/source assessments, 46 original proposals and one separate scoped example (47 unapplied entries) across 20 batches without fabricating editorial decisions');
 console.log('V170_AI_SOURCE_CAPABILITY_REPORT='+JSON.stringify(sourceCapabilityReport));
 console.log('PASS: six exact frozen Source005/pair metadata records preserve tags without fabricating absent gloss/sense-restriction payloads or reconstructing original licensing');
 console.log('V170_AI_PROPOSAL_RECHECK_REPORT='+JSON.stringify(proposalRechecks));

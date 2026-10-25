@@ -8,7 +8,8 @@ function exportPacket(outputPath,format='json'){
  const content=format==='markdown'?packet.renderMarkdown(report):JSON.stringify(report,null,2)+'\n';
  fs.writeFileSync(outputPath,content,{encoding:'utf8',flag:'wx'});
  return {path:outputPath,format,entries:report.records.length,batches:report.practiceBatchCount,
-  proposalRechecks:report.scopedProposalRecheckCount,newFullEntryAssessments:0,editorialDecisionsApplied:0,
+  proposalRechecks:report.scopedProposalRecheckCount,scopedExampleProposals:report.scopedExampleProposalCount,
+  originalFullEntryProposals:report.originalFullEntryProposalBearingEntries,unappliedProposalBearingEntries:report.unappliedProposalBearingEntries,newFullEntryAssessments:0,editorialDecisionsApplied:0,
   currentDraftChanges:0,promotionPerformed:false};
 }
 if(require.main===module){
