@@ -225,6 +225,19 @@ console.log('V170_AI_PRIORITY_REMEDIATION_HANDOFF_REPORT='+JSON.stringify({prior
  totalAllocated:500,approvedMaster:1500,pendingEditorialDecisions:500,flaggedEntries:63,riskAssignments:64,
  records:currentPriorityPacket.records.map(r=>({...r,historicalBlockedProposal:currentBlockedRoutes.records.find(b=>b.selectionId===r.selectionId)?.historicalProposal||null})),
  sourceMutations:0,currentDraftChanges:0,riskClosures:0,promotionPerformed:false}));
+const guBoundaryModule=require('../web/data/v170-ai-gu-sense-boundary-assessment.js');
+const guFull=fullById.get('V170S005D000347'),guBoundary=guBoundaryModule.prepare(guFull);
+assert.strictEqual(guBoundaryModule.validate(guBoundary,guFull).recommendations,1);
+assert.strictEqual(guBoundary.original.draft.coreExampleKana,'「ぐ」という じの いみを しらべます。');
+assert.deepStrictEqual(guBoundary.original.draft.linguisticRisks,['SOURCE_READING_CONFLICT']);
+assert.deepStrictEqual(guBoundary.originalFullEntryProposal,{});assert.strictEqual(guBoundary.newContentProposals,0);
+assert.strictEqual(guBoundary.inspectedResourceCount,5);assert.strictEqual(guBoundary.failedReferences.length,2);
+assert.strictEqual(guBoundary.evidenceBoundary.combinedComponentsCertifySourceFormSense,false);
+assert.strictEqual(guBoundary.evidenceBoundary.exactPrimaryWordFormSenseMappingInspected,false);
+assert.deepStrictEqual(guBoundary.retainedCitations,guFull.citations);
+assert.throws(()=>manifest.manifest(workbook.prepare(),[guBoundary]),/Unsupported review decision/);
+assert.throws(()=>resolution.assess([guBoundary]),/disposition/);
+console.log('V170_AI_GU_SENSE_BOUNDARY_REPORT='+JSON.stringify(guBoundary));
 const kotobaProposalModule=require('../web/data/v170-ai-kotoba-example-proposal.js');
 const kotobaScopedProposal=kotobaProposalModule.prepare(fullById.get('V170S005D000286'));
 assert.strictEqual(kotobaProposalModule.validate(kotobaScopedProposal,fullById.get('V170S005D000286')).recommendations,1);
@@ -374,6 +387,9 @@ assert.deepStrictEqual(ownerPacket.lexicalContextEvidenceSelectionIds,['V170S005
 assert.deepStrictEqual(ownerPacket.curriculumRegisterEvidenceSelectionIds,['V170S005D000396']);
 assert.deepStrictEqual(ownerPacket.priorityReviewRoutingSelectionIds,priorityRoutes.records.map(r=>r.selectionId));
 for(const route of priorityRoutes.records)assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId===route.selectionId).recordedAIReviewRoute,route);
+assert.strictEqual(ownerPacket.scopedGuSenseBoundaryAssessmentCount,1);
+assert.deepStrictEqual(ownerPacket.scopedGuSenseBoundaryAssessmentSelectionIds,['V170S005D000347']);
+assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000347').scopedGuSenseBoundaryAssessment,guBoundary);
 assert.deepStrictEqual(ownerPacket.scopedNounVariantAssessmentSelectionIds,['V170S005D000376']);
 assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000376').scopedNounVariantAssessment,koVariant);
 assert.deepStrictEqual(ownerPacket.primaryAIRecommendationCounts,coverage.recommendationCounts);
@@ -406,6 +422,7 @@ console.log('V170_CURRENT_EXAMPLE_SCOPE_AUDIT_REPORT='+JSON.stringify({...native
  currentDraftChanges:0,sourceMutations:0,riskClosures:0,promotionPerformed:false}));
 const ownerPacketSummary={schema:ownerPacket.schema,totalAllocated:ownerPacket.totalAllocated,
  entries:ownerPacket.records.length,batches:ownerPacket.practiceBatchCount,
+ scopedGuSenseBoundaryAssessmentCount:ownerPacket.scopedGuSenseBoundaryAssessmentCount,
  scopedNounVariantAssessmentCount:ownerPacket.scopedNounVariantAssessmentCount,
  fullEntryAssessmentCount:ownerPacket.fullEntryAssessmentCount,distinctEntriesWithAnyAI:ownerPacket.distinctEntriesWithAnyAI,
  newFullEntryAssessments:ownerPacket.newFullEntryAssessments,newLinguisticAssessments:ownerPacket.newLinguisticAssessments,
