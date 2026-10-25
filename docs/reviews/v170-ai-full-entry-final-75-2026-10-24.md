@@ -1,3 +1,5 @@
+> Later scoped evidence: [事由 register and learning-role AI proposal, 2026-10-25](v170-jiyuu-curriculum-evidence-2026-10-25.md). Four inspected documents support a separately attributed pedagogical synthesis; original full-entry date/source/draft snapshots, Master locale limitation and all pending decisions remain.
+
 # Full-entry AI assessment: final 75 entries and 500-entry corpus handoff
 
 Subsequent evidence: [historical 最后 attestation and source-layer boundaries](v170-historical-attestation-source-boundaries-2026-10-24.md) adds an inspected literary occurrence while retaining the original failed dictionary lookup and pending modern/source licensing. Earlier counts and retrieval failures below remain historical evidence.

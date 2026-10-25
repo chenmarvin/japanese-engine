@@ -78,6 +78,7 @@ function prepare(){
   existingSenseAmendmentSelectionIds:clone(coverage.existingSenseAmendmentSelectionIds),
   historicalUsageEvidenceSelectionIds:clone(coverage.historicalUsageEvidenceSelectionIds),
   lexicalContextEvidenceSelectionIds:clone(coverage.lexicalContextEvidenceSelectionIds),
+  curriculumRegisterEvidenceSelectionIds:clone(coverage.curriculumRegisterEvidenceSelectionIds),
   sourceSenseRestrictionSelectionIds:clone(coverage.sourceSenseRestrictionSelectionIds),
   priorityStatus:clone(scoped.priorityStatus),records,
   editorialDecisionsApplied:0,currentDraftChanges:0,sourceMutations:0,riskClosures:0,approvalImplied:false,promotionPerformed:false,
@@ -118,6 +119,11 @@ function renderMarkdown(packet){
     ...row.fieldComparisons.filter(f=>f.revisedAfterFullEntryAssessment).map(f=>'| '+labels[f.field]+' | '+cell(f.originalAICandidate)+' | '+cell(f.candidate)+' |'),'');
    out.push('AI rationale: '+cell(row.scopedProposalRecheck?.rationale||row.fullEntryAssessment.rationale),'',
     'Remaining evidence: '+row.fullEntryAssessment.remainingEvidence.map(cell).join(' '),'');
+   const curriculum=row.fullEntryAssessment.dimensions.curriculumRegister.curriculumRegisterEvidence;
+   if(curriculum)out.push('Scoped GPT-6 AI learning-role proposal (unadjudicated): '+cell(curriculum.aiLearningRoleProposal.learningObjective.en)+' / '+cell(curriculum.aiLearningRoleProposal.learningObjective['zh-TW']),'',
+    'Evidence scope: employment glossary, local writing guidance and a pedagogy framework; no JLPT, universal legal substitution or current-example certification. Existing Master 理由 Chinese limitation remains unverified.','',
+    ...[curriculum.glossary.english.url,curriculum.glossary.traditionalChinese.url,curriculum.municipalGuidance.url,curriculum.pedagogy.url].map(url=>'Inspected source: '+cell(url)),
+    'UNVERIFIED related report: '+cell(curriculum.failedRelatedReference.url)+' (HTTP 503; full document not inspected).','');
    const contexts=row.fullEntryAssessment.dimensions.headwordKana.lexicalContextEvidence;
    if(contexts)out.push('Scoped GPT-6 AI evidence supplement: external exact-reading contexts; current draft example remains unresolved.','',
     '| Context | Short attested excerpt | Inspected source |','| --- | --- | --- |',

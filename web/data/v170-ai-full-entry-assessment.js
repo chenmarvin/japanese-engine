@@ -226,6 +226,33 @@ function prepare(batchNumber=1){
     throw new Error('Invalid current numeral/lexeme evidence; preserve source reading and separate dictionary scopes');
    if(plan.recommendation!=='DEFER_FOR_EVIDENCE')throw new Error('Current numeral/lexeme placement remains pending; defer');
   }
+  // A teaching-role proposal is an AI synthesis, not an official syllabus or dictionary equivalence.
+  const curriculumCase=row.sourceEntryId==='1314510'&&row.japanese==='事由'&&row.kana==='じゆう';
+  const curriculum=plan.curriculumRegisterEvidence;
+  if(curriculumCase||curriculum){
+   const g=curriculum?.glossary,m=curriculum?.municipalGuidance,p=curriculum?.pedagogy,l=curriculum?.aiLearningRoleProposal,f=curriculum?.failedRelatedReference;
+   if(!curriculumCase||!curriculum||curriculum.kind!=='SCOPED_REGISTER_AND_LEARNING_ROLE_EVIDENCE'||curriculum.scope!=='ONE_ENTRY_FOUR_INSPECTED_DOCUMENTS'||
+    curriculum.sourceEntryId!==row.sourceEntryId||curriculum.sourceForm!==row.japanese||curriculum.sourceKana!==row.kana||
+    curriculum.reviewerType!=='AI'||curriculum.reviewerId!=='GPT-6'||curriculum.inspectedOn!=='2026-10-25'||curriculum.evidenceAddedAgainstCommit!=='e73212578acc4d332ab7ffe92e9039aa31a23795'||
+    g?.publisher!=='厚生労働省'||g.entryNumber!=='03'||g.japaneseTerm!=='事由'||g.japaneseReading!=='じゆう'||g.japaneseDefinition!=='理由（りゆう）。'||
+    g.scope!=='EMPLOYMENT_GLOSSARY_ENTRY_ONLY'||g.currentExampleTranslationsCertified!==false||
+    !same(g.english,{url:'https://www.mhlw.go.jp/yougosyu/english/index.html',term:'Reason',definition:'Reason.'})||
+    !same(g.traditionalChinese,{url:'https://www.mhlw.go.jp/yougosyu/traditional_chinese/index.html',term:'事由',definition:'理由。'})||
+    m?.url!=='https://www.city.yame.fukuoka.jp/section/reiki/reiki_honbun/q012RG00000078.html'||m.section!=='別記第1 5(4)'||m.quote!=='事由、理由→理由'||m.scope!=='LOCAL_OFFICIAL_WRITING_GUIDANCE_ONLY'||m.universalInterchangeabilityClaimed!==false||
+    p?.url!=='https://alce.jp/annual/2016/iori.pdf'||p.author!=='庵 功雄'||p.reportedPresentationDate!=='2017-02-25'||p.pdfPageNumber!==16||p.pdfPageNumberIsOneBased!==true||p.pdfTextInspected!==true||
+    p.scope!=='PRESENTATION_FRAMEWORK_AND_EXAMPLE_PAIR_ONLY'||p.individualWordRolesExplicitlyAssigned!==false||!same(p.contrastLabels,['理解レベル','産出レベル'])||!same(p.examplePair,['事由','理由'])||
+    l?.reviewerType!=='AI'||l.reviewerId!=='GPT-6'||l.basis!=='AI_PEDAGOGICAL_SYNTHESIS_NOT_AUTHOR_QUOTATION'||l.confidence!=='MEDIUM'||l.proposedRole!=='RECEPTIVE_FORMAL_RECOGNITION_WITH_PRODUCTIVE_RIYUU_PRIORITY'||
+    !l.learningObjective?.en?.trim()||!l.learningObjective?.['zh-TW']?.trim()||l.appliesToAllLegalSenses!==false||l.jlptLevel!=='UNVERIFIED'||l.slotAllocationApproved!==false||l.adjudicated!==false||
+    !same(curriculum.relatedMasterSnapshot,plan.additionalMasterComparisons?.[0]?.masterSnapshot)||!same(curriculum.relatedMasterLocaleLimitations,plan.additionalMasterComparisons?.[0]?.masterLocaleLimitations)||
+    curriculum.relatedMasterSnapshot?.id!=='V001148'||curriculum.relatedMasterSnapshot.meanings['zh-TW']!=='待審：reason'||curriculum.masterBilingualValidationPerformed!==false||
+    curriculum.originalSource005Licensing!=='NOT_RECONSTRUCTED'||curriculum.currentDraftChangeApplied!==false||curriculum.riskClosureApplied!==false||curriculum.sourcePreserved!==true||curriculum.adjudicated!==false||
+    f?.url!=='https://tabunka.tokyo-tsunagari.or.jp/info/files/forum_h23.pdf'||f.attemptedOn!=='2026-10-25'||f.verifiedOn!==null||f.status!=='HTTP_503_UNVERIFIED'||f.fullDocumentInspected!==false||f.snippetUsedAsVerifiedEvidence!==false||
+    !snapshot.linguisticRisks.includes('SOURCE_READING_CONFLICT')||Object.keys(plan.proposedChanges).length||typeof curriculum.rationale!=='string'||!curriculum.rationale.trim()||
+    ![[g.english.url,'PRIMARY_OFFICIAL_GLOSSARY'],[g.traditionalChinese.url,'PRIMARY_OFFICIAL_GLOSSARY'],[m.url,'PRIMARY_OFFICIAL_WRITING_GUIDANCE'],[p.url,'PRIMARY_PEDAGOGY_PRESENTATION']].every(([url,type])=>plan.citations.some(c=>c.url===url&&c.type===type&&c.verifiedOn===curriculum.inspectedOn)&&!plan.citations.some(c=>c.url===url&&c.type!==type))||
+    !plan.citations.some(c=>c.url===f.url&&c.type==='UNVERIFIED'&&c.verifiedOn===null)||plan.citations.some(c=>c.url===f.url&&c.type!=='UNVERIFIED'))
+    throw new Error('Invalid register/curriculum evidence; preserve source scopes, AI attribution and Master locale limitation');
+   if(plan.recommendation!=='DEFER_FOR_EVIDENCE')throw new Error('Learning-role proposal does not adjudicate curriculum slot or source licensing; defer');
+  }
   // External exact-reading contexts cannot repair the retained compound-only draft example.
   const lexicalContextCase=row.sourceEntryId==='1264540'&&row.japanese==='詞'&&row.kana==='ことば';
   const lexicalContexts=plan.lexicalContextEvidence;
@@ -360,6 +387,7 @@ function prepare(batchNumber=1){
     throw new Error('Search-only form evidence cannot approve regular display');
   }
   const dimensions={...plan.dimensions,
+   ...(curriculum?{curriculumRegister:{...plan.dimensions.curriculumRegister,curriculumRegisterEvidence:curriculum}}:{}),
    ...(lexicalContexts?{headwordKana:{...plan.dimensions.headwordKana,lexicalContextEvidence:lexicalContexts}}:{}),
    ...(historical?{headwordKana:{...plan.dimensions.headwordKana,historicalUsageEvidence:historical}}:{}),
    ...(restriction?{meanings:{...plan.dimensions.meanings,sourceSenseRestrictionEvidence:restriction}}:{}),
@@ -440,6 +468,7 @@ function coverage(){
   sourceSenseRestrictionSelectionIds:records.filter(row=>row.dimensions.meanings.sourceSenseRestrictionEvidence).map(row=>row.selectionId),
   historicalUsageEvidenceSelectionIds:records.filter(row=>row.dimensions.headwordKana.historicalUsageEvidence).map(row=>row.selectionId),
   lexicalContextEvidenceSelectionIds:records.filter(row=>row.dimensions.headwordKana.lexicalContextEvidence).map(row=>row.selectionId),
+  curriculumRegisterEvidenceSelectionIds:records.filter(row=>row.dimensions.curriculumRegister.curriculumRegisterEvidence).map(row=>row.selectionId),
   searchOnlyFormSelectionIds:records.filter(row=>row.dimensions.orthographyPos.headwordDisplayEvidence?.status==='SEARCH_ONLY_KANJI_FORM').map(row=>row.selectionId),
   deferredSelectionIds:records.filter(row=>row.recommendation==='DEFER_FOR_EVIDENCE').map(row=>row.selectionId),
   rejectedSelectionIds:records.filter(row=>row.recommendation==='REJECT_CANDIDATE').map(row=>row.selectionId),

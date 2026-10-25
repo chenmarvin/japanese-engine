@@ -193,6 +193,20 @@ assert.strictEqual(proposalRechecks.citationRepairSelectionIds.length,1);
 assert.deepStrictEqual(proposalRechecks.primaryFullEntryRecommendationCounts,coverage.recommendationCounts);
 assert.deepStrictEqual(proposalRechecks.records.map(r=>r.selectionId),coverage.proposedChangeSelectionIds);
 const fullById=new Map(Array.from({length:20},(_,i)=>assessment.prepareFullEntry(i+1)).flatMap(b=>b.records).map(r=>[r.selectionId,r]));
+const jiyuu=fullById.get('V170S005D000396');
+const jiyuuCurriculum=jiyuu.dimensions.curriculumRegister.curriculumRegisterEvidence;
+assert.deepStrictEqual(coverage.curriculumRegisterEvidenceSelectionIds,['V170S005D000396']);
+assert.strictEqual(jiyuuCurriculum.relatedMasterSnapshot.meanings['zh-TW'],'待審：reason');
+assert.strictEqual(jiyuuCurriculum.masterBilingualValidationPerformed,false);
+assert.strictEqual(jiyuuCurriculum.pedagogy.individualWordRolesExplicitlyAssigned,false);
+assert.strictEqual(jiyuuCurriculum.aiLearningRoleProposal.basis,'AI_PEDAGOGICAL_SYNTHESIS_NOT_AUTHOR_QUOTATION');
+assert.strictEqual(jiyuuCurriculum.failedRelatedReference.fullDocumentInspected,false);
+assert.strictEqual(jiyuu.recommendation,'DEFER_FOR_EVIDENCE');
+assert.strictEqual(Object.keys(jiyuu.proposed.changes).length,0);
+assert.deepStrictEqual(jiyuu.original.draft.linguisticRisks,['SOURCE_READING_CONFLICT']);
+console.log('V170_AI_JIYUU_CURRICULUM_REPORT='+JSON.stringify({selectionId:jiyuu.selectionId,sourceRef:jiyuu.sourceRef,
+ scopedRecommendationEntryCount:1,inspectedDocuments:4,unverifiedRelatedReferences:1,evidence:jiyuuCurriculum,
+ fullEntryAssessmentIncrement:0,fullEntryRecommendation:jiyuu.recommendation,editorialDecision:'PENDING',currentDraftChanges:0,riskClosures:0,promotionPerformed:false}));
 const kotoba=fullById.get('V170S005D000286');
 const kotobaContexts=kotoba.dimensions.headwordKana.lexicalContextEvidence;
 assert.deepStrictEqual(coverage.lexicalContextEvidenceSelectionIds,['V170S005D000286']);
@@ -300,6 +314,7 @@ assert.strictEqual(ownerPacket.revisedAIProposalSelectionIds.length,4);
 assert.strictEqual(ownerPacket.newFullEntryAssessments,0);
 assert.strictEqual(ownerPacket.newLinguisticAssessments,0);
 assert.deepStrictEqual(ownerPacket.lexicalContextEvidenceSelectionIds,['V170S005D000286']);
+assert.deepStrictEqual(ownerPacket.curriculumRegisterEvidenceSelectionIds,['V170S005D000396']);
 assert.deepStrictEqual(ownerPacket.primaryAIRecommendationCounts,coverage.recommendationCounts);
 assert.deepStrictEqual(ownerPacket.records.map(r=>r.selectionId),[...fullById.keys()]);
 const liveWorkbook=workbook.prepare();

@@ -64,3 +64,5 @@ Original 具/つま upstream selected-sense licensing, modern 最后 source/disp
 No merge, tag, release, published-version change or provisional promotion is authorized by this packet.
 
 The [2026-10-25 詞 supplement](../reviews/v170-kotoba-context-evidence-2026-10-25.md) concerns one existing entry and two inspected contexts, adding zero full-entry or distinct-entry coverage. JSON preserves original Unicode, source scope and dates; Markdown exposes the excerpts and inspected URLs. The current compound-only example and both pending flags remain unchanged.
+
+The [2026-10-25 事由 learning-role supplement](../reviews/v170-jiyuu-curriculum-evidence-2026-10-25.md) binds four inspected documents and one failed/unverified related lookup for one existing entry. Its bilingual receptive/formal versus productive learning objective is explicitly an unadjudicated GPT-6 AI synthesis. The source slides do not explicitly assign the individual words to roles. Master 理由 Chinese `待審：reason`, original source licensing, current-example certification and all pending flags remain unchanged. This is not an additional content correction or full-entry assessment.

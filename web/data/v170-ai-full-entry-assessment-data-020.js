@@ -3458,12 +3458,44 @@ module.exports = [
         "path": "web/data/master-vocabulary.js",
         "assessedAgainstCommit": "818025f1de15908f07acd6f9c71f881875babbd6",
         "summary": "Current V000847 identity/POS/meanings bound to the report; existing locale placeholders remain unverified."
+      },
+      {
+        "type": "PRIMARY_OFFICIAL_GLOSSARY",
+        "url": "https://www.mhlw.go.jp/yougosyu/english/index.html",
+        "verifiedOn": "2026-10-25",
+        "summary": "Inspected employment glossary category 5 entry 03: explicit 事由/じゆう, Japanese 理由 definition and English Reason. This is contextual gloss support, not certification of the current absence example."
+      },
+      {
+        "type": "PRIMARY_OFFICIAL_GLOSSARY",
+        "url": "https://www.mhlw.go.jp/yougosyu/traditional_chinese/index.html",
+        "verifiedOn": "2026-10-25",
+        "summary": "Inspected actual Traditional Chinese page, not the Simplified Chinese page: term 事由 and definition 理由。 Source translation does not repair the existing Master 理由 Chinese placeholder."
+      },
+      {
+        "type": "PRIMARY_OFFICIAL_WRITING_GUIDANCE",
+        "url": "https://www.city.yame.fukuoka.jp/section/reiki/reiki_honbun/q012RG00000078.html",
+        "verifiedOn": "2026-10-25",
+        "summary": "Inspected local official-writing terminology unification example under 別記第1 5(4). Its scope is municipal drafting, not universal synonymy or legal interchangeability."
+      },
+      {
+        "type": "PRIMARY_PEDAGOGY_PRESENTATION",
+        "url": "https://alce.jp/annual/2016/iori.pdf",
+        "verifiedOn": "2026-10-25",
+        "summary": "Inspected PDF text, title/date slide and PDF page 16. Presentation reports 2017-02-25 despite the URL directory 2016. It distinguishes understanding/production and lists 事由/理由 as an example pair without explicit individual role assignments."
+      },
+      {
+        "type": "UNVERIFIED",
+        "url": "https://tabunka.tokyo-tsunagari.or.jp/info/files/forum_h23.pdf",
+        "verifiedOn": null,
+        "attemptedOn": "2026-10-25",
+        "summary": "Related 2012 forum report full-document retrieval returned HTTP 503; search snippet is not treated as inspected/verified primary text."
       }
     ],
-    "rationale": "GPT-6 AI recommendation: 欠席の事由を説明しました and けっせきのじゆうをせつめいしました align, including 欠席 small っ. Romaji jiyuu and source reading agree; retained SOURCE_READING_CONFLICT is not cleared by this AI assessment. Formal/curriculum scope remains pending. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+    "rationale": "GPT-6 AI recommendation: 欠席の事由を説明しました and けっせきのじゆうをせつめいしました align, including 欠席 small っ. Romaji jiyuu and source reading agree; retained SOURCE_READING_CONFLICT is not cleared by this AI assessment. Formal/curriculum scope remains pending. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence. A separately dated 2026-10-25 scoped register/curriculum supplement proposes formal receptive recognition and productive 理由 priority from four inspected documents; this AI learning-role proposal does not approve a vocabulary slot or current draft.",
     "remainingEvidence": [
       "Independent editorial source/POS/register/curriculum and separate-slot decision remains pending.",
-      "Preserve production flags: SOURCE_READING_CONFLICT. AI evidence does not close them."
+      "Preserve production flags: SOURCE_READING_CONFLICT. AI evidence does not close them.",
+      "Adjudicate the AI-proposed receptive/formal versus productive learning role and separate-slot suitability; retain legal-sense distinctions and existing Master 理由 Chinese limitation. Four inspected documents support the scoped rationale, not current-example translation certification or JLPT membership."
     ],
     "additionalMasterComparisons": [
       {
@@ -3491,7 +3523,115 @@ module.exports = [
           }
         ]
       }
-    ]
+    ],
+    "curriculumRegisterEvidence": {
+      "kind": "SCOPED_REGISTER_AND_LEARNING_ROLE_EVIDENCE",
+      "scope": "ONE_ENTRY_FOUR_INSPECTED_DOCUMENTS",
+      "sourceEntryId": "1314510",
+      "sourceForm": "事由",
+      "sourceKana": "じゆう",
+      "reviewerType": "AI",
+      "reviewerId": "GPT-6",
+      "inspectedOn": "2026-10-25",
+      "evidenceAddedAgainstCommit": "e73212578acc4d332ab7ffe92e9039aa31a23795",
+      "glossary": {
+        "publisher": "厚生労働省",
+        "title": "雇用管理に役立つ多言語用語集",
+        "section": "5.異動・退職・休職・解雇",
+        "entryNumber": "03",
+        "japaneseTerm": "事由",
+        "japaneseReading": "じゆう",
+        "japaneseDefinition": "理由（りゆう）。",
+        "english": {
+          "url": "https://www.mhlw.go.jp/yougosyu/english/index.html",
+          "term": "Reason",
+          "definition": "Reason."
+        },
+        "traditionalChinese": {
+          "url": "https://www.mhlw.go.jp/yougosyu/traditional_chinese/index.html",
+          "term": "事由",
+          "definition": "理由。"
+        },
+        "scope": "EMPLOYMENT_GLOSSARY_ENTRY_ONLY",
+        "currentExampleTranslationsCertified": false
+      },
+      "municipalGuidance": {
+        "publisher": "八女市",
+        "title": "八女市公文例規程",
+        "url": "https://www.city.yame.fukuoka.jp/section/reiki/reiki_honbun/q012RG00000078.html",
+        "section": "別記第1 5(4)",
+        "quote": "事由、理由→理由",
+        "scope": "LOCAL_OFFICIAL_WRITING_GUIDANCE_ONLY",
+        "universalInterchangeabilityClaimed": false
+      },
+      "pedagogy": {
+        "author": "庵 功雄",
+        "title": "大学における英語中心主義を生き延びるための留学生日本語教育と＜やさしい日本語＞",
+        "url": "https://alce.jp/annual/2016/iori.pdf",
+        "reportedPresentationDate": "2017-02-25",
+        "pdfPageNumber": 16,
+        "pdfPageNumberIsOneBased": true,
+        "contrastLabels": [
+          "理解レベル",
+          "産出レベル"
+        ],
+        "examplePair": [
+          "事由",
+          "理由"
+        ],
+        "scope": "PRESENTATION_FRAMEWORK_AND_EXAMPLE_PAIR_ONLY",
+        "individualWordRolesExplicitlyAssigned": false,
+        "pdfTextInspected": true
+      },
+      "aiLearningRoleProposal": {
+        "reviewerType": "AI",
+        "reviewerId": "GPT-6",
+        "basis": "AI_PEDAGOGICAL_SYNTHESIS_NOT_AUTHOR_QUOTATION",
+        "confidence": "MEDIUM",
+        "proposedRole": "RECEPTIVE_FORMAL_RECOGNITION_WITH_PRODUCTIVE_RIYUU_PRIORITY",
+        "learningObjective": {
+          "en": "Recognize 事由 in formal employment/administrative contexts; prioritize 理由 when expressing a general reason.",
+          "zh-TW": "辨識就業及行政等正式語境中的「事由」；表達一般理由時優先練習「理由」。"
+        },
+        "appliesToAllLegalSenses": false,
+        "jlptLevel": "UNVERIFIED",
+        "slotAllocationApproved": false,
+        "adjudicated": false
+      },
+      "relatedMasterSnapshot": {
+        "id": "V001148",
+        "japanese": "理由",
+        "kana": "りゆう",
+        "pos": "N",
+        "meanings": {
+          "zh-TW": "待審：reason",
+          "en": "reason"
+        }
+      },
+      "relatedMasterLocaleLimitations": [
+        {
+          "masterId": "V001148",
+          "locale": "zh-TW",
+          "value": "待審：reason",
+          "status": "EXISTING_MASTER_MEANING_UNVERIFIED"
+        }
+      ],
+      "masterBilingualValidationPerformed": false,
+      "originalSource005Licensing": "NOT_RECONSTRUCTED",
+      "currentDraftChangeApplied": false,
+      "riskClosureApplied": false,
+      "sourcePreserved": true,
+      "adjudicated": false,
+      "failedRelatedReference": {
+        "url": "https://tabunka.tokyo-tsunagari.or.jp/info/files/forum_h23.pdf",
+        "attemptedOn": "2026-10-25",
+        "verifiedOn": null,
+        "status": "HTTP_503_UNVERIFIED",
+        "fullDocumentInspected": false,
+        "snippetUsedAsVerifiedEvidence": false
+      },
+      "rationale": "GPT-6 AI recommendation: the inspected employment glossary supports the reading and reason/理由 correspondence, municipal guidance favors 理由 within its own writing scope, and the 2017 slides explicitly contrast comprehension/production using this pair. Propose formal receptive recognition with productive 理由 priority as an AI synthesis, not an explicit role assignment by the slide author or a universal legal substitution. Do not certify the current absence example, assign JLPT level, approve a slot, repair Master Chinese 待審 or reconstruct original source licensing."
+    }
   },
   {
     "selectionId": "V170S005D000397",
