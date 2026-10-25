@@ -1,0 +1,80 @@
+'use strict';
+// Offline artifact integrity/consistency checks, never linguistic or source certification.
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const names=Object.freeze(['editorial-packet.json','editorial-packet.md','priority-orthography.json','priority-docket.json','priority-docket.md']);
+const ids=Object.freeze(['000286','000291','000347','000376','000396'].map(s=>'V170S005D'+s));
+const manifestName='review-bundle-manifest.json';
+function stable(x){return Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;}
+const same=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
+function inspect(directory,sourceCommit){
+ if(typeof directory!=='string'||!directory.trim())throw new TypeError('Bundle directory required');
+ if(typeof sourceCommit!=='string'||!/^[a-f0-9]{40}$/.test(sourceCommit))throw new TypeError('Expected source commit must be 40 lowercase hex characters');
+ const bytes=new Map(names.map(name=>[name,fs.readFileSync(path.join(directory,name))]));
+ const packet=JSON.parse(bytes.get('editorial-packet.json')),docket=JSON.parse(bytes.get('priority-docket.json')),
+  orthography=JSON.parse(bytes.get('priority-orthography.json'));
+ const reject=()=>{throw new Error('Review bundle corpus/priority/status consistency check failed');};
+ if(packet.schema!=='V170-AI-EDITORIAL-PACKET-1'||packet.totalAllocated!==500||packet.fullEntryAssessmentCount!==500||
+  packet.practiceBatchCount!==20||packet.approvedMasterCount!==1500||packet.pendingEditorialDecisions!==500||
+  packet.unappliedProposalBearingEntries!==47||packet.scopedExampleProposalCount!==2||
+  packet.records?.length!==500||new Set(packet.records.map(r=>r.selectionId)).size!==500||
+  packet.flaggedEntryCount!==63||packet.riskAssignmentCount!==64||packet.scopedProposalRecheckCount!==46||
+  packet.records.filter(r=>r.scopedProposalRecheck).length!==46||packet.records.filter(r=>r.scopedExampleProposal).length!==2||
+  packet.records.filter(r=>r.scopedProposalRecheck||r.scopedExampleProposal).length!==47||
+  packet.records.filter(r=>r.linguisticRisks?.length).length!==63||packet.records.reduce((n,r)=>n+(r.linguisticRisks?.length||0),0)!==64||
+  packet.records.some((r,i)=>r.practiceBatchNumber!==Math.floor(i/25)+1)||
+  new Set(packet.records.map(r=>r.sourceRef)).size!==500||packet.currentDraftChanges!==0||packet.sourceMutations!==0||
+  packet.editorialDecisionsApplied!==0||packet.riskClosures!==0||packet.promotionPerformed!==false)reject();
+ const actualCounts={AI_RECOMMEND_ACCEPT:0,AI_RECOMMEND_CORRECT:0,DEFER_FOR_EVIDENCE:0,REJECT_CANDIDATE:0};
+ for(const row of packet.records){
+  if(!Object.hasOwn(actualCounts,row.primaryAIRecommendation)||row.editorialDecision!=='PENDING'||row.reviewerApproved!==false||
+   row.eligibleForPromotion!==false||row.currentDraftChangeApplied!==false||row.sourceMutationPerformed!==false||
+   row.promotionPerformed!==false||row.fullEntryAssessment?.reviewerType!=='AI'||row.fullEntryAssessment.reviewerId!=='GPT-6')reject();
+  actualCounts[row.primaryAIRecommendation]++;
+ }
+ if(!same(actualCounts,packet.primaryAIRecommendationCounts)||!same(actualCounts,{AI_RECOMMEND_ACCEPT:80,AI_RECOMMEND_CORRECT:6,DEFER_FOR_EVIDENCE:221,REJECT_CANDIDATE:193}))reject();
+ const selected=ids.map(id=>packet.records.find(r=>r.selectionId===id));
+ if(selected.some(r=>!r||r.primaryAIRecommendation!=='DEFER_FOR_EVIDENCE')||
+  docket.schema!=='V170-AI-PRIORITY-DOCKET-1'||!same(docket.selectionIds,ids)||docket.priorityEntries!==5||
+  docket.fullEntryAssessmentReferences!==5||!same(docket.records,selected)||
+  !same(docket.fullCorpus,{provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,primaryAIRecommendationCounts:actualCounts,
+   approvedMaster:1500,pendingEditorialDecisions:500,unappliedProposalBearingEntries:47,originalProposalRechecks:46,
+   olderRevisedProposalEntries:4,scopedExampleProposals:2,flaggedEntries:63,riskAssignments:64})||
+  !same(docket.priorityScope,{pendingEditorialDecisions:5,flaggedEntries:5,proposalBearingEntries:3,scopedExampleProposals:2,riskAssignments:6})||
+  selected.filter(r=>r.scopedProposalRecheck||r.scopedExampleProposal).length!==3||
+  selected.filter(r=>r.scopedExampleProposal).length!==2||selected.reduce((n,r)=>n+r.linguisticRisks.length,0)!==6||
+  docket.newLinguisticAssessments!==0||docket.newFullEntryAssessments!==0||docket.currentDraftChanges!==0||
+  docket.sourceMutations!==0||docket.editorialDecisionsApplied!==0||docket.promotionPerformed!==false)reject();
+ if(orthography.schema!=='V170-AI-EDITORIAL-ASSESSMENT-1'||orthography.scope!=='FIVE_PRIORITY_ORTHOGRAPHY_RECOMMENDATIONS_ONLY'||
+  orthography.recommendationCount!==5||orthography.fullEntryAssessmentIncrement!==0||orthography.editorialDecisionsApplied!==0||
+  orthography.currentDraftChanges!==0||orthography.sourceMutations!==0||orthography.promotionPerformed!==false||
+  !same(orthography.records?.map(r=>r.selectionId),ids)||orthography.records.some((r,i)=>
+   r.reviewerType!=='AI'||r.reviewerId!=='GPT-6'||r.recommendation!=='DEFER_FOR_EVIDENCE'||r.editorialDecision!=='PENDING'||
+   r.reviewerApproved!==false||r.eligibleForPromotion!==false||!same(r.sourceSnapshot,selected[i].fullEntryAssessment.sourceSnapshot)||
+   !same(r.original,selected[i].fullEntryAssessment.original)))reject();
+ return {schema:'V170-AI-REVIEW-BUNDLE-1',sourceCommit,sourceCommitAuthority:'CALLER_SUPPLIED_EXPECTED_BRANCH_HEAD_NOT_INDEPENDENT_GIT_AUTHENTICATION',
+  files:names.map(name=>({name,bytes:bytes.get(name).length,sha256:crypto.createHash('sha256').update(bytes.get(name)).digest('hex')})),
+  scope:{approvedMaster:1500,provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,priorityReferences:5,
+   unappliedProposalBearingEntries:47,pendingEditorialDecisions:500},
+  verificationScope:'EXPORTED_BYTES_AND_CROSS_FILE_CONSISTENCY_ONLY_NOT_LINGUISTIC_OR_SOURCE_CERTIFICATION',
+  newLinguisticAssessments:0,newFullEntryAssessments:0,editorialDecisionsApplied:0,promotionPerformed:false};
+}
+function create(directory,sourceCommit){
+ const manifest=inspect(directory,sourceCommit);
+ fs.writeFileSync(path.join(directory,manifestName),JSON.stringify(manifest,null,2)+'\n',{encoding:'utf8',flag:'wx'});
+ return manifest;
+}
+function verify(directory,expectedSourceCommit){
+ const saved=JSON.parse(fs.readFileSync(path.join(directory,manifestName),'utf8'));
+ if(!same(saved,inspect(directory,expectedSourceCommit)))throw new Error('Review bundle manifest/hash/expected-commit mismatch');
+ return {schema:saved.schema,sourceCommit:saved.sourceCommit,filesVerified:saved.files.length,...saved.scope,
+  newLinguisticAssessments:0,newFullEntryAssessments:0,editorialDecisionsApplied:0,promotionPerformed:false};
+}
+if(require.main===module){
+ if(process.argv.length!==5||!['create','verify'].includes(process.argv[2])){
+  console.error('Usage: node scripts/v170-review-bundle.js create|verify DIRECTORY EXPECTED_SOURCE_COMMIT');process.exitCode=2;
+ }else try{
+  if(process.argv[2]==='create')create(process.argv[3],process.argv[4]);
+  console.log('V170_AI_REVIEW_BUNDLE_SUMMARY='+JSON.stringify(verify(process.argv[3],process.argv[4])));
+ }catch(error){console.error(error.message);process.exitCode=1;}
+}
+module.exports=Object.freeze({create,verify});

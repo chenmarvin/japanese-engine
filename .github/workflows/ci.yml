@@ -38,6 +38,8 @@ jobs:
         run: node tests/v170-linguistic-remediation-plan.test.js
       - name: Export read-only AI editorial review packet
         if: github.event.pull_request.head.ref == 'feature/v1.70-integrated-learning' || github.ref_name == 'feature/v1.70-integrated-learning'
+        env:
+          V170_REVIEW_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           mkdir -p review-output
           node scripts/v170-export-ai-editorial-packet.js review-output/editorial-packet.json json
@@ -45,7 +47,9 @@ jobs:
           node scripts/v170-export-ai-assessment.js review-output/priority-orthography.json priority-orthography
           node scripts/v170-export-ai-priority-docket.js review-output/priority-docket.json json
           node scripts/v170-export-ai-priority-docket.js review-output/priority-docket.md markdown
-          sha256sum review-output/editorial-packet.json review-output/editorial-packet.md review-output/priority-orthography.json review-output/priority-docket.json review-output/priority-docket.md
+          node scripts/v170-review-bundle.js create review-output "$V170_REVIEW_SOURCE_COMMIT"
+          node scripts/v170-review-bundle.js verify review-output "$V170_REVIEW_SOURCE_COMMIT"
+          sha256sum review-output/editorial-packet.json review-output/editorial-packet.md review-output/priority-orthography.json review-output/priority-docket.json review-output/priority-docket.md review-output/review-bundle-manifest.json
       - name: Upload read-only AI editorial review packet
         if: github.event.pull_request.head.ref == 'feature/v1.70-integrated-learning' || github.ref_name == 'feature/v1.70-integrated-learning'
         uses: actions/upload-artifact@v4
