@@ -5,6 +5,7 @@ const reading=require('./v170-provisional-reading-amendments.js');
 const sense=require('./v170-provisional-sense-amendments.js');
 const blocked=require('./v170-blocked-lexical-remediation.js');
 const resolution=require('./v170-linguistic-risk-resolution.js');
+const routing=require('./v170-priority-review-routing.js');
 const evidenceRequirements=Object.freeze({
  SOURCE_READING_CONFLICT:'Independent dictionary evidence for the lexical reading and its example',
  EXAMPLE_READING_REQUIRES_REVIEW:'Confirm sentence reading and headword reading with cited evidence',
@@ -21,6 +22,8 @@ function prepare(){
   const readingProposal=readingById.get(row.selectionId);
   const senseProposal=senseById.get(row.selectionId);
   const blockedProposal=blockedById.get(row.selectionId);
+  const reviewRoute=routing.forIdentity(row.selectionId,row.japanese,row.kana);
+  if(reviewRoute)routing.forCurrentExample(row.selectionId,row.coreExampleJapanese,row.coreExampleKana);
   const proposals=[readingProposal&&'READING_AMENDMENT',senseProposal&&'SENSE_AMENDMENT',
    blockedProposal&&'BLOCKED_LEXICAL_DECISION'].filter(Boolean);
   const requirements=row.reasons.map(reason=>{
@@ -33,6 +36,7 @@ function prepare(){
    reasons:row.reasons,evidenceRequirements:Object.freeze(requirements),
    proposals:Object.freeze(proposals),proposedReading:readingProposal||null,
    proposedSense:senseProposal||null,blockedDecision:blockedProposal||null,
+   ...(reviewRoute?{recordedAIReviewRoute:reviewRoute}:{}),
    disposition:'AWAITING_INDEPENDENT_EDITORIAL_REVIEW',
    reviewerApproved:false,eligibleForPromotion:false
   });
@@ -46,6 +50,7 @@ function prepare(){
   pending:assessment.unresolved,resolved:assessment.resolved,
   readingProposals:reading.records.length,senseProposals:sense.records.length,
   blockedDecisions:blocked.records.length,
+  priorityReviewRoutes:records.filter(r=>r.recordedAIReviewRoute).length,newLinguisticAssessments:0,
   records:Object.freeze(records),approvalImplied:false,promotionPerformed:false
  });
 }

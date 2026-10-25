@@ -11,6 +11,11 @@ for(const row of packet.records){
  assert(row.exampleJapanese&&row.exampleKana&&row.exampleTranslations.en&&row.exampleTranslations['zh-TW']);
  assert(row.issue&&row.reviewerAction&&row.evidenceRequirements.length>=4);
  assert(row.riskReasons.includes('SOURCE_READING_CONFLICT'));
+ assert.equal(row.recordedAIReviewRoute.reviewerType,'AI');
+ assert.equal(row.recordedAIReviewRoute.freshLookups,0);
+ assert.equal(row.reviewerAction,row.recordedAIReviewRoute.nextAction);
+ assert.equal(row.dictionaryVerificationScope,'LEGACY_ROUTING_FLAG_ONLY_NOT_BILINGUAL_OR_EDITORIAL_APPROVAL');
+ assert(row.historicalPendingEvidence&&row.historicalReviewInstruction);
  assert.equal(row.sourcePreserved,true);
  assert.equal(row.reviewerApproved,false);
  assert.equal(row.eligibleForPromotion,false);

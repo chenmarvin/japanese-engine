@@ -3,6 +3,7 @@
 // This records editorial routing, not reviewer decisions or corrections.
 const triage=require('./v170-linguistic-risk-triage.js');
 const amendments=require('./v170-provisional-reading-amendments.js');
+const routing=require('./v170-priority-review-routing.js');
 const blocked=Object.freeze({
  V170S005D000286:'詞/ことば: 歌詞 is compound-only evidence; verify standalone spelling, reading and example.',
  V170S005D000291:'五/いつ: 五つ/いつつ does not establish standalone 五/いつ as a teachable lexical item.',
@@ -13,13 +14,18 @@ const verification=Object.freeze({
  V170S005D000396:'事由/じゆう: 漢字ペディア confirms the reading and 欠席の事由 usage; editorial register and curriculum review remain pending.'
 });
 // Proposed review routes are evidence tasks, not applied spelling/reading changes.
-const pendingReview=Object.freeze({
+const historicalPendingReview=Object.freeze({
  V170S005D000286:Object.freeze({issue:'COMPOUND_ONLY',nextAction:'Check whether standalone 詞/ことば is defensible; otherwise select an independently attested lexical unit and author a matching example.',requires:['dictionary-headword','reading','standalone-example','bilingual-sense']}),
  V170S005D000291:Object.freeze({issue:'MORPHOLOGICAL_BOUNDARY',nextAction:'Distinguish 五/いつ from the attested 五つ/いつつ unit; choose an independently supported lexical entry.',requires:['dictionary-headword','reading','lexical-boundary','example-kana']}),
  V170S005D000347:Object.freeze({issue:'SOURCE_HEADWORD_GLOSS_CONFLICT',nextAction:'Verify Source005 source identity and spouse gloss before proposing any replacement of 具; retain both spellings in the evidence record.',requires:['source-provenance','dictionary-headword','reading','bilingual-sense']}),
  V170S005D000376:Object.freeze({issue:'META_ONLY_EXAMPLE',nextAction:'Establish an attested ordinary lexical usage of 児/こ or reclassify it as a bound form; replace the metalinguistic example only after verification.',requires:['dictionary-headword','morphological-role','ordinary-example','example-kana']}),
  V170S005D000396:Object.freeze({issue:'SENSE_AND_REGISTER_VERIFICATION',nextAction:'Dictionary headword, reading, meaning and 欠席の事由 usage verified; check register, JLPT suitability and bilingual wording before editorial sign-off.',requires:['formal-register','curriculum-suitability','bilingual-sense','example-kana'],dictionaryEvidence:'https://www.kanjipedia.jp/kotoba/0002868600',dictionaryVerified:true})
 });
+for(const old of Object.values(historicalPendingReview))Object.freeze(old.requires);
+const pendingReview=Object.freeze(Object.fromEntries(routing.records.map(route=>[route.selectionId,Object.freeze({
+ issue:route.issue,nextAction:route.nextAction,requires:route.requires,
+ ...(historicalPendingReview[route.selectionId].dictionaryEvidence?{dictionaryEvidence:historicalPendingReview[route.selectionId].dictionaryEvidence,dictionaryVerified:true}:{})
+})])));
 function prepare(){
  const flagged=triage.prepare().records.filter(row=>row.reasons.includes('SOURCE_READING_CONFLICT'));
  const byAmendment=new Map(amendments.records.map(row=>[row.selectionId,row]));
@@ -31,10 +37,13 @@ function prepare(){
    blocked[row.selectionId]?'BLOCKED_LEXICAL_EVIDENCE':'VERIFY_LEXICAL_EVIDENCE';
   if(amendment&&(amendment.sourceHeadword!==row.japanese||amendment.sourceKana!==row.kana))
    throw new Error('Reading amendment source mismatch: '+row.selectionId);
+  const route=routing.forIdentity(row.selectionId,row.japanese,row.kana);
+  if(route)routing.forCurrentExample(row.selectionId,row.coreExampleJapanese,row.coreExampleKana);
   return Object.freeze({
    selectionId:row.selectionId,sourceHeadword:row.japanese,sourceKana:row.kana,
    proposedKana:amendment?amendment.correctedKana:null,
-   disposition,reviewInstruction:instruction||amendment.rationale,
+   disposition,reviewInstruction:route?.nextAction||instruction||amendment.rationale,
+   ...(route?{recordedAIReviewRoute:route,historicalReviewInstruction:instruction,historicalPendingEvidence:historicalPendingReview[row.selectionId]}:{}),
    pendingEvidence:pendingReview[row.selectionId]||null,
    reviewerApproved:false,eligibleForPromotion:false
   });

@@ -193,6 +193,38 @@ assert.strictEqual(proposalRechecks.citationRepairSelectionIds.length,1);
 assert.deepStrictEqual(proposalRechecks.primaryFullEntryRecommendationCounts,coverage.recommendationCounts);
 assert.deepStrictEqual(proposalRechecks.records.map(r=>r.selectionId),coverage.proposedChangeSelectionIds);
 const fullById=new Map(Array.from({length:20},(_,i)=>assessment.prepareFullEntry(i+1)).flatMap(b=>b.records).map(r=>[r.selectionId,r]));
+const priorityRoutes=require('../web/data/v170-priority-review-routing.js');
+const currentReadingRoutes=require('../web/data/v170-reading-conflict-adjudication.js').prepare();
+const currentPriorityPacket=require('../web/data/v170-pending-lexical-review-packet.js').prepare();
+const currentBlockedRoutes=require('../web/data/v170-blocked-lexical-remediation.js').prepare();
+const currentRemediation=require('../web/data/v170-linguistic-remediation-plan.js').prepare();
+assert.strictEqual(currentReadingRoutes.amendedCount,18);assert.strictEqual(currentReadingRoutes.blockedCount,4);assert.strictEqual(currentReadingRoutes.verificationCount,1);
+assert.strictEqual(currentPriorityPacket.count,5);assert.strictEqual(currentBlockedRoutes.count,4);
+assert.strictEqual(currentRemediation.flagged,63);assert.strictEqual(currentRemediation.pending,63);assert.strictEqual(currentRemediation.resolved,0);
+assert.strictEqual(currentRemediation.priorityReviewRoutes,5);assert.strictEqual(currentRemediation.newLinguisticAssessments,0);
+for(const route of priorityRoutes.records){
+ const live=fullById.get(route.selectionId),packetRow=currentPriorityPacket.records.find(r=>r.selectionId===route.selectionId);
+ assert.strictEqual(live.recommendation,'DEFER_FOR_EVIDENCE');
+ assert.strictEqual(packetRow.sourceRef,live.sourceRef);assert.strictEqual(packetRow.sourceHeadword,live.original.sourceHeadword);assert.strictEqual(packetRow.sourceKana,live.original.sourceKana);
+ assert.strictEqual(packetRow.exampleJapanese,live.original.draft.coreExampleJapanese);assert.strictEqual(packetRow.exampleKana,live.original.draft.coreExampleKana);
+ assert.deepStrictEqual(packetRow.meanings,live.original.draft.meanings);assert.deepStrictEqual(packetRow.exampleTranslations,live.original.draft.coreExampleTranslations);
+ assert.deepStrictEqual(packetRow.riskReasons,live.original.draft.linguisticRisks);assert.deepStrictEqual(packetRow.recordedAIReviewRoute,route);
+ assert.deepStrictEqual(currentRemediation.records.find(r=>r.selectionId===route.selectionId).recordedAIReviewRoute,route);
+ assert.throws(()=>manifest.manifest(workbook.prepare(),[route]),/Unsupported review decision/);
+ assert.throws(()=>resolution.assess([route]),/disposition/);
+ assert.strictEqual(route.newLinguisticAssessments,0);assert.strictEqual(route.freshLookups,0);assert.strictEqual(route.editorialDecision,'PENDING');
+}
+assert.strictEqual(fullById.get('V170S005D000286').dimensions.headwordKana.lexicalContextEvidence.contexts.length,2);
+assert.strictEqual(fullById.get('V170S005D000291').dimensions.exampleKana.numeralLexemeEvidence.standaloneEvidenceClaimed,false);
+assert.deepStrictEqual(fullById.get('V170S005D000347').dimensions.meanings.sourceSenseRestrictionEvidence.senseRestrictedToForms,['妻']);
+assert.strictEqual(currentBlockedRoutes.records.find(r=>r.sourceHeadword==='具').historicalProposal.candidateHeadword,'妻');
+assert.strictEqual(currentBlockedRoutes.records.find(r=>r.sourceHeadword==='五').historicalProposal.candidateHeadword,'五つ');
+assert(currentBlockedRoutes.records.every(r=>r.candidateHeadword===null&&r.candidateKana===null));
+console.log('V170_AI_PRIORITY_REMEDIATION_HANDOFF_REPORT='+JSON.stringify({priorityRoutes:5,historicalBlockedSuggestions:4,activeReplacementCandidates:0,
+ sourceReadingConflicts:23,readingAmendments:18,blockedDecisions:4,verificationRoutes:1,newLinguisticAssessments:0,newFullEntryAssessments:0,freshLookups:0,
+ totalAllocated:500,approvedMaster:1500,pendingEditorialDecisions:500,flaggedEntries:63,riskAssignments:64,
+ records:currentPriorityPacket.records.map(r=>({...r,historicalBlockedProposal:currentBlockedRoutes.records.find(b=>b.selectionId===r.selectionId)?.historicalProposal||null})),
+ sourceMutations:0,currentDraftChanges:0,riskClosures:0,promotionPerformed:false}));
 const koVariantModule=require('../web/data/v170-ai-ko-variant-assessment.js');
 const koFull=fullById.get('V170S005D000376'),koVariant=koVariantModule.prepare(koFull);
 assert.strictEqual(koVariantModule.validate(koVariant,koFull).recommendations,1);
@@ -326,6 +358,8 @@ assert.strictEqual(ownerPacket.newFullEntryAssessments,0);
 assert.strictEqual(ownerPacket.newLinguisticAssessments,0);
 assert.deepStrictEqual(ownerPacket.lexicalContextEvidenceSelectionIds,['V170S005D000286']);
 assert.deepStrictEqual(ownerPacket.curriculumRegisterEvidenceSelectionIds,['V170S005D000396']);
+assert.deepStrictEqual(ownerPacket.priorityReviewRoutingSelectionIds,priorityRoutes.records.map(r=>r.selectionId));
+for(const route of priorityRoutes.records)assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId===route.selectionId).recordedAIReviewRoute,route);
 assert.deepStrictEqual(ownerPacket.scopedNounVariantAssessmentSelectionIds,['V170S005D000376']);
 assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000376').scopedNounVariantAssessment,koVariant);
 assert.deepStrictEqual(ownerPacket.primaryAIRecommendationCounts,coverage.recommendationCounts);

@@ -19,6 +19,10 @@ for(const [suffix,headword,disposition] of expected){
  assert.equal(decision.proposedKana,null);
  assert(decision.pendingEvidence,'Missing actionable evidence checklist: '+selectionId);
  assert(decision.pendingEvidence.issue);
+ assert.equal(decision.recordedAIReviewRoute.newLinguisticAssessments,0);
+ assert.equal(decision.recordedAIReviewRoute.recommendation,'DEFER_FOR_EVIDENCE');
+ assert.equal(decision.reviewInstruction,decision.recordedAIReviewRoute.nextAction);
+ assert(decision.historicalPendingEvidence&&decision.historicalReviewInstruction);
  assert(decision.pendingEvidence.nextAction.length>30);
  assert(decision.pendingEvidence.requires.length>=4);
  assert.equal(new Set(decision.pendingEvidence.requires).size,decision.pendingEvidence.requires.length);

@@ -4,6 +4,7 @@ const full=require('./v170-ai-full-entry-assessment.js');
 const rechecks=require('./v170-ai-proposal-recheck.js');
 const master=require('./master-vocabulary.js');
 const koVariant=require('./v170-ai-ko-variant-assessment.js');
+const routing=require('./v170-priority-review-routing.js');
 const schema='V170-AI-EDITORIAL-PACKET-1';
 const baseline='57e6676993e0d9129dfc35929c884c8ad4be5a91';
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -43,12 +44,14 @@ function prepare(){
     typeof value(candidate,key)!=='string'||!value(candidate,key).trim()))
    throw new Error('Editorial packet cannot change identity/flags or omit bilingual candidate content');
   const originalCandidate=clone(assessment.proposed.draft);
+  const priorityRoute=routing.forAssessment(assessment);
   return {
    ordinal:index+1,practiceBatchNumber:Math.floor(index/25)+1,selectionId:assessment.selectionId,sourceRef:assessment.sourceRef,
    identity:{sourceHeadword:assessment.original.sourceHeadword,sourceKana:assessment.original.sourceKana,
     currentHeadword:current.canonicalHeadword,currentKana:current.correctedKana||assessment.original.sourceKana,
     romaji:current.romaji,rawSourcePos:clone(assessment.sourceSnapshot.sourcePosEvidence)},
    primaryAIRecommendation:assessment.recommendation,primaryAIConfidence:assessment.confidence,
+   ...(priorityRoute?{recordedAIReviewRoute:priorityRoute}:{}),
    editorialDecision:'PENDING',reviewerApproved:false,eligibleForPromotion:false,
    currentDraft:clone(current),originalAIProposal:clone(assessment.proposed.changes),
    candidateDraft:candidate,proposalVersion:check?.proposalDisposition||'NO_UNAPPLIED_AI_PROPOSAL',
@@ -81,6 +84,7 @@ function prepare(){
   historicalUsageEvidenceSelectionIds:clone(coverage.historicalUsageEvidenceSelectionIds),
   lexicalContextEvidenceSelectionIds:clone(coverage.lexicalContextEvidenceSelectionIds),
   curriculumRegisterEvidenceSelectionIds:clone(coverage.curriculumRegisterEvidenceSelectionIds),
+  priorityReviewRoutingSelectionIds:records.filter(r=>r.recordedAIReviewRoute).map(r=>r.selectionId),
   scopedNounVariantAssessmentCount:records.filter(r=>r.scopedNounVariantAssessment).length,
   scopedNounVariantAssessmentSelectionIds:records.filter(r=>r.scopedNounVariantAssessment).map(r=>r.selectionId),
   sourceSenseRestrictionSelectionIds:clone(coverage.sourceSenseRestrictionSelectionIds),
@@ -123,6 +127,9 @@ function renderMarkdown(packet){
     ...row.fieldComparisons.filter(f=>f.revisedAfterFullEntryAssessment).map(f=>'| '+labels[f.field]+' | '+cell(f.originalAICandidate)+' | '+cell(f.candidate)+' |'),'');
    out.push('AI rationale: '+cell(row.scopedProposalRecheck?.rationale||row.fullEntryAssessment.rationale),'',
     'Remaining evidence: '+row.fullEntryAssessment.remainingEvidence.map(cell).join(' '),'');
+   const route=row.recordedAIReviewRoute;
+   if(route)out.push('Current evidence handoff (existing GPT-6 AI recommendations; zero new assessments): '+cell(route.nextAction),'',
+    'Required review: '+route.requires.map(cell).join(', ')+'. Active replacement candidate: none; all editorial decisions remain pending.','');
    const variant=row.scopedNounVariantAssessment;
    if(variant)out.push('Scoped GPT-6 AI noun/variant recommendation (unadjudicated): sense-specific linkage to Master 子; no automatic merge or separate-slot approval.','',
     'IPAL sense 03 lists '+cell(variant.lexicalEvidence.senseRows[2].rawOrthography)+'. Other sense lists are not exhaustive bans; 漢字ペディア also attests own-child usage. Brackets mark out-of-table notation, not lexical invalidity.','',
