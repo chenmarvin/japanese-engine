@@ -9,6 +9,7 @@ const itsuBoundary=require('./v170-ai-itsu-learning-boundary-assessment.js');
 const routing=require('./v170-priority-review-routing.js');
 const exampleScope=require('./v170-current-example-scope.js');
 const kotobaExample=require('./v170-ai-kotoba-example-proposal.js');
+const itsuExample=require('./v170-ai-itsu-example-proposal.js');
 const schema='V170-AI-EDITORIAL-PACKET-1';
 const baseline='57e6676993e0d9129dfc35929c884c8ad4be5a91';
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -43,7 +44,11 @@ function prepare(){
    throw new Error('Editorial packet current/source/proposal evidence changed; reassess '+assessment.selectionId);
   const separateExample=assessment.selectionId==='V170S005D000286'?kotobaExample.prepare(assessment):null;
   if(separateExample&&check)throw new Error('Separate scoped example must not duplicate an original full-entry proposal');
-  const candidate=clone(separateExample?separateExample.proposed.candidateDraft:check?check.effectiveProposedDraft:assessment.proposed.draft);
+  const additionalExample=assessment.selectionId==='V170S005D000291'?itsuExample.prepare(assessment):null;
+  if(additionalExample&&(!check||!same(check.effectiveProposedDraft,additionalExample.priorCandidateDraft)))
+   throw new Error('Additional scoped example prior candidate/recheck changed; reassess');
+  const scopedExample=separateExample||additionalExample;
+  const candidate=clone(scopedExample?scopedExample.proposed.candidateDraft:check?check.effectiveProposedDraft:assessment.proposed.draft);
   if(!same(candidate.linguisticRisks,current.linguisticRisks)||candidate.canonicalHeadword!==current.canonicalHeadword||
    candidate.correctedKana!==current.correctedKana||candidate.status!=='Draft'||candidate.eligibleForPromotion!==false||
    fields.some(key=>typeof value(current,key)!=='string'||!value(current,key).trim()||
@@ -61,14 +66,14 @@ function prepare(){
    editorialDecision:'PENDING',reviewerApproved:false,eligibleForPromotion:false,
    currentExampleScope:exampleScope.classify({selectionId:assessment.selectionId,sourceRef:assessment.sourceRef,japanese:assessment.original.sourceHeadword,kana:assessment.original.sourceKana,correctedKana:current.correctedKana,review:{coreExampleJapanese:current.coreExampleJapanese,coreExampleKana:current.coreExampleKana}}),
    currentDraft:clone(current),originalAIProposal:clone(assessment.proposed.changes),
-   candidateDraft:candidate,proposalVersion:separateExample?'NEW_SCOPED_AI_EXAMPLE_PROPOSAL':check?.proposalDisposition||'NO_UNAPPLIED_AI_PROPOSAL',
-   ...(separateExample?{scopedExampleProposal:separateExample}:{}),
+   candidateDraft:candidate,proposalVersion:additionalExample?'AUGMENT_EXISTING_AI_PROPOSAL_WITH_SCOPED_EXAMPLE':separateExample?'NEW_SCOPED_AI_EXAMPLE_PROPOSAL':check?.proposalDisposition||'NO_UNAPPLIED_AI_PROPOSAL',
+   ...(scopedExample?{scopedExampleProposal:scopedExample}:{}),
    fieldComparisons:fields.map(field=>({field,current:value(current,field),originalAICandidate:value(originalCandidate,field),
     candidate:value(candidate,field),changed:!same(value(current,field),value(candidate,field)),
     revisedAfterFullEntryAssessment:!same(value(originalCandidate,field),value(candidate,field))})),
    linguisticRisks:clone(current.linguisticRisks),canonicalBlockers:clone(assessment.dimensions.collisions.evidence.blockers),
    unverifiedCitations:clone(assessment.citations.filter(c=>c.type==='UNVERIFIED')),
-   exampleEvidenceScope:separateExample?separateExample.proposed.usageScope:check?.exampleEvidenceScope||'SEE_ORIGINAL_FULL_ENTRY_DIMENSIONS',
+   exampleEvidenceScope:scopedExample?scopedExample.proposed.usageScope:check?.exampleEvidenceScope||'SEE_ORIGINAL_FULL_ENTRY_DIMENSIONS',
    fullEntryAssessment:clone(assessment),scopedProposalRecheck:check?clone(check):null,
    ...(assessment.selectionId==='V170S005D000291'?{scopedNumeralLearningBoundaryAssessment:itsuBoundary.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000347'?{scopedGuSenseBoundaryAssessment:guBoundary.prepare(assessment)}:{}),
@@ -78,7 +83,8 @@ function prepare(){
  });
  const flagged=records.filter(r=>r.linguisticRisks.length),proposed=records.filter(r=>r.scopedProposalRecheck);
  const separateExamples=records.filter(r=>r.scopedExampleProposal),allProposals=records.filter(r=>r.scopedProposalRecheck||r.scopedExampleProposal);
- if(proposed.length!==coverage.proposedChangeSelectionIds.length||separateExamples.length!==1||allProposals.length!==47||new Set(records.map(r=>r.sourceRef)).size!==500)
+ const augmented=separateExamples.filter(r=>r.scopedProposalRecheck),newEntryExamples=separateExamples.filter(r=>!r.scopedProposalRecheck);
+ if(proposed.length!==coverage.proposedChangeSelectionIds.length||separateExamples.length!==2||augmented.length!==1||newEntryExamples.length!==1||allProposals.length!==47||new Set(records.map(r=>r.sourceRef)).size!==500)
   throw new Error('Editorial packet duplicate source identity or missing proposal recheck');
  return freeze({schema,purpose:'OWNER_EDITORIAL_REVIEW_OF_EXISTING_AI_RECOMMENDATIONS',
   sourceEvidenceBaselineCommit:baseline,totalAllocated:500,practiceBatchCount:20,recordsPerBatch:25,
@@ -87,6 +93,7 @@ function prepare(){
   approvedMasterCount:master.entries.length,
   scopedProposalRecheckCount:scoped.scopedProposalRecheckCount,originalFullEntryProposalBearingEntries:proposed.length,
   scopedExampleProposalCount:separateExamples.length,scopedExampleProposalSelectionIds:separateExamples.map(r=>r.selectionId),
+  scopedExampleProposalsOnOriginalProposalEntries:augmented.length,scopedExampleProposalsOutsideOriginalProposalEntries:newEntryExamples.length,
   unappliedProposalBearingEntries:allProposals.length,unappliedProposalSelectionIds:allProposals.map(r=>r.selectionId),
   revisedAIProposalSelectionIds:clone(scoped.revisedAIProposalSelectionIds),
   pendingEditorialDecisions:500,flaggedEntryCount:flagged.length,riskAssignmentCount:flagged.reduce((n,r)=>n+r.linguisticRisks.length,0),
@@ -110,13 +117,13 @@ function prepare(){
   editorialDecisionsApplied:0,currentDraftChanges:0,sourceMutations:0,riskClosures:0,approvalImplied:false,promotionPerformed:false,
   limitations:['This packet compiles existing evidence and adds no new linguistic or full-entry assessments.',
    'Primary AI recommendations, scoped proposal rechecks and pending editorial decisions are separate.',
-   'The original 46 full-entry proposals retain four revised versions; one separate scoped example proposal brings the unapplied union to 47 entries.',
+   'The original 46 full-entry proposals retain four revised versions. Two scoped example proposals cover one existing proposal entry (五) and one additional entry (詞); the unapplied union remains 47 entries.',
    'Current/source and original/revised AI proposal snapshots are preserved; compilation is not reviewer authentication.',
    'Master-variant reuse, form mentions, bound/compound contexts and historical attestations do not become ordinary lexical approval.',
    'Original upstream sense licensing and unresolved source/display/curriculum decisions remain pending.']});
 }
 function validate(packet){if(!packet||packet.schema!==schema||!same(packet,prepare()))throw new Error('Editorial packet changed or stale; regenerate');
- return Object.freeze({entries:500,batches:20,proposalRechecks:packet.scopedProposalRecheckCount,scopedExampleProposals:packet.scopedExampleProposalCount,unappliedProposalBearingEntries:packet.unappliedProposalBearingEntries,newFullEntryAssessments:0,
+ return Object.freeze({entries:500,batches:20,proposalRechecks:packet.scopedProposalRecheckCount,scopedExampleProposals:packet.scopedExampleProposalCount,scopedExamplesOnOriginalProposalEntries:packet.scopedExampleProposalsOnOriginalProposalEntries,scopedExamplesOutsideOriginalProposalEntries:packet.scopedExampleProposalsOutsideOriginalProposalEntries,unappliedProposalBearingEntries:packet.unappliedProposalBearingEntries,newFullEntryAssessments:0,
   pendingEditorialDecisions:500,editorialDecisionsApplied:0,currentDraftChanges:0,promotionPerformed:false});}
 function cell(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\|/g,'\\|').replace(/`/g,'\\`').replace(/\r?\n/g,' / ');}
 function renderMarkdown(packet){
@@ -125,7 +132,7 @@ function renderMarkdown(packet){
   coreExampleKana:'Example kana','coreExampleTranslations.en':'Example EN','coreExampleTranslations.zh-TW':'Example zh-TW'};
  const out=['# Japanese Engine v1.70 editorial review packet','',
   '**Existing GPT-6 AI recommendations; all 500 editorial decisions PENDING. No proposal applied.**','',
-  'Scope: 500 full-entry assessments, 20 batches of 25, 46 scoped proposal rechecks, four AI-only revision versions and one separately authored scoped example proposal: 47 unapplied proposal-bearing entries. This compilation adds zero assessments.',
+  'Scope: 500 full-entry assessments, 20 batches of 25, 46 scoped proposal rechecks and four AI-only revision versions. Two scoped example proposals cover one original proposal entry (五) and one additional entry (詞): 47 unapplied proposal-bearing entries. This compilation adds zero assessments.',
   'Approved Master remains '+packet.approvedMasterCount+'; the 500 entries here remain provisional. All '+packet.flaggedEntryCount+' flagged entries / '+packet.riskAssignmentCount+' assignments remain pending.','',
   '| Primary AI recommendation | Count |','| --- | ---: |',
   ...Object.entries(packet.primaryAIRecommendationCounts).map(([key,count])=>'| '+key+' | '+count+' |'),'',
@@ -146,8 +153,10 @@ function renderMarkdown(packet){
     ...row.fieldComparisons.filter(f=>f.revisedAfterFullEntryAssessment).map(f=>'| '+labels[f.field]+' | '+cell(f.originalAICandidate)+' | '+cell(f.candidate)+' |'),'');
    out.push('AI rationale: '+cell(row.scopedProposalRecheck?.rationale||row.fullEntryAssessment.rationale),'',
     'Remaining evidence: '+row.fullEntryAssessment.remainingEvidence.map(cell).join(' '),'');
-   if(row.scopedExampleProposal)out.push('Separate GPT-6 AI example proposal (unapplied; DEFER_FOR_EVIDENCE): haiku-writing context, literary/domain variant pending review.','',
+   if(row.scopedExampleProposal?.selectionId==='V170S005D000286')out.push('Separate GPT-6 AI example proposal (unapplied; DEFER_FOR_EVIDENCE): haiku-writing context, literary/domain variant pending review.','',
     'Japanese, full kana and both translations are AI composition. Retained lexical/domain evidence does not attest the exact sentence or independently certify its translations. Current compound example, both flags and Master 言葉 review remain pending.','');
+   if(row.scopedExampleProposal?.selectionId==='V170S005D000291')out.push('Additional GPT-6 AI example proposal on existing proposal entry (unapplied; DEFER_FOR_EVIDENCE): quoted native spoken-counting sequence.','',
+    'The short sequence reuses retained dictionary evidence; the reporting clause, full kana and both translations are AI composition. The full sentence is not source-attested or independently certified. Original gloss proposal/recheck, actual apple example, source-reading flag and curriculum decisions remain unchanged. No additional proposal-bearing entry is counted.','');
    const usage=row.currentExampleScope;
    if(usage.controlled)out.push('Controlled current-example scope: **'+cell(usage.scope)+'**. Mechanical surface evidence does not verify ordinary lexical usage, dictionary evidence or bilingual accuracy.','');
    const route=row.recordedAIReviewRoute;

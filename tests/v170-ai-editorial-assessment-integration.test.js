@@ -225,6 +225,16 @@ console.log('V170_AI_PRIORITY_REMEDIATION_HANDOFF_REPORT='+JSON.stringify({prior
  totalAllocated:500,approvedMaster:1500,pendingEditorialDecisions:500,flaggedEntries:63,riskAssignments:64,
  records:currentPriorityPacket.records.map(r=>({...r,historicalBlockedProposal:currentBlockedRoutes.records.find(b=>b.selectionId===r.selectionId)?.historicalProposal||null})),
  sourceMutations:0,currentDraftChanges:0,riskClosures:0,promotionPerformed:false}));
+const itsuExampleModule=require('../web/data/v170-ai-itsu-example-proposal.js');
+const itsuScopedExample=itsuExampleModule.prepare(fullById.get('V170S005D000291'));
+assert.strictEqual(itsuExampleModule.validate(itsuScopedExample,fullById.get('V170S005D000291')).newContentProposalBearingEntries,0);
+assert.deepStrictEqual(itsuScopedExample.originalFullEntryProposal,fullById.get('V170S005D000291').proposed.changes);
+assert.strictEqual(itsuScopedExample.proposed.candidateDraft.coreExampleJapanese,'「五、む、なな、や」と声に出して数えました。');
+assert.deepStrictEqual(itsuScopedExample.proposed.candidateDraft.linguisticRisks,['SOURCE_READING_CONFLICT']);
+assert.strictEqual(itsuScopedExample.sentenceAttestedInSources,false);assert.strictEqual(itsuScopedExample.freshLookups,0);
+assert.throws(()=>manifest.manifest(workbook.prepare(),[itsuScopedExample]),/Unsupported review decision/);
+assert.throws(()=>resolution.assess([itsuScopedExample]),/disposition/);
+console.log('V170_AI_ITSU_EXAMPLE_PROPOSAL_REPORT='+JSON.stringify(itsuScopedExample));
 const itsuBoundaryModule=require('../web/data/v170-ai-itsu-learning-boundary-assessment.js');
 const itsuFull=fullById.get('V170S005D000291'),itsuBoundary=itsuBoundaryModule.prepare(itsuFull);
 assert.strictEqual(itsuBoundaryModule.validate(itsuBoundary,itsuFull).recommendations,1);
@@ -390,9 +400,15 @@ assert.strictEqual(ownerPacket.pendingEditorialDecisions,500);
 assert.strictEqual(ownerPacket.flaggedEntryCount,63);
 assert.strictEqual(ownerPacket.riskAssignmentCount,64);
 assert.strictEqual(ownerPacket.unappliedProposalBearingEntries,47);
-assert.strictEqual(ownerPacket.originalFullEntryProposalBearingEntries,46);assert.strictEqual(ownerPacket.scopedExampleProposalCount,1);
+assert.strictEqual(ownerPacket.originalFullEntryProposalBearingEntries,46);assert.strictEqual(ownerPacket.scopedExampleProposalCount,2);
 assert.strictEqual(ownerPacket.unappliedProposalSelectionIds.length,47);
-assert.deepStrictEqual(ownerPacket.scopedExampleProposalSelectionIds,['V170S005D000286']);
+assert.deepStrictEqual(ownerPacket.scopedExampleProposalSelectionIds,['V170S005D000286','V170S005D000291']);
+assert.strictEqual(ownerPacket.scopedExampleProposalsOnOriginalProposalEntries,1);assert.strictEqual(ownerPacket.scopedExampleProposalsOutsideOriginalProposalEntries,1);
+const itsuPacketRow=ownerPacket.records.find(r=>r.selectionId==='V170S005D000291');
+assert.deepStrictEqual(itsuPacketRow.scopedExampleProposal,itsuScopedExample);
+assert.deepStrictEqual(itsuPacketRow.candidateDraft,itsuScopedExample.proposed.candidateDraft);
+assert.deepStrictEqual(itsuPacketRow.scopedProposalRecheck.effectiveProposedDraft,itsuScopedExample.priorCandidateDraft);
+assert.strictEqual(itsuPacketRow.currentExampleScope.scope,'NUMERAL_LEXEME_ONLY');
 assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000286').scopedExampleProposal,kotobaScopedProposal);
 assert.strictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000286').candidateDraft.coreExampleJapanese,'俳句に使う詞を選びました。');
 assert.strictEqual(ownerPacket.revisedAIProposalSelectionIds.length,4);
@@ -448,6 +464,8 @@ const ownerPacketSummary={schema:ownerPacket.schema,totalAllocated:ownerPacket.t
  primaryAIRecommendationCounts:ownerPacket.primaryAIRecommendationCounts,
  unappliedProposalBearingEntries:ownerPacket.unappliedProposalBearingEntries,originalFullEntryProposalBearingEntries:ownerPacket.originalFullEntryProposalBearingEntries,
  scopedExampleProposalCount:ownerPacket.scopedExampleProposalCount,
+ scopedExampleProposalsOnOriginalProposalEntries:ownerPacket.scopedExampleProposalsOnOriginalProposalEntries,
+ scopedExampleProposalsOutsideOriginalProposalEntries:ownerPacket.scopedExampleProposalsOutsideOriginalProposalEntries,
  scopedProposalRecheckCount:ownerPacket.scopedProposalRecheckCount,revisedAIProposalSelectionIds:ownerPacket.revisedAIProposalSelectionIds,
  approvedMasterCount:ownerPacket.approvedMasterCount,pendingEditorialDecisions:ownerPacket.pendingEditorialDecisions,
  flaggedEntryCount:ownerPacket.flaggedEntryCount,riskAssignmentCount:ownerPacket.riskAssignmentCount,
