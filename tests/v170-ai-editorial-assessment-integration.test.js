@@ -193,6 +193,17 @@ assert.strictEqual(proposalRechecks.citationRepairSelectionIds.length,1);
 assert.deepStrictEqual(proposalRechecks.primaryFullEntryRecommendationCounts,coverage.recommendationCounts);
 assert.deepStrictEqual(proposalRechecks.records.map(r=>r.selectionId),coverage.proposedChangeSelectionIds);
 const fullById=new Map(Array.from({length:20},(_,i)=>assessment.prepareFullEntry(i+1)).flatMap(b=>b.records).map(r=>[r.selectionId,r]));
+const koVariantModule=require('../web/data/v170-ai-ko-variant-assessment.js');
+const koFull=fullById.get('V170S005D000376'),koVariant=koVariantModule.prepare(koFull);
+assert.strictEqual(koVariantModule.validate(koVariant,koFull).recommendations,1);
+assert.strictEqual(koVariant.original.draft.coreExampleJapanese,'児という漢字を練習しました。');
+assert.strictEqual(koVariant.original.draft.linguisticRisks.join(','),'SOURCE_READING_CONFLICT');
+assert.deepStrictEqual(koVariant.originalUnappliedProposal,koFull.proposed.changes);
+assert.strictEqual(koVariant.relatedMasterSnapshots[0].id,'V000792');
+assert.strictEqual(koVariant.newFullEntryAssessments,0);
+assert.throws(()=>manifest.manifest(workbook.prepare(),[koVariant]),/Unsupported review decision/);
+assert.throws(()=>resolution.assess([koVariant]),/disposition/);
+console.log('V170_AI_KO_VARIANT_REPORT='+JSON.stringify(koVariant));
 const jiyuu=fullById.get('V170S005D000396');
 const jiyuuCurriculum=jiyuu.dimensions.curriculumRegister.curriculumRegisterEvidence;
 assert.deepStrictEqual(coverage.curriculumRegisterEvidenceSelectionIds,['V170S005D000396']);
@@ -315,6 +326,8 @@ assert.strictEqual(ownerPacket.newFullEntryAssessments,0);
 assert.strictEqual(ownerPacket.newLinguisticAssessments,0);
 assert.deepStrictEqual(ownerPacket.lexicalContextEvidenceSelectionIds,['V170S005D000286']);
 assert.deepStrictEqual(ownerPacket.curriculumRegisterEvidenceSelectionIds,['V170S005D000396']);
+assert.deepStrictEqual(ownerPacket.scopedNounVariantAssessmentSelectionIds,['V170S005D000376']);
+assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000376').scopedNounVariantAssessment,koVariant);
 assert.deepStrictEqual(ownerPacket.primaryAIRecommendationCounts,coverage.recommendationCounts);
 assert.deepStrictEqual(ownerPacket.records.map(r=>r.selectionId),[...fullById.keys()]);
 const liveWorkbook=workbook.prepare();
@@ -334,6 +347,7 @@ assert.strictEqual(JSON.stringify(master.entries),before);
 assert.strictEqual(JSON.stringify(workbook.prepare()),sourceBefore);
 const ownerPacketSummary={schema:ownerPacket.schema,totalAllocated:ownerPacket.totalAllocated,
  entries:ownerPacket.records.length,batches:ownerPacket.practiceBatchCount,
+ scopedNounVariantAssessmentCount:ownerPacket.scopedNounVariantAssessmentCount,
  fullEntryAssessmentCount:ownerPacket.fullEntryAssessmentCount,distinctEntriesWithAnyAI:ownerPacket.distinctEntriesWithAnyAI,
  newFullEntryAssessments:ownerPacket.newFullEntryAssessments,newLinguisticAssessments:ownerPacket.newLinguisticAssessments,
  primaryAIRecommendationCounts:ownerPacket.primaryAIRecommendationCounts,

@@ -3,6 +3,7 @@
 const full=require('./v170-ai-full-entry-assessment.js');
 const rechecks=require('./v170-ai-proposal-recheck.js');
 const master=require('./master-vocabulary.js');
+const koVariant=require('./v170-ai-ko-variant-assessment.js');
 const schema='V170-AI-EDITORIAL-PACKET-1';
 const baseline='57e6676993e0d9129dfc35929c884c8ad4be5a91';
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -58,6 +59,7 @@ function prepare(){
    unverifiedCitations:clone(assessment.citations.filter(c=>c.type==='UNVERIFIED')),
    exampleEvidenceScope:check?.exampleEvidenceScope||'SEE_ORIGINAL_FULL_ENTRY_DIMENSIONS',
    fullEntryAssessment:clone(assessment),scopedProposalRecheck:check?clone(check):null,
+   ...(assessment.selectionId==='V170S005D000376'?{scopedNounVariantAssessment:koVariant.prepare(assessment)}:{}),
    currentDraftChangeApplied:false,sourceMutationPerformed:false,riskClosureApplied:false,promotionPerformed:false
   };
  });
@@ -79,6 +81,8 @@ function prepare(){
   historicalUsageEvidenceSelectionIds:clone(coverage.historicalUsageEvidenceSelectionIds),
   lexicalContextEvidenceSelectionIds:clone(coverage.lexicalContextEvidenceSelectionIds),
   curriculumRegisterEvidenceSelectionIds:clone(coverage.curriculumRegisterEvidenceSelectionIds),
+  scopedNounVariantAssessmentCount:records.filter(r=>r.scopedNounVariantAssessment).length,
+  scopedNounVariantAssessmentSelectionIds:records.filter(r=>r.scopedNounVariantAssessment).map(r=>r.selectionId),
   sourceSenseRestrictionSelectionIds:clone(coverage.sourceSenseRestrictionSelectionIds),
   priorityStatus:clone(scoped.priorityStatus),records,
   editorialDecisionsApplied:0,currentDraftChanges:0,sourceMutations:0,riskClosures:0,approvalImplied:false,promotionPerformed:false,
@@ -119,6 +123,11 @@ function renderMarkdown(packet){
     ...row.fieldComparisons.filter(f=>f.revisedAfterFullEntryAssessment).map(f=>'| '+labels[f.field]+' | '+cell(f.originalAICandidate)+' | '+cell(f.candidate)+' |'),'');
    out.push('AI rationale: '+cell(row.scopedProposalRecheck?.rationale||row.fullEntryAssessment.rationale),'',
     'Remaining evidence: '+row.fullEntryAssessment.remainingEvidence.map(cell).join(' '),'');
+   const variant=row.scopedNounVariantAssessment;
+   if(variant)out.push('Scoped GPT-6 AI noun/variant recommendation (unadjudicated): sense-specific linkage to Master 子; no automatic merge or separate-slot approval.','',
+    'IPAL sense 03 lists '+cell(variant.lexicalEvidence.senseRows[2].rawOrthography)+'. Other sense lists are not exhaustive bans; 漢字ペディア also attests own-child usage. Brackets mark out-of-table notation, not lexical invalidity.','',
+    'The dictionary example is printed with 子. Current じ character practice and the unapplied bilingual AI candidate remain uncertified; no source licensing or modern frequency is inferred.','',
+    ...variant.citations.map(c=>'Inspected source: '+cell(c.url)),'');
    const curriculum=row.fullEntryAssessment.dimensions.curriculumRegister.curriculumRegisterEvidence;
    if(curriculum)out.push('Scoped GPT-6 AI learning-role proposal (unadjudicated): '+cell(curriculum.aiLearningRoleProposal.learningObjective.en)+' / '+cell(curriculum.aiLearningRoleProposal.learningObjective['zh-TW']),'',
     'Evidence scope: employment glossary, local writing guidance and a pedagogy framework; no JLPT, universal legal substitution or current-example certification. Existing Master 理由 Chinese limitation remains unverified.','',
