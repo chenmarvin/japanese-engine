@@ -77,6 +77,7 @@ function prepare(){
   existingReadingAmendmentSelectionIds:clone(coverage.existingReadingAmendmentSelectionIds),
   existingSenseAmendmentSelectionIds:clone(coverage.existingSenseAmendmentSelectionIds),
   historicalUsageEvidenceSelectionIds:clone(coverage.historicalUsageEvidenceSelectionIds),
+  lexicalContextEvidenceSelectionIds:clone(coverage.lexicalContextEvidenceSelectionIds),
   sourceSenseRestrictionSelectionIds:clone(coverage.sourceSenseRestrictionSelectionIds),
   priorityStatus:clone(scoped.priorityStatus),records,
   editorialDecisionsApplied:0,currentDraftChanges:0,sourceMutations:0,riskClosures:0,approvalImplied:false,promotionPerformed:false,
@@ -117,6 +118,11 @@ function renderMarkdown(packet){
     ...row.fieldComparisons.filter(f=>f.revisedAfterFullEntryAssessment).map(f=>'| '+labels[f.field]+' | '+cell(f.originalAICandidate)+' | '+cell(f.candidate)+' |'),'');
    out.push('AI rationale: '+cell(row.scopedProposalRecheck?.rationale||row.fullEntryAssessment.rationale),'',
     'Remaining evidence: '+row.fullEntryAssessment.remainingEvidence.map(cell).join(' '),'');
+   const contexts=row.fullEntryAssessment.dimensions.headwordKana.lexicalContextEvidence;
+   if(contexts)out.push('Scoped GPT-6 AI evidence supplement: external exact-reading contexts; current draft example remains unresolved.','',
+    '| Context | Short attested excerpt | Inspected source |','| --- | --- | --- |',
+    ...contexts.contexts.map(c=>'| '+cell(c.kind)+' | '+cell(c.quoteWithReading)+' | '+cell(c.sourceUrl)+' |'),'',
+    'Historical transcription and haiku-domain usage do not establish general modern frequency, original Source005 licensing or current-example approval.','');
    if(row.unverifiedCitations.length)out.push('UNVERIFIED evidence: '+row.unverifiedCitations.map(c=>cell(c.url||c.summary)).join('; '),'');
   }
  }

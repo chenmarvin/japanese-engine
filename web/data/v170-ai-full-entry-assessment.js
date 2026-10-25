@@ -226,6 +226,35 @@ function prepare(batchNumber=1){
     throw new Error('Invalid current numeral/lexeme evidence; preserve source reading and separate dictionary scopes');
    if(plan.recommendation!=='DEFER_FOR_EVIDENCE')throw new Error('Current numeral/lexeme placement remains pending; defer');
   }
+  // External exact-reading contexts cannot repair the retained compound-only draft example.
+  const lexicalContextCase=row.sourceEntryId==='1264540'&&row.japanese==='詞'&&row.kana==='ことば';
+  const lexicalContexts=plan.lexicalContextEvidence;
+  if(lexicalContextCase||lexicalContexts){
+   const h=lexicalContexts?.contexts?.[0],d=lexicalContexts?.contexts?.[1];
+   if(!lexicalContextCase||!lexicalContexts||lexicalContexts.kind!=='EXACT_FORM_READING_CONTEXT_ATTESTATIONS'||
+    lexicalContexts.scope!=='TWO_INSPECTED_CONTEXTS_NOT_CURRENT_DRAFT_EXAMPLE'||lexicalContexts.contexts?.length!==2||
+    lexicalContexts.sourceEntryId!==row.sourceEntryId||lexicalContexts.sourceForm!==row.japanese||lexicalContexts.sourceKana!==row.kana||
+    lexicalContexts.reviewerType!=='AI'||lexicalContexts.reviewerId!=='GPT-6'||lexicalContexts.inspectedOn!=='2026-10-25'||
+    lexicalContexts.evidenceAddedAgainstCommit!=='c60eb200cf68e28ba5788a5d433f91b52d7c79e3'||
+    h?.kind!=='HISTORICAL_DIGITAL_TRANSCRIPTION'||h.sourceUrl!=='https://www.aozora.gr.jp/cards/000129/files/13201_17873.html'||
+    h.workTitle!=='『新訳源氏物語』初版の序'||h.displayedAuthor!=='森林太郎'||h.reportedDocumentDate!=='1912-01'||
+    h.quoteWithReading!=='詞（ことば）から意に達する'||h.printedEditionInspected!==false||
+    !same(h.transcriptionReportedBaseEdition,{title:'源氏物語上巻　日本文学全集1',publisher:'河出書房新社',firstEditionDate:'1965-06-03',reportedEditionDate:'1971-07-15',reportedEdition:'24版'})||
+    d?.kind!=='CONTEMPORARY_DOMAIN_ARTICLE'||d.sourceUrl!=='https://haiku.jp/tsukuru/2430/'||d.title!=='俳句入門講座-1'||
+    d.publisher!=='日本伝統俳句協会'||d.reportedPublicationDate!=='2017-10-02'||d.domain!=='HAIKU_TERMINOLOGY'||
+    d.quoteWithReading!=='四季の詞(ことは\u3099)'||h.targetReadingOriginal!=='ことば'||d.targetReadingOriginal!=='ことは\u3099'||
+    ![h,d].every(c=>c.renderedTextInspected===true&&c.readingNormalization==='NFC'&&c.targetReadingNormalized===row.kana&&c.targetReadingOriginal.normalize('NFC')===row.kana)||
+    lexicalContexts.originalSource005Licensing!=='NOT_RECONSTRUCTED'||lexicalContexts.generalModernFrequency!=='UNVERIFIED'||
+    lexicalContexts.generalCurriculumApproved!==false||lexicalContexts.currentExampleEvidenceSupplied!==false||
+    lexicalContexts.currentDraftChangeApplied!==false||lexicalContexts.sourcePreserved!==true||lexicalContexts.adjudicated!==false||
+    !snapshot.linguisticRisks.includes('SOURCE_READING_CONFLICT')||!snapshot.linguisticRisks.includes('HEADWORD_SURFACE_REQUIRES_INSPECTION')||
+    Object.keys(plan.proposedChanges).length||typeof lexicalContexts.rationale!=='string'||!lexicalContexts.rationale.trim()||
+    ![[h,'PRIMARY_TEXT_TRANSCRIPTION'],[d,'PRIMARY_DOMAIN_ARTICLE']].every(([context,type])=>
+     plan.citations.some(c=>c.type===type&&c.url===context.sourceUrl&&c.verifiedOn===lexicalContexts.inspectedOn)&&
+     !plan.citations.some(c=>c.url===context.sourceUrl&&c.type!==type)))
+    throw new Error('Invalid lexical context evidence; preserve inspected scope, original readings and current example gap');
+   if(plan.recommendation!=='DEFER_FOR_EVIDENCE')throw new Error('Lexical context attestation does not adjudicate current draft or curriculum; defer');
+  }
   // Literary occurrence is separate from modern dictionary licensing and current source applicability.
   const historicalCase=row.sourceEntryId==='1293810'&&row.japanese==='最后'&&row.kana==='さいご';
   const historical=plan.historicalUsageEvidence;
@@ -331,6 +360,7 @@ function prepare(batchNumber=1){
     throw new Error('Search-only form evidence cannot approve regular display');
   }
   const dimensions={...plan.dimensions,
+   ...(lexicalContexts?{headwordKana:{...plan.dimensions.headwordKana,lexicalContextEvidence:lexicalContexts}}:{}),
    ...(historical?{headwordKana:{...plan.dimensions.headwordKana,historicalUsageEvidence:historical}}:{}),
    ...(restriction?{meanings:{...plan.dimensions.meanings,sourceSenseRestrictionEvidence:restriction}}:{}),
    ...(numeral?{exampleKana:{...plan.dimensions.exampleKana,numeralLexemeEvidence:numeral}}:{}),
@@ -409,6 +439,7 @@ function coverage(){
   existingSenseAmendmentSelectionIds:records.filter(row=>row.proposed.existingSenseAmendment).map(row=>row.selectionId),
   sourceSenseRestrictionSelectionIds:records.filter(row=>row.dimensions.meanings.sourceSenseRestrictionEvidence).map(row=>row.selectionId),
   historicalUsageEvidenceSelectionIds:records.filter(row=>row.dimensions.headwordKana.historicalUsageEvidence).map(row=>row.selectionId),
+  lexicalContextEvidenceSelectionIds:records.filter(row=>row.dimensions.headwordKana.lexicalContextEvidence).map(row=>row.selectionId),
   searchOnlyFormSelectionIds:records.filter(row=>row.dimensions.orthographyPos.headwordDisplayEvidence?.status==='SEARCH_ONLY_KANJI_FORM').map(row=>row.selectionId),
   deferredSelectionIds:records.filter(row=>row.recommendation==='DEFER_FOR_EVIDENCE').map(row=>row.selectionId),
   rejectedSelectionIds:records.filter(row=>row.recommendation==='REJECT_CANDIDATE').map(row=>row.selectionId),

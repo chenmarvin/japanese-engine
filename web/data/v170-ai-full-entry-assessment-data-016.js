@@ -1,6 +1,6 @@
 'use strict';
 // Batch-16 GPT-6 AI recommendations only; all sources and editorial decisions remain pending.
-module.exports = [
+module.exports =[
   {
     "selectionId": "V170S005D000280",
     "selectionSourcePath": "./v170-review-packets.js",
@@ -1466,12 +1466,27 @@ module.exports = [
         "path": "web/data/master-vocabulary.js",
         "assessedAgainstCommit": "c32f658398cf61dda5054e5aeb0916eb47f3cbc9",
         "summary": "Current V000355 identity/POS/meanings bound to the report; existing locale placeholders remain unverified."
+      },
+      {
+        "type": "PRIMARY_TEXT_TRANSCRIPTION",
+        "url": "https://www.aozora.gr.jp/cards/000129/files/13201_17873.html",
+        "title": "『新訳源氏物語』初版の序",
+        "verifiedOn": "2026-10-25",
+        "summary": "Inspected rendered Aozora text with explicit 詞/ことば in a standalone word-to-meaning context. Reported author/date/base editions are transcription metadata; printed editions were not inspected."
+      },
+      {
+        "type": "PRIMARY_DOMAIN_ARTICLE",
+        "url": "https://haiku.jp/tsukuru/2430/",
+        "title": "俳句入門講座-1",
+        "verifiedOn": "2026-10-25",
+        "summary": "Inspected the association's 2017 haiku introduction with explicit 詞/ことば in a seasonal-word explanation. Original decomposed dakuten is preserved and NFC comparison is explicit; evidence is domain-specific, not a frequency/JLPT or current-draft approval."
       }
     ],
-    "rationale": "GPT-6 AI recommendation: 詞 occurs only in 歌詞/かし, not standalone ことば. The full reading かしをノートにかきました coherently reads lyrics-writing, not a 詞/ことば example. Preserve both SOURCE_READING_CONFLICT and HEADWORD_SURFACE_REQUIRES_INSPECTION; do not label the attested source identity invalid. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+    "rationale": "GPT-6 AI recommendation: In the retained current draft, 詞 occurs only in 歌詞/かし, not standalone ことば. The full reading かしをノートにかきました coherently reads lyrics-writing, not a 詞/ことば example. Preserve both SOURCE_READING_CONFLICT and HEADWORD_SURFACE_REQUIRES_INSPECTION; do not label the attested source identity invalid. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence. A 2026-10-25 scoped evidence supplement attests standalone 詞/ことば in a Mori digital transcription and a 2017 haiku-association context; these external occurrences do not repair the current draft or settle general curriculum/variant scope.",
     "remainingEvidence": [
       "Independent editorial source/POS/register/curriculum and separate-slot decision remains pending.",
-      "Preserve production flags: SOURCE_READING_CONFLICT, HEADWORD_SURFACE_REQUIRES_INSPECTION. AI evidence does not close them."
+      "Preserve production flags: SOURCE_READING_CONFLICT, HEADWORD_SURFACE_REQUIRES_INSPECTION. AI evidence does not close them.",
+      "Two external explicit-reading occurrences are now inspected; independently review a matching current bilingual example and general curriculum/variant placement. Historical transcription and haiku-domain usage do not establish general modern frequency or original Source005 licensing."
     ],
     "provisionalPeerComparisons": [
       {
@@ -1541,6 +1556,60 @@ module.exports = [
       ],
       "exampleJapanese": "歌詞をノートに書きました。",
       "exampleKana": "かしを ノートに かきました。"
+    },
+    "lexicalContextEvidence": {
+      "kind": "EXACT_FORM_READING_CONTEXT_ATTESTATIONS",
+      "scope": "TWO_INSPECTED_CONTEXTS_NOT_CURRENT_DRAFT_EXAMPLE",
+      "sourceEntryId": "1264540",
+      "sourceForm": "詞",
+      "sourceKana": "ことば",
+      "reviewerType": "AI",
+      "reviewerId": "GPT-6",
+      "inspectedOn": "2026-10-25",
+      "evidenceAddedAgainstCommit": "c60eb200cf68e28ba5788a5d433f91b52d7c79e3",
+      "contexts": [
+        {
+          "kind": "HISTORICAL_DIGITAL_TRANSCRIPTION",
+          "sourceUrl": "https://www.aozora.gr.jp/cards/000129/files/13201_17873.html",
+          "workTitle": "『新訳源氏物語』初版の序",
+          "displayedAuthor": "森林太郎",
+          "reportedDocumentDate": "1912-01",
+          "quoteWithReading": "詞（ことば）から意に達する",
+          "targetReadingOriginal": "ことば",
+          "targetReadingNormalized": "ことば",
+          "readingNormalization": "NFC",
+          "transcriptionReportedBaseEdition": {
+            "title": "源氏物語上巻　日本文学全集1",
+            "publisher": "河出書房新社",
+            "firstEditionDate": "1965-06-03",
+            "reportedEditionDate": "1971-07-15",
+            "reportedEdition": "24版"
+          },
+          "printedEditionInspected": false,
+          "renderedTextInspected": true
+        },
+        {
+          "kind": "CONTEMPORARY_DOMAIN_ARTICLE",
+          "sourceUrl": "https://haiku.jp/tsukuru/2430/",
+          "title": "俳句入門講座-1",
+          "publisher": "日本伝統俳句協会",
+          "reportedPublicationDate": "2017-10-02",
+          "quoteWithReading": "四季の詞(ことば)",
+          "targetReadingOriginal": "ことば",
+          "targetReadingNormalized": "ことば",
+          "readingNormalization": "NFC",
+          "domain": "HAIKU_TERMINOLOGY",
+          "renderedTextInspected": true
+        }
+      ],
+      "originalSource005Licensing": "NOT_RECONSTRUCTED",
+      "generalModernFrequency": "UNVERIFIED",
+      "generalCurriculumApproved": false,
+      "currentExampleEvidenceSupplied": false,
+      "currentDraftChangeApplied": false,
+      "sourcePreserved": true,
+      "adjudicated": false,
+      "rationale": "GPT-6 AI evidence supplement: two inspected contexts explicitly read standalone 詞 as ことば. The Aozora occurrence is a digital transcription with a reported 1912 text date, not inspected print; the 2017 association article is specifically about haiku terminology. They are not 歌詞 compounds, but neither repairs or approves the retained current example, establishes general modern frequency, licenses original Source005 senses or adjudicates Master 言葉/curriculum overlap."
     }
   },
   {

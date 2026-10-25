@@ -1,3 +1,5 @@
+> Later evidence supplement: [two inspected 詞/ことば contexts, 2026-10-25](v170-kotoba-context-evidence-2026-10-25.md). External form/reading attestation does not repair the current 歌詞 example or change its AI deferral, flags or curriculum/variant decisions. The original batch date and source snapshots remain intact.
+
 # Full-entry AI assessment: practice batch 16
 
 Historical batch-16 coverage; see [batch 17](v170-ai-full-entry-batch-17-2026-10-24.md) for current scope and remaining source-only handoff.

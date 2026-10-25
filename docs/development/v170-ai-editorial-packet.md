@@ -45,7 +45,7 @@ The effective candidate is for editorial consideration only. For 454 entries wit
 
 Primary full-entry recommendations, scoped rechecks and editorial decisions are separate. `AI_RECOMMEND_ACCEPT` is never converted into editorial ACCEPT. All five priority cases remain full-entry AI deferrals. Only 五 and 児 were among the earlier 46 proposal rechecks; packaging does not claim a fresh linguistic recheck of the other cases.
 
-The packet preserves source-sense restriction evidence for 具, historical-transcription evidence for 最后, all 18 existing contextual reading amendments and both existing sense amendments. It does not reconstruct original upstream sense licensing. Original failed citations and their inspection dates survive. Master-variant reuse, quoted-form examples, bound/compound contexts and ordinary lexical examples retain their distinct evidence scopes. No flag or curriculum decision is silently closed.
+The packet preserves the separately dated two-context 詞/ことば evidence supplement (historical transcription and contemporary haiku-domain article), source-sense restriction evidence for 具, historical-transcription evidence for 最后, all 18 existing contextual reading amendments and both existing sense amendments. It does not reconstruct original upstream sense licensing. Original failed citations and their inspection dates survive. Master-variant reuse, quoted-form examples, bound/compound contexts and ordinary lexical examples retain their distinct evidence scopes. No flag or curriculum decision is silently closed.
 
 ## Validation and regressions
 
@@ -62,3 +62,5 @@ Use the packet with [AI editorial governance](../v170-ai-linguistic-editorial-go
 Original 具/つま upstream selected-sense licensing, modern 最后 source/display/curriculum decisions, the 46 unapplied proposals, all provisional variant/replacement/curriculum decisions and all 63 flagged risks remain pending. The local upstream download attempt failed at the proxy, and the added-network request was aborted; no successful unattended download or new upstream evidence is claimed. Repository connectors and native CI remain usable for authorized work.
 
 No merge, tag, release, published-version change or provisional promotion is authorized by this packet.
+
+The [2026-10-25 詞 supplement](../reviews/v170-kotoba-context-evidence-2026-10-25.md) concerns one existing entry and two inspected contexts, adding zero full-entry or distinct-entry coverage. JSON preserves original Unicode, source scope and dates; Markdown exposes the excerpts and inspected URLs. The current compound-only example and both pending flags remain unchanged.
