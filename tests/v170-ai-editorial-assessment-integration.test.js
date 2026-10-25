@@ -471,6 +471,20 @@ const ownerPacketSummary={schema:ownerPacket.schema,totalAllocated:ownerPacket.t
  flaggedEntryCount:ownerPacket.flaggedEntryCount,riskAssignmentCount:ownerPacket.riskAssignmentCount,
  currentDraftChanges:0,sourceMutations:0,riskClosures:0,approvalImplied:false,promotionPerformed:false};
 console.log('V170_AI_EDITORIAL_PACKET_SUMMARY='+JSON.stringify(ownerPacketSummary));
+const candidateLineageModule=require('../web/data/v170-ai-candidate-version-lineage.js');
+const nativeCandidateLineage=candidateLineageModule.summarize(ownerPacket.records);
+assert.deepStrictEqual(nativeCandidateLineage,ownerPacket.candidateVersionLineageSummary);
+assert.strictEqual(nativeCandidateLineage.entries,500);assert.strictEqual(nativeCandidateLineage.candidateSnapshotsUnchangedFromOriginalAIProposal,494);
+assert.strictEqual(nativeCandidateLineage.candidateSnapshotsChangedAfterFullEntryProposal,6);
+assert.deepStrictEqual(nativeCandidateLineage.changedSelectionIds,['V170S005D000155','V170S005D000173','V170S005D000237','V170S005D000286','V170S005D000291','V170S005D000390']);
+assert.strictEqual(nativeCandidateLineage.laterScopedProposalRevisions,4);assert.strictEqual(nativeCandidateLineage.laterScopedExampleProposals,2);
+assert.strictEqual(nativeCandidateLineage.updatedCandidateFullEntryReassessmentsRecorded,0);
+for(const row of ownerPacket.records){
+ assert.deepStrictEqual(row.fullEntryAssessment,fullById.get(row.selectionId));
+ assert.strictEqual(row.candidateVersionLineage.originalAssessmentDate,fullById.get(row.selectionId).assessmentDate);
+ assert.strictEqual(row.candidateVersionLineage.newFullEntryAssessments,0);
+}
+console.log('V170_AI_CANDIDATE_VERSION_LINEAGE_SUMMARY='+JSON.stringify(nativeCandidateLineage));
 const priorityDocketModule=require('../web/data/v170-ai-priority-docket.js');
 const priorityDocket=priorityDocketModule.prepare();
 assert.strictEqual(priorityDocketModule.validate(priorityDocket).priorityEntries,5);

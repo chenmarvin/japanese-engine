@@ -10,6 +10,7 @@ const routing=require('./v170-priority-review-routing.js');
 const exampleScope=require('./v170-current-example-scope.js');
 const kotobaExample=require('./v170-ai-kotoba-example-proposal.js');
 const itsuExample=require('./v170-ai-itsu-example-proposal.js');
+const candidateLineage=require('./v170-ai-candidate-version-lineage.js');
 const schema='V170-AI-EDITORIAL-PACKET-1';
 const baseline='57e6676993e0d9129dfc35929c884c8ad4be5a91';
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -81,6 +82,8 @@ function prepare(){
    currentDraftChangeApplied:false,sourceMutationPerformed:false,riskClosureApplied:false,promotionPerformed:false
   };
  });
+ for(const row of records)row.candidateVersionLineage=candidateLineage.classify(row);
+ const candidateVersionLineageSummary=candidateLineage.summarize(records);
  const flagged=records.filter(r=>r.linguisticRisks.length),proposed=records.filter(r=>r.scopedProposalRecheck);
  const separateExamples=records.filter(r=>r.scopedExampleProposal),allProposals=records.filter(r=>r.scopedProposalRecheck||r.scopedExampleProposal);
  const augmented=separateExamples.filter(r=>r.scopedProposalRecheck),newEntryExamples=separateExamples.filter(r=>!r.scopedProposalRecheck);
@@ -90,6 +93,7 @@ function prepare(){
   sourceEvidenceBaselineCommit:baseline,totalAllocated:500,practiceBatchCount:20,recordsPerBatch:25,
   fullEntryAssessmentCount:500,distinctEntriesWithAnyAI:500,newFullEntryAssessments:0,newLinguisticAssessments:0,
   primaryAIRecommendationCounts:clone(coverage.recommendationCounts),
+  candidateVersionLineageSummary,
   approvedMasterCount:master.entries.length,
   scopedProposalRecheckCount:scoped.scopedProposalRecheckCount,originalFullEntryProposalBearingEntries:proposed.length,
   scopedExampleProposalCount:separateExamples.length,scopedExampleProposalSelectionIds:separateExamples.map(r=>r.selectionId),
@@ -139,6 +143,7 @@ function renderMarkdown(packet){
   'The candidate column shows unapplied proposed wording. Full eleven-dimension evidence, retained citations and original proposal versions remain in the matching JSON packet.',
   'A retained/revised proposal is not editorial ACCEPT. Source flags, dictionary limitations and variant/curriculum decisions remain pending.','',
   'Current-example scope audit: '+packet.currentExampleScopeSummary.scopeCounts.FORM_MENTION_ONLY+' form mentions, '+packet.currentExampleScopeSummary.scopeCounts.COMPOUND_ONLY+' compound-only cases, '+packet.currentExampleScopeSummary.scopeCounts.NUMERAL_LEXEME_ONLY+' numeral lexeme; '+packet.currentExampleScopeSummary.entriesWithoutControlledUsageClassification+' entries remain unclassified for usage. This mechanical audit verifies zero ordinary lexical usages.',''];
+ out.push('Candidate version lineage: '+packet.candidateVersionLineageSummary.candidateSnapshotsUnchangedFromOriginalAIProposal+' snapshots unchanged from the original full-entry AI proposal; '+packet.candidateVersionLineageSummary.candidateSnapshotsChangedAfterFullEntryProposal+' changed later under scoped evidence only. No new full-entry reassessment of those updated versions is recorded. Unchanged snapshots imply no approval.','');
  for(const batch of packet.batchSummaries){out.push('## Practice batch '+batch.practiceBatchNumber+' — entries '+batch.firstOrdinal+'–'+batch.lastOrdinal,'');
   for(const row of packet.records.slice(batch.firstOrdinal-1,batch.lastOrdinal)){
    out.push('### '+row.ordinal+'. '+cell(row.identity.sourceHeadword)+' / '+cell(row.identity.sourceKana)+' — '+row.selectionId,'',
@@ -148,6 +153,7 @@ function renderMarkdown(packet){
     'Example scope: '+row.exampleEvidenceScope+'.','',
     '| Field | Current draft | Unapplied candidate |','| --- | --- | --- |',
     ...row.fieldComparisons.map(f=>'| '+labels[f.field]+' | '+cell(f.current)+' | '+cell(f.candidate)+' |'),'');
+   if(row.candidateVersionLineage.updatedCandidateFullEntryReassessmentNotRecorded)out.push('**Updated candidate: scoped evidence only; no new full-entry reassessment recorded.** Changed fields since the original AI proposal: '+row.candidateVersionLineage.changedFieldsSinceFullEntryProposal.map(cell).join(', ')+'.','');
    if(row.proposalVersion==='REVISE_AI_PROPOSAL')out.push('Prior AI proposal version preserved; scoped revision changes:','',
     '| Field | Earlier AI candidate | Revised AI candidate |','| --- | --- | --- |',
     ...row.fieldComparisons.filter(f=>f.revisedAfterFullEntryAssessment).map(f=>'| '+labels[f.field]+' | '+cell(f.originalAICandidate)+' | '+cell(f.candidate)+' |'),'');

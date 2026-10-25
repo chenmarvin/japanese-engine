@@ -67,6 +67,7 @@ function renderMarkdown(report){
    '| --- | --- | --- | --- |',...row.fieldComparisons.map(f=>'| '+cell(f.field)+' | '+cell(f.current)+' | '+cell(f.originalAICandidate)+' | '+cell(f.candidate)+' |'),'','Recorded next action: '+cell(route.nextAction),'',
    'Pending review requirements: '+route.requires.map(cell).join(', ')+'.','',
    'Original full-entry remaining evidence: '+row.fullEntryAssessment.remainingEvidence.map(cell).join(' '),'');
+  if(row.candidateVersionLineage.updatedCandidateFullEntryReassessmentNotRecorded)out.push('**Updated candidate: scoped evidence only; no new full-entry reassessment recorded.** Changes since the original AI proposal: '+row.candidateVersionLineage.changedFieldsSinceFullEntryProposal.map(cell).join(', ')+'.','');
   if(row.scopedExampleProposal)out.push('Additional scoped example: **AI composition, unapplied, DEFER**. Exact sentence, complete kana and translations are not independently certified.',
    'Authorship: '+cell(row.scopedExampleProposal.proposed.authorship)+'. Fresh lookups: '+row.scopedExampleProposal.freshLookups+'.',
    row.scopedExampleProposal.remainingEvidence.map(cell).join(' '),'');
