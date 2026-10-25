@@ -5,6 +5,7 @@ const rechecks=require('./v170-ai-proposal-recheck.js');
 const master=require('./master-vocabulary.js');
 const koVariant=require('./v170-ai-ko-variant-assessment.js');
 const guBoundary=require('./v170-ai-gu-sense-boundary-assessment.js');
+const itsuBoundary=require('./v170-ai-itsu-learning-boundary-assessment.js');
 const routing=require('./v170-priority-review-routing.js');
 const exampleScope=require('./v170-current-example-scope.js');
 const kotobaExample=require('./v170-ai-kotoba-example-proposal.js');
@@ -69,6 +70,7 @@ function prepare(){
    unverifiedCitations:clone(assessment.citations.filter(c=>c.type==='UNVERIFIED')),
    exampleEvidenceScope:separateExample?separateExample.proposed.usageScope:check?.exampleEvidenceScope||'SEE_ORIGINAL_FULL_ENTRY_DIMENSIONS',
    fullEntryAssessment:clone(assessment),scopedProposalRecheck:check?clone(check):null,
+   ...(assessment.selectionId==='V170S005D000291'?{scopedNumeralLearningBoundaryAssessment:itsuBoundary.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000347'?{scopedGuSenseBoundaryAssessment:guBoundary.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000376'?{scopedNounVariantAssessment:koVariant.prepare(assessment)}:{}),
    currentDraftChangeApplied:false,sourceMutationPerformed:false,riskClosureApplied:false,promotionPerformed:false
@@ -98,6 +100,8 @@ function prepare(){
   currentExampleScopeSummary:exampleScope.summarize(records.map(r=>r.currentExampleScope)),
   priorityReviewRoutingSelectionIds:records.filter(r=>r.recordedAIReviewRoute).map(r=>r.selectionId),
   scopedGuSenseBoundaryAssessmentCount:records.filter(r=>r.scopedGuSenseBoundaryAssessment).length,
+  scopedNumeralLearningBoundaryAssessmentCount:records.filter(r=>r.scopedNumeralLearningBoundaryAssessment).length,
+  scopedNumeralLearningBoundaryAssessmentSelectionIds:records.filter(r=>r.scopedNumeralLearningBoundaryAssessment).map(r=>r.selectionId),
   scopedGuSenseBoundaryAssessmentSelectionIds:records.filter(r=>r.scopedGuSenseBoundaryAssessment).map(r=>r.selectionId),
   scopedNounVariantAssessmentCount:records.filter(r=>r.scopedNounVariantAssessment).length,
   scopedNounVariantAssessmentSelectionIds:records.filter(r=>r.scopedNounVariantAssessment).map(r=>r.selectionId),
@@ -149,6 +153,11 @@ function renderMarkdown(packet){
    const route=row.recordedAIReviewRoute;
    if(route)out.push('Current evidence handoff (existing GPT-6 AI recommendations; zero new assessments): '+cell(route.nextAction),'',
     'Required review: '+route.requires.map(cell).join(', ')+'. Active replacement candidate: none; all editorial decisions remain pending.','');
+   const numeral=row.scopedNumeralLearningBoundaryAssessment;
+   if(numeral)out.push('Scoped GPT-6 AI numeral/learning-role recommendation (DEFER; unadjudicated): '+cell(numeral.aiLearningRoleRecommendation.objective.en)+' / '+cell(numeral.aiLearningRoleRecommendation.objective['zh-TW']),'',
+    'Character-reading instruction and furigana within 五つ do not certify independent 五/いつ usage. Dictionary counting use is separately attested; modern frequency and original Source005 licensing remain unverified. Existing gloss proposal and current example remain unapplied/unchanged.','',
+    ...Object.values(numeral.inspectedEvidence).map(e=>'Inspected source: '+cell(e.url)),
+    ...numeral.failedReferences.map(e=>'UNVERIFIED related reference: '+cell(e.url)+' ('+cell(e.status)+'; full document not inspected).'),'');
    const gu=row.scopedGuSenseBoundaryAssessment;
    if(gu)out.push('Scoped GPT-6 AI form/sense evidence assessment (DEFER): culinary つま definitions and character-reading evidence do not reconstruct original 具/つま licensing. No wife or garnish correction proposed.','',
     ...Object.values(gu.inspectedEvidence).map(e=>'Inspected source: '+cell(e.url)),

@@ -225,6 +225,21 @@ console.log('V170_AI_PRIORITY_REMEDIATION_HANDOFF_REPORT='+JSON.stringify({prior
  totalAllocated:500,approvedMaster:1500,pendingEditorialDecisions:500,flaggedEntries:63,riskAssignments:64,
  records:currentPriorityPacket.records.map(r=>({...r,historicalBlockedProposal:currentBlockedRoutes.records.find(b=>b.selectionId===r.selectionId)?.historicalProposal||null})),
  sourceMutations:0,currentDraftChanges:0,riskClosures:0,promotionPerformed:false}));
+const itsuBoundaryModule=require('../web/data/v170-ai-itsu-learning-boundary-assessment.js');
+const itsuFull=fullById.get('V170S005D000291'),itsuBoundary=itsuBoundaryModule.prepare(itsuFull);
+assert.strictEqual(itsuBoundaryModule.validate(itsuBoundary,itsuFull).recommendations,1);
+assert.deepStrictEqual(itsuBoundary.sourceSnapshot,workbook.prepare().batches.flatMap(b=>b.records).find(r=>r.selectionId===itsuBoundary.selectionId));
+assert.deepStrictEqual(itsuBoundary.originalFullEntryProposal,itsuFull.proposed.changes);
+assert.strictEqual(itsuBoundary.original.draft.coreExampleKana,'いつつの りんごを かいました。');
+assert.deepStrictEqual(itsuBoundary.original.draft.linguisticRisks,['SOURCE_READING_CONFLICT']);
+assert.strictEqual(itsuBoundary.inspectedResourceCount,4);assert.strictEqual(itsuBoundary.failedReferences.length,1);
+assert.deepStrictEqual(itsuBoundary.additionalMasterComparisons.map(r=>r.masterSnapshot),['V000556','V000521'].map(id=>master.entries.find(r=>r.id===id)).map(r=>({id:r.id,japanese:r.japanese,kana:r.kana,pos:r.pos,meanings:r.meanings})));
+assert.deepStrictEqual(itsuBoundary.relatedProvisionalComparisons[0].sourceSnapshot,fullById.get('V170S005D000292').sourceSnapshot);
+assert.strictEqual(itsuBoundary.newContentProposals,0);assert.strictEqual(itsuBoundary.evidenceBoundary.furiganaSubstringCertifiesIndependentLexeme,false);
+assert.deepStrictEqual(itsuBoundary.retainedCitations,itsuFull.citations);
+assert.throws(()=>manifest.manifest(workbook.prepare(),[itsuBoundary]),/Unsupported review decision/);
+assert.throws(()=>resolution.assess([itsuBoundary]),/disposition/);
+console.log('V170_AI_ITSU_LEARNING_BOUNDARY_REPORT='+JSON.stringify(itsuBoundary));
 const guBoundaryModule=require('../web/data/v170-ai-gu-sense-boundary-assessment.js');
 const guFull=fullById.get('V170S005D000347'),guBoundary=guBoundaryModule.prepare(guFull);
 assert.strictEqual(guBoundaryModule.validate(guBoundary,guFull).recommendations,1);
@@ -388,6 +403,9 @@ assert.deepStrictEqual(ownerPacket.curriculumRegisterEvidenceSelectionIds,['V170
 assert.deepStrictEqual(ownerPacket.priorityReviewRoutingSelectionIds,priorityRoutes.records.map(r=>r.selectionId));
 for(const route of priorityRoutes.records)assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId===route.selectionId).recordedAIReviewRoute,route);
 assert.strictEqual(ownerPacket.scopedGuSenseBoundaryAssessmentCount,1);
+assert.strictEqual(ownerPacket.scopedNumeralLearningBoundaryAssessmentCount,1);
+assert.deepStrictEqual(ownerPacket.scopedNumeralLearningBoundaryAssessmentSelectionIds,['V170S005D000291']);
+assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000291').scopedNumeralLearningBoundaryAssessment,itsuBoundary);
 assert.deepStrictEqual(ownerPacket.scopedGuSenseBoundaryAssessmentSelectionIds,['V170S005D000347']);
 assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000347').scopedGuSenseBoundaryAssessment,guBoundary);
 assert.deepStrictEqual(ownerPacket.scopedNounVariantAssessmentSelectionIds,['V170S005D000376']);
@@ -423,6 +441,7 @@ console.log('V170_CURRENT_EXAMPLE_SCOPE_AUDIT_REPORT='+JSON.stringify({...native
 const ownerPacketSummary={schema:ownerPacket.schema,totalAllocated:ownerPacket.totalAllocated,
  entries:ownerPacket.records.length,batches:ownerPacket.practiceBatchCount,
  scopedGuSenseBoundaryAssessmentCount:ownerPacket.scopedGuSenseBoundaryAssessmentCount,
+ scopedNumeralLearningBoundaryAssessmentCount:ownerPacket.scopedNumeralLearningBoundaryAssessmentCount,
  scopedNounVariantAssessmentCount:ownerPacket.scopedNounVariantAssessmentCount,
  fullEntryAssessmentCount:ownerPacket.fullEntryAssessmentCount,distinctEntriesWithAnyAI:ownerPacket.distinctEntriesWithAnyAI,
  newFullEntryAssessments:ownerPacket.newFullEntryAssessments,newLinguisticAssessments:ownerPacket.newLinguisticAssessments,
