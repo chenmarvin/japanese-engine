@@ -192,6 +192,9 @@ for (const batch of ui.reviewBatches(25)) {
       assert(Object.isFrozen(localized.optionSelectionIds));
       assert.deepStrictEqual(Array.from(localized.optionSelectionIds), Array.from(question.optionSelectionIds));
       assert.strictEqual(new Set(localized.options).size, 4);
+      assert.strictEqual(new Set(Array.from(localized.optionSelectionIds, id =>
+        data.records.find(r => r.selectionId === id).canonicalHeadword.normalize('NFKC'))).size, 4,
+        'Each option must represent a distinct written form, including width-equivalent forms');
       assert.strictEqual(localized.options.indexOf(localized.correct), correctPosition);
       assert.strictEqual(JSON.stringify(localized), JSON.stringify(reloaded.JapaneseV170StudyUI.buildQuestion(index, locale)));
       localized.optionSelectionIds.forEach((id, position) => {
@@ -405,10 +408,35 @@ for (let index = data.records.length - 1; index >= 0; index--) {
   assert.strictEqual(JSON.stringify(ui.buildQuestion(index)), originalQuestions[index], 'Call history changed option order');
 }
 assert.strictEqual(JSON.stringify(data), dataBefore);
+// Synthetic width variants exercise the compatibility-key boundary independently
+// of current corpus spelling. Normalize selection keys, never source/display text.
+function withForms(forms) {
+  const records = forms.map((form, i) => Object.freeze({...data.records[0], selectionId:'FORM'+i,
+    canonicalHeadword:form, meanings:Object.freeze({en:'meaning '+i,'zh-TW':'詞義'+i})}));
+  const fixture = {records:Object.freeze(records),sourceReadings:Object.freeze(Object.fromEntries(records.map(r=>[r.selectionId,'あ'])))};
+  const context = {Math:deterministicMath,JapaneseV170BrowserDrafts:fixture,JapaneseHelpEngine:sandbox.JapaneseHelpEngine};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../web/v170-study-ui.js'),'utf8'),context);
+  return {ui:context.JapaneseV170StudyUI,fixture};
+}
+const widthCase=withForms(['A','Ａ','B','C','D','E']);
+const widthBefore=JSON.stringify(widthCase.fixture);
+for(const locale of ['en','zh-TW','bi']) {
+  const question=widthCase.ui.buildQuestion(0,locale);
+  assert.strictEqual(question.prompt,'A');
+  assert(!question.optionSelectionIds.includes('FORM1'),'Fullwidth alias must not be offered as another option');
+  assert.strictEqual(new Set(Array.from(question.optionSelectionIds,id=>widthCase.fixture.records.find(r=>r.selectionId===id).canonicalHeadword.normalize('NFKC'))).size,4);
+  assert.strictEqual(widthCase.ui.buildQuestion(1,locale).prompt,'Ａ','Source/display width must be retained');
+}
+assert.strictEqual(JSON.stringify(widthCase.fixture),widthBefore);
+assert.throws(()=>withForms(['A','Ａ','B','C']).ui.buildQuestion(0),/Insufficient unique draft answer options/);
 console.log('V170_PRACTICE_OPTION_ORDER_SUMMARY=' + JSON.stringify({entries:500,batches:20,optionsPerQuestion:4,
   correctOptionPositions:correctPositions,firstButtonOnlyCorrect:firstOnlyCorrect,allOptionGradesChecked:2000,
   independentReloadStable:true,rerenderStable:true,globalRandomUsed:false,newLinguisticAssessments:0,
   editorialDecisionsApplied:0,persistentProgressRecorded:false,promotionPerformed:false}));
+console.log('V170_PRACTICE_DISTINCT_FORM_SUMMARY=' + JSON.stringify({entries:500,batches:20,locales:['en','zh-TW','bi'],
+  localizedQuestionSetsChecked:1500,distinctWrittenFormsPerQuestion:4,selectionKeyNormalization:'NFKC',
+  sourceDisplayPreserved:true,widthAliasExclusionChecked:true,insufficientDistinctFormsRejected:true,
+  semanticAmbiguityCertifiedAbsent:false,newLinguisticAssessments:0,editorialDecisionsApplied:0,promotionPerformed:false}));
 console.log('V170_PRACTICE_LOCALIZATION_SUMMARY=' + JSON.stringify({entries:500,batchesPerLocale:20,
   locales:['en','zh-TW','bi'],allLocalizedOptionGradesChecked:6000,mountedFirstPassAnswers:1500,
   mountedRetryAnswers:60,uniqueLabelsInEveryLocale:true,stableOptionIdentitiesAcrossLocales:true,

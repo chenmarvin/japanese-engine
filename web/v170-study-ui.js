@@ -54,14 +54,16 @@ function orderOptions(options,selectionId){
 }
 // Keep the same option identities in every language. Uniqueness in both source
 // meaning fields prevents a translated distractor from becoming another answer.
+// Compare written forms only for selection; retain every original displayed glyph.
 function buildQuestion(index,locale='en'){
  const r=drafts.records[index];if(!r)return null;
  if(!['en','zh-TW','bi'].includes(locale))throw new RangeError('Unsupported practice locale');
- const distractors=[],seenEn=new Set([r.meanings.en]),seenZh=new Set([r.meanings['zh-TW']]);
+ const formKey=record=>record.canonicalHeadword.normalize('NFKC');
+ const distractors=[],seenEn=new Set([r.meanings.en]),seenZh=new Set([r.meanings['zh-TW']]),seenForms=new Set([formKey(r)]);
  for(let offset=1;offset<drafts.records.length&&distractors.length<3;offset++){
   const candidate=drafts.records[(index+offset)%drafts.records.length];
-  if(seenEn.has(candidate.meanings.en)||seenZh.has(candidate.meanings['zh-TW']))continue;
-  seenEn.add(candidate.meanings.en);seenZh.add(candidate.meanings['zh-TW']);distractors.push(candidate);
+  if(seenEn.has(candidate.meanings.en)||seenZh.has(candidate.meanings['zh-TW'])||seenForms.has(formKey(candidate)))continue;
+  seenEn.add(candidate.meanings.en);seenZh.add(candidate.meanings['zh-TW']);seenForms.add(formKey(candidate));distractors.push(candidate);
  }
  if(distractors.length!==3)throw new Error('Insufficient unique draft answer options');
  const options=orderOptions([r,...distractors],r.selectionId);
