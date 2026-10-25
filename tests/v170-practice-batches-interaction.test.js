@@ -87,13 +87,13 @@ function assertDisplayedOptions(view, question) {
     Array.from(question.options, escaped), 'Displayed options must match the selected language in stable order');
 }
 
-function mount() {
+function mount(initialLocale = 'en') {
   const elements = new Map(['v170Preview', 'v170PreviewSearch', 'v170PreviewCount',
     'v170PreviewList', 'v170PreviewMore', 'v170PreviewQuiz', 'locale']
     .map(id => ['#' + id, new Element()]));
   const doc = {querySelector: selector => elements.get(selector) || null};
   const locale = doc.querySelector('#locale');
-  locale.value = 'en';
+  locale.value = initialLocale;
   assert.strictEqual(ui.mount(doc), true);
   const quiz = doc.querySelector('#v170PreviewQuiz');
   return {
@@ -109,13 +109,20 @@ function mount() {
       picker.dispatch('change');
     },
     answer: (index, correct) => {
-      const q = ui.buildQuestion(index, locale.value);
+      const q = ui.buildQuestion(index, locale.value || 'zh-TW');
       const option = q.options.findIndex(value => (value === q.correct) === correct);
       assert(option >= 0);
       quiz.querySelectorAll('[data-draft-answer]')[option].dispatch('click');
     }
   };
 }
+
+// Legacy page fixtures initialize selects with an empty string; use the page's
+// first/default language (Traditional Chinese), including answer grading.
+const emptyLocaleView = mount('');
+assertDisplayedOptions(emptyLocaleView, ui.buildQuestion(0, 'zh-TW'));
+emptyLocaleView.answer(0, true);
+assert(emptyLocaleView.quiz.querySelector('#v170QuizScore').textContent.startsWith('1 / 1'));
 
 assert.strictEqual(data.records.length, 500);
 assert.strictEqual(data.reviewStatus, 'DRAFT_NOT_APPROVED');
