@@ -6,12 +6,21 @@ const vm = require('vm');
 
 // Run the real browser exports. Storage writes and approved progress APIs are
 // deliberately absent: provisional practice must work without touching either.
-const sandbox = {};
+const deterministicMath = Object.create(Math);
+deterministicMath.random = () => { throw new Error('Practice option ordering must not use global random state'); };
+const sandbox = {Math: deterministicMath};
 for (const file of ['v170-browser-drafts.js', 'help-topics.js', 'help-engine.js', 'v170-study-ui.js']) {
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../web', file), 'utf8'), sandbox);
 }
 const data = sandbox.JapaneseV170BrowserDrafts;
 const ui = sandbox.JapaneseV170StudyUI;
+const dataBefore = JSON.stringify(data);
+const originalQuestions = data.records.map((_, index) => JSON.stringify(ui.buildQuestion(index)));
+const correctPositions = [0, 0, 0, 0];
+const reloaded = {Math: deterministicMath};
+for (const file of ['v170-browser-drafts.js', 'help-topics.js', 'help-engine.js', 'v170-study-ui.js']) {
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../web', file), 'utf8'), reloaded);
+}
 
 // Minimal DOM fixture for the selectors/events used by mount; no source-string
 // assertions. Each innerHTML assignment replaces child elements and listeners.
@@ -112,6 +121,19 @@ for (const batch of ui.reviewBatches(25)) {
   const picker = view.quiz.querySelector('#v170QuizBatch');
   assert.strictEqual(picker.options.length, 20);
   assert.strictEqual(picker.options[batch.number - 1].label, `${batch.start + 1}–${batch.end}`);
+  const optionMarkup = () => JSON.stringify(view.quiz.querySelectorAll('[data-draft-answer]').map(button => button.innerHTML));
+  const initialOptions = optionMarkup();
+  for (const locale of ['zh-TW', 'bi', 'en']) {
+    view.locale.value = locale;
+    view.locale.dispatch('change');
+    assert.strictEqual(optionMarkup(), initialOptions, 'Language rerender reordered options');
+  }
+  const searchControl = view.doc.querySelector('#v170PreviewSearch');
+  searchControl.value = 'no-matching-vocabulary';
+  searchControl.dispatch('input');
+  assert.strictEqual(optionMarkup(), initialOptions, 'Search rerender reordered options');
+  searchControl.value = '';
+  searchControl.dispatch('input');
   for (let index = batch.start; index < batch.end; index++) {
     const record = data.records[index];
     assert(!visited.has(record.selectionId));
@@ -136,6 +158,16 @@ for (const batch of ui.reviewBatches(25)) {
     assert.strictEqual(question.options.length, 4);
     assert.strictEqual(new Set(question.options).size, 4);
     assert(question.options.includes(question.correct));
+    assert(Object.isFrozen(question) && Object.isFrozen(question.options));
+    const correctPosition = question.options.indexOf(question.correct);
+    correctPositions[correctPosition]++;
+    assert.strictEqual(JSON.stringify(question), originalQuestions[index]);
+    assert.strictEqual(JSON.stringify(question), JSON.stringify(reloaded.JapaneseV170StudyUI.buildQuestion(index)));
+    for (const option of question.options) {
+      assert.strictEqual(ui.checkAnswer(index, option).correct, option === question.correct);
+      assert.strictEqual(ui.checkAnswer(index, option).recorded, false);
+      assert.strictEqual(ui.checkAnswer(index, option).approved, false);
+    }
     for (const locale of ['en', 'zh-TW', 'bi']) {
       const explanation = ui.explainAnswer(index, locale);
       assert.strictEqual(explanation.selectionId, record.selectionId);
@@ -173,6 +205,10 @@ for (const batch of ui.reviewBatches(25)) {
   assert(view.quiz.innerHTML.includes('Review complete'));
 }
 assert.strictEqual(visited.size, 500);
+assert.strictEqual(correctPositions.reduce((n, count) => n + count, 0), 500);
+assert(correctPositions.every(count => count > 0), 'Every correct-answer position must occur');
+assert(correctPositions.some(count => count < 500), 'Correct answer cannot always occupy the first position');
+assert.strictEqual(JSON.stringify(data), dataBefore, 'Question ordering must not mutate provisional data');
 assert.strictEqual(data.records.filter(r => ui.readingFor(r).amended).length, 18);
 for (const query of ['えんかつ', 'エンカツ', 'ｴﾝｶﾂ', '  ENKATSU  ']) {
   assert(ui.filter(query).some(r => r.selectionId === 'N4S005B003-208'));
@@ -281,4 +317,30 @@ for (const index of [null, undefined, 499, -1, NaN, '499']) {
 assert(Object.isFrozen(session.summary().reviewCounts[0]));
 assert.strictEqual(ui.analyzeReviewSession(session).scope, 'unrecorded-draft-preview');
 assert.strictEqual(ui.analyzeReviewSession(session).inferredWeaknesses.length, 0);
+// Always choosing the first displayed button must be graded by meaning, not slot.
+const firstOnly = mount();
+let firstOnlyCorrect = 0;
+for (const batch of ui.reviewBatches(25)) {
+  firstOnly.select(batch.start);
+  let expectedCorrect = 0;
+  for (let index = batch.start; index < batch.end; index++) {
+    const question = ui.buildQuestion(index);
+    if (question.options[0] === question.correct) expectedCorrect++;
+    firstOnly.quiz.querySelectorAll('[data-draft-answer]')[0].dispatch('click');
+    assert.strictEqual(firstOnly.quiz.querySelector('#v170QuizScore').textContent.split(' correct')[0], expectedCorrect + ' / ' + (index - batch.start + 1));
+    firstOnly.click('#v170QuizNext');
+  }
+  firstOnlyCorrect += expectedCorrect;
+  assert(firstOnly.quiz.querySelector('#v170QuizAnalytics').textContent.includes(expectedCorrect + '/25'));
+}
+assert.strictEqual(firstOnlyCorrect, correctPositions[0]);
+assert(firstOnlyCorrect > 0 && firstOnlyCorrect < 500);
+for (let index = data.records.length - 1; index >= 0; index--) {
+  assert.strictEqual(JSON.stringify(ui.buildQuestion(index)), originalQuestions[index], 'Call history changed option order');
+}
+assert.strictEqual(JSON.stringify(data), dataBefore);
+console.log('V170_PRACTICE_OPTION_ORDER_SUMMARY=' + JSON.stringify({entries:500,batches:20,optionsPerQuestion:4,
+  correctOptionPositions:correctPositions,firstButtonOnlyCorrect:firstOnlyCorrect,allOptionGradesChecked:2000,
+  independentReloadStable:true,rerenderStable:true,globalRandomUsed:false,newLinguisticAssessments:0,
+  editorialDecisionsApplied:0,persistentProgressRecorded:false,promotionPerformed:false}));
 console.log('PASS: all 500 provisional entries across 20 selectable batches; feedback, retry, restart, wrap, duplicate and completion guards; no persistent progress');
