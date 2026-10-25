@@ -124,8 +124,10 @@ function prepare(batchNumber=1){
   // Bind the existing pure lexical-gap detector to the retained current example, not an unapplied proposal.
   const currentExample={...row,correctedKana:snapshot.correctedKana};
   const compoundOnly=exampleSurface.compoundOnly(currentExample);
+  // Preserve the historical two-field snapshot; newer mechanical scope metadata is exported separately.
+  const currentSurfaceEvidence=compoundOnly?exampleSurface.evidence(currentExample):null;
   const compoundEvidence=compoundOnly?{
-   surfaceEvidence:exampleSurface.evidence(currentExample),
+   surfaceEvidence:{valid:currentSurfaceEvidence.valid,kind:currentSurfaceEvidence.kind},
    controlledCases:exampleSurface.compoundCases.filter(c=>c.headword===row.japanese&&c.kana===(snapshot.correctedKana||row.kana)),
    exampleJapanese:snapshot.coreExampleJapanese,exampleKana:snapshot.coreExampleKana}:null;
   if(compoundOnly||plan.expectedCompoundExampleEvidence){

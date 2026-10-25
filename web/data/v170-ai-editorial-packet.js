@@ -5,6 +5,7 @@ const rechecks=require('./v170-ai-proposal-recheck.js');
 const master=require('./master-vocabulary.js');
 const koVariant=require('./v170-ai-ko-variant-assessment.js');
 const routing=require('./v170-priority-review-routing.js');
+const exampleScope=require('./v170-current-example-scope.js');
 const schema='V170-AI-EDITORIAL-PACKET-1';
 const baseline='57e6676993e0d9129dfc35929c884c8ad4be5a91';
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -53,6 +54,7 @@ function prepare(){
    primaryAIRecommendation:assessment.recommendation,primaryAIConfidence:assessment.confidence,
    ...(priorityRoute?{recordedAIReviewRoute:priorityRoute}:{}),
    editorialDecision:'PENDING',reviewerApproved:false,eligibleForPromotion:false,
+   currentExampleScope:exampleScope.classify({selectionId:assessment.selectionId,sourceRef:assessment.sourceRef,japanese:assessment.original.sourceHeadword,kana:assessment.original.sourceKana,correctedKana:current.correctedKana,review:{coreExampleJapanese:current.coreExampleJapanese,coreExampleKana:current.coreExampleKana}}),
    currentDraft:clone(current),originalAIProposal:clone(assessment.proposed.changes),
    candidateDraft:candidate,proposalVersion:check?.proposalDisposition||'NO_UNAPPLIED_AI_PROPOSAL',
    fieldComparisons:fields.map(field=>({field,current:value(current,field),originalAICandidate:value(originalCandidate,field),
@@ -84,6 +86,7 @@ function prepare(){
   historicalUsageEvidenceSelectionIds:clone(coverage.historicalUsageEvidenceSelectionIds),
   lexicalContextEvidenceSelectionIds:clone(coverage.lexicalContextEvidenceSelectionIds),
   curriculumRegisterEvidenceSelectionIds:clone(coverage.curriculumRegisterEvidenceSelectionIds),
+  currentExampleScopeSummary:exampleScope.summarize(records.map(r=>r.currentExampleScope)),
   priorityReviewRoutingSelectionIds:records.filter(r=>r.recordedAIReviewRoute).map(r=>r.selectionId),
   scopedNounVariantAssessmentCount:records.filter(r=>r.scopedNounVariantAssessment).length,
   scopedNounVariantAssessmentSelectionIds:records.filter(r=>r.scopedNounVariantAssessment).map(r=>r.selectionId),
@@ -112,7 +115,8 @@ function renderMarkdown(packet){
   '| Primary AI recommendation | Count |','| --- | ---: |',
   ...Object.entries(packet.primaryAIRecommendationCounts).map(([key,count])=>'| '+key+' | '+count+' |'),'',
   'The candidate column shows unapplied proposed wording. Full eleven-dimension evidence, retained citations and original proposal versions remain in the matching JSON packet.',
-  'A retained/revised proposal is not editorial ACCEPT. Source flags, dictionary limitations and variant/curriculum decisions remain pending.',''];
+  'A retained/revised proposal is not editorial ACCEPT. Source flags, dictionary limitations and variant/curriculum decisions remain pending.','',
+  'Current-example scope audit: '+packet.currentExampleScopeSummary.scopeCounts.FORM_MENTION_ONLY+' form mentions, '+packet.currentExampleScopeSummary.scopeCounts.COMPOUND_ONLY+' compound-only cases, '+packet.currentExampleScopeSummary.scopeCounts.NUMERAL_LEXEME_ONLY+' numeral lexeme; '+packet.currentExampleScopeSummary.entriesWithoutControlledUsageClassification+' entries remain unclassified for usage. This mechanical audit verifies zero ordinary lexical usages.',''];
  for(const batch of packet.batchSummaries){out.push('## Practice batch '+batch.practiceBatchNumber+' — entries '+batch.firstOrdinal+'–'+batch.lastOrdinal,'');
   for(const row of packet.records.slice(batch.firstOrdinal-1,batch.lastOrdinal)){
    out.push('### '+row.ordinal+'. '+cell(row.identity.sourceHeadword)+' / '+cell(row.identity.sourceKana)+' — '+row.selectionId,'',
@@ -127,6 +131,8 @@ function renderMarkdown(packet){
     ...row.fieldComparisons.filter(f=>f.revisedAfterFullEntryAssessment).map(f=>'| '+labels[f.field]+' | '+cell(f.originalAICandidate)+' | '+cell(f.candidate)+' |'),'');
    out.push('AI rationale: '+cell(row.scopedProposalRecheck?.rationale||row.fullEntryAssessment.rationale),'',
     'Remaining evidence: '+row.fullEntryAssessment.remainingEvidence.map(cell).join(' '),'');
+   const usage=row.currentExampleScope;
+   if(usage.controlled)out.push('Controlled current-example scope: **'+cell(usage.scope)+'**. Mechanical surface evidence does not verify ordinary lexical usage, dictionary evidence or bilingual accuracy.','');
    const route=row.recordedAIReviewRoute;
    if(route)out.push('Current evidence handoff (existing GPT-6 AI recommendations; zero new assessments): '+cell(route.nextAction),'',
     'Required review: '+route.requires.map(cell).join(', ')+'. Active replacement candidate: none; all editorial decisions remain pending.','');

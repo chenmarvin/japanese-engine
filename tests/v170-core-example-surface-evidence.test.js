@@ -4,6 +4,7 @@ const {hasHeadwordEvidence,evidence,verbPos,orthographicSurfaces}=require('../we
 const workbook=require('../web/data/v170-expansion-review-workbook.js');
 const rows=workbook.prepare().batches.flatMap(b=>b.records).filter(r=>r.status==='PROVISIONAL_CONTENT_PENDING_REVIEW');
 assert.strictEqual(rows.length,500);
+for(const row of rows){assert.notStrictEqual(evidence(row).kind,'DICTIONARY');assert.strictEqual(evidence(row).dictionaryVerified,false);assert.strictEqual(evidence(row).lexicalUsageVerified,false);}
 const ids=new Set(rows.map(r=>r.selectionId));
 for(const [id,forms] of Object.entries(orthographicSurfaces)){
  assert(ids.has(id),'controlled exception must refer to actual draft '+id);

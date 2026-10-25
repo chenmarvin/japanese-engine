@@ -50,20 +50,21 @@ function compoundOnly(row){
   return false;
  }));
 }
+function result(valid,kind){return Object.freeze({valid,kind,assessmentScope:'MECHANICAL_SURFACE_EVIDENCE_ONLY',dictionaryVerified:false,lexicalUsageVerified:false});}
 function evidence(row){
  const example=row?.review?.coreExampleJapanese;
  const word=row?.japanese;
- if(typeof example!=='string'||typeof word!=='string'||!example||!word)return Object.freeze({valid:false,kind:'INVALID_INPUT'});
- if(compoundOnly(row))return Object.freeze({valid:false,kind:'COMPOUND_ONLY_REQUIRES_REVIEW'});
- if(example.includes(word))return Object.freeze({valid:true,kind:'DICTIONARY'});
+ if(typeof example!=='string'||typeof word!=='string'||!example||!word)return result(false,'INVALID_INPUT');
+ if(compoundOnly(row))return result(false,'COMPOUND_ONLY_REQUIRES_REVIEW');
+ if(example.includes(word))return result(true,'LITERAL_SURFACE');
  const pos=verbPos[row.selectionId];
  if(pos){
   const forms=conjugation.surfaces({id:row.selectionId,japanese:word,kana:row.kana,pos});
   const candidates=Object.values(forms).filter(x=>typeof x==='string'&&x.length>1&&x!==word);
-  if(candidates.some(form=>example.includes(form)))return Object.freeze({valid:true,kind:'GENERATED_CONJUGATION'});
+  if(candidates.some(form=>example.includes(form)))return result(true,'GENERATED_CONJUGATION');
  }
- if((orthographicSurfaces[row.selectionId]||[]).some(s=>example.includes(s)))return Object.freeze({valid:true,kind:'ORTHOGRAPHIC_REVIEW'});
- return Object.freeze({valid:false,kind:'NO_EVIDENCE'});
+ if((orthographicSurfaces[row.selectionId]||[]).some(s=>example.includes(s)))return result(true,'ORTHOGRAPHIC_REVIEW');
+ return result(false,'NO_EVIDENCE');
 }
 function hasHeadwordEvidence(row){return evidence(row).valid;}
 module.exports=Object.freeze({hasHeadwordEvidence,evidence,verbPos,orthographicSurfaces,compoundOnly,compoundCases});

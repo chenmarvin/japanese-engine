@@ -379,6 +379,17 @@ assert.strictEqual(readiness.audit().reviewDecisionCounts.PENDING,500);
 assert.strictEqual(readiness.audit().riskResolved,0);
 assert.strictEqual(JSON.stringify(master.entries),before);
 assert.strictEqual(JSON.stringify(workbook.prepare()),sourceBefore);
+const exampleScopeAudit=require('../web/data/v170-current-example-scope.js');
+const nativeScopeRows=workbook.prepare().batches.flatMap(b=>b.records).map(row=>({...row,correctedKana:row.review.correctedKana}));
+const nativeExampleScopes=nativeScopeRows.map(exampleScopeAudit.classify),nativeScopeSummary=exampleScopeAudit.summarize(nativeExampleScopes);
+assert.deepStrictEqual(nativeScopeSummary.scopeCounts,{FORM_MENTION_ONLY:7,COMPOUND_ONLY:3,NUMERAL_LEXEME_ONLY:1,UNCLASSIFIED_SURFACE_EVIDENCE:489,NO_MECHANICAL_EVIDENCE:0});
+assert.strictEqual(nativeScopeSummary.mechanicalEvidenceValid,497);assert.strictEqual(nativeScopeSummary.mechanicalEvidenceGaps,3);assert.strictEqual(nativeScopeSummary.lexicallyVerifiedByThisAudit,0);
+assert.deepStrictEqual(ownerPacket.currentExampleScopeSummary,nativeScopeSummary);
+for(const row of nativeExampleScopes){assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId===row.selectionId).currentExampleScope,row);assert.strictEqual(row.lexicalUsageVerified,false);}
+console.log('V170_CURRENT_EXAMPLE_SCOPE_AUDIT_REPORT='+JSON.stringify({...nativeScopeSummary,
+ controlledRecords:nativeExampleScopes.filter(r=>r.controlled).map(r=>({...r,recordedAIJapaneseExampleRationale:fullById.get(r.selectionId).dimensions.japaneseExample.rationale})),
+ unclassifiedSelectionIds:nativeExampleScopes.filter(r=>!r.controlled).map(r=>r.selectionId),approvedMaster:1500,pendingEditorialDecisions:500,
+ currentDraftChanges:0,sourceMutations:0,riskClosures:0,promotionPerformed:false}));
 const ownerPacketSummary={schema:ownerPacket.schema,totalAllocated:ownerPacket.totalAllocated,
  entries:ownerPacket.records.length,batches:ownerPacket.practiceBatchCount,
  scopedNounVariantAssessmentCount:ownerPacket.scopedNounVariantAssessmentCount,
