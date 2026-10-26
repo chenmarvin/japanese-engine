@@ -16,7 +16,16 @@ const packet={schema:'V170-AI-EDITORIAL-PACKET-1',totalAllocated:500,fullEntryAs
  scopedProposalRecheckCount:46,flaggedEntryCount:63,riskAssignmentCount:64,records,
  primaryAIRecommendationCounts:{AI_RECOMMEND_ACCEPT:80,AI_RECOMMEND_CORRECT:6,DEFER_FOR_EVIDENCE:221,REJECT_CANDIDATE:193},
  currentDraftChanges:0,sourceMutations:0,editorialDecisionsApplied:0,riskClosures:0,promotionPerformed:false};
+const reassessmentDimensions=['headwordKana','romaji','orthographyPos','meanings','japaneseExample','exampleKana','english','traditionalChinese','curriculumRegister','collisions','sourceTraceability'];
+for(const index of [0,1,5,6,7,8]){const row=records[index];row.candidateDraft={fixture:index};
+ row.candidateFullEntryReassessment={assessmentScope:'FULL_ENTRY_AI_REASSESSMENT_OF_UNAPPLIED_CANDIDATE',reviewerType:'AI',reviewerId:'GPT-6',
+  recommendation:'DEFER_FOR_EVIDENCE',editorialDecision:'PENDING',reviewerApproved:false,eligibleForPromotion:false,currentDraftChanges:0,sourceMutations:0,riskClosures:0,promotionPerformed:false,
+  candidateDraft:clone(row.candidateDraft),originalFullEntryAssessment:clone(row.fullEntryAssessment),dimensions:Object.fromEntries(reassessmentDimensions.map(k=>[k,{finding:'SYNTHETIC_TEST_ONLY'}]))};
+}
+packet.candidateFullEntryReassessmentSummary={candidateVersionFullEntryAssessments:6,dimensionJudgments:66,distinctAssessedVocabularyEntries:500,
+ selectionIds:records.filter(r=>r.candidateFullEntryReassessment).map(r=>r.selectionId),recommendationCounts:{DEFER_FOR_EVIDENCE:6}};
 const docket={schema:'V170-AI-PRIORITY-DOCKET-1',selectionIds:ids,priorityEntries:5,fullEntryAssessmentReferences:5,records:clone(records.slice(0,5)),
+ candidateVersionReassessmentScope:{fullCorpus:6,prioritySubset:2,newDistinctVocabularyEntries:0},
  fullCorpus:{provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,primaryAIRecommendationCounts:clone(packet.primaryAIRecommendationCounts),
   approvedMaster:1500,pendingEditorialDecisions:500,unappliedProposalBearingEntries:47,originalProposalRechecks:46,
   olderRevisedProposalEntries:4,scopedExampleProposals:2,flaggedEntries:63,riskAssignments:64},
@@ -35,6 +44,7 @@ try{
  const saved=fs.readFileSync(manifestPath,'utf8'),fileBefore=fs.readdirSync(dir).map(n=>[n,fs.readFileSync(path.join(dir,n),'utf8')]);
  const checked=bundle.verify(dir,commit);assert.strictEqual(checked.filesVerified,5);assert.strictEqual(checked.priorityReferences,5);
  assert.strictEqual(checked.fullEntryAIRecommendations,500);assert.strictEqual(checked.approvedMaster,1500);
+ assert.strictEqual(checked.candidateVersionFullEntryAIReassessments,6);
  assert.strictEqual(checked.newLinguisticAssessments,0);assert.strictEqual(checked.editorialDecisionsApplied,0);
  assert(manifest.files.every(r=>r.bytes>0&&/^[a-f0-9]{64}$/.test(r.sha256)));
  assert.deepStrictEqual(fs.readdirSync(dir).map(n=>[n,fs.readFileSync(path.join(dir,n),'utf8')]),fileBefore,'Verification must not write files');
@@ -49,6 +59,8 @@ try{
   ['editorial-packet.json',packet,r=>r.records[0].editorialDecision='ACCEPT'],
   ['editorial-packet.json',packet,r=>r.records[25].practiceBatchNumber=1],
   ['editorial-packet.json',packet,r=>r.records[1].linguisticRisks=[]],
+  ['editorial-packet.json',packet,r=>delete r.records[5].candidateFullEntryReassessment.dimensions.exampleKana],
+  ['editorial-packet.json',packet,r=>r.candidateFullEntryReassessmentSummary.distinctAssessedVocabularyEntries=506],
   ['priority-docket.json',docket,r=>r.records[0].fullEntryAssessment.original.fixtureValue='stale'],
   ['priority-docket.json',docket,r=>r.fullCorpus.provisionalEntries=5],
   ['priority-docket.json',docket,r=>r.fullCorpus.pendingEditorialDecisions=5],

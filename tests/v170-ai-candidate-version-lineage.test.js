@@ -35,6 +35,8 @@ const untracked=clone(revision);untracked.candidateDraft.meanings.ja='untracked'
 assert.throws(()=>lineage.classify(untracked),/untracked content-field change/);
 const stale=clone(records);stale[2].candidateVersionLineage.updatedCandidateFullEntryReassessmentNotRecorded=false;
 assert.throws(()=>lineage.summarize(stale),/annotation changed or stale/);
+const fakeReassessment=clone(example);fakeReassessment.candidateFullEntryReassessment={reviewerType:'AI',reviewerId:'GPT-6'};
+assert.throws(()=>lineage.classify(fakeReassessment),/reassessment changed or stale/);
 const falseCount=clone(records);falseCount[0].candidateVersionLineage.newFullEntryAssessments=1;
 assert.throws(()=>lineage.summarize(falseCount),/annotation changed or stale/);
 console.log('PASS: candidate snapshot lineage separates original full-entry references from later scoped versions and rejects unrecorded changes or false full-entry coverage');

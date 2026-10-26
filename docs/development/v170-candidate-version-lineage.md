@@ -1,43 +1,30 @@
 # Version-specific AI assessment references
 
-The owner packet preserves original full-entry assessments together with later scoped proposal versions. The **500 full-entry AI assessment references do not become 500 new assessments of updated candidates**. Each record now exposes a mechanical comparison between its original full-entry proposed draft and the latest unapplied candidate.
+The owner packet preserves **500 original full-entry GPT-6 AI records** alongside later candidate versions. These references must not be confused with new assessments or additional vocabulary entries.
 
-Current comparison scope is **500 candidate snapshots**:
-
-| Snapshot relationship | Entries |
+| Current version relationship | Entries |
 | --- | ---: |
-| Unchanged from the original full-entry AI proposed draft | 494 |
-| Changed later under scoped evidence | 6 |
+| Candidate unchanged from original full-entry proposed draft | 494 |
+| Candidate changed later | 6 |
 | Later scoped proposal revisions | 4 |
 | Later scoped example proposals | 2 |
-| New full-entry reassessments recorded for those updated versions | 0 |
+| Separate full-entry AI reassessments of those updated versions | 6 |
+| Updated versions without a recorded full-entry reassessment | 0 |
 
-The six changed candidates are:
+The six changed versions are 空ける D000155, 笠 D000173, 卿 D000237, 詞 D000286, 五 D000291 and 誌 D000390. The four revisions and two scoped examples retain their own original scopes and dates. Six new candidate-version full-entry AI recommendations, authored 2026-10-26, now consider all eleven dimensions; **all six remain DEFER**. See [the reassessment report](../reviews/v170-candidate-full-entry-reassessment-2026-10-26.md).
 
-| Selection ID | Headword | Later evidence scope |
-| --- | --- | --- |
-| V170S005D000155 | 空ける | Scoped proposal recheck/revision |
-| V170S005D000173 | 笠 | Scoped proposal recheck/revision |
-| V170S005D000237 | 卿 | Scoped proposal recheck/revision |
-| V170S005D000286 | 詞 | Separate scoped example proposal |
-| V170S005D000291 | 五 | Additional scoped example on an existing proposal entry |
-| V170S005D000390 | 誌 | Scoped proposal recheck/revision |
+This closes a version-coverage gap, not a source-evidence or editorial gap. It creates zero new vocabulary entries or content proposals. Original primary counts remain 80/6/221/193, with separate candidate-version counts of six DEFER. All 47 proposal-bearing entries remain unapplied and all 500 editorial decisions remain PENDING. The 494 unchanged versions are not thereby approved or independently certified.
 
-These are six changed **candidate versions**, not six additional vocabulary entries, risk closures or editorial decisions. All six candidates remain unapplied. The 494 unchanged snapshots are not thereby linguistically certified or approved; they simply match the version already retained in the original AI report. For example, the older 児 noun candidate is unchanged and still unapproved. All 500 editorial decisions remain PENDING.
+## Mechanical provenance controls
 
-## Mechanical controls and exports
+`v170-ai-candidate-version-lineage.js` compares candidates with their recorded example/recheck/original snapshots. It rejects identity/non-content changes, untracked fields, unrecorded scoped versions, stale annotations and forged full-entry reassessments. A recorded reassessment is accepted only if its source-bound module validates the exact candidate and retained evidence. The lineage compiler itself authors zero assessments.
 
-`v170-ai-candidate-version-lineage.js` checks that a candidate matches its recorded scoped example, proposal recheck or original proposed draft. It rejects identity/non-content changes, untracked content fields, a changed candidate lacking a recorded scoped version, stale annotations and false new-full-entry counts. It copies the original assessment date and, when present on that record, commit as reference metadata without changing those reports. A missing original record commit is explicitly null; no commit is inferred from the export HEAD or a citation. This is version provenance, not a new linguistic recommendation or independent review.
+Original assessment dates are copied unchanged. A commit absent from the original per-entry record remains explicit null; it is never inferred from the export HEAD or a citation. Annotations must survive JSON/docket copying exactly. Later proposal-origin scope and current candidate reassessment status are separate fields.
 
-Each record reports changed fields and its later evidence scope. The owner packet JSON includes the all-500 summary; Markdown explicitly marks the six updated candidates as having scoped evidence with no recorded new full-entry reassessment. The five-priority docket preserves those annotations verbatim and shows the warning on 詞 and 五. Its source/candidate scopes and all older proposal/recheck versions remain separate.
+Packet JSON/Markdown expose the all-500 lineage and six new reports. The five-priority docket preserves exact records and reports two candidate-version reassessments (詞 and 五), not a new review of all five priority cases. Native integration compares the original 500 records, exact current/candidate snapshots, all eleven dimensions, retained citations and legacy editorial/risk rejection. The updated bundle verifier keeps six candidate-version reports distinct from 500 original records and checks the priority subset. Full final-commit Node 22 push/PR CI remains required for source/generation equality, complete suite, editorial/remediation, exports, integrity and artifacts.
 
-Portable tests cover unchanged/revised/example versions, unknown or unrecorded changes, false full-entry coverage, immutable inputs and exact all-500/494/6 counts. Native integration compares the preserved full-entry references against real workbook-backed reports and emits `V170_AI_CANDIDATE_VERSION_LINEAGE_SUMMARY`. Final full Node 22 push and PR CI must pass the complete suite, generation/source equality, editorial/remediation, all review exports, bundle consistency and artifact upload. Local portable tests do not replace native source validation in the partial workspace.
+Approved Master **1,500**; provisional **500**; practice batches **20 × 25**; original full-entry AI coverage **500/500**; candidate-version full-entry reassessments **6, all DEFER**; editorial PENDING **500**; risks **63 entries / 64 assignments**; published version **1.60.0**. Original Source005 licensing, matching examples, Master/variant/slot/curriculum and all editorial decisions remain unresolved. No source/draft amendment, risk closure, human-review fabrication, merge, tag, release, version change or promotion.
 
-## Unchanged boundaries
-
-Zero new linguistic/full-entry/scoped assessments, source lookups, content proposals or editorial decisions. Existing **500/500 full-entry GPT-6 AI recommendations**, primary **80/6/221/193**, **46 original proposal rechecks**, four older revisions and two scoped examples remain separate overlapping scopes. There are still **47 distinct unapplied proposal-bearing entries**.
-
-Approved Master **1,500**; provisional **500**; selectable practice batches **20 × 25**; editorial PENDING **500**; risks **63 entries / 64 assignments**; published version **1.60.0**. All five priority full-entry AI deferrals, original Source005 licensing and pending example/Master/variant/slot/curriculum/editorial decisions remain. No source/draft amendment, risk closure, human-review fabrication, merge, tag, release, version change or promotion.
-
+## Earlier integration history
 
 The first implementation commit `0c670ff62aeb054b87976e7bc3b9e7425a7a73b6` failed native push/PR CI 40247234769 / 40247238301 on 2026-10-26: an undefined original-record commit field disappeared during JSON cloning of docket records. The correction uses explicit null for absent provenance and adds exact JSON round-trip regression coverage. The failed commit is not a verified milestone; both full final-commit runs must pass.

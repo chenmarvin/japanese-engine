@@ -34,6 +34,8 @@ function prepare(){
    unappliedProposalBearingEntries:packet.unappliedProposalBearingEntries,originalProposalRechecks:packet.scopedProposalRecheckCount,
    olderRevisedProposalEntries:packet.revisedAIProposalSelectionIds.length,
    scopedExampleProposals:packet.scopedExampleProposalCount,flaggedEntries:packet.flaggedEntryCount,riskAssignments:packet.riskAssignmentCount},
+  candidateVersionReassessmentScope:{fullCorpus:packet.candidateFullEntryReassessmentSummary.candidateVersionFullEntryAssessments,
+   prioritySubset:records.filter(r=>r.candidateFullEntryReassessment).length,newDistinctVocabularyEntries:0},
   priorityScope:{pendingEditorialDecisions:records.length,flaggedEntries:records.filter(r=>r.linguisticRisks.length).length,
    riskAssignments:records.reduce((n,r)=>n+r.linguisticRisks.length,0),
    proposalBearingEntries:records.filter(r=>r.scopedProposalRecheck||r.scopedExampleProposal).length,
@@ -56,6 +58,7 @@ function renderMarkdown(report){
   '**Existing GPT-6 AI recommendations only. All five remain DEFER; every editorial decision is PENDING.**','',
   'Scope: five references to existing full-entry assessments; zero new assessments or lookups. The full corpus remains 500 provisional entries / 20 batches / 500 full-entry AI recommendations / 1,500 approved Master entries.','',
   'Priority subset: '+report.priorityScope.proposalBearingEntries+' unapplied proposal-bearing entries, '+report.priorityScope.scopedExampleProposals+' scoped example proposals, '+report.priorityScope.flaggedEntries+' flagged entries / '+report.priorityScope.riskAssignments+' assignments. Full-corpus unapplied union: '+report.fullCorpus.unappliedProposalBearingEntries+' entries. Subset counts do not replace full-corpus counts.',''];
+ out.push('Separate candidate-version full-entry AI reassessments: '+report.candidateVersionReassessmentScope.fullCorpus+' across the full corpus, '+report.candidateVersionReassessmentScope.prioritySubset+' in this priority subset; all remain DEFER. No additional vocabulary entries or approvals.','');
  for(const row of report.records){
   const route=row.recordedAIReviewRoute;
   out.push('## '+cell(row.identity.sourceHeadword)+' / '+cell(row.identity.sourceKana)+' — '+row.selectionId,'',
@@ -68,6 +71,8 @@ function renderMarkdown(report){
    'Pending review requirements: '+route.requires.map(cell).join(', ')+'.','',
    'Original full-entry remaining evidence: '+row.fullEntryAssessment.remainingEvidence.map(cell).join(' '),'');
   if(row.candidateVersionLineage.updatedCandidateFullEntryReassessmentNotRecorded)out.push('**Updated candidate: scoped evidence only; no new full-entry reassessment recorded.** Changes since the original AI proposal: '+row.candidateVersionLineage.changedFieldsSinceFullEntryProposal.map(cell).join(', ')+'.','');
+  if(row.candidateFullEntryReassessment)out.push('**Updated candidate: full-entry GPT-6 AI reassessment recorded; DEFER; editorial PENDING.** All eleven dimensions considered with retained evidence; no new lookup, applied correction or approval.','',
+   ...Object.entries(row.candidateFullEntryReassessment.dimensions).map(([key,d])=>'- '+cell(key)+': '+cell(d.finding)+' — '+cell(d.rationale)),'');
   if(row.scopedExampleProposal)out.push('Additional scoped example: **AI composition, unapplied, DEFER**. Exact sentence, complete kana and translations are not independently certified.',
    'Authorship: '+cell(row.scopedExampleProposal.proposed.authorship)+'. Fresh lookups: '+row.scopedExampleProposal.freshLookups+'.',
    row.scopedExampleProposal.remainingEvidence.map(cell).join(' '),'');

@@ -455,6 +455,7 @@ console.log('V170_CURRENT_EXAMPLE_SCOPE_AUDIT_REPORT='+JSON.stringify({...native
  unclassifiedSelectionIds:nativeExampleScopes.filter(r=>!r.controlled).map(r=>r.selectionId),approvedMaster:1500,pendingEditorialDecisions:500,
  currentDraftChanges:0,sourceMutations:0,riskClosures:0,promotionPerformed:false}));
 const ownerPacketSummary={schema:ownerPacket.schema,totalAllocated:ownerPacket.totalAllocated,
+ candidateVersionFullEntryReassessments:ownerPacket.candidateFullEntryReassessmentSummary.candidateVersionFullEntryAssessments,
  entries:ownerPacket.records.length,batches:ownerPacket.practiceBatchCount,
  scopedGuSenseBoundaryAssessmentCount:ownerPacket.scopedGuSenseBoundaryAssessmentCount,
  scopedNumeralLearningBoundaryAssessmentCount:ownerPacket.scopedNumeralLearningBoundaryAssessmentCount,
@@ -478,7 +479,7 @@ assert.strictEqual(nativeCandidateLineage.entries,500);assert.strictEqual(native
 assert.strictEqual(nativeCandidateLineage.candidateSnapshotsChangedAfterFullEntryProposal,6);
 assert.deepStrictEqual(nativeCandidateLineage.changedSelectionIds,['V170S005D000155','V170S005D000173','V170S005D000237','V170S005D000286','V170S005D000291','V170S005D000390']);
 assert.strictEqual(nativeCandidateLineage.laterScopedProposalRevisions,4);assert.strictEqual(nativeCandidateLineage.laterScopedExampleProposals,2);
-assert.strictEqual(nativeCandidateLineage.updatedCandidateFullEntryReassessmentsRecorded,0);
+assert.strictEqual(nativeCandidateLineage.updatedCandidateFullEntryReassessmentsRecorded,6);
 for(const row of ownerPacket.records){
  assert.deepStrictEqual(row.fullEntryAssessment,fullById.get(row.selectionId));
  assert.strictEqual(row.candidateVersionLineage.originalAssessmentDate,fullById.get(row.selectionId).assessmentDate);
@@ -487,6 +488,25 @@ for(const row of ownerPacket.records){
  assert.strictEqual(row.candidateVersionLineage.newFullEntryAssessments,0);
 }
 console.log('V170_AI_CANDIDATE_VERSION_LINEAGE_SUMMARY='+JSON.stringify(nativeCandidateLineage));
+const candidateReassessmentModule=require('../web/data/v170-ai-candidate-full-entry-reassessment.js');
+const nativeCandidateReassessmentSummary=candidateReassessmentModule.summarize(ownerPacket.records);
+assert.deepStrictEqual(nativeCandidateReassessmentSummary,ownerPacket.candidateFullEntryReassessmentSummary);
+assert.strictEqual(nativeCandidateReassessmentSummary.candidateVersionFullEntryAssessments,6);
+assert.strictEqual(nativeCandidateReassessmentSummary.dimensionJudgments,66);
+assert.strictEqual(nativeCandidateReassessmentSummary.distinctAssessedVocabularyEntries,500);
+assert.strictEqual(nativeCandidateReassessmentSummary.recommendationCounts.DEFER_FOR_EVIDENCE,6);
+for(const row of ownerPacket.records.filter(r=>r.candidateFullEntryReassessment)){
+ const reassessment=row.candidateFullEntryReassessment;
+ assert.strictEqual(candidateReassessmentModule.validate(reassessment,row).candidateVersionFullEntryAssessments,1);
+ assert.deepStrictEqual(reassessment.originalFullEntryAssessment,fullById.get(row.selectionId));
+ assert.deepStrictEqual(reassessment.sourceSnapshot,fullById.get(row.selectionId).sourceSnapshot);
+ assert.deepStrictEqual(reassessment.currentDraft,row.currentDraft);assert.deepStrictEqual(reassessment.candidateDraft,row.candidateDraft);
+ assert.deepStrictEqual(Object.keys(reassessment.dimensions).sort(),[...candidateReassessmentModule.requiredDimensions].sort());
+ assert.deepStrictEqual(reassessment.retainedCitations,fullById.get(row.selectionId).citations);
+ assert.throws(()=>manifest.manifest(workbook.prepare(),[reassessment]),/Unsupported review decision/);
+ assert.throws(()=>resolution.assess([reassessment]),/disposition|Unknown linguistic risk selection/);
+}
+console.log('V170_AI_CANDIDATE_FULL_ENTRY_REASSESSMENT_SUMMARY='+JSON.stringify(nativeCandidateReassessmentSummary));
 const priorityDocketModule=require('../web/data/v170-ai-priority-docket.js');
 const priorityDocket=priorityDocketModule.prepare();
 assert.strictEqual(priorityDocketModule.validate(priorityDocket).priorityEntries,5);
@@ -501,6 +521,7 @@ for(const row of priorityDocket.records){
 console.log('V170_AI_PRIORITY_DOCKET_SUMMARY='+JSON.stringify({schema:priorityDocket.schema,selectionIds:priorityDocket.selectionIds,
  priorityEntries:priorityDocket.priorityEntries,fullEntryAssessmentReferences:priorityDocket.fullEntryAssessmentReferences,
  fullCorpus:priorityDocket.fullCorpus,priorityScope:priorityDocket.priorityScope,newLinguisticAssessments:0,newFullEntryAssessments:0,
+ candidateVersionReassessmentScope:priorityDocket.candidateVersionReassessmentScope,
  freshLookups:0,editorialDecisionsApplied:0,currentDraftChanges:0,sourceMutations:0,riskClosures:0,promotionPerformed:false}));
 console.log('PASS: read-only owner packet joins all 500 current/source assessments, 46 original proposals and one separate scoped example (47 unapplied entries) across 20 batches without fabricating editorial decisions');
 console.log('V170_AI_SOURCE_CAPABILITY_REPORT='+JSON.stringify(sourceCapabilityReport));

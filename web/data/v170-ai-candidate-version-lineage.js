@@ -1,6 +1,7 @@
 'use strict';
 // Mechanical version comparison only; never a new full-entry assessment or approval.
 const fields=Object.freeze(['meanings.en','meanings.zh-TW','coreExampleJapanese','coreExampleKana','coreExampleTranslations.en','coreExampleTranslations.zh-TW']);
+const candidateReassessment=require('./v170-ai-candidate-full-entry-reassessment.js');
 function stable(x){return Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;}
 const same=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -25,15 +26,18 @@ function classify(row){
  if(changed!==!!changedFields.length)throw new Error('Candidate version contains an untracked content-field change');
  let scope='UNCHANGED_FROM_RECORDED_FULL_ENTRY_PROPOSAL';
  if(changed){
-  if(row.scopedExampleProposal?.newFullEntryAssessments===0)scope='SCOPED_EXAMPLE_PROPOSAL_ONLY';
-  else if(row.scopedProposalRecheck?.proposalDisposition==='REVISE_AI_PROPOSAL')scope='SCOPED_PROPOSAL_RECHECK_ONLY';
+  if(row.scopedExampleProposal?.newFullEntryAssessments===0)scope='SCOPED_EXAMPLE_PROPOSAL';
+  else if(row.scopedProposalRecheck?.proposalDisposition==='REVISE_AI_PROPOSAL')scope='SCOPED_PROPOSAL_RECHECK';
   else throw new Error('Changed candidate lacks a recorded scoped version');
  }
+ const reassessed=!!row.candidateFullEntryReassessment;
+ if(reassessed){if(!changed)throw new Error('Candidate full-entry reassessment on an unchanged version');candidateReassessment.validate(row.candidateFullEntryReassessment,row);}
  return freeze({selectionId:row.selectionId,sourceRef:row.sourceRef,
   fullEntryReferenceScope:'ORIGINAL_FULL_ENTRY_RECORD_AND_ITS_RECORDED_PROPOSAL',
   originalAssessmentDate:full.assessmentDate,originalAssessmentCommit:full.assessedAgainstCommit??null,
   candidateMatchesOriginalAIProposedDraft:!changed,changedFieldsSinceFullEntryProposal:changedFields,laterVersionEvidenceScope:scope,
-  updatedCandidateFullEntryReassessmentNotRecorded:changed,mechanicalComparisonOnly:true,
+  updatedCandidateFullEntryReassessmentNotRecorded:changed&&!reassessed,candidateFullEntryReassessmentRecorded:reassessed,
+  updatedCandidateAssessmentStatus:changed?(reassessed?'FULL_ENTRY_AI_REASSESSMENT_RECORDED':'SCOPED_EVIDENCE_ONLY'):'UNCHANGED_ORIGINAL_PROPOSAL',mechanicalComparisonOnly:true,
   newFullEntryAssessments:0,newLinguisticAssessments:0,candidateApprovalImplied:false,editorialDecision:'PENDING',promotionPerformed:false});
 }
 function summarize(records){
@@ -42,9 +46,11 @@ function summarize(records){
  return freeze({entries:records.length,fullEntryAssessmentReferences:records.length,
   candidateSnapshotsUnchangedFromOriginalAIProposal:annotations.length-changed.length,
   candidateSnapshotsChangedAfterFullEntryProposal:changed.length,changedSelectionIds:changed.map(r=>r.selectionId),
-  laterScopedProposalRevisions:changed.filter(r=>r.laterVersionEvidenceScope==='SCOPED_PROPOSAL_RECHECK_ONLY').length,
-  laterScopedExampleProposals:changed.filter(r=>r.laterVersionEvidenceScope==='SCOPED_EXAMPLE_PROPOSAL_ONLY').length,
-  updatedCandidateFullEntryReassessmentsRecorded:0,newFullEntryAssessments:0,newLinguisticAssessments:0,
+  laterScopedProposalRevisions:changed.filter(r=>r.laterVersionEvidenceScope==='SCOPED_PROPOSAL_RECHECK').length,
+  laterScopedExampleProposals:changed.filter(r=>r.laterVersionEvidenceScope==='SCOPED_EXAMPLE_PROPOSAL').length,
+  updatedCandidateFullEntryReassessmentsRecorded:changed.filter(r=>r.candidateFullEntryReassessmentRecorded).length,
+  updatedCandidatesWithoutFullEntryReassessment:changed.filter(r=>r.updatedCandidateFullEntryReassessmentNotRecorded).length,
+  newFullEntryAssessments:0,newLinguisticAssessments:0,
   mechanicalComparisonOnly:true,unchangedSnapshotImpliesApproval:false,promotionPerformed:false});
 }
 module.exports=Object.freeze({classify,summarize});

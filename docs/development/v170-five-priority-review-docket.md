@@ -14,6 +14,8 @@ The complete owner packet contains 500 provisional records. The new docket provi
 | Approved Master | 1,500 entries |
 | Added by compilation | 0 linguistic/full-entry assessments, lookups, content proposals, decisions or risk closures |
 
+The docket now also references two separately authored candidate-version full-entry AI reassessments (詞 and 五), from six such reports across the corpus; all six remain DEFER. These are not two new vocabulary entries or a new reassessment of all five priority cases.
+
 The five-record subset does not replace a full-corpus denominator. All primary full-entry AI counts remain **80/6/221/193**, and full-corpus risks remain **63 entries / 64 assignments**.
 
 The JSON preserves source identities, raw POS, original/current readings, all flags, original full-entry assessments/citations, older proposal/recheck versions, combined unapplied candidates, scoped supplements, failed references and their original dates/statuses. The Markdown shows current, earlier full-entry candidate and combined candidate wording, current/candidate example scopes, and the already recorded next actions and pending review requirements. The matching JSON retains every older recheck and supplement in full.
