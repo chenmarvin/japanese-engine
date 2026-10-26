@@ -20,6 +20,12 @@ const data=sandbox.module.exports;
 assert.strictEqual(data.records.length,500);
 assert.strictEqual(new Set(data.records.map(r=>r.selectionId)).size,500);
 assert.strictEqual(data.reviewStatus,'DRAFT_NOT_APPROVED');
+assert.strictEqual(Object.keys(data.aiRecommendations).length,500);
+assert(Object.isFrozen(data.aiRecommendations)&&Object.isFrozen(data.aiRecommendationScope));
+assert.strictEqual(data.aiRecommendationScope.reviewerType,'AI');
+assert.strictEqual(data.aiRecommendationScope.reviewerId,'GPT-6');
+assert.strictEqual(data.aiRecommendationScope.editorialDecision,'PENDING');
+assert.strictEqual(data.aiRecommendationScope.candidateVersionReassessmentsIncluded,false);
 assert(Object.isFrozen(data.sourceReadings));
 assert.deepStrictEqual(Object.keys(data.sourceReadings).sort(),[...rows.keys()].sort());
 for(const row of data.records){

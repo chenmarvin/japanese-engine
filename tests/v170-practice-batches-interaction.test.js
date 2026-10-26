@@ -138,6 +138,10 @@ assert(emptyLocaleView.quiz.querySelector('#v170QuizScore').textContent.startsWi
 
 assert.strictEqual(data.records.length, 500);
 assert.strictEqual(data.reviewStatus, 'DRAFT_NOT_APPROVED');
+assert(Object.isFrozen(data.aiRecommendations) && Object.isFrozen(data.aiRecommendationScope));
+const aiCounts = {AI_RECOMMEND_ACCEPT:0, AI_RECOMMEND_CORRECT:0, DEFER_FOR_EVIDENCE:0, REJECT_CANDIDATE:0};
+for (const record of data.records) aiCounts[data.aiRecommendations[record.selectionId]]++;
+assert.deepStrictEqual(aiCounts, {AI_RECOMMEND_ACCEPT:80, AI_RECOMMEND_CORRECT:6, DEFER_FOR_EVIDENCE:221, REJECT_CANDIDATE:193});
 assert(Object.isFrozen(data.sourceReadings));
 assert.strictEqual(Object.keys(data.sourceReadings).length, 500);
 assert.strictEqual(new Set(data.records.map(r => r.selectionId)).size, 500);
@@ -230,6 +234,10 @@ for (const batch of ui.reviewBatches(25)) {
       assert.strictEqual(explanation.headwordReading.draftKana, reading.draftKana);
       assert.strictEqual(explanation.headwordReading.sourceKana, reading.sourceKana);
       const card = ui.renderRow(record, locale);
+      const aiNotice = ui.aiReviewNotice(record, locale);
+      assert.strictEqual(explanation.aiReviewNotice, aiNotice);
+      assert(card.includes(escaped(aiNotice)), 'Card must show the recorded AI advice');
+      assert(aiNotice.includes(locale === 'en' ? 'Editorial review is still pending' : '正式審核仍待完成'));
       assert(card.includes('<span lang="ja">' + reading.draftKana + '</span>'));
       assert(card.includes(locale === 'en' ? 'Draft reading' : '草稿讀音'));
       if (reading.amended) {
@@ -274,11 +282,13 @@ for (const locale of ['en', 'zh-TW', 'bi']) {
     for (let index = batch.start; index < batch.end; index++) {
       const question = ui.buildQuestion(index, locale);
       assertDisplayedOptions(localizedView, question);
+      assert(localizedView.quiz.innerHTML.includes(escaped(ui.aiReviewNotice(data.records[index], locale))), 'Question must show AI advice');
       localizedView.answer(index, index !== batch.start);
       localizedMountedAnswers++;
       const expectedCorrect = index - batch.start;
       assert(localizedView.quiz.querySelector('#v170QuizScore').textContent.startsWith(expectedCorrect + ' / ' + (expectedCorrect + 1)));
       assert(localizedView.quiz.querySelector('#v170QuizFeedback').innerHTML.includes(escaped(question.correct)));
+      assert(localizedView.quiz.querySelector('#v170QuizFeedback').innerHTML.includes(escaped(ui.aiReviewNotice(data.records[index], locale))), 'Feedback must show AI advice');
       localizedView.click('#v170QuizNext');
       assert.strictEqual(localizedView.doc.activeElement, localizedView.quiz.querySelector('#v170QuizPrompt'));
     }
@@ -302,6 +312,18 @@ for (const locale of ['en', 'zh-TW', 'bi']) {
   }
 }
 assert.strictEqual(localizedMountedAnswers, 1560);
+for (const [recommendation, phrase] of Object.entries({
+ AI_RECOMMEND_ACCEPT:'AI recommends accepting',AI_RECOMMEND_CORRECT:'AI recommends correcting',
+ DEFER_FOR_EVIDENCE:'AI recommends waiting',REJECT_CANDIDATE:'AI does not recommend'
+})) {
+ const record = data.records.find(r => data.aiRecommendations[r.selectionId] === recommendation);
+ assert(ui.aiReviewNotice(record, 'en').includes(phrase));
+}
+assert(ui.aiReviewNotice({selectionId:'NO_RECORDED_ADVICE'}, 'en').includes('unavailable'));
+console.log('V170_PRACTICE_AI_ADVICE_SUMMARY=' + JSON.stringify({entries:500,batchesPerLocale:20,
+ locales:['en','zh-TW','bi'],recommendationCounts:aiCounts,localizedCards:1500,localizedQuestions:1500,localizedFirstPassFeedback:1500,
+ allEntriesRemainSelectable:true,source:'original full-entry GPT-6 AI recommendations',newLinguisticAssessments:0,
+ newFullEntryAssessments:0,editorialDecisionsApplied:0,persistentProgressRecorded:false,promotionPerformed:false}));
 console.log('V170_PRACTICE_FOCUS_SUMMARY=' + JSON.stringify({
   entries: 500, batchesPerLocale: 20, locales: ['en', 'zh-TW', 'bi'],
   localizedPickerFocusChecks: 60, localizedNextFocusChecks: 1560,

@@ -193,6 +193,15 @@ assert.strictEqual(proposalRechecks.citationRepairSelectionIds.length,1);
 assert.deepStrictEqual(proposalRechecks.primaryFullEntryRecommendationCounts,coverage.recommendationCounts);
 assert.deepStrictEqual(proposalRechecks.records.map(r=>r.selectionId),coverage.proposedChangeSelectionIds);
 const fullById=new Map(Array.from({length:20},(_,i)=>assessment.prepareFullEntry(i+1)).flatMap(b=>b.records).map(r=>[r.selectionId,r]));
+const browserAdvice=require('../web/v170-browser-drafts.js');
+assert.deepStrictEqual(Object.keys(browserAdvice.aiRecommendations),[...fullById.keys()]);
+for(const [id,record] of fullById)assert.strictEqual(browserAdvice.aiRecommendations[id],record.recommendation);
+assert.strictEqual(browserAdvice.aiRecommendationScope.entries,500);
+assert.strictEqual(browserAdvice.aiRecommendationScope.editorialDecision,'PENDING');
+assert.strictEqual(browserAdvice.aiRecommendationScope.candidateVersionReassessmentsIncluded,false);
+console.log('V170_BROWSER_AI_ADVICE_BINDING_SUMMARY='+JSON.stringify({entries:500,source:'original full-entry GPT-6 AI recommendations',
+ sourceBoundRecommendationsMatch:true,recommendationCounts:coverage.recommendationCounts,editorialDecisionsPending:500,
+ candidateVersionReassessmentsIncluded:false,newLinguisticAssessments:0,newFullEntryAssessments:0,editorialDecisionsApplied:0,promotionPerformed:false}));
 const priorityRoutes=require('../web/data/v170-priority-review-routing.js');
 const currentReadingRoutes=require('../web/data/v170-reading-conflict-adjudication.js').prepare();
 const currentPriorityPacket=require('../web/data/v170-pending-lexical-review-packet.js').prepare();
