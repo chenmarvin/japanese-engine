@@ -27,7 +27,7 @@ These are six changed **candidate versions**, not six additional vocabulary entr
 
 ## Mechanical controls and exports
 
-`v170-ai-candidate-version-lineage.js` checks that a candidate matches its recorded scoped example, proposal recheck or original proposed draft. It rejects identity/non-content changes, untracked content fields, a changed candidate lacking a recorded scoped version, stale annotations and false new-full-entry counts. It copies the original assessment date/commit as reference metadata without changing those reports. This is version provenance, not a new linguistic recommendation or independent review.
+`v170-ai-candidate-version-lineage.js` checks that a candidate matches its recorded scoped example, proposal recheck or original proposed draft. It rejects identity/non-content changes, untracked content fields, a changed candidate lacking a recorded scoped version, stale annotations and false new-full-entry counts. It copies the original assessment date and, when present on that record, commit as reference metadata without changing those reports. A missing original record commit is explicitly null; no commit is inferred from the export HEAD or a citation. This is version provenance, not a new linguistic recommendation or independent review.
 
 Each record reports changed fields and its later evidence scope. The owner packet JSON includes the all-500 summary; Markdown explicitly marks the six updated candidates as having scoped evidence with no recorded new full-entry reassessment. The five-priority docket preserves those annotations verbatim and shows the warning on 詞 and 五. Its source/candidate scopes and all older proposal/recheck versions remain separate.
 
@@ -38,3 +38,6 @@ Portable tests cover unchanged/revised/example versions, unknown or unrecorded c
 Zero new linguistic/full-entry/scoped assessments, source lookups, content proposals or editorial decisions. Existing **500/500 full-entry GPT-6 AI recommendations**, primary **80/6/221/193**, **46 original proposal rechecks**, four older revisions and two scoped examples remain separate overlapping scopes. There are still **47 distinct unapplied proposal-bearing entries**.
 
 Approved Master **1,500**; provisional **500**; selectable practice batches **20 × 25**; editorial PENDING **500**; risks **63 entries / 64 assignments**; published version **1.60.0**. All five priority full-entry AI deferrals, original Source005 licensing and pending example/Master/variant/slot/curriculum/editorial decisions remain. No source/draft amendment, risk closure, human-review fabrication, merge, tag, release, version change or promotion.
+
+
+The first implementation commit `0c670ff62aeb054b87976e7bc3b9e7425a7a73b6` failed native push/PR CI 40247234769 / 40247238301 on 2026-10-26: an undefined original-record commit field disappeared during JSON cloning of docket records. The correction uses explicit null for absent provenance and adds exact JSON round-trip regression coverage. The failed commit is not a verified milestone; both full final-commit runs must pass.

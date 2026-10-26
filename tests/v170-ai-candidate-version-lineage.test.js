@@ -18,6 +18,10 @@ assert.strictEqual(summary.laterScopedExampleProposals,1);assert.strictEqual(sum
 assert.strictEqual(summary.updatedCandidateFullEntryReassessmentsRecorded,0);assert.strictEqual(summary.unchangedSnapshotImpliesApproval,false);
 assert.strictEqual(example.candidateVersionLineage.changedFieldsSinceFullEntryProposal.join(','),'coreExampleJapanese');
 assert.strictEqual(example.candidateVersionLineage.originalAssessmentDate,'2026-10-24');
+const noCommit=clone(same);delete noCommit.fullEntryAssessment.assessedAgainstCommit;
+const noCommitAnnotation=lineage.classify(noCommit);
+assert.strictEqual(noCommitAnnotation.originalAssessmentCommit,null,'Do not invent a commit absent from the original record');
+assert.deepStrictEqual(JSON.parse(JSON.stringify(noCommitAnnotation)),noCommitAnnotation,'Annotation must survive JSON/docket copying exactly');
 assert(Object.isFrozen(example.candidateVersionLineage.changedFieldsSinceFullEntryProposal));
 assert.strictEqual(JSON.stringify(records.map(({candidateVersionLineage,...r})=>r)),before);
 for(const edit of [r=>r.reviewerApproved=true,r=>r.fullEntryAssessment.reviewerType='HUMAN',r=>r.fullEntryAssessment.sourceRef='wrong',

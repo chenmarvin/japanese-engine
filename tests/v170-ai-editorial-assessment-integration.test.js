@@ -482,6 +482,8 @@ assert.strictEqual(nativeCandidateLineage.updatedCandidateFullEntryReassessments
 for(const row of ownerPacket.records){
  assert.deepStrictEqual(row.fullEntryAssessment,fullById.get(row.selectionId));
  assert.strictEqual(row.candidateVersionLineage.originalAssessmentDate,fullById.get(row.selectionId).assessmentDate);
+ assert.strictEqual(row.candidateVersionLineage.originalAssessmentCommit,fullById.get(row.selectionId).assessedAgainstCommit??null);
+ assert.deepStrictEqual(JSON.parse(JSON.stringify(row.candidateVersionLineage)),row.candidateVersionLineage);
  assert.strictEqual(row.candidateVersionLineage.newFullEntryAssessments,0);
 }
 console.log('V170_AI_CANDIDATE_VERSION_LINEAGE_SUMMARY='+JSON.stringify(nativeCandidateLineage));

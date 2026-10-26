@@ -31,7 +31,7 @@ function classify(row){
  }
  return freeze({selectionId:row.selectionId,sourceRef:row.sourceRef,
   fullEntryReferenceScope:'ORIGINAL_FULL_ENTRY_RECORD_AND_ITS_RECORDED_PROPOSAL',
-  originalAssessmentDate:full.assessmentDate,originalAssessmentCommit:full.assessedAgainstCommit,
+  originalAssessmentDate:full.assessmentDate,originalAssessmentCommit:full.assessedAgainstCommit??null,
   candidateMatchesOriginalAIProposedDraft:!changed,changedFieldsSinceFullEntryProposal:changedFields,laterVersionEvidenceScope:scope,
   updatedCandidateFullEntryReassessmentNotRecorded:changed,mechanicalComparisonOnly:true,
   newFullEntryAssessments:0,newLinguisticAssessments:0,candidateApprovalImplied:false,editorialDecision:'PENDING',promotionPerformed:false});
