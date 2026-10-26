@@ -25,7 +25,8 @@ for (const file of ['v170-browser-drafts.js', 'help-topics.js', 'help-engine.js'
 // Minimal DOM fixture for the selectors/events used by mount; no source-string
 // assertions. Each innerHTML assignment replaces child elements and listeners.
 class Element {
-  constructor() {
+  constructor(ownerDocument = null) {
+    this.ownerDocument = ownerDocument;
     this.listeners = new Map();
     this.children = new Map();
     this.dataset = {};
@@ -38,12 +39,18 @@ class Element {
     if (!this.listeners.has(name)) this.listeners.set(name, []);
     this.listeners.get(name).push(listener);
   }
+  focus() {
+    if (this.ownerDocument && !this.disabled) this.ownerDocument.activeElement = this;
+  }
   dispatch(name) {
     if (name === 'click' && this.disabled) return;
     for (const listener of this.listeners.get(name) || []) listener({target: this});
   }
   set innerHTML(value) {
     this.html = value;
+    if (this.ownerDocument && [...this.children.values(), ...(this.answers || [])].includes(this.ownerDocument.activeElement)) {
+      this.ownerDocument.activeElement = null; // Replacing the focused descendant loses focus.
+    }
     this.children.clear();
     this.answers = [];
     for (const match of value.matchAll(/<(button|p|select)\b([^>]*)>/g)) {
@@ -57,11 +64,12 @@ class Element {
         if (depth === 0) { end = closing.index; break; }
       }
       const body = value.slice(begin, end);
-      const child = new Element();
+      const child = new Element(this.ownerDocument);
       child.html = body;
       child.textContent = body;
       const id = attrs.match(/\bid="([^"]+)"/);
-      if (id) this.children.set('#' + id[1], child);
+      if (id) { child.id = id[1]; this.children.set('#' + id[1], child); }
+      child.tabIndex = attrs.includes('tabindex="-1"') ? -1 : null;
       const answer = attrs.match(/data-draft-answer="(\d+)"/);
       if (answer) {
         child.dataset.draftAnswer = answer[1];
@@ -88,10 +96,11 @@ function assertDisplayedOptions(view, question) {
 }
 
 function mount(initialLocale = 'en') {
+  const doc = {activeElement: null};
   const elements = new Map(['v170Preview', 'v170PreviewSearch', 'v170PreviewCount',
     'v170PreviewList', 'v170PreviewMore', 'v170PreviewQuiz', 'locale']
-    .map(id => ['#' + id, new Element()]));
-  const doc = {querySelector: selector => elements.get(selector) || null};
+    .map(id => ['#' + id, new Element(doc)]));
+  doc.querySelector = selector => elements.get(selector) || null;
   const locale = doc.querySelector('#locale');
   locale.value = initialLocale;
   assert.strictEqual(ui.mount(doc), true);
@@ -101,10 +110,12 @@ function mount(initialLocale = 'en') {
     click: selector => {
       const element = quiz.querySelector(selector);
       assert(element, 'Missing control ' + selector);
+      element.focus();
       element.dispatch('click');
     },
     select: start => {
       const picker = quiz.querySelector('#v170QuizBatch');
+      picker.focus();
       picker.value = String(start);
       picker.dispatch('change');
     },
@@ -120,6 +131,7 @@ function mount(initialLocale = 'en') {
 // Legacy page fixtures initialize selects with an empty string; use the page's
 // first/default language (Traditional Chinese), including answer grading.
 const emptyLocaleView = mount('');
+assert.strictEqual(emptyLocaleView.doc.activeElement, null, 'Mount must not steal page focus');
 assertDisplayedOptions(emptyLocaleView, ui.buildQuestion(0, 'zh-TW'));
 emptyLocaleView.answer(0, true);
 assert(emptyLocaleView.quiz.querySelector('#v170QuizScore').textContent.startsWith('1 / 1'));
@@ -133,21 +145,26 @@ const visited = new Set();
 const view = mount();
 for (const batch of ui.reviewBatches(25)) {
   view.select(batch.start);
+  assert.strictEqual(view.doc.activeElement, view.quiz.querySelector('#v170QuizBatch'), 'Batch replacement must retain picker focus');
   const picker = view.quiz.querySelector('#v170QuizBatch');
   assert.strictEqual(picker.options.length, 20);
   assert.strictEqual(picker.options[batch.number - 1].label, `${batch.start + 1}–${batch.end}`);
   const optionMarkup = () => JSON.stringify(view.quiz.querySelectorAll('[data-draft-answer]').map(button => button.innerHTML));
   const initialOptions = optionMarkup();
   for (const locale of ['zh-TW', 'bi', 'en']) {
+    view.locale.focus();
     view.locale.value = locale;
     view.locale.dispatch('change');
+    assert.strictEqual(view.doc.activeElement, view.locale, 'Language changes must not steal focus');
     const question = ui.buildQuestion(batch.start, locale);
     assert.deepStrictEqual(Array.from(question.optionSelectionIds), Array.from(ui.buildQuestion(batch.start).optionSelectionIds));
     assertDisplayedOptions(view, question);
   }
   const searchControl = view.doc.querySelector('#v170PreviewSearch');
   searchControl.value = 'no-matching-vocabulary';
+  searchControl.focus();
   searchControl.dispatch('input');
+  assert.strictEqual(view.doc.activeElement, searchControl, 'Search must not steal focus');
   assert.strictEqual(optionMarkup(), initialOptions, 'Search rerender reordered options');
   searchControl.value = '';
   searchControl.dispatch('input');
@@ -236,6 +253,8 @@ for (const batch of ui.reviewBatches(25)) {
     view.answer(index, false);
     assert.strictEqual(view.quiz.querySelector('#v170QuizScore').textContent, score, 'Duplicate answer counted');
     view.click('#v170QuizNext');
+    assert.strictEqual(view.doc.activeElement, view.quiz.querySelector('#v170QuizPrompt'), 'Next must focus the new question or completion message');
+    assert.strictEqual(view.doc.activeElement.tabIndex, -1);
   }
   assert(!view.quiz.querySelector('#v170QuizNext'));
   assert(view.quiz.querySelector('#v170QuizAnalytics').textContent.includes('25/25'));
@@ -251,6 +270,7 @@ for (const locale of ['en', 'zh-TW', 'bi']) {
   localizedView.locale.dispatch('change');
   for (const batch of ui.reviewBatches(25)) {
     localizedView.select(batch.start);
+    assert.strictEqual(localizedView.doc.activeElement, localizedView.quiz.querySelector('#v170QuizBatch'));
     for (let index = batch.start; index < batch.end; index++) {
       const question = ui.buildQuestion(index, locale);
       assertDisplayedOptions(localizedView, question);
@@ -260,16 +280,37 @@ for (const locale of ['en', 'zh-TW', 'bi']) {
       assert(localizedView.quiz.querySelector('#v170QuizScore').textContent.startsWith(expectedCorrect + ' / ' + (expectedCorrect + 1)));
       assert(localizedView.quiz.querySelector('#v170QuizFeedback').innerHTML.includes(escaped(question.correct)));
       localizedView.click('#v170QuizNext');
+      assert.strictEqual(localizedView.doc.activeElement, localizedView.quiz.querySelector('#v170QuizPrompt'));
     }
     assertDisplayedOptions(localizedView, ui.buildQuestion(batch.start, locale));
     localizedView.answer(batch.start, true);
     localizedMountedAnswers++;
     localizedView.click('#v170QuizNext');
+    assert.strictEqual(localizedView.doc.activeElement, localizedView.quiz.querySelector('#v170QuizPrompt'));
     assert(localizedView.quiz.innerHTML.includes('Review complete'));
     assert(localizedView.quiz.querySelector('#v170QuizAnalytics').textContent.includes('25/26'));
+    localizedView.click('#v170QuizRestart');
+    assert.strictEqual(localizedView.doc.activeElement, localizedView.quiz.querySelector('#v170QuizPrompt'));
+    assertDisplayedOptions(localizedView, ui.buildQuestion(batch.start, locale));
+    for (let index = batch.start; index < batch.end; index++) {
+      localizedView.answer(index, true);
+      localizedView.click('#v170QuizNext');
+    }
+    localizedView.click('#v170QuizNextBatch');
+    assert.strictEqual(localizedView.doc.activeElement, localizedView.quiz.querySelector('#v170QuizPrompt'));
+    assertDisplayedOptions(localizedView, ui.buildQuestion(batch.end % 500, locale));
   }
 }
 assert.strictEqual(localizedMountedAnswers, 1560);
+console.log('V170_PRACTICE_FOCUS_SUMMARY=' + JSON.stringify({
+  entries: 500, batchesPerLocale: 20, locales: ['en', 'zh-TW', 'bi'],
+  localizedPickerFocusChecks: 60, localizedNextFocusChecks: 1560,
+  localizedRestartFocusChecks: 60, localizedNextBatchFocusChecks: 60,
+  restartTraversalAnswers: 1500, initialMountFocusUnchanged: true,
+  searchAndLocaleFocusPreserved: true, fixture: 'mounted DOM event fixture',
+  realBrowserOrScreenReaderCertified: false, newLinguisticAssessments: 0,
+  editorialDecisionsApplied: 0, persistentProgressRecorded: false, promotionPerformed: false
+}));
 assert.throws(() => ui.buildQuestion(0, 'unsupported'), /Unsupported practice locale/);
 assert.throws(() => ui.checkAnswer(0, '', 'unsupported'), /Unsupported practice locale/);
 assert.strictEqual(ui.buildQuestion(500, 'zh-TW'), null);
