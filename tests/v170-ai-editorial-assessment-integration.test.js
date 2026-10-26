@@ -414,7 +414,8 @@ assert.deepStrictEqual(kasaAlternativeRow.candidateDraft,kasaAlternativeReport.p
 assert.strictEqual(ownerPacket.alternativeCandidateFullEntryAssessmentCount,1);
 assert.strictEqual(ownerPacket.unselectedAlternativeContentProposalCount,1);
 assert.throws(()=>manifest.manifest(workbook.prepare(),[kasaAlternativeReport]),/Unsupported review decision/);
-assert.throws(()=>resolution.assess([kasaAlternativeReport]),/disposition/);
+assert.deepStrictEqual(kasaAlternativeRow.linguisticRisks,[]);
+assert.throws(()=>resolution.assess([kasaAlternativeReport]),/Unknown linguistic risk selection/);
 console.log('V170_AI_KASA_ALTERNATIVE_REPORT='+JSON.stringify(kasaAlternativeReport));
 const masterLocaleApi=require('../web/data/v170-ai-master-locale-dependency-proposal.js');
 const relatedMasterEntry=master.entries.find(r=>r.id==='V001148');
