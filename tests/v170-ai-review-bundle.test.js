@@ -16,6 +16,18 @@ const packet={schema:'V170-AI-EDITORIAL-PACKET-1',totalAllocated:500,fullEntryAs
  scopedProposalRecheckCount:46,flaggedEntryCount:63,riskAssignmentCount:64,records,
  primaryAIRecommendationCounts:{AI_RECOMMEND_ACCEPT:80,AI_RECOMMEND_CORRECT:6,DEFER_FOR_EVIDENCE:221,REJECT_CANDIDATE:193},
  currentDraftChanges:0,sourceMutations:0,editorialDecisionsApplied:0,riskClosures:0,promotionPerformed:false};
+// Reuse the recorded scoped report only to exercise artifact preservation; this
+// fixture does not independently verify its dictionary evidence or Japanese.
+const dependencyApi=require('../web/data/v170-ai-master-locale-dependency-proposal.js');
+const dependencyMaster=require('../web/data/master-vocabulary.js').entries.find(r=>r.id==='V001148');
+const dependencyPlan=require('../web/data/v170-ai-full-entry-assessment-data-020.js').find(r=>r.selectionId===ids[4]);
+const dependency=dependencyApi.prepare(dependencyMaster,dependencyPlan.expectedWorkbookRow);
+records[4].sourceRef=dependency.sourceRef;
+records[4].fullEntryAssessment.sourceSnapshot=clone(dependency.sourceSnapshot);
+records[4].fullEntryAssessment.dimensions={curriculumRegister:{curriculumRegisterEvidence:clone(dependency.priorCurriculumEvidence)}};
+records[4].scopedMasterLocaleDependencyProposal=clone(dependency);
+packet.scopedMasterLocaleDependencyProposalCount=1;
+packet.unappliedRelatedMasterGlossProposals=1;
 const reassessmentDimensions=['headwordKana','romaji','orthographyPos','meanings','japaneseExample','exampleKana','english','traditionalChinese','curriculumRegister','collisions','sourceTraceability'];
 for(const index of [0,1,5,6,7,8]){const row=records[index];row.candidateDraft={fixture:index};
  row.candidateFullEntryReassessment={assessmentScope:'FULL_ENTRY_AI_REASSESSMENT_OF_UNAPPLIED_CANDIDATE',reviewerType:'AI',reviewerId:'GPT-6',
@@ -45,6 +57,8 @@ try{
  const checked=bundle.verify(dir,commit);assert.strictEqual(checked.filesVerified,5);assert.strictEqual(checked.priorityReferences,5);
  assert.strictEqual(checked.fullEntryAIRecommendations,500);assert.strictEqual(checked.approvedMaster,1500);
  assert.strictEqual(checked.candidateVersionFullEntryAIReassessments,6);
+ assert.strictEqual(checked.scopedRelatedMasterLocaleAIRecommendations,1);
+ assert.strictEqual(checked.unappliedRelatedMasterGlossProposals,1);
  assert.strictEqual(checked.newLinguisticAssessments,0);assert.strictEqual(checked.editorialDecisionsApplied,0);
  assert(manifest.files.every(r=>r.bytes>0&&/^[a-f0-9]{64}$/.test(r.sha256)));
  assert.deepStrictEqual(fs.readdirSync(dir).map(n=>[n,fs.readFileSync(path.join(dir,n),'utf8')]),fileBefore,'Verification must not write files');
@@ -61,6 +75,9 @@ try{
   ['editorial-packet.json',packet,r=>r.records[1].linguisticRisks=[]],
   ['editorial-packet.json',packet,r=>delete r.records[5].candidateFullEntryReassessment.dimensions.exampleKana],
   ['editorial-packet.json',packet,r=>r.candidateFullEntryReassessmentSummary.distinctAssessedVocabularyEntries=506],
+  ['editorial-packet.json',packet,r=>r.scopedMasterLocaleDependencyProposalCount=0],
+  ['editorial-packet.json',packet,r=>r.unappliedRelatedMasterGlossProposals=48],
+  ['editorial-packet.json',packet,r=>r.records[49].scopedMasterLocaleDependencyProposal=clone(dependency)],
   ['priority-docket.json',docket,r=>r.records[0].fullEntryAssessment.original.fixtureValue='stale'],
   ['priority-docket.json',docket,r=>r.fullCorpus.provisionalEntries=5],
   ['priority-docket.json',docket,r=>r.fullCorpus.pendingEditorialDecisions=5],
@@ -73,5 +90,46 @@ try{
  }
  fs.unlinkSync(path.join(dir,'priority-docket.md'));assert.throws(()=>bundle.verify(dir,commit),/ENOENT/);restore();
  assert.strictEqual(bundle.verify(dir,commit).unappliedProposalBearingEntries,47);
+ // Change both copies together so exact docket/packet equality cannot hide the
+ // missing scope check. Rejection must precede manifest hash comparison.
+ for(const change of [
+  r=>delete r.scopedMasterLocaleDependencyProposal,
+  r=>r.scopedMasterLocaleDependencyProposal.masterChanges=1,
+  r=>r.scopedMasterLocaleDependencyProposal.proposed.candidate='原因',
+  r=>r.scopedMasterLocaleDependencyProposal.reviewerType='HUMAN',
+  r=>r.scopedMasterLocaleDependencyProposal.editorialDecision='ACCEPT',
+  r=>r.scopedMasterLocaleDependencyProposal.independentBilingualCertification=true,
+  r=>r.scopedMasterLocaleDependencyProposal.newFullEntryAssessments=1,
+  r=>r.scopedMasterLocaleDependencyProposal.masterCorrectionApplied=true,
+  r=>r.scopedMasterLocaleDependencyProposal.citations[0].verifiedOn='2026-10-25',
+  r=>r.scopedMasterLocaleDependencyProposal.failedReferences[0].verifiedOn='2026-10-26',
+  r=>r.scopedMasterLocaleDependencyProposal.sourceSnapshot.sourceRef='Source005:OTHER',
+  r=>r.fullEntryAssessment.sourceSnapshot.sourceRef='Source005:OTHER',
+  r=>r.fullEntryAssessment.dimensions.curriculumRegister.curriculumRegisterEvidence.masterBilingualValidationPerformed=true
+ ]){
+  const changedPacket=clone(packet),changedDocket=clone(docket);
+  change(changedPacket.records[4]);change(changedDocket.records[4]);
+  write('editorial-packet.json',changedPacket);write('priority-docket.json',changedDocket);
+  assert.throws(()=>bundle.verify(dir,commit),/consistency check/);restore();
+ }
+ // Object key order is not evidence drift; canonical digesting must accept an
+ // equivalent report when a fresh manifest binds the newly serialized bytes.
+ const reorderedPacket=clone(packet),reorderedDocket=clone(docket);
+ for(const artifact of [reorderedPacket,reorderedDocket]){
+  artifact.records[4].scopedMasterLocaleDependencyProposal=Object.fromEntries(Object.entries(dependency).reverse());
+ }
+ write('editorial-packet.json',reorderedPacket);write('priority-docket.json',reorderedDocket);
+ fs.unlinkSync(manifestPath);bundle.create(dir,commit);
+ assert.strictEqual(bundle.verify(dir,commit).unappliedRelatedMasterGlossProposals,1);
+ restore();write('review-bundle-manifest.json',saved);
+ // Isolate the verifier with only built-in imports available. Actual CLI use
+ // against source-bound exports is separately exercised by native CI.
+ const isolated={exports:{}};
+ require('vm').runInNewContext(fs.readFileSync(path.join(__dirname,'../scripts/v170-review-bundle.js'),'utf8'),{
+  module:isolated,require:name=>{assert(['fs','path','crypto'].includes(name),'Unexpected verifier dependency '+name);return require(name);}
+ });
+ const isolatedSummary=isolated.exports.verify(dir,commit);
+ assert.strictEqual(isolatedSummary.scopedRelatedMasterLocaleAIRecommendations,1);
+ assert.strictEqual(isolatedSummary.unappliedProposalBearingEntries,47);
 }finally{fs.rmSync(dir,{recursive:true,force:true});}
 console.log('PASS: offline five-file review bundle rejects changed bytes, missing files, stale/mixed records, count/approval drift, wrong expected commit and manifest overwrite; no linguistic certification');

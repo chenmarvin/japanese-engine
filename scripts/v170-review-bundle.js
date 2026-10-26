@@ -4,8 +4,13 @@ const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const names=Object.freeze(['editorial-packet.json','editorial-packet.md','priority-orthography.json','priority-docket.json','priority-docket.md']);
 const ids=Object.freeze(['000286','000291','000347','000376','000396'].map(s=>'V170S005D'+s));
 const manifestName='review-bundle-manifest.json';
+// Canonical report bytes matched to both successful native CI exports at
+// 821b683d7368cf9744168e2fe3db4957f344c42f. This is a recorded-content baseline,
+// not dictionary verification, a signature, or independent Git authentication.
+const masterLocaleReportDigest='6f3a41a0e036cc30f288d263e10874bd37187306557867f19b015c12c61dcb5a';
 function stable(x){return Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;}
 const same=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
+const digest=value=>crypto.createHash('sha256').update(JSON.stringify(stable(value))).digest('hex');
 function inspect(directory,sourceCommit){
  if(typeof directory!=='string'||!directory.trim())throw new TypeError('Bundle directory required');
  if(typeof sourceCommit!=='string'||!/^[a-f0-9]{40}$/.test(sourceCommit))throw new TypeError('Expected source commit must be 40 lowercase hex characters');
@@ -32,6 +37,20 @@ function inspect(directory,sourceCommit){
   actualCounts[row.primaryAIRecommendation]++;
  }
  if(!same(actualCounts,packet.primaryAIRecommendationCounts)||!same(actualCounts,{AI_RECOMMEND_ACCEPT:80,AI_RECOMMEND_CORRECT:6,DEFER_FOR_EVIDENCE:221,REJECT_CANDIDATE:193}))reject();
+ const masterDependencies=packet.records.filter(r=>r.scopedMasterLocaleDependencyProposal);
+ if(masterDependencies.length!==1||packet.scopedMasterLocaleDependencyProposalCount!==1||packet.unappliedRelatedMasterGlossProposals!==1)reject();
+ for(const row of masterDependencies){
+  const report=row.scopedMasterLocaleDependencyProposal;
+  if(row.selectionId!==ids[4]||row.primaryAIRecommendation!=='DEFER_FOR_EVIDENCE'||
+   report.selectionId!==row.selectionId||report.sourceRef!==row.sourceRef||report.targetMasterId!=='V001148'||
+   report.newScopedAIRecommendations!==1||report.newMasterGlossProposals!==1||report.newProvisionalContentProposals!==0||
+   report.newFullEntryAssessments!==0||report.distinctEntryCoverageIncrement!==0||
+   digest(report)!==masterLocaleReportDigest||
+   !same(report.sourceSnapshot,row.fullEntryAssessment.sourceSnapshot)||
+   !same(report.priorCurriculumEvidence,row.fullEntryAssessment.dimensions?.curriculumRegister?.curriculumRegisterEvidence)||
+   !same(Object.fromEntries(['id','japanese','kana','pos','meanings'].map(k=>[k,report.masterRecordSnapshot[k]])),
+    report.priorCurriculumEvidence.relatedMasterSnapshot))reject();
+ }
  const reassessed=packet.records.filter(r=>r.candidateFullEntryReassessment),reassessmentScope=packet.candidateFullEntryReassessmentSummary;
  const requiredDimensions=['headwordKana','romaji','orthographyPos','meanings','japaneseExample','exampleKana','english','traditionalChinese','curriculumRegister','collisions','sourceTraceability'];
  if(reassessed.length!==6||reassessmentScope?.candidateVersionFullEntryAssessments!==6||reassessmentScope.dimensionJudgments!==66||
@@ -68,6 +87,7 @@ function inspect(directory,sourceCommit){
  return {schema:'V170-AI-REVIEW-BUNDLE-1',sourceCommit,sourceCommitAuthority:'CALLER_SUPPLIED_EXPECTED_BRANCH_HEAD_NOT_INDEPENDENT_GIT_AUTHENTICATION',
   files:names.map(name=>({name,bytes:bytes.get(name).length,sha256:crypto.createHash('sha256').update(bytes.get(name)).digest('hex')})),
   scope:{approvedMaster:1500,provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,candidateVersionFullEntryAIReassessments:6,priorityReferences:5,
+   scopedRelatedMasterLocaleAIRecommendations:masterDependencies.length,unappliedRelatedMasterGlossProposals:masterDependencies.length,
    unappliedProposalBearingEntries:47,pendingEditorialDecisions:500},
   verificationScope:'EXPORTED_BYTES_AND_CROSS_FILE_CONSISTENCY_ONLY_NOT_LINGUISTIC_OR_SOURCE_CERTIFICATION',
   newLinguisticAssessments:0,newFullEntryAssessments:0,editorialDecisionsApplied:0,promotionPerformed:false};
