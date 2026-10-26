@@ -402,6 +402,20 @@ assert.strictEqual(readiness.audit().reviewDecisionCounts.PENDING,500);
 assert.strictEqual(readiness.audit().riskResolved,0);
 const editorialPacket=require('../web/data/v170-ai-editorial-packet.js');
 const ownerPacket=editorialPacket.prepare();
+const kasaAlternativeApi=require('../web/data/v170-ai-kasa-alternative-assessment.js');
+const kasaAlternativeRow=ownerPacket.records.find(r=>r.selectionId==='V170S005D000173');
+const kasaAlternativeReport=kasaAlternativeApi.prepare(kasaAlternativeRow);
+assert.strictEqual(kasaAlternativeApi.validate(kasaAlternativeReport,kasaAlternativeRow).dimensionJudgments,11);
+assert.deepStrictEqual(kasaAlternativeRow.alternativeCandidateFullEntryAssessment,kasaAlternativeReport);
+assert.deepStrictEqual(kasaAlternativeReport.sourceSnapshot,fullById.get(kasaAlternativeRow.selectionId).sourceSnapshot);
+assert.deepStrictEqual(kasaAlternativeReport.previousCandidateFullEntryAssessment,kasaAlternativeRow.candidateFullEntryReassessment);
+assert.deepStrictEqual(kasaAlternativeReport.retainedCitations,fullById.get(kasaAlternativeRow.selectionId).citations);
+assert.deepStrictEqual(kasaAlternativeRow.candidateDraft,kasaAlternativeReport.priorCandidateDraft);
+assert.strictEqual(ownerPacket.alternativeCandidateFullEntryAssessmentCount,1);
+assert.strictEqual(ownerPacket.unselectedAlternativeContentProposalCount,1);
+assert.throws(()=>manifest.manifest(workbook.prepare(),[kasaAlternativeReport]),/Unsupported review decision/);
+assert.throws(()=>resolution.assess([kasaAlternativeReport]),/disposition/);
+console.log('V170_AI_KASA_ALTERNATIVE_REPORT='+JSON.stringify(kasaAlternativeReport));
 const masterLocaleApi=require('../web/data/v170-ai-master-locale-dependency-proposal.js');
 const relatedMasterEntry=master.entries.find(r=>r.id==='V001148');
 const masterLocaleSource=workbook.prepare().batches.flatMap(b=>b.records).find(r=>r.selectionId==='V170S005D000396');
@@ -481,6 +495,8 @@ console.log('V170_CURRENT_EXAMPLE_SCOPE_AUDIT_REPORT='+JSON.stringify({...native
  currentDraftChanges:0,sourceMutations:0,riskClosures:0,promotionPerformed:false}));
 const ownerPacketSummary={schema:ownerPacket.schema,totalAllocated:ownerPacket.totalAllocated,
  candidateVersionFullEntryReassessments:ownerPacket.candidateFullEntryReassessmentSummary.candidateVersionFullEntryAssessments,
+ unselectedAlternativeFullEntryAIAssessments:ownerPacket.alternativeCandidateFullEntryAssessmentCount,
+ unselectedAlternativeContentProposals:ownerPacket.unselectedAlternativeContentProposalCount,
  scopedMasterLocaleDependencyProposalCount:ownerPacket.scopedMasterLocaleDependencyProposalCount,
  unappliedRelatedMasterGlossProposals:ownerPacket.unappliedRelatedMasterGlossProposals,
  entries:ownerPacket.records.length,batches:ownerPacket.practiceBatchCount,
@@ -551,6 +567,7 @@ console.log('V170_AI_PRIORITY_DOCKET_SUMMARY='+JSON.stringify({schema:priorityDo
  priorityEntries:priorityDocket.priorityEntries,fullEntryAssessmentReferences:priorityDocket.fullEntryAssessmentReferences,
  fullCorpus:priorityDocket.fullCorpus,priorityScope:priorityDocket.priorityScope,newLinguisticAssessments:0,newFullEntryAssessments:0,
  candidateVersionReassessmentScope:priorityDocket.candidateVersionReassessmentScope,
+ alternativeCandidateAssessmentScope:priorityDocket.alternativeCandidateAssessmentScope,
  freshLookups:0,editorialDecisionsApplied:0,currentDraftChanges:0,sourceMutations:0,riskClosures:0,promotionPerformed:false}));
 console.log('PASS: read-only owner packet joins all 500 current/source assessments, 46 original proposals and one separate scoped example (47 unapplied entries) across 20 batches without fabricating editorial decisions');
 console.log('V170_AI_SOURCE_CAPABILITY_REPORT='+JSON.stringify(sourceCapabilityReport));

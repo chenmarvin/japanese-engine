@@ -4,13 +4,13 @@ const bundle=require('../scripts/v170-review-bundle.js');
 const clone=x=>JSON.parse(JSON.stringify(x)),commit='1234567890abcdef1234567890abcdef12345678';
 // Synthetic artifact records test byte/relationship integrity, not Japanese quality.
 const ids=['000286','000291','000347','000376','000396'].map(s=>'V170S005D'+s);
-const records=Array.from({length:500},(_,i)=>({selectionId:ids[i]||'FIXTURE'+i,sourceRef:'Fixture:'+i,
+const records=Array.from({length:500},(_,i)=>({selectionId:ids[i]||(i===5?'V170S005D000173':'FIXTURE'+i),sourceRef:'Fixture:'+i,
  practiceBatchNumber:Math.floor(i/25)+1,primaryAIRecommendation:i<221?'DEFER_FOR_EVIDENCE':i<301?'AI_RECOMMEND_ACCEPT':i<307?'AI_RECOMMEND_CORRECT':'REJECT_CANDIDATE',
  editorialDecision:'PENDING',reviewerApproved:false,eligibleForPromotion:false,currentDraftChangeApplied:false,
  sourceMutationPerformed:false,promotionPerformed:false,linguisticRisks:i<63?(i===0?['SOURCE_READING_CONFLICT','HEADWORD_SURFACE_REQUIRES_INSPECTION']:['SOURCE_READING_CONFLICT']):[],
  ...(i===0||i===1?{scopedExampleProposal:{synthetic:true}}:{}),
  ...(i===1||i===3||(i>=5&&i<49)?{scopedProposalRecheck:{synthetic:true}}:{}),
- fullEntryAssessment:{reviewerType:'AI',reviewerId:'GPT-6',sourceSnapshot:{selectionId:ids[i]||'FIXTURE'+i,fixture:true},original:{fixtureValue:i}}}));
+ fullEntryAssessment:{reviewerType:'AI',reviewerId:'GPT-6',citations:[],sourceSnapshot:{selectionId:ids[i]||(i===5?'V170S005D000173':'FIXTURE'+i),fixture:true},original:{fixtureValue:i}}}));
 const packet={schema:'V170-AI-EDITORIAL-PACKET-1',totalAllocated:500,fullEntryAssessmentCount:500,practiceBatchCount:20,
  approvedMasterCount:1500,pendingEditorialDecisions:500,unappliedProposalBearingEntries:47,scopedExampleProposalCount:2,
  scopedProposalRecheckCount:46,flaggedEntryCount:63,riskAssignmentCount:64,records,
@@ -29,15 +29,32 @@ records[4].scopedMasterLocaleDependencyProposal=clone(dependency);
 packet.scopedMasterLocaleDependencyProposalCount=1;
 packet.unappliedRelatedMasterGlossProposals=1;
 const reassessmentDimensions=['headwordKana','romaji','orthographyPos','meanings','japaneseExample','exampleKana','english','traditionalChinese','curriculumRegister','collisions','sourceTraceability'];
-for(const index of [0,1,5,6,7,8]){const row=records[index];row.candidateDraft={fixture:index};
+for(const index of [0,1,5,6,7,8]){const row=records[index];row.candidateDraft=index===5?{fixture:index,coreExampleJapanese:'OLD_JP',coreExampleKana:'OLD_KANA',coreExampleTranslations:{en:'OLD_EN','zh-TW':'OLD_ZH'}}:{fixture:index};
  row.candidateFullEntryReassessment={assessmentScope:'FULL_ENTRY_AI_REASSESSMENT_OF_UNAPPLIED_CANDIDATE',reviewerType:'AI',reviewerId:'GPT-6',
   recommendation:'DEFER_FOR_EVIDENCE',editorialDecision:'PENDING',reviewerApproved:false,eligibleForPromotion:false,currentDraftChanges:0,sourceMutations:0,riskClosures:0,promotionPerformed:false,
   candidateDraft:clone(row.candidateDraft),originalFullEntryAssessment:clone(row.fullEntryAssessment),dimensions:Object.fromEntries(reassessmentDimensions.map(k=>[k,{finding:'SYNTHETIC_TEST_ONLY'}]))};
 }
 packet.candidateFullEntryReassessmentSummary={candidateVersionFullEntryAssessments:6,dimensionJudgments:66,distinctAssessedVocabularyEntries:500,
  selectionIds:records.filter(r=>r.candidateFullEntryReassessment).map(r=>r.selectionId),recommendationCounts:{DEFER_FOR_EVIDENCE:6}};
+const alternativeRow=records[5];alternativeRow.currentDraft={fixture:'CURRENT'};alternativeRow.fullEntryAssessment.citations=[];
+const alternativeDraft={...clone(alternativeRow.candidateDraft),coreExampleJapanese:'NEW_JP',coreExampleKana:'NEW_KANA',coreExampleTranslations:{en:'NEW_EN','zh-TW':'NEW_ZH'}};
+alternativeRow.alternativeCandidateFullEntryAssessment={selectionId:alternativeRow.selectionId,sourceRef:alternativeRow.sourceRef,
+ assessmentScope:'FULL_ENTRY_AI_ASSESSMENT_OF_UNSELECTED_ALTERNATIVE',reviewerType:'AI',reviewerId:'GPT-6',recommendation:'DEFER_FOR_EVIDENCE',
+ editorialDecision:'PENDING',reviewerApproved:false,eligibleForPromotion:false,alternativeStatus:'UNSELECTED_NOT_THE_COMBINED_PACKET_CANDIDATE',
+ newFullEntryAssessments:1,newAlternativeContentProposals:1,newProvisionalProposalBearingEntries:0,originalCorpusAssessmentIncrement:0,distinctEntryCoverageIncrement:0,freshLookups:0,
+ newLinguisticAssessments:1,newScopedOnlyAssessments:0,newContentProposals:1,approvalImplied:false,originalSource005LicensingReconstructed:false,
+ currentDraftChanges:0,sourceMutations:0,contentProposalsApplied:0,editorialDecisionsApplied:0,riskClosures:0,promotionPerformed:false,
+ candidateSentenceNewlyAttested:false,kanaIndependentlyVerified:false,translationsIndependentlyVerified:false,
+ currentDraft:clone(alternativeRow.currentDraft),priorCandidateDraft:clone(alternativeRow.candidateDraft),
+ previousCandidateFullEntryAssessment:clone(alternativeRow.candidateFullEntryReassessment),sourceSnapshot:clone(alternativeRow.fullEntryAssessment.sourceSnapshot),retainedCitations:[],
+ dimensionsConsidered:11,dimensions:Object.fromEntries(reassessmentDimensions.map(k=>[k,{finding:'SYNTHETIC_TEST_ONLY'}])),
+ proposed:{contentChangeApplied:false,selectedAsCombinedCandidate:false,sourcePreserved:true,newContentProposal:true,authorship:'GPT6_AI_COMPOSITION_NOT_SOURCE_QUOTATION',candidateDraft:alternativeDraft,
+  fieldChanges:['coreExampleJapanese','coreExampleKana','coreExampleTranslations.en','coreExampleTranslations.zh-TW'].map(field=>({field,
+   priorCandidate:field.split('.').reduce((x,k)=>x[k],alternativeRow.candidateDraft),alternative:field.split('.').reduce((x,k)=>x[k],alternativeDraft)}))}};
+packet.alternativeCandidateFullEntryAssessmentCount=1;packet.unselectedAlternativeContentProposalCount=1;
 const docket={schema:'V170-AI-PRIORITY-DOCKET-1',selectionIds:ids,priorityEntries:5,fullEntryAssessmentReferences:5,records:clone(records.slice(0,5)),
  candidateVersionReassessmentScope:{fullCorpus:6,prioritySubset:2,newDistinctVocabularyEntries:0},
+ alternativeCandidateAssessmentScope:{fullCorpus:1,prioritySubset:0,newDistinctVocabularyEntries:0},
  fullCorpus:{provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,primaryAIRecommendationCounts:clone(packet.primaryAIRecommendationCounts),
   approvedMaster:1500,pendingEditorialDecisions:500,unappliedProposalBearingEntries:47,originalProposalRechecks:46,
   olderRevisedProposalEntries:4,scopedExampleProposals:2,flaggedEntries:63,riskAssignments:64},
@@ -59,6 +76,8 @@ try{
  assert.strictEqual(checked.candidateVersionFullEntryAIReassessments,6);
  assert.strictEqual(checked.scopedRelatedMasterLocaleAIRecommendations,1);
  assert.strictEqual(checked.unappliedRelatedMasterGlossProposals,1);
+ assert.strictEqual(checked.unselectedAlternativeFullEntryAIAssessments,1);
+ assert.strictEqual(checked.unselectedAlternativeContentProposals,1);
  assert.strictEqual(checked.newLinguisticAssessments,0);assert.strictEqual(checked.editorialDecisionsApplied,0);
  assert(manifest.files.every(r=>r.bytes>0&&/^[a-f0-9]{64}$/.test(r.sha256)));
  assert.deepStrictEqual(fs.readdirSync(dir).map(n=>[n,fs.readFileSync(path.join(dir,n),'utf8')]),fileBefore,'Verification must not write files');
@@ -75,6 +94,11 @@ try{
   ['editorial-packet.json',packet,r=>r.records[1].linguisticRisks=[]],
   ['editorial-packet.json',packet,r=>delete r.records[5].candidateFullEntryReassessment.dimensions.exampleKana],
   ['editorial-packet.json',packet,r=>r.candidateFullEntryReassessmentSummary.distinctAssessedVocabularyEntries=506],
+  ['editorial-packet.json',packet,r=>delete r.records[5].alternativeCandidateFullEntryAssessment],
+  ['editorial-packet.json',packet,r=>r.records[5].alternativeCandidateFullEntryAssessment.proposed.selectedAsCombinedCandidate=true],
+  ['editorial-packet.json',packet,r=>r.records[5].alternativeCandidateFullEntryAssessment.proposed.candidateDraft.canonicalHeadword='OTHER'],
+  ['editorial-packet.json',packet,r=>r.records[5].alternativeCandidateFullEntryAssessment.newProvisionalProposalBearingEntries=1],
+  ['editorial-packet.json',packet,r=>r.records[5].alternativeCandidateFullEntryAssessment.previousCandidateFullEntryAssessment.editorialDecision='ACCEPT'],
   ['editorial-packet.json',packet,r=>r.scopedMasterLocaleDependencyProposalCount=0],
   ['editorial-packet.json',packet,r=>r.unappliedRelatedMasterGlossProposals=48],
   ['editorial-packet.json',packet,r=>r.records[49].scopedMasterLocaleDependencyProposal=clone(dependency)],

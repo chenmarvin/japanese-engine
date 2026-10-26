@@ -31,6 +31,9 @@ const packetFullApi={coverage:()=>baseCoverage,prepare:n=>baseReports[n-1]};
 const packetScopedApi={prepare:()=>scoped,validate:r=>assert.strictEqual(r,scoped)};
 function packet(overrides={}){return load('web/data/v170-ai-editorial-packet.js',{'./v170-ai-full-entry-assessment.js':packetFullApi,'./v170-ai-proposal-recheck.js':packetScopedApi,...overrides});}
 const owner=packet(),review=owner.prepare();
+assert.strictEqual(review.alternativeCandidateFullEntryAssessmentCount,1);
+assert.strictEqual(review.unselectedAlternativeContentProposalCount,1);
+assert.strictEqual(review.records.find(r=>r.alternativeCandidateFullEntryAssessment).selectionId,'V170S005D000173');
 assert.strictEqual(review.scopedMasterLocaleDependencyProposalCount,1);
 assert.strictEqual(review.unappliedRelatedMasterGlossProposals,1);
 const masterDependencyRow=review.records.find(r=>r.selectionId==='V170S005D000396');

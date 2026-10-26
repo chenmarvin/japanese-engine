@@ -36,6 +36,8 @@ function prepare(){
    scopedExampleProposals:packet.scopedExampleProposalCount,flaggedEntries:packet.flaggedEntryCount,riskAssignments:packet.riskAssignmentCount},
   candidateVersionReassessmentScope:{fullCorpus:packet.candidateFullEntryReassessmentSummary.candidateVersionFullEntryAssessments,
    prioritySubset:records.filter(r=>r.candidateFullEntryReassessment).length,newDistinctVocabularyEntries:0},
+  alternativeCandidateAssessmentScope:{fullCorpus:packet.alternativeCandidateFullEntryAssessmentCount,
+   prioritySubset:records.filter(r=>r.alternativeCandidateFullEntryAssessment).length,newDistinctVocabularyEntries:0},
   priorityScope:{pendingEditorialDecisions:records.length,flaggedEntries:records.filter(r=>r.linguisticRisks.length).length,
    riskAssignments:records.reduce((n,r)=>n+r.linguisticRisks.length,0),
    proposalBearingEntries:records.filter(r=>r.scopedProposalRecheck||r.scopedExampleProposal).length,
@@ -59,6 +61,7 @@ function renderMarkdown(report){
   'Scope: five references to existing full-entry assessments; zero new assessments or lookups. The full corpus remains 500 provisional entries / 20 batches / 500 full-entry AI recommendations / 1,500 approved Master entries.','',
   'Priority subset: '+report.priorityScope.proposalBearingEntries+' unapplied proposal-bearing entries, '+report.priorityScope.scopedExampleProposals+' scoped example proposals, '+report.priorityScope.flaggedEntries+' flagged entries / '+report.priorityScope.riskAssignments+' assignments. Full-corpus unapplied union: '+report.fullCorpus.unappliedProposalBearingEntries+' entries. Subset counts do not replace full-corpus counts.',''];
  out.push('Separate candidate-version full-entry AI reassessments: '+report.candidateVersionReassessmentScope.fullCorpus+' across the full corpus, '+report.candidateVersionReassessmentScope.prioritySubset+' in this priority subset; all remain DEFER. No additional vocabulary entries or approvals.','');
+ out.push('Separate unselected-alternative full-entry AI assessments: '+report.alternativeCandidateAssessmentScope.fullCorpus+' across the corpus, '+report.alternativeCandidateAssessmentScope.prioritySubset+' in this subset. The 笠 alternative does not change these five priority records or the six combined-candidate reports.','');
  for(const row of report.records){
   const route=row.recordedAIReviewRoute;
   out.push('## '+cell(row.identity.sourceHeadword)+' / '+cell(row.identity.sourceKana)+' — '+row.selectionId,'',

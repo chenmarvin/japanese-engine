@@ -9,6 +9,7 @@ The verifier uses only Node built-ins and the downloaded files. It does not requ
 - Recommendation counts are 80/6/221/193; proposal/recheck/example totals remain 47/46/2; flagged entries and assignments remain 63/64, recomputed from the rows.
 - The five docket records exactly equal their corresponding full-packet records, retaining five original assessment references, three proposal-bearing entries, two scoped examples and six assignments.
 - Six separate candidate-version full-entry AI reassessments cover 66 dimensions, all DEFER; the priority subset contains two. Their candidate/original snapshots match the packet, without inflating 500 distinct vocabulary entries to 506.
+- One separate unselected 笠 alternative has an additional full-entry AI assessment (11 judgments) and one alternative content proposal. Its source/current/prior-candidate/citation snapshots and previous candidate assessment must match the packet. Exactly four example fields may differ in the alternative; selection, applied changes, independent certification and an increment in distinct vocabulary coverage are rejected. The priority subset contains zero alternatives. This report does not replace any of the six combined-candidate reports or increase the original 500-entry coverage.
 - Exactly one scoped related-Master locale AI recommendation and one unapplied Master-only gloss proposal remain separate from the 47 provisional proposal-bearing entries. The proposal must be the recorded 理由 report, attached only to 事由, and preserve the corresponding original source/curriculum snapshots. Missing/duplicate records, altered evidence/dates/approval flags or cross-snapshot drift fail consistency checks even when both packet and docket are changed together.
 - The separate orthography report retains its five AI deferrals and the same original/source snapshots. No approval, applied draft/source change or promotion is claimed by these reports.
 
@@ -29,6 +30,12 @@ The manifest and `V170_AI_REVIEW_BUNDLE_SUMMARY` now expose
 `scopedRelatedMasterLocaleAIRecommendations: 1` and
 `unappliedRelatedMasterGlossProposals: 1`. They count existing report material;
 the verifier authors zero recommendations or proposals.
+
+They also expose `unselectedAlternativeFullEntryAIAssessments: 1` and
+`unselectedAlternativeContentProposals: 1`. These refer to the separately authored
+笠 report, not new work by the verifier or a selected/applied version. The corpus
+still has 47 distinct provisional proposal-bearing entries because 笠 already
+belongs to that set. See [the alternative report](../reviews/v170-kasa-alternative-full-entry-2026-10-26.md).
 
 ## Commands
 

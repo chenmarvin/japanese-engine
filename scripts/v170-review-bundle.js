@@ -64,10 +64,38 @@ function inspect(directory,sourceCommit){
     !same(Object.keys(r.dimensions||{}).sort(),requiredDimensions.sort());
   }))reject();
  const selected=ids.map(id=>packet.records.find(r=>r.selectionId===id));
+ const alternatives=packet.records.filter(r=>r.alternativeCandidateFullEntryAssessment);
+ if(packet.alternativeCandidateFullEntryAssessmentCount!==1||packet.unselectedAlternativeContentProposalCount!==1||alternatives.length!==1)reject();
+ for(const row of alternatives){const report=row.alternativeCandidateFullEntryAssessment;
+  if(row.selectionId!=='V170S005D000173'||report.selectionId!==row.selectionId||report.sourceRef!==row.sourceRef||
+   report.assessmentScope!=='FULL_ENTRY_AI_ASSESSMENT_OF_UNSELECTED_ALTERNATIVE'||report.reviewerType!=='AI'||report.reviewerId!=='GPT-6'||
+   report.recommendation!=='DEFER_FOR_EVIDENCE'||report.editorialDecision!=='PENDING'||report.reviewerApproved!==false||report.eligibleForPromotion!==false||
+   report.alternativeStatus!=='UNSELECTED_NOT_THE_COMBINED_PACKET_CANDIDATE'||report.newFullEntryAssessments!==1||
+   report.newLinguisticAssessments!==1||report.newScopedOnlyAssessments!==0||report.newContentProposals!==1||
+   report.newAlternativeContentProposals!==1||report.newProvisionalProposalBearingEntries!==0||report.originalCorpusAssessmentIncrement!==0||report.distinctEntryCoverageIncrement!==0||report.freshLookups!==0||
+   report.currentDraftChanges!==0||report.sourceMutations!==0||report.contentProposalsApplied!==0||report.editorialDecisionsApplied!==0||report.riskClosures!==0||report.promotionPerformed!==false||
+   report.proposed?.contentChangeApplied!==false||report.proposed.selectedAsCombinedCandidate!==false||report.proposed.sourcePreserved!==true||report.proposed.newContentProposal!==true||
+   report.proposed.authorship!=='GPT6_AI_COMPOSITION_NOT_SOURCE_QUOTATION'||report.approvalImplied!==false||report.originalSource005LicensingReconstructed!==false||
+   report.candidateSentenceNewlyAttested!==false||report.kanaIndependentlyVerified!==false||report.translationsIndependentlyVerified!==false||
+   !same(report.priorCandidateDraft,row.candidateDraft)||!same(report.previousCandidateFullEntryAssessment,row.candidateFullEntryReassessment)||
+   !same(report.currentDraft,row.currentDraft)||
+   !same(report.sourceSnapshot,row.fullEntryAssessment.sourceSnapshot)||!same(report.retainedCitations,row.fullEntryAssessment.citations)||
+   !same(Object.keys(report.dimensions||{}).sort(),requiredDimensions.sort())||report.dimensionsConsidered!==11||
+   !same(report.proposed.fieldChanges?.map(f=>f.field),['coreExampleJapanese','coreExampleKana','coreExampleTranslations.en','coreExampleTranslations.zh-TW']))reject();
+  const expected=JSON.parse(JSON.stringify(row.candidateDraft));
+  for(const change of report.proposed.fieldChanges){
+   const parts=change.field.split('.'),old=parts.reduce((x,k)=>x?.[k],row.candidateDraft),next=parts.reduce((x,k)=>x?.[k],report.proposed.candidateDraft);
+   if(change.priorCandidate!==old||change.alternative!==next||typeof next!=='string'||!next.trim()||old===next)reject();
+   const leaf=parts.pop(),target=parts.reduce((x,k)=>x[k],expected);target[leaf]=next;
+  }
+  if(!same(expected,report.proposed.candidateDraft))reject();
+ }
  if(selected.some(r=>!r||r.primaryAIRecommendation!=='DEFER_FOR_EVIDENCE')||
   docket.schema!=='V170-AI-PRIORITY-DOCKET-1'||!same(docket.selectionIds,ids)||docket.priorityEntries!==5||
   docket.fullEntryAssessmentReferences!==5||!same(docket.records,selected)||
   !same(docket.candidateVersionReassessmentScope,{fullCorpus:6,prioritySubset:2,newDistinctVocabularyEntries:0})||
+  !same(docket.alternativeCandidateAssessmentScope,{fullCorpus:1,prioritySubset:0,newDistinctVocabularyEntries:0})||
+  selected.some(r=>r.alternativeCandidateFullEntryAssessment)||
   selected.filter(r=>r.candidateFullEntryReassessment).length!==2||
   !same(docket.fullCorpus,{provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,primaryAIRecommendationCounts:actualCounts,
    approvedMaster:1500,pendingEditorialDecisions:500,unappliedProposalBearingEntries:47,originalProposalRechecks:46,
@@ -88,6 +116,7 @@ function inspect(directory,sourceCommit){
   files:names.map(name=>({name,bytes:bytes.get(name).length,sha256:crypto.createHash('sha256').update(bytes.get(name)).digest('hex')})),
   scope:{approvedMaster:1500,provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,candidateVersionFullEntryAIReassessments:6,priorityReferences:5,
    scopedRelatedMasterLocaleAIRecommendations:masterDependencies.length,unappliedRelatedMasterGlossProposals:masterDependencies.length,
+   unselectedAlternativeFullEntryAIAssessments:alternatives.length,unselectedAlternativeContentProposals:alternatives.length,
    unappliedProposalBearingEntries:47,pendingEditorialDecisions:500},
   verificationScope:'EXPORTED_BYTES_AND_CROSS_FILE_CONSISTENCY_ONLY_NOT_LINGUISTIC_OR_SOURCE_CERTIFICATION',
   newLinguisticAssessments:0,newFullEntryAssessments:0,editorialDecisionsApplied:0,promotionPerformed:false};

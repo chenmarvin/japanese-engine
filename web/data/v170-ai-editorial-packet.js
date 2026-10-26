@@ -13,6 +13,7 @@ const itsuExample=require('./v170-ai-itsu-example-proposal.js');
 const candidateLineage=require('./v170-ai-candidate-version-lineage.js');
 const candidateReassessment=require('./v170-ai-candidate-full-entry-reassessment.js');
 const masterLocaleDependency=require('./v170-ai-master-locale-dependency-proposal.js');
+const kasaAlternative=require('./v170-ai-kasa-alternative-assessment.js');
 const schema='V170-AI-EDITORIAL-PACKET-1';
 const baseline='57e6676993e0d9129dfc35929c884c8ad4be5a91';
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -85,7 +86,9 @@ function prepare(){
    currentDraftChangeApplied:false,sourceMutationPerformed:false,riskClosureApplied:false,promotionPerformed:false
   };
  });
- for(const row of records){const reassessment=candidateReassessment.forRecord(row);if(reassessment)row.candidateFullEntryReassessment=reassessment;row.candidateVersionLineage=candidateLineage.classify(row);}
+ for(const row of records){const reassessment=candidateReassessment.forRecord(row);if(reassessment)row.candidateFullEntryReassessment=reassessment;
+  if(row.selectionId==='V170S005D000173')row.alternativeCandidateFullEntryAssessment=kasaAlternative.prepare(row);
+  row.candidateVersionLineage=candidateLineage.classify(row);}
  const candidateVersionLineageSummary=candidateLineage.summarize(records);
  const candidateFullEntryReassessmentSummary=candidateReassessment.summarize(records);
  const flagged=records.filter(r=>r.linguisticRisks.length),proposed=records.filter(r=>r.scopedProposalRecheck);
@@ -99,6 +102,8 @@ function prepare(){
   primaryAIRecommendationCounts:clone(coverage.recommendationCounts),
   candidateVersionLineageSummary,
   candidateFullEntryReassessmentSummary,
+  alternativeCandidateFullEntryAssessmentCount:records.filter(r=>r.alternativeCandidateFullEntryAssessment).length,
+  unselectedAlternativeContentProposalCount:records.filter(r=>r.alternativeCandidateFullEntryAssessment).length,
   approvedMasterCount:master.entries.length,
   scopedMasterLocaleDependencyProposalCount:records.filter(r=>r.scopedMasterLocaleDependencyProposal).length,
   unappliedRelatedMasterGlossProposals:records.filter(r=>r.scopedMasterLocaleDependencyProposal).length,
@@ -146,6 +151,7 @@ function renderMarkdown(packet){
   'Scope: 500 full-entry assessments, 20 batches of 25, 46 scoped proposal rechecks and four AI-only revision versions. Two scoped example proposals cover one original proposal entry (五) and one additional entry (詞): 47 unapplied proposal-bearing entries. This compilation adds zero assessments.',
   'Approved Master remains '+packet.approvedMasterCount+'; the 500 entries here remain provisional. All '+packet.flaggedEntryCount+' flagged entries / '+packet.riskAssignmentCount+' assignments remain pending.','',
   'Separate related-Master scope: '+packet.scopedMasterLocaleDependencyProposalCount+' scoped AI gloss recommendation / '+packet.unappliedRelatedMasterGlossProposals+' unapplied Master-only proposal. This does not increase the 47 provisional proposal-bearing entries or full-entry coverage.','',
+  'Separate unselected-alternative scope: '+packet.alternativeCandidateFullEntryAssessmentCount+' full-entry AI assessment / 11 dimension judgments / '+packet.unselectedAlternativeContentProposalCount+' alternative proposal on an existing proposal-bearing entry. The six combined-candidate reassessments and 500 distinct vocabulary entries are unchanged.','',
   '| Primary AI recommendation | Count |','| --- | ---: |',
   ...Object.entries(packet.primaryAIRecommendationCounts).map(([key,count])=>'| '+key+' | '+count+' |'),'',
   'The candidate column shows unapplied proposed wording. Full eleven-dimension evidence, retained citations and original proposal versions remain in the matching JSON packet.',
@@ -165,6 +171,13 @@ function renderMarkdown(packet){
    if(row.candidateFullEntryReassessment)out.push('**Updated candidate: full-entry GPT-6 AI reassessment recorded; DEFER; editorial PENDING.** Original full-entry and earlier scoped evidence remain preserved. No candidate applied.','',
     ...Object.entries(row.candidateFullEntryReassessment.dimensions).map(([key,d])=>'- '+cell(key)+': '+cell(d.finding)+' — '+cell(d.rationale)),
     'All eleven dimensions were reconsidered using retained evidence; zero fresh lookups. Full-sentence/kana/translations are not independently certified.','');
+   if(row.alternativeCandidateFullEntryAssessment){const alternative=row.alternativeCandidateFullEntryAssessment;
+    out.push('**Unselected alternative: separate full-entry GPT-6 AI assessment; DEFER; editorial PENDING.** This does not replace the combined candidate above.','',
+     '| Field | Combined candidate retained | Unselected AI alternative |','| --- | --- | --- |',
+     ...alternative.proposed.fieldChanges.map(f=>'| '+cell(f.field)+' | '+cell(f.priorCandidate)+' | '+cell(f.alternative)+' |'),'','AI composition, not a source quotation. Zero fresh lookups or independent sentence/kana/bilingual certification.','',
+     ...Object.entries(alternative.dimensions).map(([key,d])=>'- '+cell(key)+': '+cell(d.finding)+' — '+cell(d.rationale)),
+     alternative.remainingEvidence.map(cell).join(' '),'');
+   }
    if(row.proposalVersion==='REVISE_AI_PROPOSAL')out.push('Prior AI proposal version preserved; scoped revision changes:','',
     '| Field | Earlier AI candidate | Revised AI candidate |','| --- | --- | --- |',
     ...row.fieldComparisons.filter(f=>f.revisedAfterFullEntryAssessment).map(f=>'| '+labels[f.field]+' | '+cell(f.originalAICandidate)+' | '+cell(f.candidate)+' |'),'');
