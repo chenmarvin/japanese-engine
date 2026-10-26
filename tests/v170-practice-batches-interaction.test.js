@@ -53,7 +53,7 @@ class Element {
     }
     this.children.clear();
     this.answers = [];
-    for (const match of value.matchAll(/<(button|p|select)\b([^>]*)>/g)) {
+    for (const match of value.matchAll(/<(button|p|select|div)\b([^>]*)>/g)) {
       const [, tag, attrs] = match;
       const begin = match.index + match[0].length;
       const tags = new RegExp('<(/?)' + tag + '\\b[^>]*>', 'g');

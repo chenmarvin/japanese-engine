@@ -32,6 +32,8 @@ jobs:
           V170_REQUIRE_GENERATED_BROWSER=1 node tests/v170-generate-browser-drafts.test.js
       - name: Run complete test suite
         run: npm test
+      - name: Verify provisional practice with real browser HTML parsing
+        run: node tests/v170-practice-browser-dom.test.js
       - name: Verify consolidated 500-entry editorial coverage
         run: node tests/v170-consolidated-editorial-coverage.test.js
       - name: Verify consolidated linguistic remediation worklist
