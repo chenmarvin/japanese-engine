@@ -31,6 +31,15 @@ const packetFullApi={coverage:()=>baseCoverage,prepare:n=>baseReports[n-1]};
 const packetScopedApi={prepare:()=>scoped,validate:r=>assert.strictEqual(r,scoped)};
 function packet(overrides={}){return load('web/data/v170-ai-editorial-packet.js',{'./v170-ai-full-entry-assessment.js':packetFullApi,'./v170-ai-proposal-recheck.js':packetScopedApi,...overrides});}
 const owner=packet(),review=owner.prepare();
+assert.strictEqual(review.scopedMasterLocaleDependencyProposalCount,1);
+assert.strictEqual(review.unappliedRelatedMasterGlossProposals,1);
+const masterDependencyRow=review.records.find(r=>r.selectionId==='V170S005D000396');
+assert.strictEqual(masterDependencyRow.scopedMasterLocaleDependencyProposal.proposed.candidate,'理由');
+assert.strictEqual(masterDependencyRow.primaryAIRecommendation,'DEFER_FOR_EVIDENCE');
+assert.deepStrictEqual(Object.keys(masterDependencyRow.originalAIProposal),[]);
+assert.strictEqual(masterDependencyRow.scopedMasterLocaleDependencyProposal.priorCurriculumEvidence.masterBilingualValidationPerformed,false);
+const forgedMasterProposal=clone(review);forgedMasterProposal.records.find(r=>r.selectionId==='V170S005D000396').scopedMasterLocaleDependencyProposal.masterCorrectionApplied=true;
+assert.throws(()=>owner.validate(forgedMasterProposal),/changed or stale/);
 const versionSummary=review.candidateVersionLineageSummary;
 assert.strictEqual(review.candidateFullEntryReassessmentSummary.candidateVersionFullEntryAssessments,6);
 assert.strictEqual(review.candidateFullEntryReassessmentSummary.dimensionJudgments,66);

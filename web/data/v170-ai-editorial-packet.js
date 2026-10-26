@@ -12,6 +12,7 @@ const kotobaExample=require('./v170-ai-kotoba-example-proposal.js');
 const itsuExample=require('./v170-ai-itsu-example-proposal.js');
 const candidateLineage=require('./v170-ai-candidate-version-lineage.js');
 const candidateReassessment=require('./v170-ai-candidate-full-entry-reassessment.js');
+const masterLocaleDependency=require('./v170-ai-master-locale-dependency-proposal.js');
 const schema='V170-AI-EDITORIAL-PACKET-1';
 const baseline='57e6676993e0d9129dfc35929c884c8ad4be5a91';
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -80,6 +81,7 @@ function prepare(){
    ...(assessment.selectionId==='V170S005D000291'?{scopedNumeralLearningBoundaryAssessment:itsuBoundary.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000347'?{scopedGuSenseBoundaryAssessment:guBoundary.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000376'?{scopedNounVariantAssessment:koVariant.prepare(assessment)}:{}),
+   ...(assessment.selectionId==='V170S005D000396'?{scopedMasterLocaleDependencyProposal:masterLocaleDependency.prepare(master.entries.find(r=>r.id==='V001148'),assessment.sourceSnapshot)}:{}),
    currentDraftChangeApplied:false,sourceMutationPerformed:false,riskClosureApplied:false,promotionPerformed:false
   };
  });
@@ -98,6 +100,8 @@ function prepare(){
   candidateVersionLineageSummary,
   candidateFullEntryReassessmentSummary,
   approvedMasterCount:master.entries.length,
+  scopedMasterLocaleDependencyProposalCount:records.filter(r=>r.scopedMasterLocaleDependencyProposal).length,
+  unappliedRelatedMasterGlossProposals:records.filter(r=>r.scopedMasterLocaleDependencyProposal).length,
   scopedProposalRecheckCount:scoped.scopedProposalRecheckCount,originalFullEntryProposalBearingEntries:proposed.length,
   scopedExampleProposalCount:separateExamples.length,scopedExampleProposalSelectionIds:separateExamples.map(r=>r.selectionId),
   scopedExampleProposalsOnOriginalProposalEntries:augmented.length,scopedExampleProposalsOutsideOriginalProposalEntries:newEntryExamples.length,
@@ -141,6 +145,7 @@ function renderMarkdown(packet){
   '**Existing GPT-6 AI recommendations; all 500 editorial decisions PENDING. No proposal applied.**','',
   'Scope: 500 full-entry assessments, 20 batches of 25, 46 scoped proposal rechecks and four AI-only revision versions. Two scoped example proposals cover one original proposal entry (五) and one additional entry (詞): 47 unapplied proposal-bearing entries. This compilation adds zero assessments.',
   'Approved Master remains '+packet.approvedMasterCount+'; the 500 entries here remain provisional. All '+packet.flaggedEntryCount+' flagged entries / '+packet.riskAssignmentCount+' assignments remain pending.','',
+  'Separate related-Master scope: '+packet.scopedMasterLocaleDependencyProposalCount+' scoped AI gloss recommendation / '+packet.unappliedRelatedMasterGlossProposals+' unapplied Master-only proposal. This does not increase the 47 provisional proposal-bearing entries or full-entry coverage.','',
   '| Primary AI recommendation | Count |','| --- | ---: |',
   ...Object.entries(packet.primaryAIRecommendationCounts).map(([key,count])=>'| '+key+' | '+count+' |'),'',
   'The candidate column shows unapplied proposed wording. Full eleven-dimension evidence, retained citations and original proposal versions remain in the matching JSON packet.',
@@ -189,6 +194,12 @@ function renderMarkdown(packet){
     'The dictionary example is printed with 子. Current じ character practice and the unapplied bilingual AI candidate remain uncertified; no source licensing or modern frequency is inferred.','',
     ...variant.citations.map(c=>'Inspected source: '+cell(c.url)),'');
    const curriculum=row.fullEntryAssessment.dimensions.curriculumRegister.curriculumRegisterEvidence;
+   const masterLocale=row.scopedMasterLocaleDependencyProposal;
+   if(masterLocale)out.push('Scoped GPT-6 AI recommendation: related Master '+cell(masterLocale.targetMasterId)+' 理由 Chinese gloss correction (AI_RECOMMEND_CORRECT; editorial PENDING).','',
+    'Unapplied Master-only proposal: '+cell(masterLocale.proposed.original)+' → '+cell(masterLocale.proposed.candidate)+'. English remains '+cell(masterLocale.proposed.originalEnglish)+'. This is not a provisional-entry proposal, full-entry assessment or independent bilingual certification.','',
+    'Original Master content and earlier unverified limitation remain preserved; 事由 remains DEFER with every source/example/register/curriculum decision pending.','',
+    ...masterLocale.citations.map(c=>'Inspected source: '+cell(c.url)+' ('+cell(c.verifiedOn)+'; '+cell(c.scope)+')'),
+    ...masterLocale.failedReferences.map(c=>'UNVERIFIED related reference: '+cell(c.url)+' ('+cell(c.status)+'; full document not inspected).'),'');
    if(curriculum)out.push('Scoped GPT-6 AI learning-role proposal (unadjudicated): '+cell(curriculum.aiLearningRoleProposal.learningObjective.en)+' / '+cell(curriculum.aiLearningRoleProposal.learningObjective['zh-TW']),'',
     'Evidence scope: employment glossary, local writing guidance and a pedagogy framework; no JLPT, universal legal substitution or current-example certification. Existing Master 理由 Chinese limitation remains unverified.','',
     ...[curriculum.glossary.english.url,curriculum.glossary.traditionalChinese.url,curriculum.municipalGuidance.url,curriculum.pedagogy.url].map(url=>'Inspected source: '+cell(url)),

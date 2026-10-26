@@ -76,6 +76,12 @@ function renderMarkdown(report){
   if(row.scopedExampleProposal)out.push('Additional scoped example: **AI composition, unapplied, DEFER**. Exact sentence, complete kana and translations are not independently certified.',
    'Authorship: '+cell(row.scopedExampleProposal.proposed.authorship)+'. Fresh lookups: '+row.scopedExampleProposal.freshLookups+'.',
    row.scopedExampleProposal.remainingEvidence.map(cell).join(' '),'');
+  if(row.scopedMasterLocaleDependencyProposal){const proposal=row.scopedMasterLocaleDependencyProposal;
+   out.push('Related Master-only scoped GPT-6 AI gloss proposal: **'+proposal.recommendation+'; editorial PENDING; unapplied**.','',
+    cell(proposal.targetMasterId)+' 理由: '+cell(proposal.proposed.original)+' → '+cell(proposal.proposed.candidate)+'.',
+    'One related Master gloss proposal, zero new provisional-entry proposals or full-entry assessments. Existing Master and original evidence remain unchanged; 事由 remains DEFER. Cross-dictionary alignment is an AI synthesis, not independent bilingual certification.',
+    proposal.remainingEvidence.map(cell).join(' '),'');
+  }
   out.push('### Evidence navigation — URL presence does not establish inspection','',
    'Original source objects, citation dates, failed-reference statuses and all scoped supplements are preserved verbatim in the matching JSON docket and full packet. No new verification date is assigned here.','',
    ...report.evidenceLinkInventory.find(r=>r.selectionId===row.selectionId).links.map(link=>'- '+cell(link.url)),'');

@@ -393,6 +393,22 @@ assert.strictEqual(readiness.audit().reviewDecisionCounts.PENDING,500);
 assert.strictEqual(readiness.audit().riskResolved,0);
 const editorialPacket=require('../web/data/v170-ai-editorial-packet.js');
 const ownerPacket=editorialPacket.prepare();
+const masterLocaleApi=require('../web/data/v170-ai-master-locale-dependency-proposal.js');
+const relatedMasterEntry=master.entries.find(r=>r.id==='V001148');
+const masterLocaleSource=workbook.prepare().batches.flatMap(b=>b.records).find(r=>r.selectionId==='V170S005D000396');
+const masterLocaleReport=masterLocaleApi.prepare(relatedMasterEntry,masterLocaleSource);
+assert.strictEqual(masterLocaleApi.validate(masterLocaleReport,relatedMasterEntry,masterLocaleSource).masterGlossProposals,1);
+assert.strictEqual(ownerPacket.scopedMasterLocaleDependencyProposalCount,1);
+assert.strictEqual(ownerPacket.unappliedRelatedMasterGlossProposals,1);
+assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000396').scopedMasterLocaleDependencyProposal,masterLocaleReport);
+assert.deepStrictEqual(masterLocaleReport.sourceSnapshot,jiyuu.sourceSnapshot);
+assert.deepStrictEqual(masterLocaleReport.masterRecordSnapshot,relatedMasterEntry);
+assert.deepStrictEqual(masterLocaleReport.priorCurriculumEvidence,jiyuuCurriculum);
+assert.strictEqual(relatedMasterEntry.meanings['zh-TW'],'待審：reason');
+assert.strictEqual(jiyuu.recommendation,'DEFER_FOR_EVIDENCE');
+assert.throws(()=>manifest.manifest(workbook.prepare(),[masterLocaleReport]),/Unsupported review decision/);
+assert.throws(()=>resolution.assess([masterLocaleReport]),/disposition/);
+console.log('V170_AI_MASTER_LOCALE_DEPENDENCY_REPORT='+JSON.stringify(masterLocaleReport));
 assert.strictEqual(editorialPacket.validate(ownerPacket).entries,500);
 assert.strictEqual(ownerPacket.approvedMasterCount,1500);
 assert.strictEqual(ownerPacket.practiceBatchCount,20);
@@ -456,6 +472,8 @@ console.log('V170_CURRENT_EXAMPLE_SCOPE_AUDIT_REPORT='+JSON.stringify({...native
  currentDraftChanges:0,sourceMutations:0,riskClosures:0,promotionPerformed:false}));
 const ownerPacketSummary={schema:ownerPacket.schema,totalAllocated:ownerPacket.totalAllocated,
  candidateVersionFullEntryReassessments:ownerPacket.candidateFullEntryReassessmentSummary.candidateVersionFullEntryAssessments,
+ scopedMasterLocaleDependencyProposalCount:ownerPacket.scopedMasterLocaleDependencyProposalCount,
+ unappliedRelatedMasterGlossProposals:ownerPacket.unappliedRelatedMasterGlossProposals,
  entries:ownerPacket.records.length,batches:ownerPacket.practiceBatchCount,
  scopedGuSenseBoundaryAssessmentCount:ownerPacket.scopedGuSenseBoundaryAssessmentCount,
  scopedNumeralLearningBoundaryAssessmentCount:ownerPacket.scopedNumeralLearningBoundaryAssessmentCount,
@@ -510,6 +528,8 @@ console.log('V170_AI_CANDIDATE_FULL_ENTRY_REASSESSMENT_SUMMARY='+JSON.stringify(
 const priorityDocketModule=require('../web/data/v170-ai-priority-docket.js');
 const priorityDocket=priorityDocketModule.prepare();
 assert.strictEqual(priorityDocketModule.validate(priorityDocket).priorityEntries,5);
+assert.deepStrictEqual(priorityDocket.records.find(r=>r.selectionId==='V170S005D000396').scopedMasterLocaleDependencyProposal,masterLocaleReport);
+assert(priorityDocketModule.renderMarkdown(priorityDocket).includes('Related Master-only scoped GPT-6 AI gloss proposal'));
 assert.deepStrictEqual(priorityDocket.records,priorityDocket.selectionIds.map(id=>ownerPacket.records.find(r=>r.selectionId===id)));
 assert.strictEqual(priorityDocket.fullCorpus.pendingEditorialDecisions,500);
 assert.strictEqual(priorityDocket.priorityScope.pendingEditorialDecisions,5);
