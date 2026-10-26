@@ -4,6 +4,7 @@ const full=require('./v170-ai-full-entry-assessment.js');
 const rechecks=require('./v170-ai-proposal-recheck.js');
 const master=require('./master-vocabulary.js');
 const koVariant=require('./v170-ai-ko-variant-assessment.js');
+const koContext=require('./v170-ai-ko-context-assessment.js');
 const guBoundary=require('./v170-ai-gu-sense-boundary-assessment.js');
 const itsuBoundary=require('./v170-ai-itsu-learning-boundary-assessment.js');
 const routing=require('./v170-priority-review-routing.js');
@@ -81,7 +82,7 @@ function prepare(){
    fullEntryAssessment:clone(assessment),scopedProposalRecheck:check?clone(check):null,
    ...(assessment.selectionId==='V170S005D000291'?{scopedNumeralLearningBoundaryAssessment:itsuBoundary.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000347'?{scopedGuSenseBoundaryAssessment:guBoundary.prepare(assessment)}:{}),
-   ...(assessment.selectionId==='V170S005D000376'?{scopedNounVariantAssessment:koVariant.prepare(assessment)}:{}),
+   ...(assessment.selectionId==='V170S005D000376'?{scopedNounVariantAssessment:koVariant.prepare(assessment),scopedKoContextAssessment:koContext.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000396'?{scopedMasterLocaleDependencyProposal:masterLocaleDependency.prepare(master.entries.find(r=>r.id==='V001148'),assessment.sourceSnapshot)}:{}),
    currentDraftChangeApplied:false,sourceMutationPerformed:false,riskClosureApplied:false,promotionPerformed:false
   };
@@ -126,6 +127,7 @@ function prepare(){
   scopedNumeralLearningBoundaryAssessmentCount:records.filter(r=>r.scopedNumeralLearningBoundaryAssessment).length,
   scopedNumeralLearningBoundaryAssessmentSelectionIds:records.filter(r=>r.scopedNumeralLearningBoundaryAssessment).map(r=>r.selectionId),
   scopedGuSenseBoundaryAssessmentSelectionIds:records.filter(r=>r.scopedGuSenseBoundaryAssessment).map(r=>r.selectionId),
+  scopedKoContextAssessmentCount:records.filter(r=>r.scopedKoContextAssessment).length,
   scopedNounVariantAssessmentCount:records.filter(r=>r.scopedNounVariantAssessment).length,
   scopedNounVariantAssessmentSelectionIds:records.filter(r=>r.scopedNounVariantAssessment).map(r=>r.selectionId),
   sourceSenseRestrictionSelectionIds:clone(coverage.sourceSenseRestrictionSelectionIds),
@@ -206,6 +208,10 @@ function renderMarkdown(packet){
     'IPAL sense 03 lists '+cell(variant.lexicalEvidence.senseRows[2].rawOrthography)+'. Other sense lists are not exhaustive bans; 漢字ペディア also attests own-child usage. Brackets mark out-of-table notation, not lexical invalidity.','',
     'The dictionary example is printed with 子. Current じ character practice and the unapplied bilingual AI candidate remain uncertified; no source licensing or modern frequency is inferred.','',
     ...variant.citations.map(c=>'Inspected source: '+cell(c.url)),'');
+   const koContexts=row.scopedKoContextAssessment;
+   if(koContexts)out.push('Scoped GPT-6 AI historical noun-context recommendation (MEDIUM / DEFER; editorial PENDING): two inspected Aozora texts, zero new full-entry assessments or proposals.','',
+    ...koContexts.contexts.map(c=>'Historical excerpt: '+cell(c.quoteWithReading)+' — '+cell(c.author)+' / '+cell(c.title)+'; '+cell(c.sourceUrl)+' (inspected '+cell(c.inspectedOn)+').'),'',
+    'Explicit 児/こ noun references are historical text evidence. Printed editions were not inspected; modern frequency/register, exact proposed sentence/kana/translations, original Source005 licensing, Master/slot and editorial decisions remain pending. Earlier full-entry and IPAL/variant reports retain their original dates and scope.','');
    const curriculum=row.fullEntryAssessment.dimensions.curriculumRegister.curriculumRegisterEvidence;
    const masterLocale=row.scopedMasterLocaleDependencyProposal;
    if(masterLocale)out.push('Scoped GPT-6 AI recommendation: related Master '+cell(masterLocale.targetMasterId)+' 理由 Chinese gloss correction (AI_RECOMMEND_CORRECT; editorial PENDING).','',

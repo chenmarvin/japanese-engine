@@ -28,6 +28,16 @@ records[4].fullEntryAssessment.dimensions={curriculumRegister:{curriculumRegiste
 records[4].scopedMasterLocaleDependencyProposal=clone(dependency);
 packet.scopedMasterLocaleDependencyProposalCount=1;
 packet.unappliedRelatedMasterGlossProposals=1;
+const koContextApi=require('../web/data/v170-ai-ko-context-assessment.js');
+const koContextBase=require('../web/data/v170-ai-proposal-recheck-data.js').find(p=>p.selectionId===ids[3]).expectedBaseRecord;
+const koContext=koContextApi.prepare(koContextBase);
+records[3].sourceRef=koContext.sourceRef;
+records[3].fullEntryAssessment=clone(koContext.originalFullEntryAssessment);
+records[3].currentDraft=clone(koContext.currentDraft);
+records[3].originalAIProposal=clone(koContext.originalUnappliedProposal);
+records[3].scopedNounVariantAssessment=clone(koContext.previousVariantAssessment);
+records[3].scopedKoContextAssessment=clone(koContext);
+packet.scopedKoContextAssessmentCount=1;
 const reassessmentDimensions=['headwordKana','romaji','orthographyPos','meanings','japaneseExample','exampleKana','english','traditionalChinese','curriculumRegister','collisions','sourceTraceability'];
 for(const index of [0,1,5,6,7,8]){const row=records[index];row.candidateDraft=index===5?{fixture:index,coreExampleJapanese:'OLD_JP',coreExampleKana:'OLD_KANA',coreExampleTranslations:{en:'OLD_EN','zh-TW':'OLD_ZH'}}:{fixture:index};
  row.candidateFullEntryReassessment={assessmentScope:'FULL_ENTRY_AI_REASSESSMENT_OF_UNAPPLIED_CANDIDATE',reviewerType:'AI',reviewerId:'GPT-6',
@@ -55,6 +65,7 @@ packet.alternativeCandidateFullEntryAssessmentCount=1;packet.unselectedAlternati
 const docket={schema:'V170-AI-PRIORITY-DOCKET-1',selectionIds:ids,priorityEntries:5,fullEntryAssessmentReferences:5,records:clone(records.slice(0,5)),
  candidateVersionReassessmentScope:{fullCorpus:6,prioritySubset:2,newDistinctVocabularyEntries:0},
  alternativeCandidateAssessmentScope:{fullCorpus:1,prioritySubset:0,newDistinctVocabularyEntries:0},
+ koContextAssessmentScope:{fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0},
  fullCorpus:{provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,primaryAIRecommendationCounts:clone(packet.primaryAIRecommendationCounts),
   approvedMaster:1500,pendingEditorialDecisions:500,unappliedProposalBearingEntries:47,originalProposalRechecks:46,
   olderRevisedProposalEntries:4,scopedExampleProposals:2,flaggedEntries:63,riskAssignments:64},
@@ -75,6 +86,7 @@ try{
  assert.strictEqual(checked.fullEntryAIRecommendations,500);assert.strictEqual(checked.approvedMaster,1500);
  assert.strictEqual(checked.candidateVersionFullEntryAIReassessments,6);
  assert.strictEqual(checked.scopedRelatedMasterLocaleAIRecommendations,1);
+ assert.strictEqual(checked.scopedHistoricalKoContextAIRecommendations,1);
  assert.strictEqual(checked.unappliedRelatedMasterGlossProposals,1);
  assert.strictEqual(checked.unselectedAlternativeFullEntryAIAssessments,1);
  assert.strictEqual(checked.unselectedAlternativeContentProposals,1);
@@ -133,6 +145,19 @@ try{
  ]){
   const changedPacket=clone(packet),changedDocket=clone(docket);
   change(changedPacket.records[4]);change(changedDocket.records[4]);
+  write('editorial-packet.json',changedPacket);write('priority-docket.json',changedDocket);
+  assert.throws(()=>bundle.verify(dir,commit),/consistency check/);restore();
+ }
+ for(const change of [r=>delete r.scopedKoContextAssessment,
+  r=>r.scopedKoContextAssessment.reviewerType='HUMAN',r=>r.scopedKoContextAssessment.editorialDecision='ACCEPT',
+  r=>r.scopedKoContextAssessment.newFullEntryAssessments=1,r=>r.scopedKoContextAssessment.contexts[0].explicitReading='じ',
+  r=>r.scopedKoContextAssessment.contexts[0].printEditionInspected=true,
+  r=>r.scopedKoContextAssessment.aiRecommendation.modernFrequencyMeasured=true,
+  r=>r.scopedKoContextAssessment.proposedSentenceAttested=true,
+  r=>r.scopedKoContextAssessment.previousVariantAssessment.assessmentDate='2026-10-26',
+  r=>r.fullEntryAssessment.sourceSnapshot.kana='じ']){
+  const changedPacket=clone(packet),changedDocket=clone(docket);
+  change(changedPacket.records[3]);change(changedDocket.records[3]);
   write('editorial-packet.json',changedPacket);write('priority-docket.json',changedDocket);
   assert.throws(()=>bundle.verify(dir,commit),/consistency check/);restore();
  }
