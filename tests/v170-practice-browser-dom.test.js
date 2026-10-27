@@ -14,7 +14,7 @@ const candidates = process.env.CHROME_BIN ? [process.env.CHROME_BIN]
 const chrome = candidates.find(bin => spawnSync(bin, ['--version'], {encoding: 'utf8'}).status === 0);
 assert(chrome, 'Chrome/Chromium is required; set CHROME_BIN. This regression must not silently skip.');
 
-function browserFlow() {
+function browserFlow(checkLocalization=false) {
   const assert = (condition, message) => { if (!condition) throw new Error(message); };
   const ui = window.JapaneseV170StudyUI, data = window.JapaneseV170BrowserDrafts;
   const before = JSON.stringify(data);
@@ -25,8 +25,23 @@ function browserFlow() {
   const locale = $('#locale'), search = $('#v170PreviewSearch');
   assert(ui.mount(document), 'Practice must mount');
   const stats = {firstPassAnswers: 0, retryAnswers: 0, feedbackChecks: 0,
-    answeredRerenders: 0, completedBatches: 0, nextClears: 0};
+    answeredRerenders: 0, completedBatches: 0, nextClears: 0, localizedBatchControls:0, localizedFeedback:0, localizedCompletions:0};
 
+
+  function checkControls(completed){
+    const expected=locale.value==='en'?['Practice preview (progress not recorded)','Choose batch','Next','session only','Review complete','Restart','Next batch']:locale.value==='bi'?['草稿練習（不記錄進度） / Practice preview (progress not recorded)','選擇批次 / Choose batch','下一題 / Next','僅本次練習 / session only','複習完成','重新開始 / Restart','下一批 / Next batch']:['草稿練習（不記錄進度）','選擇批次','下一題','僅本次練習','複習完成','重新開始','下一批'];
+    assert($('#v170PreviewQuiz h3').textContent===expected[0],'Practice heading must follow the selected language');
+    assert($('label[for="v170QuizBatch"]').textContent===expected[1],'Batch label must follow the selected language');
+    assert($('#v170QuizScore').textContent.includes(expected[3]),'Score must localize the session-only boundary');
+    if(completed){
+      assert($('#v170QuizPrompt').textContent.includes(expected[4]),'Completion must follow the selected language');
+      assert($('#v170QuizRestart').textContent===expected[5]&&$('#v170QuizNextBatch').textContent===expected[6],'Completion controls must follow the selected language');
+      stats.localizedCompletions++;
+    }else{
+      assert($('#v170QuizNext').textContent===expected[2],'Next must follow the selected language');
+      stats.localizedBatchControls++;
+    }
+  }
   function verifyFeedback(index) {
     const feedback = $('#v170QuizFeedback'), explanation = ui.explainAnswer(index, locale.value);
     // Check containment, not a whole-page substring: the old paragraph wrapper
@@ -43,6 +58,14 @@ function browserFlow() {
     assert($('#v170PreviewQuiz').querySelectorAll('.draft-ai-notice').length === 2,
       'Feedback rerender must not duplicate or orphan AI advice');
     assert(!$('#v170QuizNext').disabled, 'Answered question must allow Next');
+    
+    if(checkLocalization){
+      const expected=locale.value==='en'?['Correct','Review']:locale.value==='bi'?['正確 / Correct','再複習 / Review']:['正確','再複習'];
+      assert(expected.includes(feedback.querySelector('strong').textContent),'Feedback result must follow the selected language');
+      const tail=locale.value==='en'?'Not recorded':locale.value==='bi'?'不記錄 / Not recorded':'不記錄';
+      assert(feedback.querySelector('small').textContent===tail,'Feedback must localize the unrecorded boundary');
+      stats.localizedFeedback++;
+    }
     stats.feedbackChecks++;
   }
 
@@ -88,6 +111,7 @@ function browserFlow() {
       const picker = $('#v170QuizBatch');
       picker.value = String(batch.start); change(picker);
       assert($('#v170QuizBatch').options.length === 20, 'All batches must remain selectable');
+      if(checkLocalization)checkControls(false);
       for (let index = batch.start; index < batch.end; index++) {
         const boundary = index === batch.start || index === batch.end - 1;
         answer(index, !boundary, false);
@@ -97,8 +121,9 @@ function browserFlow() {
       for (const index of [batch.start, batch.end - 1]) {
         answer(index, true, true); rerenderAnswered(index); next();
       }
-      assert($('#v170QuizPrompt').textContent.includes('Review complete'), 'Batch must complete after retries');
+      assert($('#v170QuizPrompt').textContent.includes(locale.value==='en'?'Review complete':'複習完成'), 'Batch must complete after retries');
       assert($('#v170QuizScore').textContent.startsWith('25 / 27'), 'Attempt counts must survive rerenders');
+      if(checkLocalization)checkControls(true);
       stats.completedBatches++;
     }
   }
@@ -152,7 +177,7 @@ function helpNavigationFlow(mountNeeded) {
     assert(document.activeElement===expected,'Help return did not restore the draft trigger');
     assert(!$('#v170Preview').hidden&&$('#helpView').hidden,'Help Back must restore only the draft origin');
     assert(window.scrollY===scroll,'Focus restoration must preserve the saved scroll position');stats.scrollChecks++;
-    assert($('#v170QuizScore').textContent===score,'Help return must not change attempt counts');
+    assert(JSON.stringify($('#v170QuizScore').textContent.match(/\d+/g))===JSON.stringify(score.match(/\d+/g)),'Help return must not change attempt counts');
     assert($('#v170QuizPrompt').textContent===prompt&&$('#v170QuizBatch').value===batch,'Help return must preserve question and batch');
     assert(search.value===query,'Help return must preserve draft search');
     if(area==='feedback'){
@@ -186,7 +211,7 @@ try {
   const currentHelp=fs.readFileSync(path.join(root,'web/help-ui.js'),'utf8');
   function run(uiSource, name, helpSource=currentHelp, onlyHelp=false) {
     const file = path.join(directory, name + '.html');
-    const runner = `try { const report = ${onlyHelp?'('+helpNavigationFlow+')(true)':'{...('+browserFlow+')(),helpNavigation:('+helpNavigationFlow+')(false)}'}; document.body.dataset.v170Result = btoa(JSON.stringify({ok:true,report})); }
+    const runner = `try { const report = ${onlyHelp?'('+helpNavigationFlow+')(true)':'{...('+browserFlow+')('+(name==='current'||name==='locale-baseline')+'),helpNavigation:('+helpNavigationFlow+')(false)}'}; document.body.dataset.v170Result = btoa(JSON.stringify({ok:true,report})); }
       catch (error) { document.body.dataset.v170Result = btoa(JSON.stringify({ok:false,error:String(error.message)})); }`;
     fs.writeFileSync(file, '<!doctype html><meta charset="utf-8"><title>Provisional practice DOM regression</title>' +
       previewMarkup +
@@ -214,6 +239,11 @@ try {
   const helpBaseline=run(oldHelpUI,'help-baseline',oldHelp,true);
   assert.equal(helpBaseline.ok,false,'The recorded old Help UI must reproduce lost return focus');
   assert.equal(helpBaseline.error,'Help return did not restore the draft trigger');
+  const localeBaselineCommit='25ae656d334abfe169ccd1bf8b39f61d40e6ac58';
+  const localeOldUI=execFileSync('git',['show',localeBaselineCommit+':web/v170-study-ui.js'],{cwd:root,encoding:'utf8'});
+  const localeBaseline=run(localeOldUI,'locale-baseline');
+  assert.equal(localeBaseline.ok,false,'Old practice labels must reproduce selected-language failure');
+  assert.equal(localeBaseline.error,'Practice heading must follow the selected language');
   const current = run(fs.readFileSync(path.join(root, 'web/v170-study-ui.js'), 'utf8'), 'current');
   assert.equal(current.ok, true, current.error);
   assert.equal(current.report.firstPassAnswers, 1500);
@@ -223,6 +253,10 @@ try {
   assert.equal(current.report.completedBatches, 60);
   assert.equal(current.report.nextClears, 1620);
   assert.equal(current.report.helpNavigation.focusReturns,153);
+  assert.equal(current.report.localizedBatchControls,60);
+  assert.equal(current.report.localizedFeedback,2340);
+  assert.equal(current.report.localizedCompletions,60);
+  console.log('V170_PRACTICE_CONTROL_LANGUAGE_SUMMARY '+JSON.stringify({localeBaselineCommit,baselineRegressionReproduced:true,locales:['en','zh-TW','bi'],batchesPerLocale:20,batchControls:current.report.localizedBatchControls,feedback:current.report.localizedFeedback,completions:current.report.localizedCompletions,newLinguisticAssessments:0,editorialDecisionsApplied:0}));
   console.log('V170_PRACTICE_HELP_NAVIGATION_SUMMARY '+JSON.stringify({helpBaselineCommit,baselineRegressionReproduced:true,...current.report.helpNavigation}));
   console.log('V170_PRACTICE_BROWSER_DOM_SUMMARY ' + JSON.stringify({
     engine: spawnSync(chrome, ['--version'], {encoding:'utf8'}).stdout.trim(),

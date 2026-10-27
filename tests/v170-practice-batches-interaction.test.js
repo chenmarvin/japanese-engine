@@ -245,7 +245,7 @@ for (const batch of ui.reviewBatches(25)) {
         assert(card.includes('<span lang="ja">' + reading.sourceKana + '</span>'));
       }
       assert(explanation.meaning.trim() && explanation.translation.trim());
-      assert(ui.renderRow(record, locale).includes('not approved'));
+      assert(ui.renderRow(record, locale).includes(locale === 'en' ? 'not approved' : '未核准'));
       assert.strictEqual(explanation.reviewNotice, ui.reviewNotice(record, locale));
       assert(ui.renderRow(record, locale).includes(ui.reviewNotice(record, locale)));
       assert(explanation.reviewNotice.includes(locale === 'en' ? 'Linguistic review pending' : '語言內容尚待審核'));
@@ -269,6 +269,34 @@ for (const batch of ui.reviewBatches(25)) {
   assert(view.quiz.innerHTML.includes('Review complete'));
 }
 assert.strictEqual(visited.size, 500);
+
+// Check independently authored expectations on rendered controls, not source strings.
+function assertPracticeLabels(view, language, completed=false) {
+  const expected={
+    en:['Practice preview (progress not recorded)','Choose batch','Next','session only','Review complete','Restart','Next batch'],
+    'zh-TW':['草稿練習（不記錄進度）','選擇批次','下一題','僅本次練習','複習完成','重新開始','下一批'],
+    bi:['草稿練習（不記錄進度） / Practice preview (progress not recorded)','選擇批次 / Choose batch','下一題 / Next','僅本次練習 / session only','複習完成','重新開始 / Restart','下一批 / Next batch']
+  }[language];
+  assert(view.quiz.innerHTML.includes('<h3>'+expected[0]+'</h3>'));
+  assert(view.quiz.innerHTML.includes('for="v170QuizBatch">'+expected[1]+'</label>'));
+  assert(view.quiz.querySelector('#v170QuizScore').textContent.includes(expected[3]));
+  if(completed){
+    assert(view.quiz.querySelector('#v170QuizPrompt').textContent.includes(expected[4]));
+    assert.strictEqual(view.quiz.querySelector('#v170QuizRestart').textContent,expected[5]);
+    assert.strictEqual(view.quiz.querySelector('#v170QuizNextBatch').textContent,expected[6]);
+    assert(!view.quiz.querySelector('#v170QuizNext'));
+  } else assert.strictEqual(view.quiz.querySelector('#v170QuizNext').textContent,expected[2]);
+}
+let localizedHelpLinks=0;
+for(const record of data.records)for(const language of ['en','zh-TW','bi']){
+  const card=ui.renderRow(record,language);
+  const actual=[...card.matchAll(/data-help-id="[^"]+">([^<]+)<\/button>/g)].map(x=>x[1]);
+  const expected=ui.topicsFor(record).map(t=>escaped(language==='en'?t.titleEn:language==='bi'?t.titleZhTW+' / '+t.titleEn:t.titleZhTW));
+  assert.deepStrictEqual(actual,Array.from(expected));
+  localizedHelpLinks+=actual.length;
+}
+assert.strictEqual(localizedHelpLinks,51);
+
 // Exercise the mounted picker, grading and completion for every batch/language.
 // One deliberate first-pass miss per batch also verifies localized retry grading.
 let localizedMountedAnswers = 0;
@@ -278,6 +306,7 @@ for (const locale of ['en', 'zh-TW', 'bi']) {
   localizedView.locale.dispatch('change');
   for (const batch of ui.reviewBatches(25)) {
     localizedView.select(batch.start);
+    assertPracticeLabels(localizedView,locale);
     assert.strictEqual(localizedView.doc.activeElement, localizedView.quiz.querySelector('#v170QuizBatch'));
     for (let index = batch.start; index < batch.end; index++) {
       const question = ui.buildQuestion(index, locale);
@@ -285,6 +314,10 @@ for (const locale of ['en', 'zh-TW', 'bi']) {
       assert(localizedView.quiz.innerHTML.includes(escaped(ui.aiReviewNotice(data.records[index], locale))), 'Question must show AI advice');
       localizedView.answer(index, index !== batch.start);
       localizedMountedAnswers++;
+      const result=localizedView.quiz.querySelector('#v170QuizFeedback').innerHTML;
+      const resultLabel=index===batch.start?(locale==='en'?'Review':locale==='bi'?'再複習 / Review':'再複習'):(locale==='en'?'Correct':locale==='bi'?'正確 / Correct':'正確');
+      assert(result.includes('<strong>'+resultLabel+'</strong>'));
+      assert(result.includes('<small>'+(locale==='en'?'Not recorded':locale==='bi'?'不記錄 / Not recorded':'不記錄')+'</small>'));
       const expectedCorrect = index - batch.start;
       assert(localizedView.quiz.querySelector('#v170QuizScore').textContent.startsWith(expectedCorrect + ' / ' + (expectedCorrect + 1)));
       assert(localizedView.quiz.querySelector('#v170QuizFeedback').innerHTML.includes(escaped(question.correct)));
@@ -297,8 +330,9 @@ for (const locale of ['en', 'zh-TW', 'bi']) {
     localizedMountedAnswers++;
     localizedView.click('#v170QuizNext');
     assert.strictEqual(localizedView.doc.activeElement, localizedView.quiz.querySelector('#v170QuizPrompt'));
-    assert(localizedView.quiz.innerHTML.includes('Review complete'));
+    assert(localizedView.quiz.innerHTML.includes(locale === 'en' ? 'Review complete' : '複習完成'));
     assert(localizedView.quiz.querySelector('#v170QuizAnalytics').textContent.includes('25/26'));
+    assertPracticeLabels(localizedView,locale,true);
     localizedView.click('#v170QuizRestart');
     assert.strictEqual(localizedView.doc.activeElement, localizedView.quiz.querySelector('#v170QuizPrompt'));
     assertDisplayedOptions(localizedView, ui.buildQuestion(batch.start, locale));
@@ -505,4 +539,5 @@ console.log('V170_PRACTICE_LOCALIZATION_SUMMARY=' + JSON.stringify({entries:500,
   mountedRetryAnswers:60,uniqueLabelsInEveryLocale:true,stableOptionIdentitiesAcrossLocales:true,
   independentReloadStable:true,englishDefaultCompatible:true,newLinguisticAssessments:0,
   editorialDecisionsApplied:0,persistentProgressRecorded:false,promotionPerformed:false}));
+console.log('V170_PRACTICE_CONTROL_LANGUAGE_SUMMARY='+JSON.stringify({entries:500,batchesPerLocale:20,locales:['en','zh-TW','bi'],mountedBatchControls:60,mountedFirstPassResultLabels:1500,mountedCompletions:60,localizedHelpLinks,cardBoundaries:1500,newLinguisticAssessments:0,editorialDecisionsApplied:0,persistentProgressRecorded:false}));
 console.log('PASS: all 500 provisional entries across 20 selectable batches; feedback, retry, restart, wrap, duplicate and completion guards; no persistent progress');

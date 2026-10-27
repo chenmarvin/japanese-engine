@@ -4,12 +4,12 @@ Reconciled **2026-10-27**. This is a verified implementation snapshot and pendin
 
 ## Verified implementation baseline
 
-Repository `chenmarvin/japanese-engine`, branch `feature/v1.70-integrated-learning`, open draft [PR #79](https://github.com/chenmarvin/japanese-engine/pull/79). Verified implementation commit: [`56682ceec600f843cbf79e9db61b41daae8ad53b`](https://github.com/chenmarvin/japanese-engine/commit/56682ceec600f843cbf79e9db61b41daae8ad53b).
+Repository `chenmarvin/japanese-engine`, branch `feature/v1.70-integrated-learning`, open draft [PR #79](https://github.com/chenmarvin/japanese-engine/pull/79). Verified implementation commit: [`25ae656d334abfe169ccd1bf8b39f61d40e6ac58`](https://github.com/chenmarvin/japanese-engine/commit/25ae656d334abfe169ccd1bf8b39f61d40e6ac58).
 
 Both complete Node 22 CI runs passed, including source-bound integration, browser generation, real-Chrome parsing, editorial/remediation gates, exports, bundle verification and artifact upload:
 
-- [Push run 40423284683](https://github.com/chenmarvin/japanese-engine/actions/runs/40423284683), [review artifact 12699272654](https://github.com/chenmarvin/japanese-engine/actions/runs/40423284683/artifacts/12699272654).
-- [PR run 40423291513](https://github.com/chenmarvin/japanese-engine/actions/runs/40423291513), [review artifact 12699377061](https://github.com/chenmarvin/japanese-engine/actions/runs/40423291513/artifacts/12699377061).
+- [Push run 40453882262](https://github.com/chenmarvin/japanese-engine/actions/runs/40453882262), [review artifact 12711858023](https://github.com/chenmarvin/japanese-engine/actions/runs/40453882262/artifacts/12711858023).
+- [PR run 40453886172](https://github.com/chenmarvin/japanese-engine/actions/runs/40453886172), [review artifact 12712111924](https://github.com/chenmarvin/japanese-engine/actions/runs/40453886172/artifacts/12712111924).
 
 All six exported file hashes matched between those runs. Artifacts have limited retention; matching-commit exporters can regenerate review material. The manifest binds the expected commit and bytes, not independent Git authentication or linguistic truth. Subsequent commits require their own full CI; these links do not verify a later implementation.
 
@@ -73,6 +73,10 @@ The example audit's **497 surface-supported / 3 compound-gap** tally is mechanic
 
 Owner authorization to continue development does **not** authorize merging, tagging, releasing, changing the published version or promoting drafts. Existing legacy review gates remain in force. Future controlled promotion implementation requires separate explicit owner authorization.
 
-## Current implementation work: draft Help return (2026-10-27)
+## Verified implementation: draft Help return (2026-10-27)
 
-The [contextual Help return change](v170-practice-help-return.md) restores draft-trigger focus, including after locale/search rebuilds, and corrects the visible preview intro to 500 provisional entries / 20 batches. Portable Help and all-500 practice checks pass; the real-browser regression requires old-source reproduction and 153 Help returns across all 15 mapped entries/17 links/three locales. Full CI on the new final commit remains required before reporting a milestone. This adds zero linguistic/full-entry/scoped AI assessments, proposals or editorial decisions; all review boundaries above remain unchanged.
+The [contextual Help return change](v170-practice-help-return.md) restores draft-trigger focus, including after locale/search rebuilds, and corrects the visible preview intro to 500 provisional entries / 20 batches. Portable Help and all-500 practice checks pass; the real-browser regression requires old-source reproduction and 153 Help returns across all 15 mapped entries/17 links/three locales. Both full push/PR runs linked above passed on the verified implementation commit. This adds zero linguistic/full-entry/scoped AI assessments, proposals or editorial decisions; all review boundaries above remain unchanged.
+
+## Current implementation work: practice language controls (2026-10-27)
+
+[Practice language controls](v170-practice-language-controls.md) align selected-language headings, batch/navigation/result/score/completion labels, card count/approval notices and both contextual Help titles in bilingual mode. Portable checks cover 500 cards × three locales, 51 Help titles, 60 control states, 1,500 first-pass result labels and 60 completions. Required Chrome checks add 60 control states / 2,340 localized feedback / 60 completions and reproduce the old heading failure from the verified baseline above. Preserve existing parser/Help regressions, grading/retry/focus behavior and all original evidence/pending data. Full CI on this subsequent final commit remains required; baseline CI does not verify it. Zero new linguistic/full-entry/scoped AI assessments, lookups, vocabulary proposals or editorial decisions.
