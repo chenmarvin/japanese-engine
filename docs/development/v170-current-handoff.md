@@ -1,0 +1,74 @@
+# v1.70 current development handoff
+
+Reconciled **2026-10-27**. This is a verified implementation snapshot and pending-work handoff, not an editorial decision or promotion authorization. Read this before the chronological handoffs in `PROJECT_MEMORY.md` and the [implementation log](implementation-log.md).
+
+## Verified implementation baseline
+
+Repository `chenmarvin/japanese-engine`, branch `feature/v1.70-integrated-learning`, open draft [PR #79](https://github.com/chenmarvin/japanese-engine/pull/79). Verified implementation commit: [`56682ceec600f843cbf79e9db61b41daae8ad53b`](https://github.com/chenmarvin/japanese-engine/commit/56682ceec600f843cbf79e9db61b41daae8ad53b).
+
+Both complete Node 22 CI runs passed, including source-bound integration, browser generation, real-Chrome parsing, editorial/remediation gates, exports, bundle verification and artifact upload:
+
+- [Push run 40423284683](https://github.com/chenmarvin/japanese-engine/actions/runs/40423284683), [review artifact 12699272654](https://github.com/chenmarvin/japanese-engine/actions/runs/40423284683/artifacts/12699272654).
+- [PR run 40423291513](https://github.com/chenmarvin/japanese-engine/actions/runs/40423291513), [review artifact 12699377061](https://github.com/chenmarvin/japanese-engine/actions/runs/40423291513/artifacts/12699377061).
+
+All six exported file hashes matched between those runs. Artifacts have limited retention; matching-commit exporters can regenerate review material. The manifest binds the expected commit and bytes, not independent Git authentication or linguistic truth. Subsequent commits require their own full CI; these links do not verify a later implementation.
+
+## Scope ledger
+
+| Measure | Verified scope and status |
+| --- | --- |
+| Approved Master Vocabulary | **1,500**, unchanged |
+| Main provisional workbook / browser corpus | **500** allocated drafts, not approved additions |
+| Selectable practice | **20 batches × 25 entries** |
+| Published package version | **1.60.0**, unchanged |
+| Original full-entry GPT-6 AI reports | **500/500**, all eleven dimensions considered; **0** original entries without a full-entry AI report |
+| Original primary AI recommendations | **80 AI_RECOMMEND_ACCEPT / 6 AI_RECOMMEND_CORRECT / 221 DEFER_FOR_EVIDENCE / 193 REJECT_CANDIDATE**; none is editorial ACCEPT |
+| Combined-candidate version reassessments | **6 reports / 66 judgments**, all MEDIUM/DEFER; overlap the original 500 |
+| Unselected 笠 alternative | **1 full-entry assessment / 11 judgments**, MEDIUM/DEFER; unselected, unapplied and separate from the six combined candidates |
+| Original proposal rechecks | **46 scoped rechecks**, with four older revised proposals retained |
+| Separate scoped example proposals | **2**, 詞 and 五; 五 already belongs to the original 46 proposal entries |
+| Distinct provisional proposal-bearing entries | **47**, all unapplied; 笠's alternative is on an already counted entry |
+| Related Master-only gloss proposal | **1**, 理由 V001148 Chinese gloss; unapplied, not a provisional-entry proposal |
+| Latest historical noun-context supplement | **1 scoped 児 recommendation / 2 texts / 2 contexts**, inspected 2026-10-26; zero full-entry or distinct-entry increment |
+| Editorial decisions | **500 PENDING**, zero applied approvals |
+| Heuristic risk inventory | **63 entries / 64 assignments**, all unresolved |
+
+Earlier limited AI scopes, contextual reading amendments and later supplements overlap these entries. Do not add overlapping counts to claim new vocabulary coverage. Full-entry means all dimensions were considered, not that all content is certified or gaps resolved. Rejection recommendations can concern suitability or additional-slot identity; they do not universally invalidate the Japanese forms.
+
+## Five priority cases
+
+All five retain **DEFER_FOR_EVIDENCE**, editorial **PENDING**, original Source005 evidence and pending flags. This table consolidates recorded GPT-6 AI recommendations; it authors no new assessment.
+
+| Entry / source | Existing review material | Remaining action |
+| --- | --- | --- |
+| 詞/ことば — D286, Source005:1264540 | [Independent contexts](../reviews/v170-kotoba-context-evidence-2026-10-25.md), [unapplied haiku example](../reviews/v170-kotoba-example-proposal-2026-10-25.md), candidate full-entry reassessment | Current 歌詞/かし example remains a compound gap. Review matching candidate kana/bilingual wording, literary/domain scope, Master 言葉 linkage and curriculum/slot decision. |
+| 五/いつ — D291, Source005:1268060 | [Numeral/learning boundary](../reviews/v170-itsu-learning-boundary-2026-10-25.md), [unapplied counting example](../reviews/v170-itsu-example-proposal-2026-10-25.md), candidate full-entry reassessment | Distinguish source 五/いつ from current 五つ/いつつ. Adjudicate counting curriculum, full example/kana/translations and selected source sense; no automatic substitution. |
+| 具/つま — D347, Source005:1294330 | [Form/sense boundaries](../reviews/v170-gu-sense-boundary-2026-10-25.md), retained dictionary/mirror evidence | Recover original spelling–reading–sense restrictions before proposing bilingual content. Preserve current ぐ character practice; neither 妻 substitution nor garnish amendment is verified. |
+| 児/こ — D376, Source005:1307770 | [IPAL/variant evidence](../reviews/v170-ko-sense-variant-2026-10-25.md), [historical noun contexts](../reviews/v170-ko-historical-contexts-2026-10-26.md), existing unapplied noun example | Noun attestation does not certify current じ character practice, exact candidate/kana/translations, modern register/frequency, every sense or a separate slot. Review sense-specific Master 子 linkage and curriculum. |
+| 事由/じゆう — D396, Source005:1314510 | [Formal/receptive role](../reviews/v170-jiyuu-curriculum-evidence-2026-10-25.md), [Master-only 理由 gloss proposal](../reviews/v170-riyuu-master-locale-dependency-2026-10-26.md) | Adjudicate formal receptive recognition versus productive 理由 priority, bilingual absence-example wording, register and curriculum. Actual Master Chinese content and its earlier limitation remain unchanged. |
+
+The [priority docket](../../web/data/v170-ai-priority-docket.js) preserves original/current/proposed versions and source limitations. Source005 form/sense restrictions remain unreconstructed where recorded. Current mirrors do not reconstruct a captured source version. Candidate revisions require rechecking the latest complete draft; an old full-entry report must not silently become a review of a new version.
+
+### Source-access diagnostic
+
+On **2026-10-27**, navigation through JapanDict's link for sequence 1294330 returned an official [JMdictDB site-access page](https://www.edrdg.org/jmwsgi/entr.py?q=1294330&sid=&svc=jmdict) requiring a password. **Only the access page was inspected; the dictionary entry body was not inspected.** This is an access diagnostic, not lexical evidence or a new AI recommendation. It does not update the old citation's verification date or prove that all possible evidence sources are exhausted.
+
+Workspace execution was interrupted during handoff preparation. Do not infer a commit or execution success from an interrupted operation. The GitHub connector remained available; exact remote-baseline edits and remote CI provide the continuation path. Recheck actual workspace readiness rather than assuming an earlier execution result still applies.
+
+## Practice and quality verification
+
+The portable mounted-event suite covers 500 drafts / 20 batches / three locales, including 6,000 localized option grades and pending AI/risk notices. **41 portable AI regression files** passed at the implementation baseline.
+
+The separate real-Chrome test reproduces the old feedback-parser defect from `5d4b8b4`, then checks the fixed UI with **1,500 first-pass answers, 120 retries, 720 answered rerenders, 2,340 containment checks, 1,620 Next clears and 60 completed batch sessions**, with zero storage writes. See [feedback DOM controls](v170-practice-feedback-dom.md). This does not certify screen-reader announcements, layout, linguistic truth or full-app navigation. A portable fixture alone does not establish real HTML parsing.
+
+The example audit's **497 surface-supported / 3 compound-gap** tally is mechanical, not 497 approved examples. Eleven controlled annotations and 489 unclassified usages do not establish independent linguistic certification. See [the scope audit](v170-current-example-scope-audit.md).
+
+## Continue safely
+
+1. Read AGENTS, this handoff, current memory/log and the [AI editorial governance policy](../v170-ai-linguistic-editorial-governance.md).
+2. Inspect live HEAD and CI. Re-read remote HEAD before writing/publishing, use expected-head protection, and do not overlap or overwrite another active run.
+3. Advance the unresolved evidence/content decisions above. Original-corpus full-entry coverage is complete; do not count another pass or scoped supplement as new distinct-entry coverage.
+4. Preserve original source content, old dates/citations, pending flags and unapplied versions. Never invent human review, editorial ACCEPT or independent sentence/kana/bilingual certification.
+5. Verify full push/PR CI on each final commit. Report exact scope, commit/CI links and genuine blockers. If no new milestone is verified, say so explicitly.
+
+Owner authorization to continue development does **not** authorize merging, tagging, releasing, changing the published version or promoting drafts. Existing legacy review gates remain in force. Future controlled promotion implementation requires separate explicit owner authorization.
