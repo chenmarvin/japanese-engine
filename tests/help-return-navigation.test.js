@@ -423,3 +423,37 @@ assert.strictEqual(element('helpView').hidden,true);
 assert.strictEqual(element('v170Preview').hidden,false);
 assert.strictEqual(scrollY,710);
 console.log('PASS: draft preview contextual Help return preserves preview and scroll');
+
+// Draft keyboard return: retained/recreated controls and safe fallback, in each locale.
+let focused=null;const preview=element('v170Preview');let liveDraftButtons=[];
+preview.contains=target=>liveDraftButtons.includes(target);
+preview.querySelectorAll=()=>liveDraftButtons;
+for(const id of ['v170PreviewSearch','v170QuizPrompt'])element(id).focus=options=>{assert.strictEqual(options.preventScroll,true);focused=element(id);};
+function draftTrigger(area,selectionId='DRAFT_FIXTURE'){
+ const button={dataset:{helpId:'HT000033'},isConnected:true,
+  focus(options){assert.strictEqual(options.preventScroll,true);focused=this;},
+  closest(selector){return selector==='[data-help-id]'?this:selector==='#v170QuizFeedback'?(area==='feedback'?{}:null):
+   selector==='[data-draft-selection-id]'&&area==='card'?{dataset:{draftSelectionId:selectionId}}:null;}};
+ return button;
+}
+let draftFocusReturns=0;
+for(const language of ['en','zh-TW','bi'])for(const area of ['card','feedback'])for(const version of ['retained','recreated','removed']){
+ element('locale').value=language;element('v170Preview').hidden=false;element('helpView').hidden=true;
+ element('detailView').hidden=true;element('practiceView').hidden=true;
+ const trigger=draftTrigger(area);liveDraftButtons=[trigger];focused=trigger;scrollY=735;
+ for(const listener of clickListeners)listener({target:trigger});
+ assert.strictEqual(element('helpView').hidden,false);assert.strictEqual(element('v170Preview').hidden,true);
+ click({helpId:'HT000033'},'[data-help-id]'); // Browsing Help must keep the draft origin.
+ let expected=trigger;
+ if(version!=='retained'){
+  trigger.isConnected=false;
+  if(version==='recreated'){expected=draftTrigger(area);liveDraftButtons=[draftTrigger(area==='card'?'feedback':'card'),draftTrigger('card','OTHER_RECORD'),expected];}
+  else{expected=element(area==='card'?'v170PreviewSearch':'v170QuizPrompt');liveDraftButtons=[];}
+ }
+ focused=element('helpBack');element('helpBack').onclick();
+ assert.strictEqual(focused,expected,'Help must restore the correct draft control or fallback');
+ assert.strictEqual(scrollY,735);assert.strictEqual(element('v170Preview').hidden,false);
+ draftFocusReturns++;
+}
+assert.strictEqual(draftFocusReturns,18);
+console.log('PASS: 18 draft Help focus returns across three locales preserve retained/recreated card/feedback identity, ignore unrelated controls and use safe fallbacks without changing scroll');

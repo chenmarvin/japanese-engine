@@ -8,9 +8,13 @@
   function title(t){const l=locale();return l==='en'?t.titleEn:l==='bi'?`${t.titleZhTW} / ${t.titleEn}`:t.titleZhTW;}
   function summary(t){const l=locale();return l==='en'?esc(t.summaryEn):l==='bi'?`${esc(t.summaryZhTW)}<hr>${esc(t.summaryEn)}`:esc(t.summaryZhTW);}
   function setActiveTab(view){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));}
-  function showHelp(topicId){
+  function showHelp(topicId,trigger){
     if(!document.querySelector('#v170Preview')?.hidden){
-      detailOrigin={view:'v170Preview',scrollY:window.scrollY};
+      detailOrigin={view:'v170Preview',scrollY:window.scrollY,draftFocus:trigger?{
+        element:trigger,helpId:trigger.dataset.helpId,
+        selectionId:trigger.closest?.('[data-draft-selection-id]')?.dataset?.draftSelectionId||null,
+        fromFeedback:!!trigger.closest?.('#v170QuizFeedback')
+      }:null};
     }else if(!document.querySelector('#detailView').hidden){
       detailOrigin={view:'detail',scrollY:window.scrollY};
     }else if(!document.querySelector('#practiceView').hidden){
@@ -43,12 +47,24 @@
     const topic=e.target.closest('[data-help-id]');if(topic){
       selectedId=topic.dataset.helpId;
       document.querySelector('#helpSearch').value='';
-      showHelp(selectedId);
+      showHelp(selectedId,topic);
       return;
     }
     const form=e.target.closest('[data-form-id]');if(form){const hits=engine.getTopicsForConjugation(form.dataset.formId);if(hits.length)showHelp(hits.find(t=>t.category==='conjugation')?.id||hits[0].id);return;}
     const grammar=e.target.closest('[data-grammar-id]');if(grammar){const hits=engine.getTopicsForGrammar(grammar.dataset.grammarId);if(hits.length)showHelp(hits.find(t=>t.category==='grammar')?.id||hits[0].id);}
   });
+  function restoreDraftFocus(origin){
+    const preview=document.querySelector('#v170Preview'),saved=origin.draftFocus;
+    let target=saved.element;
+    if(!target?.isConnected||!preview.contains?.(target)){
+      target=Array.from(preview.querySelectorAll?.('[data-help-id]')||[]).find(button=>
+        button.dataset.helpId===saved.helpId&&(saved.fromFeedback
+          ?!!button.closest?.('#v170QuizFeedback')
+          :button.closest?.('[data-draft-selection-id]')?.dataset?.draftSelectionId===saved.selectionId));
+    }
+    if(!target)target=document.querySelector(saved.fromFeedback?'#v170QuizPrompt':'#v170PreviewSearch');
+    if(typeof target?.focus==='function')target.focus({preventScroll:true});
+  }
   document.querySelector('#helpBack').onclick=()=>{
     if(!detailOrigin)return;
     const origin=detailOrigin;
@@ -60,6 +76,7 @@
       b=>b.classList.toggle('active',b.dataset.view===(origin.view==='practice'?'practice':origin.view==='v170Preview'?'v170Preview':'vocab'))
     );
     window.scrollTo(0,origin.scrollY);
+    if(origin.view==='v170Preview'&&origin.draftFocus)restoreDraftFocus(origin);
   };
   renderHelp();
 })();

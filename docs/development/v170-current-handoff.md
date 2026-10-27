@@ -72,3 +72,7 @@ The example audit's **497 surface-supported / 3 compound-gap** tally is mechanic
 5. Verify full push/PR CI on each final commit. Report exact scope, commit/CI links and genuine blockers. If no new milestone is verified, say so explicitly.
 
 Owner authorization to continue development does **not** authorize merging, tagging, releasing, changing the published version or promoting drafts. Existing legacy review gates remain in force. Future controlled promotion implementation requires separate explicit owner authorization.
+
+## Current implementation work: draft Help return (2026-10-27)
+
+The [contextual Help return change](v170-practice-help-return.md) restores draft-trigger focus, including after locale/search rebuilds, and corrects the visible preview intro to 500 provisional entries / 20 batches. Portable Help and all-500 practice checks pass; the real-browser regression requires old-source reproduction and 153 Help returns across all 15 mapped entries/17 links/three locales. Full CI on the new final commit remains required before reporting a milestone. This adds zero linguistic/full-entry/scoped AI assessments, proposals or editorial decisions; all review boundaries above remain unchanged.

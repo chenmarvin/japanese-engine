@@ -80,6 +80,8 @@ function browserFlow() {
   }
 
   assert(data.records.length === 500 && ui.reviewBatches().length === 20, 'Expected provisional corpus scope');
+  const intro=$('#v170Preview .hero p').textContent;
+  assert(new RegExp('\\b'+data.records.length+'\\b').test(intro)&&new RegExp('\\b'+ui.reviewBatches().length+'\\b').test(intro),'Preview introduction must match the actual entry and batch counts');
   for (const language of ['en', 'zh-TW', 'bi']) {
     locale.value = language; change(locale);
     for (const batch of ui.reviewBatches()) {
@@ -106,20 +108,92 @@ function browserFlow() {
     storageWrites, newLinguisticAssessments: 0, editorialDecisionsApplied: 0};
 }
 
+function helpNavigationFlow(mountNeeded) {
+  const assert=(value,message)=>{if(!value)throw new Error(message);};
+  const ui=window.JapaneseV170StudyUI,data=window.JapaneseV170BrowserDrafts,$=s=>document.querySelector(s);
+  const before=JSON.stringify(data),locale=$('#locale'),search=$('#v170PreviewSearch');
+  let storageWrites=0;
+  Storage.prototype.setItem=()=>{storageWrites++;throw new Error('Help navigation must not write draft progress');};
+  if(mountNeeded)assert(ui.mount(document),'Practice must mount for Help regression');
+  const mapped=data.records.map((record,index)=>({record,index,topics:ui.topicsFor(record)})).filter(r=>r.topics.length);
+  const topicLinks=mapped.reduce((n,r)=>n+r.topics.length,0);
+  assert(mapped.length===15&&topicLinks===17,'Recorded contextual Help mapping scope changed');
+  const stats={mappedEntries:mapped.length,topicLinks,locales:['en','zh-TW','bi'],retainedCardReturns:0,
+    recreatedCardReturns:0,recreatedFeedbackReturns:0,feedbackNextChecks:0,practiceAnswers:0,scrollChecks:0};
+  const change=()=>locale.dispatchEvent(new Event('change',{bubbles:true}));
+  function prepare(item,language){
+    locale.value=language;change();
+    search.value=item.record.selectionId;search.dispatchEvent(new Event('input',{bubbles:true}));
+    const picker=$('#v170QuizBatch');picker.value=String(Math.floor(item.index/25)*25);
+    picker.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  function answer(index){
+    const q=ui.buildQuestion(index,locale.value);
+    $('#v170PreviewQuiz').querySelectorAll('[data-draft-answer]')[q.options.indexOf(q.correct)].click();
+    stats.practiceAnswers++;
+  }
+  function trip(item,topic,area,recreate){
+    const control=()=>Array.from($(area==='card'?'#v170PreviewList':'#v170QuizFeedback').querySelectorAll('[data-help-id]'))
+      .find(button=>button.dataset.helpId===topic.id);
+    const trigger=control();assert(trigger,'Mapped contextual Help control missing');
+    const score=$('#v170QuizScore').textContent,prompt=$('#v170QuizPrompt').textContent,batch=$('#v170QuizBatch').value,query=search.value;
+    trigger.focus({preventScroll:true});window.scrollTo(0,350);const scroll=window.scrollY;
+    trigger.click();
+    assert(!$('#helpView').hidden&&$('#v170Preview').hidden&&!$('#helpBack').hidden,'Contextual Help must preserve draft origin');
+    const other=Array.from($('#helpList').querySelectorAll('[data-help-id]')).find(b=>b.dataset.helpId!==topic.id);
+    assert(other,'Another Help topic must be available');other.click();
+    if(recreate){
+      locale.value=locale.value==='en'?'zh-TW':'en';change();
+      search.dispatchEvent(new Event('input',{bubbles:true}));
+      assert(!trigger.isConnected,'The original draft control must actually have been replaced');
+    }
+    const expected=control();assert(expected,'The replacement contextual Help control must exist');
+    $('#helpBack').focus({preventScroll:true});$('#helpBack').click();
+    assert(document.activeElement===expected,'Help return did not restore the draft trigger');
+    assert(!$('#v170Preview').hidden&&$('#helpView').hidden,'Help Back must restore only the draft origin');
+    assert(window.scrollY===scroll,'Focus restoration must preserve the saved scroll position');stats.scrollChecks++;
+    assert($('#v170QuizScore').textContent===score,'Help return must not change attempt counts');
+    assert($('#v170QuizPrompt').textContent===prompt&&$('#v170QuizBatch').value===batch,'Help return must preserve question and batch');
+    assert(search.value===query,'Help return must preserve draft search');
+    if(area==='feedback'){
+      assert($('#v170PreviewQuiz').dataset.answered==='yes'&&!$('#v170QuizNext').disabled,'Help return must preserve answered state');
+      assert($('#v170QuizFeedback .draft-ai-notice').textContent===ui.aiReviewNotice(item.record,locale.value),'Help return must retain pending AI advice');
+    }
+  }
+  for(const language of stats.locales)for(const item of mapped)for(const topic of item.topics){
+    prepare(item,language);trip(item,topic,'card',false);stats.retainedCardReturns++;
+    prepare(item,language);trip(item,topic,'card',true);stats.recreatedCardReturns++;
+    prepare(item,language);
+    for(let index=Math.floor(item.index/25)*25;index<item.index;index++){answer(index);$('#v170QuizNext').click();}
+    answer(item.index);trip(item,topic,'feedback',true);stats.recreatedFeedbackReturns++;
+    $('#v170QuizNext').click();
+    assert($('#v170QuizFeedback').childElementCount===0,'Next must clear feedback after a Help return');stats.feedbackNextChecks++;
+  }
+  assert(stats.retainedCardReturns===51&&stats.recreatedCardReturns===51&&stats.recreatedFeedbackReturns===51,'All mapped links must be tested in each locale');
+  assert(stats.scrollChecks===153&&stats.feedbackNextChecks===51,'Help return coverage changed');
+  assert(storageWrites===0&&JSON.stringify(data)===before,'Help navigation must preserve corpus and unrecorded progress');
+  return {...stats,focusReturns:153,storageWrites,newLinguisticAssessments:0,editorialDecisionsApplied:0};
+}
+
 const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'v170-browser-dom-'));
 try {
   const assets = ['v170-browser-drafts.js', 'help-topics.js', 'help-engine.js']
     .map(file => fs.readFileSync(path.join(root, 'web', file), 'utf8'));
+  const previewMatch=fs.readFileSync(path.join(root,'web/index.html'),'utf8').match(/<section\b[^>]*\bid="v170Preview"[^>]*>[\s\S]*?<\/section>/);
+  assert(previewMatch,'Production preview section missing');
+  const previewMarkup=previewMatch[0].replace(/\shidden(?=[\s>])/,'');
   const wrap = source => '<script>' + source.replace(/<\/script/gi, '<\\/script') + '</script>';
-  function run(uiSource, name) {
+  const currentHelp=fs.readFileSync(path.join(root,'web/help-ui.js'),'utf8');
+  function run(uiSource, name, helpSource=currentHelp, onlyHelp=false) {
     const file = path.join(directory, name + '.html');
-    const runner = `try { const report = (${browserFlow})(); document.body.dataset.v170Result = btoa(JSON.stringify({ok:true,report})); }
+    const runner = `try { const report = ${onlyHelp?'('+helpNavigationFlow+')(true)':'{...('+browserFlow+')(),helpNavigation:('+helpNavigationFlow+')(false)}'}; document.body.dataset.v170Result = btoa(JSON.stringify({ok:true,report})); }
       catch (error) { document.body.dataset.v170Result = btoa(JSON.stringify({ok:false,error:String(error.message)})); }`;
     fs.writeFileSync(file, '<!doctype html><meta charset="utf-8"><title>Provisional practice DOM regression</title>' +
-      '<section id="v170Preview"><input id="v170PreviewSearch"><span id="v170PreviewCount"></span>' +
-      '<div id="v170PreviewList"></div><button id="v170PreviewMore">More</button><div id="v170PreviewQuiz"></div></section>' +
+      previewMarkup +
       '<select id="locale"><option value="en">English</option><option value="zh-TW">Chinese</option><option value="bi">Both</option></select>' +
-      assets.concat(uiSource, runner).map(wrap).join(''));
+      '<section id="helpView" hidden><button id="helpBack" hidden>Back</button><h1 id="helpTitle"></h1><p id="helpIntro"></p><input id="helpSearch"><p id="helpCount"></p><div id="helpList"></div><article id="helpDetail"></article></section>' +
+      ['vocabView','detailView','practiceView','statusView','sessionView','progressView'].map(id=>'<section id="'+id+'" hidden></section>').join('') +
+      '<div style="height:4000px" aria-hidden="true"></div>'+assets.concat(uiSource,helpSource,runner).map(wrap).join(''));
     const result = spawnSync(chrome, ['--headless=new', '--no-sandbox', '--disable-dev-shm-usage',
       '--disable-background-networking', '--no-first-run', '--user-data-dir=' + path.join(directory, name + '-profile'),
       '--dump-dom', pathToFileURL(file).href], {encoding: 'utf8', timeout: 90000, maxBuffer: 8 * 1024 * 1024});
@@ -134,6 +208,12 @@ try {
   const baseline = run(oldUI, 'baseline');
   assert.equal(baseline.ok, false, 'The recorded old UI must reproduce the feedback containment defect');
   assert.equal(baseline.error, 'Feedback live region lost AI advice after HTML parsing');
+  const helpBaselineCommit='b9b8509d1e84f21856cff5f5c0e5abc3db2d3c3c';
+  const oldHelp=execFileSync('git',['show',helpBaselineCommit+':web/help-ui.js'],{cwd:root,encoding:'utf8'});
+  const oldHelpUI=execFileSync('git',['show',helpBaselineCommit+':web/v170-study-ui.js'],{cwd:root,encoding:'utf8'});
+  const helpBaseline=run(oldHelpUI,'help-baseline',oldHelp,true);
+  assert.equal(helpBaseline.ok,false,'The recorded old Help UI must reproduce lost return focus');
+  assert.equal(helpBaseline.error,'Help return did not restore the draft trigger');
   const current = run(fs.readFileSync(path.join(root, 'web/v170-study-ui.js'), 'utf8'), 'current');
   assert.equal(current.ok, true, current.error);
   assert.equal(current.report.firstPassAnswers, 1500);
@@ -142,6 +222,8 @@ try {
   assert.equal(current.report.feedbackChecks, 2340);
   assert.equal(current.report.completedBatches, 60);
   assert.equal(current.report.nextClears, 1620);
+  assert.equal(current.report.helpNavigation.focusReturns,153);
+  console.log('V170_PRACTICE_HELP_NAVIGATION_SUMMARY '+JSON.stringify({helpBaselineCommit,baselineRegressionReproduced:true,...current.report.helpNavigation}));
   console.log('V170_PRACTICE_BROWSER_DOM_SUMMARY ' + JSON.stringify({
     engine: spawnSync(chrome, ['--version'], {encoding:'utf8'}).stdout.trim(),
     baselineCommit, baselineRegressionReproduced: true, ...current.report
