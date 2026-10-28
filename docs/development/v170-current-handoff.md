@@ -25,6 +25,10 @@ All six exported file hashes matched between those runs. The accumulated scoped 
 
 [One new full-entry candidate-version GPT-6 AI report / eleven judgments](../reviews/v170-ko-candidate-full-entry-2026-10-28.md), MEDIUM/DEFER, considers the exact unchanged original 児 noun proposal with all retained full/scoped evidence. Zero fresh lookup, new scoped-only assessment, content proposal or original-corpus coverage. Combined candidate cohorts now total 13 reports/143 judgments plus the separate alternative/11; canonical candidate-report count is 14. Seven unchanged original proposals have later complete AI reports (six bilingual plus 児), alongside six later-updated versions. Full native push/PR CI above passed every step; native reports match authored canonical content and all six hashes agree. Five payload hashes match the snapshot compiler preserving all prior evidence/content plus intentional lineage annotations/counts. Original 500 reports, source/candidate wording, dates/flags and all pending editorial decisions remain intact. Subsequent commits require their own full CI.
 
+## Prepared native picker/retry verification
+
+[The required keyboard gate](v170-native-keyboard-regression.md) now includes native Home/End/arrows and Shift+Tab across every batch picker option: 60 choices in three locales with correct prompt/options, score reset, answer/duplicate and Next focus/clear checks. Three additional batch-1 sessions verify a wrong first answer, 24 correct first-pass answers, the queued retry, completion and restart: 78 attempts total. These are extra interaction scopes on existing entries, separate from the retained 1,500-answer traversal. Production UI/data and all AI/source/pending records remain unchanged. Syntax and portable controls pass; own final-commit native push/PR CI remains required. Zero new linguistic assessments or content proposals.
+
 ## Scope ledger
 
 | Measure | Verified scope and status |
