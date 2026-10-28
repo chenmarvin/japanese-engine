@@ -32,6 +32,7 @@ const packetScopedApi={prepare:()=>scoped,validate:r=>assert.strictEqual(r,scope
 function packet(overrides={}){return load('web/data/v170-ai-editorial-packet.js',{'./v170-ai-full-entry-assessment.js':packetFullApi,'./v170-ai-proposal-recheck.js':packetScopedApi,...overrides});}
 const owner=packet(),review=owner.prepare();
 assert.strictEqual(review.scopedKoContextAssessmentCount,1);
+assert.strictEqual(review.scopedKoRegisterAssessmentCount,1);
 assert.strictEqual(review.scopedJiyuuAbsenceContextAssessmentCount,1);
 const absenceRow=review.records.find(r=>r.selectionId==='V170S005D000396');
 assert.strictEqual(JSON.stringify(absenceRow.scopedJiyuuAbsenceContextAssessment.sourceSnapshot),JSON.stringify(absenceRow.fullEntryAssessment.sourceSnapshot));
@@ -43,6 +44,10 @@ const contextRow=review.records.find(r=>r.selectionId==='V170S005D000376');
 assert.strictEqual(contextRow.scopedKoContextAssessment.contexts.length,2);
 assert.strictEqual(JSON.stringify(contextRow.scopedKoContextAssessment.originalFullEntryAssessment),JSON.stringify(contextRow.fullEntryAssessment));
 assert.strictEqual(JSON.stringify(contextRow.scopedKoContextAssessment.previousVariantAssessment),JSON.stringify(contextRow.scopedNounVariantAssessment));
+assert.strictEqual(contextRow.scopedKoRegisterAssessment.evidence.length,3);
+assert.strictEqual(JSON.stringify(contextRow.scopedKoRegisterAssessment.previousHistoricalContextAssessment),JSON.stringify(contextRow.scopedKoContextAssessment));
+const forgedRegister=clone(review);delete forgedRegister.records.find(r=>r.selectionId==='V170S005D000376').scopedKoRegisterAssessment;
+assert.throws(()=>owner.validate(forgedRegister),/changed or stale/);
 const forgedContext=clone(review);delete forgedContext.records.find(r=>r.selectionId==='V170S005D000376').scopedKoContextAssessment;
 assert.throws(()=>owner.validate(forgedContext),/changed or stale/);
 assert.strictEqual(review.alternativeCandidateFullEntryAssessmentCount,1);
@@ -170,6 +175,7 @@ for(const change of [r=>r.pendingEditorialDecisions=499,r=>r.unappliedProposalBe
  const badDocket=load('web/data/v170-ai-priority-docket.js',{'./v170-ai-editorial-packet.js':{prepare:()=>changed,validate:()=>({})}});
  assert.throws(()=>badDocket.prepare(),/corpus\/status\/route changed/);
 }
+assert.strictEqual(JSON.stringify(focus.koRegisterAssessmentScope),JSON.stringify({fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0}));
 assert.strictEqual(JSON.stringify(focus.koContextAssessmentScope),JSON.stringify({fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0}));
 assert.strictEqual(JSON.stringify(focus.jiyuuAbsenceContextAssessmentScope),JSON.stringify({fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0}));
 assert.strictEqual(JSON.stringify(focus.bilingualCandidateReassessmentScope),JSON.stringify({fullCorpus:6,prioritySubset:0,dimensionJudgments:66,newDistinctVocabularyEntries:0}));

@@ -5,6 +5,7 @@ const rechecks=require('./v170-ai-proposal-recheck.js');
 const master=require('./master-vocabulary.js');
 const koVariant=require('./v170-ai-ko-variant-assessment.js');
 const koContext=require('./v170-ai-ko-context-assessment.js');
+const koRegister=require('./v170-ai-ko-register-assessment.js');
 const jiyuuAbsence=require('./v170-ai-jiyuu-absence-context-assessment.js');
 const guBoundary=require('./v170-ai-gu-sense-boundary-assessment.js');
 const itsuBoundary=require('./v170-ai-itsu-learning-boundary-assessment.js');
@@ -84,7 +85,7 @@ function prepare(){
    fullEntryAssessment:clone(assessment),scopedProposalRecheck:check?clone(check):null,
    ...(assessment.selectionId==='V170S005D000291'?{scopedNumeralLearningBoundaryAssessment:itsuBoundary.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000347'?{scopedGuSenseBoundaryAssessment:guBoundary.prepare(assessment)}:{}),
-   ...(assessment.selectionId==='V170S005D000376'?{scopedNounVariantAssessment:koVariant.prepare(assessment),scopedKoContextAssessment:koContext.prepare(assessment)}:{}),
+   ...(assessment.selectionId==='V170S005D000376'?{scopedNounVariantAssessment:koVariant.prepare(assessment),scopedKoContextAssessment:koContext.prepare(assessment),scopedKoRegisterAssessment:koRegister.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000396'?{scopedJiyuuAbsenceContextAssessment:jiyuuAbsence.prepare(assessment.sourceSnapshot),scopedMasterLocaleDependencyProposal:masterLocaleDependency.prepare(master.entries.find(r=>r.id==='V001148'),assessment.sourceSnapshot)}:{}),
    currentDraftChangeApplied:false,sourceMutationPerformed:false,riskClosureApplied:false,promotionPerformed:false
   };
@@ -133,6 +134,7 @@ function prepare(){
   scopedNumeralLearningBoundaryAssessmentSelectionIds:records.filter(r=>r.scopedNumeralLearningBoundaryAssessment).map(r=>r.selectionId),
   scopedGuSenseBoundaryAssessmentSelectionIds:records.filter(r=>r.scopedGuSenseBoundaryAssessment).map(r=>r.selectionId),
   scopedJiyuuAbsenceContextAssessmentCount:records.filter(r=>r.scopedJiyuuAbsenceContextAssessment).length,
+  scopedKoRegisterAssessmentCount:records.filter(r=>r.scopedKoRegisterAssessment).length,
   scopedKoContextAssessmentCount:records.filter(r=>r.scopedKoContextAssessment).length,
   scopedNounVariantAssessmentCount:records.filter(r=>r.scopedNounVariantAssessment).length,
   scopedNounVariantAssessmentSelectionIds:records.filter(r=>r.scopedNounVariantAssessment).map(r=>r.selectionId),
@@ -222,6 +224,10 @@ function renderMarkdown(packet){
    if(koContexts)out.push('Scoped GPT-6 AI historical noun-context recommendation (MEDIUM / DEFER; editorial PENDING): two inspected Aozora texts, zero new full-entry assessments or proposals.','',
     ...koContexts.contexts.map(c=>'Historical excerpt: '+cell(c.quoteWithReading)+' — '+cell(c.author)+' / '+cell(c.title)+'; '+cell(c.sourceUrl)+' (inspected '+cell(c.inspectedOn)+').'),'',
     'Explicit 児/こ noun references are historical text evidence. Printed editions were not inspected; modern frequency/register, exact proposed sentence/kana/translations, original Source005 licensing, Master/slot and editorial decisions remain pending. Earlier full-entry and IPAL/variant reports retain their original dates and scope.','');
+   const koRegisterReport=row.scopedKoRegisterAssessment;
+   if(koRegisterReport)out.push('Scoped GPT-6 AI contextual こ register / 児 notation recommendation (MEDIUM / DEFER; editorial PENDING): three inspected resources, two new documents and one reinspection; zero full-entry assessments or proposals.','',
+    ...koRegisterReport.evidence.map(e=>'Inspected evidence: '+cell(e.sourceUrl)+' ('+cell(e.inspectedOn)+'; '+cell(e.inspection)+'). '+cell(e.aiParaphrase)),
+    'Contextual register and glyph choice are separate. The survey reproduces unnamed dictionaries, not newly inspected print editions; its final rare-suffix clause is not a universal noun ban. NINJAL Indonesian usage-note interpretation is AI, not independently certified translation. No modern frequency, exact sentence/kana/bilingual certification, source reconstruction or approval.','');
    const absence=row.scopedJiyuuAbsenceContextAssessment;
    if(absence)out.push('Scoped GPT-6 AI formal absence-context recommendation (MEDIUM / DEFER; editorial PENDING): two primary contexts, zero new full-entry assessments or proposals.','',
     ...absence.contexts.map(c=>'Context: '+cell(c.shortExcerpt||c.shortJapaneseExcerpt+' / '+c.shortEnglishExcerpt)+' — '+cell(c.publisher)+'; '+cell(c.sourceUrl)+' (inspected '+cell(c.inspectedOn)+').'),'',

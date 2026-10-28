@@ -301,6 +301,17 @@ assert.strictEqual(koContext.contexts.length,2);
 assert.throws(()=>manifest.manifest(workbook.prepare(),[koContext]),/Unsupported review decision/);
 assert.throws(()=>resolution.assess([koContext]),/disposition/);
 console.log('V170_AI_KO_CONTEXT_REPORT='+JSON.stringify(koContext));
+const koRegisterModule=require('../web/data/v170-ai-ko-register-assessment.js'),koRegister=koRegisterModule.prepare(koFull);
+assert.strictEqual(koRegisterModule.validate(koRegister,koFull).scopedAIRecommendations,1);
+assert.deepStrictEqual(koRegister.originalFullEntryAssessment,koFull);
+assert.deepStrictEqual(koRegister.previousHistoricalContextAssessment,koContext);
+assert.deepStrictEqual(koRegister.sourceSnapshot,koFull.sourceSnapshot);
+assert.deepStrictEqual(koRegister.currentDraft,koFull.original.draft);
+assert.deepStrictEqual(koRegister.originalUnappliedProposal,koFull.proposed.changes);
+assert.throws(()=>manifest.manifest(workbook.prepare(),[koRegister]),/Unsupported review decision/);
+assert.throws(()=>resolution.assess([koRegister]),/disposition/);
+console.log('V170_AI_KO_REGISTER_REPORT='+JSON.stringify(koRegister));
+
 
 const jiyuu=fullById.get('V170S005D000396');
 const jiyuuCurriculum=jiyuu.dimensions.curriculumRegister.curriculumRegisterEvidence;
@@ -489,6 +500,8 @@ assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000
 assert.deepStrictEqual(ownerPacket.scopedNounVariantAssessmentSelectionIds,['V170S005D000376']);
 assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000376').scopedNounVariantAssessment,koVariant);
 assert.strictEqual(ownerPacket.scopedKoContextAssessmentCount,1);
+assert.strictEqual(ownerPacket.scopedKoRegisterAssessmentCount,1);
+assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000376').scopedKoRegisterAssessment,koRegister);
 assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000376').scopedKoContextAssessment,koContext);
 assert.deepStrictEqual(ownerPacket.primaryAIRecommendationCounts,coverage.recommendationCounts);
 assert.deepStrictEqual(ownerPacket.records.map(r=>r.selectionId),[...fullById.keys()]);
@@ -529,6 +542,7 @@ const ownerPacketSummary={schema:ownerPacket.schema,totalAllocated:ownerPacket.t
  scopedNumeralLearningBoundaryAssessmentCount:ownerPacket.scopedNumeralLearningBoundaryAssessmentCount,
  scopedNounVariantAssessmentCount:ownerPacket.scopedNounVariantAssessmentCount,
  scopedKoContextAssessmentCount:ownerPacket.scopedKoContextAssessmentCount,
+ scopedKoRegisterAssessmentCount:ownerPacket.scopedKoRegisterAssessmentCount,
  scopedJiyuuAbsenceContextAssessmentCount:ownerPacket.scopedJiyuuAbsenceContextAssessmentCount,
  fullEntryAssessmentCount:ownerPacket.fullEntryAssessmentCount,distinctEntriesWithAnyAI:ownerPacket.distinctEntriesWithAnyAI,
  newFullEntryAssessments:ownerPacket.newFullEntryAssessments,newLinguisticAssessments:ownerPacket.newLinguisticAssessments,
@@ -598,6 +612,7 @@ console.log('V170_AI_PRIORITY_DOCKET_SUMMARY='+JSON.stringify({schema:priorityDo
  candidateVersionReassessmentScope:priorityDocket.candidateVersionReassessmentScope,
  alternativeCandidateAssessmentScope:priorityDocket.alternativeCandidateAssessmentScope,
  koContextAssessmentScope:priorityDocket.koContextAssessmentScope,
+ koRegisterAssessmentScope:priorityDocket.koRegisterAssessmentScope,
  jiyuuAbsenceContextAssessmentScope:priorityDocket.jiyuuAbsenceContextAssessmentScope,
  freshLookups:0,editorialDecisionsApplied:0,currentDraftChanges:0,sourceMutations:0,riskClosures:0,promotionPerformed:false}));
 console.log('PASS: read-only owner packet joins all 500 current/source assessments, 46 original proposals and one separate scoped example (47 unapplied entries) across 20 batches without fabricating editorial decisions');

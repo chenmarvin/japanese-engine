@@ -17,6 +17,10 @@ All six exported file hashes matched between those runs. Artifacts have limited 
 
 [Canonical controls](v170-retained-candidate-canonical-controls.md) extend the existing six bilingual-report guards to six retained updated-candidate reports and one unselected alternative: **13 candidate-version reports**, zero new linguistic assessments, proposals or editorial decisions. Full native push/PR CI above passed every step. Two synthetic rehashed-bundle forgeries accepted by the prior verifier are rejected; regression also covers fresh-manifest creation and paired packet/docket rewrites. All six hashes match between runs; five review payloads are byte-identical to verified baseline 3dc54c7. Original report text, Source005 evidence, dates and pending flags are unchanged. Canonical content identity is not linguistic certification or independent Git authentication.
 
+## Prepared 児 contextual register supplement
+
+[One scoped GPT-6 AI recommendation](../reviews/v170-ko-contextual-register-2026-10-28.md), three resources (two new documents and one dictionary reinspection), narrows contextual こ register and 児 notation interpretation without a new full-entry assessment, corpus occurrence or content proposal. The NIER 2011 survey reproduces unnamed dictionaries; no underlying print edition or modern frequency was verified. All prior reports/dates/flags and the exact candidate remain unchanged, with MEDIUM/DEFER and editorial PENDING. Local regression and prior-packet preservation pass; own final-commit native push/PR CI remains required.
+
 ## Scope ledger
 
 | Measure | Verified scope and status |

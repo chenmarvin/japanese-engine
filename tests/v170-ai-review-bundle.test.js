@@ -44,6 +44,8 @@ records[3].originalAIProposal=clone(koContext.originalUnappliedProposal);
 records[3].scopedNounVariantAssessment=clone(koContext.previousVariantAssessment);
 records[3].scopedKoContextAssessment=clone(koContext);
 packet.scopedKoContextAssessmentCount=1;
+records[3].scopedKoRegisterAssessment=require('../web/data/v170-ai-ko-register-assessment.js').prepare(koContextBase);
+packet.scopedKoRegisterAssessmentCount=1;
 // Retained native reports supply genuine canonical content; this synthetic
 // packet layout still tests offline relationships, not source or linguistic truth.
 const retainedFixture=require('./fixtures/v170-retained-candidate-native-records.json');
@@ -64,6 +66,7 @@ const docket={schema:'V170-AI-PRIORITY-DOCKET-1',selectionIds:ids,priorityEntrie
  candidateVersionReassessmentScope:{fullCorpus:6,prioritySubset:2,newDistinctVocabularyEntries:0},
  alternativeCandidateAssessmentScope:{fullCorpus:1,prioritySubset:0,newDistinctVocabularyEntries:0},
  jiyuuAbsenceContextAssessmentScope:{fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0},
+ koRegisterAssessmentScope:{fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0},
  koContextAssessmentScope:{fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0},
  fullCorpus:{provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,primaryAIRecommendationCounts:clone(packet.primaryAIRecommendationCounts),
   approvedMaster:1500,pendingEditorialDecisions:500,unappliedProposalBearingEntries:47,originalProposalRechecks:46,
@@ -100,6 +103,7 @@ try{
  assert.strictEqual(checked.canonicalCandidateVersionReports,13);
  assert.strictEqual(checked.scopedRelatedMasterLocaleAIRecommendations,1);
  assert.strictEqual(checked.scopedHistoricalKoContextAIRecommendations,1);
+ assert.strictEqual(checked.scopedKoRegisterAIRecommendations,1);
  assert.strictEqual(checked.scopedJiyuuAbsenceContextAIRecommendations,1);
  assert.strictEqual(checked.unappliedRelatedMasterGlossProposals,1);
  assert.strictEqual(checked.unselectedAlternativeFullEntryAIAssessments,1);
@@ -149,6 +153,7 @@ try{
   ['priority-docket.json',docket,r=>r.fullCorpus.pendingEditorialDecisions=5],
   ['priority-docket.json',docket,r=>r.priorityScope.flaggedEntries=63],
   ['priority-docket.json',docket,r=>r.newFullEntryAssessments=5],
+  ['priority-docket.json',docket,r=>r.koRegisterAssessmentScope.prioritySubset=0],
   ['priority-orthography.json',orthography,r=>r.records[0].sourceSnapshot.fixture=false],
   ['priority-orthography.json',orthography,r=>r.records.reverse()],
   ['priority-orthography.json',orthography,r=>r.records[0].reviewerType='HUMAN']]){
@@ -195,6 +200,20 @@ try{
   change(changedPacket.records[4]);change(changedDocket.records[4]);
   write('editorial-packet.json',changedPacket);write('priority-docket.json',changedDocket);
   assert.throws(()=>bundle.verify(dir,commit),/consistency check/);restore();
+ }
+ for(const change of [r=>delete r.scopedKoRegisterAssessment,
+  r=>r.scopedKoRegisterAssessment.reviewerType='HUMAN',r=>r.scopedKoRegisterAssessment.editorialDecision='ACCEPT',
+  r=>r.scopedKoRegisterAssessment.evidence[1].rareClauseUniversalizedToNoun=true,
+  r=>r.scopedKoRegisterAssessment.evidence[0].independentIndonesianTranslationVerified=true,
+  r=>r.scopedKoRegisterAssessment.aiRecommendation.modernNeutralSpellingCertified=true,
+  r=>r.scopedKoRegisterAssessment.aiRecommendation.allNounKoArchaic=true,
+  r=>r.scopedKoRegisterAssessment.originalSource005LicensingReconstructed=true,
+  r=>r.scopedKoRegisterAssessment.previousHistoricalContextAssessment.assessmentDate='2026-10-28']){
+  const changedPacket=clone(packet),changedDocket=clone(docket);
+  change(changedPacket.records[3]);change(changedDocket.records[3]);
+  write('editorial-packet.json',changedPacket);write('priority-docket.json',changedDocket);
+  fs.unlinkSync(manifestPath);assert.throws(()=>bundle.create(dir,commit),/consistency check/);
+  assert.strictEqual(fs.existsSync(manifestPath),false);restore();write('review-bundle-manifest.json',saved);
  }
  for(const change of [r=>delete r.scopedKoContextAssessment,
   r=>r.scopedKoContextAssessment.reviewerType='HUMAN',r=>r.scopedKoContextAssessment.editorialDecision='ACCEPT',
