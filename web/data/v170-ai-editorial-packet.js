@@ -16,6 +16,7 @@ const itsuExample=require('./v170-ai-itsu-example-proposal.js');
 const candidateLineage=require('./v170-ai-candidate-version-lineage.js');
 const candidateReassessment=require('./v170-ai-candidate-full-entry-reassessment.js');
 const bilingualReassessment=require('./v170-ai-bilingual-candidate-reassessment.js');
+const koCandidateReassessment=require('./v170-ai-ko-candidate-reassessment.js');
 const masterLocaleDependency=require('./v170-ai-master-locale-dependency-proposal.js');
 const kasaAlternative=require('./v170-ai-kasa-alternative-assessment.js');
 const schema='V170-AI-EDITORIAL-PACKET-1';
@@ -92,11 +93,13 @@ function prepare(){
  });
  for(const row of records){const reassessment=candidateReassessment.forRecord(row);if(reassessment)row.candidateFullEntryReassessment=reassessment;
   const bilingual=bilingualReassessment.forRecord(row);if(bilingual)row.bilingualCandidateFullEntryReassessment=bilingual;
+  const koCandidate=koCandidateReassessment.forRecord(row);if(koCandidate)row.koCandidateFullEntryReassessment=koCandidate;
   if(row.selectionId==='V170S005D000173')row.alternativeCandidateFullEntryAssessment=kasaAlternative.prepare(row);
   row.candidateVersionLineage=candidateLineage.classify(row);}
  const candidateVersionLineageSummary=candidateLineage.summarize(records);
  const candidateFullEntryReassessmentSummary=candidateReassessment.summarize(records);
  const bilingualCandidateFullEntryReassessmentSummary=bilingualReassessment.summarize(records);
+ const koCandidateFullEntryReassessmentSummary=koCandidateReassessment.summarize(records);
  const flagged=records.filter(r=>r.linguisticRisks.length),proposed=records.filter(r=>r.scopedProposalRecheck);
  const separateExamples=records.filter(r=>r.scopedExampleProposal),allProposals=records.filter(r=>r.scopedProposalRecheck||r.scopedExampleProposal);
  const augmented=separateExamples.filter(r=>r.scopedProposalRecheck),newEntryExamples=separateExamples.filter(r=>!r.scopedProposalRecheck);
@@ -109,6 +112,7 @@ function prepare(){
   candidateVersionLineageSummary,
   candidateFullEntryReassessmentSummary,
   bilingualCandidateFullEntryReassessmentSummary,
+  koCandidateFullEntryReassessmentSummary,
   alternativeCandidateFullEntryAssessmentCount:records.filter(r=>r.alternativeCandidateFullEntryAssessment).length,
   unselectedAlternativeContentProposalCount:records.filter(r=>r.alternativeCandidateFullEntryAssessment).length,
   approvedMasterCount:master.entries.length,
@@ -161,7 +165,7 @@ function renderMarkdown(packet){
   'Scope: 500 full-entry assessments, 20 batches of 25, 46 scoped proposal rechecks and four AI-only revision versions. Two scoped example proposals cover one original proposal entry (五) and one additional entry (詞): 47 unapplied proposal-bearing entries. This compilation adds zero assessments.',
   'Approved Master remains '+packet.approvedMasterCount+'; the 500 entries here remain provisional. All '+packet.flaggedEntryCount+' flagged entries / '+packet.riskAssignmentCount+' assignments remain pending.','',
   'Separate related-Master scope: '+packet.scopedMasterLocaleDependencyProposalCount+' scoped AI gloss recommendation / '+packet.unappliedRelatedMasterGlossProposals+' unapplied Master-only proposal. This does not increase the 47 provisional proposal-bearing entries or full-entry coverage.','',
-  'Separate unselected-alternative scope: '+packet.alternativeCandidateFullEntryAssessmentCount+' full-entry AI assessment / 11 dimension judgments / '+packet.unselectedAlternativeContentProposalCount+' alternative proposal on an existing proposal-bearing entry. The six combined-candidate reassessments and 500 distinct vocabulary entries are unchanged.','',
+  'Separate unselected-alternative scope: '+packet.alternativeCandidateFullEntryAssessmentCount+' full-entry AI assessment / 11 dimension judgments / '+packet.unselectedAlternativeContentProposalCount+' alternative proposal on an existing proposal-bearing entry. The six later-updated candidate reports remain a separate cohort; original vocabulary coverage stays 500.','',
   '| Primary AI recommendation | Count |','| --- | ---: |',
   ...Object.entries(packet.primaryAIRecommendationCounts).map(([key,count])=>'| '+key+' | '+count+' |'),'',
   'The candidate column shows unapplied proposed wording. Full eleven-dimension evidence, retained citations and original proposal versions remain in the matching JSON packet.',
@@ -169,6 +173,7 @@ function renderMarkdown(packet){
   'Current-example scope audit: '+packet.currentExampleScopeSummary.scopeCounts.FORM_MENTION_ONLY+' form mentions, '+packet.currentExampleScopeSummary.scopeCounts.COMPOUND_ONLY+' compound-only cases, '+packet.currentExampleScopeSummary.scopeCounts.NUMERAL_LEXEME_ONLY+' numeral lexeme; '+packet.currentExampleScopeSummary.entriesWithoutControlledUsageClassification+' entries remain unclassified for usage. This mechanical audit verifies zero ordinary lexical usages.',''];
  out.push('Candidate version lineage: '+packet.candidateVersionLineageSummary.candidateSnapshotsUnchangedFromOriginalAIProposal+' snapshots unchanged from the original full-entry AI proposal; '+packet.candidateVersionLineageSummary.candidateSnapshotsChangedAfterFullEntryProposal+' changed later. '+packet.candidateFullEntryReassessmentSummary.candidateVersionFullEntryAssessments+' separate full-entry GPT-6 AI candidate-version reassessments now consider all eleven dimensions; all remain DEFER. These do not add distinct vocabulary entries or approvals.','');
  out.push('Separate original bilingual-correction candidate cohort: '+packet.bilingualCandidateFullEntryReassessmentSummary.fullEntryCandidateVersionReassessments+' full-entry GPT-6 AI reassessments / '+packet.bilingualCandidateFullEntryReassessmentSummary.dimensionJudgments+' dimension judgments, all MEDIUM/DEFER. These exact original proposal versions remain unchanged and unapplied; original corpus coverage stays 500. They are separate from the six updated candidates and the unselected alternative.','');
+ out.push('Separate unchanged 児 noun-candidate cohort: '+packet.koCandidateFullEntryReassessmentSummary.fullEntryCandidateVersionReassessments+' full-entry GPT-6 AI report / '+packet.koCandidateFullEntryReassessmentSummary.dimensionJudgments+' judgments, MEDIUM/DEFER. The three combined-candidate cohorts total 13 reports / 143 judgments on existing entries; the unselected alternative is one separate report / 11 judgments. No distinct-entry or approval increment.','');
  for(const batch of packet.batchSummaries){out.push('## Practice batch '+batch.practiceBatchNumber+' — entries '+batch.firstOrdinal+'–'+batch.lastOrdinal,'');
   for(const row of packet.records.slice(batch.firstOrdinal-1,batch.lastOrdinal)){
    out.push('### '+row.ordinal+'. '+cell(row.identity.sourceHeadword)+' / '+cell(row.identity.sourceKana)+' — '+row.selectionId,'',
@@ -224,6 +229,8 @@ function renderMarkdown(packet){
    if(koContexts)out.push('Scoped GPT-6 AI historical noun-context recommendation (MEDIUM / DEFER; editorial PENDING): two inspected Aozora texts, zero new full-entry assessments or proposals.','',
     ...koContexts.contexts.map(c=>'Historical excerpt: '+cell(c.quoteWithReading)+' — '+cell(c.author)+' / '+cell(c.title)+'; '+cell(c.sourceUrl)+' (inspected '+cell(c.inspectedOn)+').'),'',
     'Explicit 児/こ noun references are historical text evidence. Printed editions were not inspected; modern frequency/register, exact proposed sentence/kana/translations, original Source005 licensing, Master/slot and editorial decisions remain pending. Earlier full-entry and IPAL/variant reports retain their original dates and scope.','');
+   if(row.koCandidateFullEntryReassessment)out.push('**児 noun candidate: full-entry GPT-6 AI reassessment; eleven dimensions, MEDIUM/DEFER, editorial PENDING.** Original proposal unchanged, zero new lookup or content proposal.','',
+    ...Object.entries(row.koCandidateFullEntryReassessment.dimensions).map(([key,d])=>'- '+cell(key)+': '+cell(d.finding)+' — '+cell(d.rationale)),'');
    const koRegisterReport=row.scopedKoRegisterAssessment;
    if(koRegisterReport)out.push('Scoped GPT-6 AI contextual こ register / 児 notation recommendation (MEDIUM / DEFER; editorial PENDING): three inspected resources, two new documents and one reinspection; zero full-entry assessments or proposals.','',
     ...koRegisterReport.evidence.map(e=>'Inspected evidence: '+cell(e.sourceUrl)+' ('+cell(e.inspectedOn)+'; '+cell(e.inspection)+'). '+cell(e.aiParaphrase)),

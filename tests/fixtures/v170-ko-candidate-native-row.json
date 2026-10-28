@@ -1,0 +1,3350 @@
+{
+  "sourceCommit": "30bf98c8c0244c033a0b9223b3a2cc6fe8e842db",
+  "sourceRun": 40648814971,
+  "sourceArtifact": 12799032327,
+  "editorialPacketSHA256": "47bf6698750ec3d6261a250cd1ea55306f54cc607d66f4af8e1e34556d646d49",
+  "provenance": "EXACT_BYTES_MATCHED_TO_SUCCESSFUL_NATIVE_CI_PACKET_NOT_NEW_SOURCE_INSPECTION",
+  "row": {
+    "ordinal": 472,
+    "practiceBatchNumber": 19,
+    "selectionId": "V170S005D000376",
+    "sourceRef": "Source005:1307770",
+    "identity": {
+      "sourceHeadword": "児",
+      "sourceKana": "こ",
+      "currentHeadword": "児",
+      "currentKana": "こ",
+      "romaji": "ko",
+      "rawSourcePos": [
+        "n",
+        "n-suf"
+      ]
+    },
+    "primaryAIRecommendation": "DEFER_FOR_EVIDENCE",
+    "primaryAIConfidence": "MEDIUM",
+    "recordedAIReviewRoute": {
+      "currentExampleSnapshot": {
+        "japanese": "児という漢字を練習しました。",
+        "kana": "じという かんじを れんしゅうしました。"
+      },
+      "selectionId": "V170S005D000376",
+      "sourceRef": "Source005:1307770",
+      "sourceHeadword": "児",
+      "sourceKana": "こ",
+      "issue": "META_ONLY_EXAMPLE",
+      "proposedDecision": "REVIEW_NOUN_VARIANT_AND_MASTER_LINKAGE",
+      "reason": "Recorded independent 児/こ noun attestation and sense-specific IPAL evidence do not certify current じ character practice or a separate slot relative to Master 子.",
+      "nextAction": "Review the existing unapplied bilingual noun example and sense-specific linkage to Master 子. Preserve differing dictionary sense coverage, the current character example and source flag; do not infer bound-only status or automatic replacement.",
+      "requires": [
+        "matching-noun-example",
+        "example-kana",
+        "bilingual-sense",
+        "variant-master-linkage",
+        "curriculum-suitability"
+      ],
+      "evidencePaths": [
+        "web/data/v170-ai-full-entry-assessment-data-019.js",
+        "web/data/v170-ai-ko-variant-assessment.js",
+        "docs/reviews/v170-ko-sense-variant-2026-10-25.md"
+      ],
+      "reviewerType": "AI",
+      "reviewerId": "GPT-6",
+      "recommendation": "DEFER_FOR_EVIDENCE",
+      "editorialDecision": "PENDING",
+      "basis": "RECORDED_AI_EVIDENCE_HANDOFF_ONLY",
+      "recordedEvidenceBaselineCommit": "15b9a3f4112c5c86d50102e83797067abcf005ff",
+      "newLinguisticAssessments": 0,
+      "newFullEntryAssessments": 0,
+      "freshLookups": 0,
+      "candidateHeadword": null,
+      "candidateKana": null,
+      "reviewerApproved": false,
+      "eligibleForPromotion": false,
+      "riskClosures": 0,
+      "promotionPerformed": false
+    },
+    "editorialDecision": "PENDING",
+    "reviewerApproved": false,
+    "eligibleForPromotion": false,
+    "currentExampleScope": {
+      "selectionId": "V170S005D000376",
+      "sourceRef": "Source005:1307770",
+      "sourceHeadword": "児",
+      "sourceKana": "こ",
+      "effectiveKana": "こ",
+      "currentExampleJapanese": "児という漢字を練習しました。",
+      "currentExampleKana": "じという かんじを れんしゅうしました。",
+      "scope": "FORM_MENTION_ONLY",
+      "controlled": true,
+      "mechanicalEvidenceKind": "LITERAL_SURFACE",
+      "mechanicalEvidenceValid": true,
+      "literalHeadwordPresent": true,
+      "recordedAssessmentPath": "web/data/v170-ai-full-entry-assessment-data-019.js",
+      "verificationScope": "THIS_MECHANICAL_AUDIT_ONLY",
+      "basis": "RECORDED_AI_SCOPE_AND_CONTROLLED_CURRENT_SNAPSHOT",
+      "notGeneralTokenizer": true,
+      "recordedBaselineCommit": "1bfe2a3f3bf663be125fc56f453f126b2870128c",
+      "dictionaryVerified": false,
+      "lexicalUsageVerified": false,
+      "newLinguisticAssessments": 0,
+      "editorialDecision": "PENDING",
+      "reviewerApproved": false,
+      "eligibleForPromotion": false,
+      "riskClosures": 0,
+      "promotionPerformed": false
+    },
+    "currentDraft": {
+      "selectionId": "V170S005D000376",
+      "romaji": "ko",
+      "baseForm": "児",
+      "canonicalHeadword": "児",
+      "meanings": {
+        "en": "child; infant (compound element)",
+        "zh-TW": "兒童；孩子（構詞字）"
+      },
+      "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+      "coreExampleJapanese": "児という漢字を練習しました。",
+      "coreExampleKana": "じという かんじを れんしゅうしました。",
+      "coreExampleTranslations": {
+        "en": "I practiced the kanji 児.",
+        "zh-TW": "我練習了「児」這個漢字。"
+      },
+      "status": "Draft",
+      "eligibleForPromotion": false,
+      "linguisticRisks": [
+        "SOURCE_READING_CONFLICT"
+      ],
+      "correctedKana": ""
+    },
+    "originalAIProposal": {
+      "meanings": {
+        "en": "child; infant (こ noun; variant spelling)",
+        "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+      },
+      "coreExampleJapanese": "この児は元気です。",
+      "coreExampleKana": "この こは げんきです。",
+      "coreExampleTranslations": {
+        "en": "This child is energetic.",
+        "zh-TW": "這個孩子很有精神。"
+      }
+    },
+    "candidateDraft": {
+      "selectionId": "V170S005D000376",
+      "romaji": "ko",
+      "baseForm": "児",
+      "canonicalHeadword": "児",
+      "meanings": {
+        "en": "child; infant (こ noun; variant spelling)",
+        "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+      },
+      "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+      "coreExampleJapanese": "この児は元気です。",
+      "coreExampleKana": "この こは げんきです。",
+      "coreExampleTranslations": {
+        "en": "This child is energetic.",
+        "zh-TW": "這個孩子很有精神。"
+      },
+      "status": "Draft",
+      "eligibleForPromotion": false,
+      "linguisticRisks": [
+        "SOURCE_READING_CONFLICT"
+      ],
+      "correctedKana": ""
+    },
+    "proposalVersion": "RETAIN_FOR_EDITORIAL_REVIEW",
+    "fieldComparisons": [
+      {
+        "field": "meanings.en",
+        "current": "child; infant (compound element)",
+        "originalAICandidate": "child; infant (こ noun; variant spelling)",
+        "candidate": "child; infant (こ noun; variant spelling)",
+        "changed": true,
+        "revisedAfterFullEntryAssessment": false
+      },
+      {
+        "field": "meanings.zh-TW",
+        "current": "兒童；孩子（構詞字）",
+        "originalAICandidate": "孩子；幼兒（こ 名詞，異體寫法）",
+        "candidate": "孩子；幼兒（こ 名詞，異體寫法）",
+        "changed": true,
+        "revisedAfterFullEntryAssessment": false
+      },
+      {
+        "field": "coreExampleJapanese",
+        "current": "児という漢字を練習しました。",
+        "originalAICandidate": "この児は元気です。",
+        "candidate": "この児は元気です。",
+        "changed": true,
+        "revisedAfterFullEntryAssessment": false
+      },
+      {
+        "field": "coreExampleKana",
+        "current": "じという かんじを れんしゅうしました。",
+        "originalAICandidate": "この こは げんきです。",
+        "candidate": "この こは げんきです。",
+        "changed": true,
+        "revisedAfterFullEntryAssessment": false
+      },
+      {
+        "field": "coreExampleTranslations.en",
+        "current": "I practiced the kanji 児.",
+        "originalAICandidate": "This child is energetic.",
+        "candidate": "This child is energetic.",
+        "changed": true,
+        "revisedAfterFullEntryAssessment": false
+      },
+      {
+        "field": "coreExampleTranslations.zh-TW",
+        "current": "我練習了「児」這個漢字。",
+        "originalAICandidate": "這個孩子很有精神。",
+        "candidate": "這個孩子很有精神。",
+        "changed": true,
+        "revisedAfterFullEntryAssessment": false
+      }
+    ],
+    "linguisticRisks": [
+      "SOURCE_READING_CONFLICT"
+    ],
+    "canonicalBlockers": [
+      "CANONICAL_SAME_KANA_REVIEW_REQUIRED"
+    ],
+    "unverifiedCitations": [],
+    "exampleEvidenceScope": "PROPOSED_LEXICAL_EXAMPLE",
+    "fullEntryAssessment": {
+      "selectionId": "V170S005D000376",
+      "sourceRef": "Source005:1307770",
+      "sourceSnapshot": {
+        "slot": 472,
+        "selectionId": "V170S005D000376",
+        "sourceOrigin": "SOURCE005_DISCOVERY",
+        "sourceRef": "Source005:1307770",
+        "sourceEntryId": "1307770",
+        "japanese": "児",
+        "kana": "こ",
+        "sourcePosEvidence": [
+          "n",
+          "n-suf"
+        ],
+        "sameKanaMasterIds": [],
+        "review": {
+          "controlledPos": null,
+          "canonicalHeadword": "児",
+          "correctedKana": "",
+          "romaji": "ko",
+          "baseForm": "児",
+          "meanings": {
+            "en": "child; infant (compound element)",
+            "zh-TW": "兒童；孩子（構詞字）"
+          },
+          "curriculumDecision": "PENDING",
+          "orthographicDecision": "PENDING",
+          "registerDecision": "PENDING",
+          "sameKanaDecision": "PENDING",
+          "coreExampleJapanese": "児という漢字を練習しました。",
+          "coreExampleKana": "じという かんじを れんしゅうしました。",
+          "coreExampleTranslations": {
+            "en": "I practiced the kanji 児.",
+            "zh-TW": "我練習了「児」這個漢字。"
+          },
+          "reviewerId": "",
+          "reviewDate": "",
+          "reviewEvidence": "",
+          "exampleReviewEvidence": "",
+          "draftReviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+          "reviewerApproved": false,
+          "coreExampleReviewed": false
+        },
+        "status": "PROVISIONAL_CONTENT_PENDING_REVIEW",
+        "eligibleForPromotion": false
+      },
+      "reviewerType": "AI",
+      "reviewerId": "GPT-6",
+      "assessmentDate": "2026-10-24",
+      "modelProvenance": {
+        "family": "GPT-6",
+        "agent": "Codex",
+        "exactModelId": "NOT_EXPOSED",
+        "session": "2026-10-24 full-entry practice batch 19"
+      },
+      "assessmentScope": "FULL_ENTRY_AI_ASSESSMENT",
+      "issueCategory": "INDEPENDENT_NOUN_ATTESTED_CURRENT_CHARACTER_READING_MISMATCH",
+      "original": {
+        "sourceHeadword": "児",
+        "sourceKana": "こ",
+        "draft": {
+          "selectionId": "V170S005D000376",
+          "romaji": "ko",
+          "baseForm": "児",
+          "canonicalHeadword": "児",
+          "meanings": {
+            "en": "child; infant (compound element)",
+            "zh-TW": "兒童；孩子（構詞字）"
+          },
+          "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+          "coreExampleJapanese": "児という漢字を練習しました。",
+          "coreExampleKana": "じという かんじを れんしゅうしました。",
+          "coreExampleTranslations": {
+            "en": "I practiced the kanji 児.",
+            "zh-TW": "我練習了「児」這個漢字。"
+          },
+          "status": "Draft",
+          "eligibleForPromotion": false,
+          "linguisticRisks": [
+            "SOURCE_READING_CONFLICT"
+          ],
+          "correctedKana": ""
+        }
+      },
+      "proposed": {
+        "headword": "児",
+        "kana": "こ",
+        "draft": {
+          "selectionId": "V170S005D000376",
+          "romaji": "ko",
+          "baseForm": "児",
+          "canonicalHeadword": "児",
+          "meanings": {
+            "en": "child; infant (こ noun; variant spelling)",
+            "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+          },
+          "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+          "coreExampleJapanese": "この児は元気です。",
+          "coreExampleKana": "この こは げんきです。",
+          "coreExampleTranslations": {
+            "en": "This child is energetic.",
+            "zh-TW": "這個孩子很有精神。"
+          },
+          "status": "Draft",
+          "eligibleForPromotion": false,
+          "linguisticRisks": [
+            "SOURCE_READING_CONFLICT"
+          ],
+          "correctedKana": ""
+        },
+        "changes": {
+          "meanings": {
+            "en": "child; infant (こ noun; variant spelling)",
+            "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+          },
+          "coreExampleJapanese": "この児は元気です。",
+          "coreExampleKana": "この こは げんきです。",
+          "coreExampleTranslations": {
+            "en": "This child is energetic.",
+            "zh-TW": "這個孩子很有精神。"
+          }
+        },
+        "sourcePreserved": true,
+        "contentChangeApplied": false
+      },
+      "recommendation": "DEFER_FOR_EVIDENCE",
+      "confidence": "MEDIUM",
+      "dimensions": {
+        "headwordKana": {
+          "finding": "DICTIONARY_READING_CONSIDERED",
+          "basis": "DICTIONARY_SCOPE_LIMITED",
+          "rationale": "漢字ペディア explicitly attests independent 児/こ child/infant/own child; it is not inherently limited to a bound compound element. Master 子/こ child overlaps, while orthographic/register/suffix scope and curriculum remain pending."
+        },
+        "romaji": {
+          "finding": "SUPPORTED_FOR_AUTHORED_READING",
+          "basis": "AI_KANA_COMPARISON",
+          "rationale": "ko compared with source こ. Katakana and original source glyphs are preserved; romanization is an AI judgment, not a new source reading."
+        },
+        "orthographyPos": {
+          "finding": "AI_ORTHOGRAPHY_POS_CONSIDERED",
+          "basis": "DICTIONARY_AND_SOURCE_COMPARISON",
+          "rationale": "Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft. Raw n/n-suf evidence stays unchanged, controlled POS null/PENDING."
+        },
+        "meanings": {
+          "finding": "CORRECTION_PROPOSED",
+          "basis": "DICTIONARY_AND_AI_SENSE_COMPARISON",
+          "rationale": "Current bilingual glosses considered: {\"en\":\"child; infant (compound element)\",\"zh-TW\":\"兒童；孩子（構詞字）\"}. Current child/infant glosses overstate compound-only status. Propose context-qualified noun/variant glosses and complete bilingual child-is-energetic example. Both original translations fit kanji practice; they do not prove current lexical こ usage or authorize a duplicate slot."
+        },
+        "japaneseExample": {
+          "finding": "CORRECTION_PROPOSED",
+          "basis": "AI_USAGE_ASSESSMENT",
+          "rationale": "Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft."
+        },
+        "exampleKana": {
+          "finding": "CORRECTION_PROPOSED",
+          "basis": "AI_READING_ASSESSMENT",
+          "rationale": "Full example reading considered: じという かんじを れんしゅうしました。 Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft."
+        },
+        "english": {
+          "finding": "CORRECTION_PROPOSED",
+          "basis": "AI_TRANSLATION_ASSESSMENT",
+          "rationale": "Current child/infant glosses overstate compound-only status. Propose context-qualified noun/variant glosses and complete bilingual child-is-energetic example. Both original translations fit kanji practice; they do not prove current lexical こ usage or authorize a duplicate slot."
+        },
+        "traditionalChinese": {
+          "finding": "CORRECTION_PROPOSED",
+          "basis": "AI_TRANSLATION_ASSESSMENT",
+          "rationale": "Current child/infant glosses overstate compound-only status. Propose context-qualified noun/variant glosses and complete bilingual child-is-energetic example. Both original translations fit kanji practice; they do not prove current lexical こ usage or authorize a duplicate slot."
+        },
+        "curriculumRegister": {
+          "finding": "DEFER_FOR_EVIDENCE",
+          "basis": "AI_CURRICULUM_JUDGMENT",
+          "rationale": "Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+          "jlptLevel": "UNVERIFIED",
+          "scope": "GENERAL_VOCABULARY_EXPANSION_ONLY"
+        },
+        "collisions": {
+          "finding": "CANONICAL_REVIEW_REQUIRED",
+          "basis": "REPOSITORY_COMPARISON",
+          "evidence": {
+            "headword": "児",
+            "kana": "こ",
+            "exactMasterIds": [],
+            "sameKanaMasterIds": [
+              "V000792"
+            ],
+            "blockers": [
+              "CANONICAL_SAME_KANA_REVIEW_REQUIRED"
+            ],
+            "promotionPerformed": false
+          },
+          "rationale": "Exact headword/kana and same-kana comparison against the current Master; synonym overlap is not ruled out.",
+          "authoredComparison": {
+            "relationship": "RELATED_DOMAIN_SENSES",
+            "masterIds": [
+              "V000792"
+            ],
+            "basis": "AI_SENSE_AND_POS_COMPARISON_WITH_DICTIONARY_AND_CURRENT_MASTER",
+            "evidenceScope": "SELECTED_SENSE_IDENTITY_ONLY",
+            "masterLocaleLimitations": [],
+            "rationale": "漢字ペディア explicitly attests independent 児/こ child/infant/own child; it is not inherently limited to a bound compound element. Master 子/こ child overlaps, while orthographic/register/suffix scope and curriculum remain pending. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+            "adjudicated": false
+          },
+          "relatedMasterSnapshots": [
+            {
+              "id": "V000792",
+              "japanese": "子",
+              "kana": "こ",
+              "pos": "N",
+              "meanings": {
+                "zh-TW": "孩子",
+                "en": "child"
+              }
+            }
+          ],
+          "relatedEvidenceScope": "Authored family/semantic comparisons, not exact canonical duplicates or automatic rejection."
+        },
+        "sourceTraceability": {
+          "finding": "REPOSITORY_MATCH",
+          "basis": "REPOSITORY_COMPARISON",
+          "sourceRef": "Source005:1307770",
+          "sourceSelection": {
+            "selectionId": "V170S005D000376",
+            "sourceId": "N4-SRC-005",
+            "entryId": "1307770",
+            "japanese": "児",
+            "kana": "こ",
+            "sourceCategory": "same-kana-master-review",
+            "posEvidence": [
+              "n",
+              "n-suf"
+            ]
+          },
+          "rationale": "Exact source identity, POS and retained-selection metadata match. Selection is not lexical acceptance or assigned JLPT membership."
+        }
+      },
+      "rationale": "GPT-6 AI recommendation: Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+      "citations": [
+        {
+          "type": "DICTIONARY",
+          "url": "https://www.kanjipedia.jp/kotoba/0002864800",
+          "dictionary": "漢字ペディア",
+          "verifiedOn": "2026-10-24",
+          "summary": "漢字ペディア explicitly attests independent 児/こ child/infant/own child; it is not inherently limited to a bound compound element. Master 子/こ child overlaps, while orthographic/register/suffix scope and curriculum remain pending."
+        },
+        {
+          "type": "REPOSITORY",
+          "path": "web/data/master-vocabulary.js",
+          "assessedAgainstCommit": "818025f1de15908f07acd6f9c71f881875babbd6",
+          "summary": "Current V000792 identity/POS/meanings bound to the report; existing locale placeholders remain unverified."
+        }
+      ],
+      "remainingEvidence": [
+        "Independent editorial source/POS/register/curriculum and separate-slot decision remains pending.",
+        "Preserve production flags: SOURCE_READING_CONFLICT. AI evidence does not close them.",
+        "Recheck the unapplied AI proposal against current content before a later amendment.",
+        "Dictionary supports independent こ noun, not an inherently bound-only label. Current じ character-practice example and source-reading flag remain unchanged; propose-only replacement does not clear them."
+      ],
+      "limitations": [
+        "Full-entry means every named dimension was considered; it does not mean every issue is resolved or the entry is approved.",
+        "Example naturalness, translation precision, romanization and register are explicitly AI judgments, not dictionary-certified translations.",
+        "Curriculum rationale concerns general vocabulary expansion only; exact JLPT level remains UNVERIFIED.",
+        "Canonical collision checks do not prove that synonym or curriculum overlap is absent.",
+        "Exact serving-model identifier is not exposed. No human review, legacy editorial ACCEPT or risk closure is implied."
+      ],
+      "reviewerApproved": false,
+      "eligibleForPromotion": false,
+      "approvalImplied": false,
+      "promotionPerformed": false
+    },
+    "scopedProposalRecheck": {
+      "selectionId": "V170S005D000376",
+      "sourceRef": "Source005:1307770",
+      "practiceBatchNumber": 19,
+      "reviewerType": "AI",
+      "reviewerId": "GPT-6",
+      "assessmentScope": "SCOPED_AI_PROPOSAL_RECHECK",
+      "assessmentDate": "2026-10-24",
+      "modelProvenance": {
+        "family": "GPT-6",
+        "agent": "Codex",
+        "exactModelId": "NOT_EXPOSED",
+        "session": "2026-10-24 scoped proposal recheck"
+      },
+      "baseFullEntryAssessment": {
+        "selectionId": "V170S005D000376",
+        "sourceRef": "Source005:1307770",
+        "sourceSnapshot": {
+          "slot": 472,
+          "selectionId": "V170S005D000376",
+          "sourceOrigin": "SOURCE005_DISCOVERY",
+          "sourceRef": "Source005:1307770",
+          "sourceEntryId": "1307770",
+          "japanese": "児",
+          "kana": "こ",
+          "sourcePosEvidence": [
+            "n",
+            "n-suf"
+          ],
+          "sameKanaMasterIds": [],
+          "review": {
+            "controlledPos": null,
+            "canonicalHeadword": "児",
+            "correctedKana": "",
+            "romaji": "ko",
+            "baseForm": "児",
+            "meanings": {
+              "en": "child; infant (compound element)",
+              "zh-TW": "兒童；孩子（構詞字）"
+            },
+            "curriculumDecision": "PENDING",
+            "orthographicDecision": "PENDING",
+            "registerDecision": "PENDING",
+            "sameKanaDecision": "PENDING",
+            "coreExampleJapanese": "児という漢字を練習しました。",
+            "coreExampleKana": "じという かんじを れんしゅうしました。",
+            "coreExampleTranslations": {
+              "en": "I practiced the kanji 児.",
+              "zh-TW": "我練習了「児」這個漢字。"
+            },
+            "reviewerId": "",
+            "reviewDate": "",
+            "reviewEvidence": "",
+            "exampleReviewEvidence": "",
+            "draftReviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+            "reviewerApproved": false,
+            "coreExampleReviewed": false
+          },
+          "status": "PROVISIONAL_CONTENT_PENDING_REVIEW",
+          "eligibleForPromotion": false
+        },
+        "reviewerType": "AI",
+        "reviewerId": "GPT-6",
+        "assessmentDate": "2026-10-24",
+        "modelProvenance": {
+          "family": "GPT-6",
+          "agent": "Codex",
+          "exactModelId": "NOT_EXPOSED",
+          "session": "2026-10-24 full-entry practice batch 19"
+        },
+        "assessmentScope": "FULL_ENTRY_AI_ASSESSMENT",
+        "issueCategory": "INDEPENDENT_NOUN_ATTESTED_CURRENT_CHARACTER_READING_MISMATCH",
+        "original": {
+          "sourceHeadword": "児",
+          "sourceKana": "こ",
+          "draft": {
+            "selectionId": "V170S005D000376",
+            "romaji": "ko",
+            "baseForm": "児",
+            "canonicalHeadword": "児",
+            "meanings": {
+              "en": "child; infant (compound element)",
+              "zh-TW": "兒童；孩子（構詞字）"
+            },
+            "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+            "coreExampleJapanese": "児という漢字を練習しました。",
+            "coreExampleKana": "じという かんじを れんしゅうしました。",
+            "coreExampleTranslations": {
+              "en": "I practiced the kanji 児.",
+              "zh-TW": "我練習了「児」這個漢字。"
+            },
+            "status": "Draft",
+            "eligibleForPromotion": false,
+            "linguisticRisks": [
+              "SOURCE_READING_CONFLICT"
+            ],
+            "correctedKana": ""
+          }
+        },
+        "proposed": {
+          "headword": "児",
+          "kana": "こ",
+          "draft": {
+            "selectionId": "V170S005D000376",
+            "romaji": "ko",
+            "baseForm": "児",
+            "canonicalHeadword": "児",
+            "meanings": {
+              "en": "child; infant (こ noun; variant spelling)",
+              "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+            },
+            "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+            "coreExampleJapanese": "この児は元気です。",
+            "coreExampleKana": "この こは げんきです。",
+            "coreExampleTranslations": {
+              "en": "This child is energetic.",
+              "zh-TW": "這個孩子很有精神。"
+            },
+            "status": "Draft",
+            "eligibleForPromotion": false,
+            "linguisticRisks": [
+              "SOURCE_READING_CONFLICT"
+            ],
+            "correctedKana": ""
+          },
+          "changes": {
+            "meanings": {
+              "en": "child; infant (こ noun; variant spelling)",
+              "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+            },
+            "coreExampleJapanese": "この児は元気です。",
+            "coreExampleKana": "この こは げんきです。",
+            "coreExampleTranslations": {
+              "en": "This child is energetic.",
+              "zh-TW": "這個孩子很有精神。"
+            }
+          },
+          "sourcePreserved": true,
+          "contentChangeApplied": false
+        },
+        "recommendation": "DEFER_FOR_EVIDENCE",
+        "confidence": "MEDIUM",
+        "dimensions": {
+          "headwordKana": {
+            "finding": "DICTIONARY_READING_CONSIDERED",
+            "basis": "DICTIONARY_SCOPE_LIMITED",
+            "rationale": "漢字ペディア explicitly attests independent 児/こ child/infant/own child; it is not inherently limited to a bound compound element. Master 子/こ child overlaps, while orthographic/register/suffix scope and curriculum remain pending."
+          },
+          "romaji": {
+            "finding": "SUPPORTED_FOR_AUTHORED_READING",
+            "basis": "AI_KANA_COMPARISON",
+            "rationale": "ko compared with source こ. Katakana and original source glyphs are preserved; romanization is an AI judgment, not a new source reading."
+          },
+          "orthographyPos": {
+            "finding": "AI_ORTHOGRAPHY_POS_CONSIDERED",
+            "basis": "DICTIONARY_AND_SOURCE_COMPARISON",
+            "rationale": "Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft. Raw n/n-suf evidence stays unchanged, controlled POS null/PENDING."
+          },
+          "meanings": {
+            "finding": "CORRECTION_PROPOSED",
+            "basis": "DICTIONARY_AND_AI_SENSE_COMPARISON",
+            "rationale": "Current bilingual glosses considered: {\"en\":\"child; infant (compound element)\",\"zh-TW\":\"兒童；孩子（構詞字）\"}. Current child/infant glosses overstate compound-only status. Propose context-qualified noun/variant glosses and complete bilingual child-is-energetic example. Both original translations fit kanji practice; they do not prove current lexical こ usage or authorize a duplicate slot."
+          },
+          "japaneseExample": {
+            "finding": "CORRECTION_PROPOSED",
+            "basis": "AI_USAGE_ASSESSMENT",
+            "rationale": "Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft."
+          },
+          "exampleKana": {
+            "finding": "CORRECTION_PROPOSED",
+            "basis": "AI_READING_ASSESSMENT",
+            "rationale": "Full example reading considered: じという かんじを れんしゅうしました。 Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft."
+          },
+          "english": {
+            "finding": "CORRECTION_PROPOSED",
+            "basis": "AI_TRANSLATION_ASSESSMENT",
+            "rationale": "Current child/infant glosses overstate compound-only status. Propose context-qualified noun/variant glosses and complete bilingual child-is-energetic example. Both original translations fit kanji practice; they do not prove current lexical こ usage or authorize a duplicate slot."
+          },
+          "traditionalChinese": {
+            "finding": "CORRECTION_PROPOSED",
+            "basis": "AI_TRANSLATION_ASSESSMENT",
+            "rationale": "Current child/infant glosses overstate compound-only status. Propose context-qualified noun/variant glosses and complete bilingual child-is-energetic example. Both original translations fit kanji practice; they do not prove current lexical こ usage or authorize a duplicate slot."
+          },
+          "curriculumRegister": {
+            "finding": "DEFER_FOR_EVIDENCE",
+            "basis": "AI_CURRICULUM_JUDGMENT",
+            "rationale": "Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+            "jlptLevel": "UNVERIFIED",
+            "scope": "GENERAL_VOCABULARY_EXPANSION_ONLY"
+          },
+          "collisions": {
+            "finding": "CANONICAL_REVIEW_REQUIRED",
+            "basis": "REPOSITORY_COMPARISON",
+            "evidence": {
+              "headword": "児",
+              "kana": "こ",
+              "exactMasterIds": [],
+              "sameKanaMasterIds": [
+                "V000792"
+              ],
+              "blockers": [
+                "CANONICAL_SAME_KANA_REVIEW_REQUIRED"
+              ],
+              "promotionPerformed": false
+            },
+            "rationale": "Exact headword/kana and same-kana comparison against the current Master; synonym overlap is not ruled out.",
+            "authoredComparison": {
+              "relationship": "RELATED_DOMAIN_SENSES",
+              "masterIds": [
+                "V000792"
+              ],
+              "basis": "AI_SENSE_AND_POS_COMPARISON_WITH_DICTIONARY_AND_CURRENT_MASTER",
+              "evidenceScope": "SELECTED_SENSE_IDENTITY_ONLY",
+              "masterLocaleLimitations": [],
+              "rationale": "漢字ペディア explicitly attests independent 児/こ child/infant/own child; it is not inherently limited to a bound compound element. Master 子/こ child overlaps, while orthographic/register/suffix scope and curriculum remain pending. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+              "adjudicated": false
+            },
+            "relatedMasterSnapshots": [
+              {
+                "id": "V000792",
+                "japanese": "子",
+                "kana": "こ",
+                "pos": "N",
+                "meanings": {
+                  "zh-TW": "孩子",
+                  "en": "child"
+                }
+              }
+            ],
+            "relatedEvidenceScope": "Authored family/semantic comparisons, not exact canonical duplicates or automatic rejection."
+          },
+          "sourceTraceability": {
+            "finding": "REPOSITORY_MATCH",
+            "basis": "REPOSITORY_COMPARISON",
+            "sourceRef": "Source005:1307770",
+            "sourceSelection": {
+              "selectionId": "V170S005D000376",
+              "sourceId": "N4-SRC-005",
+              "entryId": "1307770",
+              "japanese": "児",
+              "kana": "こ",
+              "sourceCategory": "same-kana-master-review",
+              "posEvidence": [
+                "n",
+                "n-suf"
+              ]
+            },
+            "rationale": "Exact source identity, POS and retained-selection metadata match. Selection is not lexical acceptance or assigned JLPT membership."
+          }
+        },
+        "rationale": "GPT-6 AI recommendation: Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+        "citations": [
+          {
+            "type": "DICTIONARY",
+            "url": "https://www.kanjipedia.jp/kotoba/0002864800",
+            "dictionary": "漢字ペディア",
+            "verifiedOn": "2026-10-24",
+            "summary": "漢字ペディア explicitly attests independent 児/こ child/infant/own child; it is not inherently limited to a bound compound element. Master 子/こ child overlaps, while orthographic/register/suffix scope and curriculum remain pending."
+          },
+          {
+            "type": "REPOSITORY",
+            "path": "web/data/master-vocabulary.js",
+            "assessedAgainstCommit": "818025f1de15908f07acd6f9c71f881875babbd6",
+            "summary": "Current V000792 identity/POS/meanings bound to the report; existing locale placeholders remain unverified."
+          }
+        ],
+        "remainingEvidence": [
+          "Independent editorial source/POS/register/curriculum and separate-slot decision remains pending.",
+          "Preserve production flags: SOURCE_READING_CONFLICT. AI evidence does not close them.",
+          "Recheck the unapplied AI proposal against current content before a later amendment.",
+          "Dictionary supports independent こ noun, not an inherently bound-only label. Current じ character-practice example and source-reading flag remain unchanged; propose-only replacement does not clear them."
+        ],
+        "limitations": [
+          "Full-entry means every named dimension was considered; it does not mean every issue is resolved or the entry is approved.",
+          "Example naturalness, translation precision, romanization and register are explicitly AI judgments, not dictionary-certified translations.",
+          "Curriculum rationale concerns general vocabulary expansion only; exact JLPT level remains UNVERIFIED.",
+          "Canonical collision checks do not prove that synonym or curriculum overlap is absent.",
+          "Exact serving-model identifier is not exposed. No human review, legacy editorial ACCEPT or risk closure is implied."
+        ],
+        "reviewerApproved": false,
+        "eligibleForPromotion": false,
+        "approvalImplied": false,
+        "promotionPerformed": false
+      },
+      "proposalDisposition": "RETAIN_FOR_EDITORIAL_REVIEW",
+      "originalProposal": {
+        "meanings": {
+          "en": "child; infant (こ noun; variant spelling)",
+          "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+        },
+        "coreExampleJapanese": "この児は元気です。",
+        "coreExampleKana": "この こは げんきです。",
+        "coreExampleTranslations": {
+          "en": "This child is energetic.",
+          "zh-TW": "這個孩子很有精神。"
+        }
+      },
+      "revisedChanges": {},
+      "effectiveProposedChanges": {
+        "meanings": {
+          "en": "child; infant (こ noun; variant spelling)",
+          "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+        },
+        "coreExampleJapanese": "この児は元気です。",
+        "coreExampleKana": "この こは げんきです。",
+        "coreExampleTranslations": {
+          "en": "This child is energetic.",
+          "zh-TW": "這個孩子很有精神。"
+        }
+      },
+      "effectiveProposedDraft": {
+        "selectionId": "V170S005D000376",
+        "romaji": "ko",
+        "baseForm": "児",
+        "canonicalHeadword": "児",
+        "meanings": {
+          "en": "child; infant (こ noun; variant spelling)",
+          "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+        },
+        "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+        "coreExampleJapanese": "この児は元気です。",
+        "coreExampleKana": "この こは げんきです。",
+        "coreExampleTranslations": {
+          "en": "This child is energetic.",
+          "zh-TW": "這個孩子很有精神。"
+        },
+        "status": "Draft",
+        "eligibleForPromotion": false,
+        "linguisticRisks": [
+          "SOURCE_READING_CONFLICT"
+        ],
+        "correctedKana": ""
+      },
+      "currentDraftChangeApplied": false,
+      "originalProposalPreserved": true,
+      "sourcePreserved": true,
+      "exampleEvidenceScope": "PROPOSED_LEXICAL_EXAMPLE",
+      "recommendation": "DEFER_FOR_EVIDENCE",
+      "confidence": "MEDIUM",
+      "rationale": "The independent 児/こ noun proposal is supported by previously inspected publisher evidence, distinct from current じ character practice. このこはげんきです and energetic/很有精神 translations align. This scoped recheck preserves the source-reading flag and Master 子 overlap; ordinary noun attestation does not decide spelling/register or curriculum acceptance.",
+      "retainedCitations": [
+        {
+          "type": "DICTIONARY",
+          "url": "https://www.kanjipedia.jp/kotoba/0002864800",
+          "dictionary": "漢字ペディア",
+          "verifiedOn": "2026-10-24",
+          "summary": "漢字ペディア explicitly attests independent 児/こ child/infant/own child; it is not inherently limited to a bound compound element. Master 子/こ child overlaps, while orthographic/register/suffix scope and curriculum remain pending."
+        },
+        {
+          "type": "REPOSITORY",
+          "path": "web/data/master-vocabulary.js",
+          "assessedAgainstCommit": "818025f1de15908f07acd6f9c71f881875babbd6",
+          "summary": "Current V000792 identity/POS/meanings bound to the report; existing locale placeholders remain unverified."
+        }
+      ],
+      "freshCitations": [],
+      "evidenceReuse": "PRIOR_RECORDED_LEXICAL_EVIDENCE_NOT_A_FRESH_LOOKUP",
+      "remainingEvidence": [
+        "Owner/editorial review of the proposed wording, exact source/POS/register/curriculum and allocation remains pending.",
+        "All original Source005 evidence, current drafts, existing risk flags and primary full-entry recommendations remain unchanged."
+      ],
+      "editorialDecision": "PENDING",
+      "reviewerApproved": false,
+      "eligibleForPromotion": false,
+      "approvalImplied": false,
+      "riskResolutionApplied": false,
+      "promotionPerformed": false
+    },
+    "scopedNounVariantAssessment": {
+      "schema": "V170-AI-KO-VARIANT-1",
+      "assessmentScope": "ONE_ENTRY_SENSE_SPECIFIC_NOUN_VARIANT_ONLY",
+      "selectionId": "V170S005D000376",
+      "sourceRef": "Source005:1307770",
+      "reviewerType": "AI",
+      "reviewerId": "GPT-6",
+      "assessmentDate": "2026-10-25",
+      "modelProvenance": {
+        "family": "GPT-6",
+        "agent": "Codex",
+        "exactModelId": "NOT_EXPOSED",
+        "session": "2026-10-25 scoped 児 noun/variant assessment"
+      },
+      "assessedAgainstCommit": "ed0bb644e42dac79a8d72a8327cf967c6552d18b",
+      "recommendation": "DEFER_FOR_EVIDENCE",
+      "confidence": "MEDIUM",
+      "editorialDecision": "PENDING",
+      "reviewerApproved": false,
+      "eligibleForPromotion": false,
+      "totalAllocated": 500,
+      "recommendationCount": 1,
+      "entriesWithoutThisScopedAssessment": 499,
+      "inspectedEvidenceResources": 3,
+      "newlyInspectedPDFDocuments": 2,
+      "dictionaryReinspections": 1,
+      "newFullEntryAssessments": 0,
+      "distinctEntryCoverageIncrement": 0,
+      "newContentProposals": 0,
+      "sourceSnapshot": {
+        "slot": 472,
+        "selectionId": "V170S005D000376",
+        "sourceOrigin": "SOURCE005_DISCOVERY",
+        "sourceRef": "Source005:1307770",
+        "sourceEntryId": "1307770",
+        "japanese": "児",
+        "kana": "こ",
+        "sourcePosEvidence": [
+          "n",
+          "n-suf"
+        ],
+        "sameKanaMasterIds": [],
+        "review": {
+          "controlledPos": null,
+          "canonicalHeadword": "児",
+          "correctedKana": "",
+          "romaji": "ko",
+          "baseForm": "児",
+          "meanings": {
+            "en": "child; infant (compound element)",
+            "zh-TW": "兒童；孩子（構詞字）"
+          },
+          "curriculumDecision": "PENDING",
+          "orthographicDecision": "PENDING",
+          "registerDecision": "PENDING",
+          "sameKanaDecision": "PENDING",
+          "coreExampleJapanese": "児という漢字を練習しました。",
+          "coreExampleKana": "じという かんじを れんしゅうしました。",
+          "coreExampleTranslations": {
+            "en": "I practiced the kanji 児.",
+            "zh-TW": "我練習了「児」這個漢字。"
+          },
+          "reviewerId": "",
+          "reviewDate": "",
+          "reviewEvidence": "",
+          "exampleReviewEvidence": "",
+          "draftReviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+          "reviewerApproved": false,
+          "coreExampleReviewed": false
+        },
+        "status": "PROVISIONAL_CONTENT_PENDING_REVIEW",
+        "eligibleForPromotion": false
+      },
+      "original": {
+        "sourceHeadword": "児",
+        "sourceKana": "こ",
+        "draft": {
+          "selectionId": "V170S005D000376",
+          "romaji": "ko",
+          "baseForm": "児",
+          "canonicalHeadword": "児",
+          "meanings": {
+            "en": "child; infant (compound element)",
+            "zh-TW": "兒童；孩子（構詞字）"
+          },
+          "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+          "coreExampleJapanese": "児という漢字を練習しました。",
+          "coreExampleKana": "じという かんじを れんしゅうしました。",
+          "coreExampleTranslations": {
+            "en": "I practiced the kanji 児.",
+            "zh-TW": "我練習了「児」這個漢字。"
+          },
+          "status": "Draft",
+          "eligibleForPromotion": false,
+          "linguisticRisks": [
+            "SOURCE_READING_CONFLICT"
+          ],
+          "correctedKana": ""
+        }
+      },
+      "canonicalSnapshot": {
+        "headword": "児",
+        "kana": "こ",
+        "exactMasterIds": [],
+        "sameKanaMasterIds": [
+          "V000792"
+        ],
+        "blockers": [
+          "CANONICAL_SAME_KANA_REVIEW_REQUIRED"
+        ],
+        "promotionPerformed": false
+      },
+      "relatedMasterSnapshots": [
+        {
+          "id": "V000792",
+          "japanese": "子",
+          "kana": "こ",
+          "pos": "N",
+          "meanings": {
+            "zh-TW": "孩子",
+            "en": "child"
+          }
+        }
+      ],
+      "originalUnappliedProposal": {
+        "meanings": {
+          "en": "child; infant (こ noun; variant spelling)",
+          "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+        },
+        "coreExampleJapanese": "この児は元気です。",
+        "coreExampleKana": "この こは げんきです。",
+        "coreExampleTranslations": {
+          "en": "This child is energetic.",
+          "zh-TW": "這個孩子很有精神。"
+        }
+      },
+      "lexicalEvidence": {
+        "publisher": "国立国語研究所 (host)",
+        "dictionary": "IPAL Basic Nouns",
+        "headword": "こ",
+        "entryCode": "0364",
+        "senseCount": 6,
+        "entryUrl": "https://www2.ninjal.ac.jp/dictionaries/IPALBN/pdf_dir/%E3%81%93.pdf",
+        "pdfPageNumbersAreOneBased": true,
+        "inspectedEntryPdfPages": [
+          1,
+          2,
+          3,
+          4,
+          10,
+          11,
+          12,
+          13
+        ],
+        "pdfTextInspected": true,
+        "senseRows": [
+          {
+            "sense": "01",
+            "scope": "HUMAN_OFFSPRING_RELATION",
+            "forms": [
+              "子"
+            ],
+            "selectedFormListed": false
+          },
+          {
+            "sense": "02",
+            "scope": "ANIMAL_OFFSPRING_RELATION",
+            "forms": [
+              "子",
+              "仔"
+            ],
+            "selectedFormListed": false
+          },
+          {
+            "sense": "03",
+            "scope": "YOUNG_HUMAN",
+            "forms": [
+              "子",
+              "児"
+            ],
+            "selectedFormListed": true,
+            "selectedFormBracketed": true,
+            "rawOrthography": "子（こ），［児（こ）］"
+          },
+          {
+            "sense": "04",
+            "scope": "YOUNG_ANIMAL",
+            "forms": [
+              "子",
+              "仔"
+            ],
+            "selectedFormListed": false
+          },
+          {
+            "sense": "05",
+            "scope": "YOUNG_PERSON_RELATIVE_TO_SPEAKER",
+            "forms": [
+              "子"
+            ],
+            "selectedFormListed": false
+          },
+          {
+            "sense": "06",
+            "scope": "NON_BANKER_GAME_PARTICIPANT",
+            "forms": [
+              "子"
+            ],
+            "selectedFormListed": false
+          }
+        ],
+        "example": {
+          "japanese": "一年生の子を集める。",
+          "printedHeadword": "子",
+          "rewrittenAsSelectedForm": false,
+          "scope": "SENSE_03_DICTIONARY_EXAMPLE_NOT_PROJECT_CANDIDATE"
+        },
+        "morphology": {
+          "pdfPageNumbers": [
+            12,
+            13
+          ],
+          "headwordElementReading": "こ",
+          "separateElementReadings": [
+            "ご",
+            "し",
+            "じ"
+          ],
+          "jiElementForm": "児",
+          "jiElementSupplement": "#",
+          "jiElementIsStandaloneKoEvidence": false
+        },
+        "unlistedFormsDeclaredInvalid": false,
+        "allSensesLicensedForSelectedForm": false,
+        "contemporaryFrequencyMeasured": false
+      },
+      "notationEvidence": {
+        "manualUrl": "https://www2.ninjal.ac.jp/dictionaries/IPALBN/IPALBN_manual.pdf",
+        "reportedPublicationMonth": "1996-03",
+        "inspectedManualPdfPages": [
+          1,
+          75,
+          195,
+          196,
+          197,
+          199,
+          200,
+          201
+        ],
+        "printedPages": [
+          64,
+          184,
+          185,
+          186,
+          188,
+          189,
+          190
+        ],
+        "pdfPageNumbersAreOneBased": true,
+        "pdfTextInspected": true,
+        "bracketMeaning": "OUT_OF_TABLE_CHARACTER_OR_READING_NOT_LEXICAL_INVALIDITY",
+        "senseFormOrder": "GENERAL_USAGE_ORDER_AS_DESCRIBED_BY_THIS_DICTIONARY",
+        "headwordFormOrder": "SCRIPT_ORDER_NOT_A_FREQUENCY_RANKING",
+        "notationIsExhaustive": false,
+        "modernCorpusFrequencyClaimed": false
+      },
+      "dictionaryComparison": {
+        "url": "https://www.kanjipedia.jp/kotoba/0002864800",
+        "previousInspectionDate": "2026-10-24",
+        "reinspectedOn": "2026-10-25",
+        "independentNounAttested": true,
+        "coverage": "CHILD_INFANT_AND_OWN_CHILD",
+        "differingOwnChildCoveragePreserved": true,
+        "ipalOmissionDoesNotRefuteOtherDictionary": true
+      },
+      "aiRecommendation": {
+        "basis": "AI_CROSS_DICTIONARY_AND_MASTER_SYNTHESIS",
+        "action": "PROPOSE_SENSE_SPECIFIC_MASTER_VARIANT_LINKAGE_FOR_EDITORIAL_REVIEW",
+        "relatedMasterId": "V000792",
+        "automaticMerge": false,
+        "separateSlotApproved": false,
+        "jlptLevel": "UNVERIFIED",
+        "adjudicated": false,
+        "rationale": "GPT-6 AI recommendation: compare the young-human noun variant with Master 子 at sense level. Independent こ attestation does not certify the retained じ character example, all senses, modern frequency or a separate curriculum slot."
+      },
+      "citations": [
+        {
+          "type": "PRIMARY_LEXICOGRAPHIC_ENTRY",
+          "publisher": "国立国語研究所 (host)",
+          "url": "https://www2.ninjal.ac.jp/dictionaries/IPALBN/pdf_dir/%E3%81%93.pdf",
+          "verifiedOn": "2026-10-25",
+          "scope": "Six noun sense headings and selected sense-03 noun/morphology fields only"
+        },
+        {
+          "type": "PRIMARY_LEXICOGRAPHIC_DOCUMENTATION",
+          "publisher": "情報処理振興事業協会; 国立国語研究所 (host)",
+          "url": "https://www2.ninjal.ac.jp/dictionaries/IPALBN/IPALBN_manual.pdf",
+          "verifiedOn": "2026-10-25",
+          "scope": "Cover and selected notation/morphology sections, not all 327 pages"
+        },
+        {
+          "type": "DICTIONARY_REINSPECTION",
+          "publisher": "日本漢字能力検定協会",
+          "url": "https://www.kanjipedia.jp/kotoba/0002864800",
+          "verifiedOn": "2026-10-25",
+          "scope": "Independent noun and own-child coverage; original full-entry citation/date preserved"
+        }
+      ],
+      "remainingEvidence": [
+        "Original Source005 sense licensing is NOT_RECONSTRUCTED; dictionary sense inventories are distinct.",
+        "The current じ character-practice example and SOURCE_READING_CONFLICT remain unchanged.",
+        "The existing proposed bilingual noun example remains AI-authored and unapplied; sources do not certify its translations.",
+        "Variant display, exact sense mapping to Master 子, curriculum slot and editorial adjudication remain pending."
+      ],
+      "currentExampleCertified": false,
+      "proposedExampleCertified": false,
+      "sourceMutations": 0,
+      "currentDraftChanges": 0,
+      "contentProposalsApplied": 0,
+      "editorialDecisionsApplied": 0,
+      "riskClosures": 0,
+      "approvalImplied": false,
+      "promotionPerformed": false
+    },
+    "scopedKoContextAssessment": {
+      "schema": "V170-AI-KO-CONTEXT-1",
+      "assessmentScope": "ONE_ENTRY_TWO_HISTORICAL_EXPLICIT_READING_NOUN_CONTEXTS_ONLY",
+      "selectionId": "V170S005D000376",
+      "sourceRef": "Source005:1307770",
+      "reviewerType": "AI",
+      "reviewerId": "GPT-6",
+      "assessmentDate": "2026-10-26",
+      "assessedAgainstCommit": "375d7e08f315c1106356b1fbe8f84cd86b7d57ea",
+      "modelProvenance": {
+        "family": "GPT-6",
+        "agent": "Codex",
+        "exactModelId": "NOT_EXPOSED",
+        "session": "2026-10-26 scoped 児 historical noun contexts"
+      },
+      "recommendation": "DEFER_FOR_EVIDENCE",
+      "confidence": "MEDIUM",
+      "editorialDecision": "PENDING",
+      "reviewerApproved": false,
+      "eligibleForPromotion": false,
+      "newScopedAIRecommendations": 1,
+      "newLinguisticAssessments": 1,
+      "newFullEntryAssessments": 0,
+      "distinctEntryCoverageIncrement": 0,
+      "newContentProposals": 0,
+      "inspectedEvidenceResources": 2,
+      "newlyInspectedTextDocuments": 2,
+      "assessedContexts": 2,
+      "originalFullEntryAssessment": {
+        "selectionId": "V170S005D000376",
+        "sourceRef": "Source005:1307770",
+        "sourceSnapshot": {
+          "slot": 472,
+          "selectionId": "V170S005D000376",
+          "sourceOrigin": "SOURCE005_DISCOVERY",
+          "sourceRef": "Source005:1307770",
+          "sourceEntryId": "1307770",
+          "japanese": "児",
+          "kana": "こ",
+          "sourcePosEvidence": [
+            "n",
+            "n-suf"
+          ],
+          "sameKanaMasterIds": [],
+          "review": {
+            "controlledPos": null,
+            "canonicalHeadword": "児",
+            "correctedKana": "",
+            "romaji": "ko",
+            "baseForm": "児",
+            "meanings": {
+              "en": "child; infant (compound element)",
+              "zh-TW": "兒童；孩子（構詞字）"
+            },
+            "curriculumDecision": "PENDING",
+            "orthographicDecision": "PENDING",
+            "registerDecision": "PENDING",
+            "sameKanaDecision": "PENDING",
+            "coreExampleJapanese": "児という漢字を練習しました。",
+            "coreExampleKana": "じという かんじを れんしゅうしました。",
+            "coreExampleTranslations": {
+              "en": "I practiced the kanji 児.",
+              "zh-TW": "我練習了「児」這個漢字。"
+            },
+            "reviewerId": "",
+            "reviewDate": "",
+            "reviewEvidence": "",
+            "exampleReviewEvidence": "",
+            "draftReviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+            "reviewerApproved": false,
+            "coreExampleReviewed": false
+          },
+          "status": "PROVISIONAL_CONTENT_PENDING_REVIEW",
+          "eligibleForPromotion": false
+        },
+        "reviewerType": "AI",
+        "reviewerId": "GPT-6",
+        "assessmentDate": "2026-10-24",
+        "modelProvenance": {
+          "family": "GPT-6",
+          "agent": "Codex",
+          "exactModelId": "NOT_EXPOSED",
+          "session": "2026-10-24 full-entry practice batch 19"
+        },
+        "assessmentScope": "FULL_ENTRY_AI_ASSESSMENT",
+        "issueCategory": "INDEPENDENT_NOUN_ATTESTED_CURRENT_CHARACTER_READING_MISMATCH",
+        "original": {
+          "sourceHeadword": "児",
+          "sourceKana": "こ",
+          "draft": {
+            "selectionId": "V170S005D000376",
+            "romaji": "ko",
+            "baseForm": "児",
+            "canonicalHeadword": "児",
+            "meanings": {
+              "en": "child; infant (compound element)",
+              "zh-TW": "兒童；孩子（構詞字）"
+            },
+            "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+            "coreExampleJapanese": "児という漢字を練習しました。",
+            "coreExampleKana": "じという かんじを れんしゅうしました。",
+            "coreExampleTranslations": {
+              "en": "I practiced the kanji 児.",
+              "zh-TW": "我練習了「児」這個漢字。"
+            },
+            "status": "Draft",
+            "eligibleForPromotion": false,
+            "linguisticRisks": [
+              "SOURCE_READING_CONFLICT"
+            ],
+            "correctedKana": ""
+          }
+        },
+        "proposed": {
+          "headword": "児",
+          "kana": "こ",
+          "draft": {
+            "selectionId": "V170S005D000376",
+            "romaji": "ko",
+            "baseForm": "児",
+            "canonicalHeadword": "児",
+            "meanings": {
+              "en": "child; infant (こ noun; variant spelling)",
+              "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+            },
+            "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+            "coreExampleJapanese": "この児は元気です。",
+            "coreExampleKana": "この こは げんきです。",
+            "coreExampleTranslations": {
+              "en": "This child is energetic.",
+              "zh-TW": "這個孩子很有精神。"
+            },
+            "status": "Draft",
+            "eligibleForPromotion": false,
+            "linguisticRisks": [
+              "SOURCE_READING_CONFLICT"
+            ],
+            "correctedKana": ""
+          },
+          "changes": {
+            "meanings": {
+              "en": "child; infant (こ noun; variant spelling)",
+              "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+            },
+            "coreExampleJapanese": "この児は元気です。",
+            "coreExampleKana": "この こは げんきです。",
+            "coreExampleTranslations": {
+              "en": "This child is energetic.",
+              "zh-TW": "這個孩子很有精神。"
+            }
+          },
+          "sourcePreserved": true,
+          "contentChangeApplied": false
+        },
+        "recommendation": "DEFER_FOR_EVIDENCE",
+        "confidence": "MEDIUM",
+        "dimensions": {
+          "headwordKana": {
+            "finding": "DICTIONARY_READING_CONSIDERED",
+            "basis": "DICTIONARY_SCOPE_LIMITED",
+            "rationale": "漢字ペディア explicitly attests independent 児/こ child/infant/own child; it is not inherently limited to a bound compound element. Master 子/こ child overlaps, while orthographic/register/suffix scope and curriculum remain pending."
+          },
+          "romaji": {
+            "finding": "SUPPORTED_FOR_AUTHORED_READING",
+            "basis": "AI_KANA_COMPARISON",
+            "rationale": "ko compared with source こ. Katakana and original source glyphs are preserved; romanization is an AI judgment, not a new source reading."
+          },
+          "orthographyPos": {
+            "finding": "AI_ORTHOGRAPHY_POS_CONSIDERED",
+            "basis": "DICTIONARY_AND_SOURCE_COMPARISON",
+            "rationale": "Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft. Raw n/n-suf evidence stays unchanged, controlled POS null/PENDING."
+          },
+          "meanings": {
+            "finding": "CORRECTION_PROPOSED",
+            "basis": "DICTIONARY_AND_AI_SENSE_COMPARISON",
+            "rationale": "Current bilingual glosses considered: {\"en\":\"child; infant (compound element)\",\"zh-TW\":\"兒童；孩子（構詞字）\"}. Current child/infant glosses overstate compound-only status. Propose context-qualified noun/variant glosses and complete bilingual child-is-energetic example. Both original translations fit kanji practice; they do not prove current lexical こ usage or authorize a duplicate slot."
+          },
+          "japaneseExample": {
+            "finding": "CORRECTION_PROPOSED",
+            "basis": "AI_USAGE_ASSESSMENT",
+            "rationale": "Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft."
+          },
+          "exampleKana": {
+            "finding": "CORRECTION_PROPOSED",
+            "basis": "AI_READING_ASSESSMENT",
+            "rationale": "Full example reading considered: じという かんじを れんしゅうしました。 Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft."
+          },
+          "english": {
+            "finding": "CORRECTION_PROPOSED",
+            "basis": "AI_TRANSLATION_ASSESSMENT",
+            "rationale": "Current child/infant glosses overstate compound-only status. Propose context-qualified noun/variant glosses and complete bilingual child-is-energetic example. Both original translations fit kanji practice; they do not prove current lexical こ usage or authorize a duplicate slot."
+          },
+          "traditionalChinese": {
+            "finding": "CORRECTION_PROPOSED",
+            "basis": "AI_TRANSLATION_ASSESSMENT",
+            "rationale": "Current child/infant glosses overstate compound-only status. Propose context-qualified noun/variant glosses and complete bilingual child-is-energetic example. Both original translations fit kanji practice; they do not prove current lexical こ usage or authorize a duplicate slot."
+          },
+          "curriculumRegister": {
+            "finding": "DEFER_FOR_EVIDENCE",
+            "basis": "AI_CURRICULUM_JUDGMENT",
+            "rationale": "Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+            "jlptLevel": "UNVERIFIED",
+            "scope": "GENERAL_VOCABULARY_EXPANSION_ONLY"
+          },
+          "collisions": {
+            "finding": "CANONICAL_REVIEW_REQUIRED",
+            "basis": "REPOSITORY_COMPARISON",
+            "evidence": {
+              "headword": "児",
+              "kana": "こ",
+              "exactMasterIds": [],
+              "sameKanaMasterIds": [
+                "V000792"
+              ],
+              "blockers": [
+                "CANONICAL_SAME_KANA_REVIEW_REQUIRED"
+              ],
+              "promotionPerformed": false
+            },
+            "rationale": "Exact headword/kana and same-kana comparison against the current Master; synonym overlap is not ruled out.",
+            "authoredComparison": {
+              "relationship": "RELATED_DOMAIN_SENSES",
+              "masterIds": [
+                "V000792"
+              ],
+              "basis": "AI_SENSE_AND_POS_COMPARISON_WITH_DICTIONARY_AND_CURRENT_MASTER",
+              "evidenceScope": "SELECTED_SENSE_IDENTITY_ONLY",
+              "masterLocaleLimitations": [],
+              "rationale": "漢字ペディア explicitly attests independent 児/こ child/infant/own child; it is not inherently limited to a bound compound element. Master 子/こ child overlaps, while orthographic/register/suffix scope and curriculum remain pending. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+              "adjudicated": false
+            },
+            "relatedMasterSnapshots": [
+              {
+                "id": "V000792",
+                "japanese": "子",
+                "kana": "こ",
+                "pos": "N",
+                "meanings": {
+                  "zh-TW": "孩子",
+                  "en": "child"
+                }
+              }
+            ],
+            "relatedEvidenceScope": "Authored family/semantic comparisons, not exact canonical duplicates or automatic rejection."
+          },
+          "sourceTraceability": {
+            "finding": "REPOSITORY_MATCH",
+            "basis": "REPOSITORY_COMPARISON",
+            "sourceRef": "Source005:1307770",
+            "sourceSelection": {
+              "selectionId": "V170S005D000376",
+              "sourceId": "N4-SRC-005",
+              "entryId": "1307770",
+              "japanese": "児",
+              "kana": "こ",
+              "sourceCategory": "same-kana-master-review",
+              "posEvidence": [
+                "n",
+                "n-suf"
+              ]
+            },
+            "rationale": "Exact source identity, POS and retained-selection metadata match. Selection is not lexical acceptance or assigned JLPT membership."
+          }
+        },
+        "rationale": "GPT-6 AI recommendation: Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+        "citations": [
+          {
+            "type": "DICTIONARY",
+            "url": "https://www.kanjipedia.jp/kotoba/0002864800",
+            "dictionary": "漢字ペディア",
+            "verifiedOn": "2026-10-24",
+            "summary": "漢字ペディア explicitly attests independent 児/こ child/infant/own child; it is not inherently limited to a bound compound element. Master 子/こ child overlaps, while orthographic/register/suffix scope and curriculum remain pending."
+          },
+          {
+            "type": "REPOSITORY",
+            "path": "web/data/master-vocabulary.js",
+            "assessedAgainstCommit": "818025f1de15908f07acd6f9c71f881875babbd6",
+            "summary": "Current V000792 identity/POS/meanings bound to the report; existing locale placeholders remain unverified."
+          }
+        ],
+        "remainingEvidence": [
+          "Independent editorial source/POS/register/curriculum and separate-slot decision remains pending.",
+          "Preserve production flags: SOURCE_READING_CONFLICT. AI evidence does not close them.",
+          "Recheck the unapplied AI proposal against current content before a later amendment.",
+          "Dictionary supports independent こ noun, not an inherently bound-only label. Current じ character-practice example and source-reading flag remain unchanged; propose-only replacement does not clear them."
+        ],
+        "limitations": [
+          "Full-entry means every named dimension was considered; it does not mean every issue is resolved or the entry is approved.",
+          "Example naturalness, translation precision, romanization and register are explicitly AI judgments, not dictionary-certified translations.",
+          "Curriculum rationale concerns general vocabulary expansion only; exact JLPT level remains UNVERIFIED.",
+          "Canonical collision checks do not prove that synonym or curriculum overlap is absent.",
+          "Exact serving-model identifier is not exposed. No human review, legacy editorial ACCEPT or risk closure is implied."
+        ],
+        "reviewerApproved": false,
+        "eligibleForPromotion": false,
+        "approvalImplied": false,
+        "promotionPerformed": false
+      },
+      "previousVariantAssessment": {
+        "schema": "V170-AI-KO-VARIANT-1",
+        "assessmentScope": "ONE_ENTRY_SENSE_SPECIFIC_NOUN_VARIANT_ONLY",
+        "selectionId": "V170S005D000376",
+        "sourceRef": "Source005:1307770",
+        "reviewerType": "AI",
+        "reviewerId": "GPT-6",
+        "assessmentDate": "2026-10-25",
+        "modelProvenance": {
+          "family": "GPT-6",
+          "agent": "Codex",
+          "exactModelId": "NOT_EXPOSED",
+          "session": "2026-10-25 scoped 児 noun/variant assessment"
+        },
+        "assessedAgainstCommit": "ed0bb644e42dac79a8d72a8327cf967c6552d18b",
+        "recommendation": "DEFER_FOR_EVIDENCE",
+        "confidence": "MEDIUM",
+        "editorialDecision": "PENDING",
+        "reviewerApproved": false,
+        "eligibleForPromotion": false,
+        "totalAllocated": 500,
+        "recommendationCount": 1,
+        "entriesWithoutThisScopedAssessment": 499,
+        "inspectedEvidenceResources": 3,
+        "newlyInspectedPDFDocuments": 2,
+        "dictionaryReinspections": 1,
+        "newFullEntryAssessments": 0,
+        "distinctEntryCoverageIncrement": 0,
+        "newContentProposals": 0,
+        "sourceSnapshot": {
+          "slot": 472,
+          "selectionId": "V170S005D000376",
+          "sourceOrigin": "SOURCE005_DISCOVERY",
+          "sourceRef": "Source005:1307770",
+          "sourceEntryId": "1307770",
+          "japanese": "児",
+          "kana": "こ",
+          "sourcePosEvidence": [
+            "n",
+            "n-suf"
+          ],
+          "sameKanaMasterIds": [],
+          "review": {
+            "controlledPos": null,
+            "canonicalHeadword": "児",
+            "correctedKana": "",
+            "romaji": "ko",
+            "baseForm": "児",
+            "meanings": {
+              "en": "child; infant (compound element)",
+              "zh-TW": "兒童；孩子（構詞字）"
+            },
+            "curriculumDecision": "PENDING",
+            "orthographicDecision": "PENDING",
+            "registerDecision": "PENDING",
+            "sameKanaDecision": "PENDING",
+            "coreExampleJapanese": "児という漢字を練習しました。",
+            "coreExampleKana": "じという かんじを れんしゅうしました。",
+            "coreExampleTranslations": {
+              "en": "I practiced the kanji 児.",
+              "zh-TW": "我練習了「児」這個漢字。"
+            },
+            "reviewerId": "",
+            "reviewDate": "",
+            "reviewEvidence": "",
+            "exampleReviewEvidence": "",
+            "draftReviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+            "reviewerApproved": false,
+            "coreExampleReviewed": false
+          },
+          "status": "PROVISIONAL_CONTENT_PENDING_REVIEW",
+          "eligibleForPromotion": false
+        },
+        "original": {
+          "sourceHeadword": "児",
+          "sourceKana": "こ",
+          "draft": {
+            "selectionId": "V170S005D000376",
+            "romaji": "ko",
+            "baseForm": "児",
+            "canonicalHeadword": "児",
+            "meanings": {
+              "en": "child; infant (compound element)",
+              "zh-TW": "兒童；孩子（構詞字）"
+            },
+            "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+            "coreExampleJapanese": "児という漢字を練習しました。",
+            "coreExampleKana": "じという かんじを れんしゅうしました。",
+            "coreExampleTranslations": {
+              "en": "I practiced the kanji 児.",
+              "zh-TW": "我練習了「児」這個漢字。"
+            },
+            "status": "Draft",
+            "eligibleForPromotion": false,
+            "linguisticRisks": [
+              "SOURCE_READING_CONFLICT"
+            ],
+            "correctedKana": ""
+          }
+        },
+        "canonicalSnapshot": {
+          "headword": "児",
+          "kana": "こ",
+          "exactMasterIds": [],
+          "sameKanaMasterIds": [
+            "V000792"
+          ],
+          "blockers": [
+            "CANONICAL_SAME_KANA_REVIEW_REQUIRED"
+          ],
+          "promotionPerformed": false
+        },
+        "relatedMasterSnapshots": [
+          {
+            "id": "V000792",
+            "japanese": "子",
+            "kana": "こ",
+            "pos": "N",
+            "meanings": {
+              "zh-TW": "孩子",
+              "en": "child"
+            }
+          }
+        ],
+        "originalUnappliedProposal": {
+          "meanings": {
+            "en": "child; infant (こ noun; variant spelling)",
+            "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+          },
+          "coreExampleJapanese": "この児は元気です。",
+          "coreExampleKana": "この こは げんきです。",
+          "coreExampleTranslations": {
+            "en": "This child is energetic.",
+            "zh-TW": "這個孩子很有精神。"
+          }
+        },
+        "lexicalEvidence": {
+          "publisher": "国立国語研究所 (host)",
+          "dictionary": "IPAL Basic Nouns",
+          "headword": "こ",
+          "entryCode": "0364",
+          "senseCount": 6,
+          "entryUrl": "https://www2.ninjal.ac.jp/dictionaries/IPALBN/pdf_dir/%E3%81%93.pdf",
+          "pdfPageNumbersAreOneBased": true,
+          "inspectedEntryPdfPages": [
+            1,
+            2,
+            3,
+            4,
+            10,
+            11,
+            12,
+            13
+          ],
+          "pdfTextInspected": true,
+          "senseRows": [
+            {
+              "sense": "01",
+              "scope": "HUMAN_OFFSPRING_RELATION",
+              "forms": [
+                "子"
+              ],
+              "selectedFormListed": false
+            },
+            {
+              "sense": "02",
+              "scope": "ANIMAL_OFFSPRING_RELATION",
+              "forms": [
+                "子",
+                "仔"
+              ],
+              "selectedFormListed": false
+            },
+            {
+              "sense": "03",
+              "scope": "YOUNG_HUMAN",
+              "forms": [
+                "子",
+                "児"
+              ],
+              "selectedFormListed": true,
+              "selectedFormBracketed": true,
+              "rawOrthography": "子（こ），［児（こ）］"
+            },
+            {
+              "sense": "04",
+              "scope": "YOUNG_ANIMAL",
+              "forms": [
+                "子",
+                "仔"
+              ],
+              "selectedFormListed": false
+            },
+            {
+              "sense": "05",
+              "scope": "YOUNG_PERSON_RELATIVE_TO_SPEAKER",
+              "forms": [
+                "子"
+              ],
+              "selectedFormListed": false
+            },
+            {
+              "sense": "06",
+              "scope": "NON_BANKER_GAME_PARTICIPANT",
+              "forms": [
+                "子"
+              ],
+              "selectedFormListed": false
+            }
+          ],
+          "example": {
+            "japanese": "一年生の子を集める。",
+            "printedHeadword": "子",
+            "rewrittenAsSelectedForm": false,
+            "scope": "SENSE_03_DICTIONARY_EXAMPLE_NOT_PROJECT_CANDIDATE"
+          },
+          "morphology": {
+            "pdfPageNumbers": [
+              12,
+              13
+            ],
+            "headwordElementReading": "こ",
+            "separateElementReadings": [
+              "ご",
+              "し",
+              "じ"
+            ],
+            "jiElementForm": "児",
+            "jiElementSupplement": "#",
+            "jiElementIsStandaloneKoEvidence": false
+          },
+          "unlistedFormsDeclaredInvalid": false,
+          "allSensesLicensedForSelectedForm": false,
+          "contemporaryFrequencyMeasured": false
+        },
+        "notationEvidence": {
+          "manualUrl": "https://www2.ninjal.ac.jp/dictionaries/IPALBN/IPALBN_manual.pdf",
+          "reportedPublicationMonth": "1996-03",
+          "inspectedManualPdfPages": [
+            1,
+            75,
+            195,
+            196,
+            197,
+            199,
+            200,
+            201
+          ],
+          "printedPages": [
+            64,
+            184,
+            185,
+            186,
+            188,
+            189,
+            190
+          ],
+          "pdfPageNumbersAreOneBased": true,
+          "pdfTextInspected": true,
+          "bracketMeaning": "OUT_OF_TABLE_CHARACTER_OR_READING_NOT_LEXICAL_INVALIDITY",
+          "senseFormOrder": "GENERAL_USAGE_ORDER_AS_DESCRIBED_BY_THIS_DICTIONARY",
+          "headwordFormOrder": "SCRIPT_ORDER_NOT_A_FREQUENCY_RANKING",
+          "notationIsExhaustive": false,
+          "modernCorpusFrequencyClaimed": false
+        },
+        "dictionaryComparison": {
+          "url": "https://www.kanjipedia.jp/kotoba/0002864800",
+          "previousInspectionDate": "2026-10-24",
+          "reinspectedOn": "2026-10-25",
+          "independentNounAttested": true,
+          "coverage": "CHILD_INFANT_AND_OWN_CHILD",
+          "differingOwnChildCoveragePreserved": true,
+          "ipalOmissionDoesNotRefuteOtherDictionary": true
+        },
+        "aiRecommendation": {
+          "basis": "AI_CROSS_DICTIONARY_AND_MASTER_SYNTHESIS",
+          "action": "PROPOSE_SENSE_SPECIFIC_MASTER_VARIANT_LINKAGE_FOR_EDITORIAL_REVIEW",
+          "relatedMasterId": "V000792",
+          "automaticMerge": false,
+          "separateSlotApproved": false,
+          "jlptLevel": "UNVERIFIED",
+          "adjudicated": false,
+          "rationale": "GPT-6 AI recommendation: compare the young-human noun variant with Master 子 at sense level. Independent こ attestation does not certify the retained じ character example, all senses, modern frequency or a separate curriculum slot."
+        },
+        "citations": [
+          {
+            "type": "PRIMARY_LEXICOGRAPHIC_ENTRY",
+            "publisher": "国立国語研究所 (host)",
+            "url": "https://www2.ninjal.ac.jp/dictionaries/IPALBN/pdf_dir/%E3%81%93.pdf",
+            "verifiedOn": "2026-10-25",
+            "scope": "Six noun sense headings and selected sense-03 noun/morphology fields only"
+          },
+          {
+            "type": "PRIMARY_LEXICOGRAPHIC_DOCUMENTATION",
+            "publisher": "情報処理振興事業協会; 国立国語研究所 (host)",
+            "url": "https://www2.ninjal.ac.jp/dictionaries/IPALBN/IPALBN_manual.pdf",
+            "verifiedOn": "2026-10-25",
+            "scope": "Cover and selected notation/morphology sections, not all 327 pages"
+          },
+          {
+            "type": "DICTIONARY_REINSPECTION",
+            "publisher": "日本漢字能力検定協会",
+            "url": "https://www.kanjipedia.jp/kotoba/0002864800",
+            "verifiedOn": "2026-10-25",
+            "scope": "Independent noun and own-child coverage; original full-entry citation/date preserved"
+          }
+        ],
+        "remainingEvidence": [
+          "Original Source005 sense licensing is NOT_RECONSTRUCTED; dictionary sense inventories are distinct.",
+          "The current じ character-practice example and SOURCE_READING_CONFLICT remain unchanged.",
+          "The existing proposed bilingual noun example remains AI-authored and unapplied; sources do not certify its translations.",
+          "Variant display, exact sense mapping to Master 子, curriculum slot and editorial adjudication remain pending."
+        ],
+        "currentExampleCertified": false,
+        "proposedExampleCertified": false,
+        "sourceMutations": 0,
+        "currentDraftChanges": 0,
+        "contentProposalsApplied": 0,
+        "editorialDecisionsApplied": 0,
+        "riskClosures": 0,
+        "approvalImplied": false,
+        "promotionPerformed": false
+      },
+      "sourceSnapshot": {
+        "slot": 472,
+        "selectionId": "V170S005D000376",
+        "sourceOrigin": "SOURCE005_DISCOVERY",
+        "sourceRef": "Source005:1307770",
+        "sourceEntryId": "1307770",
+        "japanese": "児",
+        "kana": "こ",
+        "sourcePosEvidence": [
+          "n",
+          "n-suf"
+        ],
+        "sameKanaMasterIds": [],
+        "review": {
+          "controlledPos": null,
+          "canonicalHeadword": "児",
+          "correctedKana": "",
+          "romaji": "ko",
+          "baseForm": "児",
+          "meanings": {
+            "en": "child; infant (compound element)",
+            "zh-TW": "兒童；孩子（構詞字）"
+          },
+          "curriculumDecision": "PENDING",
+          "orthographicDecision": "PENDING",
+          "registerDecision": "PENDING",
+          "sameKanaDecision": "PENDING",
+          "coreExampleJapanese": "児という漢字を練習しました。",
+          "coreExampleKana": "じという かんじを れんしゅうしました。",
+          "coreExampleTranslations": {
+            "en": "I practiced the kanji 児.",
+            "zh-TW": "我練習了「児」這個漢字。"
+          },
+          "reviewerId": "",
+          "reviewDate": "",
+          "reviewEvidence": "",
+          "exampleReviewEvidence": "",
+          "draftReviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+          "reviewerApproved": false,
+          "coreExampleReviewed": false
+        },
+        "status": "PROVISIONAL_CONTENT_PENDING_REVIEW",
+        "eligibleForPromotion": false
+      },
+      "currentDraft": {
+        "selectionId": "V170S005D000376",
+        "romaji": "ko",
+        "baseForm": "児",
+        "canonicalHeadword": "児",
+        "meanings": {
+          "en": "child; infant (compound element)",
+          "zh-TW": "兒童；孩子（構詞字）"
+        },
+        "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+        "coreExampleJapanese": "児という漢字を練習しました。",
+        "coreExampleKana": "じという かんじを れんしゅうしました。",
+        "coreExampleTranslations": {
+          "en": "I practiced the kanji 児.",
+          "zh-TW": "我練習了「児」這個漢字。"
+        },
+        "status": "Draft",
+        "eligibleForPromotion": false,
+        "linguisticRisks": [
+          "SOURCE_READING_CONFLICT"
+        ],
+        "correctedKana": ""
+      },
+      "originalUnappliedProposal": {
+        "meanings": {
+          "en": "child; infant (こ noun; variant spelling)",
+          "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+        },
+        "coreExampleJapanese": "この児は元気です。",
+        "coreExampleKana": "この こは げんきです。",
+        "coreExampleTranslations": {
+          "en": "This child is energetic.",
+          "zh-TW": "這個孩子很有精神。"
+        }
+      },
+      "contexts": [
+        {
+          "id": "WAKAMATSU_OGONKIKAI_PARENT_REFERENCE",
+          "kind": "HISTORICAL_LITERARY_CHILD_REFERENCE",
+          "sourceUrl": "https://www.aozora.gr.jp/cards/000163/files/47137_42190.html",
+          "host": "青空文庫",
+          "author": "若松賤子",
+          "title": "黄金機会",
+          "quoteWithReading": "この児（こ）は今（いま）拵（こし）らへて居る",
+          "targetWrittenForm": "児",
+          "explicitReading": "こ",
+          "quotationRepresentation": "BROWSING_TOOL_RENDERING_OF_AOZORA_RUBY",
+          "excerptIsCompleteSentence": false,
+          "inspectedSections": [
+            "Father-to-mother speech about the child staying home to finish the shelter, with surrounding narrative",
+            "Bibliographic footer"
+          ],
+          "reportedFirstPublication": {
+            "periodical": "女学雑誌",
+            "issues": [
+              "342",
+              "344",
+              "345",
+              "348"
+            ],
+            "dates": [
+              "1893-04-29",
+              "1893-05-13",
+              "1893-05-27",
+              "1893-07-28"
+            ],
+            "exactOccurrenceIssueDate": "NOT_DETERMINED"
+          },
+          "reportedBaseEdition": {
+            "title": "日本児童文学大系 第二巻",
+            "publisher": "ほるぷ出版",
+            "firstPrinting": "1977-11-20",
+            "fifthPrinting": "1983-12-20"
+          },
+          "transcriptionCreated": "2011-01-27",
+          "textInspected": true,
+          "printEditionInspected": false,
+          "inspectedOn": "2026-10-26",
+          "aiContextAnalysis": {
+            "basis": "GPT6_AI_SYNTAX_AND_NARRATIVE_INTERPRETATION",
+            "finding": "DEMONSTRATIVE_PLUS_INDEPENDENT_NOUN_AS_TOPIC",
+            "rationale": "この modifies 児 and は marks the noun phrase as topic in the father’s speech. The surrounding narrative concerns the child narrator remaining at home. This is a lexical child reference, not a suffix or discussion of the character name じ.",
+            "contextDoesNotLicenseEveryDictionarySense": true
+          }
+        },
+        {
+          "id": "TAKAMURA_KOUN_CHILDHOOD_PARENT_REFERENCE",
+          "kind": "HISTORICAL_MEMOIR_CHILD_REFERENCE",
+          "sourceUrl": "https://www.aozora.gr.jp/cards/000270/files/1547_21470.html",
+          "host": "青空文庫",
+          "author": "高村光雲",
+          "title": "幕末維新懐古談 私の子供の時のはなし",
+          "quoteWithReading": "この児（こ）は大工にするがよろしかろう",
+          "targetWrittenForm": "児",
+          "explicitReading": "こ",
+          "quotationRepresentation": "BROWSING_TOOL_RENDERING_OF_AOZORA_RUBY",
+          "excerptIsCompleteSentence": false,
+          "inspectedSections": [
+            "Narrator’s age-twelve apprenticeship discussion and parents’ choice of carpentry",
+            "Bibliographic footer"
+          ],
+          "reportedParentEdition": {
+            "title": "光雲懐古談",
+            "publisher": "万里閣書房",
+            "publicationMonth": "1929-01"
+          },
+          "reportedBaseEdition": {
+            "title": "幕末維新懐古談",
+            "series": "岩波文庫",
+            "publisher": "岩波書店",
+            "firstPrinting": "1995-01-17",
+            "sixthPrinting": "1997-05-15"
+          },
+          "transcriptionCreated": "2006-01-15",
+          "textInspected": true,
+          "printEditionInspected": false,
+          "inspectedOn": "2026-10-26",
+          "aiContextAnalysis": {
+            "basis": "GPT6_AI_SYNTAX_AND_NARRATIVE_INTERPRETATION",
+            "finding": "DEMONSTRATIVE_PLUS_INDEPENDENT_NOUN_AS_TOPIC",
+            "rationale": "この児は refers to the narrator as a child in the parents’ apprenticeship deliberation. Ruby explicitly gives こ; the quoted noun phrase is not an on-reading compound. The recalled life period is not the text’s publication date.",
+            "contextDoesNotLicenseEveryDictionarySense": true
+          }
+        }
+      ],
+      "aiRecommendation": {
+        "basis": "GPT6_AI_CONTEXT_AND_RECORDED_DICTIONARY_COMPARISON",
+        "action": "RETAIN_INDEPENDENT_NOUN_EVIDENCE_WITH_HISTORICAL_CONTEXT_LIMIT",
+        "rationale": "Two separately inspected historical texts explicitly read 児 as こ in child-reference noun phrases. This supplements the recorded dictionary noun/variant evidence. It does not establish contemporary spelling preference, general frequency, original Source005 restrictions, a separate vocabulary slot or the exact proposed project sentence.",
+        "priorDictionaryScopePreserved": true,
+        "allSensesLicensed": false,
+        "modernFrequencyMeasured": false,
+        "modernNeutralSpellingCertified": false,
+        "automaticMasterMerge": false,
+        "separateSlotApproved": false,
+        "jlptLevel": "UNVERIFIED",
+        "adjudicated": false
+      },
+      "proposed": {
+        "changes": {},
+        "newContentProposal": false,
+        "contentChangeApplied": false,
+        "sourcePreserved": true
+      },
+      "currentExampleCertified": false,
+      "proposedSentenceAttested": false,
+      "fullKanaIndependentlyVerified": false,
+      "translationsIndependentlyVerified": false,
+      "originalSource005LicensingReconstructed": false,
+      "remainingEvidence": [
+        "All Source005 identity/POS/current-reading-conflict evidence and prior dates remain unchanged; original sense restrictions are NOT_RECONSTRUCTED.",
+        "Historical noun contexts do not independently certify modern register/frequency or the exact proposed この児は元気です, complete kana or bilingual translations.",
+        "IPAL sense-specific form lists and 漢字ペディア own-child coverage retain their separate inventories; these two narrative references do not adjudicate every sense.",
+        "Master 子 V000792 linkage, variant display, curriculum/slot allocation and independent editorial decisions remain pending."
+      ],
+      "currentDraftChanges": 0,
+      "sourceMutations": 0,
+      "contentProposalsApplied": 0,
+      "editorialDecisionsApplied": 0,
+      "riskClosures": 0,
+      "approvalImplied": false,
+      "promotionPerformed": false
+    },
+    "scopedKoRegisterAssessment": {
+      "schema": "V170-AI-KO-REGISTER-1",
+      "assessmentScope": "ONE_ENTRY_CONTEXTUAL_KO_REGISTER_AND_SENSE_SPECIFIC_VARIANT_NOTATION_ONLY",
+      "selectionId": "V170S005D000376",
+      "sourceRef": "Source005:1307770",
+      "reviewerType": "AI",
+      "reviewerId": "GPT-6",
+      "assessmentDate": "2026-10-28",
+      "assessedAgainstCommit": "08eeefd4d799dc782a09f9c5802b7cfde63c6d1b",
+      "modelProvenance": {
+        "family": "GPT-6",
+        "agent": "Codex",
+        "exactModelId": "NOT_EXPOSED",
+        "session": "2026-10-28 scoped 児 contextual register and notation"
+      },
+      "issueCategory": "CONTEXTUAL_NOUN_REGISTER_VERSUS_ORTHOGRAPHIC_VARIANT",
+      "recommendation": "DEFER_FOR_EVIDENCE",
+      "confidence": "MEDIUM",
+      "newScopedAIRecommendations": 1,
+      "newLinguisticAssessments": 1,
+      "newFullEntryAssessments": 0,
+      "distinctEntryCoverageIncrement": 0,
+      "newContentProposals": 0,
+      "inspectedEvidenceResources": 3,
+      "newlyInspectedEvidenceDocuments": 2,
+      "reinspectedDictionaryResources": 1,
+      "corpusOccurrencesAdded": 0,
+      "originalFullEntryAssessment": {
+        "selectionId": "V170S005D000376",
+        "sourceRef": "Source005:1307770",
+        "sourceSnapshot": {
+          "slot": 472,
+          "selectionId": "V170S005D000376",
+          "sourceOrigin": "SOURCE005_DISCOVERY",
+          "sourceRef": "Source005:1307770",
+          "sourceEntryId": "1307770",
+          "japanese": "児",
+          "kana": "こ",
+          "sourcePosEvidence": [
+            "n",
+            "n-suf"
+          ],
+          "sameKanaMasterIds": [],
+          "review": {
+            "controlledPos": null,
+            "canonicalHeadword": "児",
+            "correctedKana": "",
+            "romaji": "ko",
+            "baseForm": "児",
+            "meanings": {
+              "en": "child; infant (compound element)",
+              "zh-TW": "兒童；孩子（構詞字）"
+            },
+            "curriculumDecision": "PENDING",
+            "orthographicDecision": "PENDING",
+            "registerDecision": "PENDING",
+            "sameKanaDecision": "PENDING",
+            "coreExampleJapanese": "児という漢字を練習しました。",
+            "coreExampleKana": "じという かんじを れんしゅうしました。",
+            "coreExampleTranslations": {
+              "en": "I practiced the kanji 児.",
+              "zh-TW": "我練習了「児」這個漢字。"
+            },
+            "reviewerId": "",
+            "reviewDate": "",
+            "reviewEvidence": "",
+            "exampleReviewEvidence": "",
+            "draftReviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+            "reviewerApproved": false,
+            "coreExampleReviewed": false
+          },
+          "status": "PROVISIONAL_CONTENT_PENDING_REVIEW",
+          "eligibleForPromotion": false
+        },
+        "reviewerType": "AI",
+        "reviewerId": "GPT-6",
+        "assessmentDate": "2026-10-24",
+        "modelProvenance": {
+          "family": "GPT-6",
+          "agent": "Codex",
+          "exactModelId": "NOT_EXPOSED",
+          "session": "2026-10-24 full-entry practice batch 19"
+        },
+        "assessmentScope": "FULL_ENTRY_AI_ASSESSMENT",
+        "issueCategory": "INDEPENDENT_NOUN_ATTESTED_CURRENT_CHARACTER_READING_MISMATCH",
+        "original": {
+          "sourceHeadword": "児",
+          "sourceKana": "こ",
+          "draft": {
+            "selectionId": "V170S005D000376",
+            "romaji": "ko",
+            "baseForm": "児",
+            "canonicalHeadword": "児",
+            "meanings": {
+              "en": "child; infant (compound element)",
+              "zh-TW": "兒童；孩子（構詞字）"
+            },
+            "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+            "coreExampleJapanese": "児という漢字を練習しました。",
+            "coreExampleKana": "じという かんじを れんしゅうしました。",
+            "coreExampleTranslations": {
+              "en": "I practiced the kanji 児.",
+              "zh-TW": "我練習了「児」這個漢字。"
+            },
+            "status": "Draft",
+            "eligibleForPromotion": false,
+            "linguisticRisks": [
+              "SOURCE_READING_CONFLICT"
+            ],
+            "correctedKana": ""
+          }
+        },
+        "proposed": {
+          "headword": "児",
+          "kana": "こ",
+          "draft": {
+            "selectionId": "V170S005D000376",
+            "romaji": "ko",
+            "baseForm": "児",
+            "canonicalHeadword": "児",
+            "meanings": {
+              "en": "child; infant (こ noun; variant spelling)",
+              "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+            },
+            "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+            "coreExampleJapanese": "この児は元気です。",
+            "coreExampleKana": "この こは げんきです。",
+            "coreExampleTranslations": {
+              "en": "This child is energetic.",
+              "zh-TW": "這個孩子很有精神。"
+            },
+            "status": "Draft",
+            "eligibleForPromotion": false,
+            "linguisticRisks": [
+              "SOURCE_READING_CONFLICT"
+            ],
+            "correctedKana": ""
+          },
+          "changes": {
+            "meanings": {
+              "en": "child; infant (こ noun; variant spelling)",
+              "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+            },
+            "coreExampleJapanese": "この児は元気です。",
+            "coreExampleKana": "この こは げんきです。",
+            "coreExampleTranslations": {
+              "en": "This child is energetic.",
+              "zh-TW": "這個孩子很有精神。"
+            }
+          },
+          "sourcePreserved": true,
+          "contentChangeApplied": false
+        },
+        "recommendation": "DEFER_FOR_EVIDENCE",
+        "confidence": "MEDIUM",
+        "dimensions": {
+          "headwordKana": {
+            "finding": "DICTIONARY_READING_CONSIDERED",
+            "basis": "DICTIONARY_SCOPE_LIMITED",
+            "rationale": "漢字ペディア explicitly attests independent 児/こ child/infant/own child; it is not inherently limited to a bound compound element. Master 子/こ child overlaps, while orthographic/register/suffix scope and curriculum remain pending."
+          },
+          "romaji": {
+            "finding": "SUPPORTED_FOR_AUTHORED_READING",
+            "basis": "AI_KANA_COMPARISON",
+            "rationale": "ko compared with source こ. Katakana and original source glyphs are preserved; romanization is an AI judgment, not a new source reading."
+          },
+          "orthographyPos": {
+            "finding": "AI_ORTHOGRAPHY_POS_CONSIDERED",
+            "basis": "DICTIONARY_AND_SOURCE_COMPARISON",
+            "rationale": "Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft. Raw n/n-suf evidence stays unchanged, controlled POS null/PENDING."
+          },
+          "meanings": {
+            "finding": "CORRECTION_PROPOSED",
+            "basis": "DICTIONARY_AND_AI_SENSE_COMPARISON",
+            "rationale": "Current bilingual glosses considered: {\"en\":\"child; infant (compound element)\",\"zh-TW\":\"兒童；孩子（構詞字）\"}. Current child/infant glosses overstate compound-only status. Propose context-qualified noun/variant glosses and complete bilingual child-is-energetic example. Both original translations fit kanji practice; they do not prove current lexical こ usage or authorize a duplicate slot."
+          },
+          "japaneseExample": {
+            "finding": "CORRECTION_PROPOSED",
+            "basis": "AI_USAGE_ASSESSMENT",
+            "rationale": "Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft."
+          },
+          "exampleKana": {
+            "finding": "CORRECTION_PROPOSED",
+            "basis": "AI_READING_ASSESSMENT",
+            "rationale": "Full example reading considered: じという かんじを れんしゅうしました。 Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft."
+          },
+          "english": {
+            "finding": "CORRECTION_PROPOSED",
+            "basis": "AI_TRANSLATION_ASSESSMENT",
+            "rationale": "Current child/infant glosses overstate compound-only status. Propose context-qualified noun/variant glosses and complete bilingual child-is-energetic example. Both original translations fit kanji practice; they do not prove current lexical こ usage or authorize a duplicate slot."
+          },
+          "traditionalChinese": {
+            "finding": "CORRECTION_PROPOSED",
+            "basis": "AI_TRANSLATION_ASSESSMENT",
+            "rationale": "Current child/infant glosses overstate compound-only status. Propose context-qualified noun/variant glosses and complete bilingual child-is-energetic example. Both original translations fit kanji practice; they do not prove current lexical こ usage or authorize a duplicate slot."
+          },
+          "curriculumRegister": {
+            "finding": "DEFER_FOR_EVIDENCE",
+            "basis": "AI_CURRICULUM_JUDGMENT",
+            "rationale": "Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+            "jlptLevel": "UNVERIFIED",
+            "scope": "GENERAL_VOCABULARY_EXPANSION_ONLY"
+          },
+          "collisions": {
+            "finding": "CANONICAL_REVIEW_REQUIRED",
+            "basis": "REPOSITORY_COMPARISON",
+            "evidence": {
+              "headword": "児",
+              "kana": "こ",
+              "exactMasterIds": [],
+              "sameKanaMasterIds": [
+                "V000792"
+              ],
+              "blockers": [
+                "CANONICAL_SAME_KANA_REVIEW_REQUIRED"
+              ],
+              "promotionPerformed": false
+            },
+            "rationale": "Exact headword/kana and same-kana comparison against the current Master; synonym overlap is not ruled out.",
+            "authoredComparison": {
+              "relationship": "RELATED_DOMAIN_SENSES",
+              "masterIds": [
+                "V000792"
+              ],
+              "basis": "AI_SENSE_AND_POS_COMPARISON_WITH_DICTIONARY_AND_CURRENT_MASTER",
+              "evidenceScope": "SELECTED_SENSE_IDENTITY_ONLY",
+              "masterLocaleLimitations": [],
+              "rationale": "漢字ペディア explicitly attests independent 児/こ child/infant/own child; it is not inherently limited to a bound compound element. Master 子/こ child overlaps, while orthographic/register/suffix scope and curriculum remain pending. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+              "adjudicated": false
+            },
+            "relatedMasterSnapshots": [
+              {
+                "id": "V000792",
+                "japanese": "子",
+                "kana": "こ",
+                "pos": "N",
+                "meanings": {
+                  "zh-TW": "孩子",
+                  "en": "child"
+                }
+              }
+            ],
+            "relatedEvidenceScope": "Authored family/semantic comparisons, not exact canonical duplicates or automatic rejection."
+          },
+          "sourceTraceability": {
+            "finding": "REPOSITORY_MATCH",
+            "basis": "REPOSITORY_COMPARISON",
+            "sourceRef": "Source005:1307770",
+            "sourceSelection": {
+              "selectionId": "V170S005D000376",
+              "sourceId": "N4-SRC-005",
+              "entryId": "1307770",
+              "japanese": "児",
+              "kana": "こ",
+              "sourceCategory": "same-kana-master-review",
+              "posEvidence": [
+                "n",
+                "n-suf"
+              ]
+            },
+            "rationale": "Exact source identity, POS and retained-selection metadata match. Selection is not lexical acceptance or assigned JLPT membership."
+          }
+        },
+        "rationale": "GPT-6 AI recommendation: Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+        "citations": [
+          {
+            "type": "DICTIONARY",
+            "url": "https://www.kanjipedia.jp/kotoba/0002864800",
+            "dictionary": "漢字ペディア",
+            "verifiedOn": "2026-10-24",
+            "summary": "漢字ペディア explicitly attests independent 児/こ child/infant/own child; it is not inherently limited to a bound compound element. Master 子/こ child overlaps, while orthographic/register/suffix scope and curriculum remain pending."
+          },
+          {
+            "type": "REPOSITORY",
+            "path": "web/data/master-vocabulary.js",
+            "assessedAgainstCommit": "818025f1de15908f07acd6f9c71f881875babbd6",
+            "summary": "Current V000792 identity/POS/meanings bound to the report; existing locale placeholders remain unverified."
+          }
+        ],
+        "remainingEvidence": [
+          "Independent editorial source/POS/register/curriculum and separate-slot decision remains pending.",
+          "Preserve production flags: SOURCE_READING_CONFLICT. AI evidence does not close them.",
+          "Recheck the unapplied AI proposal against current content before a later amendment.",
+          "Dictionary supports independent こ noun, not an inherently bound-only label. Current じ character-practice example and source-reading flag remain unchanged; propose-only replacement does not clear them."
+        ],
+        "limitations": [
+          "Full-entry means every named dimension was considered; it does not mean every issue is resolved or the entry is approved.",
+          "Example naturalness, translation precision, romanization and register are explicitly AI judgments, not dictionary-certified translations.",
+          "Curriculum rationale concerns general vocabulary expansion only; exact JLPT level remains UNVERIFIED.",
+          "Canonical collision checks do not prove that synonym or curriculum overlap is absent.",
+          "Exact serving-model identifier is not exposed. No human review, legacy editorial ACCEPT or risk closure is implied."
+        ],
+        "reviewerApproved": false,
+        "eligibleForPromotion": false,
+        "approvalImplied": false,
+        "promotionPerformed": false
+      },
+      "previousHistoricalContextAssessment": {
+        "schema": "V170-AI-KO-CONTEXT-1",
+        "assessmentScope": "ONE_ENTRY_TWO_HISTORICAL_EXPLICIT_READING_NOUN_CONTEXTS_ONLY",
+        "selectionId": "V170S005D000376",
+        "sourceRef": "Source005:1307770",
+        "reviewerType": "AI",
+        "reviewerId": "GPT-6",
+        "assessmentDate": "2026-10-26",
+        "assessedAgainstCommit": "375d7e08f315c1106356b1fbe8f84cd86b7d57ea",
+        "modelProvenance": {
+          "family": "GPT-6",
+          "agent": "Codex",
+          "exactModelId": "NOT_EXPOSED",
+          "session": "2026-10-26 scoped 児 historical noun contexts"
+        },
+        "recommendation": "DEFER_FOR_EVIDENCE",
+        "confidence": "MEDIUM",
+        "editorialDecision": "PENDING",
+        "reviewerApproved": false,
+        "eligibleForPromotion": false,
+        "newScopedAIRecommendations": 1,
+        "newLinguisticAssessments": 1,
+        "newFullEntryAssessments": 0,
+        "distinctEntryCoverageIncrement": 0,
+        "newContentProposals": 0,
+        "inspectedEvidenceResources": 2,
+        "newlyInspectedTextDocuments": 2,
+        "assessedContexts": 2,
+        "originalFullEntryAssessment": {
+          "selectionId": "V170S005D000376",
+          "sourceRef": "Source005:1307770",
+          "sourceSnapshot": {
+            "slot": 472,
+            "selectionId": "V170S005D000376",
+            "sourceOrigin": "SOURCE005_DISCOVERY",
+            "sourceRef": "Source005:1307770",
+            "sourceEntryId": "1307770",
+            "japanese": "児",
+            "kana": "こ",
+            "sourcePosEvidence": [
+              "n",
+              "n-suf"
+            ],
+            "sameKanaMasterIds": [],
+            "review": {
+              "controlledPos": null,
+              "canonicalHeadword": "児",
+              "correctedKana": "",
+              "romaji": "ko",
+              "baseForm": "児",
+              "meanings": {
+                "en": "child; infant (compound element)",
+                "zh-TW": "兒童；孩子（構詞字）"
+              },
+              "curriculumDecision": "PENDING",
+              "orthographicDecision": "PENDING",
+              "registerDecision": "PENDING",
+              "sameKanaDecision": "PENDING",
+              "coreExampleJapanese": "児という漢字を練習しました。",
+              "coreExampleKana": "じという かんじを れんしゅうしました。",
+              "coreExampleTranslations": {
+                "en": "I practiced the kanji 児.",
+                "zh-TW": "我練習了「児」這個漢字。"
+              },
+              "reviewerId": "",
+              "reviewDate": "",
+              "reviewEvidence": "",
+              "exampleReviewEvidence": "",
+              "draftReviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+              "reviewerApproved": false,
+              "coreExampleReviewed": false
+            },
+            "status": "PROVISIONAL_CONTENT_PENDING_REVIEW",
+            "eligibleForPromotion": false
+          },
+          "reviewerType": "AI",
+          "reviewerId": "GPT-6",
+          "assessmentDate": "2026-10-24",
+          "modelProvenance": {
+            "family": "GPT-6",
+            "agent": "Codex",
+            "exactModelId": "NOT_EXPOSED",
+            "session": "2026-10-24 full-entry practice batch 19"
+          },
+          "assessmentScope": "FULL_ENTRY_AI_ASSESSMENT",
+          "issueCategory": "INDEPENDENT_NOUN_ATTESTED_CURRENT_CHARACTER_READING_MISMATCH",
+          "original": {
+            "sourceHeadword": "児",
+            "sourceKana": "こ",
+            "draft": {
+              "selectionId": "V170S005D000376",
+              "romaji": "ko",
+              "baseForm": "児",
+              "canonicalHeadword": "児",
+              "meanings": {
+                "en": "child; infant (compound element)",
+                "zh-TW": "兒童；孩子（構詞字）"
+              },
+              "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+              "coreExampleJapanese": "児という漢字を練習しました。",
+              "coreExampleKana": "じという かんじを れんしゅうしました。",
+              "coreExampleTranslations": {
+                "en": "I practiced the kanji 児.",
+                "zh-TW": "我練習了「児」這個漢字。"
+              },
+              "status": "Draft",
+              "eligibleForPromotion": false,
+              "linguisticRisks": [
+                "SOURCE_READING_CONFLICT"
+              ],
+              "correctedKana": ""
+            }
+          },
+          "proposed": {
+            "headword": "児",
+            "kana": "こ",
+            "draft": {
+              "selectionId": "V170S005D000376",
+              "romaji": "ko",
+              "baseForm": "児",
+              "canonicalHeadword": "児",
+              "meanings": {
+                "en": "child; infant (こ noun; variant spelling)",
+                "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+              },
+              "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+              "coreExampleJapanese": "この児は元気です。",
+              "coreExampleKana": "この こは げんきです。",
+              "coreExampleTranslations": {
+                "en": "This child is energetic.",
+                "zh-TW": "這個孩子很有精神。"
+              },
+              "status": "Draft",
+              "eligibleForPromotion": false,
+              "linguisticRisks": [
+                "SOURCE_READING_CONFLICT"
+              ],
+              "correctedKana": ""
+            },
+            "changes": {
+              "meanings": {
+                "en": "child; infant (こ noun; variant spelling)",
+                "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+              },
+              "coreExampleJapanese": "この児は元気です。",
+              "coreExampleKana": "この こは げんきです。",
+              "coreExampleTranslations": {
+                "en": "This child is energetic.",
+                "zh-TW": "這個孩子很有精神。"
+              }
+            },
+            "sourcePreserved": true,
+            "contentChangeApplied": false
+          },
+          "recommendation": "DEFER_FOR_EVIDENCE",
+          "confidence": "MEDIUM",
+          "dimensions": {
+            "headwordKana": {
+              "finding": "DICTIONARY_READING_CONSIDERED",
+              "basis": "DICTIONARY_SCOPE_LIMITED",
+              "rationale": "漢字ペディア explicitly attests independent 児/こ child/infant/own child; it is not inherently limited to a bound compound element. Master 子/こ child overlaps, while orthographic/register/suffix scope and curriculum remain pending."
+            },
+            "romaji": {
+              "finding": "SUPPORTED_FOR_AUTHORED_READING",
+              "basis": "AI_KANA_COMPARISON",
+              "rationale": "ko compared with source こ. Katakana and original source glyphs are preserved; romanization is an AI judgment, not a new source reading."
+            },
+            "orthographyPos": {
+              "finding": "AI_ORTHOGRAPHY_POS_CONSIDERED",
+              "basis": "DICTIONARY_AND_SOURCE_COMPARISON",
+              "rationale": "Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft. Raw n/n-suf evidence stays unchanged, controlled POS null/PENDING."
+            },
+            "meanings": {
+              "finding": "CORRECTION_PROPOSED",
+              "basis": "DICTIONARY_AND_AI_SENSE_COMPARISON",
+              "rationale": "Current bilingual glosses considered: {\"en\":\"child; infant (compound element)\",\"zh-TW\":\"兒童；孩子（構詞字）\"}. Current child/infant glosses overstate compound-only status. Propose context-qualified noun/variant glosses and complete bilingual child-is-energetic example. Both original translations fit kanji practice; they do not prove current lexical こ usage or authorize a duplicate slot."
+            },
+            "japaneseExample": {
+              "finding": "CORRECTION_PROPOSED",
+              "basis": "AI_USAGE_ASSESSMENT",
+              "rationale": "Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft."
+            },
+            "exampleKana": {
+              "finding": "CORRECTION_PROPOSED",
+              "basis": "AI_READING_ASSESSMENT",
+              "rationale": "Full example reading considered: じという かんじを れんしゅうしました。 Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft."
+            },
+            "english": {
+              "finding": "CORRECTION_PROPOSED",
+              "basis": "AI_TRANSLATION_ASSESSMENT",
+              "rationale": "Current child/infant glosses overstate compound-only status. Propose context-qualified noun/variant glosses and complete bilingual child-is-energetic example. Both original translations fit kanji practice; they do not prove current lexical こ usage or authorize a duplicate slot."
+            },
+            "traditionalChinese": {
+              "finding": "CORRECTION_PROPOSED",
+              "basis": "AI_TRANSLATION_ASSESSMENT",
+              "rationale": "Current child/infant glosses overstate compound-only status. Propose context-qualified noun/variant glosses and complete bilingual child-is-energetic example. Both original translations fit kanji practice; they do not prove current lexical こ usage or authorize a duplicate slot."
+            },
+            "curriculumRegister": {
+              "finding": "DEFER_FOR_EVIDENCE",
+              "basis": "AI_CURRICULUM_JUDGMENT",
+              "rationale": "Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+              "jlptLevel": "UNVERIFIED",
+              "scope": "GENERAL_VOCABULARY_EXPANSION_ONLY"
+            },
+            "collisions": {
+              "finding": "CANONICAL_REVIEW_REQUIRED",
+              "basis": "REPOSITORY_COMPARISON",
+              "evidence": {
+                "headword": "児",
+                "kana": "こ",
+                "exactMasterIds": [],
+                "sameKanaMasterIds": [
+                  "V000792"
+                ],
+                "blockers": [
+                  "CANONICAL_SAME_KANA_REVIEW_REQUIRED"
+                ],
+                "promotionPerformed": false
+              },
+              "rationale": "Exact headword/kana and same-kana comparison against the current Master; synonym overlap is not ruled out.",
+              "authoredComparison": {
+                "relationship": "RELATED_DOMAIN_SENSES",
+                "masterIds": [
+                  "V000792"
+                ],
+                "basis": "AI_SENSE_AND_POS_COMPARISON_WITH_DICTIONARY_AND_CURRENT_MASTER",
+                "evidenceScope": "SELECTED_SENSE_IDENTITY_ONLY",
+                "masterLocaleLimitations": [],
+                "rationale": "漢字ペディア explicitly attests independent 児/こ child/infant/own child; it is not inherently limited to a bound compound element. Master 子/こ child overlaps, while orthographic/register/suffix scope and curriculum remain pending. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+                "adjudicated": false
+              },
+              "relatedMasterSnapshots": [
+                {
+                  "id": "V000792",
+                  "japanese": "子",
+                  "kana": "こ",
+                  "pos": "N",
+                  "meanings": {
+                    "zh-TW": "孩子",
+                    "en": "child"
+                  }
+                }
+              ],
+              "relatedEvidenceScope": "Authored family/semantic comparisons, not exact canonical duplicates or automatic rejection."
+            },
+            "sourceTraceability": {
+              "finding": "REPOSITORY_MATCH",
+              "basis": "REPOSITORY_COMPARISON",
+              "sourceRef": "Source005:1307770",
+              "sourceSelection": {
+                "selectionId": "V170S005D000376",
+                "sourceId": "N4-SRC-005",
+                "entryId": "1307770",
+                "japanese": "児",
+                "kana": "こ",
+                "sourceCategory": "same-kana-master-review",
+                "posEvidence": [
+                  "n",
+                  "n-suf"
+                ]
+              },
+              "rationale": "Exact source identity, POS and retained-selection metadata match. Selection is not lexical acceptance or assigned JLPT membership."
+            }
+          },
+          "rationale": "GPT-6 AI recommendation: Current 児という漢字を練習しました and じというかんじをれんしゅうしました mention character practice with じ, not lexical こ. Romaji ko preserves source reading and SOURCE_READING_CONFLICT stays pending. Proposed-only この児は元気です／このこはげんきです illustrates a noun without changing source or current draft. Defer source/sense, curriculum and separate-slot adjudication; same kana alone is not duplicate evidence.",
+          "citations": [
+            {
+              "type": "DICTIONARY",
+              "url": "https://www.kanjipedia.jp/kotoba/0002864800",
+              "dictionary": "漢字ペディア",
+              "verifiedOn": "2026-10-24",
+              "summary": "漢字ペディア explicitly attests independent 児/こ child/infant/own child; it is not inherently limited to a bound compound element. Master 子/こ child overlaps, while orthographic/register/suffix scope and curriculum remain pending."
+            },
+            {
+              "type": "REPOSITORY",
+              "path": "web/data/master-vocabulary.js",
+              "assessedAgainstCommit": "818025f1de15908f07acd6f9c71f881875babbd6",
+              "summary": "Current V000792 identity/POS/meanings bound to the report; existing locale placeholders remain unverified."
+            }
+          ],
+          "remainingEvidence": [
+            "Independent editorial source/POS/register/curriculum and separate-slot decision remains pending.",
+            "Preserve production flags: SOURCE_READING_CONFLICT. AI evidence does not close them.",
+            "Recheck the unapplied AI proposal against current content before a later amendment.",
+            "Dictionary supports independent こ noun, not an inherently bound-only label. Current じ character-practice example and source-reading flag remain unchanged; propose-only replacement does not clear them."
+          ],
+          "limitations": [
+            "Full-entry means every named dimension was considered; it does not mean every issue is resolved or the entry is approved.",
+            "Example naturalness, translation precision, romanization and register are explicitly AI judgments, not dictionary-certified translations.",
+            "Curriculum rationale concerns general vocabulary expansion only; exact JLPT level remains UNVERIFIED.",
+            "Canonical collision checks do not prove that synonym or curriculum overlap is absent.",
+            "Exact serving-model identifier is not exposed. No human review, legacy editorial ACCEPT or risk closure is implied."
+          ],
+          "reviewerApproved": false,
+          "eligibleForPromotion": false,
+          "approvalImplied": false,
+          "promotionPerformed": false
+        },
+        "previousVariantAssessment": {
+          "schema": "V170-AI-KO-VARIANT-1",
+          "assessmentScope": "ONE_ENTRY_SENSE_SPECIFIC_NOUN_VARIANT_ONLY",
+          "selectionId": "V170S005D000376",
+          "sourceRef": "Source005:1307770",
+          "reviewerType": "AI",
+          "reviewerId": "GPT-6",
+          "assessmentDate": "2026-10-25",
+          "modelProvenance": {
+            "family": "GPT-6",
+            "agent": "Codex",
+            "exactModelId": "NOT_EXPOSED",
+            "session": "2026-10-25 scoped 児 noun/variant assessment"
+          },
+          "assessedAgainstCommit": "ed0bb644e42dac79a8d72a8327cf967c6552d18b",
+          "recommendation": "DEFER_FOR_EVIDENCE",
+          "confidence": "MEDIUM",
+          "editorialDecision": "PENDING",
+          "reviewerApproved": false,
+          "eligibleForPromotion": false,
+          "totalAllocated": 500,
+          "recommendationCount": 1,
+          "entriesWithoutThisScopedAssessment": 499,
+          "inspectedEvidenceResources": 3,
+          "newlyInspectedPDFDocuments": 2,
+          "dictionaryReinspections": 1,
+          "newFullEntryAssessments": 0,
+          "distinctEntryCoverageIncrement": 0,
+          "newContentProposals": 0,
+          "sourceSnapshot": {
+            "slot": 472,
+            "selectionId": "V170S005D000376",
+            "sourceOrigin": "SOURCE005_DISCOVERY",
+            "sourceRef": "Source005:1307770",
+            "sourceEntryId": "1307770",
+            "japanese": "児",
+            "kana": "こ",
+            "sourcePosEvidence": [
+              "n",
+              "n-suf"
+            ],
+            "sameKanaMasterIds": [],
+            "review": {
+              "controlledPos": null,
+              "canonicalHeadword": "児",
+              "correctedKana": "",
+              "romaji": "ko",
+              "baseForm": "児",
+              "meanings": {
+                "en": "child; infant (compound element)",
+                "zh-TW": "兒童；孩子（構詞字）"
+              },
+              "curriculumDecision": "PENDING",
+              "orthographicDecision": "PENDING",
+              "registerDecision": "PENDING",
+              "sameKanaDecision": "PENDING",
+              "coreExampleJapanese": "児という漢字を練習しました。",
+              "coreExampleKana": "じという かんじを れんしゅうしました。",
+              "coreExampleTranslations": {
+                "en": "I practiced the kanji 児.",
+                "zh-TW": "我練習了「児」這個漢字。"
+              },
+              "reviewerId": "",
+              "reviewDate": "",
+              "reviewEvidence": "",
+              "exampleReviewEvidence": "",
+              "draftReviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+              "reviewerApproved": false,
+              "coreExampleReviewed": false
+            },
+            "status": "PROVISIONAL_CONTENT_PENDING_REVIEW",
+            "eligibleForPromotion": false
+          },
+          "original": {
+            "sourceHeadword": "児",
+            "sourceKana": "こ",
+            "draft": {
+              "selectionId": "V170S005D000376",
+              "romaji": "ko",
+              "baseForm": "児",
+              "canonicalHeadword": "児",
+              "meanings": {
+                "en": "child; infant (compound element)",
+                "zh-TW": "兒童；孩子（構詞字）"
+              },
+              "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+              "coreExampleJapanese": "児という漢字を練習しました。",
+              "coreExampleKana": "じという かんじを れんしゅうしました。",
+              "coreExampleTranslations": {
+                "en": "I practiced the kanji 児.",
+                "zh-TW": "我練習了「児」這個漢字。"
+              },
+              "status": "Draft",
+              "eligibleForPromotion": false,
+              "linguisticRisks": [
+                "SOURCE_READING_CONFLICT"
+              ],
+              "correctedKana": ""
+            }
+          },
+          "canonicalSnapshot": {
+            "headword": "児",
+            "kana": "こ",
+            "exactMasterIds": [],
+            "sameKanaMasterIds": [
+              "V000792"
+            ],
+            "blockers": [
+              "CANONICAL_SAME_KANA_REVIEW_REQUIRED"
+            ],
+            "promotionPerformed": false
+          },
+          "relatedMasterSnapshots": [
+            {
+              "id": "V000792",
+              "japanese": "子",
+              "kana": "こ",
+              "pos": "N",
+              "meanings": {
+                "zh-TW": "孩子",
+                "en": "child"
+              }
+            }
+          ],
+          "originalUnappliedProposal": {
+            "meanings": {
+              "en": "child; infant (こ noun; variant spelling)",
+              "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+            },
+            "coreExampleJapanese": "この児は元気です。",
+            "coreExampleKana": "この こは げんきです。",
+            "coreExampleTranslations": {
+              "en": "This child is energetic.",
+              "zh-TW": "這個孩子很有精神。"
+            }
+          },
+          "lexicalEvidence": {
+            "publisher": "国立国語研究所 (host)",
+            "dictionary": "IPAL Basic Nouns",
+            "headword": "こ",
+            "entryCode": "0364",
+            "senseCount": 6,
+            "entryUrl": "https://www2.ninjal.ac.jp/dictionaries/IPALBN/pdf_dir/%E3%81%93.pdf",
+            "pdfPageNumbersAreOneBased": true,
+            "inspectedEntryPdfPages": [
+              1,
+              2,
+              3,
+              4,
+              10,
+              11,
+              12,
+              13
+            ],
+            "pdfTextInspected": true,
+            "senseRows": [
+              {
+                "sense": "01",
+                "scope": "HUMAN_OFFSPRING_RELATION",
+                "forms": [
+                  "子"
+                ],
+                "selectedFormListed": false
+              },
+              {
+                "sense": "02",
+                "scope": "ANIMAL_OFFSPRING_RELATION",
+                "forms": [
+                  "子",
+                  "仔"
+                ],
+                "selectedFormListed": false
+              },
+              {
+                "sense": "03",
+                "scope": "YOUNG_HUMAN",
+                "forms": [
+                  "子",
+                  "児"
+                ],
+                "selectedFormListed": true,
+                "selectedFormBracketed": true,
+                "rawOrthography": "子（こ），［児（こ）］"
+              },
+              {
+                "sense": "04",
+                "scope": "YOUNG_ANIMAL",
+                "forms": [
+                  "子",
+                  "仔"
+                ],
+                "selectedFormListed": false
+              },
+              {
+                "sense": "05",
+                "scope": "YOUNG_PERSON_RELATIVE_TO_SPEAKER",
+                "forms": [
+                  "子"
+                ],
+                "selectedFormListed": false
+              },
+              {
+                "sense": "06",
+                "scope": "NON_BANKER_GAME_PARTICIPANT",
+                "forms": [
+                  "子"
+                ],
+                "selectedFormListed": false
+              }
+            ],
+            "example": {
+              "japanese": "一年生の子を集める。",
+              "printedHeadword": "子",
+              "rewrittenAsSelectedForm": false,
+              "scope": "SENSE_03_DICTIONARY_EXAMPLE_NOT_PROJECT_CANDIDATE"
+            },
+            "morphology": {
+              "pdfPageNumbers": [
+                12,
+                13
+              ],
+              "headwordElementReading": "こ",
+              "separateElementReadings": [
+                "ご",
+                "し",
+                "じ"
+              ],
+              "jiElementForm": "児",
+              "jiElementSupplement": "#",
+              "jiElementIsStandaloneKoEvidence": false
+            },
+            "unlistedFormsDeclaredInvalid": false,
+            "allSensesLicensedForSelectedForm": false,
+            "contemporaryFrequencyMeasured": false
+          },
+          "notationEvidence": {
+            "manualUrl": "https://www2.ninjal.ac.jp/dictionaries/IPALBN/IPALBN_manual.pdf",
+            "reportedPublicationMonth": "1996-03",
+            "inspectedManualPdfPages": [
+              1,
+              75,
+              195,
+              196,
+              197,
+              199,
+              200,
+              201
+            ],
+            "printedPages": [
+              64,
+              184,
+              185,
+              186,
+              188,
+              189,
+              190
+            ],
+            "pdfPageNumbersAreOneBased": true,
+            "pdfTextInspected": true,
+            "bracketMeaning": "OUT_OF_TABLE_CHARACTER_OR_READING_NOT_LEXICAL_INVALIDITY",
+            "senseFormOrder": "GENERAL_USAGE_ORDER_AS_DESCRIBED_BY_THIS_DICTIONARY",
+            "headwordFormOrder": "SCRIPT_ORDER_NOT_A_FREQUENCY_RANKING",
+            "notationIsExhaustive": false,
+            "modernCorpusFrequencyClaimed": false
+          },
+          "dictionaryComparison": {
+            "url": "https://www.kanjipedia.jp/kotoba/0002864800",
+            "previousInspectionDate": "2026-10-24",
+            "reinspectedOn": "2026-10-25",
+            "independentNounAttested": true,
+            "coverage": "CHILD_INFANT_AND_OWN_CHILD",
+            "differingOwnChildCoveragePreserved": true,
+            "ipalOmissionDoesNotRefuteOtherDictionary": true
+          },
+          "aiRecommendation": {
+            "basis": "AI_CROSS_DICTIONARY_AND_MASTER_SYNTHESIS",
+            "action": "PROPOSE_SENSE_SPECIFIC_MASTER_VARIANT_LINKAGE_FOR_EDITORIAL_REVIEW",
+            "relatedMasterId": "V000792",
+            "automaticMerge": false,
+            "separateSlotApproved": false,
+            "jlptLevel": "UNVERIFIED",
+            "adjudicated": false,
+            "rationale": "GPT-6 AI recommendation: compare the young-human noun variant with Master 子 at sense level. Independent こ attestation does not certify the retained じ character example, all senses, modern frequency or a separate curriculum slot."
+          },
+          "citations": [
+            {
+              "type": "PRIMARY_LEXICOGRAPHIC_ENTRY",
+              "publisher": "国立国語研究所 (host)",
+              "url": "https://www2.ninjal.ac.jp/dictionaries/IPALBN/pdf_dir/%E3%81%93.pdf",
+              "verifiedOn": "2026-10-25",
+              "scope": "Six noun sense headings and selected sense-03 noun/morphology fields only"
+            },
+            {
+              "type": "PRIMARY_LEXICOGRAPHIC_DOCUMENTATION",
+              "publisher": "情報処理振興事業協会; 国立国語研究所 (host)",
+              "url": "https://www2.ninjal.ac.jp/dictionaries/IPALBN/IPALBN_manual.pdf",
+              "verifiedOn": "2026-10-25",
+              "scope": "Cover and selected notation/morphology sections, not all 327 pages"
+            },
+            {
+              "type": "DICTIONARY_REINSPECTION",
+              "publisher": "日本漢字能力検定協会",
+              "url": "https://www.kanjipedia.jp/kotoba/0002864800",
+              "verifiedOn": "2026-10-25",
+              "scope": "Independent noun and own-child coverage; original full-entry citation/date preserved"
+            }
+          ],
+          "remainingEvidence": [
+            "Original Source005 sense licensing is NOT_RECONSTRUCTED; dictionary sense inventories are distinct.",
+            "The current じ character-practice example and SOURCE_READING_CONFLICT remain unchanged.",
+            "The existing proposed bilingual noun example remains AI-authored and unapplied; sources do not certify its translations.",
+            "Variant display, exact sense mapping to Master 子, curriculum slot and editorial adjudication remain pending."
+          ],
+          "currentExampleCertified": false,
+          "proposedExampleCertified": false,
+          "sourceMutations": 0,
+          "currentDraftChanges": 0,
+          "contentProposalsApplied": 0,
+          "editorialDecisionsApplied": 0,
+          "riskClosures": 0,
+          "approvalImplied": false,
+          "promotionPerformed": false
+        },
+        "sourceSnapshot": {
+          "slot": 472,
+          "selectionId": "V170S005D000376",
+          "sourceOrigin": "SOURCE005_DISCOVERY",
+          "sourceRef": "Source005:1307770",
+          "sourceEntryId": "1307770",
+          "japanese": "児",
+          "kana": "こ",
+          "sourcePosEvidence": [
+            "n",
+            "n-suf"
+          ],
+          "sameKanaMasterIds": [],
+          "review": {
+            "controlledPos": null,
+            "canonicalHeadword": "児",
+            "correctedKana": "",
+            "romaji": "ko",
+            "baseForm": "児",
+            "meanings": {
+              "en": "child; infant (compound element)",
+              "zh-TW": "兒童；孩子（構詞字）"
+            },
+            "curriculumDecision": "PENDING",
+            "orthographicDecision": "PENDING",
+            "registerDecision": "PENDING",
+            "sameKanaDecision": "PENDING",
+            "coreExampleJapanese": "児という漢字を練習しました。",
+            "coreExampleKana": "じという かんじを れんしゅうしました。",
+            "coreExampleTranslations": {
+              "en": "I practiced the kanji 児.",
+              "zh-TW": "我練習了「児」這個漢字。"
+            },
+            "reviewerId": "",
+            "reviewDate": "",
+            "reviewEvidence": "",
+            "exampleReviewEvidence": "",
+            "draftReviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+            "reviewerApproved": false,
+            "coreExampleReviewed": false
+          },
+          "status": "PROVISIONAL_CONTENT_PENDING_REVIEW",
+          "eligibleForPromotion": false
+        },
+        "currentDraft": {
+          "selectionId": "V170S005D000376",
+          "romaji": "ko",
+          "baseForm": "児",
+          "canonicalHeadword": "児",
+          "meanings": {
+            "en": "child; infant (compound element)",
+            "zh-TW": "兒童；孩子（構詞字）"
+          },
+          "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+          "coreExampleJapanese": "児という漢字を練習しました。",
+          "coreExampleKana": "じという かんじを れんしゅうしました。",
+          "coreExampleTranslations": {
+            "en": "I practiced the kanji 児.",
+            "zh-TW": "我練習了「児」這個漢字。"
+          },
+          "status": "Draft",
+          "eligibleForPromotion": false,
+          "linguisticRisks": [
+            "SOURCE_READING_CONFLICT"
+          ],
+          "correctedKana": ""
+        },
+        "originalUnappliedProposal": {
+          "meanings": {
+            "en": "child; infant (こ noun; variant spelling)",
+            "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+          },
+          "coreExampleJapanese": "この児は元気です。",
+          "coreExampleKana": "この こは げんきです。",
+          "coreExampleTranslations": {
+            "en": "This child is energetic.",
+            "zh-TW": "這個孩子很有精神。"
+          }
+        },
+        "contexts": [
+          {
+            "id": "WAKAMATSU_OGONKIKAI_PARENT_REFERENCE",
+            "kind": "HISTORICAL_LITERARY_CHILD_REFERENCE",
+            "sourceUrl": "https://www.aozora.gr.jp/cards/000163/files/47137_42190.html",
+            "host": "青空文庫",
+            "author": "若松賤子",
+            "title": "黄金機会",
+            "quoteWithReading": "この児（こ）は今（いま）拵（こし）らへて居る",
+            "targetWrittenForm": "児",
+            "explicitReading": "こ",
+            "quotationRepresentation": "BROWSING_TOOL_RENDERING_OF_AOZORA_RUBY",
+            "excerptIsCompleteSentence": false,
+            "inspectedSections": [
+              "Father-to-mother speech about the child staying home to finish the shelter, with surrounding narrative",
+              "Bibliographic footer"
+            ],
+            "reportedFirstPublication": {
+              "periodical": "女学雑誌",
+              "issues": [
+                "342",
+                "344",
+                "345",
+                "348"
+              ],
+              "dates": [
+                "1893-04-29",
+                "1893-05-13",
+                "1893-05-27",
+                "1893-07-28"
+              ],
+              "exactOccurrenceIssueDate": "NOT_DETERMINED"
+            },
+            "reportedBaseEdition": {
+              "title": "日本児童文学大系 第二巻",
+              "publisher": "ほるぷ出版",
+              "firstPrinting": "1977-11-20",
+              "fifthPrinting": "1983-12-20"
+            },
+            "transcriptionCreated": "2011-01-27",
+            "textInspected": true,
+            "printEditionInspected": false,
+            "inspectedOn": "2026-10-26",
+            "aiContextAnalysis": {
+              "basis": "GPT6_AI_SYNTAX_AND_NARRATIVE_INTERPRETATION",
+              "finding": "DEMONSTRATIVE_PLUS_INDEPENDENT_NOUN_AS_TOPIC",
+              "rationale": "この modifies 児 and は marks the noun phrase as topic in the father’s speech. The surrounding narrative concerns the child narrator remaining at home. This is a lexical child reference, not a suffix or discussion of the character name じ.",
+              "contextDoesNotLicenseEveryDictionarySense": true
+            }
+          },
+          {
+            "id": "TAKAMURA_KOUN_CHILDHOOD_PARENT_REFERENCE",
+            "kind": "HISTORICAL_MEMOIR_CHILD_REFERENCE",
+            "sourceUrl": "https://www.aozora.gr.jp/cards/000270/files/1547_21470.html",
+            "host": "青空文庫",
+            "author": "高村光雲",
+            "title": "幕末維新懐古談 私の子供の時のはなし",
+            "quoteWithReading": "この児（こ）は大工にするがよろしかろう",
+            "targetWrittenForm": "児",
+            "explicitReading": "こ",
+            "quotationRepresentation": "BROWSING_TOOL_RENDERING_OF_AOZORA_RUBY",
+            "excerptIsCompleteSentence": false,
+            "inspectedSections": [
+              "Narrator’s age-twelve apprenticeship discussion and parents’ choice of carpentry",
+              "Bibliographic footer"
+            ],
+            "reportedParentEdition": {
+              "title": "光雲懐古談",
+              "publisher": "万里閣書房",
+              "publicationMonth": "1929-01"
+            },
+            "reportedBaseEdition": {
+              "title": "幕末維新懐古談",
+              "series": "岩波文庫",
+              "publisher": "岩波書店",
+              "firstPrinting": "1995-01-17",
+              "sixthPrinting": "1997-05-15"
+            },
+            "transcriptionCreated": "2006-01-15",
+            "textInspected": true,
+            "printEditionInspected": false,
+            "inspectedOn": "2026-10-26",
+            "aiContextAnalysis": {
+              "basis": "GPT6_AI_SYNTAX_AND_NARRATIVE_INTERPRETATION",
+              "finding": "DEMONSTRATIVE_PLUS_INDEPENDENT_NOUN_AS_TOPIC",
+              "rationale": "この児は refers to the narrator as a child in the parents’ apprenticeship deliberation. Ruby explicitly gives こ; the quoted noun phrase is not an on-reading compound. The recalled life period is not the text’s publication date.",
+              "contextDoesNotLicenseEveryDictionarySense": true
+            }
+          }
+        ],
+        "aiRecommendation": {
+          "basis": "GPT6_AI_CONTEXT_AND_RECORDED_DICTIONARY_COMPARISON",
+          "action": "RETAIN_INDEPENDENT_NOUN_EVIDENCE_WITH_HISTORICAL_CONTEXT_LIMIT",
+          "rationale": "Two separately inspected historical texts explicitly read 児 as こ in child-reference noun phrases. This supplements the recorded dictionary noun/variant evidence. It does not establish contemporary spelling preference, general frequency, original Source005 restrictions, a separate vocabulary slot or the exact proposed project sentence.",
+          "priorDictionaryScopePreserved": true,
+          "allSensesLicensed": false,
+          "modernFrequencyMeasured": false,
+          "modernNeutralSpellingCertified": false,
+          "automaticMasterMerge": false,
+          "separateSlotApproved": false,
+          "jlptLevel": "UNVERIFIED",
+          "adjudicated": false
+        },
+        "proposed": {
+          "changes": {},
+          "newContentProposal": false,
+          "contentChangeApplied": false,
+          "sourcePreserved": true
+        },
+        "currentExampleCertified": false,
+        "proposedSentenceAttested": false,
+        "fullKanaIndependentlyVerified": false,
+        "translationsIndependentlyVerified": false,
+        "originalSource005LicensingReconstructed": false,
+        "remainingEvidence": [
+          "All Source005 identity/POS/current-reading-conflict evidence and prior dates remain unchanged; original sense restrictions are NOT_RECONSTRUCTED.",
+          "Historical noun contexts do not independently certify modern register/frequency or the exact proposed この児は元気です, complete kana or bilingual translations.",
+          "IPAL sense-specific form lists and 漢字ペディア own-child coverage retain their separate inventories; these two narrative references do not adjudicate every sense.",
+          "Master 子 V000792 linkage, variant display, curriculum/slot allocation and independent editorial decisions remain pending."
+        ],
+        "currentDraftChanges": 0,
+        "sourceMutations": 0,
+        "contentProposalsApplied": 0,
+        "editorialDecisionsApplied": 0,
+        "riskClosures": 0,
+        "approvalImplied": false,
+        "promotionPerformed": false
+      },
+      "sourceSnapshot": {
+        "slot": 472,
+        "selectionId": "V170S005D000376",
+        "sourceOrigin": "SOURCE005_DISCOVERY",
+        "sourceRef": "Source005:1307770",
+        "sourceEntryId": "1307770",
+        "japanese": "児",
+        "kana": "こ",
+        "sourcePosEvidence": [
+          "n",
+          "n-suf"
+        ],
+        "sameKanaMasterIds": [],
+        "review": {
+          "controlledPos": null,
+          "canonicalHeadword": "児",
+          "correctedKana": "",
+          "romaji": "ko",
+          "baseForm": "児",
+          "meanings": {
+            "en": "child; infant (compound element)",
+            "zh-TW": "兒童；孩子（構詞字）"
+          },
+          "curriculumDecision": "PENDING",
+          "orthographicDecision": "PENDING",
+          "registerDecision": "PENDING",
+          "sameKanaDecision": "PENDING",
+          "coreExampleJapanese": "児という漢字を練習しました。",
+          "coreExampleKana": "じという かんじを れんしゅうしました。",
+          "coreExampleTranslations": {
+            "en": "I practiced the kanji 児.",
+            "zh-TW": "我練習了「児」這個漢字。"
+          },
+          "reviewerId": "",
+          "reviewDate": "",
+          "reviewEvidence": "",
+          "exampleReviewEvidence": "",
+          "draftReviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+          "reviewerApproved": false,
+          "coreExampleReviewed": false
+        },
+        "status": "PROVISIONAL_CONTENT_PENDING_REVIEW",
+        "eligibleForPromotion": false
+      },
+      "currentDraft": {
+        "selectionId": "V170S005D000376",
+        "romaji": "ko",
+        "baseForm": "児",
+        "canonicalHeadword": "児",
+        "meanings": {
+          "en": "child; infant (compound element)",
+          "zh-TW": "兒童；孩子（構詞字）"
+        },
+        "reviewNote": "Provisional source spelling, reading, sense and curricular eligibility require human verification.",
+        "coreExampleJapanese": "児という漢字を練習しました。",
+        "coreExampleKana": "じという かんじを れんしゅうしました。",
+        "coreExampleTranslations": {
+          "en": "I practiced the kanji 児.",
+          "zh-TW": "我練習了「児」這個漢字。"
+        },
+        "status": "Draft",
+        "eligibleForPromotion": false,
+        "linguisticRisks": [
+          "SOURCE_READING_CONFLICT"
+        ],
+        "correctedKana": ""
+      },
+      "originalUnappliedProposal": {
+        "meanings": {
+          "en": "child; infant (こ noun; variant spelling)",
+          "zh-TW": "孩子；幼兒（こ 名詞，異體寫法）"
+        },
+        "coreExampleJapanese": "この児は元気です。",
+        "coreExampleKana": "この こは げんきです。",
+        "coreExampleTranslations": {
+          "en": "This child is energetic.",
+          "zh-TW": "這個孩子很有精神。"
+        }
+      },
+      "evidence": [
+        {
+          "id": "NINJAL_KAMUS_KO_USAGE",
+          "kind": "INSTITUTION_HOSTED_LEARNER_DICTIONARY",
+          "sourceUrl": "https://mmsrv.ninjal.ac.jp/kamus/data/item1712.html",
+          "host": "国立国語研究所",
+          "title": "KO こ ： 子 《児・仔》 （名・接尾）",
+          "inspectedOn": "2026-10-28",
+          "inspection": "NEW_TEXT_INSPECTION",
+          "publicationDate": "NOT_DETERMINED",
+          "inspectedSections": [
+            "Headword, noun category, PENULISAN spelling note",
+            "First PEMAKAIAN standalone-noun note",
+            "Selected child/young-person examples and their written forms"
+          ],
+          "textInspected": true,
+          "printEditionInspected": false,
+          "languageOfUsageNotes": "Indonesian",
+          "aiParaphrase": "The spelling note assigns 児 to human children and 仔 to animal young. The usage note describes standalone noun こ as somewhat literary and says こども is more usual in everyday language. The displayed Japanese examples use 子; they do not attest substitution with 児.",
+          "interpretationBasis": "GPT6_AI_INTERPRETATION_OF_INDONESIAN_NOTES_AND_JAPANESE_EXAMPLES",
+          "independentIndonesianTranslationVerified": false,
+          "sourceAssertsUniversalSenseLicense": false,
+          "examplesAttestProjectSpelling": false
+        },
+        {
+          "id": "NIER_2011_DICTIONARY_COMPARISON",
+          "kind": "PRIMARY_EDUCATIONAL_SURVEY_REPRODUCING_DICTIONARY_EXCERPTS",
+          "sourceUrl": "https://www.nier.go.jp/kaihatsu/tokutei_ronri/pdf/2_tyousa.pdf",
+          "host": "国立教育政策研究所",
+          "title": "平成23年度 高等学校 第2学年 調査Ⅰ 内容B 調査票",
+          "reportedSurveyYear": 2011,
+          "exactPublicationDate": "NOT_DETERMINED",
+          "inspectedOn": "2026-10-28",
+          "inspection": "NEW_DOCUMENT_INSPECTION",
+          "totalPDFPages": 9,
+          "textInspectedSections": [
+            "Cover metadata",
+            "Section 4 国語辞典, dictionary A and B on PDF page 8 and comparison questions on PDF page 9"
+          ],
+          "visuallyInspectedPDFPages": [
+            8
+          ],
+          "printEditionInspected": false,
+          "underlyingDictionaryTitles": "NOT_IDENTIFIED_IN_INSPECTED_EXCERPTS",
+          "sourceRole": "EDUCATIONAL_REPRODUCTION_NOT_DIRECT_INSPECTION_OF_THE_UNIDENTIFIED_DICTIONARY_EDITIONS",
+          "shortModifiedNounExample": "あの―",
+          "shortNotationAnchor": "二③",
+          "aiParaphrase": "Dictionary B distinguishes unmodified standalone 子 from noun phrases with attributive modification, which it does not describe as particularly old-fashioned. Dictionary A lists 児 for specified senses and constructions. Its final past/rare clause names the location/era-born suffix sense 二③; do not generalize that clause to every independent-noun 児 use.",
+          "extractionOrderReliableWithoutVisualCheck": false,
+          "rareClauseUniversalizedToNoun": false,
+          "sourceMeasuresModernFrequency": false,
+          "projectSentencePresent": false,
+          "projectKanaPresent": false,
+          "englishOrTraditionalChinesePresent": false
+        },
+        {
+          "id": "KANJIPEDIA_KO_REINSPECTION",
+          "kind": "PUBLISHER_WORD_DICTIONARY",
+          "sourceUrl": "https://www.kanjipedia.jp/kotoba/0002864800",
+          "publisher": "公益財団法人 日本漢字能力検定協会",
+          "title": "児 / こ",
+          "inspectedOn": "2026-10-28",
+          "inspection": "DICTIONARY_REINSPECTION_WITH_NEW_DATE_ONLY",
+          "inspectedSections": [
+            "Word headword and reading",
+            "Two child/own-child sense descriptions"
+          ],
+          "textInspected": true,
+          "printEditionInspected": false,
+          "aiParaphrase": "The word entry explicitly reads 児 as こ and includes child and own-child senses. This preserves the earlier noun attestation; it supplies no frequency measurement or complete project sentence.",
+          "priorCitationDateRewritten": false,
+          "sourceMeasuresModernFrequency": false
+        }
+      ],
+      "aiRecommendation": {
+        "basis": "GPT6_AI_CONTEXTUAL_REGISTER_AND_SOURCE_NOTATION_COMPARISON",
+        "action": "ASSESS_MODIFIED_KO_NOUN_REGISTER_SEPARATELY_FROM_CHOOSING_THE_KO_SPELLING_VARIANT",
+        "rationale": "The recorded historical この児は contexts and independent-noun definitions remain intact. The learner and educational materials support evaluating context and sense rather than treating all noun こ as equally archaic. AI analysis places この児 in the attributively modified noun-phrase class, but that structural match does not certify contemporary neutrality of the 児 glyph or the complete candidate sentence. The survey’s final rare-suffix note cannot be expanded into a universal noun ban. Retain sense-specific Master 子 linkage for editorial review without selecting a new slot, rewriting the candidate or applying a merge.",
+        "demonstrativePhraseClassification": "AI_ANALYSIS_NOT_SOURCE_CERTIFICATION",
+        "candidateSyntaxConsideredOnly": true,
+        "allNounKoArchaic": false,
+        "allJiSpellingInvalid": false,
+        "allSensesLicensed": false,
+        "modernFrequencyMeasured": false,
+        "modernNeutralSpellingCertified": false,
+        "automaticMasterMerge": false,
+        "separateSlotApproved": false,
+        "jlptLevel": "UNVERIFIED",
+        "adjudicated": false
+      },
+      "currentExampleCertified": false,
+      "proposedSentenceAttested": false,
+      "fullKanaIndependentlyVerified": false,
+      "translationsIndependentlyVerified": false,
+      "originalSource005LicensingReconstructed": false,
+      "proposed": {
+        "changes": {},
+        "newContentProposal": false,
+        "contentChangeApplied": false,
+        "sourcePreserved": true
+      },
+      "remainingEvidence": [
+        "The 2011 survey reproduces unnamed dictionary excerpts; no underlying print editions or contemporary corpus frequencies were inspected. Qualitative register notes are not measured spelling prevalence.",
+        "NINJAL usage-note interpretation is GPT-6 AI interpretation of Indonesian, not independently certified translation. Its printed examples use 子, not the proposed 児 sentence.",
+        "The exact proposed この児は元気です, complete kana and English/Traditional Chinese remain AI-authored, unapplied and unattested by these resources.",
+        "Original Source005 restrictions/version, current じ character-practice gap and SOURCE_READING_CONFLICT remain unresolved; all older reports, evidence dates and flags are preserved.",
+        "Master 子 V000792 linkage, variant display/register, curriculum and slot allocation require editorial adjudication."
+      ],
+      "editorialDecision": "PENDING",
+      "reviewerApproved": false,
+      "eligibleForPromotion": false,
+      "approvalImplied": false,
+      "currentDraftChanges": 0,
+      "sourceMutations": 0,
+      "contentProposalsApplied": 0,
+      "editorialDecisionsApplied": 0,
+      "riskClosures": 0,
+      "promotionPerformed": false
+    },
+    "currentDraftChangeApplied": false,
+    "sourceMutationPerformed": false,
+    "riskClosureApplied": false,
+    "promotionPerformed": false,
+    "candidateVersionLineage": {
+      "selectionId": "V170S005D000376",
+      "sourceRef": "Source005:1307770",
+      "fullEntryReferenceScope": "ORIGINAL_FULL_ENTRY_RECORD_AND_ITS_RECORDED_PROPOSAL",
+      "originalAssessmentDate": "2026-10-24",
+      "originalAssessmentCommit": null,
+      "candidateMatchesOriginalAIProposedDraft": true,
+      "changedFieldsSinceFullEntryProposal": [],
+      "laterVersionEvidenceScope": "UNCHANGED_FROM_RECORDED_FULL_ENTRY_PROPOSAL",
+      "updatedCandidateFullEntryReassessmentNotRecorded": false,
+      "candidateFullEntryReassessmentRecorded": false,
+      "bilingualCandidateFullEntryReassessmentRecorded": false,
+      "updatedCandidateAssessmentStatus": "UNCHANGED_ORIGINAL_PROPOSAL",
+      "mechanicalComparisonOnly": true,
+      "newFullEntryAssessments": 0,
+      "newLinguisticAssessments": 0,
+      "candidateApprovalImplied": false,
+      "editorialDecision": "PENDING",
+      "promotionPerformed": false
+    }
+  }
+}

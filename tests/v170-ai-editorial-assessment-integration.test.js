@@ -623,7 +623,7 @@ assert.deepStrictEqual(nativeBilingualSummary,ownerPacket.bilingualCandidateFull
 assert.strictEqual(nativeBilingualSummary.fullEntryCandidateVersionReassessments,6);
 assert.strictEqual(nativeBilingualSummary.dimensionJudgments,66);
 assert.strictEqual(nativeBilingualSummary.originalCorpusAssessmentIncrement,0);
-assert.strictEqual(ownerPacket.candidateVersionLineageSummary.unchangedProposalFullEntryReassessmentsRecorded,6);
+assert.strictEqual(ownerPacket.candidateVersionLineageSummary.unchangedProposalFullEntryReassessmentsRecorded,7);
 assert.strictEqual(ownerPacket.candidateVersionLineageSummary.updatedCandidateFullEntryReassessmentsRecorded,6);
 assert.deepStrictEqual(priorityDocket.bilingualCandidateReassessmentScope,{fullCorpus:6,prioritySubset:0,dimensionJudgments:66,newDistinctVocabularyEntries:0});
 const nativeBilingualWorkbook=workbook.prepare(),nativeBilingualRows=new Map(nativeBilingualWorkbook.batches.flatMap(b=>b.records).map(r=>[r.selectionId,r]));
@@ -646,6 +646,24 @@ for(const row of ownerPacket.records.filter(r=>r.bilingualCandidateFullEntryReas
  nativeBilingualReports.push(candidate);
 }
 assert.strictEqual(nativeBilingualReports.length,6);
+const nativeKoCandidateApi=require('../web/data/v170-ai-ko-candidate-reassessment.js');
+const nativeKoCandidateRow=ownerPacket.records.find(r=>r.selectionId==='V170S005D000376');
+const nativeKoCandidate=nativeKoCandidateRow.koCandidateFullEntryReassessment;
+assert.strictEqual(nativeKoCandidateApi.validate(nativeKoCandidate,nativeKoCandidateRow).dimensionJudgments,11);
+assert.deepStrictEqual(nativeKoCandidateApi.summarize(ownerPacket.records),ownerPacket.koCandidateFullEntryReassessmentSummary);
+assert.deepStrictEqual(nativeKoCandidate.sourceSnapshot,nativeBilingualRows.get(nativeKoCandidate.selectionId));
+assert.deepStrictEqual(nativeKoCandidate.originalFullEntryAssessment,koFull);
+assert.deepStrictEqual(nativeKoCandidate.candidateDraft,koFull.proposed.draft);
+assert.deepStrictEqual(nativeKoCandidate.retainedHistoricalContextAssessment,koContext);
+assert.deepStrictEqual(nativeKoCandidate.retainedRegisterAssessment,koRegister);
+assert.deepStrictEqual(nativeKoCandidate.retainedNounVariantAssessment,koVariant);
+assert.deepStrictEqual(priorityDocket.koCandidateReassessmentScope,{fullCorpus:1,prioritySubset:1,dimensionJudgments:11,newDistinctVocabularyEntries:0});
+assert.strictEqual(nativeKoCandidateRow.candidateVersionLineage.koCandidateFullEntryReassessmentRecorded,true);
+assert.strictEqual(nativeKoCandidateRow.primaryAIRecommendation,'DEFER_FOR_EVIDENCE');
+assert.throws(()=>manifest.manifest(nativeBilingualWorkbook,[nativeKoCandidate]),/Unsupported review decision/);
+assert.throws(()=>resolution.assess([nativeKoCandidate]),/disposition/);
+console.log('V170_AI_KO_CANDIDATE_FULL_ENTRY_REPORT='+JSON.stringify(nativeKoCandidate));
+console.log('V170_AI_KO_CANDIDATE_FULL_ENTRY_SUMMARY='+JSON.stringify(ownerPacket.koCandidateFullEntryReassessmentSummary));
 console.log('V170_AI_NATIVE_BILINGUAL_CANDIDATE_FULL_ENTRY_SUMMARY='+JSON.stringify(nativeBilingualSummary));
 console.log('V170_AI_BILINGUAL_CANDIDATE_FULL_ENTRY_REPORT='+JSON.stringify(nativeBilingualReports));
 console.log('V170_AI_SOURCE_CAPABILITY_REPORT='+JSON.stringify(sourceCapabilityReport));

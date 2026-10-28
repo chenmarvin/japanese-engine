@@ -55,6 +55,13 @@ const retainedById=new Map(retainedFixture.records.map(r=>[r.selectionId,r]));
 for(const [index,id]of [[0,ids[0]],[1,ids[1]],[5,'V170S005D000173'],[6,'V170S005D000155'],[7,'V170S005D000237'],[8,'V170S005D000390']]){
  const row=clone(retainedById.get(id));row.ordinal=index+1;row.practiceBatchNumber=Math.floor(index/25)+1;records[index]=row;
 }
+// Native 児 row retains all prior scoped reports and the exact unapplied candidate.
+const koCandidateApi=require('../web/data/v170-ai-ko-candidate-reassessment.js');
+records[3]=clone(require('./fixtures/v170-ko-candidate-native-row.json').row);
+records[3].ordinal=4;records[3].practiceBatchNumber=1;
+records[3].koCandidateFullEntryReassessment=koCandidateApi.forRecord(records[3]);
+records[3].candidateVersionLineage=require('../web/data/v170-ai-candidate-version-lineage.js').classify(records[3]);
+packet.koCandidateFullEntryReassessmentSummary=koCandidateApi.summarize(records);
 // Preserve the synthetic 63-entry / 64-assignment inventory after substituting
 // genuinely unflagged native candidates; do not edit any retained native flag.
 for(let index=63;records.filter(r=>r.linguisticRisks.length).length<63;index++)records[index].linguisticRisks=['SOURCE_READING_CONFLICT'];
@@ -66,6 +73,7 @@ const docket={schema:'V170-AI-PRIORITY-DOCKET-1',selectionIds:ids,priorityEntrie
  candidateVersionReassessmentScope:{fullCorpus:6,prioritySubset:2,newDistinctVocabularyEntries:0},
  alternativeCandidateAssessmentScope:{fullCorpus:1,prioritySubset:0,newDistinctVocabularyEntries:0},
  jiyuuAbsenceContextAssessmentScope:{fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0},
+ koCandidateReassessmentScope:{fullCorpus:1,prioritySubset:1,dimensionJudgments:11,newDistinctVocabularyEntries:0},
  koRegisterAssessmentScope:{fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0},
  koContextAssessmentScope:{fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0},
  fullCorpus:{provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,primaryAIRecommendationCounts:clone(packet.primaryAIRecommendationCounts),
@@ -88,6 +96,7 @@ for(const [i,plan]of bilingualPlans.entries()){
  row.bilingualCandidateFullEntryReassessment=bilingualApi.forRecord(row);row.candidateVersionLineage=lineageApi.classify(row);records[index]=row;
 }
 packet.bilingualCandidateFullEntryReassessmentSummary=bilingualApi.summarize(records);
+packet.candidateVersionLineageSummary={unchangedProposalFullEntryReassessmentsRecorded:7,unchangedProposalReassessmentSelectionIds:[...bilingualPlans.map(p=>p.selectionId),'V170S005D000376']};
 docket.bilingualCandidateReassessmentScope={fullCorpus:6,prioritySubset:0,dimensionJudgments:66,newDistinctVocabularyEntries:0};
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'v170-bundle-'));
 function write(name,value){fs.writeFileSync(path.join(dir,name),typeof value==='string'?value:JSON.stringify(value,null,2)+'\n');}
@@ -100,7 +109,8 @@ try{
  assert.strictEqual(checked.fullEntryAIRecommendations,500);assert.strictEqual(checked.approvedMaster,1500);
  assert.strictEqual(checked.candidateVersionFullEntryAIReassessments,6);
  assert.strictEqual(checked.bilingualCandidateVersionFullEntryAIReassessments,6);assert.strictEqual(checked.bilingualCandidateDimensionJudgments,66);
- assert.strictEqual(checked.canonicalCandidateVersionReports,13);
+ assert.strictEqual(checked.canonicalCandidateVersionReports,14);
+ assert.strictEqual(checked.koCandidateVersionFullEntryAIReassessments,1);assert.strictEqual(checked.koCandidateDimensionJudgments,11);
  assert.strictEqual(checked.scopedRelatedMasterLocaleAIRecommendations,1);
  assert.strictEqual(checked.scopedHistoricalKoContextAIRecommendations,1);
  assert.strictEqual(checked.scopedKoRegisterAIRecommendations,1);
@@ -118,6 +128,10 @@ try{
  const changedManifest=clone(manifest);changedManifest.scope.approvedMaster=2000;write('review-bundle-manifest.json',changedManifest);
  assert.throws(()=>bundle.verify(dir,commit),/manifest\/hash/);write('review-bundle-manifest.json',saved);
  for(const [name,base,change] of [
+  ['editorial-packet.json',packet,r=>delete r.records[3].koCandidateFullEntryReassessment],
+  ['editorial-packet.json',packet,r=>r.koCandidateFullEntryReassessmentSummary.dimensionJudgments=10],
+  ['editorial-packet.json',packet,r=>r.candidateVersionLineageSummary.unchangedProposalFullEntryReassessmentsRecorded=6],
+  ['priority-docket.json',docket,r=>r.koCandidateReassessmentScope.prioritySubset=0],
   ['editorial-packet.json',packet,r=>r.records[6].candidateFullEntryReassessment.translationsIndependentlyVerified=true],
   ['editorial-packet.json',packet,r=>r.records[6].candidateFullEntryReassessment.kanaIndependentlyVerified=true],
   ['editorial-packet.json',packet,r=>r.records[6].candidateFullEntryReassessment.originalSource005LicensingReconstructed=true],
@@ -200,6 +214,20 @@ try{
   change(changedPacket.records[4]);change(changedDocket.records[4]);
   write('editorial-packet.json',changedPacket);write('priority-docket.json',changedDocket);
   assert.throws(()=>bundle.verify(dir,commit),/consistency check/);restore();
+ }
+ for(const change of [r=>delete r.koCandidateFullEntryReassessment,
+  r=>r.koCandidateFullEntryReassessment.reviewerType='HUMAN',r=>r.koCandidateFullEntryReassessment.editorialDecision='ACCEPT',
+  r=>r.koCandidateFullEntryReassessment.dimensions.traditionalChinese.rationale='Synthetic altered terminology judgment',
+  r=>r.koCandidateFullEntryReassessment.newScopedOnlyAssessments=1,
+  r=>r.koCandidateFullEntryReassessment.originalCorpusAssessmentIncrement=1,
+  r=>r.koCandidateFullEntryReassessment.translationsIndependentlyVerified=true,
+  r=>r.koCandidateFullEntryReassessment.retainedRegisterAssessment.evidence[1].rareClauseUniversalizedToNoun=true,
+  r=>r.candidateVersionLineage.koCandidateFullEntryReassessmentRecorded=false]){
+  const changedPacket=clone(packet),changedDocket=clone(docket);
+  change(changedPacket.records[3]);change(changedDocket.records[3]);
+  write('editorial-packet.json',changedPacket);write('priority-docket.json',changedDocket);
+  fs.unlinkSync(manifestPath);assert.throws(()=>bundle.create(dir,commit),/consistency check/);
+  assert.strictEqual(fs.existsSync(manifestPath),false);restore();write('review-bundle-manifest.json',saved);
  }
  for(const change of [r=>delete r.scopedKoRegisterAssessment,
   r=>r.scopedKoRegisterAssessment.reviewerType='HUMAN',r=>r.scopedKoRegisterAssessment.editorialDecision='ACCEPT',

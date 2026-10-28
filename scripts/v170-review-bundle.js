@@ -9,6 +9,8 @@ const manifestName='review-bundle-manifest.json';
 // not dictionary verification, a signature, or independent Git authentication.
 const masterLocaleReportDigest='6f3a41a0e036cc30f288d263e10874bd37187306557867f19b015c12c61dcb5a';
 // New scoped register/notation report; live source binding is independently required in native CI.
+// Authored complete 児 candidate-version report; source/current/prior reports require native binding.
+const koCandidateReportDigest='2e6252fe68261bf4b67ded0f8567c5a86bc95285e7513119dcf904e829d11dd0';
 const koRegisterReportDigest='0b917a41d91297c0f415759a8ac81a096937ad2bd2b40844520ed58b075273af';
 // Authored historical report; native integration binds Source005/full-entry/variant records.
 const koContextReportDigest='9770546fe14f9ad5f7d0bf163f1204f1d3f64cefe4aa6aa8def128f7a405628a';
@@ -122,6 +124,30 @@ function inspect(directory,sourceCommit){
    row.candidateVersionLineage.candidateMatchesOriginalAIProposedDraft!==true||
    row.candidateVersionLineage.updatedCandidateAssessmentStatus!=='ORIGINAL_PROPOSAL_FULL_ENTRY_AI_REASSESSMENT_RECORDED')reject();
  }
+ const koCandidateRows=packet.records.filter(r=>r.koCandidateFullEntryReassessment),koCandidateScope=packet.koCandidateFullEntryReassessmentSummary;
+ if(koCandidateRows.length!==1||koCandidateScope?.fullEntryCandidateVersionReassessments!==1||koCandidateScope.dimensionJudgments!==11||
+  koCandidateScope.dimensionsPerAssessment!==11||!same(koCandidateScope.selectionIds,[ids[3]])||
+  !same(koCandidateScope.recommendationCounts,{DEFER_FOR_EVIDENCE:1})||koCandidateScope.unchangedOriginalProposalVersions!==1||
+  koCandidateScope.overlapWithOtherCandidateReportCohorts!==0||koCandidateScope.newFullEntryCandidateVersionAssessmentsAuthored!==1||
+  koCandidateScope.newLinguisticAssessmentsAuthored!==1||koCandidateScope.newScopedOnlyAssessmentsAuthored!==0||
+  koCandidateScope.originalCorpusAssessmentIncrement!==0||koCandidateScope.distinctEntryCoverageIncrement!==0||
+  koCandidateScope.freshLookups!==0||koCandidateScope.newContentProposals!==0||koCandidateScope.editorialDecisionsApplied!==0||
+  koCandidateScope.currentDraftChanges!==0||koCandidateScope.sourceMutations!==0||koCandidateScope.riskClosures!==0||koCandidateScope.promotionPerformed!==false)reject();
+ for(const row of koCandidateRows){const report=row.koCandidateFullEntryReassessment;
+  if(row.selectionId!==ids[3]||row.candidateFullEntryReassessment||row.bilingualCandidateFullEntryReassessment||
+   digest(report)!==koCandidateReportDigest||report.selectionId!==row.selectionId||report.sourceRef!==row.sourceRef||
+   !same(report.originalFullEntryAssessment,row.fullEntryAssessment)||!same(report.currentDraft,row.currentDraft)||
+   !same(report.candidateDraft,row.candidateDraft)||!same(report.candidateDraft,row.fullEntryAssessment.proposed.draft)||
+   !same(report.originalAIProposal,row.originalAIProposal)||!same(report.retainedProposalRecheck,row.scopedProposalRecheck)||
+   !same(report.retainedHistoricalContextAssessment,row.scopedKoContextAssessment)||!same(report.retainedRegisterAssessment,row.scopedKoRegisterAssessment)||
+   !same(report.retainedNounVariantAssessment,row.scopedNounVariantAssessment)||
+   row.candidateVersionLineage?.koCandidateFullEntryReassessmentRecorded!==true||row.candidateVersionLineage.candidateMatchesOriginalAIProposedDraft!==true||
+   row.candidateVersionLineage.updatedCandidateAssessmentStatus!=='ORIGINAL_PROPOSAL_FULL_ENTRY_AI_REASSESSMENT_RECORDED')reject();
+ }
+ const lineageScope=packet.candidateVersionLineageSummary;
+ if(lineageScope?.unchangedProposalFullEntryReassessmentsRecorded!==7||
+  !same(lineageScope.unchangedProposalReassessmentSelectionIds?.slice().sort(),[...bilingualIds,ids[3]].sort())||
+  packet.records.some(r=>!!r.candidateVersionLineage?.koCandidateFullEntryReassessmentRecorded!==!!r.koCandidateFullEntryReassessment))reject();
  const selected=ids.map(id=>packet.records.find(r=>r.selectionId===id));
  const alternatives=packet.records.filter(r=>r.alternativeCandidateFullEntryAssessment);
  if(packet.alternativeCandidateFullEntryAssessmentCount!==1||packet.unselectedAlternativeContentProposalCount!==1||alternatives.length!==1)reject();
@@ -154,6 +180,7 @@ function inspect(directory,sourceCommit){
   docket.schema!=='V170-AI-PRIORITY-DOCKET-1'||!same(docket.selectionIds,ids)||docket.priorityEntries!==5||
   docket.fullEntryAssessmentReferences!==5||!same(docket.records,selected)||
   !same(docket.candidateVersionReassessmentScope,{fullCorpus:6,prioritySubset:2,newDistinctVocabularyEntries:0})||
+  !same(docket.koCandidateReassessmentScope,{fullCorpus:1,prioritySubset:1,dimensionJudgments:11,newDistinctVocabularyEntries:0})||
   !same(docket.bilingualCandidateReassessmentScope,{fullCorpus:6,prioritySubset:0,dimensionJudgments:66,newDistinctVocabularyEntries:0})||
   !same(docket.alternativeCandidateAssessmentScope,{fullCorpus:1,prioritySubset:0,newDistinctVocabularyEntries:0})||
   !same(docket.jiyuuAbsenceContextAssessmentScope,{fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0})||
@@ -178,7 +205,7 @@ function inspect(directory,sourceCommit){
    !same(r.original,selected[i].fullEntryAssessment.original)))reject();
  return {schema:'V170-AI-REVIEW-BUNDLE-1',sourceCommit,sourceCommitAuthority:'CALLER_SUPPLIED_EXPECTED_BRANCH_HEAD_NOT_INDEPENDENT_GIT_AUTHENTICATION',
   files:names.map(name=>({name,bytes:bytes.get(name).length,sha256:crypto.createHash('sha256').update(bytes.get(name)).digest('hex')})),
-  scope:{approvedMaster:1500,provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,candidateVersionFullEntryAIReassessments:6,bilingualCandidateVersionFullEntryAIReassessments:6,bilingualCandidateDimensionJudgments:66,canonicalCandidateVersionReports:13,priorityReferences:5,
+  scope:{approvedMaster:1500,provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,candidateVersionFullEntryAIReassessments:6,bilingualCandidateVersionFullEntryAIReassessments:6,bilingualCandidateDimensionJudgments:66,canonicalCandidateVersionReports:14,koCandidateVersionFullEntryAIReassessments:1,koCandidateDimensionJudgments:11,priorityReferences:5,
    scopedJiyuuAbsenceContextAIRecommendations:absenceContexts.length,
    scopedHistoricalKoContextAIRecommendations:koContexts.length,
    scopedKoRegisterAIRecommendations:koRegisterRows.length,

@@ -21,6 +21,10 @@ All six exported file hashes matched between those runs. The new scoped suppleme
 
 [One scoped GPT-6 AI recommendation](../reviews/v170-ko-contextual-register-2026-10-28.md), three resources (two newly inspected documents and one dictionary reinspection), narrows contextual こ register and 児 notation interpretation without a new full-entry assessment, corpus occurrence or content proposal. The NIER 2011 survey reproduces unnamed dictionaries; no underlying print edition or modern frequency was verified. Indonesian usage-note interpretation is AI, not independently certified translation. All prior reports/dates/flags and the candidate remain unchanged, with MEDIUM/DEFER and editorial PENDING. Full push/PR CI above passed every step; native reports match their authored canonical content and all six hashes agree. Snapshot recompilation preserves every old packet field after removing only the new report/count; native export hashes match that compiler output. Priority orthography remains byte-identical to 08eeefd. Subsequent commits require their own full CI.
 
+## Prepared complete 児 candidate review
+
+[One new full-entry candidate-version GPT-6 AI report / eleven judgments](../reviews/v170-ko-candidate-full-entry-2026-10-28.md), MEDIUM/DEFER, considers the exact unchanged original 児 noun proposal with all retained full/scoped evidence. Zero fresh lookup, new scoped-only assessment, content proposal or original-corpus coverage. Combined candidate cohorts become 13 reports/143 judgments plus the separate alternative/11; canonical candidate report count becomes 14. Seven unchanged original proposals now have later complete AI reports (six bilingual plus 児), alongside six later-updated versions. Original 500 reports, source/candidate wording, all dates/flags and every pending editorial decision remain intact. Local regressions and packet-preservation checks pass; own final-commit native push/PR CI remains required.
+
 ## Scope ledger
 
 | Measure | Verified scope and status |

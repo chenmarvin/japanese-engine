@@ -54,4 +54,15 @@ const forgedOriginal=clone(originalProposalRows);forgedOriginal[0].candidateVers
 assert.throws(()=>lineage.summarize(forgedOriginal),/annotation changed or stale/);
 const unplannedOriginal=clone(same);unplannedOriginal.bilingualCandidateFullEntryReassessment=clone(originalProposalRows[0].bilingualCandidateFullEntryReassessment);
 assert.throws(()=>lineage.classify(unplannedOriginal),/changed or stale/);
+const koApi=require('../web/data/v170-ai-ko-candidate-reassessment.js');
+const koRow=clone(require('./fixtures/v170-ko-candidate-native-row.json').row);
+koRow.koCandidateFullEntryReassessment=koApi.forRecord(koRow);koRow.candidateVersionLineage=lineage.classify(koRow);
+assert.strictEqual(koRow.candidateVersionLineage.koCandidateFullEntryReassessmentRecorded,true);
+assert.strictEqual(koRow.candidateVersionLineage.bilingualCandidateFullEntryReassessmentRecorded,false);
+assert.strictEqual(koRow.candidateVersionLineage.updatedCandidateAssessmentStatus,'ORIGINAL_PROPOSAL_FULL_ENTRY_AI_REASSESSMENT_RECORDED');
+const seven=lineage.summarize([...originalProposalRows,koRow]);
+assert.strictEqual(seven.unchangedProposalFullEntryReassessmentsRecorded,7);
+assert.strictEqual(seven.newFullEntryAssessments,0,'Lineage compilation is not new AI authorship');
+const forgedKo=clone(koRow);forgedKo.koCandidateFullEntryReassessment.newFullEntryAssessments=0;
+assert.throws(()=>lineage.classify(forgedKo),/changed or stale/);
 console.log('PASS: candidate snapshot lineage separates original full-entry references from later scoped versions and rejects unrecorded changes or false full-entry coverage');

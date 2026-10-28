@@ -36,6 +36,7 @@ function prepare(){
    scopedExampleProposals:packet.scopedExampleProposalCount,flaggedEntries:packet.flaggedEntryCount,riskAssignments:packet.riskAssignmentCount},
   candidateVersionReassessmentScope:{fullCorpus:packet.candidateFullEntryReassessmentSummary.candidateVersionFullEntryAssessments,
    prioritySubset:records.filter(r=>r.candidateFullEntryReassessment).length,newDistinctVocabularyEntries:0},
+  koCandidateReassessmentScope:{fullCorpus:packet.koCandidateFullEntryReassessmentSummary.fullEntryCandidateVersionReassessments,prioritySubset:records.filter(r=>r.koCandidateFullEntryReassessment).length,dimensionJudgments:11,newDistinctVocabularyEntries:0},
   bilingualCandidateReassessmentScope:{fullCorpus:packet.bilingualCandidateFullEntryReassessmentSummary.fullEntryCandidateVersionReassessments,
    prioritySubset:records.filter(r=>r.bilingualCandidateFullEntryReassessment).length,dimensionJudgments:packet.bilingualCandidateFullEntryReassessmentSummary.dimensionJudgments,newDistinctVocabularyEntries:0},
   alternativeCandidateAssessmentScope:{fullCorpus:packet.alternativeCandidateFullEntryAssessmentCount,
@@ -67,7 +68,8 @@ function renderMarkdown(report){
   'Priority subset: '+report.priorityScope.proposalBearingEntries+' unapplied proposal-bearing entries, '+report.priorityScope.scopedExampleProposals+' scoped example proposals, '+report.priorityScope.flaggedEntries+' flagged entries / '+report.priorityScope.riskAssignments+' assignments. Full-corpus unapplied union: '+report.fullCorpus.unappliedProposalBearingEntries+' entries. Subset counts do not replace full-corpus counts.',''];
  out.push('Separate candidate-version full-entry AI reassessments: '+report.candidateVersionReassessmentScope.fullCorpus+' across the full corpus, '+report.candidateVersionReassessmentScope.prioritySubset+' in this priority subset; all remain DEFER. No additional vocabulary entries or approvals.','');
  out.push('Separate original bilingual-correction candidate cohort: '+report.bilingualCandidateReassessmentScope.fullCorpus+' full-entry GPT-6 AI reassessments / '+report.bilingualCandidateReassessmentScope.dimensionJudgments+' judgments across the full corpus; '+report.bilingualCandidateReassessmentScope.prioritySubset+' in this five-case subset. This compilation authors no new assessments or decisions.','');
- out.push('Separate unselected-alternative full-entry AI assessments: '+report.alternativeCandidateAssessmentScope.fullCorpus+' across the corpus, '+report.alternativeCandidateAssessmentScope.prioritySubset+' in this subset. The 笠 alternative does not change these five priority records or the six combined-candidate reports.','');
+ out.push('Separate unselected-alternative full-entry AI assessments: '+report.alternativeCandidateAssessmentScope.fullCorpus+' across the corpus, '+report.alternativeCandidateAssessmentScope.prioritySubset+' in this subset. The 笠 alternative does not change these five priority records or the six later-updated candidate reports.','');
+ out.push('Separate unchanged 児 noun-candidate cohort: '+report.koCandidateReassessmentScope.fullCorpus+' full-entry GPT-6 AI report / '+report.koCandidateReassessmentScope.dimensionJudgments+' judgments; '+report.koCandidateReassessmentScope.prioritySubset+' in this subset. Together the three combined-candidate cohorts have 13 reports / 143 judgments, separate from the alternative / 11. These overlap the original 500 entries and remain deferred.','');
  for(const row of report.records){
   const route=row.recordedAIReviewRoute;
   out.push('## '+cell(row.identity.sourceHeadword)+' / '+cell(row.identity.sourceKana)+' — '+row.selectionId,'',
@@ -88,6 +90,8 @@ function renderMarkdown(report){
   if(row.scopedJiyuuAbsenceContextAssessment)out.push('Scoped GPT-6 AI absence-context supplement: two primary university contexts support formal absence collocation and an English phrase pairing; MEDIUM/DEFER, no full-entry assessment or content proposal.',
    ...row.scopedJiyuuAbsenceContextAssessment.contexts.map(c=>cell(c.sourceUrl)+' — '+cell(c.shortExcerpt||c.shortJapaneseExcerpt+' / '+c.shortEnglishExcerpt)),
    'Exact project sentence, full kana and complete translations remain uncertified; prior evidence/flags/Master/curriculum decisions are unchanged.','');
+  if(row.koCandidateFullEntryReassessment)out.push('Separate full-entry GPT-6 AI assessment of the unchanged 児 noun candidate: eleven judgments, MEDIUM/DEFER; no fresh lookup, content proposal or approval.',
+   ...Object.entries(row.koCandidateFullEntryReassessment.dimensions).map(([key,d])=>'- '+cell(key)+': '+cell(d.finding)+' — '+cell(d.rationale)),'');
   if(row.scopedKoRegisterAssessment)out.push('Scoped GPT-6 AI contextual こ register / 児 notation supplement: three resources (two new, one reinspection), MEDIUM/DEFER, no new full-entry assessment or content proposal.',
    ...row.scopedKoRegisterAssessment.evidence.map(e=>cell(e.sourceUrl)+' — '+cell(e.aiParaphrase)),
    'Do not generalize unmodified-noun register to every modified noun phrase or a suffix-specific rare-notation clause to all 児 nouns. Exact spelling neutrality, candidate/kana/translations, original Source005 and editorial decisions remain pending.','');
