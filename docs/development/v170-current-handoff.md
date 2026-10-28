@@ -4,14 +4,14 @@ Reconciled **2026-10-28**. This is a verified implementation snapshot and pendin
 
 ## Verified implementation baseline
 
-Repository `chenmarvin/japanese-engine`, branch `feature/v1.70-integrated-learning`, open draft [PR #79](https://github.com/chenmarvin/japanese-engine/pull/79). Verified implementation commit: [`68ca609bd1c5eb7556d368ed56196f83aa8a1ea2`](https://github.com/chenmarvin/japanese-engine/commit/68ca609bd1c5eb7556d368ed56196f83aa8a1ea2).
+Repository `chenmarvin/japanese-engine`, branch `feature/v1.70-integrated-learning`, open draft [PR #79](https://github.com/chenmarvin/japanese-engine/pull/79). Verified implementation commit: [`11bd8574cdb9d90eb7675a4ad945a0cbfa32e919`](https://github.com/chenmarvin/japanese-engine/commit/11bd8574cdb9d90eb7675a4ad945a0cbfa32e919).
 
 Both complete Node 22 CI runs passed, including source-bound integration, browser generation, real-Chrome parsing, editorial/remediation gates, exports, bundle verification and artifact upload:
 
-- [Push run 40651981540](https://github.com/chenmarvin/japanese-engine/actions/runs/40651981540), [review artifact 12800256846](https://github.com/chenmarvin/japanese-engine/actions/runs/40651981540/artifacts/12800256846).
-- [PR run 40651988579](https://github.com/chenmarvin/japanese-engine/actions/runs/40651988579), [review artifact 12799379949](https://github.com/chenmarvin/japanese-engine/actions/runs/40651988579/artifacts/12799379949).
+- [Push run 40656804004](https://github.com/chenmarvin/japanese-engine/actions/runs/40656804004), [review artifact 12802133927](https://github.com/chenmarvin/japanese-engine/actions/runs/40656804004/artifacts/12802133927).
+- [PR run 40656810115](https://github.com/chenmarvin/japanese-engine/actions/runs/40656810115), [review artifact 12802736099](https://github.com/chenmarvin/japanese-engine/actions/runs/40656810115/artifacts/12802736099).
 
-All six exported file hashes matched between those runs. The accumulated scoped and complete-candidate reports update packet/docket payloads; priority-orthography bytes remain unchanged. Artifacts have limited retention; matching-commit exporters can regenerate review material. The manifest binds the expected commit and bytes, not independent Git authentication or linguistic truth. Subsequent commits require their own full CI; these links do not verify a later implementation.
+All six exported file hashes matched between those runs. This keyboard-test extension preserves all five review payloads from 9ae4d4c; only the manifest expected-commit field changes. Artifacts have limited retention; matching-commit exporters can regenerate review material. The manifest binds the expected commit and bytes, not independent Git authentication or linguistic truth. Subsequent commits require their own full CI; these links do not verify a later implementation.
 
 ## Verified retained-report integrity controls
 
@@ -25,9 +25,9 @@ All six exported file hashes matched between those runs. The accumulated scoped 
 
 [One new full-entry candidate-version GPT-6 AI report / eleven judgments](../reviews/v170-ko-candidate-full-entry-2026-10-28.md), MEDIUM/DEFER, considers the exact unchanged original 児 noun proposal with all retained full/scoped evidence. Zero fresh lookup, new scoped-only assessment, content proposal or original-corpus coverage. Combined candidate cohorts now total 13 reports/143 judgments plus the separate alternative/11; canonical candidate-report count is 14. Seven unchanged original proposals have later complete AI reports (six bilingual plus 児), alongside six later-updated versions. Full native push/PR CI above passed every step; native reports match authored canonical content and all six hashes agree. Five payload hashes match the snapshot compiler preserving all prior evidence/content plus intentional lineage annotations/counts. Original 500 reports, source/candidate wording, dates/flags and all pending editorial decisions remain intact. Subsequent commits require their own full CI.
 
-## Prepared native picker/retry verification
+## Verified native picker/retry coverage
 
-[The required keyboard gate](v170-native-keyboard-regression.md) now includes native Home/End/arrows and Shift+Tab across every batch picker option: 60 choices in three locales with correct prompt/options, score reset, answer/duplicate and Next focus/clear checks. Three additional batch-1 sessions verify a wrong first answer, 24 correct first-pass answers, the queued retry, completion and restart: 78 attempts total. These are extra interaction scopes on existing entries, separate from the retained 1,500-answer traversal. Production UI/data and all AI/source/pending records remain unchanged. Syntax and portable controls pass; own final-commit native push/PR CI remains required. Zero new linguistic assessments or content proposals.
+[The required keyboard gate](v170-native-keyboard-regression.md) passes **60 checked target selections** across every batch-picker option in three locales, with correct ranges/prompt/options, retained picker focus, score/feedback reset, answer/duplicate and Next focus-clear checks: **867 trusted keydowns**. Three separate complete batch-1 sessions verify wrong first answers, 24 correct remaining first-pass answers per locale, queued retries, completion and restart: **78 attempts / 630 trusted keydowns**. Every extra scope records zero untrusted keydowns/storage writes and unchanged draft data. Intermediate arrow changes are not extra counted targets. These overlap existing entries and remain separate from the unchanged 1,500-answer traversal. Both full native push/PR CI runs above passed every step and native summaries agree. All six export hashes match; five linguistic payloads are byte-identical to 9ae4d4c. Production UI/data and every AI/source/pending record remain unchanged. Locale setup is scripted; native retries cover batch 1 in three locales, not all 500 entries. Zero new linguistic assessments, content proposals or decisions. Subsequent commits require their own full CI.
 
 ## Scope ledger
 
