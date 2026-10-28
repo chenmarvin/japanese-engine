@@ -28,6 +28,12 @@ records[4].fullEntryAssessment.dimensions={curriculumRegister:{curriculumRegiste
 records[4].scopedMasterLocaleDependencyProposal=clone(dependency);
 packet.scopedMasterLocaleDependencyProposalCount=1;
 packet.unappliedRelatedMasterGlossProposals=1;
+const absenceApi=require('../web/data/v170-ai-jiyuu-absence-context-assessment.js');
+const absence=absenceApi.prepare(dependencyPlan.expectedWorkbookRow);
+records[4].scopedJiyuuAbsenceContextAssessment=clone(absence);
+records[4].currentDraft=clone(absence.currentDraft);
+records[4].originalAIProposal=clone(absence.originalUnappliedProposal);
+packet.scopedJiyuuAbsenceContextAssessmentCount=1;
 const koContextApi=require('../web/data/v170-ai-ko-context-assessment.js');
 const koContextBase=require('../web/data/v170-ai-proposal-recheck-data.js').find(p=>p.selectionId===ids[3]).expectedBaseRecord;
 const koContext=koContextApi.prepare(koContextBase);
@@ -65,6 +71,7 @@ packet.alternativeCandidateFullEntryAssessmentCount=1;packet.unselectedAlternati
 const docket={schema:'V170-AI-PRIORITY-DOCKET-1',selectionIds:ids,priorityEntries:5,fullEntryAssessmentReferences:5,records:clone(records.slice(0,5)),
  candidateVersionReassessmentScope:{fullCorpus:6,prioritySubset:2,newDistinctVocabularyEntries:0},
  alternativeCandidateAssessmentScope:{fullCorpus:1,prioritySubset:0,newDistinctVocabularyEntries:0},
+ jiyuuAbsenceContextAssessmentScope:{fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0},
  koContextAssessmentScope:{fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0},
  fullCorpus:{provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,primaryAIRecommendationCounts:clone(packet.primaryAIRecommendationCounts),
   approvedMaster:1500,pendingEditorialDecisions:500,unappliedProposalBearingEntries:47,originalProposalRechecks:46,
@@ -87,6 +94,7 @@ try{
  assert.strictEqual(checked.candidateVersionFullEntryAIReassessments,6);
  assert.strictEqual(checked.scopedRelatedMasterLocaleAIRecommendations,1);
  assert.strictEqual(checked.scopedHistoricalKoContextAIRecommendations,1);
+ assert.strictEqual(checked.scopedJiyuuAbsenceContextAIRecommendations,1);
  assert.strictEqual(checked.unappliedRelatedMasterGlossProposals,1);
  assert.strictEqual(checked.unselectedAlternativeFullEntryAIAssessments,1);
  assert.strictEqual(checked.unselectedAlternativeContentProposals,1);
@@ -158,6 +166,22 @@ try{
   r=>r.fullEntryAssessment.sourceSnapshot.kana='じ']){
   const changedPacket=clone(packet),changedDocket=clone(docket);
   change(changedPacket.records[3]);change(changedDocket.records[3]);
+  write('editorial-packet.json',changedPacket);write('priority-docket.json',changedDocket);
+  assert.throws(()=>bundle.verify(dir,commit),/consistency check/);restore();
+ }
+ for(const change of [r=>delete r.scopedJiyuuAbsenceContextAssessment,
+  r=>r.scopedJiyuuAbsenceContextAssessment.reviewerType='HUMAN',
+  r=>r.scopedJiyuuAbsenceContextAssessment.editorialDecision='ACCEPT',
+  r=>r.scopedJiyuuAbsenceContextAssessment.newFullEntryAssessments=1,
+  r=>r.scopedJiyuuAbsenceContextAssessment.contexts[1].visualPDFInspected=false,
+  r=>r.scopedJiyuuAbsenceContextAssessment.contexts[1].publicationDate='2026-04-01',
+  r=>r.scopedJiyuuAbsenceContextAssessment.aiRecommendation.currentFullSentenceAttested=true,
+  r=>r.scopedJiyuuAbsenceContextAssessment.aiRecommendation.traditionalChineseIndependentlyVerified=true,
+  r=>r.scopedJiyuuAbsenceContextAssessment.retrievalDiagnostics[0].usedAsLexicalEvidence=true,
+  r=>r.scopedJiyuuAbsenceContextAssessment.priorCurriculumEvidence.masterBilingualValidationPerformed=true,
+  r=>r.currentDraft.linguisticRisks=[]]){
+  const changedPacket=clone(packet),changedDocket=clone(docket);
+  change(changedPacket.records[4]);change(changedDocket.records[4]);
   write('editorial-packet.json',changedPacket);write('priority-docket.json',changedDocket);
   assert.throws(()=>bundle.verify(dir,commit),/consistency check/);restore();
  }

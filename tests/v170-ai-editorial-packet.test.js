@@ -32,6 +32,13 @@ const packetScopedApi={prepare:()=>scoped,validate:r=>assert.strictEqual(r,scope
 function packet(overrides={}){return load('web/data/v170-ai-editorial-packet.js',{'./v170-ai-full-entry-assessment.js':packetFullApi,'./v170-ai-proposal-recheck.js':packetScopedApi,...overrides});}
 const owner=packet(),review=owner.prepare();
 assert.strictEqual(review.scopedKoContextAssessmentCount,1);
+assert.strictEqual(review.scopedJiyuuAbsenceContextAssessmentCount,1);
+const absenceRow=review.records.find(r=>r.selectionId==='V170S005D000396');
+assert.strictEqual(JSON.stringify(absenceRow.scopedJiyuuAbsenceContextAssessment.sourceSnapshot),JSON.stringify(absenceRow.fullEntryAssessment.sourceSnapshot));
+assert.strictEqual(JSON.stringify(absenceRow.scopedJiyuuAbsenceContextAssessment.currentDraft),JSON.stringify(absenceRow.currentDraft));
+assert.strictEqual(absenceRow.scopedJiyuuAbsenceContextAssessment.contexts.length,2);
+const forgedAbsence=clone(review);delete forgedAbsence.records.find(r=>r.selectionId==='V170S005D000396').scopedJiyuuAbsenceContextAssessment;
+assert.throws(()=>owner.validate(forgedAbsence),/changed or stale/);
 const contextRow=review.records.find(r=>r.selectionId==='V170S005D000376');
 assert.strictEqual(contextRow.scopedKoContextAssessment.contexts.length,2);
 assert.strictEqual(JSON.stringify(contextRow.scopedKoContextAssessment.originalFullEntryAssessment),JSON.stringify(contextRow.fullEntryAssessment));
@@ -152,7 +159,10 @@ for(const change of [r=>r.pendingEditorialDecisions=499,r=>r.unappliedProposalBe
  assert.throws(()=>badDocket.prepare(),/corpus\/status\/route changed/);
 }
 assert.strictEqual(JSON.stringify(focus.koContextAssessmentScope),JSON.stringify({fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0}));
-const focusMarkdown=docket.renderMarkdown(focus);assert.strictEqual((focusMarkdown.match(/\*\*Updated candidate: full-entry GPT-6 AI reassessment recorded/g)||[]).length,2);
+assert.strictEqual(JSON.stringify(focus.jiyuuAbsenceContextAssessmentScope),JSON.stringify({fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0}));
+const focusMarkdown=docket.renderMarkdown(focus);
+assert(focusMarkdown.includes('Reason for Absence'));assert(focusMarkdown.includes('Exact project sentence'));
+assert.strictEqual((focusMarkdown.match(/\*\*Updated candidate: full-entry GPT-6 AI reassessment recorded/g)||[]).length,2);
 assert.strictEqual((focusMarkdown.match(/^## [^B]/gm)||[]).length,5);
 assert(focusMarkdown.includes('URL presence does not establish inspection'));assert(focusMarkdown.includes('500 provisional entries'));
 assert(focusMarkdown.includes('「五、む、なな、や」と声に出して数えました。'));assert(focusMarkdown.includes('五つのりんごを買いました。'));
@@ -170,4 +180,3 @@ try{for(const format of ['json','markdown']){
 assert.strictEqual(JSON.stringify(review),focusBefore);
 console.log('PASS: five-priority docket preserves complete source/current/proposal evidence and scope denominators, rejects stale/forged decisions and exports without overwrite');
 console.log('PASS: read-only editorial packet joins 500 full-entry AI records, 20 batches and 46 proposal versions with two scoped example proposals on one original and one additional entry (47 unapplied entries); compilation adds no assessments, draft changes or editorial decisions');
-

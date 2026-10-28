@@ -10,6 +10,8 @@ const manifestName='review-bundle-manifest.json';
 const masterLocaleReportDigest='6f3a41a0e036cc30f288d263e10874bd37187306557867f19b015c12c61dcb5a';
 // Authored scoped report baseline; native integration must bind the same report to actual Source005/full-entry/variant records.
 const koContextReportDigest='9770546fe14f9ad5f7d0bf163f1204f1d3f64cefe4aa6aa8def128f7a405628a';
+// Authored scoped absence report; source-bound equality is separately checked in native integration.
+const jiyuuAbsenceReportDigest='2fc7e7e718cd07da0c75a9e35d544c1efa041aec471396f3c61cd1d16e680f6a';
 function stable(x){return Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;}
 const same=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
 const digest=value=>crypto.createHash('sha256').update(JSON.stringify(stable(value))).digest('hex');
@@ -52,6 +54,14 @@ function inspect(directory,sourceCommit){
    !same(report.priorCurriculumEvidence,row.fullEntryAssessment.dimensions?.curriculumRegister?.curriculumRegisterEvidence)||
    !same(Object.fromEntries(['id','japanese','kana','pos','meanings'].map(k=>[k,report.masterRecordSnapshot[k]])),
     report.priorCurriculumEvidence.relatedMasterSnapshot))reject();
+ }
+ const absenceContexts=packet.records.filter(r=>r.scopedJiyuuAbsenceContextAssessment);
+ if(absenceContexts.length!==1||packet.scopedJiyuuAbsenceContextAssessmentCount!==1)reject();
+ for(const row of absenceContexts){const report=row.scopedJiyuuAbsenceContextAssessment;
+  if(row.selectionId!==ids[4]||report.selectionId!==row.selectionId||report.sourceRef!==row.sourceRef||
+   digest(report)!==jiyuuAbsenceReportDigest||!same(report.sourceSnapshot,row.fullEntryAssessment.sourceSnapshot)||
+   !same(report.currentDraft,row.currentDraft)||!same(report.originalUnappliedProposal,row.originalAIProposal)||
+   !same(report.priorCurriculumEvidence,row.fullEntryAssessment.dimensions?.curriculumRegister?.curriculumRegisterEvidence))reject();
  }
  const koContexts=packet.records.filter(r=>r.scopedKoContextAssessment);
  if(koContexts.length!==1||packet.scopedKoContextAssessmentCount!==1)reject();
@@ -106,6 +116,7 @@ function inspect(directory,sourceCommit){
   docket.fullEntryAssessmentReferences!==5||!same(docket.records,selected)||
   !same(docket.candidateVersionReassessmentScope,{fullCorpus:6,prioritySubset:2,newDistinctVocabularyEntries:0})||
   !same(docket.alternativeCandidateAssessmentScope,{fullCorpus:1,prioritySubset:0,newDistinctVocabularyEntries:0})||
+  !same(docket.jiyuuAbsenceContextAssessmentScope,{fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0})||
   !same(docket.koContextAssessmentScope,{fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0})||
   selected.some(r=>r.alternativeCandidateFullEntryAssessment)||
   selected.filter(r=>r.candidateFullEntryReassessment).length!==2||
@@ -127,6 +138,7 @@ function inspect(directory,sourceCommit){
  return {schema:'V170-AI-REVIEW-BUNDLE-1',sourceCommit,sourceCommitAuthority:'CALLER_SUPPLIED_EXPECTED_BRANCH_HEAD_NOT_INDEPENDENT_GIT_AUTHENTICATION',
   files:names.map(name=>({name,bytes:bytes.get(name).length,sha256:crypto.createHash('sha256').update(bytes.get(name)).digest('hex')})),
   scope:{approvedMaster:1500,provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,candidateVersionFullEntryAIReassessments:6,priorityReferences:5,
+   scopedJiyuuAbsenceContextAIRecommendations:absenceContexts.length,
    scopedHistoricalKoContextAIRecommendations:koContexts.length,
    scopedRelatedMasterLocaleAIRecommendations:masterDependencies.length,unappliedRelatedMasterGlossProposals:masterDependencies.length,
    unselectedAlternativeFullEntryAIAssessments:alternatives.length,unselectedAlternativeContentProposals:alternatives.length,

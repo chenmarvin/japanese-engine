@@ -5,6 +5,7 @@ const rechecks=require('./v170-ai-proposal-recheck.js');
 const master=require('./master-vocabulary.js');
 const koVariant=require('./v170-ai-ko-variant-assessment.js');
 const koContext=require('./v170-ai-ko-context-assessment.js');
+const jiyuuAbsence=require('./v170-ai-jiyuu-absence-context-assessment.js');
 const guBoundary=require('./v170-ai-gu-sense-boundary-assessment.js');
 const itsuBoundary=require('./v170-ai-itsu-learning-boundary-assessment.js');
 const routing=require('./v170-priority-review-routing.js');
@@ -83,7 +84,7 @@ function prepare(){
    ...(assessment.selectionId==='V170S005D000291'?{scopedNumeralLearningBoundaryAssessment:itsuBoundary.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000347'?{scopedGuSenseBoundaryAssessment:guBoundary.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000376'?{scopedNounVariantAssessment:koVariant.prepare(assessment),scopedKoContextAssessment:koContext.prepare(assessment)}:{}),
-   ...(assessment.selectionId==='V170S005D000396'?{scopedMasterLocaleDependencyProposal:masterLocaleDependency.prepare(master.entries.find(r=>r.id==='V001148'),assessment.sourceSnapshot)}:{}),
+   ...(assessment.selectionId==='V170S005D000396'?{scopedJiyuuAbsenceContextAssessment:jiyuuAbsence.prepare(assessment.sourceSnapshot),scopedMasterLocaleDependencyProposal:masterLocaleDependency.prepare(master.entries.find(r=>r.id==='V001148'),assessment.sourceSnapshot)}:{}),
    currentDraftChangeApplied:false,sourceMutationPerformed:false,riskClosureApplied:false,promotionPerformed:false
   };
  });
@@ -127,6 +128,7 @@ function prepare(){
   scopedNumeralLearningBoundaryAssessmentCount:records.filter(r=>r.scopedNumeralLearningBoundaryAssessment).length,
   scopedNumeralLearningBoundaryAssessmentSelectionIds:records.filter(r=>r.scopedNumeralLearningBoundaryAssessment).map(r=>r.selectionId),
   scopedGuSenseBoundaryAssessmentSelectionIds:records.filter(r=>r.scopedGuSenseBoundaryAssessment).map(r=>r.selectionId),
+  scopedJiyuuAbsenceContextAssessmentCount:records.filter(r=>r.scopedJiyuuAbsenceContextAssessment).length,
   scopedKoContextAssessmentCount:records.filter(r=>r.scopedKoContextAssessment).length,
   scopedNounVariantAssessmentCount:records.filter(r=>r.scopedNounVariantAssessment).length,
   scopedNounVariantAssessmentSelectionIds:records.filter(r=>r.scopedNounVariantAssessment).map(r=>r.selectionId),
@@ -212,6 +214,10 @@ function renderMarkdown(packet){
    if(koContexts)out.push('Scoped GPT-6 AI historical noun-context recommendation (MEDIUM / DEFER; editorial PENDING): two inspected Aozora texts, zero new full-entry assessments or proposals.','',
     ...koContexts.contexts.map(c=>'Historical excerpt: '+cell(c.quoteWithReading)+' — '+cell(c.author)+' / '+cell(c.title)+'; '+cell(c.sourceUrl)+' (inspected '+cell(c.inspectedOn)+').'),'',
     'Explicit 児/こ noun references are historical text evidence. Printed editions were not inspected; modern frequency/register, exact proposed sentence/kana/translations, original Source005 licensing, Master/slot and editorial decisions remain pending. Earlier full-entry and IPAL/variant reports retain their original dates and scope.','');
+   const absence=row.scopedJiyuuAbsenceContextAssessment;
+   if(absence)out.push('Scoped GPT-6 AI formal absence-context recommendation (MEDIUM / DEFER; editorial PENDING): two primary contexts, zero new full-entry assessments or proposals.','',
+    ...absence.contexts.map(c=>'Context: '+cell(c.shortExcerpt||c.shortJapaneseExcerpt+' / '+c.shortEnglishExcerpt)+' — '+cell(c.publisher)+'; '+cell(c.sourceUrl)+' (inspected '+cell(c.inspectedOn)+').'),'',
+    'Collocation and English phrase alignment only; the exact current sentence, full kana and complete translations are not independently certified. Original Source005 restrictions, flags, prior curriculum evidence and Master content remain pending.','');
    const curriculum=row.fullEntryAssessment.dimensions.curriculumRegister.curriculumRegisterEvidence;
    const masterLocale=row.scopedMasterLocaleDependencyProposal;
    if(masterLocale)out.push('Scoped GPT-6 AI recommendation: related Master '+cell(masterLocale.targetMasterId)+' 理由 Chinese gloss correction (AI_RECOMMEND_CORRECT; editorial PENDING).','',

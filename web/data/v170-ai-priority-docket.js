@@ -38,6 +38,7 @@ function prepare(){
    prioritySubset:records.filter(r=>r.candidateFullEntryReassessment).length,newDistinctVocabularyEntries:0},
   alternativeCandidateAssessmentScope:{fullCorpus:packet.alternativeCandidateFullEntryAssessmentCount,
    prioritySubset:records.filter(r=>r.alternativeCandidateFullEntryAssessment).length,newDistinctVocabularyEntries:0},
+  jiyuuAbsenceContextAssessmentScope:{fullCorpus:packet.scopedJiyuuAbsenceContextAssessmentCount,prioritySubset:records.filter(r=>r.scopedJiyuuAbsenceContextAssessment).length,newFullEntryAssessments:0},
   koContextAssessmentScope:{fullCorpus:packet.scopedKoContextAssessmentCount,prioritySubset:records.filter(r=>r.scopedKoContextAssessment).length,newFullEntryAssessments:0},
   priorityScope:{pendingEditorialDecisions:records.length,flaggedEntries:records.filter(r=>r.linguisticRisks.length).length,
    riskAssignments:records.reduce((n,r)=>n+r.linguisticRisks.length,0),
@@ -80,6 +81,9 @@ function renderMarkdown(report){
   if(row.scopedExampleProposal)out.push('Additional scoped example: **AI composition, unapplied, DEFER**. Exact sentence, complete kana and translations are not independently certified.',
    'Authorship: '+cell(row.scopedExampleProposal.proposed.authorship)+'. Fresh lookups: '+row.scopedExampleProposal.freshLookups+'.',
    row.scopedExampleProposal.remainingEvidence.map(cell).join(' '),'');
+  if(row.scopedJiyuuAbsenceContextAssessment)out.push('Scoped GPT-6 AI absence-context supplement: two primary university contexts support formal absence collocation and an English phrase pairing; MEDIUM/DEFER, no full-entry assessment or content proposal.',
+   ...row.scopedJiyuuAbsenceContextAssessment.contexts.map(c=>cell(c.sourceUrl)+' — '+cell(c.shortExcerpt||c.shortJapaneseExcerpt+' / '+c.shortEnglishExcerpt)),
+   'Exact project sentence, full kana and complete translations remain uncertified; prior evidence/flags/Master/curriculum decisions are unchanged.','');
   if(row.scopedKoContextAssessment)out.push('Scoped GPT-6 AI historical noun-context supplement: two Aozora texts explicitly read independent 児 as こ; MEDIUM/DEFER, no new full-entry assessment or content proposal.',
    'Historical transcription evidence does not establish modern frequency/register, printed-edition inspection, the exact candidate sentence or its kana/translations, original Source005 restrictions or editorial approval. Earlier dictionary/variant reports remain unchanged.','');
   if(row.scopedMasterLocaleDependencyProposal){const proposal=row.scopedMasterLocaleDependencyProposal;

@@ -443,6 +443,18 @@ assert.strictEqual(jiyuu.recommendation,'DEFER_FOR_EVIDENCE');
 assert.throws(()=>manifest.manifest(workbook.prepare(),[masterLocaleReport]),/Unsupported review decision/);
 assert.throws(()=>resolution.assess([masterLocaleReport]),/disposition/);
 console.log('V170_AI_MASTER_LOCALE_DEPENDENCY_REPORT='+JSON.stringify(masterLocaleReport));
+const absenceApi=require('../web/data/v170-ai-jiyuu-absence-context-assessment.js');
+const absenceReport=absenceApi.prepare(masterLocaleSource);
+assert.strictEqual(absenceApi.validate(absenceReport,masterLocaleSource).scopedAIRecommendations,1);
+assert.deepStrictEqual(absenceReport.sourceSnapshot,jiyuu.sourceSnapshot);
+assert.deepStrictEqual(absenceReport.currentDraft,jiyuu.original.draft);
+assert.deepStrictEqual(absenceReport.originalUnappliedProposal,jiyuu.proposed.changes);
+assert.deepStrictEqual(absenceReport.priorCurriculumEvidence,jiyuuCurriculum);
+assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId===jiyuu.selectionId).scopedJiyuuAbsenceContextAssessment,absenceReport);
+assert.strictEqual(ownerPacket.scopedJiyuuAbsenceContextAssessmentCount,1);
+assert.throws(()=>manifest.manifest(workbook.prepare(),[absenceReport]),/Unsupported review decision/);
+assert.throws(()=>resolution.assess([absenceReport]),/disposition/);
+console.log('V170_AI_JIYUU_ABSENCE_CONTEXT_REPORT='+JSON.stringify(absenceReport));
 assert.strictEqual(editorialPacket.validate(ownerPacket).entries,500);
 assert.strictEqual(ownerPacket.approvedMasterCount,1500);
 assert.strictEqual(ownerPacket.practiceBatchCount,20);
@@ -517,6 +529,7 @@ const ownerPacketSummary={schema:ownerPacket.schema,totalAllocated:ownerPacket.t
  scopedNumeralLearningBoundaryAssessmentCount:ownerPacket.scopedNumeralLearningBoundaryAssessmentCount,
  scopedNounVariantAssessmentCount:ownerPacket.scopedNounVariantAssessmentCount,
  scopedKoContextAssessmentCount:ownerPacket.scopedKoContextAssessmentCount,
+ scopedJiyuuAbsenceContextAssessmentCount:ownerPacket.scopedJiyuuAbsenceContextAssessmentCount,
  fullEntryAssessmentCount:ownerPacket.fullEntryAssessmentCount,distinctEntriesWithAnyAI:ownerPacket.distinctEntriesWithAnyAI,
  newFullEntryAssessments:ownerPacket.newFullEntryAssessments,newLinguisticAssessments:ownerPacket.newLinguisticAssessments,
  primaryAIRecommendationCounts:ownerPacket.primaryAIRecommendationCounts,
@@ -568,6 +581,8 @@ const priorityDocketModule=require('../web/data/v170-ai-priority-docket.js');
 const priorityDocket=priorityDocketModule.prepare();
 assert.strictEqual(priorityDocketModule.validate(priorityDocket).priorityEntries,5);
 assert.deepStrictEqual(priorityDocket.records.find(r=>r.selectionId==='V170S005D000396').scopedMasterLocaleDependencyProposal,masterLocaleReport);
+assert.deepStrictEqual(priorityDocket.records.find(r=>r.selectionId===jiyuu.selectionId).scopedJiyuuAbsenceContextAssessment,absenceReport);
+assert.deepStrictEqual(priorityDocket.jiyuuAbsenceContextAssessmentScope,{fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0});
 assert(priorityDocketModule.renderMarkdown(priorityDocket).includes('Related Master-only scoped GPT-6 AI gloss proposal'));
 assert.deepStrictEqual(priorityDocket.records,priorityDocket.selectionIds.map(id=>ownerPacket.records.find(r=>r.selectionId===id)));
 assert.strictEqual(priorityDocket.fullCorpus.pendingEditorialDecisions,500);
@@ -583,6 +598,7 @@ console.log('V170_AI_PRIORITY_DOCKET_SUMMARY='+JSON.stringify({schema:priorityDo
  candidateVersionReassessmentScope:priorityDocket.candidateVersionReassessmentScope,
  alternativeCandidateAssessmentScope:priorityDocket.alternativeCandidateAssessmentScope,
  koContextAssessmentScope:priorityDocket.koContextAssessmentScope,
+ jiyuuAbsenceContextAssessmentScope:priorityDocket.jiyuuAbsenceContextAssessmentScope,
  freshLookups:0,editorialDecisionsApplied:0,currentDraftChanges:0,sourceMutations:0,riskClosures:0,promotionPerformed:false}));
 console.log('PASS: read-only owner packet joins all 500 current/source assessments, 46 original proposals and one separate scoped example (47 unapplied entries) across 20 batches without fabricating editorial decisions');
 console.log('V170_AI_SOURCE_CAPABILITY_REPORT='+JSON.stringify(sourceCapabilityReport));
