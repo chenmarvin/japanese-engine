@@ -29,6 +29,10 @@ All six exported file hashes matched between those runs. This keyboard-test exte
 
 [The required keyboard gate](v170-native-keyboard-regression.md) passes **60 checked target selections** across every batch-picker option in three locales, with correct ranges/prompt/options, retained picker focus, score/feedback reset, answer/duplicate and Next focus-clear checks: **867 trusted keydowns**. Three separate complete batch-1 sessions verify wrong first answers, 24 correct remaining first-pass answers per locale, queued retries, completion and restart: **78 attempts / 630 trusted keydowns**. Every extra scope records zero untrusted keydowns/storage writes and unchanged draft data. Intermediate arrow changes are not extra counted targets. These overlap existing entries and remain separate from the unchanged 1,500-answer traversal. Both full native push/PR CI runs above passed every step and native summaries agree. All six export hashes match; five linguistic payloads are byte-identical to 9ae4d4c. Production UI/data and every AI/source/pending record remain unchanged. Locale setup is scripted; native retries cover batch 1 in three locales, not all 500 entries. Zero new linguistic assessments, content proposals or decisions. Subsequent commits require their own full CI.
 
+## Prepared Chrome cleanup hardening
+
+Final handoff b115ab0 passed push CI 40658543484 but PR CI 40658550584 failed with ENOTEMPTY while deleting the temporary Chrome profile, after printing a matching native behavior summary. That final commit is not fully verified. Fix the harness to observe process close from spawn time, distinguish signalled exit from a running process, await stdio close before profile deletion, escalate only if still running and use bounded filesystem removal retries. A deterministic cleanup regression passes for exit-before-close/final writes, signalled and already-closed processes, timeout escalation and persistent-close failure. Do not hide cleanup failures or call the failed run successful. Own full final-commit push/PR CI remains required; UI, linguistic data and decisions remain unchanged.
+
 ## Scope ledger
 
 | Measure | Verified scope and status |

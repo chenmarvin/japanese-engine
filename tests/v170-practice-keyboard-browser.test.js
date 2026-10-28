@@ -7,7 +7,7 @@ const os=require('node:os');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {spawn,spawnSync,execFileSync}=require('node:child_process');
-const {once}=require('node:events');
+const observeBrowserShutdown=require('./helpers/v170-browser-process-cleanup.js');
 const root=path.resolve(__dirname,'..');
 const baselineCommit='54c10927f9311e32e56fbb0e643cae6133b44518';
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -108,10 +108,11 @@ async function verifyIncorrectRetry(cdp,url,locale,report){
  await recordProof(cdp,0,report);report.completedLocales++;
 }
 
-(async()=>{const directory=fs.mkdtempSync(path.join(os.tmpdir(),'v170-native-keyboard-'));let process,cdp;
+(async()=>{const directory=fs.mkdtempSync(path.join(os.tmpdir(),'v170-native-keyboard-'));let process,cdp,shutdown;
  try{
   const profile=path.join(directory,'chrome-profile');let stderr='';
   process=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});
+  shutdown=observeBrowserShutdown(process);
   process.stderr.on('data',chunk=>{stderr=(stderr+chunk.toString()).slice(-8000);});let launchError;process.on('error',error=>{launchError=error;});
   const portFile=path.join(profile,'DevToolsActivePort');for(let i=0;!fs.existsSync(portFile);i++){assert(!launchError,launchError?.message);assert(process.exitCode===null,'Chrome exited before startup: '+stderr);assert(i<150,'Chrome DevTools startup timed out: '+stderr);await delay(100);}
   const port=Number(fs.readFileSync(portFile,'utf8').split('\n')[0]);assert(Number.isInteger(port)&&port>0,'Invalid Chrome DevTools port');
@@ -139,5 +140,5 @@ async function verifyIncorrectRetry(cdp,url,locale,report){
   assert.equal(report.batchPicker.completedLocales,3);assert.equal(report.batchPicker.batchChoices,60);assert.equal(report.batchPicker.correctAnswers,60);assert.equal(report.batchPicker.scoreResets,60);assert.equal(report.batchPicker.duplicateActivationsIgnored,60);assert.equal(report.batchPicker.nextPromptFocusChecks,60);
   assert.equal(report.incorrectRetry.completedLocales,3);assert.equal(report.incorrectRetry.initialWrongAnswers,3);assert.equal(report.incorrectRetry.correctFirstPassAnswers,72);assert.equal(report.incorrectRetry.correctRetries,3);assert.equal(report.incorrectRetry.attempts,78);assert.equal(report.incorrectRetry.completedBatches,3);assert.equal(report.incorrectRetry.restartActivations,3);assert.equal(report.incorrectRetry.duplicateActivationsIgnored,78);assert.equal(report.incorrectRetry.nextPromptFocusChecks,78);
   console.log('V170_PRACTICE_KEYBOARD_BROWSER_SUMMARY '+JSON.stringify(report));
- }finally{cdp?.close();if(process&&process.exitCode===null){process.kill('SIGTERM');await Promise.race([once(process,'exit'),delay(3000)]);if(process.exitCode===null)process.kill('SIGKILL');}fs.rmSync(directory,{recursive:true,force:true});}
+ }finally{cdp?.close();if(shutdown)await shutdown();fs.rmSync(directory,{recursive:true,force:true,maxRetries:5,retryDelay:100});}
 })().catch(error=>{console.error(error);process.exitCode=1;});
