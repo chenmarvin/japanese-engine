@@ -14,6 +14,7 @@ const kotobaExample=require('./v170-ai-kotoba-example-proposal.js');
 const itsuExample=require('./v170-ai-itsu-example-proposal.js');
 const candidateLineage=require('./v170-ai-candidate-version-lineage.js');
 const candidateReassessment=require('./v170-ai-candidate-full-entry-reassessment.js');
+const bilingualReassessment=require('./v170-ai-bilingual-candidate-reassessment.js');
 const masterLocaleDependency=require('./v170-ai-master-locale-dependency-proposal.js');
 const kasaAlternative=require('./v170-ai-kasa-alternative-assessment.js');
 const schema='V170-AI-EDITORIAL-PACKET-1';
@@ -89,10 +90,12 @@ function prepare(){
   };
  });
  for(const row of records){const reassessment=candidateReassessment.forRecord(row);if(reassessment)row.candidateFullEntryReassessment=reassessment;
+  const bilingual=bilingualReassessment.forRecord(row);if(bilingual)row.bilingualCandidateFullEntryReassessment=bilingual;
   if(row.selectionId==='V170S005D000173')row.alternativeCandidateFullEntryAssessment=kasaAlternative.prepare(row);
   row.candidateVersionLineage=candidateLineage.classify(row);}
  const candidateVersionLineageSummary=candidateLineage.summarize(records);
  const candidateFullEntryReassessmentSummary=candidateReassessment.summarize(records);
+ const bilingualCandidateFullEntryReassessmentSummary=bilingualReassessment.summarize(records);
  const flagged=records.filter(r=>r.linguisticRisks.length),proposed=records.filter(r=>r.scopedProposalRecheck);
  const separateExamples=records.filter(r=>r.scopedExampleProposal),allProposals=records.filter(r=>r.scopedProposalRecheck||r.scopedExampleProposal);
  const augmented=separateExamples.filter(r=>r.scopedProposalRecheck),newEntryExamples=separateExamples.filter(r=>!r.scopedProposalRecheck);
@@ -104,6 +107,7 @@ function prepare(){
   primaryAIRecommendationCounts:clone(coverage.recommendationCounts),
   candidateVersionLineageSummary,
   candidateFullEntryReassessmentSummary,
+  bilingualCandidateFullEntryReassessmentSummary,
   alternativeCandidateFullEntryAssessmentCount:records.filter(r=>r.alternativeCandidateFullEntryAssessment).length,
   unselectedAlternativeContentProposalCount:records.filter(r=>r.alternativeCandidateFullEntryAssessment).length,
   approvedMasterCount:master.entries.length,
@@ -162,6 +166,7 @@ function renderMarkdown(packet){
   'A retained/revised proposal is not editorial ACCEPT. Source flags, dictionary limitations and variant/curriculum decisions remain pending.','',
   'Current-example scope audit: '+packet.currentExampleScopeSummary.scopeCounts.FORM_MENTION_ONLY+' form mentions, '+packet.currentExampleScopeSummary.scopeCounts.COMPOUND_ONLY+' compound-only cases, '+packet.currentExampleScopeSummary.scopeCounts.NUMERAL_LEXEME_ONLY+' numeral lexeme; '+packet.currentExampleScopeSummary.entriesWithoutControlledUsageClassification+' entries remain unclassified for usage. This mechanical audit verifies zero ordinary lexical usages.',''];
  out.push('Candidate version lineage: '+packet.candidateVersionLineageSummary.candidateSnapshotsUnchangedFromOriginalAIProposal+' snapshots unchanged from the original full-entry AI proposal; '+packet.candidateVersionLineageSummary.candidateSnapshotsChangedAfterFullEntryProposal+' changed later. '+packet.candidateFullEntryReassessmentSummary.candidateVersionFullEntryAssessments+' separate full-entry GPT-6 AI candidate-version reassessments now consider all eleven dimensions; all remain DEFER. These do not add distinct vocabulary entries or approvals.','');
+ out.push('Separate original bilingual-correction candidate cohort: '+packet.bilingualCandidateFullEntryReassessmentSummary.fullEntryCandidateVersionReassessments+' full-entry GPT-6 AI reassessments / '+packet.bilingualCandidateFullEntryReassessmentSummary.dimensionJudgments+' dimension judgments, all MEDIUM/DEFER. These exact original proposal versions remain unchanged and unapplied; original corpus coverage stays 500. They are separate from the six updated candidates and the unselected alternative.','');
  for(const batch of packet.batchSummaries){out.push('## Practice batch '+batch.practiceBatchNumber+' — entries '+batch.firstOrdinal+'–'+batch.lastOrdinal,'');
   for(const row of packet.records.slice(batch.firstOrdinal-1,batch.lastOrdinal)){
    out.push('### '+row.ordinal+'. '+cell(row.identity.sourceHeadword)+' / '+cell(row.identity.sourceKana)+' — '+row.selectionId,'',
@@ -175,6 +180,9 @@ function renderMarkdown(packet){
    if(row.candidateFullEntryReassessment)out.push('**Updated candidate: full-entry GPT-6 AI reassessment recorded; DEFER; editorial PENDING.** Original full-entry and earlier scoped evidence remain preserved. No candidate applied.','',
     ...Object.entries(row.candidateFullEntryReassessment.dimensions).map(([key,d])=>'- '+cell(key)+': '+cell(d.finding)+' — '+cell(d.rationale)),
     'All eleven dimensions were reconsidered using retained evidence; zero fresh lookups. Full-sentence/kana/translations are not independently certified.','');
+   if(row.bilingualCandidateFullEntryReassessment)out.push('**Original bilingual-correction candidate: full-entry GPT-6 AI reassessment; MEDIUM/DEFER; editorial PENDING.** The original six AI correction recommendations remain unchanged. No proposal applied.','',
+    ...Object.entries(row.bilingualCandidateFullEntryReassessment.dimensions).map(([key,d])=>'- '+cell(key)+': '+cell(d.finding)+' — '+cell(d.rationale)),
+    'All eleven dimensions were reconsidered for this exact original proposal version; zero fresh lookups or independent sentence/kana/translation certification.','');
    if(row.alternativeCandidateFullEntryAssessment){const alternative=row.alternativeCandidateFullEntryAssessment;
     out.push('**Unselected alternative: separate full-entry GPT-6 AI assessment; DEFER; editorial PENDING.** This does not replace the combined candidate above.','',
      '| Field | Combined candidate retained | Unselected AI alternative |','| --- | --- | --- |',

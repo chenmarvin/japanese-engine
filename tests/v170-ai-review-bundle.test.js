@@ -82,6 +82,18 @@ const orthography={schema:'V170-AI-EDITORIAL-ASSESSMENT-1',scope:'FIVE_PRIORITY_
  fullEntryAssessmentIncrement:0,editorialDecisionsApplied:0,currentDraftChanges:0,sourceMutations:0,promotionPerformed:false,
  records:records.slice(0,5).map(r=>({selectionId:r.selectionId,reviewerType:'AI',reviewerId:'GPT-6',recommendation:'DEFER_FOR_EVIDENCE',
   editorialDecision:'PENDING',reviewerApproved:false,eligibleForPromotion:false,sourceSnapshot:clone(r.fullEntryAssessment.sourceSnapshot),original:clone(r.fullEntryAssessment.original)}))};
+// Canonical new reports retain genuine verified native-CI version snapshots;
+// their placement in this synthetic layout tests offline consistency, not source certification.
+const bilingualApi=require('../web/data/v170-ai-bilingual-candidate-reassessment.js');
+const bilingualPlans=require('../web/data/v170-ai-bilingual-candidate-reassessment-data.js');
+const lineageApi=require('../web/data/v170-ai-candidate-version-lineage.js');
+for(let i=43;i<49;i++)delete records[i].scopedProposalRecheck;
+for(const [i,plan]of bilingualPlans.entries()){
+ const row=clone(plan.expectedPacketRecord),index=301+i;row.ordinal=index+1;row.practiceBatchNumber=Math.floor(index/25)+1;
+ row.bilingualCandidateFullEntryReassessment=bilingualApi.forRecord(row);row.candidateVersionLineage=lineageApi.classify(row);records[index]=row;
+}
+packet.bilingualCandidateFullEntryReassessmentSummary=bilingualApi.summarize(records);
+docket.bilingualCandidateReassessmentScope={fullCorpus:6,prioritySubset:0,dimensionJudgments:66,newDistinctVocabularyEntries:0};
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'v170-bundle-'));
 function write(name,value){fs.writeFileSync(path.join(dir,name),typeof value==='string'?value:JSON.stringify(value,null,2)+'\n');}
 function restore(){write('editorial-packet.json',packet);write('priority-docket.json',docket);write('priority-orthography.json',orthography);
@@ -92,6 +104,7 @@ try{
  const checked=bundle.verify(dir,commit);assert.strictEqual(checked.filesVerified,5);assert.strictEqual(checked.priorityReferences,5);
  assert.strictEqual(checked.fullEntryAIRecommendations,500);assert.strictEqual(checked.approvedMaster,1500);
  assert.strictEqual(checked.candidateVersionFullEntryAIReassessments,6);
+ assert.strictEqual(checked.bilingualCandidateVersionFullEntryAIReassessments,6);assert.strictEqual(checked.bilingualCandidateDimensionJudgments,66);
  assert.strictEqual(checked.scopedRelatedMasterLocaleAIRecommendations,1);
  assert.strictEqual(checked.scopedHistoricalKoContextAIRecommendations,1);
  assert.strictEqual(checked.scopedJiyuuAbsenceContextAIRecommendations,1);
@@ -108,6 +121,14 @@ try{
  const changedManifest=clone(manifest);changedManifest.scope.approvedMaster=2000;write('review-bundle-manifest.json',changedManifest);
  assert.throws(()=>bundle.verify(dir,commit),/manifest\/hash/);write('review-bundle-manifest.json',saved);
  for(const [name,base,change] of [
+  ['editorial-packet.json',packet,r=>r.records[301].bilingualCandidateFullEntryReassessment.dimensions.english.rationale='Forged'],
+  ['editorial-packet.json',packet,r=>r.records[301].bilingualCandidateFullEntryReassessment.retainedCitations[0].verifiedOn='2026-10-28'],
+  ['editorial-packet.json',packet,r=>r.records[301].bilingualCandidateFullEntryReassessment.newFullEntryAssessments=0],
+  ['editorial-packet.json',packet,r=>r.records[301].bilingualCandidateFullEntryReassessment.translationsIndependentlyVerified=true],
+  ['editorial-packet.json',packet,r=>r.records[301].bilingualCandidateFullEntryReassessment.originalCorpusAssessmentIncrement=1],
+  ['editorial-packet.json',packet,r=>r.records[301].candidateVersionLineage.bilingualCandidateFullEntryReassessmentRecorded=false],
+  ['editorial-packet.json',packet,r=>r.bilingualCandidateFullEntryReassessmentSummary.dimensionJudgments=65],
+  ['priority-docket.json',docket,r=>r.bilingualCandidateReassessmentScope.prioritySubset=6],
   ['editorial-packet.json',packet,r=>r.primaryAIRecommendationCounts.AI_RECOMMEND_ACCEPT++],
   ['editorial-packet.json',packet,r=>r.records[0].editorialDecision='ACCEPT'],
   ['editorial-packet.json',packet,r=>r.records[25].practiceBatchNumber=1],

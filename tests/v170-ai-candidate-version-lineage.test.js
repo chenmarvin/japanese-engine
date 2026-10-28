@@ -39,4 +39,19 @@ const fakeReassessment=clone(example);fakeReassessment.candidateFullEntryReasses
 assert.throws(()=>lineage.classify(fakeReassessment),/reassessment changed or stale/);
 const falseCount=clone(records);falseCount[0].candidateVersionLineage.newFullEntryAssessments=1;
 assert.throws(()=>lineage.summarize(falseCount),/annotation changed or stale/);
+const bilingualApi=require('../web/data/v170-ai-bilingual-candidate-reassessment.js');
+const bilingualPlans=require('../web/data/v170-ai-bilingual-candidate-reassessment-data.js');
+const originalProposalRows=bilingualPlans.map(plan=>{const row=clone(plan.expectedPacketRecord);row.bilingualCandidateFullEntryReassessment=bilingualApi.forRecord(row);row.candidateVersionLineage=lineage.classify(row);return row;});
+for(const row of originalProposalRows){assert.strictEqual(row.candidateVersionLineage.candidateMatchesOriginalAIProposedDraft,true);
+ assert.strictEqual(row.candidateVersionLineage.bilingualCandidateFullEntryReassessmentRecorded,true);
+ assert.strictEqual(row.candidateVersionLineage.candidateFullEntryReassessmentRecorded,false);
+ assert.strictEqual(row.candidateVersionLineage.updatedCandidateAssessmentStatus,'ORIGINAL_PROPOSAL_FULL_ENTRY_AI_REASSESSMENT_RECORDED');}
+const originalProposalSummary=lineage.summarize(originalProposalRows);
+assert.strictEqual(originalProposalSummary.unchangedProposalFullEntryReassessmentsRecorded,6);
+assert.strictEqual(originalProposalSummary.updatedCandidateFullEntryReassessmentsRecorded,0);
+assert.strictEqual(originalProposalSummary.newFullEntryAssessments,0,'The lineage compiler authors no assessment');
+const forgedOriginal=clone(originalProposalRows);forgedOriginal[0].candidateVersionLineage.bilingualCandidateFullEntryReassessmentRecorded=false;
+assert.throws(()=>lineage.summarize(forgedOriginal),/annotation changed or stale/);
+const unplannedOriginal=clone(same);unplannedOriginal.bilingualCandidateFullEntryReassessment=clone(originalProposalRows[0].bilingualCandidateFullEntryReassessment);
+assert.throws(()=>lineage.classify(unplannedOriginal),/changed or stale/);
 console.log('PASS: candidate snapshot lineage separates original full-entry references from later scoped versions and rejects unrecorded changes or false full-entry coverage');

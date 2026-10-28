@@ -57,6 +57,18 @@ assert.deepStrictEqual(Object.keys(masterDependencyRow.originalAIProposal),[]);
 assert.strictEqual(masterDependencyRow.scopedMasterLocaleDependencyProposal.priorCurriculumEvidence.masterBilingualValidationPerformed,false);
 const forgedMasterProposal=clone(review);forgedMasterProposal.records.find(r=>r.selectionId==='V170S005D000396').scopedMasterLocaleDependencyProposal.masterCorrectionApplied=true;
 assert.throws(()=>owner.validate(forgedMasterProposal),/changed or stale/);
+const bilingualRows=review.records.filter(r=>r.bilingualCandidateFullEntryReassessment);
+assert.strictEqual(bilingualRows.length,6);
+assert.strictEqual(review.bilingualCandidateFullEntryReassessmentSummary.dimensionJudgments,66);
+assert.strictEqual(review.bilingualCandidateFullEntryReassessmentSummary.originalCorpusAssessmentIncrement,0);
+assert.strictEqual(review.candidateVersionLineageSummary.unchangedProposalFullEntryReassessmentsRecorded,6);
+for(const row of bilingualRows){assert.strictEqual(row.primaryAIRecommendation,'AI_RECOMMEND_CORRECT');
+ assert.strictEqual(row.bilingualCandidateFullEntryReassessment.recommendation,'DEFER_FOR_EVIDENCE');
+ assert.strictEqual(row.candidateVersionLineage.candidateMatchesOriginalAIProposedDraft,true);
+ assert.strictEqual(row.candidateVersionLineage.bilingualCandidateFullEntryReassessmentRecorded,true);
+ assert.strictEqual(row.candidateFullEntryReassessment,undefined);}
+const forgedBilingual=clone(review);delete forgedBilingual.records.find(r=>r.bilingualCandidateFullEntryReassessment).bilingualCandidateFullEntryReassessment;
+assert.throws(()=>owner.validate(forgedBilingual),/changed or stale/);
 const versionSummary=review.candidateVersionLineageSummary;
 assert.strictEqual(review.candidateFullEntryReassessmentSummary.candidateVersionFullEntryAssessments,6);
 assert.strictEqual(review.candidateFullEntryReassessmentSummary.dimensionJudgments,66);
@@ -160,6 +172,7 @@ for(const change of [r=>r.pendingEditorialDecisions=499,r=>r.unappliedProposalBe
 }
 assert.strictEqual(JSON.stringify(focus.koContextAssessmentScope),JSON.stringify({fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0}));
 assert.strictEqual(JSON.stringify(focus.jiyuuAbsenceContextAssessmentScope),JSON.stringify({fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0}));
+assert.strictEqual(JSON.stringify(focus.bilingualCandidateReassessmentScope),JSON.stringify({fullCorpus:6,prioritySubset:0,dimensionJudgments:66,newDistinctVocabularyEntries:0}));
 const focusMarkdown=docket.renderMarkdown(focus);
 assert(focusMarkdown.includes('Reason for Absence'));assert(focusMarkdown.includes('Exact project sentence'));
 assert.strictEqual((focusMarkdown.match(/\*\*Updated candidate: full-entry GPT-6 AI reassessment recorded/g)||[]).length,2);

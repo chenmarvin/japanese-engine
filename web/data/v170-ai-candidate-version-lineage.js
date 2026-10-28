@@ -2,6 +2,7 @@
 // Mechanical version comparison only; never a new full-entry assessment or approval.
 const fields=Object.freeze(['meanings.en','meanings.zh-TW','coreExampleJapanese','coreExampleKana','coreExampleTranslations.en','coreExampleTranslations.zh-TW']);
 const candidateReassessment=require('./v170-ai-candidate-full-entry-reassessment.js');
+const bilingualReassessment=require('./v170-ai-bilingual-candidate-reassessment.js');
 function stable(x){return Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;}
 const same=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -32,12 +33,15 @@ function classify(row){
  }
  const reassessed=!!row.candidateFullEntryReassessment;
  if(reassessed){if(!changed)throw new Error('Candidate full-entry reassessment on an unchanged version');candidateReassessment.validate(row.candidateFullEntryReassessment,row);}
+ const bilingualReassessed=!!row.bilingualCandidateFullEntryReassessment;
+ if(bilingualReassessed){if(changed||reassessed)throw new Error('Original bilingual candidate reassessment must retain its unchanged original proposal version');bilingualReassessment.validate(row.bilingualCandidateFullEntryReassessment,row);}
  return freeze({selectionId:row.selectionId,sourceRef:row.sourceRef,
   fullEntryReferenceScope:'ORIGINAL_FULL_ENTRY_RECORD_AND_ITS_RECORDED_PROPOSAL',
   originalAssessmentDate:full.assessmentDate,originalAssessmentCommit:full.assessedAgainstCommit??null,
   candidateMatchesOriginalAIProposedDraft:!changed,changedFieldsSinceFullEntryProposal:changedFields,laterVersionEvidenceScope:scope,
   updatedCandidateFullEntryReassessmentNotRecorded:changed&&!reassessed,candidateFullEntryReassessmentRecorded:reassessed,
-  updatedCandidateAssessmentStatus:changed?(reassessed?'FULL_ENTRY_AI_REASSESSMENT_RECORDED':'SCOPED_EVIDENCE_ONLY'):'UNCHANGED_ORIGINAL_PROPOSAL',mechanicalComparisonOnly:true,
+  bilingualCandidateFullEntryReassessmentRecorded:bilingualReassessed,
+  updatedCandidateAssessmentStatus:changed?(reassessed?'FULL_ENTRY_AI_REASSESSMENT_RECORDED':'SCOPED_EVIDENCE_ONLY'):bilingualReassessed?'ORIGINAL_PROPOSAL_FULL_ENTRY_AI_REASSESSMENT_RECORDED':'UNCHANGED_ORIGINAL_PROPOSAL',mechanicalComparisonOnly:true,
   newFullEntryAssessments:0,newLinguisticAssessments:0,candidateApprovalImplied:false,editorialDecision:'PENDING',promotionPerformed:false});
 }
 function summarize(records){
@@ -50,6 +54,8 @@ function summarize(records){
   laterScopedExampleProposals:changed.filter(r=>r.laterVersionEvidenceScope==='SCOPED_EXAMPLE_PROPOSAL').length,
   updatedCandidateFullEntryReassessmentsRecorded:changed.filter(r=>r.candidateFullEntryReassessmentRecorded).length,
   updatedCandidatesWithoutFullEntryReassessment:changed.filter(r=>r.updatedCandidateFullEntryReassessmentNotRecorded).length,
+  unchangedProposalFullEntryReassessmentsRecorded:annotations.filter(r=>r.bilingualCandidateFullEntryReassessmentRecorded).length,
+  unchangedProposalReassessmentSelectionIds:annotations.filter(r=>r.bilingualCandidateFullEntryReassessmentRecorded).map(r=>r.selectionId),
   newFullEntryAssessments:0,newLinguisticAssessments:0,
   mechanicalComparisonOnly:true,unchangedSnapshotImpliesApproval:false,promotionPerformed:false});
 }

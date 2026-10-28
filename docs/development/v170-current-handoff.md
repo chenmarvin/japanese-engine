@@ -4,12 +4,12 @@ Reconciled **2026-10-28**. This is a verified implementation snapshot and pendin
 
 ## Verified implementation baseline
 
-Repository `chenmarvin/japanese-engine`, branch `feature/v1.70-integrated-learning`, open draft [PR #79](https://github.com/chenmarvin/japanese-engine/pull/79). Verified implementation commit: [`487a24213af2f2e69cd2ae4d9a55607e8dad207a`](https://github.com/chenmarvin/japanese-engine/commit/487a24213af2f2e69cd2ae4d9a55607e8dad207a).
+Repository `chenmarvin/japanese-engine`, branch `feature/v1.70-integrated-learning`, open draft [PR #79](https://github.com/chenmarvin/japanese-engine/pull/79). Verified implementation commit: [`21961b41cbf8ab9910a6e65554b1c6c865d10928`](https://github.com/chenmarvin/japanese-engine/commit/21961b41cbf8ab9910a6e65554b1c6c865d10928).
 
 Both complete Node 22 CI runs passed, including source-bound integration, browser generation, real-Chrome parsing, editorial/remediation gates, exports, bundle verification and artifact upload:
 
-- [Push run 40633737032](https://github.com/chenmarvin/japanese-engine/actions/runs/40633737032), [review artifact 12792828409](https://github.com/chenmarvin/japanese-engine/actions/runs/40633737032/artifacts/12792828409).
-- [PR run 40633742049](https://github.com/chenmarvin/japanese-engine/actions/runs/40633742049), [review artifact 12792547925](https://github.com/chenmarvin/japanese-engine/actions/runs/40633742049/artifacts/12792547925).
+- [Push run 40634580628](https://github.com/chenmarvin/japanese-engine/actions/runs/40634580628), [review artifact 12792943727](https://github.com/chenmarvin/japanese-engine/actions/runs/40634580628/artifacts/12792943727).
+- [PR run 40634585106](https://github.com/chenmarvin/japanese-engine/actions/runs/40634585106), [review artifact 12792953182](https://github.com/chenmarvin/japanese-engine/actions/runs/40634585106/artifacts/12792953182).
 
 All six exported file hashes matched between those runs. Artifacts have limited retention; matching-commit exporters can regenerate review material. The manifest binds the expected commit and bytes, not independent Git authentication or linguistic truth. Subsequent commits require their own full CI; these links do not verify a later implementation.
 
@@ -23,7 +23,8 @@ All six exported file hashes matched between those runs. Artifacts have limited 
 | Published package version | **1.60.0**, unchanged |
 | Original full-entry GPT-6 AI reports | **500/500**, all eleven dimensions considered; **0** original entries without a full-entry AI report |
 | Original primary AI recommendations | **80 AI_RECOMMEND_ACCEPT / 6 AI_RECOMMEND_CORRECT / 221 DEFER_FOR_EVIDENCE / 193 REJECT_CANDIDATE**; none is editorial ACCEPT |
-| Combined-candidate version reassessments | **6 reports / 66 judgments**, all MEDIUM/DEFER; overlap the original 500 |
+| Updated combined-candidate version reassessments | **6 reports / 66 judgments**, all MEDIUM/DEFER; overlap the original 500 |
+| Original bilingual-correction candidate versions | **6 newly authored full-entry AI reports / 66 judgments**, all MEDIUM/DEFER; exact original proposals unchanged, final native CI pending |
 | Unselected 笠 alternative | **1 full-entry assessment / 11 judgments**, MEDIUM/DEFER; unselected, unapplied and separate from the six combined candidates |
 | Original proposal rechecks | **46 scoped rechecks**, with four older revised proposals retained |
 | Separate scoped example proposals | **2**, 詞 and 五; 五 already belongs to the original 46 proposal entries |
@@ -97,3 +98,10 @@ The separate module preserves the original batch-20 plan, citations/dates, sourc
 The [required native keyboard regression](v170-native-keyboard-regression.md) complements click-based parser/Help checks with native Tab/Enter/Space across all 20 batches and three locales. Required scope is 1,500 first-pass correct answers, 1,500 ignored duplicate activations, 1,500 Next focus/clear checks, 60 completions, 57 Next batch activations and three restarts. It checks trusted keydowns, zero storage writes, unchanged draft data and reproduction of the pre-focus baseline. Implementation 487a24213af2f2e69cd2ae4d9a55607e8dad207a passed every step of both full push/PR runs linked above. Their native keyboard summaries match: 1,500 answers/duplicate checks/Next focus checks, 60 completions, 57 batch advances, three restarts, 12,228 trusted keydowns, zero untrusted keydowns and zero storage writes. The old-source focus failure was reproduced. All six bundle files match across runs; the five review payload files remain byte-identical to the prior verified baseline. This closes the separate remote keyboard-verification gap, with no new linguistic coverage. Subsequent documentation commits require their own complete CI. The separate local Python runner remains unverified. No new linguistic assessment or editorial decision.
 
 If execution stops, explicitly report that it stopped, the reason, saved verified work and the exact resume action. A completed work slice and a credential/permission/source-access blocker need different resume instructions. Standing development authorization remains valid; do not imply work continues between sessions or that scheduled execution/notification succeeded without evidence.
+
+
+## Current linguistic work: six original correction-candidate versions
+
+The [six original bilingual-correction candidates](../reviews/v170-bilingual-candidate-reassessments-2026-10-28.md) now have six authored full-entry GPT-6 AI reports / 66 judgments, all MEDIUM/DEFER. They are disjoint from the six previously assessed updated versions: 12 combined-candidate reports / 132 judgments, all overlapping the original 500 entries. The unselected alternative remains one separate report / 11 judgments. Original six primary AI correction recommendations and all current/proposed wording remain unchanged. There are zero new original-corpus entries, scoped-only recommendations, content proposals or editorial decisions, and no fresh source lookups. All old citations/dates and pending flags remain intact.
+
+Packet, version lineage and canonical offline guards distinguish these unchanged original proposal versions from later revisions and reject stale/forged content, dates, approval or certification. Full-corpus new-cohort scope is six/66; the five-priority subset has zero of these reports, so every priority deferral remains. Seven relevant local regressions and hash-verified native-artifact recompilation pass; own final-commit full native Source005/Chrome/keyboard/editorial/remediation/export CI remains required before a repository milestone is claimed.

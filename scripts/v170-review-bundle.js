@@ -12,6 +12,8 @@ const masterLocaleReportDigest='6f3a41a0e036cc30f288d263e10874bd37187306557867f1
 const koContextReportDigest='9770546fe14f9ad5f7d0bf163f1204f1d3f64cefe4aa6aa8def128f7a405628a';
 // Authored scoped absence report; source-bound equality is separately checked in native integration.
 const jiyuuAbsenceReportDigest='2fc7e7e718cd07da0c75a9e35d544c1efa041aec471396f3c61cd1d16e680f6a';
+// Canonical authored bilingual-candidate reports; native integration binds their live source/current/proposal versions.
+const bilingualCandidateReportDigests={"N4S005B003-212":"e536178c17f24c0030c9f1b90a9667264470932b7d62f3b6f2fdc042bba95ac1","N4S005B003-225":"1910dd7322a025abb6c1ebc88da31764277b689e3926b9f908399cbe4f1aefca","N4S005B004R054":"446fe48589730b89d3a7488e6dc37299d8ad90bd8b9d2266afb03d6a5e50ede1","N4S005B004R109":"ebb2633fa8d1a538977227910eb858009f6dc7a564c7ebb624bb02949328042d","N4S005B004R126":"8bba2c09dfb6e4233dab672786f5cad5f8e31f0840e790b34d0dd9c8d186db75","N4S005B004R150":"5d71a3810578e2fb959c62d431e0bd39393ab118622a285013c6fc871fec61cf"};
 function stable(x){return Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;}
 const same=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
 const digest=value=>crypto.createHash('sha256').update(JSON.stringify(stable(value))).digest('hex');
@@ -84,6 +86,26 @@ function inspect(directory,sourceCommit){
     !same(r.candidateDraft,row.candidateDraft)||!same(r.originalFullEntryAssessment,row.fullEntryAssessment)||
     !same(Object.keys(r.dimensions||{}).sort(),requiredDimensions.sort());
   }))reject();
+ const bilingualRows=packet.records.filter(r=>r.bilingualCandidateFullEntryReassessment),bilingualScope=packet.bilingualCandidateFullEntryReassessmentSummary;
+ const bilingualIds=Object.keys(bilingualCandidateReportDigests);
+ if(bilingualRows.length!==6||!same(bilingualRows.map(r=>r.selectionId),bilingualIds)||
+  bilingualScope?.fullEntryCandidateVersionReassessments!==6||bilingualScope.dimensionsPerAssessment!==11||bilingualScope.dimensionJudgments!==66||
+  !same(bilingualScope.selectionIds,bilingualIds)||!same(bilingualScope.recommendationCounts,{DEFER_FOR_EVIDENCE:6})||
+  bilingualScope.unchangedOriginalProposalVersions!==6||bilingualScope.overlapWithUpdatedCandidateReassessments!==0||
+  bilingualScope.newFullEntryCandidateVersionAssessmentsAuthored!==6||bilingualScope.newLinguisticAssessmentsAuthored!==6||
+  bilingualScope.originalCorpusAssessmentIncrement!==0||bilingualScope.distinctEntryCoverageIncrement!==0||
+  bilingualScope.freshLookups!==0||bilingualScope.newContentProposals!==0||bilingualScope.editorialDecisionsApplied!==0||
+  bilingualScope.currentDraftChanges!==0||bilingualScope.sourceMutations!==0||bilingualScope.riskClosures!==0||bilingualScope.promotionPerformed!==false)reject();
+ for(const row of bilingualRows){const report=row.bilingualCandidateFullEntryReassessment;
+  if(row.primaryAIRecommendation!=='AI_RECOMMEND_CORRECT'||row.candidateFullEntryReassessment||
+   digest(report)!==bilingualCandidateReportDigests[row.selectionId]||report.selectionId!==row.selectionId||report.sourceRef!==row.sourceRef||
+   !same(report.sourceSnapshot,row.fullEntryAssessment.sourceSnapshot)||!same(report.originalFullEntryAssessment,row.fullEntryAssessment)||
+   !same(report.currentDraft,row.currentDraft)||!same(report.candidateDraft,row.candidateDraft)||!same(report.candidateDraft,row.fullEntryAssessment.proposed.draft)||
+   !same(report.originalAIProposal,row.originalAIProposal)||!same(report.retainedProposalRecheck,row.scopedProposalRecheck)||
+   row.candidateVersionLineage?.bilingualCandidateFullEntryReassessmentRecorded!==true||
+   row.candidateVersionLineage.candidateMatchesOriginalAIProposedDraft!==true||
+   row.candidateVersionLineage.updatedCandidateAssessmentStatus!=='ORIGINAL_PROPOSAL_FULL_ENTRY_AI_REASSESSMENT_RECORDED')reject();
+ }
  const selected=ids.map(id=>packet.records.find(r=>r.selectionId===id));
  const alternatives=packet.records.filter(r=>r.alternativeCandidateFullEntryAssessment);
  if(packet.alternativeCandidateFullEntryAssessmentCount!==1||packet.unselectedAlternativeContentProposalCount!==1||alternatives.length!==1)reject();
@@ -115,6 +137,7 @@ function inspect(directory,sourceCommit){
   docket.schema!=='V170-AI-PRIORITY-DOCKET-1'||!same(docket.selectionIds,ids)||docket.priorityEntries!==5||
   docket.fullEntryAssessmentReferences!==5||!same(docket.records,selected)||
   !same(docket.candidateVersionReassessmentScope,{fullCorpus:6,prioritySubset:2,newDistinctVocabularyEntries:0})||
+  !same(docket.bilingualCandidateReassessmentScope,{fullCorpus:6,prioritySubset:0,dimensionJudgments:66,newDistinctVocabularyEntries:0})||
   !same(docket.alternativeCandidateAssessmentScope,{fullCorpus:1,prioritySubset:0,newDistinctVocabularyEntries:0})||
   !same(docket.jiyuuAbsenceContextAssessmentScope,{fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0})||
   !same(docket.koContextAssessmentScope,{fullCorpus:1,prioritySubset:1,newFullEntryAssessments:0})||
@@ -137,7 +160,7 @@ function inspect(directory,sourceCommit){
    !same(r.original,selected[i].fullEntryAssessment.original)))reject();
  return {schema:'V170-AI-REVIEW-BUNDLE-1',sourceCommit,sourceCommitAuthority:'CALLER_SUPPLIED_EXPECTED_BRANCH_HEAD_NOT_INDEPENDENT_GIT_AUTHENTICATION',
   files:names.map(name=>({name,bytes:bytes.get(name).length,sha256:crypto.createHash('sha256').update(bytes.get(name)).digest('hex')})),
-  scope:{approvedMaster:1500,provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,candidateVersionFullEntryAIReassessments:6,priorityReferences:5,
+  scope:{approvedMaster:1500,provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,candidateVersionFullEntryAIReassessments:6,bilingualCandidateVersionFullEntryAIReassessments:6,bilingualCandidateDimensionJudgments:66,priorityReferences:5,
    scopedJiyuuAbsenceContextAIRecommendations:absenceContexts.length,
    scopedHistoricalKoContextAIRecommendations:koContexts.length,
    scopedRelatedMasterLocaleAIRecommendations:masterDependencies.length,unappliedRelatedMasterGlossProposals:masterDependencies.length,

@@ -601,6 +601,38 @@ console.log('V170_AI_PRIORITY_DOCKET_SUMMARY='+JSON.stringify({schema:priorityDo
  jiyuuAbsenceContextAssessmentScope:priorityDocket.jiyuuAbsenceContextAssessmentScope,
  freshLookups:0,editorialDecisionsApplied:0,currentDraftChanges:0,sourceMutations:0,riskClosures:0,promotionPerformed:false}));
 console.log('PASS: read-only owner packet joins all 500 current/source assessments, 46 original proposals and one separate scoped example (47 unapplied entries) across 20 batches without fabricating editorial decisions');
+// Six original bilingual-correction candidates are a separate authored full-entry cohort.
+const nativeBilingualApi=require('../web/data/v170-ai-bilingual-candidate-reassessment.js');
+const nativeBilingualSummary=nativeBilingualApi.summarize(ownerPacket.records);
+assert.deepStrictEqual(nativeBilingualSummary,ownerPacket.bilingualCandidateFullEntryReassessmentSummary);
+assert.strictEqual(nativeBilingualSummary.fullEntryCandidateVersionReassessments,6);
+assert.strictEqual(nativeBilingualSummary.dimensionJudgments,66);
+assert.strictEqual(nativeBilingualSummary.originalCorpusAssessmentIncrement,0);
+assert.strictEqual(ownerPacket.candidateVersionLineageSummary.unchangedProposalFullEntryReassessmentsRecorded,6);
+assert.strictEqual(ownerPacket.candidateVersionLineageSummary.updatedCandidateFullEntryReassessmentsRecorded,6);
+assert.deepStrictEqual(priorityDocket.bilingualCandidateReassessmentScope,{fullCorpus:6,prioritySubset:0,dimensionJudgments:66,newDistinctVocabularyEntries:0});
+const nativeBilingualWorkbook=workbook.prepare(),nativeBilingualRows=new Map(nativeBilingualWorkbook.batches.flatMap(b=>b.records).map(r=>[r.selectionId,r]));
+const nativeBilingualReports=[];
+for(const row of ownerPacket.records.filter(r=>r.bilingualCandidateFullEntryReassessment)){
+ const candidate=row.bilingualCandidateFullEntryReassessment;
+ assert.strictEqual(nativeBilingualApi.validate(candidate,row).dimensionJudgments,11);
+ assert.deepStrictEqual(candidate.sourceSnapshot,nativeBilingualRows.get(row.selectionId));
+ assert.deepStrictEqual(candidate.originalFullEntryAssessment,row.fullEntryAssessment);
+ assert.deepStrictEqual(candidate.currentDraft,row.currentDraft);assert.deepStrictEqual(candidate.candidateDraft,row.candidateDraft);
+ assert.deepStrictEqual(candidate.candidateDraft,row.fullEntryAssessment.proposed.draft);
+ assert.deepStrictEqual(candidate.retainedCitations,row.fullEntryAssessment.citations);
+ assert.deepStrictEqual(candidate.retainedProposalRecheck,row.scopedProposalRecheck);
+ assert.strictEqual(row.primaryAIRecommendation,'AI_RECOMMEND_CORRECT');assert.strictEqual(candidate.recommendation,'DEFER_FOR_EVIDENCE');
+ assert.strictEqual(row.candidateFullEntryReassessment,undefined);
+ assert.strictEqual(row.candidateVersionLineage.bilingualCandidateFullEntryReassessmentRecorded,true);
+ assert.strictEqual(row.candidateVersionLineage.candidateMatchesOriginalAIProposedDraft,true);
+ assert.throws(()=>manifest.manifest(nativeBilingualWorkbook,[candidate]),/Unsupported review decision/);
+ assert.throws(()=>resolution.assess([candidate]),/Unknown linguistic risk selection/);
+ nativeBilingualReports.push(candidate);
+}
+assert.strictEqual(nativeBilingualReports.length,6);
+console.log('V170_AI_NATIVE_BILINGUAL_CANDIDATE_FULL_ENTRY_SUMMARY='+JSON.stringify(nativeBilingualSummary));
+console.log('V170_AI_BILINGUAL_CANDIDATE_FULL_ENTRY_REPORT='+JSON.stringify(nativeBilingualReports));
 console.log('V170_AI_SOURCE_CAPABILITY_REPORT='+JSON.stringify(sourceCapabilityReport));
 console.log('PASS: six exact frozen Source005/pair metadata records preserve tags without fabricating absent gloss/sense-restriction payloads or reconstructing original licensing');
 console.log('V170_AI_PROPOSAL_RECHECK_REPORT='+JSON.stringify(proposalRechecks));
