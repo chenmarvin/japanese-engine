@@ -4,18 +4,18 @@ Reconciled **2026-10-28**. This is a verified implementation snapshot and pendin
 
 ## Verified implementation baseline
 
-Repository `chenmarvin/japanese-engine`, branch `feature/v1.70-integrated-learning`, open draft [PR #79](https://github.com/chenmarvin/japanese-engine/pull/79). Verified implementation commit: [`b5c1f72b0bdfaf004d9222c464dc5c93b0eb99c1`](https://github.com/chenmarvin/japanese-engine/commit/b5c1f72b0bdfaf004d9222c464dc5c93b0eb99c1).
+Repository `chenmarvin/japanese-engine`, branch `feature/v1.70-integrated-learning`, open draft [PR #79](https://github.com/chenmarvin/japanese-engine/pull/79). Verified implementation commit: [`62727f903bdfdec7f27892585e4a194097b301fa`](https://github.com/chenmarvin/japanese-engine/commit/62727f903bdfdec7f27892585e4a194097b301fa).
 
 Both complete Node 22 CI runs passed, including source-bound integration, browser generation, real-Chrome parsing, editorial/remediation gates, exports, bundle verification and artifact upload:
 
-- [Push run 40638375508](https://github.com/chenmarvin/japanese-engine/actions/runs/40638375508), [review artifact 12793954459](https://github.com/chenmarvin/japanese-engine/actions/runs/40638375508/artifacts/12793954459).
-- [PR run 40638381995](https://github.com/chenmarvin/japanese-engine/actions/runs/40638381995), [review artifact 12794607168](https://github.com/chenmarvin/japanese-engine/actions/runs/40638381995/artifacts/12794607168).
+- [Push run 40642648096](https://github.com/chenmarvin/japanese-engine/actions/runs/40642648096), [review artifact 12796781115](https://github.com/chenmarvin/japanese-engine/actions/runs/40642648096/artifacts/12796781115).
+- [PR run 40642657480](https://github.com/chenmarvin/japanese-engine/actions/runs/40642657480), [review artifact 12796566284](https://github.com/chenmarvin/japanese-engine/actions/runs/40642657480/artifacts/12796566284).
 
 All six exported file hashes matched between those runs. Artifacts have limited retention; matching-commit exporters can regenerate review material. The manifest binds the expected commit and bytes, not independent Git authentication or linguistic truth. Subsequent commits require their own full CI; these links do not verify a later implementation.
 
-## Prepared retained-report integrity follow-up
+## Verified retained-report integrity controls
 
-[Canonical controls](v170-retained-candidate-canonical-controls.md) extend the existing six bilingual-report guards to six retained updated-candidate reports and one unselected alternative: **13 candidate-version reports**, zero new linguistic assessments or proposals. At unchanged baseline 3dc54c7, full push/PR CI [40639781298](https://github.com/chenmarvin/japanese-engine/actions/runs/40639781298) / [40639787045](https://github.com/chenmarvin/japanese-engine/actions/runs/40639787045) passed. Two synthetic rehashed-bundle forgeries accepted by the prior verifier are rejected by the patch, while five unchanged native payloads pass. Local regression includes fresh-manifest and paired packet/docket tampering. Own final-commit full CI remains required; preserve all linguistic scopes and pending decisions below.
+[Canonical controls](v170-retained-candidate-canonical-controls.md) extend the existing six bilingual-report guards to six retained updated-candidate reports and one unselected alternative: **13 candidate-version reports**, zero new linguistic assessments, proposals or editorial decisions. Full native push/PR CI above passed every step. Two synthetic rehashed-bundle forgeries accepted by the prior verifier are rejected; regression also covers fresh-manifest creation and paired packet/docket rewrites. All six hashes match between runs; five review payloads are byte-identical to verified baseline 3dc54c7. Original report text, Source005 evidence, dates and pending flags are unchanged. Canonical content identity is not linguistic certification or independent Git authentication.
 
 ## Scope ledger
 
