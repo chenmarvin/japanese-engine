@@ -13,6 +13,10 @@ Both complete Node 22 CI runs passed, including source-bound integration, browse
 
 All six exported file hashes matched between those runs. Artifacts have limited retention; matching-commit exporters can regenerate review material. The manifest binds the expected commit and bytes, not independent Git authentication or linguistic truth. Subsequent commits require their own full CI; these links do not verify a later implementation.
 
+## Prepared retained-report integrity follow-up
+
+[Canonical controls](v170-retained-candidate-canonical-controls.md) extend the existing six bilingual-report guards to six retained updated-candidate reports and one unselected alternative: **13 candidate-version reports**, zero new linguistic assessments or proposals. At unchanged baseline 3dc54c7, full push/PR CI [40639781298](https://github.com/chenmarvin/japanese-engine/actions/runs/40639781298) / [40639787045](https://github.com/chenmarvin/japanese-engine/actions/runs/40639787045) passed. Two synthetic rehashed-bundle forgeries accepted by the prior verifier are rejected by the patch, while five unchanged native payloads pass. Local regression includes fresh-manifest and paired packet/docket tampering. Own final-commit full CI remains required; preserve all linguistic scopes and pending decisions below.
+
 ## Scope ledger
 
 | Measure | Verified scope and status |

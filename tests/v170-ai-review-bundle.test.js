@@ -44,29 +44,21 @@ records[3].originalAIProposal=clone(koContext.originalUnappliedProposal);
 records[3].scopedNounVariantAssessment=clone(koContext.previousVariantAssessment);
 records[3].scopedKoContextAssessment=clone(koContext);
 packet.scopedKoContextAssessmentCount=1;
-const reassessmentDimensions=['headwordKana','romaji','orthographyPos','meanings','japaneseExample','exampleKana','english','traditionalChinese','curriculumRegister','collisions','sourceTraceability'];
-for(const index of [0,1,5,6,7,8]){const row=records[index];row.candidateDraft=index===5?{fixture:index,coreExampleJapanese:'OLD_JP',coreExampleKana:'OLD_KANA',coreExampleTranslations:{en:'OLD_EN','zh-TW':'OLD_ZH'}}:{fixture:index};
- row.candidateFullEntryReassessment={assessmentScope:'FULL_ENTRY_AI_REASSESSMENT_OF_UNAPPLIED_CANDIDATE',reviewerType:'AI',reviewerId:'GPT-6',
-  recommendation:'DEFER_FOR_EVIDENCE',editorialDecision:'PENDING',reviewerApproved:false,eligibleForPromotion:false,currentDraftChanges:0,sourceMutations:0,riskClosures:0,promotionPerformed:false,
-  candidateDraft:clone(row.candidateDraft),originalFullEntryAssessment:clone(row.fullEntryAssessment),dimensions:Object.fromEntries(reassessmentDimensions.map(k=>[k,{finding:'SYNTHETIC_TEST_ONLY'}]))};
+// Retained native reports supply genuine canonical content; this synthetic
+// packet layout still tests offline relationships, not source or linguistic truth.
+const retainedFixture=require('./fixtures/v170-retained-candidate-native-records.json');
+assert.strictEqual(retainedFixture.sourceCommit,'3dc54c70185362652ea1138e8366aa676f7f3b50');
+assert.strictEqual(retainedFixture.editorialPacketSHA256,'cb849d6e611b03e054ba6aef2e0f718926d0ea01d2010f14c18176421847e0a0');
+const retainedById=new Map(retainedFixture.records.map(r=>[r.selectionId,r]));
+for(const [index,id]of [[0,ids[0]],[1,ids[1]],[5,'V170S005D000173'],[6,'V170S005D000155'],[7,'V170S005D000237'],[8,'V170S005D000390']]){
+ const row=clone(retainedById.get(id));row.ordinal=index+1;row.practiceBatchNumber=Math.floor(index/25)+1;records[index]=row;
 }
+// Preserve the synthetic 63-entry / 64-assignment inventory after substituting
+// genuinely unflagged native candidates; do not edit any retained native flag.
+for(let index=63;records.filter(r=>r.linguisticRisks.length).length<63;index++)records[index].linguisticRisks=['SOURCE_READING_CONFLICT'];
+assert.strictEqual(records.reduce((n,r)=>n+r.linguisticRisks.length,0),64);
 packet.candidateFullEntryReassessmentSummary={candidateVersionFullEntryAssessments:6,dimensionJudgments:66,distinctAssessedVocabularyEntries:500,
  selectionIds:records.filter(r=>r.candidateFullEntryReassessment).map(r=>r.selectionId),recommendationCounts:{DEFER_FOR_EVIDENCE:6}};
-const alternativeRow=records[5];alternativeRow.currentDraft={fixture:'CURRENT'};alternativeRow.fullEntryAssessment.citations=[];
-const alternativeDraft={...clone(alternativeRow.candidateDraft),coreExampleJapanese:'NEW_JP',coreExampleKana:'NEW_KANA',coreExampleTranslations:{en:'NEW_EN','zh-TW':'NEW_ZH'}};
-alternativeRow.alternativeCandidateFullEntryAssessment={selectionId:alternativeRow.selectionId,sourceRef:alternativeRow.sourceRef,
- assessmentScope:'FULL_ENTRY_AI_ASSESSMENT_OF_UNSELECTED_ALTERNATIVE',reviewerType:'AI',reviewerId:'GPT-6',recommendation:'DEFER_FOR_EVIDENCE',
- editorialDecision:'PENDING',reviewerApproved:false,eligibleForPromotion:false,alternativeStatus:'UNSELECTED_NOT_THE_COMBINED_PACKET_CANDIDATE',
- newFullEntryAssessments:1,newAlternativeContentProposals:1,newProvisionalProposalBearingEntries:0,originalCorpusAssessmentIncrement:0,distinctEntryCoverageIncrement:0,freshLookups:0,
- newLinguisticAssessments:1,newScopedOnlyAssessments:0,newContentProposals:1,approvalImplied:false,originalSource005LicensingReconstructed:false,
- currentDraftChanges:0,sourceMutations:0,contentProposalsApplied:0,editorialDecisionsApplied:0,riskClosures:0,promotionPerformed:false,
- candidateSentenceNewlyAttested:false,kanaIndependentlyVerified:false,translationsIndependentlyVerified:false,
- currentDraft:clone(alternativeRow.currentDraft),priorCandidateDraft:clone(alternativeRow.candidateDraft),
- previousCandidateFullEntryAssessment:clone(alternativeRow.candidateFullEntryReassessment),sourceSnapshot:clone(alternativeRow.fullEntryAssessment.sourceSnapshot),retainedCitations:[],
- dimensionsConsidered:11,dimensions:Object.fromEntries(reassessmentDimensions.map(k=>[k,{finding:'SYNTHETIC_TEST_ONLY'}])),
- proposed:{contentChangeApplied:false,selectedAsCombinedCandidate:false,sourcePreserved:true,newContentProposal:true,authorship:'GPT6_AI_COMPOSITION_NOT_SOURCE_QUOTATION',candidateDraft:alternativeDraft,
-  fieldChanges:['coreExampleJapanese','coreExampleKana','coreExampleTranslations.en','coreExampleTranslations.zh-TW'].map(field=>({field,
-   priorCandidate:field.split('.').reduce((x,k)=>x[k],alternativeRow.candidateDraft),alternative:field.split('.').reduce((x,k)=>x[k],alternativeDraft)}))}};
 packet.alternativeCandidateFullEntryAssessmentCount=1;packet.unselectedAlternativeContentProposalCount=1;
 const docket={schema:'V170-AI-PRIORITY-DOCKET-1',selectionIds:ids,priorityEntries:5,fullEntryAssessmentReferences:5,records:clone(records.slice(0,5)),
  candidateVersionReassessmentScope:{fullCorpus:6,prioritySubset:2,newDistinctVocabularyEntries:0},
@@ -105,6 +97,7 @@ try{
  assert.strictEqual(checked.fullEntryAIRecommendations,500);assert.strictEqual(checked.approvedMaster,1500);
  assert.strictEqual(checked.candidateVersionFullEntryAIReassessments,6);
  assert.strictEqual(checked.bilingualCandidateVersionFullEntryAIReassessments,6);assert.strictEqual(checked.bilingualCandidateDimensionJudgments,66);
+ assert.strictEqual(checked.canonicalCandidateVersionReports,13);
  assert.strictEqual(checked.scopedRelatedMasterLocaleAIRecommendations,1);
  assert.strictEqual(checked.scopedHistoricalKoContextAIRecommendations,1);
  assert.strictEqual(checked.scopedJiyuuAbsenceContextAIRecommendations,1);
@@ -121,6 +114,14 @@ try{
  const changedManifest=clone(manifest);changedManifest.scope.approvedMaster=2000;write('review-bundle-manifest.json',changedManifest);
  assert.throws(()=>bundle.verify(dir,commit),/manifest\/hash/);write('review-bundle-manifest.json',saved);
  for(const [name,base,change] of [
+  ['editorial-packet.json',packet,r=>r.records[6].candidateFullEntryReassessment.translationsIndependentlyVerified=true],
+  ['editorial-packet.json',packet,r=>r.records[6].candidateFullEntryReassessment.kanaIndependentlyVerified=true],
+  ['editorial-packet.json',packet,r=>r.records[6].candidateFullEntryReassessment.originalSource005LicensingReconstructed=true],
+  ['editorial-packet.json',packet,r=>r.records[6].candidateFullEntryReassessment.candidateSentenceNewlyAttested=true],
+  ['editorial-packet.json',packet,r=>r.records[6].candidateFullEntryReassessment.confidence='HIGH'],
+  ['editorial-packet.json',packet,r=>r.records[6].candidateFullEntryReassessment.dimensions.meanings.rationale='Synthetic forged judgment'],
+  ['editorial-packet.json',packet,r=>r.records[5].alternativeCandidateFullEntryAssessment.dimensions.english.rationale='Synthetic forged human-certification claim'],
+  ['editorial-packet.json',packet,r=>r.records[5].alternativeCandidateFullEntryAssessment.dimensions.meanings.finding='INDEPENDENTLY_CERTIFIED'],
   ['editorial-packet.json',packet,r=>r.records[301].bilingualCandidateFullEntryReassessment.dimensions.english.rationale='Forged'],
   ['editorial-packet.json',packet,r=>r.records[301].bilingualCandidateFullEntryReassessment.retainedCitations[0].verifiedOn='2026-10-28'],
   ['editorial-packet.json',packet,r=>r.records[301].bilingualCandidateFullEntryReassessment.newFullEntryAssessments=0],
@@ -152,6 +153,24 @@ try{
   ['priority-orthography.json',orthography,r=>r.records.reverse()],
   ['priority-orthography.json',orthography,r=>r.records[0].reviewerType='HUMAN']]){
   const changed=clone(base);change(changed);write(name,changed);assert.throws(()=>bundle.verify(dir,commit),/consistency check/);restore();
+ }
+ // Rehashing cannot bless forged retained reports: creation inspects content
+ // before writing a fresh manifest, including matching priority copies.
+ for(const [index,change] of [
+  [6,r=>r.candidateFullEntryReassessment.translationsIndependentlyVerified=true],
+  [5,r=>r.alternativeCandidateFullEntryAssessment.dimensions.english.rationale='Synthetic forged certification'],
+  [0,r=>r.candidateFullEntryReassessment.dimensions.meanings.rationale='Synthetic paired rewrite'],
+  [1,r=>r.candidateFullEntryReassessment.confidence='HIGH']
+ ]){
+  const changedPacket=clone(packet),changedDocket=clone(docket);
+  change(changedPacket.records[index]);
+  const matching=changedDocket.records.find(r=>r.selectionId===changedPacket.records[index].selectionId);
+  if(matching)change(matching);
+  write('editorial-packet.json',changedPacket);write('priority-docket.json',changedDocket);
+  fs.unlinkSync(manifestPath);
+  assert.throws(()=>bundle.create(dir,commit),/consistency check/);
+  assert.strictEqual(fs.existsSync(manifestPath),false,'Rejected content must not get a new manifest');
+  restore();write('review-bundle-manifest.json',saved);
  }
  fs.unlinkSync(path.join(dir,'priority-docket.md'));assert.throws(()=>bundle.verify(dir,commit),/ENOENT/);restore();
  assert.strictEqual(bundle.verify(dir,commit).unappliedProposalBearingEntries,47);

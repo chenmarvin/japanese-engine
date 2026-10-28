@@ -14,6 +14,10 @@ const koContextReportDigest='9770546fe14f9ad5f7d0bf163f1204f1d3f64cefe4aa6aa8def
 const jiyuuAbsenceReportDigest='2fc7e7e718cd07da0c75a9e35d544c1efa041aec471396f3c61cd1d16e680f6a';
 // Canonical authored bilingual-candidate reports; native integration binds their live source/current/proposal versions.
 const bilingualCandidateReportDigests={"N4S005B003-212":"e536178c17f24c0030c9f1b90a9667264470932b7d62f3b6f2fdc042bba95ac1","N4S005B003-225":"1910dd7322a025abb6c1ebc88da31764277b689e3926b9f908399cbe4f1aefca","N4S005B004R054":"446fe48589730b89d3a7488e6dc37299d8ad90bd8b9d2266afb03d6a5e50ede1","N4S005B004R109":"ebb2633fa8d1a538977227910eb858009f6dc7a564c7ebb624bb02949328042d","N4S005B004R126":"8bba2c09dfb6e4233dab672786f5cad5f8e31f0840e790b34d0dd9c8d186db75","N4S005B004R150":"5d71a3810578e2fb959c62d431e0bd39393ab118622a285013c6fc871fec61cf"};
+// Retained report content matched to native CI exports at 3dc54c7.
+// Canonical bytes preserve recorded AI judgments, not linguistic truth or human review.
+const retainedCandidateReportDigests={"V170S005D000155":"223fe73b9b921b30f5c1480c46eead0448ea85eb45fc2d86f566096c9810faa5","V170S005D000173":"2a13d8d214d7b28a95c507b9cc5a809c06ad0d37cbdf6a441ad019d020c73eb2","V170S005D000237":"815626044a65e08abac74a86497e7dc2d360c0cb9ad59e2403e7d31c1e3ba9d9","V170S005D000286":"e3dce27ae08ad20e3d3e85294ef0c96266063206e11463bf8e0afc52e4862c95","V170S005D000291":"53eebeda90215c9388df2ecdb4f104bf4506a550586903a5a419bd6b07c75ee4","V170S005D000390":"bbb9655ca6b9317be66f18ba39f73ecba3ed7263f8c0858b0518d2af93b08c84"};
+const retainedAlternativeReportDigests={"V170S005D000173":"11c8d6a9b8578a4fad4865b8b618f2d0da26f666eeea5f4bd1a1c3e7f15cb12d"};
 function stable(x){return Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;}
 const same=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
 const digest=value=>crypto.createHash('sha256').update(JSON.stringify(stable(value))).digest('hex');
@@ -77,10 +81,11 @@ function inspect(directory,sourceCommit){
  const reassessed=packet.records.filter(r=>r.candidateFullEntryReassessment),reassessmentScope=packet.candidateFullEntryReassessmentSummary;
  const requiredDimensions=['headwordKana','romaji','orthographyPos','meanings','japaneseExample','exampleKana','english','traditionalChinese','curriculumRegister','collisions','sourceTraceability'];
  if(reassessed.length!==6||reassessmentScope?.candidateVersionFullEntryAssessments!==6||reassessmentScope.dimensionJudgments!==66||
+  !same(reassessed.map(r=>r.selectionId).sort(),Object.keys(retainedCandidateReportDigests).sort())||
   reassessmentScope.distinctAssessedVocabularyEntries!==500||!same(reassessmentScope.selectionIds,reassessed.map(r=>r.selectionId))||
   !same(reassessmentScope.recommendationCounts,{DEFER_FOR_EVIDENCE:6})||reassessed.some(row=>{
    const r=row.candidateFullEntryReassessment;
-   return r.assessmentScope!=='FULL_ENTRY_AI_REASSESSMENT_OF_UNAPPLIED_CANDIDATE'||r.reviewerType!=='AI'||r.reviewerId!=='GPT-6'||
+   return digest(r)!==retainedCandidateReportDigests[row.selectionId]||r.assessmentScope!=='FULL_ENTRY_AI_REASSESSMENT_OF_UNAPPLIED_CANDIDATE'||r.reviewerType!=='AI'||r.reviewerId!=='GPT-6'||
     r.recommendation!=='DEFER_FOR_EVIDENCE'||r.editorialDecision!=='PENDING'||r.reviewerApproved!==false||r.eligibleForPromotion!==false||
     r.currentDraftChanges!==0||r.sourceMutations!==0||r.riskClosures!==0||r.promotionPerformed!==false||
     !same(r.candidateDraft,row.candidateDraft)||!same(r.originalFullEntryAssessment,row.fullEntryAssessment)||
@@ -111,6 +116,7 @@ function inspect(directory,sourceCommit){
  if(packet.alternativeCandidateFullEntryAssessmentCount!==1||packet.unselectedAlternativeContentProposalCount!==1||alternatives.length!==1)reject();
  for(const row of alternatives){const report=row.alternativeCandidateFullEntryAssessment;
   if(row.selectionId!=='V170S005D000173'||report.selectionId!==row.selectionId||report.sourceRef!==row.sourceRef||
+   digest(report)!==retainedAlternativeReportDigests[row.selectionId]||
    report.assessmentScope!=='FULL_ENTRY_AI_ASSESSMENT_OF_UNSELECTED_ALTERNATIVE'||report.reviewerType!=='AI'||report.reviewerId!=='GPT-6'||
    report.recommendation!=='DEFER_FOR_EVIDENCE'||report.editorialDecision!=='PENDING'||report.reviewerApproved!==false||report.eligibleForPromotion!==false||
    report.alternativeStatus!=='UNSELECTED_NOT_THE_COMBINED_PACKET_CANDIDATE'||report.newFullEntryAssessments!==1||
@@ -160,7 +166,7 @@ function inspect(directory,sourceCommit){
    !same(r.original,selected[i].fullEntryAssessment.original)))reject();
  return {schema:'V170-AI-REVIEW-BUNDLE-1',sourceCommit,sourceCommitAuthority:'CALLER_SUPPLIED_EXPECTED_BRANCH_HEAD_NOT_INDEPENDENT_GIT_AUTHENTICATION',
   files:names.map(name=>({name,bytes:bytes.get(name).length,sha256:crypto.createHash('sha256').update(bytes.get(name)).digest('hex')})),
-  scope:{approvedMaster:1500,provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,candidateVersionFullEntryAIReassessments:6,bilingualCandidateVersionFullEntryAIReassessments:6,bilingualCandidateDimensionJudgments:66,priorityReferences:5,
+  scope:{approvedMaster:1500,provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,candidateVersionFullEntryAIReassessments:6,bilingualCandidateVersionFullEntryAIReassessments:6,bilingualCandidateDimensionJudgments:66,canonicalCandidateVersionReports:13,priorityReferences:5,
    scopedJiyuuAbsenceContextAIRecommendations:absenceContexts.length,
    scopedHistoricalKoContextAIRecommendations:koContexts.length,
    scopedRelatedMasterLocaleAIRecommendations:masterDependencies.length,unappliedRelatedMasterGlossProposals:masterDependencies.length,
