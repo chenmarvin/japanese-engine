@@ -34,6 +34,8 @@ jobs:
         run: npm test
       - name: Verify provisional practice with real browser HTML parsing
         run: node tests/v170-practice-browser-dom.test.js
+      - name: Verify provisional practice with native keyboard input
+        run: node tests/v170-practice-keyboard-browser.test.js
       - name: Verify consolidated 500-entry editorial coverage
         run: node tests/v170-consolidated-editorial-coverage.test.js
       - name: Verify consolidated linguistic remediation worklist
@@ -72,3 +74,4 @@ jobs:
           git fetch origin feature/v1.70-integrated-learning
           git rebase origin/feature/v1.70-integrated-learning
           git push origin HEAD:feature/v1.70-integrated-learning
+
