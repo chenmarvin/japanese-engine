@@ -23,6 +23,9 @@ function runStages(stages, run, record) {
     record(stage.name, 'PASS');
   }
 }
+function initialSummary(directory) {
+  return {status: 'RUNNING', githubCI: false, results: directory, stages: [], node: process.version};
+}
 function plan(directory, commit) {
   const node = (name, script, ...args) => ({name, command: process.execPath, args: [script, ...args]});
   const output = name => path.join(directory, name);
@@ -55,7 +58,7 @@ function main() {
   // realpath identifies linked/symlinked invocations of the same worktree.
   const lock = path.join(os.tmpdir(), 'v170-verify-' + crypto.createHash('sha256').update(fs.realpathSync(root)).digest('hex') + '.lock');
   let lockOwned = false;
-  const summary = {status: 'FAIL', githubCI: false, results: directory, stages: [], node: process.version};
+  const summary = initialSummary(directory);
   console.log('Results: ' + directory);
   try {
     fs.writeFileSync(lock, JSON.stringify({pid: process.pid, root, results: directory}) + '\n', {flag: 'wx'});
@@ -96,5 +99,5 @@ function main() {
     console.log('Runner stopped; logs and summary retained: ' + directory);
   }
 }
-module.exports = {execute, runStages, plan};
+module.exports = {execute, runStages, plan, initialSummary};
 if (require.main === module) main();
