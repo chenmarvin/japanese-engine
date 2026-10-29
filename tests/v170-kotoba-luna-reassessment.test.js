@@ -1,0 +1,16 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const file = path.join(__dirname, '..', 'docs/reviews/v170-kotoba-luna-candidate-reassessment-2026-10-29.md');
+const review = fs.readFileSync(file, 'utf8');
+assert.match(review, /^Assessment date: 2026-10-29\. Reviewer type: AI\. Actual model: `gpt-6-luna`\./m);
+assert.match(review, /Scope: one existing candidate version \/ eleven scoped judgments/);
+assert.match(review, /Recommendation: `DEFER_FOR_EVIDENCE`, MEDIUM confidence\. Editorial decision: PENDING\./);
+assert.match(review, /V170S005D000286`, Source005:1264540/);
+assert.match(review, /Both `SOURCE_READING_CONFLICT` and `HEADWORD_SURFACE_REQUIRES_INSPECTION` remain/);
+assert.match(review, /No new distinct-entry coverage, content proposal, source mutation, risk closure, editorial decision, human review, or promotion/);
+assert.match(review, /https:\/\/kotobank\.jp\/word\/%E8%A9%9E-71670/);
+assert.match(review, /https:\/\/haiku\.jp\/tsukuru\/2430/);
+assert.doesNotMatch(review, /GPT-6 AI (?:assessment|recommendation)/);
+console.log('PASS: scoped 詞 reassessment records actual gpt-6-luna model and preserves its deferred, source-bound, unapplied scope');
