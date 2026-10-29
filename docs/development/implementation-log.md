@@ -1031,3 +1031,8 @@ Improved `scripts/v170-verify-local.js` lock contention handling. A second verif
 ## v1.70 — lock-diagnostics commit full local verification (2026-10-29)
 
 `node scripts/v170-verify-local.js` passed at exact commit `87b0ae412d8afe03ea329d55c0a897633511adc8` on `feature/v1.70-integrated-learning`, Node `v22.23.4`: all 15 stages passed in `614602 ms`. The terminal summary confirms `githubCI: false`, `startedAt: 2026-10-29T06:20:16.576Z`, and `finishedAt: 2026-10-29T06:30:31.181Z`. Summary and hashes are retained in `/tmp/v170-local-verification-mExgrI/verification-summary.json` and `SHA256SUMS`. This verifies local gates, not GitHub CI. No assessment or vocabulary/source/current/editorial data changed.
+
+
+## v1.70 — actual model identity rule clarified (2026-10-29)
+
+Recorded the owner's instruction in AI governance and persistent project memory: new assessments must identify the actual serving model, and may be labeled GPT-6 only when GPT-6 performed that assessment. Historical `reviewerId: GPT-6` remains unchanged as legacy designation metadata, while original headers already mark exact model `NOT_EXPOSED`; new summaries must not represent that legacy field as model provenance. Updated the scoped-review regression to assert the governance rule and verify the 詞/五 reports each identify actual model `gpt-6-luna`, remain MEDIUM/DEFER and PENDING, and do not call themselves GPT-6 assessments. Focused `node tests/v170-kotoba-luna-reassessment.test.js` passed. No historical reports, Source005 data, citations, dates, flags, vocabulary, or editorial decisions were rewritten. Full local verification is pending on this documentation/test commit; no Actions run.
