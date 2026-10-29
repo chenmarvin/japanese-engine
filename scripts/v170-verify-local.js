@@ -27,6 +27,25 @@ function initialSummary(directory) {
   return {status: 'RUNNING', githubCI: false, results: directory, stages: [], node: process.version,
     startedAt: new Date().toISOString()};
 }
+function acquireLock(lock, owner) {
+  try {
+    fs.writeFileSync(lock, JSON.stringify(owner) + '\n', {flag: 'wx'});
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    let ownerDescription = 'owner metadata is unavailable';
+    try {
+      const existing = JSON.parse(fs.readFileSync(lock, 'utf8'));
+      const fields = [];
+      if (Number.isInteger(existing.pid)) fields.push('pid ' + existing.pid);
+      if (typeof existing.root === 'string') fields.push('root ' + existing.root);
+      if (typeof existing.results === 'string') fields.push('results ' + existing.results);
+      if (fields.length) ownerDescription = fields.join(', ');
+    } catch (_) {
+      ownerDescription = 'owner metadata could not be read or parsed';
+    }
+    throw new Error(`Local verification lock already exists at ${lock} (${ownerDescription}); inspect that run before removing its lock`);
+  }
+}
 function plan(directory, commit) {
   const node = (name, script, ...args) => ({name, command: process.execPath, args: [script, ...args]});
   const output = name => path.join(directory, name);
@@ -64,7 +83,7 @@ function main() {
   fs.writeFileSync(summaryFile, JSON.stringify(summary, null, 2) + '\n');
   console.log('Results: ' + directory);
   try {
-    fs.writeFileSync(lock, JSON.stringify({pid: process.pid, root, results: directory}) + '\n', {flag: 'wx'});
+    acquireLock(lock, {pid: process.pid, root, results: directory});
     lockOwned = true;
     summary.sourceCommit = run('git', ['rev-parse', 'HEAD']);
     summary.branch = run('git', ['branch', '--show-current']);
@@ -104,5 +123,5 @@ function main() {
     console.log('Runner stopped; logs and summary retained: ' + directory);
   }
 }
-module.exports = {execute, runStages, plan, initialSummary};
+module.exports = {execute, runStages, plan, initialSummary, acquireLock};
 if (require.main === module) main();

@@ -1022,3 +1022,8 @@ Extended `scripts/v170-verify-local.js` so it writes the initial `RUNNING` summa
 ## v1.70 — timestamped verifier full run (2026-10-29)
 
 `node scripts/v170-verify-local.js` passed at exact commit `d9e64baa6b7fe82fd4239a6c765beac47990f940` on `feature/v1.70-integrated-learning`, Node `v22.23.4`: all 15 stages passed in `635189 ms`. The terminal summary confirms `githubCI: false`, `startedAt: 2026-10-29T05:05:34.495Z`, and `finishedAt: 2026-10-29T05:16:09.683Z`. Summary and hashes are retained in `/tmp/v170-local-verification-VQiOZU/verification-summary.json` and `SHA256SUMS`. This verifies local gates, not GitHub CI. No assessment or vocabulary/source/current/editorial data changed.
+
+
+## v1.70 — active-run lock diagnostics (2026-10-29)
+
+Improved `scripts/v170-verify-local.js` lock contention handling. A second verifier now reports the existing lock's PID, checkout root and result directory when available, or clearly reports unreadable/malformed metadata. It never overwrites or removes the existing lock; callers must inspect the recorded run before any manual cleanup. The focused runner regression passes with both valid and malformed lock fixtures and asserts their bytes are preserved. Full local verification is pending on the implementation commit; no overlapping run was started, no linguistic assessment was authored, and project data/release status did not change.

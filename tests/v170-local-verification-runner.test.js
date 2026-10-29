@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const {execute, runStages, initialSummary} = require('../scripts/v170-verify-local.js');
+const {execute, runStages, initialSummary, acquireLock} = require('../scripts/v170-verify-local.js');
 const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'v170-runner-regression-'));
 try {
   const log = path.join(directory, 'log');
@@ -27,5 +27,16 @@ try {
   assert.deepEqual(states, [['pass', 'RUNNING'], ['pass', 'PASS'], ['fail', 'RUNNING']]);
   assert.match(fs.readFileSync(log, 'utf8'), /first-stage-evidence[\s\S]*failure-evidence/);
   assert.throws(() => execute(path.join(directory, 'missing-executable'), [], {cwd: directory, env: process.env, log}), /ENOENT/);
-  console.log('PASS: local verification starts as RUNNING, retains stdout/stderr, fails on nonzero/missing commands and stops subsequent exports/PASS');
+  const lock = path.join(directory, 'existing.lock');
+  const existingOwner = {pid: 4321, root: '/repo/active', results: '/tmp/v170-active-run'};
+  const existingBytes = JSON.stringify(existingOwner) + '\n';
+  fs.writeFileSync(lock, existingBytes);
+  assert.throws(() => acquireLock(lock, {pid: 9999, root: '/repo/contender', results: '/tmp/contender'}),
+    /lock already exists.*pid 4321.*root \/repo\/active.*results \/tmp\/v170-active-run/);
+  assert.equal(fs.readFileSync(lock, 'utf8'), existingBytes, 'a contender must not overwrite an existing run lock');
+  fs.writeFileSync(lock, 'unreadable-owner-json');
+  assert.throws(() => acquireLock(lock, {pid: 9999, root: '/repo/contender', results: '/tmp/contender'}),
+    /owner metadata could not be read or parsed/);
+  assert.equal(fs.readFileSync(lock, 'utf8'), 'unreadable-owner-json', 'a malformed lock must also remain untouched');
+  console.log('PASS: local verification reports lifecycle times, retains logs, fails fast, and preserves existing locks with owner diagnostics');
 } finally { fs.rmSync(directory, {recursive: true, force: true}); }
