@@ -1,5 +1,5 @@
 'use strict';
-// Individually authored scoped GPT-6 AI rechecks; prior full-entry reports and current drafts are not changed.
+// Individually authored scoped AI rechecks; prior full-entry content and current drafts are not changed.
 module.exports = [
   {
     "selectionId": "N4S005B003-212",

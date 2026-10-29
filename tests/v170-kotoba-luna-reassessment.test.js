@@ -7,7 +7,7 @@ const governance = fs.readFileSync(governanceFile, 'utf8');
 assert.match(governance, /For every new assessment, record the actual serving-model identifier/);
 assert.match(governance, /Do not label an assessment or its recommendation as GPT-6 unless GPT-6 was the model that performed that assessment/);
 assert.match(governance, /legacy reviewer designation, an agent name, or a prior assessment/);
-assert.match(governance, /reviewerId: GPT-6` is retained as historical designation metadata, not verified serving-model provenance/);
+assert.match(governance, /`reviewerId: GPT-6` and `modelProvenance.family: GPT-6` fields are retained as historical designation metadata, not verified serving-model provenance/);
 const reviewDirectory = path.join(__dirname, '..', 'docs/reviews');
 const policyEffectiveDate = '2026-10-29';
 const assessments = fs.readdirSync(reviewDirectory)
