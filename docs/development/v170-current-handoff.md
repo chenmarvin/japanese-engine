@@ -137,3 +137,7 @@ Packet, version lineage and canonical offline guards distinguish these unchanged
 ## Hourly continuation configuration observation
 
 Read-only lookup on 2026-10-28 confirms the existing progress task is enabled with an hourly recurrence and Asia/Taipei timezone. The detailed lookup exposes no recorded run/result or next-run time and reports delivery status unknown. Do not imply unattended progress or delivery succeeded from that configuration. Do not duplicate the task or overlap repository writes. An optional manual Continue can request an immediate session under the standing authorization.
+
+## 2026-10-29 scoped 詞 candidate reassessment
+
+One additional scoped AI reassessment of the existing unapplied haiku candidate is recorded in [the gpt-6-luna review](../reviews/v170-kotoba-luna-candidate-reassessment-2026-10-29.md): eleven candidate-focused judgments, MEDIUM/DEFER, editorial PENDING. Direct inspection of Kotobank Digital Daijisen and Japan Traditional Haiku Association supports 詞/ことば and a haiku-specific usage domain. It does not certify the AI-composed sentence/kana/translations, general spelling frequency, Source005 licensing, curriculum fit, or Master 言葉 slot relationship. No fresh full-entry or distinct-entry coverage; the existing candidate and source/current snapshots, old citation dates and two flags are unchanged. This does not alter 500 original report counts (80/6/221/193), 13 combined candidates/143 judgments, or separate alternative 1/11. All five priority cases remain DEFER and 500 decisions remain PENDING.
