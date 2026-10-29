@@ -991,3 +991,9 @@ Actual model `gpt-6-luna`; one scoped reassessment of the existing unapplied hai
 ## v1.70 — model identity regression and project authorization preference (2026-10-29)
 
 Added `tests/v170-kotoba-luna-reassessment.test.js` to `npm test`. It verifies the new scoped review names actual model `gpt-6-luna`, exact selection/source, eleven-judgment scope, DEFER/PENDING status, retained risk flags, and no approval/promotion claims; it rejects GPT-6-family assessment labeling for this report. Test and complete `npm test` both pass. Added the owner preference to project memory: persist recorded requests and authorizations as project context, consult before re-asking, and continue already authorized local work; platform permission gates remain authoritative. No production vocabulary, source, editorial status, or release changes.
+
+
+
+## v1.70 — scoped 五 candidate reassessment (2026-10-29)
+
+Actual model `gpt-6-luna`; one scoped reassessment of the existing spoken-counting candidate / eleven judgments, MEDIUM / DEFER_FOR_EVIDENCE, editorial PENDING. Directly inspected Kotobank Digital Daijisen and Nihongo Kokugo Daijiten 五/いつ and 五つ/いつつ pages, Kyoto University lesson, and NINJAL 五つ entry; all inspections dated 2026-10-29 in `docs/reviews/v170-itsu-luna-candidate-reassessment-2026-10-29.md`. The exact short spoken-counting fragment is directly attested; the separate 五つ examples remain whole-lexeme evidence. Full AI-composed sentence, kana, translations, curriculum and Source005 restrictions remain pending. Prior citations/dates, proposal, source/current snapshots and flag unchanged. This scope adds no original/full-entry or distinct-entry coverage and no proposal/approval. Existing counts remain 500 full-entry (80/6/221/193), 13 combined candidates/143 and separate alternative 1/11. All five priority cases remain DEFER; 500 editorial decisions PENDING.
