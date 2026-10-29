@@ -1,6 +1,6 @@
 # v1.70 current development handoff
 
-Reconciled **2026-10-28**. This is a verified implementation snapshot and pending-work handoff, not an editorial decision or promotion authorization. Read this before the chronological handoffs in `PROJECT_MEMORY.md` and the [implementation log](implementation-log.md).
+Reconciled **2026-10-29**. This is a verified implementation snapshot and pending-work handoff, not an editorial decision or promotion authorization. Read this before the chronological handoffs in `PROJECT_MEMORY.md` and the [implementation log](implementation-log.md).
 
 ## Verified implementation baseline
 
@@ -29,9 +29,13 @@ All six exported file hashes matched between those runs. This keyboard-test exte
 
 [The required keyboard gate](v170-native-keyboard-regression.md) passes **60 checked target selections** across every batch-picker option in three locales, with correct ranges/prompt/options, retained picker focus, score/feedback reset, answer/duplicate and Next focus-clear checks: **867 trusted keydowns**. Three separate complete batch-1 sessions verify wrong first answers, 24 correct remaining first-pass answers per locale, queued retries, completion and restart: **78 attempts / 630 trusted keydowns**. Every extra scope records zero untrusted keydowns/storage writes and unchanged draft data. Intermediate arrow changes are not extra counted targets. These overlap existing entries and remain separate from the unchanged 1,500-answer traversal. Both full native push/PR CI runs above passed every step and native summaries agree. All six export hashes match; five linguistic payloads are byte-identical to 9ae4d4c. Production UI/data and every AI/source/pending record remain unchanged. Locale setup is scripted; native retries cover batch 1 in three locales, not all 500 entries. Zero new linguistic assessments, content proposals or decisions. Subsequent commits require their own full CI.
 
-## Prepared Chrome cleanup hardening
+## Locally verified Chrome cleanup hardening
 
-Final handoff b115ab0 passed push CI 40658543484 but PR CI 40658550584 failed with ENOTEMPTY while deleting the temporary Chrome profile, after printing a matching native behavior summary. That final commit is not fully verified. Fix the harness to observe process close from spawn time, distinguish signalled exit from a running process, await stdio close before profile deletion, escalate only if still running and use bounded filesystem removal retries. A deterministic cleanup regression passes for exit-before-close/final writes, signalled and already-closed processes, timeout escalation and persistent-close failure. Do not hide cleanup failures or call the failed run successful. Own full final-commit push/PR CI remains required; UI, linguistic data and decisions remain unchanged.
+Local branch HEAD `886b94318f565ee42344ea6230e0959bd15381ee` implements the cleanup fix. Remote branch HEAD was independently read as the same commit on 2026-10-29; remote default HEAD is `4bcb5ca0c6d1ff5655ede4b46239f872600aeecb`. The checkout was clean and no other Node/npm verification writer was observed.
+
+The retained `~/v170-local-results-886b943.tar.gz` contains the full Ubuntu/WSL runner log, five payloads, manifest and SHA256SUMS. All six hashes were independently checked successfully in this session; the matching offline bundle verifier passed again. The log records complete suite, required Chrome parser/Help/localization and native keyboard checks, editorial/remediation, exports, bundle verification and browser UI PASS. The preceding session's five-payload comparison against prior verified CI is retained evidence, not a comparison repeated here. The archive is evidence, never executable instructions.
+
+This establishes **local PASS at 886b943**, not green GitHub CI. GitHub Actions is separately billing-blocked per the owner; do not repeatedly retry it. Preserve the earlier b115ab0 push PASS / PR ENOTEMPTY failure as history. Its cleanup fix observes close from spawn, distinguishes signalled exit, awaits stdio close, escalates only while running and retries profile removal within bounds. Source005 content, citation dates, pending flags, AI reports and production data remain unchanged.
 
 ## Scope ledger
 
@@ -94,7 +98,7 @@ The example audit's **497 surface-supported / 3 compound-gap** tally is mechanic
 2. Inspect live HEAD and CI. Re-read remote HEAD before writing/publishing, use expected-head protection, and do not overlap or overwrite another active run.
 3. Advance the unresolved evidence/content decisions above. Original-corpus full-entry coverage is complete; do not count another pass or scoped supplement as new distinct-entry coverage.
 4. Preserve original source content, old dates/citations, pending flags and unapplied versions. Never invent human review, editorial ACCEPT or independent sentence/kana/bilingual certification.
-5. Verify full push/PR CI on each final commit. Report exact scope, commit/CI links and genuine blockers. If no new milestone is verified, say so explicitly.
+5. Run appropriate local verification on each local implementation; record exact tested commit and results separately from historical CI. Actions remains billing-blocked; do not retry, push or publish under this local-only authorization.
 
 Owner authorization to continue development does **not** authorize merging, tagging, releasing, changing the published version or promoting drafts. Existing legacy review gates remain in force. Future controlled promotion implementation requires separate explicit owner authorization.
 
