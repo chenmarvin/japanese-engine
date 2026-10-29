@@ -37,6 +37,10 @@ The retained `~/v170-local-results-886b943.tar.gz` contains the full Ubuntu/WSL 
 
 This establishes **local PASS at 886b943**, not green GitHub CI. GitHub Actions is separately billing-blocked per the owner; do not repeatedly retry it. Preserve the earlier b115ab0 push PASS / PR ENOTEMPTY failure as history. Its cleanup fix observes close from spawn, distinguishes signalled exit, awaits stdio close, escalates only while running and retries profile removal within bounds. Source005 content, citation dates, pending flags, AI reports and production data remain unchanged.
 
+## Latest local continuation verification (2026-10-29)
+
+The local branch is now at [`240e7ec76c3687aa2345b4dc6be622de0d7b8349`](https://github.com/chenmarvin/japanese-engine/commit/240e7ec76c3687aa2345b4dc6be622de0d7b8349), six commits ahead of remote branch HEAD `886b94318f565ee42344ea6230e0959bd15381ee`; the working tree was clean when checked. The remote value is a read-only observation and no update was attempted. `node scripts/v170-verify-local.js` completed **PASS** at this exact local commit with Node `v22.23.4`, branch `feature/v1.70-integrated-learning`, and all 15 stages passing: generated corpus/source equality, complete test suite, required Chrome parser/Help/localization, native keyboard, editorial coverage, remediation, five exports, bundle creation/verification and browser study UI. Results and six output checksums are in `/tmp/v170-local-verification-KfB8Gg/`; the saved `verification-summary.json` reports `status: PASS`, `githubCI: false`, and the exact source commit. The test run also verified that an in-progress summary reports `RUNNING` instead of premature `FAIL`; the final run is terminal PASS. This does not verify GitHub CI or change the billing restriction. No linguistic assessment or editorial decision was authored in this implementation/verification slice.
+
 ## Scope ledger
 
 | Measure | Verified scope and status |
