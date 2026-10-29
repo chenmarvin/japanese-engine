@@ -31,6 +31,9 @@ assert.strictEqual(JSON.stringify(report.recommendationCounts),JSON.stringify({A
 assert.strictEqual(assessment.validate(clone(report)).editorialDecisions,0);
 for(const record of report.records){
  assert.strictEqual(record.reviewerType,'AI');assert.strictEqual(record.reviewerId,'GPT-6');
+ assert.strictEqual(record.legacyReviewerDesignation,'GPT-6');
+ assert.strictEqual(record.modelProvenance.family,'NOT_EXPOSED');
+ assert.strictEqual(record.modelProvenance.exactModelId,'NOT_EXPOSED');
  assert.strictEqual(record.assessmentScope,'FULL_ENTRY_AI_ASSESSMENT');
  assert.strictEqual(record.reviewerApproved,false);assert.strictEqual(record.eligibleForPromotion,false);
  assert.strictEqual(record.proposed.contentChangeApplied,false);

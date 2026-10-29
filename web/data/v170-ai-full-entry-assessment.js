@@ -412,7 +412,8 @@ function prepare(batchNumber=1){
    throw new Error('Unresolved evidence cannot yield an acceptance recommendation');
   return {selectionId:row.selectionId,sourceRef:row.sourceRef,sourceSnapshot:row,
    reviewerType:'AI',reviewerId:'GPT-6',assessmentDate:batch.date||'2026-10-23',
-   modelProvenance:{family:'GPT-6',agent:'Codex',exactModelId:'NOT_EXPOSED',session:(batch.date||'2026-10-23')+' full-entry practice batch '+batchNumber},
+   legacyReviewerDesignation:'GPT-6',
+   modelProvenance:{family:'NOT_EXPOSED',agent:'Codex',exactModelId:'NOT_EXPOSED',session:(batch.date||'2026-10-23')+' full-entry practice batch '+batchNumber},
    assessmentScope:'FULL_ENTRY_AI_ASSESSMENT',issueCategory:plan.issueCategory,
    original:{sourceHeadword:row.japanese,sourceKana:row.kana,draft:plan.expectedDraft},
    proposed:{headword:snapshot.canonicalHeadword,kana:snapshot.correctedKana||row.kana,draft:{...plan.expectedDraft,...plan.proposedChanges},
