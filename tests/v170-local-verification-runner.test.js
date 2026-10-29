@@ -11,6 +11,8 @@ try {
   const summary = initialSummary(directory);
   assert.equal(summary.status, 'RUNNING');
   assert.equal(summary.githubCI, false);
+  assert.ok(Number.isFinite(Date.parse(summary.startedAt)), 'initial summary records a parseable start time');
+  assert.equal(Object.hasOwn(summary, 'finishedAt'), false, 'an active summary has no terminal timestamp');
   let laterExecuted = false;
   assert.throws(() => runStages([
     {name: 'pass', command: process.execPath, args: ['-e', 'console.log("first-stage-evidence")']},

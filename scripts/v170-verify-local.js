@@ -24,7 +24,8 @@ function runStages(stages, run, record) {
   }
 }
 function initialSummary(directory) {
-  return {status: 'RUNNING', githubCI: false, results: directory, stages: [], node: process.version};
+  return {status: 'RUNNING', githubCI: false, results: directory, stages: [], node: process.version,
+    startedAt: new Date().toISOString()};
 }
 function plan(directory, commit) {
   const node = (name, script, ...args) => ({name, command: process.execPath, args: [script, ...args]});
@@ -59,6 +60,8 @@ function main() {
   const lock = path.join(os.tmpdir(), 'v170-verify-' + crypto.createHash('sha256').update(fs.realpathSync(root)).digest('hex') + '.lock');
   let lockOwned = false;
   const summary = initialSummary(directory);
+  const startedAtMs = Date.now();
+  fs.writeFileSync(summaryFile, JSON.stringify(summary, null, 2) + '\n');
   console.log('Results: ' + directory);
   try {
     fs.writeFileSync(lock, JSON.stringify({pid: process.pid, root, results: directory}) + '\n', {flag: 'wx'});
@@ -94,6 +97,8 @@ function main() {
     console.error('FAIL: ' + error.message);
     process.exitCode = 1;
   } finally {
+    summary.finishedAt = new Date().toISOString();
+    summary.durationMs = Date.now() - startedAtMs;
     fs.writeFileSync(summaryFile, JSON.stringify(summary, null, 2) + '\n');
     if (lockOwned) fs.unlinkSync(lock);
     console.log('Runner stopped; logs and summary retained: ' + directory);
