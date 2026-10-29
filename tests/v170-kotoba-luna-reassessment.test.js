@@ -8,6 +8,21 @@ assert.match(governance, /For every new assessment, record the actual serving-mo
 assert.match(governance, /Do not label an assessment or its recommendation as GPT-6 unless GPT-6 was the model that performed that assessment/);
 assert.match(governance, /legacy reviewer designation, an agent name, or a prior assessment/);
 assert.match(governance, /reviewerId: GPT-6` is retained as historical designation metadata, not verified serving-model provenance/);
+const reviewDirectory = path.join(__dirname, '..', 'docs/reviews');
+const policyEffectiveDate = '2026-10-29';
+const assessments = fs.readdirSync(reviewDirectory)
+  .filter(name => name.endsWith('.md'))
+  .map(name => ({name, content: fs.readFileSync(path.join(reviewDirectory, name), 'utf8')}))
+  .filter(({content}) => {
+    const match = content.match(/^Assessment date: (\d{4}-\d{2}-\d{2})\./m);
+    return match && match[1] >= policyEffectiveDate && /^Assessment date: .*Reviewer type: AI\b/m.test(content);
+  });
+assert.ok(assessments.length > 0, 'at least one post-policy assessment is present for provenance checks');
+for (const {name, content} of assessments) {
+  const model = content.match(/^Assessment date: \d{4}-\d{2}-\d{2}\. Reviewer type: AI\. Actual model: `([^`]+)`\./m);
+  assert.ok(model, `${name} records an actual model identifier or NOT_EXPOSED`);
+  if (model[1] !== 'GPT-6') assert.doesNotMatch(content, /GPT-6 AI (?:assessment|recommendation)/, `${name} must not mislabel another model as GPT-6`);
+}
 const file = path.join(__dirname, '..', 'docs/reviews/v170-kotoba-luna-candidate-reassessment-2026-10-29.md');
 const review = fs.readFileSync(file, 'utf8');
 assert.match(review, /^Assessment date: 2026-10-29\. Reviewer type: AI\. Actual model: `gpt-6-luna`\./m);
