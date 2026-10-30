@@ -5,7 +5,7 @@ Authorization recorded in the project conversation on 2026-10-22. The owner appr
 
 ## Model identity clarification (owner instruction, 2026-10-29)
 
-For every new assessment, record the actual serving-model identifier when available. Do not label an assessment or its recommendation as GPT-6 unless GPT-6 was the model that performed that assessment. Do not infer model identity from the legacy reviewer designation, an agent name, or a prior assessment. If the exact serving model is unavailable, write `NOT_EXPOSED` and do not claim GPT-6 as the actual model.
+For every new assessment, record the actual model identity exposed by the active runtime. Do not label an assessment or its recommendation as GPT-6 unless GPT-6 was the model that performed that assessment. If the runtime identifies the GPT-6 model family but does not expose its exact serving variant, record `GPT-6` as the actual family and `NOT_EXPOSED` for the exact variant; do not invent a variant. If no actual model identity is exposed, use `NOT_EXPOSED` and do not infer identity from the legacy reviewer designation, an agent name, or a prior assessment.
 
 The original reports' `reviewerId: GPT-6` and `modelProvenance.family: GPT-6` fields are retained as historical designation metadata, not verified serving-model provenance; their own headers say the exact serving-model identifier was not exposed. Preserve those historical records, but describe their model identity as unverified/NOT_EXPOSED in new summaries. This clarification supersedes the earlier GPT-6 identity wording for new assessments. Never impersonate a human reviewer.
 
