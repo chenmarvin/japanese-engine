@@ -8,6 +8,7 @@ const koContext=require('./v170-ai-ko-context-assessment.js');
 const koRegister=require('./v170-ai-ko-register-assessment.js');
 const jiyuuAbsence=require('./v170-ai-jiyuu-absence-context-assessment.js');
 const guBoundary=require('./v170-ai-gu-sense-boundary-assessment.js');
+const guUsageScope=require('./v170-ai-gu-usage-scope-reassessment.js');
 const itsuBoundary=require('./v170-ai-itsu-learning-boundary-assessment.js');
 const routing=require('./v170-priority-review-routing.js');
 const exampleScope=require('./v170-current-example-scope.js');
@@ -86,6 +87,7 @@ function prepare(){
    fullEntryAssessment:clone(assessment),scopedProposalRecheck:check?clone(check):null,
    ...(assessment.selectionId==='V170S005D000291'?{scopedNumeralLearningBoundaryAssessment:itsuBoundary.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000347'?{scopedGuSenseBoundaryAssessment:guBoundary.prepare(assessment)}:{}),
+   ...(assessment.selectionId==='V170S005D000347'?{scopedGuUsageScopeAssessment:guUsageScope.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000376'?{scopedNounVariantAssessment:koVariant.prepare(assessment),scopedKoContextAssessment:koContext.prepare(assessment),scopedKoRegisterAssessment:koRegister.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000396'?{scopedJiyuuAbsenceContextAssessment:jiyuuAbsence.prepare(assessment.sourceSnapshot),scopedMasterLocaleDependencyProposal:masterLocaleDependency.prepare(master.entries.find(r=>r.id==='V001148'),assessment.sourceSnapshot)}:{}),
    currentDraftChangeApplied:false,sourceMutationPerformed:false,riskClosureApplied:false,promotionPerformed:false
@@ -134,6 +136,9 @@ function prepare(){
   currentExampleScopeSummary:exampleScope.summarize(records.map(r=>r.currentExampleScope)),
   priorityReviewRoutingSelectionIds:records.filter(r=>r.recordedAIReviewRoute).map(r=>r.selectionId),
   scopedGuSenseBoundaryAssessmentCount:records.filter(r=>r.scopedGuSenseBoundaryAssessment).length,
+  scopedGuUsageScopeAssessmentCount:records.filter(r=>r.scopedGuUsageScopeAssessment).length,
+  scopedGuUsageScopeJudgmentCount:records.reduce((n,r)=>n+(r.scopedGuUsageScopeAssessment?.judgmentCount||0),0),
+  scopedGuUsageScopeSelectionIds:records.filter(r=>r.scopedGuUsageScopeAssessment).map(r=>r.selectionId),
   scopedNumeralLearningBoundaryAssessmentCount:records.filter(r=>r.scopedNumeralLearningBoundaryAssessment).length,
   scopedNumeralLearningBoundaryAssessmentSelectionIds:records.filter(r=>r.scopedNumeralLearningBoundaryAssessment).map(r=>r.selectionId),
   scopedGuSenseBoundaryAssessmentSelectionIds:records.filter(r=>r.scopedGuSenseBoundaryAssessment).map(r=>r.selectionId),
@@ -153,7 +158,7 @@ function prepare(){
    'Original upstream sense licensing and unresolved source/display/curriculum decisions remain pending.']});
 }
 function validate(packet){if(!packet||packet.schema!==schema||!same(packet,prepare()))throw new Error('Editorial packet changed or stale; regenerate');
- return Object.freeze({entries:500,batches:20,proposalRechecks:packet.scopedProposalRecheckCount,scopedExampleProposals:packet.scopedExampleProposalCount,scopedExamplesOnOriginalProposalEntries:packet.scopedExampleProposalsOnOriginalProposalEntries,scopedExamplesOutsideOriginalProposalEntries:packet.scopedExampleProposalsOutsideOriginalProposalEntries,unappliedProposalBearingEntries:packet.unappliedProposalBearingEntries,newFullEntryAssessments:0,
+ return Object.freeze({entries:500,batches:20,proposalRechecks:packet.scopedProposalRecheckCount,scopedExampleProposals:packet.scopedExampleProposalCount,scopedGuUsageScopeAssessments:packet.scopedGuUsageScopeAssessmentCount,scopedGuUsageScopeJudgments:packet.scopedGuUsageScopeJudgmentCount,scopedExamplesOnOriginalProposalEntries:packet.scopedExampleProposalsOnOriginalProposalEntries,scopedExamplesOutsideOriginalProposalEntries:packet.scopedExampleProposalsOutsideOriginalProposalEntries,unappliedProposalBearingEntries:packet.unappliedProposalBearingEntries,newFullEntryAssessments:0,
   pendingEditorialDecisions:500,editorialDecisionsApplied:0,currentDraftChanges:0,promotionPerformed:false});}
 function cell(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\|/g,'\\|').replace(/`/g,'\\`').replace(/\r?\n/g,' / ');}
 function renderMarkdown(packet){
@@ -166,6 +171,7 @@ function renderMarkdown(packet){
   'Approved Master remains '+packet.approvedMasterCount+'; the 500 entries here remain provisional. All '+packet.flaggedEntryCount+' flagged entries / '+packet.riskAssignmentCount+' assignments remain pending.','',
   'Separate related-Master scope: '+packet.scopedMasterLocaleDependencyProposalCount+' scoped AI gloss recommendation / '+packet.unappliedRelatedMasterGlossProposals+' unapplied Master-only proposal. This does not increase the 47 provisional proposal-bearing entries or full-entry coverage.','',
   'Separate unselected-alternative scope: '+packet.alternativeCandidateFullEntryAssessmentCount+' full-entry AI assessment / 11 dimension judgments / '+packet.unselectedAlternativeContentProposalCount+' alternative proposal on an existing proposal-bearing entry. The six later-updated candidate reports remain a separate cohort; original vocabulary coverage stays 500.','',
+  'Separate 具 usage-scope scope: '+packet.scopedGuUsageScopeAssessmentCount+' AI report / '+packet.scopedGuUsageScopeJudgmentCount+' judgments, actual model family GPT-6 / exact variant NOT_EXPOSED, MEDIUM/DEFER. Editorial decision remains PENDING; this does not increase full-entry, candidate-version or distinct-entry totals.','',
   '| Primary AI recommendation | Count |','| --- | ---: |',
   ...Object.entries(packet.primaryAIRecommendationCounts).map(([key,count])=>'| '+key+' | '+count+' |'),'',
   'The candidate column shows unapplied proposed wording. Full eleven-dimension evidence, retained citations and original proposal versions remain in the matching JSON packet.',
@@ -220,6 +226,8 @@ function renderMarkdown(packet){
    if(gu)out.push('Scoped GPT-6 AI form/sense evidence assessment (DEFER): culinary つま definitions and character-reading evidence do not reconstruct original 具/つま licensing. No wife or garnish correction proposed.','',
     ...Object.values(gu.inspectedEvidence).map(e=>'Inspected source: '+cell(e.url)),
     ...gu.failedReferences.map(e=>'UNVERIFIED related reference: '+cell(e.url)+' ('+cell(e.status)+'; full document not inspected).'),'');
+   const guUsage=row.scopedGuUsageScopeAssessment;
+   if(guUsage)out.push('Separate scoped AI recommendation (actual model GPT-6 / exact variant NOT_EXPOSED; MEDIUM/DEFER; editorial PENDING): one 具／つま usage-scope report / eleven judgments.','',...guUsage.inspectedResources.map(e=>'Inspected source: '+cell(e.url)+' ('+cell(e.inspectedOn)+') — '+cell(e.finding)),cell(guUsage.boundary),'');
    const variant=row.scopedNounVariantAssessment;
    if(variant)out.push('Scoped GPT-6 AI noun/variant recommendation (unadjudicated): sense-specific linkage to Master 子; no automatic merge or separate-slot approval.','',
     'IPAL sense 03 lists '+cell(variant.lexicalEvidence.senseRows[2].rawOrthography)+'. Other sense lists are not exhaustive bans; 漢字ペディア also attests own-child usage. Brackets mark out-of-table notation, not lexical invalidity.','',

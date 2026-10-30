@@ -492,6 +492,9 @@ assert.deepStrictEqual(ownerPacket.curriculumRegisterEvidenceSelectionIds,['V170
 assert.deepStrictEqual(ownerPacket.priorityReviewRoutingSelectionIds,priorityRoutes.records.map(r=>r.selectionId));
 for(const route of priorityRoutes.records)assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId===route.selectionId).recordedAIReviewRoute,route);
 assert.strictEqual(ownerPacket.scopedGuSenseBoundaryAssessmentCount,1);
+assert.strictEqual(ownerPacket.scopedGuUsageScopeAssessmentCount,1);
+assert.strictEqual(ownerPacket.scopedGuUsageScopeJudgmentCount,11);
+assert.strictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000347').scopedGuUsageScopeAssessment.actualModelFamily,'GPT-6');
 assert.strictEqual(ownerPacket.scopedNumeralLearningBoundaryAssessmentCount,1);
 assert.deepStrictEqual(ownerPacket.scopedNumeralLearningBoundaryAssessmentSelectionIds,['V170S005D000291']);
 assert.deepStrictEqual(ownerPacket.records.find(r=>r.selectionId==='V170S005D000291').scopedNumeralLearningBoundaryAssessment,itsuBoundary);

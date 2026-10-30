@@ -55,6 +55,10 @@ const retainedById=new Map(retainedFixture.records.map(r=>[r.selectionId,r]));
 for(const [index,id]of [[0,ids[0]],[1,ids[1]],[5,'V170S005D000173'],[6,'V170S005D000155'],[7,'V170S005D000237'],[8,'V170S005D000390']]){
  const row=clone(retainedById.get(id));row.ordinal=index+1;row.practiceBatchNumber=Math.floor(index/25)+1;records[index]=row;
 }
+const canonicalPacket=require('../web/data/v170-ai-editorial-packet.js').prepare();
+records[2]=clone(canonicalPacket.records.find(r=>r.selectionId===ids[2]));
+records[2].ordinal=3;records[2].practiceBatchNumber=1;
+packet.scopedGuUsageScopeAssessmentCount=1;packet.scopedGuUsageScopeJudgmentCount=11;packet.scopedGuUsageScopeSelectionIds=[ids[2]];
 // Native 児 row retains all prior scoped reports and the exact unapplied candidate.
 const koCandidateApi=require('../web/data/v170-ai-ko-candidate-reassessment.js');
 records[3]=clone(require('./fixtures/v170-ko-candidate-native-row.json').row);
@@ -101,7 +105,7 @@ docket.bilingualCandidateReassessmentScope={fullCorpus:6,prioritySubset:0,dimens
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'v170-bundle-'));
 function write(name,value){fs.writeFileSync(path.join(dir,name),typeof value==='string'?value:JSON.stringify(value,null,2)+'\n');}
 function restore(){write('editorial-packet.json',packet);write('priority-docket.json',docket);write('priority-orthography.json',orthography);
- write('editorial-packet.md','# Synthetic packet\n');write('priority-docket.md','# Synthetic docket\n');}
+ write('editorial-packet.md','# Synthetic packet\nSeparate 具 usage-scope scope: 1 AI report / 11 judgments, actual model family GPT-6 / exact variant NOT_EXPOSED\n');write('priority-docket.md','# Synthetic docket\n');}
 try{
  restore();const manifest=bundle.create(dir,commit),manifestPath=path.join(dir,'review-bundle-manifest.json');
  const saved=fs.readFileSync(manifestPath,'utf8'),fileBefore=fs.readdirSync(dir).map(n=>[n,fs.readFileSync(path.join(dir,n),'utf8')]);
@@ -110,6 +114,7 @@ try{
  assert.strictEqual(checked.candidateVersionFullEntryAIReassessments,6);
  assert.strictEqual(checked.bilingualCandidateVersionFullEntryAIReassessments,6);assert.strictEqual(checked.bilingualCandidateDimensionJudgments,66);
  assert.strictEqual(checked.canonicalCandidateVersionReports,14);
+ assert.strictEqual(checked.scopedGuUsageScopeReports,1);assert.strictEqual(checked.scopedGuUsageScopeJudgments,11);
  assert.strictEqual(checked.koCandidateVersionFullEntryAIReassessments,1);assert.strictEqual(checked.koCandidateDimensionJudgments,11);
  assert.strictEqual(checked.scopedRelatedMasterLocaleAIRecommendations,1);
  assert.strictEqual(checked.scopedHistoricalKoContextAIRecommendations,1);
@@ -124,7 +129,8 @@ try{
  assert.throws(()=>bundle.create(dir,commit),/EEXIST/);assert.strictEqual(fs.readFileSync(manifestPath,'utf8'),saved);
  assert.throws(()=>bundle.verify(dir,'f'.repeat(40)),/expected-commit mismatch/);
  assert.throws(()=>bundle.verify(dir,'main'),/Expected source commit/);
- for(const name of ['editorial-packet.md','priority-docket.md']){write(name,'changed');assert.throws(()=>bundle.verify(dir,commit),/manifest\/hash/);restore();}
+ write('editorial-packet.md','changed');assert.throws(()=>bundle.verify(dir,commit),/consistency check/);restore();
+ write('priority-docket.md','changed');assert.throws(()=>bundle.verify(dir,commit),/manifest\/hash/);restore();
  const changedManifest=clone(manifest);changedManifest.scope.approvedMaster=2000;write('review-bundle-manifest.json',changedManifest);
  assert.throws(()=>bundle.verify(dir,commit),/manifest\/hash/);write('review-bundle-manifest.json',saved);
  for(const [name,base,change] of [
@@ -160,6 +166,8 @@ try{
   ['editorial-packet.json',packet,r=>r.records[5].alternativeCandidateFullEntryAssessment.newProvisionalProposalBearingEntries=1],
   ['editorial-packet.json',packet,r=>r.records[5].alternativeCandidateFullEntryAssessment.previousCandidateFullEntryAssessment.editorialDecision='ACCEPT'],
   ['editorial-packet.json',packet,r=>r.scopedMasterLocaleDependencyProposalCount=0],
+  ['editorial-packet.json',packet,r=>r.records[2].scopedGuUsageScopeAssessment.judgmentCount=10],
+  ['editorial-packet.json',packet,r=>r.scopedGuUsageScopeAssessmentCount=0],
   ['editorial-packet.json',packet,r=>r.unappliedRelatedMasterGlossProposals=48],
   ['editorial-packet.json',packet,r=>r.records[49].scopedMasterLocaleDependencyProposal=clone(dependency)],
   ['priority-docket.json',docket,r=>r.records[0].fullEntryAssessment.original.fixtureValue='stale'],

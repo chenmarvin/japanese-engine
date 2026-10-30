@@ -9,6 +9,7 @@ function exportPacket(outputPath,format='json'){
  fs.writeFileSync(outputPath,content,{encoding:'utf8',flag:'wx'});
  return {path:outputPath,format,entries:report.records.length,batches:report.practiceBatchCount,
   proposalRechecks:report.scopedProposalRecheckCount,scopedExampleProposals:report.scopedExampleProposalCount,
+  scopedGuUsageScopeAssessments:report.scopedGuUsageScopeAssessmentCount,scopedGuUsageScopeJudgments:report.scopedGuUsageScopeJudgmentCount,
   scopedExamplesOnOriginalProposalEntries:report.scopedExampleProposalsOnOriginalProposalEntries,
   scopedExamplesOutsideOriginalProposalEntries:report.scopedExampleProposalsOutsideOriginalProposalEntries,
   originalFullEntryProposals:report.originalFullEntryProposalBearingEntries,unappliedProposalBearingEntries:report.unappliedProposalBearingEntries,newFullEntryAssessments:0,editorialDecisionsApplied:0,
