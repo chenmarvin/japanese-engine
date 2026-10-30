@@ -2,16 +2,17 @@
 
 Reconciled **2026-10-30**. This is a verified implementation snapshot and pending-work handoff, not an editorial decision or promotion authorization. Read this before the chronological handoffs in `PROJECT_MEMORY.md` and the [implementation log](implementation-log.md).
 
-## Verified implementation baseline
+## Current local baseline
 
-Repository `chenmarvin/japanese-engine`, branch `feature/v1.70-integrated-learning`, open draft [PR #79](https://github.com/chenmarvin/japanese-engine/pull/79). Verified implementation commit: [`11bd8574cdb9d90eb7675a4ad945a0cbfa32e919`](https://github.com/chenmarvin/japanese-engine/commit/11bd8574cdb9d90eb7675a4ad945a0cbfa32e919).
+Repository checkout: `feature/v1.70-integrated-learning`, full non-shallow history. Current local HEAD is `f4c4839e2fdca5c5eea316f6f04f40bf53112805`; the implementation commit is `49667f507b2f9d45205244d91d041aaa9b25385a`. The checkout was clean after the documentation commit. No remote refs or GitHub service were queried during this local continuation.
 
-Both complete Node 22 CI runs passed, including source-bound integration, browser generation, real-Chrome parsing, editorial/remediation gates, exports, bundle verification and artifact upload:
+`npm test` passed, and `node scripts/v170-verify-local.js` passed all 15 stages at implementation commit `49667f507b2f9d45205244d91d041aaa9b25385a` with Node `v22.23.4` in `688950 ms`. The summary records `githubCI: false`; it and six output hashes are retained in `/tmp/v170-local-verification-IXt4x4/`. The following documentation-only commit records that result and passed `git diff --check HEAD^ HEAD`. Local PASS does not mean GitHub CI PASS.
 
-- [Push run 40656804004](https://github.com/chenmarvin/japanese-engine/actions/runs/40656804004), [review artifact 12802133927](https://github.com/chenmarvin/japanese-engine/actions/runs/40656804004/artifacts/12802133927).
-- [PR run 40656810115](https://github.com/chenmarvin/japanese-engine/actions/runs/40656810115), [review artifact 12802736099](https://github.com/chenmarvin/japanese-engine/actions/runs/40656810115/artifacts/12802736099).
+The current increment integrates one separate 具／つま scoped recommendation / eleven judgments in the AI editorial packet and offline review bundle. It remains MEDIUM/DEFER, editorial PENDING, and adds no original full-entry, candidate-version, or distinct-entry coverage. The latest original report totals and all five priority deferrals remain as listed below. Owner direction is local Git only: do not fetch, push, merge, tag, release, change published version 1.60.0, or promote provisional vocabulary.
 
-All six exported file hashes matched between those runs. This keyboard-test extension preserves all five review payloads from 9ae4d4c; only the manifest expected-commit field changes. Artifacts have limited retention; matching-commit exporters can regenerate review material. The manifest binds the expected commit and bytes, not independent Git authentication or linguistic truth. Subsequent commits require their own full CI; these links do not verify a later implementation.
+## Historical remote CI baseline
+
+The earlier commit `11bd8574cdb9d90eb7675a4ad945a0cbfa32e919` had successful Node 22 push/PR CI runs 40656804004 and 40656810115, with matching six-file artifact hashes. Those runs verify that historical commit only, not current local HEAD. Retain these records as history; do not invoke GitHub Actions for this local continuation.
 
 ## Verified retained-report integrity controls
 
@@ -104,10 +105,10 @@ The example audit's **497 surface-supported / 3 compound-gap** tally is mechanic
 ## Continue safely
 
 1. Read AGENTS, this handoff, current memory/log and the [AI editorial governance policy](../v170-ai-linguistic-editorial-governance.md).
-2. Inspect live HEAD and CI. Re-read remote HEAD before writing/publishing, use expected-head protection, and do not overlap or overwrite another active run.
-3. Advance the unresolved evidence/content decisions above. Original-corpus full-entry coverage is complete; do not count another pass or scoped supplement as new distinct-entry coverage.
+2. Inspect local branch, HEAD, status, affected files/tests and active local runs before writing. This project is currently local-only: do not fetch or inspect remote HEAD/CI, and do not overlap or overwrite another active run.
+3. Continue Phase 4 by advancing evidence gaps in the five priority cases, preserving all prior reports and keeping every new scope separately counted. Original-corpus full-entry coverage is complete; do not count another pass or scoped supplement as new distinct-entry coverage.
 4. Preserve original source content, old dates/citations, pending flags and unapplied versions. Never invent human review, editorial ACCEPT or independent sentence/kana/bilingual certification.
-5. Run appropriate local verification on each local implementation; record exact tested commit and results separately from historical CI. Actions remains billing-blocked; do not retry, push or publish under this local-only authorization.
+5. Run appropriate local verification on each implementation; record exact tested commit and results separately from historical CI. No GitHub service is authorized or needed for local development.
 
 Owner authorization to continue development does **not** authorize merging, tagging, releasing, changing the published version or promoting drafts. Existing legacy review gates remain in force. Future controlled promotion implementation requires separate explicit owner authorization.
 
