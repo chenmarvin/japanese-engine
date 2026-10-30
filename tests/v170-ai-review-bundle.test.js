@@ -167,6 +167,7 @@ try{
   ['editorial-packet.json',packet,r=>r.records[5].alternativeCandidateFullEntryAssessment.previousCandidateFullEntryAssessment.editorialDecision='ACCEPT'],
   ['editorial-packet.json',packet,r=>r.scopedMasterLocaleDependencyProposalCount=0],
   ['editorial-packet.json',packet,r=>r.records[2].scopedGuUsageScopeAssessment.judgmentCount=10],
+  ['editorial-packet.json',packet,r=>r.records[2].scopedGuUsageScopeAssessment.sourcePayloadAvailability.sensePayloadPresent=true],
   ['editorial-packet.json',packet,r=>r.scopedGuUsageScopeAssessmentCount=0],
   ['editorial-packet.json',packet,r=>r.unappliedRelatedMasterGlossProposals=48],
   ['editorial-packet.json',packet,r=>r.records[49].scopedMasterLocaleDependencyProposal=clone(dependency)],

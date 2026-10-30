@@ -61,6 +61,9 @@ assert.match(guUsage, /Recommendation: `DEFER_FOR_EVIDENCE`, MEDIUM confidence\.
 assert.match(guUsage, /https:\/\/kotobank\.jp\/word\/%E5%85%B7-482058/);
 assert.match(guUsage, /https:\/\/www\.betterhome\.jp\/jiten\/tsuma\/tsuma\.php/);
 assert.match(guUsage, /does not map either meaning to the selected reading つま/);
+assert.match(guUsage, /Source payload availability diagnostic/);
+assert(guUsage.includes('`re_restr`')&&guUsage.includes('`stagk` / `stagr`'));
+assert.match(guUsage, /DTD is not the missing entry body/);
 assert.match(guUsage, /Original Source005 restrictions remain `NOT_RECONSTRUCTED`/);
 assert.match(guUsage, /no proposal, no risk closure, no editorial decision and no promotion/);
 assert.doesNotMatch(guUsage, /GPT-6 AI (?:assessment|recommendation)/);

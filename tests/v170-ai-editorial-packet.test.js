@@ -143,6 +143,7 @@ const badNewProposal=clone(review);badNewProposal.records.find(r=>r.selectionId=
 assert.strictEqual(review.scopedGuSenseBoundaryAssessmentCount,1);assert.strictEqual(review.scopedGuSenseBoundaryAssessmentSelectionIds.join(','),'V170S005D000347');
 assert.strictEqual(review.scopedGuUsageScopeAssessmentCount,1);assert.strictEqual(review.scopedGuUsageScopeJudgmentCount,11);assert.strictEqual(review.scopedGuUsageScopeSelectionIds.join(','),'V170S005D000347');
 assert.strictEqual(rec('V170S005D000347').scopedGuUsageScopeAssessment.actualModelFamily,'GPT-6');assert.strictEqual(rec('V170S005D000347').scopedGuUsageScopeAssessment.exactModelVariant,'NOT_EXPOSED');assert.strictEqual(rec('V170S005D000347').scopedGuUsageScopeAssessment.recommendation,'DEFER_FOR_EVIDENCE');
+assert.strictEqual(rec('V170S005D000347').scopedGuUsageScopeAssessment.sourcePayloadAvailability.sensePayloadPresent,false);assert.strictEqual(rec('V170S005D000347').scopedGuUsageScopeAssessment.sourcePayloadAvailability.formReadingOrSenseRestrictionsPresent,false);
 const fakeGuUsage=clone(review);fakeGuUsage.records.find(r=>r.selectionId==='V170S005D000347').scopedGuUsageScopeAssessment.distinctEntryCoverageIncrement=1;assert.throws(()=>owner.validate(fakeGuUsage),/changed or stale/);
 assert.strictEqual(review.scopedNumeralLearningBoundaryAssessmentCount,1);assert.strictEqual(review.scopedNumeralLearningBoundaryAssessmentSelectionIds.join(','),'V170S005D000291');
 const itsu=rec('V170S005D000291').scopedNumeralLearningBoundaryAssessment;

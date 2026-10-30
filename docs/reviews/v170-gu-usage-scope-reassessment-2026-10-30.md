@@ -4,6 +4,12 @@ Assessment date: 2026-10-30. Reviewer type: AI. Actual model: `GPT-6`. Exact ser
 
 This follow-up records two fresh source inspections. It preserves the original Source005 row, the existing 2026-10-25 scoped report and its citations, current draft, `SOURCE_READING_CONFLICT` flag, and all pending decisions.
 
+## Source payload availability diagnostic
+
+The local `N4-SRC-005-SNAPSHOT`, captured 2026-10-01 and generated from `jmdict-eng-common 3.6.2`, contains two records for sequence 1294330: 妻／つま and 具／つま. It preserves `commonEvidence`, POS, `uk`, field and dialect arrays, but its records contain neither sense bodies nor form-/sense-restriction values. These local rows establish which forms were captured; their shape cannot establish which spelling is licensed for a particular gloss.
+
+The [EDRDG JMdict DTD 1.07](https://www.edrdg.org/jmdict/jmdict_dtd_v107), inspected 2026-10-30, documents `re_restr` for reading-to-kanji restrictions and `stagk` / `stagr` for sense-to-kanji/reading restrictions. This specification describes where such restrictions would appear in a JMdict entry; the DTD is not the missing entry body and does not reconstruct the frozen Source005 version. This format diagnostic adds no linguistic judgment, entry coverage, proposal, or editorial decision.
+
 ## Newly inspected sources
 
 The [Kotobank entry for 具](https://kotobank.jp/word/%E5%85%B7-482058), inspected 2026-10-30, presents the entry as **ぐ**. Digital Daijisen lists both the culinary ingredient sense and the companion/spouse sense under this ぐ entry. The reproduced 精選版 日本国語大辞典 likewise gives both meanings under ぐ and cites historical examples. This supports that both meanings exist for 具／ぐ in these dictionaries; it does not map either meaning to the selected reading つま or prove the frozen Source005 sense restriction.
