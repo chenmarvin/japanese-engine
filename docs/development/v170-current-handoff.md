@@ -43,6 +43,8 @@ The local branch was at [`0080eb3bbb503767656f8b47ced69af5d47c63b5`](https://git
 
 The local documentation commit `20f66865bb0c22c33d785d79ff9ff047ddb1b7cd` reconciled that failed attempt and passing rollback. On 2026-10-30, a new **separate scoped 具 usage report / eleven judgments** was recorded with actual model family GPT-6 exposed by the runtime and exact variant `NOT_EXPOSED`. The full `npm test` suite passed after adding the report and regression; after a subsequent governance wording clarification, the focused provenance/report regression and `git diff --check` passed again. This documentation/report/test-only increment did not rerun the 15-stage runner; its latest PASS remains at 0080eb3. No Source005/current data, pending flags, proposals, editorial decisions, or vocabulary changed. No GitHub service or remote was used.
 
+The report and test guard are saved at local commit `e1860892bafd0d4310d4263f01a0a49834bd1674`; status was clean after commit. The two fresh source references are Kotobank's 具 dictionary entry and Better Home's つま cooking glossary. Evidence supports a culinary alternate spelling in that glossary, but does not license the selected Source005 spouse sense.
+
 ## Scope ledger
 
 | Measure | Verified scope and status |
