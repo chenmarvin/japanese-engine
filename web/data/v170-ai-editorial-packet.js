@@ -9,6 +9,7 @@ const koRegister=require('./v170-ai-ko-register-assessment.js');
 const jiyuuAbsence=require('./v170-ai-jiyuu-absence-context-assessment.js');
 const guBoundary=require('./v170-ai-gu-sense-boundary-assessment.js');
 const guUsageScope=require('./v170-ai-gu-usage-scope-reassessment.js');
+const guSenseRestriction=require('./v170-ai-gu-sense-restriction-recovery.js');
 const itsuBoundary=require('./v170-ai-itsu-learning-boundary-assessment.js');
 const routing=require('./v170-priority-review-routing.js');
 const exampleScope=require('./v170-current-example-scope.js');
@@ -88,6 +89,7 @@ function prepare(){
    ...(assessment.selectionId==='V170S005D000291'?{scopedNumeralLearningBoundaryAssessment:itsuBoundary.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000347'?{scopedGuSenseBoundaryAssessment:guBoundary.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000347'?{scopedGuUsageScopeAssessment:guUsageScope.prepare(assessment)}:{}),
+   ...(assessment.selectionId==='V170S005D000347'?{scopedGuSenseRestrictionRecoveryAssessment:guSenseRestriction.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000376'?{scopedNounVariantAssessment:koVariant.prepare(assessment),scopedKoContextAssessment:koContext.prepare(assessment),scopedKoRegisterAssessment:koRegister.prepare(assessment)}:{}),
    ...(assessment.selectionId==='V170S005D000396'?{scopedJiyuuAbsenceContextAssessment:jiyuuAbsence.prepare(assessment.sourceSnapshot),scopedMasterLocaleDependencyProposal:masterLocaleDependency.prepare(master.entries.find(r=>r.id==='V001148'),assessment.sourceSnapshot)}:{}),
    currentDraftChangeApplied:false,sourceMutationPerformed:false,riskClosureApplied:false,promotionPerformed:false
@@ -139,6 +141,9 @@ function prepare(){
   scopedGuUsageScopeAssessmentCount:records.filter(r=>r.scopedGuUsageScopeAssessment).length,
   scopedGuUsageScopeJudgmentCount:records.reduce((n,r)=>n+(r.scopedGuUsageScopeAssessment?.judgmentCount||0),0),
   scopedGuUsageScopeSelectionIds:records.filter(r=>r.scopedGuUsageScopeAssessment).map(r=>r.selectionId),
+  scopedGuSenseRestrictionRecoveryAssessmentCount:records.filter(r=>r.scopedGuSenseRestrictionRecoveryAssessment).length,
+  scopedGuSenseRestrictionRecoveryJudgmentCount:records.reduce((n,r)=>n+(r.scopedGuSenseRestrictionRecoveryAssessment?.judgmentCount||0),0),
+  scopedGuSenseRestrictionRecoverySelectionIds:records.filter(r=>r.scopedGuSenseRestrictionRecoveryAssessment).map(r=>r.selectionId),
   scopedNumeralLearningBoundaryAssessmentCount:records.filter(r=>r.scopedNumeralLearningBoundaryAssessment).length,
   scopedNumeralLearningBoundaryAssessmentSelectionIds:records.filter(r=>r.scopedNumeralLearningBoundaryAssessment).map(r=>r.selectionId),
   scopedGuSenseBoundaryAssessmentSelectionIds:records.filter(r=>r.scopedGuSenseBoundaryAssessment).map(r=>r.selectionId),
@@ -172,6 +177,7 @@ function renderMarkdown(packet){
   'Separate related-Master scope: '+packet.scopedMasterLocaleDependencyProposalCount+' scoped AI gloss recommendation / '+packet.unappliedRelatedMasterGlossProposals+' unapplied Master-only proposal. This does not increase the 47 provisional proposal-bearing entries or full-entry coverage.','',
   'Separate unselected-alternative scope: '+packet.alternativeCandidateFullEntryAssessmentCount+' full-entry AI assessment / 11 dimension judgments / '+packet.unselectedAlternativeContentProposalCount+' alternative proposal on an existing proposal-bearing entry. The six later-updated candidate reports remain a separate cohort; original vocabulary coverage stays 500.','',
   'Separate 具 usage-scope scope: '+packet.scopedGuUsageScopeAssessmentCount+' AI report / '+packet.scopedGuUsageScopeJudgmentCount+' judgments, actual model family GPT-6 / exact variant NOT_EXPOSED, MEDIUM/DEFER. Editorial decision remains PENDING; this does not increase full-entry, candidate-version or distinct-entry totals.','',
+  'Separate 具 sense-restriction-recovery scope: '+packet.scopedGuSenseRestrictionRecoveryAssessmentCount+' AI report / '+packet.scopedGuSenseRestrictionRecoveryJudgmentCount+' judgments, actual model family Claude / exact variant claude-opus-4-8, MEDIUM/DEFER. Two newly inspected JMdict-derived mirrors (Jisho, Weblio) converge on 具 being at most a rare culinary-sense form, not a spouse-sense form; this still does not reconstruct the frozen Source005 entry. Editorial decision remains PENDING; this does not increase full-entry, candidate-version or distinct-entry totals.','',
   '| Primary AI recommendation | Count |','| --- | ---: |',
   ...Object.entries(packet.primaryAIRecommendationCounts).map(([key,count])=>'| '+key+' | '+count+' |'),'',
   'The candidate column shows unapplied proposed wording. Full eleven-dimension evidence, retained citations and original proposal versions remain in the matching JSON packet.',
