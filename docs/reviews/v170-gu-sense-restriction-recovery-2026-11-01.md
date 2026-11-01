@@ -1,6 +1,6 @@
 # 具／つま: sense-restriction recovery via independent JMdict mirrors
 
-Assessment date: 2026-11-01. Reviewer type: AI. Actual model family: `Claude`. Exact model: `claude-opus-4-8`. Scope: one existing priority entry / eleven scoped judgments; no new full-entry or distinct-entry coverage. Selection `V170S005D000347`, Source005:1294330. Recommendation: `DEFER_FOR_EVIDENCE`, MEDIUM confidence. Editorial decision: PENDING.
+Assessment date: 2026-11-01. Reviewer type: AI. Actual model: `Claude`. Exact serving-model variant: `claude-opus-4-8`. Scope: one existing priority entry / eleven scoped judgments; no new full-entry or distinct-entry coverage. Selection `V170S005D000347`, Source005:1294330. Recommendation: `DEFER_FOR_EVIDENCE`, MEDIUM confidence. Editorial decision: PENDING.
 
 This follow-up records two newly inspected live JMdict-derived mirrors. It preserves the original Source005 row, the 2026-10-25 scoped sense-boundary report, the 2026-10-30 usage-scope report and their citations, the current draft, the `SOURCE_READING_CONFLICT` flag, and all pending decisions.
 
