@@ -33,3 +33,7 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+# SSH keys
+*-ssh.txt
+*-ssh.txt.pub
+id_*
