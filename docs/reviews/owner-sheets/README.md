@@ -5,9 +5,11 @@ Each `V170-OWNER-SHEET-NNN.csv` lists provisional entries with the AI recommenda
 ## How to fill a sheet
 
 1. Open the CSV in Excel, Google Sheets or LibreOffice.
-2. For each row, type in `owner_decision`:
-   - `AGREE` (or `Y` / `OK`) — take the `suggested_decision` (mapped from the AI recommendation);
-   - `ACCEPT`, `REVISE`, `REJECT` or `DEFER` — your own decision;
+2. For each row, type one explicit decision in `owner_decision`. `suggested_decision` is only the AI's hint; your entry always overrules it. Shorthands such as `AGREE`, `Y` or `OK` are refused because they were ambiguous (see 2026-11-04 note below).
+   - `ACCEPT` — approve this word for v1.70;
+   - `REJECT` — do not add this entry;
+   - `REVISE` — needs correction (say what in `owner_note`, e.g. "apply AI proposal");
+   - `DEFER` — decide later, after more evidence.
    - leave blank — undecided; the row stays PENDING and will appear on a later sheet.
 3. Optional: add a reason or instruction in `owner_note` (for example "apply AI proposal" on a REVISE row).
 4. Do not edit any other column. `snapshot`, `ai_recommendation` and `suggested_decision` bind your decision to the exact content you saw; if the entry changed since export the import refuses the row.
@@ -28,3 +30,7 @@ Decisions are appended to `web/data/v170-owner-editorial-decisions.json` (review
 - `REJECT` removes the entry from the 2,000-word path; a replacement candidate is then needed.
 - `REVISE` marks the entry for correction (an AI proposal or your note); the revised entry needs a fresh sheet row after the change, because its snapshot changes.
 - `DEFER` records that you want more evidence first.
+
+## 2026-11-04 note: AGREE withdrawn
+
+Sheets 004–005 were filled with `AGREE`, which the importer read as "take the AI suggestion" (REJECT), but the owner meant "I approve this word". The 79 resulting REJECT entries were voided (kept in `voids` with the reason) and, on the owner's chat instruction to ACCEPT all 79, re-recorded as ACCEPT via correction sheet 007. The owner was told beforehand that most are rare spellings duplicating approved Master words and will stay blocked at the duplicate/collision gate.

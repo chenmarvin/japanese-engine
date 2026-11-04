@@ -39,16 +39,16 @@ assert.strictEqual(untouched.entries.length,0);assert.strictEqual(untouched.pend
 const col=name=>ratification.COLUMNS.indexOf(name);
 const fill=(rows,edits)=>{const t=clone(rows);for(const [i,name,value]of edits)t[i][col(name)]=value;
  return t.map(r=>r.map(c=>/[",\r\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c).join(',')).join('\r\n')+'\r\n';};
-const filled=fill(table,[[1,'owner_decision','agree'],[2,'owner_decision','REJECT'],[2,'owner_note','Example too formal, "too stiff"'],[3,'owner_decision','y'],[4,'owner_decision','Defer']]);
+const filled=fill(table,[[1,'owner_decision','accept'],[2,'owner_decision','REJECT'],[2,'owner_note','Example too formal, "too stiff"'],[3,'owner_decision','ACCEPT'],[4,'owner_decision','Defer']]);
 const result=ratification.importSheet(filled,records,{reviewDate:'2026-11-04',store:empty});
 assert.strictEqual(result.entries.length,4);assert.strictEqual(result.pending,1);
 assert.deepStrictEqual(result.displayCorrections,[]);
 // Spreadsheet rewrites of display cells are reported and restored, never fed into decisions.
-const mangled=ratification.importSheet(fill(table,[[1,'owner_decision','AGREE'],[1,'headword','1'],[2,'example_en','2026/11/4']]),records,{reviewDate:'2026-11-04',store:empty});
+const mangled=ratification.importSheet(fill(table,[[1,'owner_decision','ACCEPT'],[1,'headword','1'],[2,'example_en','2026/11/4']]),records,{reviewDate:'2026-11-04',store:empty});
 assert.deepStrictEqual(mangled.displayCorrections.map(c=>c.column),['headword','example_en']);
 const restored=ratification.parseCsv(mangled.canonicalCsv);
 assert.strictEqual(restored[1][col('headword')],table[1][col('headword')]);assert.strictEqual(restored[2][col('example_en')],table[2][col('example_en')]);
-assert.strictEqual(restored[1][col('owner_decision')],'AGREE');
+assert.strictEqual(restored[1][col('owner_decision')],'ACCEPT');
 assert.deepStrictEqual(result.entries.map(e=>e.decision),['ACCEPT','REJECT','ACCEPT','DEFER']);
 assert.deepStrictEqual(result.entries.map(e=>e.agreedWithAI),[true,false,true,false]);
 assert(result.entries.every(e=>e.reviewerType==='OWNER'&&e.reviewerId==='PROJECT_OWNER'&&e.sheetId==='V170-OWNER-SHEET-001'));
@@ -67,12 +67,18 @@ assert.throws(()=>ratification.importSheet(filled,records,{reviewDate:'2026-11-0
 const correction={...clone(result.entries[1]),decision:'ACCEPT',sheetId:'V170-OWNER-SHEET-002',evidence:'Owner ratification V170-OWNER-SHEET-002 row 1: ACCEPT'};
 assert.strictEqual(decisions.latest({schema:decisions.SCHEMA,decisions:[...store.decisions,correction]}).find(e=>e.selectionId===correction.selectionId).decision,'ACCEPT');
 
+// Voids withdraw an entry (back to PENDING or an earlier decision) and must reference a real entry.
+const voidedStore={...store,voids:[{selectionId:result.entries[0].selectionId,sheetId:'V170-OWNER-SHEET-001',sheetRow:1,voidedOn:'2026-11-04',reason:'test'}]};
+assert(!decisions.latest(voidedStore).some(e=>e.selectionId===result.entries[0].selectionId));
+assert.throws(()=>decisions.latest({...store,voids:[{selectionId:'X',sheetId:'V170-OWNER-SHEET-001',sheetRow:1,voidedOn:'2026-11-04',reason:'x'}]}),/void/);
 // Tampering and drift are rejected.
 for(const edits of [
  [[1,'owner_decision','APPROVE']],
  [[1,'owner_decision','ACCEPT'],[1,'snapshot','0'.repeat(64)]],
  [[1,'owner_decision','ACCEPT'],[1,'ai_recommendation','REJECT_CANDIDATE']],
- [[1,'owner_decision','AGREE'],[1,'suggested_decision','REJECT']],
+ [[1,'owner_decision','ACCEPT'],[1,'suggested_decision','REJECT']],
+ [[1,'owner_decision','AGREE']],
+ [[1,'owner_decision','y']],
  [[1,'owner_decision','ACCEPT'],[1,'source_ref','Source005:1']],
  [[2,'sheet_id','V170-OWNER-SHEET-009']],
  [[2,'selection_id',table[1][col('selection_id')]]]

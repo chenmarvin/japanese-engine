@@ -6,7 +6,8 @@ const crypto=require('crypto');
 const decisionsStore=require('./v170-owner-editorial-decisions.js');
 const SHEET_SCHEMA='V170-OWNER-RATIFICATION-SHEET-1';
 const SUGGESTED=Object.freeze({AI_RECOMMEND_ACCEPT:'ACCEPT',AI_RECOMMEND_CORRECT:'REVISE',DEFER_FOR_EVIDENCE:'DEFER',REJECT_CANDIDATE:'REJECT'});
-const AGREE=Object.freeze(['AGREE','Y','YES','OK']);
+// Shorthands like AGREE were ambiguous (owner read it as 'approve the word'); only explicit decisions are accepted.
+const AMBIGUOUS=Object.freeze(['AGREE','Y','YES','OK','APPROVE']);
 const COLUMNS=Object.freeze(['sheet_id','row','selection_id','source_ref','snapshot','headword','kana','english','chinese_zh_tw',
  'example_ja','example_kana','example_en','example_zh_tw','risks','ai_recommendation','ai_confidence','ai_rationale',
  'ai_candidate_changes','suggested_decision','owner_decision','owner_note']);
@@ -100,12 +101,13 @@ function importSheet(csvText,records,{reviewDate,store}={}){
   canonicalRows.push({...exported,owner_decision:r.owner_decision,owner_note:r.owner_note});
   const raw=r.owner_decision.toUpperCase();
   if(!raw)return;
-  const agreed=AGREE.includes(raw),decision=agreed?r.suggested_decision:raw;
-  if(!decisionsStore.DECISIONS.includes(decision))throw new Error('Sheet line '+line+': owner_decision must be blank, AGREE, ACCEPT, REVISE, REJECT or DEFER');
-  const evidence='Owner ratification '+id+' row '+r.row+': '+decision+(agreed?' (agreed with AI '+r.ai_recommendation+')':' (AI recommended '+r.ai_recommendation+')')+(r.owner_note?'; owner note: '+r.owner_note:'');
+  if(AMBIGUOUS.includes(raw))throw new Error('Sheet line '+line+': "'+r.owner_decision+'" is ambiguous; write ACCEPT, REVISE, REJECT or DEFER');
+  const decision=raw;
+  if(!decisionsStore.DECISIONS.includes(decision))throw new Error('Sheet line '+line+': owner_decision must be blank, ACCEPT, REVISE, REJECT or DEFER');
+  const evidence='Owner ratification '+id+' row '+r.row+': '+decision+' (AI recommended '+r.ai_recommendation+')'+(r.owner_note?'; owner note: '+r.owner_note:'');
   entries.push(decisionsStore.validateEntry({selectionId:r.selection_id,sourceRef:r.source_ref,decision,reviewerType:'OWNER',
    reviewerId:decisionsStore.REVIEWER_ID,reviewDate,sheetId:id,sheetRow:Number(r.row),snapshot:r.snapshot.slice(7),
-   aiRecommendation:r.ai_recommendation,agreedWithAI:agreed||decision===r.suggested_decision,ownerNote:r.owner_note,evidence}));
+   aiRecommendation:r.ai_recommendation,agreedWithAI:decision===r.suggested_decision,ownerNote:r.owner_note,evidence}));
  });
  if(id===null)throw new Error('Sheet has no rows');
  return Object.freeze({sheetId:id,rows:seen.size,entries:Object.freeze(entries),pending:seen.size-entries.length,

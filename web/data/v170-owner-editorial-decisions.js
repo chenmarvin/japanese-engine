@@ -24,9 +24,23 @@ function history(source=store){
  if(!source||source.schema!==SCHEMA||!Array.isArray(source.decisions))throw new Error('Unsupported owner editorial decision store');
  return freeze(source.decisions.map(entry=>validateEntry(JSON.parse(JSON.stringify(entry)))));
 }
+// Voids withdraw recorded entries that did not reflect the owner's intent (kept for traceability).
+function voids(source=store){
+ const entries=history(source),list=source.voids||[];
+ if(!Array.isArray(list))throw new Error('Owner decision voids must be an array');
+ const keys=new Set();
+ for(const v of list){
+  const key=v&&v.sheetId+'#'+v.sheetRow;
+  if(!v||typeof v.reason!=='string'||!v.reason.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(v.voidedOn||'')||keys.has(key)||
+   !entries.some(e=>e.selectionId===v.selectionId&&e.sheetId===v.sheetId&&e.sheetRow===v.sheetRow))throw new Error('Invalid owner decision void');
+  keys.add(key);
+ }
+ return freeze(JSON.parse(JSON.stringify(list)));
+}
 function latest(source=store){
+ const voided=new Set(voids(source).map(v=>v.sheetId+'#'+v.sheetRow));
  const byId=new Map();
- for(const entry of history(source))byId.set(entry.selectionId,entry);
+ for(const entry of history(source))if(!voided.has(entry.sheetId+'#'+entry.sheetRow))byId.set(entry.selectionId,entry);
  return freeze([...byId.values()]);
 }
 // Shape accepted by v170-linguistic-review-manifest / release-readiness audit.
@@ -34,4 +48,4 @@ function manifestDecisions(source=store){
  return freeze(latest(source).map(e=>({selectionId:e.selectionId,sourceRef:e.sourceRef,decision:e.decision,
   reviewerId:e.reviewerId,reviewDate:e.reviewDate,evidence:e.evidence})));
 }
-module.exports=Object.freeze({SCHEMA,DECISIONS,REVIEWER_ID,history,latest,manifestDecisions,validateEntry});
+module.exports=Object.freeze({SCHEMA,DECISIONS,REVIEWER_ID,history,voids,latest,manifestDecisions,validateEntry});
