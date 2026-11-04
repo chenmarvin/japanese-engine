@@ -17,6 +17,15 @@ const koContextReportDigest='9770546fe14f9ad5f7d0bf163f1204f1d3f64cefe4aa6aa8def
 // Authored scoped absence report; source-bound equality is separately checked in native integration.
 const jiyuuAbsenceReportDigest='2fc7e7e718cd07da0c75a9e35d544c1efa041aec471396f3c61cd1d16e680f6a';
 const guUsageScopeReportDigest='e91915d4c76b7f72cdc6f5435e5eb55dc64967b5624f76eadfdea7ccab7fdb69';
+// 2026-11-01 Claude-authored scoped reports (actual model recorded, not GPT-6). Digests lock recorded
+// AI judgments only; they do not certify dictionary evidence, Japanese or bilingual content.
+const claudeScopedReports=Object.freeze([
+ {key:'scopedGuSenseRestrictionRecoveryAssessment',packetKey:'scopedGuSenseRestrictionRecovery',id:ids[2],
+  digest:'53b32894318e82444b84dcc798bc3a0cd3d7c8f503f132391925d6e3b20dd962',markdown:'Separate 具 sense-restriction-recovery scope: 1 AI report / 11 judgments',restrictions:'NOT_RECONSTRUCTED'},
+ {key:'scopedKotobaMasterComparisonAssessment',packetKey:'scopedKotobaMasterComparison',id:ids[0],
+  digest:'d51861b4e1e0969610b1f11ed5afbe5be2a4aac2a9bf6b2fe601355cf5303ac1',markdown:'Separate 詞 Master-register-comparison scope: 1 AI report / 11 judgments'},
+ {key:'scopedKoMasterHeadwordComparisonAssessment',packetKey:'scopedKoMasterHeadwordComparison',id:ids[3],
+  digest:'3b2f37dc10da8919cc5fed46f91b65b21538c5af920bdaa1e81909bb79b66b8e',markdown:'Separate 児 Master-headword-comparison scope: 1 AI report / 11 judgments'}]);
 // Canonical authored bilingual-candidate reports; native integration binds their live source/current/proposal versions.
 const bilingualCandidateReportDigests={"N4S005B003-212":"e536178c17f24c0030c9f1b90a9667264470932b7d62f3b6f2fdc042bba95ac1","N4S005B003-225":"1910dd7322a025abb6c1ebc88da31764277b689e3926b9f908399cbe4f1aefca","N4S005B004R054":"446fe48589730b89d3a7488e6dc37299d8ad90bd8b9d2266afb03d6a5e50ede1","N4S005B004R109":"ebb2633fa8d1a538977227910eb858009f6dc7a564c7ebb624bb02949328042d","N4S005B004R126":"8bba2c09dfb6e4233dab672786f5cad5f8e31f0840e790b34d0dd9c8d186db75","N4S005B004R150":"5d71a3810578e2fb959c62d431e0bd39393ab118622a285013c6fc871fec61cf"};
 // Retained report content matched to native CI exports at 3dc54c7.
@@ -62,6 +71,21 @@ function inspect(directory,sourceCommit){
    report.recommendation!=='DEFER_FOR_EVIDENCE'||report.confidence!=='MEDIUM'||report.editorialDecision!=='PENDING'||report.originalSource005Restrictions!=='NOT_RECONSTRUCTED'||
    report.newFullEntryAssessments!==0||report.candidateVersionAssessments!==0||report.distinctEntryCoverageIncrement!==0||report.newContentProposals!==0||report.currentDraftChanges!==0||report.sourceMutations!==0||report.riskClosures!==0||report.editorialDecisionsApplied!==0||report.promotionPerformed!==false||report.approvalImplied!==false||
    digest(report)!==guUsageScopeReportDigest||!same(report.sourceSnapshot,row.fullEntryAssessment.sourceSnapshot)||!same(report.currentDraft,row.currentDraft)||!same(report.originalFullEntryAssessment,row.fullEntryAssessment))reject();
+ }
+ for(const spec of claudeScopedReports){
+  const rows=packet.records.filter(r=>r[spec.key]);
+  if(rows.length!==1||rows[0].selectionId!==spec.id||packet[spec.packetKey+'AssessmentCount']!==1||packet[spec.packetKey+'JudgmentCount']!==11||
+   !same(packet[spec.packetKey+'SelectionIds'],[spec.id])||!packetMarkdown.includes(spec.markdown))reject();
+  const row=rows[0],report=row[spec.key];
+  if(report.selectionId!==row.selectionId||report.sourceRef!==row.sourceRef||report.reviewerType!=='AI'||report.judgmentCount!==11||
+   report.actualModelFamily!=='Claude'||report.exactModelVariant!=='claude-opus-4-8'||report.assessmentDate!=='2026-11-01'||
+   report.recommendation!=='DEFER_FOR_EVIDENCE'||report.confidence!=='MEDIUM'||report.editorialDecision!=='PENDING'||
+   (spec.restrictions&&report.originalSource005Restrictions!==spec.restrictions)||report.newScopedRecommendations!==1||
+   report.newFullEntryAssessments!==0||report.candidateVersionAssessments!==0||report.distinctEntryCoverageIncrement!==0||report.newContentProposals!==0||
+   report.currentDraftChanges!==0||report.sourceMutations!==0||report.riskClosures!==0||report.editorialDecisionsApplied!==0||
+   report.promotionPerformed!==false||report.approvalImplied!==false||digest(report)!==spec.digest||
+   !same(report.sourceSnapshot,row.fullEntryAssessment.sourceSnapshot)||!same(report.currentDraft,row.currentDraft)||
+   !same(report.originalFullEntryAssessment,row.fullEntryAssessment))reject();
  }
  const masterDependencies=packet.records.filter(r=>r.scopedMasterLocaleDependencyProposal);
  if(masterDependencies.length!==1||packet.scopedMasterLocaleDependencyProposalCount!==1||packet.unappliedRelatedMasterGlossProposals!==1)reject();
@@ -218,6 +242,8 @@ function inspect(directory,sourceCommit){
  return {schema:'V170-AI-REVIEW-BUNDLE-1',sourceCommit,sourceCommitAuthority:'CALLER_SUPPLIED_EXPECTED_BRANCH_HEAD_NOT_INDEPENDENT_GIT_AUTHENTICATION',
   files:names.map(name=>({name,bytes:bytes.get(name).length,sha256:crypto.createHash('sha256').update(bytes.get(name)).digest('hex')})),
   scope:{approvedMaster:1500,provisionalEntries:500,practiceBatches:20,fullEntryAIRecommendations:500,candidateVersionFullEntryAIReassessments:6,bilingualCandidateVersionFullEntryAIReassessments:6,bilingualCandidateDimensionJudgments:66,canonicalCandidateVersionReports:14,koCandidateVersionFullEntryAIReassessments:1,koCandidateDimensionJudgments:11,priorityReferences:5,scopedGuUsageScopeReports:1,scopedGuUsageScopeJudgments:11,
+   scopedClaudeAuthoredReports:claudeScopedReports.length,scopedClaudeAuthoredJudgments:claudeScopedReports.length*11,
+   scopedGuSenseRestrictionRecoveryReports:1,scopedKotobaMasterComparisonReports:1,scopedKoMasterHeadwordComparisonReports:1,
    scopedJiyuuAbsenceContextAIRecommendations:absenceContexts.length,
    scopedHistoricalKoContextAIRecommendations:koContexts.length,
    scopedKoRegisterAIRecommendations:koRegisterRows.length,

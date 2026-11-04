@@ -66,6 +66,14 @@ records[3].ordinal=4;records[3].practiceBatchNumber=1;
 records[3].koCandidateFullEntryReassessment=koCandidateApi.forRecord(records[3]);
 records[3].candidateVersionLineage=require('../web/data/v170-ai-candidate-version-lineage.js').classify(records[3]);
 packet.koCandidateFullEntryReassessmentSummary=koCandidateApi.summarize(records);
+// 2026-11-01 Claude-authored scoped reports, regenerated from each native row's
+// full-entry assessment; this checks artifact binding, not dictionary evidence.
+records[0].scopedKotobaMasterComparisonAssessment=require('../web/data/v170-ai-kotoba-master-register-comparison.js').prepare(records[0].fullEntryAssessment);
+records[3].scopedKoMasterHeadwordComparisonAssessment=require('../web/data/v170-ai-ko-master-headword-comparison.js').prepare(records[3].fullEntryAssessment);
+assert.ok(records[2].scopedGuSenseRestrictionRecoveryAssessment);
+for(const [key,id]of [['scopedGuSenseRestrictionRecovery',ids[2]],['scopedKotobaMasterComparison',ids[0]],['scopedKoMasterHeadwordComparison',ids[3]]]){
+ packet[key+'AssessmentCount']=1;packet[key+'JudgmentCount']=11;packet[key+'SelectionIds']=[id];
+}
 // Preserve the synthetic 63-entry / 64-assignment inventory after substituting
 // genuinely unflagged native candidates; do not edit any retained native flag.
 for(let index=63;records.filter(r=>r.linguisticRisks.length).length<63;index++)records[index].linguisticRisks=['SOURCE_READING_CONFLICT'];
@@ -105,7 +113,7 @@ docket.bilingualCandidateReassessmentScope={fullCorpus:6,prioritySubset:0,dimens
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'v170-bundle-'));
 function write(name,value){fs.writeFileSync(path.join(dir,name),typeof value==='string'?value:JSON.stringify(value,null,2)+'\n');}
 function restore(){write('editorial-packet.json',packet);write('priority-docket.json',docket);write('priority-orthography.json',orthography);
- write('editorial-packet.md','# Synthetic packet\nSeparate 具 usage-scope scope: 1 AI report / 11 judgments, actual model family GPT-6 / exact variant NOT_EXPOSED\n');write('priority-docket.md','# Synthetic docket\n');}
+ write('editorial-packet.md','# Synthetic packet\nSeparate 具 usage-scope scope: 1 AI report / 11 judgments, actual model family GPT-6 / exact variant NOT_EXPOSED\nSeparate 具 sense-restriction-recovery scope: 1 AI report / 11 judgments\nSeparate 詞 Master-register-comparison scope: 1 AI report / 11 judgments\nSeparate 児 Master-headword-comparison scope: 1 AI report / 11 judgments\n');write('priority-docket.md','# Synthetic docket\n');}
 try{
  restore();const manifest=bundle.create(dir,commit),manifestPath=path.join(dir,'review-bundle-manifest.json');
  const saved=fs.readFileSync(manifestPath,'utf8'),fileBefore=fs.readdirSync(dir).map(n=>[n,fs.readFileSync(path.join(dir,n),'utf8')]);
@@ -114,6 +122,8 @@ try{
  assert.strictEqual(checked.candidateVersionFullEntryAIReassessments,6);
  assert.strictEqual(checked.bilingualCandidateVersionFullEntryAIReassessments,6);assert.strictEqual(checked.bilingualCandidateDimensionJudgments,66);
  assert.strictEqual(checked.canonicalCandidateVersionReports,14);
+ assert.strictEqual(checked.scopedClaudeAuthoredReports,3);assert.strictEqual(checked.scopedClaudeAuthoredJudgments,33);
+ assert.strictEqual(checked.scopedGuSenseRestrictionRecoveryReports,1);assert.strictEqual(checked.scopedKotobaMasterComparisonReports,1);assert.strictEqual(checked.scopedKoMasterHeadwordComparisonReports,1);
  assert.strictEqual(checked.scopedGuUsageScopeReports,1);assert.strictEqual(checked.scopedGuUsageScopeJudgments,11);
  assert.strictEqual(checked.koCandidateVersionFullEntryAIReassessments,1);assert.strictEqual(checked.koCandidateDimensionJudgments,11);
  assert.strictEqual(checked.scopedRelatedMasterLocaleAIRecommendations,1);
@@ -167,6 +177,17 @@ try{
   ['editorial-packet.json',packet,r=>r.records[5].alternativeCandidateFullEntryAssessment.previousCandidateFullEntryAssessment.editorialDecision='ACCEPT'],
   ['editorial-packet.json',packet,r=>r.scopedMasterLocaleDependencyProposalCount=0],
   ['editorial-packet.json',packet,r=>r.records[2].scopedGuUsageScopeAssessment.judgmentCount=10],
+  ['editorial-packet.json',packet,r=>r.records[2].scopedGuSenseRestrictionRecoveryAssessment.judgmentCount=10],
+  ['editorial-packet.json',packet,r=>r.records[2].scopedGuSenseRestrictionRecoveryAssessment.originalSource005Restrictions='RECONSTRUCTED'],
+  ['editorial-packet.json',packet,r=>r.records[2].scopedGuSenseRestrictionRecoveryAssessment.rationale='Forged'],
+  ['editorial-packet.json',packet,r=>r.records[0].scopedKotobaMasterComparisonAssessment.recommendation='AI_RECOMMEND_ACCEPT'],
+  ['editorial-packet.json',packet,r=>r.records[0].scopedKotobaMasterComparisonAssessment.exactModelVariant='NOT_EXPOSED'],
+  ['editorial-packet.json',packet,r=>r.records[0].scopedKotobaMasterComparisonAssessment.currentDraft={}],
+  ['editorial-packet.json',packet,r=>r.records[3].scopedKoMasterHeadwordComparisonAssessment.approvalImplied=true],
+  ['editorial-packet.json',packet,r=>r.records[3].scopedKoMasterHeadwordComparisonAssessment.distinctEntryCoverageIncrement=1],
+  ['editorial-packet.json',packet,r=>{r.records[5].scopedKoMasterHeadwordComparisonAssessment=r.records[3].scopedKoMasterHeadwordComparisonAssessment;}],
+  ['editorial-packet.json',packet,r=>r.scopedKotobaMasterComparisonJudgmentCount=12],
+  ['editorial-packet.json',packet,r=>r.scopedKoMasterHeadwordComparisonSelectionIds=[]],
   ['editorial-packet.json',packet,r=>r.records[2].scopedGuUsageScopeAssessment.sourcePayloadAvailability.sensePayloadPresent=true],
   ['editorial-packet.json',packet,r=>r.scopedGuUsageScopeAssessmentCount=0],
   ['editorial-packet.json',packet,r=>r.unappliedRelatedMasterGlossProposals=48],
