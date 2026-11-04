@@ -38,12 +38,13 @@ function row(record,id,index){
   suggested_decision:SUGGESTED[record.primaryAIRecommendation],owner_decision:'',owner_note:''});
 }
 // records: AI editorial packet records. excluded: selectionIds already decided or on an open sheet.
-function prepareSheet(records,{number,filter='ALL',size=40,excluded=[]}={}){
+// includeDecided: correction sheets that re-decide already-recorded entries (latest decision wins).
+function prepareSheet(records,{number,filter='ALL',size=40,excluded=[],includeDecided=false}={}){
  if(!Array.isArray(records))throw new TypeError('Packet records required');
  if(filter!=='ALL'&&!Object.hasOwn(SUGGESTED,filter))throw new Error('Unsupported filter');
  if(!Number.isInteger(size)||size<1||size>100)throw new RangeError('Sheet size must be 1..100');
  const id=sheetId(number),skip=new Set(excluded);
- for(const e of decisionsStore.latest())skip.add(e.selectionId);
+ if(!includeDecided)for(const e of decisionsStore.latest())skip.add(e.selectionId);
  const chosen=records.filter(r=>!skip.has(r.selectionId)&&(filter==='ALL'||r.primaryAIRecommendation===filter)).slice(0,size);
  return Object.freeze({schema:SHEET_SCHEMA,sheetId:id,filter,rows:Object.freeze(chosen.map((r,i)=>row(r,id,i))),
   decisionsRecorded:0,approvalImplied:false,promotionPerformed:false});
@@ -93,6 +94,8 @@ function importSheet(csvText,records,{reviewDate,store}={}){
   seen.add(r.selection_id);
   const record=live.get(r.selection_id);
   if(!record||record.sourceRef!==r.source_ref)throw new Error('Sheet line '+line+': unknown selection or source reference');
+  if(SUGGESTED[record.primaryAIRecommendation]!==r.suggested_decision&&r.owner_decision==='')
+   throw new Error('Sheet line '+line+' ('+r.selection_id+'): suggested_decision was edited; put your decision in owner_decision instead');
   if('sha256:'+snapshot(record)!==r.snapshot||SUGGESTED[record.primaryAIRecommendation]!==r.suggested_decision||record.primaryAIRecommendation!==r.ai_recommendation)
    throw new Error('Sheet line '+line+' ('+r.selection_id+'): entry content or AI recommendation changed since export; re-export');
   // Spreadsheet apps can rewrite display cells (e.g. full-width digits); restore the exported text.

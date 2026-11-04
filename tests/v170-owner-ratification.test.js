@@ -83,6 +83,7 @@ for(const edits of [
  [[2,'sheet_id','V170-OWNER-SHEET-009']],
  [[2,'selection_id',table[1][col('selection_id')]]]
 ])assert.throws(()=>ratification.importSheet(fill(table,edits),records,{reviewDate:'2026-11-04',store:empty}));
+assert.throws(()=>ratification.importSheet(fill(table,[[1,'suggested_decision','REJECT']]),records,{reviewDate:'2026-11-04',store:empty}),/put your decision in owner_decision/);
 assert.throws(()=>ratification.importSheet(csv.replace('owner_note','note'),records,{reviewDate:'2026-11-04',store:empty}),/header/);
 assert.throws(()=>ratification.importSheet(filled,records,{reviewDate:'4 Nov',store:empty}),/date/);
 assert.throws(()=>ratification.parseCsv('a,\ufffd\n'),/UTF-8/);
