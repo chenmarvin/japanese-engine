@@ -4,9 +4,9 @@ Reconciled **2026-10-30**. This is a verified implementation snapshot and pendin
 
 ## Current local baseline
 
-Repository checkout: `feature/v1.70-integrated-learning`. Latest verified implementation commit is `1a505d73536a4fe1bd0eab45ca7fd02416b2d208` (owner sheets 004–005 recorded); later commits on top of it are documentation only.
+Repository checkout: `feature/v1.70-integrated-learning`. Latest verified implementation commit is `483382f28ac63dd4f7f379e08a2fa29df47ddb39` (AGREE correction; 79 owner ACCEPT); later commits on top of it are documentation only.
 
-`node scripts/v170-verify-local.js` passed all 15 stages at `1a505d73536a4fe1bd0eab45ca7fd02416b2d208` with Node `v24.16.0` in `688421 ms` (start `2026-11-04T02:21:03.534Z`, finish `2026-11-04T02:32:31.960Z`), `githubCI: false`; results and six output hashes in `/tmp/v170-local-verification-UKwVrH/`. The verifier is now run from a fresh clone of the pushed branch in a scratch directory so owner sheet edits in the working copy cannot interrupt it. Local PASS does not mean GitHub CI PASS.
+`node scripts/v170-verify-local.js` passed all 15 stages at `483382f28ac63dd4f7f379e08a2fa29df47ddb39` with Node `v24.16.0` in `697955 ms` (start `2026-11-04T02:50:45.473Z`, finish `2026-11-04T03:02:23.428Z`), `githubCI: false`; results and six output hashes in `/tmp/v170-local-verification-BOIzrL/`. The verifier is now run from a fresh clone of the pushed branch in a scratch directory so owner sheet edits in the working copy cannot interrupt it. Local PASS does not mean GitHub CI PASS.
 
 **Merge rule (owner, 2026-11-04):** merge to `main` only once v1.70 is complete (release-readiness audit `readyForRelease: true`); no preview-milestone merge.
 
@@ -86,7 +86,7 @@ Resolves the deferred follow-up recorded in the three 2026-11-01 sections above.
 
 Editorial decisions were the bottleneck (0/500). Per owner choice, decisions are now made by **owner bulk ratification**: `scripts/v170-owner-ratification.js sheet` exports ~40-row CSV sheets to `docs/reviews/owner-sheets/` (see its README); the owner fills `owner_decision`; `import` records exactly those rows in `web/data/v170-owner-editorial-decisions.json` (`reviewerType: OWNER`, `reviewerId: PROJECT_OWNER`, sheet/row, content snapshot). Drifted or tampered rows are refused; stale recorded decisions fail `tests/v170-owner-ratification.test.js`. The release-readiness audit now reads owner decisions by default; tests that pinned 500 PENDING now require that only owner decisions leave PENDING (AI-only audit stays 500).
 
-**Recorded so far:** sheet 004 — 40 owner REJECT; sheet 005 — 39 owner REJECT + 1 owner DEFER (ＦＡＸ D-row 12). Status: 80 decided / 420 pending. **Open sheets:** 001 and 002 (80 AI-accept rows), 003 (6 AI-correct rows), 006 (next 40 AI-reject rows). Import now restores display cells rewritten by spreadsheet apps (Excel turned full-width １ into 1 on sheet 005) and writes the canonical sheet back.
+**Recorded so far:** 79 owner ACCEPT + 1 owner DEFER (ＦＡＸ); 420 pending. History: sheets 004–005 were filled with `AGREE`, which the importer read as "take the AI REJECT suggestion" while the owner meant "approve this word"; the 79 REJECT entries were voided (store `voids`, with reason) and, on the owner's explicit chat instruction after being told most duplicate approved Master words, re-recorded as ACCEPT via correction sheet 007. Ambiguous shorthands are now refused. Release audit: `editorialAccepted: 79`, `promotionEligible: 0` (collision/risk/promotion gates still apply). **Open sheets:** 001 and 002 (80 AI-accept rows), 003 (6 AI-correct rows), 006 (40 AI-reject rows). Import restores display cells rewritten by spreadsheet apps.
 
 **Ten priority cases:** the original five plus 改定 D151, 興業 D245, 虚 D256, 公 D261, 次点 D402 (`web/data/v170-extended-priority-cases.js`, governance doc updated). Selection only; no new assessment.
 
@@ -118,7 +118,7 @@ Editorial decisions were the bottleneck (0/500). Per owner choice, decisions are
 | 具 sense-restriction-recovery follow-up | **1 scoped recommendation / 11 judgments**, two fresh sources inspected 2026-11-01; actual model Claude / `claude-opus-4-8`; zero full-entry, candidate-version or distinct-entry increment |
 | 詞 Master-register-comparison follow-up | **1 scoped recommendation / 11 judgments**, two fresh sources inspected 2026-11-01; actual model Claude / `claude-opus-4-8`; zero full-entry, candidate-version or distinct-entry increment |
 | 児 Master-headword-comparison follow-up | **1 scoped recommendation / 11 judgments**, one fresh source inspected 2026-11-01; actual model Claude / `claude-opus-4-8`; zero full-entry, candidate-version or distinct-entry increment |
-| Editorial decisions | **79 owner REJECT + 1 owner DEFER (sheets 004–005) / 420 PENDING**, zero ACCEPT, zero promotions |
+| Editorial decisions | **79 owner ACCEPT + 1 owner DEFER / 420 PENDING** (79 misread REJECTs voided), zero promotions |
 | Heuristic risk inventory | **63 entries / 64 assignments**, all unresolved |
 
 Earlier limited AI scopes, contextual reading amendments and later supplements overlap these entries. Do not add overlapping counts to claim new vocabulary coverage. Full-entry means all dimensions were considered, not that all content is certified or gaps resolved. Rejection recommendations can concern suitability or additional-slot identity; they do not universally invalidate the Japanese forms.
