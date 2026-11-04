@@ -22,7 +22,7 @@ assert.strictEqual(new Set(result.links.map(l=>l.selectionId)).size,result.links
 assert.deepStrictEqual({n:result.newVocabularyEntries,m:result.masterEntriesChanged,p:result.promotionPerformed},{n:0,m:0,p:false});
 
 // Synthetic cases: shared kana without a cited ID is unresolved; non-ACCEPT never links; multiple cited uses rationale order.
-const fake=(id,headword,kana,text,rationale='')=>({selectionId:id,sourceRef:'Fixture:'+id,identity:{currentHeadword:headword,currentKana:kana},currentDraft:{meanings:{en:'x (variant spelling)'}},fullEntryAssessment:{rationale,notes:text}});
+const fake=(id,headword,kana,text,rationale='')=>({selectionId:id,sourceRef:'Fixture:'+id,primaryAIRecommendation:'REJECT_CANDIDATE',identity:{currentHeadword:headword,currentKana:kana},currentDraft:{meanings:{en:'x (variant spelling)'}},fullEntryAssessment:{rationale,notes:text}});
 const m1={id:'V900001',japanese:'記者',kana:'きしゃ'},m2={id:'V900002',japanese:'引く',kana:'ひく'},m3={id:'V900003',japanese:'弾く',kana:'ひく'};
 const syn=source.prepare({masterEntries:[m1,m2,m3],
  packetRecords:[fake('A','汽車','きしゃ','no citation'),fake('B','曳く','ひく','V900003','overlapping V900002 rather than V900003'),fake('C','轢く','ひく','V900002 V900003'),fake('D','惹く','ひく','V900002')],
@@ -39,6 +39,18 @@ const syn2=source.prepare({masterEntries:[m4,m5,m6,m7],
  ownerDecisions:['E','F','G'].map((x,i)=>({selectionId:x,decision:'ACCEPT',sheetId:'S',sheetRow:i+1}))});
 assert.deepStrictEqual(syn2.links.map(l=>[l.selectionId,l.masterId,l.basis]),[['E','V900004','AI_EXPLICIT_MATCH_PHRASE'],['F','V900006','CITED_ID_ENGLISH_MEANING_MATCH']]);
 assert.deepStrictEqual(syn2.unresolved.map(u=>u.selectionId),['G']);
+// DEFER entries never auto-link: a bare citation (各 vs 書く) is a new word; an explicit match phrase goes to the owner.
+const m8={id:'V900008',japanese:'書く',kana:'かく',meanings:{en:'write'}};
+const defer=(id,h,en,text)=>({...tie(id,h,'かく',en,text),primaryAIRecommendation:'DEFER_FOR_EVIDENCE'});
+const syn3=source.prepare({masterEntries:[m8],packetRecords:[defer('H','各','each; every','Same-kana Master 書く V900008 is a different verb'),defer('I','畫く','to write (historical spelling)','matches Master 書く V900008')],
+ ownerDecisions:[{selectionId:'H',decision:'ACCEPT',sheetId:'S',sheetRow:1},{selectionId:'I',decision:'ACCEPT',sheetId:'S',sheetRow:2}]});
+assert.deepStrictEqual(syn3.links,[]);assert.deepStrictEqual(syn3.ownerChoice.map(c=>[c.selectionId,c.possibleMasterIds]),[['I',['V900008']]]);
+assert(result.links.every(l=>l.basis==='OWNER_NOTE_ALT'||records.find(x=>x.selectionId===l.selectionId).primaryAIRecommendation==='REJECT_CANDIDATE'));
+// Owner note "alt: <approved headword>" links any ACCEPT; an unknown target is unresolved, never guessed.
+const syn4=source.prepare({masterEntries:[m8],packetRecords:[defer('J','畫く','to write','no phrase'),defer('K','掻く','to scratch','x')],
+ ownerDecisions:[{selectionId:'J',decision:'ACCEPT',sheetId:'S',sheetRow:1,ownerNote:'alt: 書く'},{selectionId:'K',decision:'ACCEPT',sheetId:'S',sheetRow:2,ownerNote:'ALT：搔く'}]});
+assert.deepStrictEqual(syn4.links.map(l=>[l.selectionId,l.masterId,l.basis]),[['J','V900008','OWNER_NOTE_ALT']]);
+assert.deepStrictEqual(syn4.unresolved.map(u=>[u.selectionId,u.reason]),[['K','OWNER_ALT_TARGET_NOT_FOUND']]);
 
 // Browser integration: detail panel and search use the generated data.
 const app=fs.readFileSync(path.join(__dirname,'..','web','app.js'),'utf8');

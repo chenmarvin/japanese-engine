@@ -1,9 +1,9 @@
 'use strict';
 // Owner-accepted v1.70 entries that duplicate an approved Master word become alternate
 // spellings on that word (owner direction 2026-11-04) instead of new vocabulary entries.
-// A link is made only to a Master ID the AI assessment cites with matching kana: shared kana alone
-// never proves the same word (記者／汽車). Several cited IDs are narrowed by the rules below;
-// anything still ambiguous stays unresolved for the owner.
+// A link is made only for an AI duplicate-slot rejection (REJECT_CANDIDATE) to a Master ID the assessment
+// cites with matching kana: shared kana alone never proves the same word (記者／汽車, 各／書く).
+// Several cited IDs are narrowed by the rules below; anything still ambiguous stays unresolved.
 const SCHEMA='V170-MASTER-ALTERNATE-SPELLINGS-1';
 const STATUS='OWNER_ACCEPTED_PROVISIONAL';
 function freeze(v){if(v&&typeof v==='object'){for(const c of Object.values(v))freeze(c);Object.freeze(v);}return v;}
@@ -14,7 +14,7 @@ function shares(a,b){const x=words(a);return [...words(b)].some(w=>x.has(w));}
 function prepare({masterEntries,packetRecords,ownerDecisions}){
  const master=new Map(masterEntries.map(e=>[e.id,e]));
  const records=new Map(packetRecords.map(r=>[r.selectionId,r]));
- const links=[],unresolved=[];
+ const links=[],unresolved=[],ownerChoice=[];
  for(const d of ownerDecisions){
   if(d.decision!=='ACCEPT')continue;
   const r=records.get(d.selectionId);
@@ -22,6 +22,15 @@ function prepare({masterEntries,packetRecords,ownerDecisions}){
   const spelling=r.identity.currentHeadword,kana=r.identity.currentKana;
   const sameKana=masterEntries.filter(e=>e.kana===kana);
   if(!sameKana.length)continue; // a new word, not a duplicate
+  // Owner override: owner_note "alt: <approved headword>" makes this an alternate spelling of that word.
+  const alt=/^\s*alt\s*[:：]\s*(\S+)/i.exec(d.ownerNote||'');
+  if(alt){
+   const target=sameKana.filter(e=>e.japanese===alt[1]||e.id===alt[1]);
+   if(target.length!==1){unresolved.push({selectionId:r.selectionId,spelling,kana,candidates:sameKana.map(e=>e.id),reason:'OWNER_ALT_TARGET_NOT_FOUND'});continue;}
+   if(target[0].japanese!==spelling)links.push({masterId:target[0].id,masterHeadword:target[0].japanese,kana,spelling,note:note(r.currentDraft?.meanings?.en),
+    selectionId:r.selectionId,sourceRef:r.sourceRef,ownerDecision:d.sheetId+'#'+d.sheetRow,basis:'OWNER_NOTE_ALT',status:STATUS});
+   continue;
+  }
   const text=JSON.stringify(r.fullEntryAssessment);
   const cited=[...new Set(text.match(/V\d{6}/g)||[])].filter(id=>master.get(id)?.kana===kana);
   // Several cited, in order: an explicit "matches/overlapping Master … Vnnnnnn" phrase; the first ID the
@@ -32,6 +41,13 @@ function prepare({masterEntries,packetRecords,ownerDecisions}){
   const meaningMatch=(cited.length?cited:sameKana.map(e=>e.id)).filter(id=>shares(master.get(id).meanings?.en,r.currentDraft?.meanings?.en));
   const [masterId,basis]=cited.length===1?[cited[0],'AI_CITED_MASTER_ID']:explicit.length===1?[explicit[0],'AI_EXPLICIT_MATCH_PHRASE']:
    first?[first,'AI_RATIONALE_FIRST_CITED_MASTER_ID']:cited.length>1&&meaningMatch.length===1?[meaningMatch[0],'CITED_ID_ENGLISH_MEANING_MATCH']:[];
+  // A citation alone is not identity: DEFER assessments cite same-kana Master words to say they differ
+  // (各 vs 書く, 今秋 vs 今週), and shared English words are too weak a signal. Auto-link only the AI's
+  // explicit duplicate-slot rejections; other entries with an explicit match phrase go to the owner.
+  if(r.primaryAIRecommendation!=='REJECT_CANDIDATE'){
+   if(explicit.length)ownerChoice.push({selectionId:r.selectionId,spelling,kana,possibleMasterIds:explicit,reason:'AI_MATCH_PHRASE_ON_NON_DUPLICATE_RECOMMENDATION'});
+   continue; // treated as a possible new word until the owner says otherwise
+  }
   if(!masterId){unresolved.push({selectionId:r.selectionId,spelling,kana,candidates:sameKana.map(e=>e.id),reason:cited.length?'MULTIPLE_CITED_MASTER_IDS':'NO_CITED_MASTER_ID'});continue;}
   const target=master.get(masterId);
   if(target.japanese===spelling)continue; // identical to the approved headword; nothing to add
@@ -43,7 +59,7 @@ function prepare({masterEntries,packetRecords,ownerDecisions}){
  const byMaster={};
  for(const l of links)(byMaster[l.masterId]||(byMaster[l.masterId]=[])).push({spelling:l.spelling,note:l.note,selectionId:l.selectionId,ownerDecision:l.ownerDecision});
  return freeze({schema:SCHEMA,status:STATUS,linkCount:links.length,masterWordCount:Object.keys(byMaster).length,
-  links,byMaster,unresolved,newVocabularyEntries:0,masterEntriesChanged:0,promotionPerformed:false});
+  links,byMaster,unresolved,ownerChoice,newVocabularyEntries:0,masterEntriesChanged:0,promotionPerformed:false});
 }
 // ownerDecisions may be passed explicitly (the import CLI passes the store it just wrote; require() caches the old file).
 function current(ownerDecisions=require('./v170-owner-editorial-decisions.js').latest()){

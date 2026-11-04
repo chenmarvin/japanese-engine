@@ -11,9 +11,10 @@ Each `V170-OWNER-SHEET-NNN.csv` lists provisional entries with the AI recommenda
    - `REVISE` — needs correction (say what in `owner_note`, e.g. "apply AI proposal");
    - `DEFER` — decide later, after more evidence.
    - leave blank — undecided; the row stays PENDING and will appear on a later sheet.
-3. Optional: add a reason or instruction in `owner_note` (for example "apply AI proposal" on a REVISE row).
-4. Do not edit any other column. `snapshot`, `ai_recommendation` and `suggested_decision` bind your decision to the exact content you saw; if the entry changed since export the import refuses the row.
-5. Save as **CSV UTF-8**. (In Excel: *Save As → "CSV UTF-8 (Comma delimited)"*. Plain "CSV" can corrupt Japanese/Chinese text and is refused.)
+3. **Another spelling of an approved word?** Write `ACCEPT` and put `alt: <approved headword>` in `owner_note` (for example `alt: そして` for 而して). The entry then becomes an alternate spelling of that word instead of a new word. Entries the AI rejected as duplicates are linked automatically; deferred entries never are.
+4. Optional: add a reason or instruction in `owner_note` (for example "apply AI proposal" on a REVISE row).
+5. Do not edit any other column. `snapshot`, `ai_recommendation` and `suggested_decision` bind your decision to the exact content you saw; if the entry changed since export the import refuses the row.
+6. Save as **CSV UTF-8**. (In Excel: *Save As → "CSV UTF-8 (Comma delimited)"*. Plain "CSV" can corrupt Japanese/Chinese text and is refused.)
 
 Then tell Claude the sheet is done, or run:
 

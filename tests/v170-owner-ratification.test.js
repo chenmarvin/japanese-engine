@@ -31,6 +31,16 @@ assert.deepStrictEqual(table[0],[...ratification.COLUMNS]);
 assert.strictEqual(table.length,6);
 assert.strictEqual(table[1][ratification.COLUMNS.indexOf('ai_rationale')],sheet.rows[0].ai_rationale);
 
+// approved_same_reading lists approved words sharing the reading; legacy-layout sheets (001–011) still import.
+assert(ratification.COLUMNS.includes('approved_same_reading')&&!ratification.LEGACY_COLUMNS.includes('approved_same_reading'));
+const legacyTable=ratification.parseCsv(ratification.toCsv(sheet,ratification.LEGACY_COLUMNS));
+legacyTable[1][ratification.LEGACY_COLUMNS.indexOf('owner_decision')]='ACCEPT';
+const legacy=ratification.importSheet(legacyTable.map(r=>r.join(',')).join('\r\n').replace(/^/,'')
+ .split('\r\n').map((line,i)=>i?ratification.toCsv({rows:[Object.fromEntries(ratification.LEGACY_COLUMNS.map((c,j)=>[c,legacyTable[i][j]]))]},ratification.LEGACY_COLUMNS).split('\r\n')[1]:line).join('\r\n'),records,{reviewDate:'2026-11-04',store:{schema:decisions.SCHEMA,decisions:[]}});
+assert.strictEqual(legacy.entries.length,1);
+assert(ratification.parseCsv(legacy.canonicalCsv)[0].join()===ratification.LEGACY_COLUMNS.join());
+const homophone=records.find(r=>r.identity.currentHeadword==='悪'&&r.identity.currentKana==='あく');
+if(homophone)assert(ratification.prepareSheet([homophone],{number:9,filter:'ALL',size:1,includeDecided:true}).rows[0].approved_same_reading.includes('開く'));
 // Untouched sheet records nothing: AI recommendations are not decisions.
 const untouched=ratification.importSheet(csv,records,{reviewDate:'2026-11-04',store:empty});
 assert.strictEqual(untouched.entries.length,0);assert.strictEqual(untouched.pending,5);
