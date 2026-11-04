@@ -4,11 +4,11 @@ Reconciled **2026-10-30**. This is a verified implementation snapshot and pendin
 
 ## Current local baseline
 
-Repository checkout: `feature/v1.70-integrated-learning`, full non-shallow history. Current local HEAD is `f4c4839e2fdca5c5eea316f6f04f40bf53112805`; the implementation commit is `49667f507b2f9d45205244d91d041aaa9b25385a`. The checkout was clean after the documentation commit. No remote refs or GitHub service were queried during this local continuation.
+Repository checkout: `feature/v1.70-integrated-learning`. Latest verified implementation commit is `6e2c37e790b81e54f19a04b43afcaae6ec94a9ca` (review-bundle binding of the three 2026-11-01 scoped reports); later commits on top of it are documentation only.
 
-`npm test` passed, and `node scripts/v170-verify-local.js` passed all 15 stages at implementation commit `49667f507b2f9d45205244d91d041aaa9b25385a` with Node `v22.23.4` in `688950 ms`. The summary records `githubCI: false`; it and six output hashes are retained in `/tmp/v170-local-verification-IXt4x4/`. The following documentation-only commit records that result and passed `git diff --check HEAD^ HEAD`. Local PASS does not mean GitHub CI PASS.
+`node scripts/v170-verify-local.js` passed all 15 stages at `6e2c37e790b81e54f19a04b43afcaae6ec94a9ca` with Node `v24.16.0` in `570256 ms` (start `2026-11-04T00:55:18.521Z`, finish `2026-11-04T01:04:48.778Z`). The summary records `githubCI: false`; it and six output hashes are retained in `/tmp/v170-local-verification-QMexSq/`. Local PASS does not mean GitHub CI PASS.
 
-The current increment integrates one separate 具／つま scoped recommendation / eleven judgments in the AI editorial packet and offline review bundle. It remains MEDIUM/DEFER, editorial PENDING, and adds no original full-entry, candidate-version, or distinct-entry coverage. The latest original report totals and all five priority deferrals remain as listed below. Owner direction is local Git only: do not fetch, push, merge, tag, release, change published version 1.60.0, or promote provisional vocabulary.
+Owner direction (2026-11-04): commit **and push** all work to `origin/feature/v1.70-integrated-learning` (now a GitHub remote, `chenmarvin/japanese-engine`) before finishing each task. This supersedes the earlier "do not push" / bundle-file `origin` note below. It does **not** authorize merging, tagging, releasing, changing published version 1.60.0, or promoting provisional vocabulary.
 
 ## Historical remote CI baseline
 
@@ -74,7 +74,11 @@ One new separate scoped recommendation / eleven judgments was added for `V170S00
 
 Implementation: a new frozen, fail-closed `prepare`/`validate` module (`web/data/v170-ai-ko-master-headword-comparison.js`), wired into the editorial packet as `scopedKoMasterHeadwordComparisonAssessment` with corresponding count/judgment/selection-ID summary fields and a markdown paragraph, mirroring the 具 and 詞 scoped-module pattern. The markdown report's header was written in the correct `Actual model: \`Claude\`.` format from the start this time, and `npm test` (full suite, 1,113-line log, no assertion errors) was run and confirmed passing **before** this entry was added to the handoff — applying the lesson from the earlier self-correction. `scripts/v170-review-bundle.js` was again **not** updated — same deferred follow-up as the 具 and 詞 scoped reports.
 
-No Source005 record, draft, original AI assessment, Master entry, risk flag, or generated browser corpus changed. All original counts remain unchanged. This is currently uncommitted in the working tree, pending the owner's decision on whether to commit and push.
+No Source005 record, draft, original AI assessment, Master entry, risk flag, or generated browser corpus changed. All original counts remain unchanged. This increment was committed as `5d6f579`.
+
+## 2026-11-04 — 2026-11-01 scoped reports bound into the review bundle (actual model: Claude Opus 5.5)
+
+Resolves the deferred follow-up recorded in the three 2026-11-01 sections above. `scripts/v170-review-bundle.js` now hash-locks the 具 sense-restriction-recovery, 詞 Master-register-comparison and 児 Master-headword-comparison reports (canonical digests `53b32894…`, `d51861b4…`, `3b2f37dc…`), requires each to sit on exactly its one priority row, checks packet counts/selection IDs and Markdown summary lines, checks Claude / `claude-opus-4-8` provenance, MEDIUM/DEFER/PENDING status and zero-increment counters, and binds each report's source snapshot, current draft and original full-entry assessment to the row. The manifest scope reports `scopedClaudeAuthoredReports: 3` / `scopedClaudeAuthoredJudgments: 33` plus one counter per report. `tests/v170-ai-review-bundle.test.js` gained eleven tamper cases. Integrity checks only — no new assessment, evidence, proposal, editorial decision or promotion; all counts in the ledger below are unchanged.
 
 ## Scope ledger
 

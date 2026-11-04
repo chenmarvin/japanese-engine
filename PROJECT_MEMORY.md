@@ -6,9 +6,13 @@
 **R6-004 documentation integration:** PR #59 merged into `main` as `37abb2920ecd069d10492de94838a9d62bccaad3`  
 **Current package:** `1.60.0` (published baseline; v1.70 remains provisional development)  
 **Latest published baseline:** `v1.60.0` (historical tags and releases preserved)  
-**Last synchronized:** 2026-10-30
+**Last synchronized:** 2026-11-04
 
 **Project authorization preference (2026-10-29):** Treat requests and explicit authorizations as project-level context that persists across conversations where this memory is available. Before asking for routine details or renewed approval, inspect this memory, the current handoff, and prior recorded authorization. Continue already-authorized local development and verification without session-by-session reapproval. Record scope and boundaries here when they change. This preference cannot override platform/environment permission gates or grant access the tools do not provide; request escalation only when the actual platform requires it.
+
+**Push authorization (owner instruction, 2026-11-04):** Commit and push all work to `origin/feature/v1.70-integrated-learning` (GitHub `chenmarvin/japanese-engine`) before finishing each task. This supersedes earlier "no push" notes. Merge, tag, release, published-version change and promotion remain unauthorized.
+
+**Latest v1.70 state (2026-11-04):** Three 2026-11-01 Claude-authored scoped reports (具, 詞, 児; 1/11 each, MEDIUM/DEFER, PENDING) are now hash-locked in the offline review bundle. 15-stage local verifier PASS at `6e2c37e790b81e54f19a04b43afcaae6ec94a9ca` (Node v24.16.0, 570,256 ms). See the [current handoff](docs/development/v170-current-handoff.md). All ledger counts unchanged.
 
 **Assessment model-label rule (owner instruction, 2026-10-29):** For new assessments, record the actual model identity exposed by the active runtime; label a review GPT-6 only when GPT-6 performed it. If the runtime exposes the GPT-6 family but not its exact serving variant, record family `GPT-6` and exact variant `NOT_EXPOSED`; never invent the variant. Do not infer identity from legacy reviewer designation or another report. Historical `reviewerId: GPT-6` fields remain preserved designation metadata; original report headers say exact serving-model ID `NOT_EXPOSED`. New summaries must describe that original identity as unverified. The latest two candidate reports identify actual model `gpt-6-luna`; the 2026-10-30 具 supplement records GPT-6 family with exact variant not exposed.
 
