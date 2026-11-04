@@ -81,7 +81,7 @@ function importSheet(csvText,records,{reviewDate,store}={}){
  if(!table.length||table[0].join(',')!==COLUMNS.join(','))throw new Error('Sheet header changed; re-export the sheet');
  const live=new Map(records.map(r=>[r.selectionId,r]));
  const prior=decisionsStore.history(store);
- const entries=[],seen=new Set();let id=null;
+ const entries=[],seen=new Set(),canonicalRows=[],displayCorrections=[];let id=null;
  table.slice(1).forEach((cells,index)=>{
   const line=index+2;
   if(cells.length!==COLUMNS.length)throw new Error('Sheet line '+line+': wrong column count');
@@ -94,6 +94,10 @@ function importSheet(csvText,records,{reviewDate,store}={}){
   if(!record||record.sourceRef!==r.source_ref)throw new Error('Sheet line '+line+': unknown selection or source reference');
   if('sha256:'+snapshot(record)!==r.snapshot||SUGGESTED[record.primaryAIRecommendation]!==r.suggested_decision||record.primaryAIRecommendation!==r.ai_recommendation)
    throw new Error('Sheet line '+line+' ('+r.selection_id+'): entry content or AI recommendation changed since export; re-export');
+  // Spreadsheet apps can rewrite display cells (e.g. full-width digits); restore the exported text.
+  const exported=row(record,id,Number(r.row)-1);
+  for(const c of COLUMNS)if(c!=='owner_decision'&&c!=='owner_note'&&exported[c]!==r[c])displayCorrections.push({line,selectionId:r.selection_id,column:c,found:r[c],restored:exported[c]});
+  canonicalRows.push({...exported,owner_decision:r.owner_decision,owner_note:r.owner_note});
   const raw=r.owner_decision.toUpperCase();
   if(!raw)return;
   const agreed=AGREE.includes(raw),decision=agreed?r.suggested_decision:raw;
@@ -105,6 +109,7 @@ function importSheet(csvText,records,{reviewDate,store}={}){
  });
  if(id===null)throw new Error('Sheet has no rows');
  return Object.freeze({sheetId:id,rows:seen.size,entries:Object.freeze(entries),pending:seen.size-entries.length,
+  canonicalCsv:toCsv({rows:canonicalRows}),displayCorrections:Object.freeze(displayCorrections),
   approvalImplied:false,promotionPerformed:false});
 }
 // Decisions whose content changed after ratification no longer apply and must be re-ratified.

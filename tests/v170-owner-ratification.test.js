@@ -42,6 +42,13 @@ const fill=(rows,edits)=>{const t=clone(rows);for(const [i,name,value]of edits)t
 const filled=fill(table,[[1,'owner_decision','agree'],[2,'owner_decision','REJECT'],[2,'owner_note','Example too formal, "too stiff"'],[3,'owner_decision','y'],[4,'owner_decision','Defer']]);
 const result=ratification.importSheet(filled,records,{reviewDate:'2026-11-04',store:empty});
 assert.strictEqual(result.entries.length,4);assert.strictEqual(result.pending,1);
+assert.deepStrictEqual(result.displayCorrections,[]);
+// Spreadsheet rewrites of display cells are reported and restored, never fed into decisions.
+const mangled=ratification.importSheet(fill(table,[[1,'owner_decision','AGREE'],[1,'headword','1'],[2,'example_en','2026/11/4']]),records,{reviewDate:'2026-11-04',store:empty});
+assert.deepStrictEqual(mangled.displayCorrections.map(c=>c.column),['headword','example_en']);
+const restored=ratification.parseCsv(mangled.canonicalCsv);
+assert.strictEqual(restored[1][col('headword')],table[1][col('headword')]);assert.strictEqual(restored[2][col('example_en')],table[2][col('example_en')]);
+assert.strictEqual(restored[1][col('owner_decision')],'AGREE');
 assert.deepStrictEqual(result.entries.map(e=>e.decision),['ACCEPT','REJECT','ACCEPT','DEFER']);
 assert.deepStrictEqual(result.entries.map(e=>e.agreedWithAI),[true,false,true,false]);
 assert(result.entries.every(e=>e.reviewerType==='OWNER'&&e.reviewerId==='PROJECT_OWNER'&&e.sheetId==='V170-OWNER-SHEET-001'));

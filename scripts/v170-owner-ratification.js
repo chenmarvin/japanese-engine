@@ -44,8 +44,9 @@ function importFile(args){
  const next={...store,decisions:[...store.decisions,...result.entries]};
  decisions.history(next); // validate before writing
  fs.writeFileSync(storePath,JSON.stringify(next,null,2)+'\n');
+ fs.writeFileSync(file,result.canonicalCsv); // keep the committed sheet byte-faithful to the export plus owner columns
  const counts={};for(const e of result.entries)counts[e.decision]=(counts[e.decision]||0)+1;
- return {sheetId:result.sheetId,rows:result.rows,recorded:result.entries.length,leftPending:result.pending,counts,promotionPerformed:false};
+ return {sheetId:result.sheetId,rows:result.rows,recorded:result.entries.length,leftPending:result.pending,counts,displayCorrections:result.displayCorrections,promotionPerformed:false};
 }
 function status(){
  const store=readStore(),records=packetRecords(),latest=decisions.latest(store);
