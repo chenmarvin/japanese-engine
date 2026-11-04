@@ -6,7 +6,9 @@ const resolution=require('./v170-linguistic-risk-resolution.js');
 const review=require('./v170-linguistic-review-manifest.js');
 const promotion=require('./v170-controlled-promotion-review.js');
 const riskQueue=require('./v170-linguistic-risk-review-queue.js');
-function audit(decisions=[],riskResolutions=[],proposals=[]){
+const ownerDecisions=require('./v170-owner-editorial-decisions.js');
+// Default decisions are the owner's recorded ratifications; staleness is enforced by tests/v170-owner-ratification.test.js.
+function audit(decisions=ownerDecisions.manifestDecisions(),riskResolutions=[],proposals=[]){
  const source=workbook.prepare();
  const rows=source.batches.flatMap(b=>b.records);
  const manifest=review.manifest(source,decisions);

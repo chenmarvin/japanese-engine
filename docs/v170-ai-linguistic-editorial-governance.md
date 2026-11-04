@@ -26,6 +26,10 @@ Use authoritative Japanese dictionary sources where available. Do not invent URL
 3. The owner reviews the consolidated report, outstanding exceptions, and CI/regression results.
 4. **Only an explicit subsequent owner authorization** may enable a controlled promotion implementation. This policy approval is not that authorization.
 
+## Owner bulk ratification (owner instruction, 2026-11-04)
+
+Editorial decisions are made by the owner in bulk. Claude prepares ratification sheets (`docs/reviews/owner-sheets/`, ~40 rows each) showing each entry's current draft, risks, AI recommendation, rationale and any candidate change. The owner fills `owner_decision` per row (`AGREE` with the mapped suggestion, or `ACCEPT`/`REVISE`/`REJECT`/`DEFER`; blank stays PENDING). `scripts/v170-owner-ratification.js import` records exactly those entries in `web/data/v170-owner-editorial-decisions.json` with `reviewerType: OWNER`, `reviewerId: PROJECT_OWNER`, sheet ID/row and a content snapshot. Rows whose content or AI recommendation changed since export are refused; recorded decisions that go stale fail the test suite. Claude never fills `owner_decision` or creates owner decisions. The release-readiness audit reads these decisions by default. An owner ACCEPT is an editorial decision; it does not close linguistic risk flags or perform promotion.
+
 ## Compatibility with existing controls
 Existing `v170-linguistic-risk-resolution.js`, `v170-editorial-review-dossier.js`, `v170-linguistic-review-manifest.js`, and `v170-controlled-promotion-review.js` retain their current requirements until a separately tested, explicit AI-review schema is implemented. Do not pass AI recommendations into legacy `reviewerId` fields as if they were completed independent human reviews. Do not synthesize 500 `ACCEPT` decisions.
 
@@ -37,6 +41,13 @@ A flagged record remains blocked if its evidence is missing, contradictory, low-
 - `V170S005D000347` 具/つま — source headword/gloss conflict.
 - `V170S005D000376` 児/こ — ordinary lexical usage vs bound form.
 - `V170S005D000396` 事由/じゆう — register, curriculum suitability and bilingual sense.
+
+Added 2026-11-04 (owner-directed expansion to ten; see `web/data/v170-extended-priority-cases.js`):
+- `V170S005D000151` 改定/かいじょう — source kana conflicts with drafted かいてい.
+- `V170S005D000245` 興業/こうぎょう — selected sense and slot value beside 工業.
+- `V170S005D000256` 虚/そら — compound-only example (虚偽).
+- `V170S005D000261` 公/きみ — compound-only example (公園); literary pronoun.
+- `V170S005D000402` 次点/じてん — electoral sense amendment and gloss accuracy.
 
 The existing 18 provisional contextual reading amendments also require independent evidence assessment; no amendment is automatically accepted.
 
