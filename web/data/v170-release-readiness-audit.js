@@ -7,6 +7,7 @@ const review=require('./v170-linguistic-review-manifest.js');
 const promotion=require('./v170-controlled-promotion-review.js');
 const riskQueue=require('./v170-linguistic-risk-review-queue.js');
 const ownerDecisions=require('./v170-owner-editorial-decisions.js');
+const alternateSpellings=require('./v170-alternate-spellings.js');
 // Default decisions are the owner's recorded ratifications; staleness is enforced by tests/v170-owner-ratification.test.js.
 function audit(decisions=ownerDecisions.manifestDecisions(),riskResolutions=[],proposals=[]){
  const source=workbook.prepare();
@@ -26,6 +27,8 @@ function audit(decisions=ownerDecisions.manifestDecisions(),riskResolutions=[],p
  return Object.freeze({
   target:2000,approvedBaseline:1500,allocated:rows.length,
   provisional:source.provisionalContentCount,editorialAccepted:manifest.counts.ACCEPT,
+  // Accepted duplicates attach to approved words as alternate spellings; they never add vocabulary.
+  acceptedAsAlternateSpelling:Object.values(alternateSpellings.byMaster).reduce((n,list)=>n+list.length,0),
   riskFlagged:risks.flaggedCount,riskUnflagged:unflagged,
   riskResolved:outstandingQueue.resolved,riskOutstanding:outstandingQueue.outstanding,
   riskResolutionsUnapplied:outstandingQueue.unappliedCorrections,

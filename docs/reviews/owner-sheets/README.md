@@ -26,6 +26,7 @@ Decisions are appended to `web/data/v170-owner-editorial-decisions.json` (review
 
 ## What a decision does and does not do
 
+- `ACCEPT` on an entry that duplicates an approved word (same reading, and the AI assessment cites that word) attaches it to the approved word as an **alternate spelling** (shown as 其他寫法 / Also written on the word page, and searchable) instead of adding a new word. It does not count toward the 2,000. See `web/data/v170-alternate-spellings-source.js`.
 - `ACCEPT` counts toward editorial review completion in the release-readiness audit. It does **not** promote the entry: unresolved linguistic risk flags and the controlled-promotion gate still apply.
 - `REJECT` removes the entry from the 2,000-word path; a replacement candidate is then needed.
 - `REVISE` marks the entry for correction (an AI proposal or your note); the revised entry needs a fresh sheet row after the change, because its snapshot changes.

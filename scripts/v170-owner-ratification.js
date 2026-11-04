@@ -45,8 +45,9 @@ function importFile(args){
  decisions.history(next); // validate before writing
  fs.writeFileSync(storePath,JSON.stringify(next,null,2)+'\n');
  fs.writeFileSync(file,result.canonicalCsv); // keep the committed sheet byte-faithful to the export plus owner columns
+ const alternates=require('./v170-generate-alternate-spellings.js').generate(decisions.latest(next)); // ACCEPTed duplicates become alternate spellings
  const counts={};for(const e of result.entries)counts[e.decision]=(counts[e.decision]||0)+1;
- return {sheetId:result.sheetId,rows:result.rows,recorded:result.entries.length,leftPending:result.pending,counts,displayCorrections:result.displayCorrections,promotionPerformed:false};
+ return {sheetId:result.sheetId,rows:result.rows,recorded:result.entries.length,leftPending:result.pending,counts,displayCorrections:result.displayCorrections,alternateSpellings:alternates,promotionPerformed:false};
 }
 function status(){
  const store=readStore(),records=packetRecords(),latest=decisions.latest(store);
@@ -55,7 +56,8 @@ function status(){
  const audit=require('../web/data/v170-release-readiness-audit.js').audit(decisions.manifestDecisions(store).filter(d=>!stale.has(d.selectionId)));
  return {entries:records.length,decided:latest.length,pending:records.length-latest.length,counts,
   agreedWithAI:latest.filter(e=>e.agreedWithAI).length,stale:[...stale],
-  openSheets:sheetFiles().filter(f=>!new Set(latest.map(e=>e.sheetId)).has(f.slice(0,-4))).map(f=>f.slice(0,-4)),
+  openSheets:sheetFiles().filter(f=>!new Set(decisions.history(store).map(e=>e.sheetId)).has(f.slice(0,-4))).map(f=>f.slice(0,-4)),
+  acceptedAsAlternateSpelling:audit.acceptedAsAlternateSpelling,acceptedAsPossibleNewWords:counts.ACCEPT-audit.acceptedAsAlternateSpelling,
   readyForRelease:audit.readyForRelease,blockers:audit.blockers};
 }
 if(require.main===module){
