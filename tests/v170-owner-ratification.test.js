@@ -19,7 +19,7 @@ manifest(workbook,decisions.manifestDecisions());
 
 // Export: rows are blank for the owner and carry the AI suggestion separately.
 const empty={schema:decisions.SCHEMA,decisions:[]};
-const sheet=ratification.prepareSheet(records,{number:1,filter:'AI_RECOMMEND_ACCEPT',size:5});
+const sheet=ratification.prepareSheet(records,{number:1,filter:'AI_RECOMMEND_ACCEPT',size:5,includeDecided:true});
 assert.strictEqual(sheet.sheetId,'V170-OWNER-SHEET-001');
 assert.strictEqual(sheet.rows.length,5);
 assert(sheet.rows.every(r=>r.owner_decision===''&&r.suggested_decision==='ACCEPT'&&/^sha256:[a-f0-9]{64}$/.test(r.snapshot)&&r.headword&&r.english&&r.chinese_zh_tw));
@@ -61,7 +61,7 @@ assert.strictEqual(a.editorialAccepted,2);assert.strictEqual(a.readyForRelease,f
 assert(a.blockers.includes('EDITORIAL_REVIEW_INCOMPLETE'));
 
 // Decided and open rows are not offered again; latest decision wins on a correction sheet.
-const next=ratification.prepareSheet(records,{number:2,filter:'AI_RECOMMEND_ACCEPT',size:5,excluded:sheet.rows.map(r=>r.selection_id)});
+const next=ratification.prepareSheet(records,{number:2,filter:'AI_RECOMMEND_ACCEPT',size:5,includeDecided:true,excluded:sheet.rows.map(r=>r.selection_id)});
 assert(!next.rows.some(r=>sheet.rows.some(s=>s.selection_id===r.selection_id)));
 assert.throws(()=>ratification.importSheet(filled,records,{reviewDate:'2026-11-04',store}),/already imported/);
 const correction={...clone(result.entries[1]),decision:'ACCEPT',sheetId:'V170-OWNER-SHEET-002',evidence:'Owner ratification V170-OWNER-SHEET-002 row 1: ACCEPT'};
@@ -71,6 +71,9 @@ assert.strictEqual(decisions.latest({schema:decisions.SCHEMA,decisions:[...store
 const voidedStore={...store,voids:[{selectionId:result.entries[0].selectionId,sheetId:'V170-OWNER-SHEET-001',sheetRow:1,voidedOn:'2026-11-04',reason:'test'}]};
 assert(!decisions.latest(voidedStore).some(e=>e.selectionId===result.entries[0].selectionId));
 assert.throws(()=>decisions.latest({...store,voids:[{selectionId:'X',sheetId:'V170-OWNER-SHEET-001',sheetRow:1,voidedOn:'2026-11-04',reason:'x'}]}),/void/);
+// Without includeDecided, entries with a recorded owner decision are not offered again.
+const decidedIds=new Set(decisions.latest().map(e=>e.selectionId));
+assert(!ratification.prepareSheet(records,{number:3,filter:'ALL',size:100}).rows.some(r=>decidedIds.has(r.selection_id)));
 // Tampering and drift are rejected.
 for(const edits of [
  [[1,'owner_decision','APPROVE']],

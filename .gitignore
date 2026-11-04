@@ -37,3 +37,6 @@ venv/
 *-ssh.txt
 *-ssh.txt.pub
 id_*
+
+# Office lock files
+~$*
