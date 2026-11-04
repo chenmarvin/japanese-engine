@@ -1,14 +1,20 @@
 'use strict';
 const assert=require('assert');
 const {audit}=require('../web/data/v170-release-readiness-audit.js');
+const owner=require('../web/data/v170-owner-editorial-decisions.js').latest();
+const ownerCount=d=>owner.filter(e=>e.decision===d).length;
+// AI-only baseline: no decisions are inferred without owner ratification.
+const aiOnly=audit([]);
+assert.strictEqual(aiOnly.reviewDecisionCounts.PENDING,500);assert.strictEqual(aiOnly.editorialAccepted,0);
 const a=audit();
 assert.strictEqual(a.target,2000);
 assert.strictEqual(a.approvedBaseline,1500);
 assert.strictEqual(a.allocated,500);
 assert.strictEqual(a.provisional,500);
-assert.strictEqual(a.editorialAccepted,0);
-assert.strictEqual(a.reviewDecisionCounts.PENDING,500);
-assert.strictEqual(a.reviewDecisionCounts.ACCEPT,0);
+assert.strictEqual(a.editorialAccepted,ownerCount('ACCEPT'));
+assert.strictEqual(a.reviewDecisionCounts.PENDING,500-owner.length);
+for(const d of ['REVISE','REJECT','DEFER'])assert.strictEqual(a.reviewDecisionCounts[d],ownerCount(d));
+assert.strictEqual(a.reviewDecisionCounts.ACCEPT,ownerCount('ACCEPT'));
 assert.deepStrictEqual(a.promotionBlockerCounts,{});
 assert(Object.isFrozen(a.reviewDecisionCounts)&&Object.isFrozen(a.promotionBlockerCounts));
 assert(a.riskFlagged>=10);

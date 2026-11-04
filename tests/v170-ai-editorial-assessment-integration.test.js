@@ -178,7 +178,8 @@ for(const row of remainingSourceHandoff.records){
  assert.strictEqual(row.sourceSnapshot.review.controlledPos,null);
 }
 assert.strictEqual(readiness.audit().approvedTotal,1500);
-assert.strictEqual(readiness.audit().reviewDecisionCounts.PENDING,500);
+// Only recorded owner ratifications move entries out of PENDING; AI assessment never does.
+assert.strictEqual(readiness.audit().reviewDecisionCounts.PENDING,500-require('../web/data/v170-owner-editorial-decisions.js').latest().length);
 assert.strictEqual(readiness.audit().riskResolved,0);
 assert.strictEqual(JSON.stringify(master.entries),before);
 assert.strictEqual(JSON.stringify(workbook.prepare()),sourceBefore);
@@ -378,7 +379,8 @@ for(const row of proposalRechecks.records){
  assert.throws(()=>resolution.assess([row]),row.baseFullEntryAssessment.original.draft.linguisticRisks.length?/disposition/:/Unknown linguistic risk selection/);
 }
 assert.strictEqual(readiness.audit().approvedTotal,1500);
-assert.strictEqual(readiness.audit().reviewDecisionCounts.PENDING,500);
+// Only recorded owner ratifications move entries out of PENDING; AI assessment never does.
+assert.strictEqual(readiness.audit().reviewDecisionCounts.PENDING,500-require('../web/data/v170-owner-editorial-decisions.js').latest().length);
 assert.strictEqual(readiness.audit().riskResolved,0);
 assert.strictEqual(JSON.stringify(master.entries),before);
 assert.strictEqual(JSON.stringify(workbook.prepare()),sourceBefore);
@@ -419,7 +421,8 @@ const sourceCapabilityReport={schema:'V170-AI-SOURCE-CAPABILITY-1',scope:'SIX_FR
 assert.strictEqual(sourceCapabilityRecords.length,6);
 assert.strictEqual(new Set(sourceCapabilityRecords.map(r=>r.sourceRef)).size,6);
 assert.strictEqual(readiness.audit().approvedTotal,1500);
-assert.strictEqual(readiness.audit().reviewDecisionCounts.PENDING,500);
+// Only recorded owner ratifications move entries out of PENDING; AI assessment never does.
+assert.strictEqual(readiness.audit().reviewDecisionCounts.PENDING,500-require('../web/data/v170-owner-editorial-decisions.js').latest().length);
 assert.strictEqual(readiness.audit().riskResolved,0);
 const editorialPacket=require('../web/data/v170-ai-editorial-packet.js');
 const ownerPacket=editorialPacket.prepare();
@@ -520,7 +523,8 @@ for(const row of ownerPacket.records){
  assert.throws(()=>resolution.assess([row]),row.linguisticRisks.length?/disposition/:/Unknown linguistic risk selection/);
 }
 assert.strictEqual(readiness.audit().approvedTotal,1500);
-assert.strictEqual(readiness.audit().reviewDecisionCounts.PENDING,500);
+// Only recorded owner ratifications move entries out of PENDING; AI assessment never does.
+assert.strictEqual(readiness.audit().reviewDecisionCounts.PENDING,500-require('../web/data/v170-owner-editorial-decisions.js').latest().length);
 assert.strictEqual(readiness.audit().riskResolved,0);
 assert.strictEqual(JSON.stringify(master.entries),before);
 assert.strictEqual(JSON.stringify(workbook.prepare()),sourceBefore);
