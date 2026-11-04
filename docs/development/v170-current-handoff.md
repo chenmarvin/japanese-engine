@@ -4,9 +4,11 @@ Reconciled **2026-10-30**. This is a verified implementation snapshot and pendin
 
 ## Current local baseline
 
-Repository checkout: `feature/v1.70-integrated-learning`. Latest verified implementation commit is `6e2c37e790b81e54f19a04b43afcaae6ec94a9ca` (review-bundle binding of the three 2026-11-01 scoped reports); later commits on top of it are documentation only.
+Repository checkout: `feature/v1.70-integrated-learning`. Latest verified implementation commit is `78deb86e1933cdc23c9306a343ca989d52b78bd8` (owner ratification flow + first owner decisions); later commits on top of it are documentation only.
 
-`node scripts/v170-verify-local.js` passed all 15 stages at `6e2c37e790b81e54f19a04b43afcaae6ec94a9ca` with Node `v24.16.0` in `570256 ms` (start `2026-11-04T00:55:18.521Z`, finish `2026-11-04T01:04:48.778Z`). The summary records `githubCI: false`; it and six output hashes are retained in `/tmp/v170-local-verification-QMexSq/`. Local PASS does not mean GitHub CI PASS.
+`node scripts/v170-verify-local.js` passed all 15 stages at `78deb86e1933cdc23c9306a343ca989d52b78bd8` with Node `v24.16.0` in `624601 ms` (start `2026-11-04T01:54:40.121Z`, finish `2026-11-04T02:05:04.722Z`), `githubCI: false`; results and six output hashes in `/tmp/v170-local-verification-vOUSOk/`. Local PASS does not mean GitHub CI PASS.
+
+**Merge rule (owner, 2026-11-04):** merge to `main` only once v1.70 is complete (release-readiness audit `readyForRelease: true`); no preview-milestone merge.
 
 Owner direction (2026-11-04): commit **and push** all work to `origin/feature/v1.70-integrated-learning` (now a GitHub remote, `chenmarvin/japanese-engine`) before finishing each task. This supersedes the earlier "do not push" / bundle-file `origin` note below. It does **not** authorize merging, tagging, releasing, changing published version 1.60.0, or promoting provisional vocabulary.
 
@@ -80,6 +82,16 @@ No Source005 record, draft, original AI assessment, Master entry, risk flag, or 
 
 Resolves the deferred follow-up recorded in the three 2026-11-01 sections above. `scripts/v170-review-bundle.js` now hash-locks the 具 sense-restriction-recovery, 詞 Master-register-comparison and 児 Master-headword-comparison reports (canonical digests `53b32894…`, `d51861b4…`, `3b2f37dc…`), requires each to sit on exactly its one priority row, checks packet counts/selection IDs and Markdown summary lines, checks Claude / `claude-opus-4-8` provenance, MEDIUM/DEFER/PENDING status and zero-increment counters, and binds each report's source snapshot, current draft and original full-entry assessment to the row. The manifest scope reports `scopedClaudeAuthoredReports: 3` / `scopedClaudeAuthoredJudgments: 33` plus one counter per report. `tests/v170-ai-review-bundle.test.js` gained eleven tamper cases. Integrity checks only — no new assessment, evidence, proposal, editorial decision or promotion; all counts in the ledger below are unchanged.
 
+## 2026-11-04 — Owner bulk ratification and ten priority cases (actual model: Claude Opus 5.5)
+
+Editorial decisions were the bottleneck (0/500). Per owner choice, decisions are now made by **owner bulk ratification**: `scripts/v170-owner-ratification.js sheet` exports ~40-row CSV sheets to `docs/reviews/owner-sheets/` (see its README); the owner fills `owner_decision`; `import` records exactly those rows in `web/data/v170-owner-editorial-decisions.json` (`reviewerType: OWNER`, `reviewerId: PROJECT_OWNER`, sheet/row, content snapshot). Drifted or tampered rows are refused; stale recorded decisions fail `tests/v170-owner-ratification.test.js`. The release-readiness audit now reads owner decisions by default; tests that pinned 500 PENDING now require that only owner decisions leave PENDING (AI-only audit stays 500).
+
+**Recorded so far:** sheet 004 — 40 owner REJECT decisions (all agreeing with AI REJECT_CANDIDATE). Status: 40 decided / 460 pending. **Open sheets:** 001 and 002 (80 AI-accept rows), 003 (6 AI-correct rows), 005 (next 40 AI-reject rows).
+
+**Ten priority cases:** the original five plus 改定 D151, 興業 D245, 虚 D256, 公 D261, 次点 D402 (`web/data/v170-extended-priority-cases.js`, governance doc updated). Selection only; no new assessment.
+
+**Supply gap to watch:** each owner REJECT needs a replacement candidate to reach 2,000. The reserve holds 96 distinct Source005 selections plus the 100-entry supplementary workbook; ~193 AI rejects plus unresolved defers exceed that, so further candidate sourcing will be needed.
+
 ## Scope ledger
 
 | Measure | Verified scope and status |
@@ -106,7 +118,7 @@ Resolves the deferred follow-up recorded in the three 2026-11-01 sections above.
 | 具 sense-restriction-recovery follow-up | **1 scoped recommendation / 11 judgments**, two fresh sources inspected 2026-11-01; actual model Claude / `claude-opus-4-8`; zero full-entry, candidate-version or distinct-entry increment |
 | 詞 Master-register-comparison follow-up | **1 scoped recommendation / 11 judgments**, two fresh sources inspected 2026-11-01; actual model Claude / `claude-opus-4-8`; zero full-entry, candidate-version or distinct-entry increment |
 | 児 Master-headword-comparison follow-up | **1 scoped recommendation / 11 judgments**, one fresh source inspected 2026-11-01; actual model Claude / `claude-opus-4-8`; zero full-entry, candidate-version or distinct-entry increment |
-| Editorial decisions | **500 PENDING**, zero applied approvals |
+| Editorial decisions | **40 owner REJECT (sheet 004) / 460 PENDING**, zero ACCEPT, zero promotions |
 | Heuristic risk inventory | **63 entries / 64 assignments**, all unresolved |
 
 Earlier limited AI scopes, contextual reading amendments and later supplements overlap these entries. Do not add overlapping counts to claim new vocabulary coverage. Full-entry means all dimensions were considered, not that all content is certified or gaps resolved. Rejection recommendations can concern suitability or additional-slot identity; they do not universally invalidate the Japanese forms.
