@@ -1,5 +1,8 @@
-(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./v170-browser-drafts.js'):root.JapaneseV170BrowserDrafts,typeof module==='object'&&module.exports?require('./help-engine.js'):root.JapaneseHelpEngine);if(typeof module==='object'&&module.exports)module.exports=api;root.JapaneseV170StudyUI=api;})(typeof globalThis!=='undefined'?globalThis:this,function(drafts,help){'use strict';
-if(!drafts||!help)throw new Error('Draft and Help data required');
+(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./v170-browser-drafts.js'):root.JapaneseV170BrowserDrafts,typeof module==='object'&&module.exports?require('./help-engine.js'):root.JapaneseHelpEngine,typeof module==='object'&&module.exports?require('./data/v170-owner-revisions.js'):root.JapaneseV170OwnerRevisions);if(typeof module==='object'&&module.exports)module.exports=api;root.JapaneseV170StudyUI=api;})(typeof globalThis!=='undefined'?globalThis:this,function(baseDrafts,help,ownerRevisions){'use strict';
+if(!baseDrafts||!help)throw new Error('Draft and Help data required');
+// Owner-applied revisions (owner REVISE: apply AI proposal) overlay the AI-assessed draft text shown to learners.
+const revisionById=(ownerRevisions&&ownerRevisions.byId)||{};
+const drafts=Object.freeze({...baseDrafts,records:Object.freeze(baseDrafts.records.map(r=>{const v=revisionById[r.selectionId];return v?Object.freeze({...r,meanings:Object.freeze({...v.meanings}),coreExampleTranslations:Object.freeze({...v.coreExampleTranslations}),ownerRevised:true}):r;}))});
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const practiceCopy=Object.freeze({

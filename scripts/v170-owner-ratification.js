@@ -46,8 +46,9 @@ function importFile(args){
  fs.writeFileSync(storePath,JSON.stringify(next,null,2)+'\n');
  fs.writeFileSync(file,result.canonicalCsv); // keep the committed sheet byte-faithful to the export plus owner columns
  const alternates=require('./v170-generate-alternate-spellings.js').generate(decisions.latest(next)); // ACCEPTed duplicates become alternate spellings
+ const revisions=require('./v170-apply-owner-revisions.js').generate(next); // owner "apply AI proposal" REVISEs overlay learner-facing text
  const counts={};for(const e of result.entries)counts[e.decision]=(counts[e.decision]||0)+1;
- return {sheetId:result.sheetId,rows:result.rows,recorded:result.entries.length,leftPending:result.pending,counts,displayCorrections:result.displayCorrections,alternateSpellings:alternates,promotionPerformed:false};
+ return {sheetId:result.sheetId,rows:result.rows,recorded:result.entries.length,leftPending:result.pending,counts,displayCorrections:result.displayCorrections,alternateSpellings:alternates,ownerRevisions:revisions,promotionPerformed:false};
 }
 function status(){
  const store=readStore(),records=packetRecords(),latest=decisions.latest(store);

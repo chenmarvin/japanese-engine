@@ -35,13 +35,15 @@ function changesSummary(record){
  return JSON.stringify(changes);
 }
 function row(record,id,index){
- const d=record.currentDraft||{},m=d.meanings||{},t=d.coreExampleTranslations||{};
+ // Entries with an owner "apply AI proposal" REVISE show the revised text, so a correction sheet ACCEPT ratifies it.
+ const revised=require('./v170-owner-applied-revisions.js').ownerRevisionEntries().get(record.selectionId)?.snapshot===snapshot(record);
+ const d=(revised?record.candidateDraft:record.currentDraft)||{},m=d.meanings||{},t=d.coreExampleTranslations||{};
  const out={sheet_id:id,row:String(index+1),selection_id:record.selectionId,source_ref:record.sourceRef,snapshot:'sha256:'+snapshot(record),
   headword:record.identity?.currentHeadword||d.canonicalHeadword||d.baseForm||'',kana:d.correctedKana||record.identity?.currentKana||record.identity?.sourceKana||'',
   english:m.en||'',chinese_zh_tw:m['zh-TW']||'',approved_same_reading:'',example_ja:d.coreExampleJapanese||'',example_kana:d.coreExampleKana||'',
   example_en:t.en||'',example_zh_tw:t['zh-TW']||'',risks:(record.linguisticRisks||[]).join(' + '),
   ai_recommendation:record.primaryAIRecommendation,ai_confidence:record.primaryAIConfidence||record.fullEntryAssessment?.confidence||'',
-  ai_rationale:record.fullEntryAssessment?.rationale||'',ai_candidate_changes:changesSummary(record),
+  ai_rationale:record.fullEntryAssessment?.rationale||'',ai_candidate_changes:(revised?'APPLIED (owner REVISE): ':'')+changesSummary(record),
   suggested_decision:SUGGESTED[record.primaryAIRecommendation],owner_decision:'',owner_note:''};
  out.approved_same_reading=sameReading(out.kana);
  return Object.freeze(out);
