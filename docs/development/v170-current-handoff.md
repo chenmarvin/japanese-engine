@@ -94,7 +94,7 @@ Editorial decisions were the bottleneck (0/500). Per owner choice, decisions are
 
 **Ten priority cases:** the original five plus 改定 D151, 興業 D245, 虚 D256, 公 D261, 次点 D402 (`web/data/v170-extended-priority-cases.js`, governance doc updated). Selection only; no new assessment.
 
-**Replacement shortlist (2026-11-24):** 227 candidates (127 N4 core, 100 N3) for the 193 alternate-spelling slots, restricted to Source005 entries with the JMdict common-spelling flag and no Master same-reading collision: `web/data/v170-replacement-candidates.js`, owner list `docs/reviews/V170-REPLACEMENT-CANDIDATES.md`. Next: owner strikes unwanted words; draft the first 193 kept; AI assessment; ratification sheets.
+**Replacement shortlist (2026-11-24):** 227 candidates (127 N4 core, 100 N3) for the 193 alternate-spelling slots, restricted to Source005 entries with the JMdict common-spelling flag and no Master same-reading collision: `web/data/v170-replacement-candidates.js`, owner list `docs/reviews/V170-REPLACEMENT-CANDIDATES.md`. 127 N4-core provisional drafts exist (`web/data/v170-replacement-drafts-001.js`). Next: owner strikes unwanted words; draft the N3 picks needed to reach 193; AI assessment; slot assignment; ratification sheets.
 
 **Replacement supply:** each owner REJECT needs a replacement to reach 2,000. Beyond the 96-item reserve and 100-entry supplementary workbook, `v170-source005-discovery.js` finds 21,851 further distinct Source005 entries (21,447 not in the 500 workbook). Supply is ample; the work is curation — many Source005 surfaces are rare kanji spellings (彼処/あそこ, 御金/おかね), which is why most AI rejects are orthography rejects, so replacements must be chosen by standard learner spelling and N4 fit.
 
