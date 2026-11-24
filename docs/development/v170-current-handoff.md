@@ -4,7 +4,7 @@ Reconciled **2026-10-30**. This is a verified implementation snapshot and pendin
 
 ## Current local baseline
 
-Repository checkout: `feature/v1.70-integrated-learning`. Latest verified implementation commit is `9a8e6695476ab035d84d4322965e085ff8d83546` (alternate-spelling rule tightened; owner alt: override; same-reading column); later commits on top of it are documentation only.
+Repository checkout: `feature/v1.70-integrated-learning`. Latest verified implementation commit is `9ded27ce01b16ce9195e8fce4cb251c7994b321b` (owner REVISE overlay; sheet 011 imported; 15-stage verifier PASS from a scratch clone 2026-11-24, `654179 ms`, results `/tmp/v170-local-verification-OkrNw3/`); later commits on top of it are documentation only.
 
 `node scripts/v170-verify-local.js` passed all 15 stages at `9a8e6695476ab035d84d4322965e085ff8d83546` with Node `v24.16.0` in `658381 ms` (start `2026-11-04T08:23:31.160Z`, finish `2026-11-04T08:34:29.541Z`), `githubCI: false`; results and six output hashes in `/tmp/v170-local-verification-yAgd6Y/`. The verifier is now run from a fresh clone of the pushed branch in a scratch directory so owner sheet edits in the working copy cannot interrupt it. Local PASS does not mean GitHub CI PASS.
 
