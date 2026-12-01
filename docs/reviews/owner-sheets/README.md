@@ -36,3 +36,16 @@ Decisions are appended to `web/data/v170-owner-editorial-decisions.json` (review
 ## 2026-11-04 note: AGREE withdrawn
 
 Sheets 004–005 were filled with `AGREE`, which the importer read as "take the AI suggestion" (REJECT), but the owner meant "I approve this word". The 79 resulting REJECT entries were voided (kept in `voids` with the reason) and, on the owner's chat instruction to ACCEPT all 79, re-recorded as ACCEPT via correction sheet 007. The owner was told beforehand that most are rare spellings duplicating approved Master words and will stay blocked at the duplicate/collision gate.
+
+## Replacement sheets (`V170-REPLACEMENT-SHEET-NNN.csv`, from 2026-12-01)
+
+193 owner ACCEPTs became alternate spellings of approved words, so 193 slots need new words. Claude shortlisted 227 common-spelling candidates (`docs/reviews/V170-REPLACEMENT-CANDIDATES.md`), drafted each one (meaning, example, translations) and assessed its own drafts. That assessment is a **self-assessment by the drafting model** (Claude Opus 5.5), not an independent review: 217 are recommended `ACCEPT`, 10 marginal/surplus ones `DEFER`.
+
+Fill `owner_decision` exactly as on the main sheets (`ACCEPT` / `REJECT` / `REVISE` with a note / `DEFER` / blank). `ACCEPT` means "use this word and draft as a replacement"; it does not yet assign a slot or promote the word. Then:
+
+```
+node scripts/v170-replacement-ratification.js import docs/reviews/owner-sheets/V170-REPLACEMENT-SHEET-001.csv
+node scripts/v170-replacement-ratification.js status
+```
+
+Decisions go to `web/data/v170-owner-replacement-decisions.json` (separate from the 500-entry store). The same safeguards apply: snapshot binding, refusal of edited `suggested_decision`, ambiguous shorthands and re-imports.

@@ -86,7 +86,7 @@ const data=[
 ["地味","jimi","plain; subdued; sober","樸素；不顯眼","この服は少し地味です。","この ふくは すこし じみです。","These clothes are a bit plain.","這件衣服有點樸素。"],
 ["長い間","nagaiaida","for a long time","很長一段時間","長い間お世話になりました。","ながい あいだ おせわに なりました。","Thank you for all your help over such a long time.","長久以來承蒙您照顧了。"],
 ["当時","touji","at that time; in those days","當時","当時、私はまだ学生でした。","とうじ、わたしは まだ がくせいでした。","At that time, I was still a student.","當時我還是個學生。"],
-["年中","nenjuu","all year round; always","一年到頭；總是","あの店は年中無休です。","あの みせは ねんじゅう むきゅうです。","That shop is open every day of the year.","那家店全年無休。"],
+["年中","nenjuu","all year round; always","一年到頭；總是","母は年中忙しそうにしています。","ははは ねんじゅう いそがしそうに して います。","My mother always seems to be busy.","媽媽一年到頭都很忙的樣子。"],
 ["半日","hannichi","half a day","半天","駅で半日も待ちました。","えきで はんにちも まちました。","I waited at the station for half a day.","我在車站等了整整半天。"],
 ["不注意","fuchuui","carelessness; careless","不小心；疏忽","不注意で財布を落としました。","ふちゅういで さいふを おとしました。","I dropped my wallet through carelessness.","因為不小心把錢包弄掉了。"],
 ["不自由","fujiyuu","inconvenience; lack; disability","不方便；不自由","お金に不自由しない生活がしたいです。","おかねに ふじゆう しない せいかつが したいです。","I want a life where I don't lack money.","我想過不缺錢的生活。"],

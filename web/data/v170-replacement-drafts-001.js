@@ -49,7 +49,7 @@ const data=[
 ["申し込む","moushikomu","to apply for; to sign up","申請；報名","日本語の試験に申し込みました。","にほんごの しけんに もうしこみました。","I applied for the Japanese exam.","我報名了日語考試。"],
 ["案外","angai","unexpectedly; surprisingly","意外地；出乎意料","テストは案外簡単でした。","テストは あんがい かんたんでした。","The test was surprisingly easy.","考試意外地簡單。"],
 ["一体","ittai","what on earth; (emphatic question)","到底；究竟","一体何があったのですか。","いったい なにが あったのですか。","What on earth happened?","到底發生了什麼事？"],
-["一方","ippou","on the other hand; one side","另一方面；一方","兄は背が高い。一方、弟は低い。","あには せが たかい。いっぽう、おとうとは ひくい。","My older brother is tall; on the other hand, my younger brother is short.","哥哥個子高，另一方面，弟弟個子矮。"],
+["一方","ippou","on the other hand; one side","另一方面；一方","兄は背が高いです。一方、弟は背が低いです。","あには せが たかいです。いっぽう、おとうとは せが ひくいです。","My older brother is tall; on the other hand, my younger brother is short.","哥哥個子高，另一方面，弟弟個子矮。"],
 ["結果","kekka","result; outcome","結果","試験の結果は来週わかります。","しけんの けっかは らいしゅう わかります。","We will know the exam results next week.","考試結果下週會知道。"],
 ["今回","konkai","this time","這次","今回の旅行はとても楽しかったです。","こんかいの りょこうは とても たのしかったです。","This trip was a lot of fun.","這次旅行非常愉快。"],
 ["今後","kongo","from now on; in future","今後；以後","今後もよろしくお願いします。","こんごも よろしく おねがいします。","I look forward to working with you from now on.","今後也請多多指教。"],
