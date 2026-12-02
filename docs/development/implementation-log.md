@@ -1141,3 +1141,12 @@ Actual model: Claude Opus 5.5 (`claude-opus-5-5`). The owner returned `V170-IDEN
 - Tests: new `tests/v170-effective-entries.test.js`; updated note-changes and alternate-spelling tests.
 
 Remaining blockers: 63 linguistic risks; controlled promotion (now able to use effective entries and the ledger).
+The 15-stage verifier passed from a scratch clone at `1bba3eff3b8a1efdc7ed7650727c752d5f4a2b16`, `githubCI: false`.
+
+## v1.70 — linguistic risk closure: NOT_APPLICABLE + JMdict evidence + owner risk sheet (2026-12-02)
+
+Actual model: Claude Opus 5.5 (`claude-opus-5-5`). Classified the 63 flagged risks against the effective entries: 39 are on entries that will not become new words (29 alternate spellings, 2 dropped, 3 exact Master duplicates, 5 source words the owner replaced); 24 are on live words. Asked how to close them, the owner chose **"AI evidence + owner sheet"** (recorded in `docs/v170-ai-linguistic-editorial-governance.md`).
+
+Live dictionary lookups were run against JMdict through the jisho.org API (2026-12-02) for the 24 live words plus 描く (for 花鳥's example reading). Extracts with URL and retrieval date are stored in `web/data/v170-risk-jmdict-evidence.json`; for 破れる and 門 both homograph entries are kept. Findings: in every source-reading conflict JMdict lists the draft reading first, and the source reading is either a further listed reading (我 あれ, 改定 かいじょう, 鬼 き, 義兄/義姉/義弟/義母/義妹 あに…, 弓 ゆ, 境 きょう, 結う いう, 左右 そう, 酸味 すみ) or a separate word (破れる われる "to break"; 門 と "door"). `web/data/v170-risk-ai-assessment.js` records 23 VERIFIED_AS_IS and 1 CORRECTED (空ける, already corrected by the owner note) recommendations, labelled AI / claude-opus-5-5.
+
+`web/data/v170-risk-closure.js` computes closure: NOT_APPLICABLE with reason, or owner VERIFIED/CORRECTED on a `V170-RISK-SHEET` row bound to a snapshot of the effective text, recommendation and evidence (ACCEPT refused as ambiguous). Store `web/data/v170-owner-risk-decisions.json`; CLI `scripts/v170-risk-closure.js status|sheet|import`. The release audit's `LINGUISTIC_RISKS_UNRESOLVED` now follows this closure (39 closed, 24 pending owner); legacy resolution fields are unchanged. Exported `V170-RISK-SHEET-001.csv` (24 rows). New test `tests/v170-risk-closure.test.js` (in `npm test`).

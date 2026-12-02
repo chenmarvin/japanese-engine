@@ -10,7 +10,7 @@ const ownerDecisions=require('./v170-owner-editorial-decisions.js');
 const alternateSpellings=require('./v170-alternate-spellings.js');
 const ownerNotes=require('./v170-owner-note-changes.js');
 // Default decisions are the owner's recorded ratifications; staleness is enforced by tests/v170-owner-ratification.test.js.
-function audit(decisions=ownerDecisions.manifestDecisions(),riskResolutions=[],proposals=[],noteChanges=ownerNotes.prepare(),slots=require('./v170-effective-entries.js').prepare().slots){
+function audit(decisions=ownerDecisions.manifestDecisions(),riskResolutions=[],proposals=[],noteChanges=ownerNotes.prepare(),slots=require('./v170-effective-entries.js').prepare().slots,riskClosure=require('./v170-risk-closure.js').status()){
  const source=workbook.prepare();
  const rows=source.batches.flatMap(b=>b.records);
  const manifest=review.manifest(source,decisions);
@@ -39,6 +39,8 @@ function audit(decisions=ownerDecisions.manifestDecisions(),riskResolutions=[],p
   approvedNewEntries:0,approvedTotal:1500,
   ownerNotes:noteChanges.notes,ownerNoteChangesPending:noteChanges.pending,
   // Slot ledger: surviving main words plus accepted replacements in rank order (not yet promoted).
+  // Risk closure (owner choice 2026-12-02): NOT_APPLICABLE for non-new entries, owner-ratified JMdict evidence for live ones.
+  riskClosed:riskClosure.closed,riskNotApplicable:riskClosure.notApplicable,riskClosurePending:riskClosure.pending,
   newWordsPlanned:slots.newWordsTotal,replacementsAssigned:slots.replacementsAssigned,replacementShortfall:slots.shortfall,
   promotionPerformed:false,approvalImplied:false,
   readyForRelease:false,
@@ -48,7 +50,7 @@ function audit(decisions=ownerDecisions.manifestDecisions(),riskResolutions=[],p
    // Owner notes are binding: an ACCEPT with an unexecuted note or an unconfirmed identity change is not done.
    ...(noteChanges.pending?['OWNER_NOTE_CHANGES_PENDING']:[]),
    ...(slots.shortfall?['REPLACEMENT_SLOTS_UNFILLED']:[]),
-   ...(outstandingQueue.outstanding?['LINGUISTIC_RISKS_UNRESOLVED']:[]),
+   ...(riskClosure.pending?['LINGUISTIC_RISKS_UNRESOLVED']:[]),
    ...(outstandingQueue.unappliedCorrections?['LINGUISTIC_CORRECTIONS_UNAPPLIED']:[]),
    ...(readiness.eligible!==500?['CONTROLLED_PROMOTION_INCOMPLETE']:[])
   ])

@@ -53,3 +53,7 @@ The existing 18 provisional contextual reading amendments also require independe
 
 ## Release invariant
 Approved Master Vocabulary remains **1,500** until a later, explicitly authorized controlled promotion. The 500 drafts and 20 practice batches remain provisional. No merge, tag, release, or promotion is authorized by this document.
+
+## Linguistic risk closure (owner decision, 2026-12-02)
+
+The owner chose "AI evidence + owner sheet" for the 63 flagged linguistic risks. Risks on entries that will not become new vocabulary (alternate spellings, entries dropped by owner identity decisions, exact duplicates of approved Master words, source words the owner replaced) close as `NOT_APPLICABLE`, with the reason recorded by `web/data/v170-risk-closure.js`. Risks on live entries close only when the owner records `VERIFIED` or `CORRECTED` on a `V170-RISK-SHEET-NNN.csv` row. Each row is bound to a snapshot of the learner-facing text, the AI recommendation and a real dictionary lookup stored in `web/data/v170-risk-jmdict-evidence.json` (JMdict via the jisho.org API, retrieved 2026-12-02, URL recorded). The AI assessment (`web/data/v170-risk-ai-assessment.js`) is labelled `reviewerType: AI`, `model: claude-opus-5-5`; it never closes a risk by itself, and no citation may be invented. `ACCEPT` is refused on risk sheets because it is ambiguous there. The legacy independent-review path in `v170-linguistic-risk-resolution.js` is unchanged and still available.

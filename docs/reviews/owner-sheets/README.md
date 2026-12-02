@@ -65,3 +65,18 @@ Since sheets 012–017 and R001–R006, an `ACCEPT` with a correction in `owner_
 node scripts/v170-owner-note-changes.js identity-import docs/reviews/owner-sheets/V170-IDENTITY-SHEET-001.csv
 node scripts/v170-owner-note-changes.js status
 ```
+
+## Risk sheets (`V170-RISK-SHEET-NNN.csv`, from 2026-12-02)
+
+Owner choice 2026-12-02: linguistic risks close by real dictionary evidence plus your decision. Each row is a risk on a word that will become new vocabulary. It shows the learner-facing text, the JMdict lookup Claude performed (with URL and date) and Claude's AI recommendation. Write in `owner_decision`:
+
+- `VERIFIED`: the entry is correct as shown;
+- `CORRECTED`: the entry was corrected (for example by your earlier note) and is now correct;
+- `DEFER`: not yet.
+
+`ACCEPT` is refused here because it is ambiguous for a risk. Risks on alternate spellings, dropped entries, exact duplicates and replaced source words close automatically as not applicable. Then:
+
+```
+node scripts/v170-risk-closure.js import docs/reviews/owner-sheets/V170-RISK-SHEET-001.csv
+node scripts/v170-risk-closure.js status
+```
