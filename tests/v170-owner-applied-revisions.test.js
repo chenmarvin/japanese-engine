@@ -53,5 +53,7 @@ assert(!revisions.ownerRevisionEntries(voided).has('N4S005B004R054'));
 const plain={...base,decisions:base.decisions.map(e=>e===rev?{...e,ownerNote:'needs a different wording'}:e)};
 assert(!revisions.ownerRevisionEntries(plain).has('N4S005B004R054'));
 assert.throws(()=>revisions.prepare(records.map(r=>r.selectionId==='N4S005B004R054'?{...r,currentDraft:{...r.currentDraft,meanings:{en:'changed','zh-TW':'changed'}}}:r)),/no longer matches/);
-assert.deepStrictEqual(decisions.latest().filter(e=>e.decision==='REVISE').length,6);
-console.log('PASS: '+result.count+' owner-applied revisions ('+result.revisions.reduce((n,r)=>n+r.changedFields.length,0)+' fields) overlay learner text; drafts and AI reports unchanged; sheet 017 awaits final owner ACCEPT');
+// The six owner REVISEs stay in history; a later owner ACCEPT (sheet 017) keeps the applied revision.
+assert.strictEqual(decisions.history().filter(e=>e.decision==='REVISE').length,6);
+assert.strictEqual(revisions.ownerRevisionEntries().size,6);
+console.log('PASS: '+result.count+' owner-applied revisions ('+result.revisions.reduce((n,r)=>n+r.changedFields.length,0)+' fields) overlay learner text; drafts and AI reports unchanged; sheet 017 final owner decisions recorded');

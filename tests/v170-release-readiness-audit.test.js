@@ -27,7 +27,13 @@ assert.strictEqual(a.approvedNewEntries,0);
 assert.strictEqual(a.approvedTotal,1500);
 assert.strictEqual(a.readyForRelease,false);
 assert.strictEqual(a.promotionPerformed,false);
-assert(a.blockers.includes('EDITORIAL_REVIEW_INCOMPLETE'));
+assert.strictEqual(a.blockers.includes('EDITORIAL_REVIEW_INCOMPLETE'),ownerCount('ACCEPT')!==500);
+// Owner notes are binding: unexecuted notes or unconfirmed identity changes block release.
+const noteChanges=require('../web/data/v170-owner-note-changes.js').prepare();
+assert.strictEqual(a.ownerNoteChangesPending,noteChanges.pending);
+assert.strictEqual(a.blockers.includes('OWNER_NOTE_CHANGES_PENDING'),noteChanges.pending>0);
+assert.strictEqual(audit(undefined,[],[],{notes:1,pending:1}).blockers.includes('OWNER_NOTE_CHANGES_PENDING'),true);
+assert.strictEqual(audit(undefined,[],[],{notes:1,pending:0}).blockers.includes('OWNER_NOTE_CHANGES_PENDING'),false);
 assert(a.blockers.includes('LINGUISTIC_RISKS_UNRESOLVED'));
 assert(a.blockers.includes('CONTROLLED_PROMOTION_INCOMPLETE'));
 assert.deepStrictEqual(a,audit());

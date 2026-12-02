@@ -8,8 +8,9 @@ const promotion=require('./v170-controlled-promotion-review.js');
 const riskQueue=require('./v170-linguistic-risk-review-queue.js');
 const ownerDecisions=require('./v170-owner-editorial-decisions.js');
 const alternateSpellings=require('./v170-alternate-spellings.js');
+const ownerNotes=require('./v170-owner-note-changes.js');
 // Default decisions are the owner's recorded ratifications; staleness is enforced by tests/v170-owner-ratification.test.js.
-function audit(decisions=ownerDecisions.manifestDecisions(),riskResolutions=[],proposals=[]){
+function audit(decisions=ownerDecisions.manifestDecisions(),riskResolutions=[],proposals=[],noteChanges=ownerNotes.prepare()){
  const source=workbook.prepare();
  const rows=source.batches.flatMap(b=>b.records);
  const manifest=review.manifest(source,decisions);
@@ -36,11 +37,14 @@ function audit(decisions=ownerDecisions.manifestDecisions(),riskResolutions=[],p
   promotionBlockerCounts:Object.freeze(promotionBlockerCounts),proposed:readiness.proposed,
   promotionEligible:readiness.eligible,promotionBlocked:readiness.blocked,
   approvedNewEntries:0,approvedTotal:1500,
+  ownerNotes:noteChanges.notes,ownerNoteChangesPending:noteChanges.pending,
   promotionPerformed:false,approvalImplied:false,
   readyForRelease:false,
   blockers:Object.freeze([
    ...(source.provisionalContentCount!==500?['INCOMPLETE_DRAFT_COVERAGE']:[]),
    ...(manifest.counts.ACCEPT!==500?['EDITORIAL_REVIEW_INCOMPLETE']:[]),
+   // Owner notes are binding: an ACCEPT with an unexecuted note or an unconfirmed identity change is not done.
+   ...(noteChanges.pending?['OWNER_NOTE_CHANGES_PENDING']:[]),
    ...(outstandingQueue.outstanding?['LINGUISTIC_RISKS_UNRESOLVED']:[]),
    ...(outstandingQueue.unappliedCorrections?['LINGUISTIC_CORRECTIONS_UNAPPLIED']:[]),
    ...(readiness.eligible!==500?['CONTROLLED_PROMOTION_INCOMPLETE']:[])
