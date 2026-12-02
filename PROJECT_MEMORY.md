@@ -12,6 +12,8 @@
 
 **Push authorization (owner instruction, 2026-11-04):** Commit and push all work to `origin/feature/v1.70-integrated-learning` (GitHub `chenmarvin/japanese-engine`) before finishing each task. This supersedes earlier "no push" notes. Merge, tag, release, published-version change and promotion remain unauthorized.
 
+**Update 2026-12-02 (promotion):** promotion package ready and rehearsed (`web/data/v170-promotion.js`, `scripts/v170-promote.js`): 476/500 ready; the 24 live-risk words wait on `V170-RISK-SHEET-001`. When the owner returns that sheet: `node scripts/v170-risk-closure.js import …`, then `node scripts/v170-promote.js`, run the verifier, commit. Review chain reads `v170-master-baseline.js` (frozen 1,500).
+
 **Promotion authorization (owner instruction, 2026-12-02):** the owner authorized controlled promotion of the v1.70 new words into Master Vocabulary ("Authorize and go ahead"). Promotion is gated: only entries that pass every gate (owner editorial decision, binding notes applied, identity changes implemented, risk closed, slot assigned) are promoted; the 24 live-risk words follow once `V170-RISK-SHEET-001` is ratified. Merge, tag, release and published-version change remain unauthorized.
 
 **Update 2026-12-02 (risks):** owner chose "AI evidence + owner sheet" for risk closure. 39 risks NOT_APPLICABLE (non-new entries); 24 live risks have stored JMdict evidence and AI recommendations, awaiting owner on `V170-RISK-SHEET-001` (`scripts/v170-risk-closure.js`). After that the only blocker is controlled promotion (builder on `v170-effective-entries.js`).
