@@ -68,6 +68,8 @@ const CHANGES=Object.freeze({
  note:'Checked: 済む not in Master or the workbook (Master 住む is a different word). Source 濟む retained.'},
 [M+'16#5']:W('幼児','ようじ','youji',{en:'young child; infant',zh:'幼兒',ja:'幼児が公園で遊んでいます。',ka:'ようじが こうえんで あそんで います。',xen:'Young children are playing in the park.',xzh:'幼兒正在公園玩耍。'},
  'Checked: 幼児 not in Master or the workbook (Master 用事 is a different word).'),
+// ---- risk sheet 001 note (owner-approved kana-first change, chat 2026-12-02) ----
+['V170-RISK-SHEET-001#2']:K('よる',['依る'],{ja:'結果は努力によります。',xen:'The result depends on the effort.',xzh:'結果取決於努力程度。'}),
 // ---- replacement words ----
 [R+'1#27']:K('かゆい',['痒い'],{ja:'蚊に刺されて、腕がかゆいです。'}),
 [R+'1#28']:K('まずい',['不味い (bad taste only)'],{ja:'この料理は少しまずいです。',en:'bad-tasting; bad (of a situation)',xen:"This dish doesn't taste very good."}),

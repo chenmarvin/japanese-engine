@@ -20,6 +20,9 @@ function notes(mainStore,replacementStore){
   out.push({key:e.sheetId+'#'+e.sheetRow,store:'MAIN',id:e.selectionId,decision:e.decision,note:e.ownerNote});
  for(const e of replacements.latest(replacementStore))if(e.ownerNote&&e.ownerNote.trim())
   out.push({key:e.sheetId+'#'+e.sheetRow,store:'REPLACEMENT',id:e.replacementId,decision:e.decision,note:e.ownerNote});
+ // Risk-sheet notes (owner choice 2026-12-02: binding like every owner note) apply to the main entries.
+ for(const e of require('./v170-risk-closure.js').latest().values())if(e.ownerNote&&e.ownerNote.trim())
+  out.push({key:e.sheetId+'#'+e.sheetRow,store:'MAIN',id:e.selectionId,decision:e.decision,note:e.ownerNote});
  return out;
 }
 function validate(key,d){
@@ -64,10 +67,14 @@ function applyChanges(draft,changes){
  return out;
 }
 // id -> changes for one store (MAIN selectionId or REPLACEMENT replacementId).
-function changesById(storeName,result=prepare()){
+function changesById(storeName,result=prepare(),excludePrefix=''){
  const map=new Map();
  // Only TEXT_APPLIED changes reach learners; IDENTITY_PENDING text travels with its proposal until confirmed.
- for(const r of result.records)if(r.store===storeName&&r.disposition==='TEXT_APPLIED')map.set(r.id,{key:r.key,disposition:r.disposition,changes:r.changes});
+ // Several notes on one entry (editorial sheet, then risk sheet) merge in that order; later notes win per field.
+ for(const r of result.records)if(r.store===storeName&&r.disposition==='TEXT_APPLIED'&&!(excludePrefix&&r.key.startsWith(excludePrefix))){
+  const prev=map.get(r.id);
+  map.set(r.id,prev?{key:prev.key+' + '+r.key,disposition:r.disposition,changes:{...prev.changes,...r.changes}}:{key:r.key,disposition:r.disposition,changes:r.changes});
+ }
  return map;
 }
 module.exports=Object.freeze({KINDS,BLOCKING,FIELDS,prepare,applyChanges,changesById});

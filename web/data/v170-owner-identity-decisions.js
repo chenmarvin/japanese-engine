@@ -11,7 +11,7 @@ const COLUMNS=Object.freeze(['sheet_id','row','note_key','store','entry_id','hea
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
 function snapshot(rec){return crypto.createHash('sha256').update(JSON.stringify([rec.key,rec.id,rec.note,rec.proposal])).digest('hex');}
 function validateEntry(e){
- if(!e||!/^V170-IDENTITY-SHEET-\d{3}$/.test(e.sheetId||'')||!Number.isInteger(e.sheetRow)||typeof e.noteKey!=='string'||!e.noteKey||
+ if(!e||!/^V170-(IDENTITY-SHEET-\d{3}|RISK-SHEET-\d{3})$/.test(e.sheetId||'')||(/^V170-RISK-SHEET/.test(e.sheetId)&&(typeof e.ownerConfirmation!=='string'||!e.ownerConfirmation.trim()))||!Number.isInteger(e.sheetRow)||typeof e.noteKey!=='string'||!e.noteKey||
   !['MAIN','REPLACEMENT'].includes(e.store)||typeof e.entryId!=='string'||!DECISIONS.includes(e.decision)||e.reviewerType!=='OWNER'||
   e.reviewerId!=='PROJECT_OWNER'||!/^\d{4}-\d{2}-\d{2}$/.test(e.reviewDate||'')||!/^[a-f0-9]{64}$/.test(e.snapshot||'')||typeof e.ownerComment!=='string')
   throw new Error('Invalid owner identity decision');

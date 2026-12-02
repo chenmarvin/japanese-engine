@@ -26,7 +26,8 @@ function evidenceText(key){
 let cache=null;
 function prepare(){
  if(cache)return cache;
- const eff=effective.prepare(),byId=new Map(eff.main.map(e=>[e.id,e]));
+ // The text the owner judged on a risk sheet excludes changes made by the owner's own risk-sheet notes.
+ const eff=effective.prepare({excludeNotePrefix:'V170-RISK-SHEET-'}),byId=new Map(eff.main.map(e=>[e.id,e]));
  const alt=new Set(require('./v170-alternate-spellings-source.js').current().links.map(l=>l.selectionId));
  const dup=new Set(eff.slots.mainExactMasterDuplicates);
  const ai=new Map();
@@ -49,6 +50,12 @@ function prepare(){
  for(const id of ai.keys())if(!records.some(r=>r.selectionId===id&&r.applicable))throw new Error('AI risk assessment for a non-live risk: '+id);
  cache=freeze(records);return cache;
 }
+// Owner requirement (risk sheet 001 notes): verify source linkage before closure — the stored dictionary lookup
+// must attest the original source reading (as a listed reading or a separate word) and the effective reading.
+function sourceLinked(r){
+ const l=evidence.lookups[r.assessment.lookup];
+ return !!l&&l.entries.some(e=>e.readings.includes(r.sourceKana))&&l.entries.some(e=>e.readings.includes(r.kana));
+}
 function snapshot(r){
  return crypto.createHash('sha256').update(JSON.stringify([r.selectionId,r.reasons,r.headword,r.kana,r.meanings,r.coreExampleJapanese,r.coreExampleKana,
   r.assessment.recommendation,r.assessment.evidence])).digest('hex');
@@ -56,7 +63,8 @@ function snapshot(r){
 function validateEntry(e){
  if(!e||!/^V170-RISK-SHEET-\d{3}$/.test(e.sheetId||'')||!Number.isInteger(e.sheetRow)||typeof e.selectionId!=='string'||!DECISIONS.includes(e.decision)||
   e.reviewerType!=='OWNER'||e.reviewerId!=='PROJECT_OWNER'||!/^\d{4}-\d{2}-\d{2}$/.test(e.reviewDate||'')||!/^[a-f0-9]{64}$/.test(e.snapshot||'')||
-  !RECOMMENDATIONS.includes(e.aiRecommendation)||typeof e.ownerNote!=='string')throw new Error('Invalid owner risk decision');
+  !RECOMMENDATIONS.includes(e.aiRecommendation)||typeof e.ownerNote!=='string'||
+  (e.ownerWrote!==undefined&&(e.ownerWrote!=='ACCEPT'||typeof e.acceptMapping!=='string'||!e.acceptMapping.trim()||MAP_ACCEPT[e.aiRecommendation]!==e.decision)))throw new Error('Invalid owner risk decision');
  return e;
 }
 function history(source=storeData){
@@ -70,6 +78,7 @@ function status(source=storeData){
   const d=decided.get(r.selectionId);
   if(!d)return {selectionId:r.selectionId,headword:r.headword,state:'PENDING_OWNER'};
   if(d.snapshot!==snapshot(r))return {selectionId:r.selectionId,headword:r.headword,state:'STALE',decision:d.decision};
+  if(!sourceLinked(r))return {selectionId:r.selectionId,headword:r.headword,state:'SOURCE_LINKAGE_UNVERIFIED',decision:d.decision};
   return {selectionId:r.selectionId,headword:r.headword,state:d.decision==='DEFER'?'DEFERRED':'OWNER_'+d.decision,decision:d.decision};
  });
  const count=s=>rows.filter(r=>r.state===s).length;
@@ -87,7 +96,9 @@ function prepareSheet({number,excluded=[],source=storeData}={}){
    jmdict_evidence:r.assessment.evidence,ai_recommendation:r.assessment.recommendation,ai_rationale:r.assessment.rationale,owner_decision:'',owner_note:''}));
  return freeze({sheetId:id,rows,approvalImplied:false});
 }
-function importSheet(csvText,{reviewDate,source=storeData}={}){
+// acceptMapping: owner-confirmed reading of ACCEPT as "the AI recommendation" (risk sheet 001, chat 2026-12-02).
+const MAP_ACCEPT=Object.freeze({VERIFIED_AS_IS:'VERIFIED',CORRECTED:'CORRECTED',DEFER:'DEFER'});
+function importSheet(csvText,{reviewDate,source=storeData,acceptMapping=null}={}){
  const ratification=require('./v170-owner-ratification.js');
  if(!/^\d{4}-\d{2}-\d{2}$/.test(reviewDate||''))throw new Error('Review date YYYY-MM-DD required');
  const table=ratification.parseCsv(csvText);
@@ -104,14 +115,19 @@ function importSheet(csvText,{reviewDate,source=storeData}={}){
   const rec=live.get(r.selection_id);
   if(!rec||'sha256:'+snapshot(rec)!==r.snapshot||rec.assessment.recommendation!==r.ai_recommendation)
    throw new Error('Sheet line '+line+' ('+r.selection_id+'): entry, evidence or AI recommendation changed since export; re-export');
-  const d=r.owner_decision.toUpperCase();
+  let d=r.owner_decision.toUpperCase();const wrote=d;
   if(!d)return;
+  if(d==='ACCEPT'&&acceptMapping){
+   if(typeof acceptMapping.confirmation!=='string'||!acceptMapping.confirmation.trim())throw new Error('ACCEPT mapping needs the owner confirmation text');
+   d=MAP_ACCEPT[r.ai_recommendation];
+  }
   if(AMBIGUOUS.includes(d))throw new Error('Sheet line '+line+': "'+r.owner_decision+'" is not a risk decision; write VERIFIED, CORRECTED or DEFER');
   if(!DECISIONS.includes(d))throw new Error('Sheet line '+line+': owner_decision must be blank, VERIFIED, CORRECTED or DEFER');
   entries.push(validateEntry({sheetId:id,sheetRow:Number(r.row),selectionId:r.selection_id,decision:d,reviewerType:'OWNER',reviewerId:'PROJECT_OWNER',
-   reviewDate,snapshot:r.snapshot.slice(7),aiRecommendation:r.ai_recommendation,agreedWithAI:(d==='VERIFIED'&&r.ai_recommendation==='VERIFIED_AS_IS')||d===r.ai_recommendation,ownerNote:r.owner_note}));
+   reviewDate,snapshot:r.snapshot.slice(7),aiRecommendation:r.ai_recommendation,agreedWithAI:(d==='VERIFIED'&&r.ai_recommendation==='VERIFIED_AS_IS')||d===r.ai_recommendation,ownerNote:r.owner_note,
+   ...(wrote!==d?{ownerWrote:wrote,acceptMapping:acceptMapping.confirmation}:{})}));
  });
  if(id===null)throw new Error('Sheet has no rows');
  return freeze({sheetId:id,rows:seen.size,entries,pending:seen.size-entries.length,approvalImplied:false});
 }
-module.exports=Object.freeze({SCHEMA,DECISIONS,COLUMNS,MODEL,prepare,snapshot,status,history,latest,sheetId,prepareSheet,importSheet,evidenceText});
+module.exports=Object.freeze({SCHEMA,DECISIONS,COLUMNS,MODEL,MAP_ACCEPT,sourceLinked,prepare,snapshot,status,history,latest,sheetId,prepareSheet,importSheet,evidenceText});

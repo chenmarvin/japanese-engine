@@ -672,6 +672,21 @@
       "snapshot": "ef999b2ecf718b85c1bf38a345897683d9e7f338b43095eabaedf4084000ff6d",
       "proposal": "Display headword むしろ (寧ろ as also-written); example 夏よりむしろ冬のほうが好きです。",
       "ownerComment": "Accept; example English I prefer winter to summer; Chinese 比起夏天，我更喜歡冬天。"
+    },
+    {
+      "sheetId": "V170-RISK-SHEET-001",
+      "sheetRow": 2,
+      "noteKey": "V170-RISK-SHEET-001#2",
+      "store": "MAIN",
+      "entryId": "V170S005D000093",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-02",
+      "snapshot": "a63663ceed9f87ade02c9c1a34ad68bffc09c9a636e766c59d30d45fb1ecbbae",
+      "proposal": "Display headword よる (依る as also-written); example 結果は努力によります。",
+      "ownerComment": "",
+      "ownerConfirmation": "Owner note on V170-RISK-SHEET-001 row 2 asked for learner-facing よる; owner chose \"Map to AI rec\" in chat 2026-12-02, which treats this note as an owner-approved kana-first identity change."
     }
   ]
 }

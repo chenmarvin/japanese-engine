@@ -69,16 +69,20 @@ function baseReplacements(){
   sourceRef:r.sourceRef,originalHeadword:r.draft.japanese,originalKana:r.draft.kana,romaji:r.draft.romaji,draft:r.draft}));
 }
 let defaultCache=null;
-function prepare({identityStore,table=CHANGES}={}){
- if(identityStore===undefined&&table===CHANGES&&defaultCache)return defaultCache;
- const result=compute(identityStore,table);
- if(identityStore===undefined&&table===CHANGES)defaultCache=result;
+const prefixCache=new Map();
+function prepare({identityStore,table=CHANGES,excludeNotePrefix=''}={}){
+ const plain=identityStore===undefined&&table===CHANGES;
+ if(plain&&!excludeNotePrefix&&defaultCache)return defaultCache;
+ if(plain&&excludeNotePrefix&&prefixCache.has(excludeNotePrefix))return prefixCache.get(excludeNotePrefix);
+ const result=compute(identityStore,table,excludeNotePrefix);
+ if(plain&&!excludeNotePrefix)defaultCache=result;
+ if(plain&&excludeNotePrefix)prefixCache.set(excludeNotePrefix,result);
  return result;
 }
-function compute(identityStore,table){
+function compute(identityStore,table,excludeNotePrefix=''){
  const noteResult=notes.prepare(undefined,undefined,undefined,identityStore);
- const text={MAIN:notes.changesById('MAIN',noteResult),REPLACEMENT:notes.changesById('REPLACEMENT',noteResult)};
- const identity=new Map();for(const [key,ch] of accepted(identityStore,table))identity.set(ch.store+':'+ch.id,{key,...ch});
+ const text={MAIN:notes.changesById('MAIN',noteResult,excludeNotePrefix),REPLACEMENT:notes.changesById('REPLACEMENT',noteResult,excludeNotePrefix)};
+ const identity=new Map();for(const [key,ch] of accepted(identityStore,table))if(!(excludeNotePrefix&&key.startsWith(excludeNotePrefix)))identity.set(ch.store+':'+ch.id,{key,...ch});
  const build=b=>{
   let d=notes.applyChanges(b.draft,text[b.store].get(b.id)?.changes);
   const ch=identity.get(b.store+':'+b.id);

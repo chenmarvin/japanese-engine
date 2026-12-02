@@ -34,7 +34,8 @@ assert.strictEqual(a.ownerNoteChangesPending,noteChanges.pending);
 assert.strictEqual(a.blockers.includes('OWNER_NOTE_CHANGES_PENDING'),noteChanges.pending>0);
 assert.strictEqual(audit(undefined,[],[],{notes:1,pending:1}).blockers.includes('OWNER_NOTE_CHANGES_PENDING'),true);
 assert.strictEqual(audit(undefined,[],[],{notes:1,pending:0}).blockers.includes('OWNER_NOTE_CHANGES_PENDING'),false);
-assert(a.blockers.includes('LINGUISTIC_RISKS_UNRESOLVED'));
+// Risks close via NOT_APPLICABLE or owner risk sheets (owner choice 2026-12-02).
+assert.strictEqual(a.blockers.includes('LINGUISTIC_RISKS_UNRESOLVED'),require('../web/data/v170-risk-closure.js').status().pending>0);
 assert(a.blockers.includes('CONTROLLED_PROMOTION_INCOMPLETE'));
 assert.deepStrictEqual(a,audit());
 assert(Object.isFrozen(a)&&Object.isFrozen(a.blockers)&&Object.isFrozen(a.riskReasons));

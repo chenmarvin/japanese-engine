@@ -26,7 +26,10 @@ function sheet(){
 }
 function importFile(args){
  const file=args[0];if(!file)throw new Error('Sheet CSV path required');
- const store=readStore(),result=closure.importSheet(fs.readFileSync(file,'utf8'),{reviewDate:option(args,'--date',today()),source:store});
+ // --accept-confirmed "<owner confirmation>": only after the owner confirmed that ACCEPT means the AI recommendation.
+ const confirmation=option(args,'--accept-confirmed',null);
+ const store=readStore(),result=closure.importSheet(fs.readFileSync(file,'utf8'),{reviewDate:option(args,'--date',today()),source:store,
+  acceptMapping:confirmation?{confirmation}:null});
  const next={...store,decisions:[...store.decisions,...result.entries]};closure.history(next);
  fs.writeFileSync(storePath,JSON.stringify(next,null,2)+'\n');
  const counts={};for(const e of result.entries)counts[e.decision]=(counts[e.decision]||0)+1;
