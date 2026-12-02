@@ -3,7 +3,7 @@
 const assert=require('assert');
 
 const master=require(
-  '../web/data/master-vocabulary.js'
+  '../web/data/v170-master-baseline.js'
 );
 
 const source005=require(

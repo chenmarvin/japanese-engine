@@ -1,3 +1,4 @@
+const C=require('./helpers/current-corpus.js'); // live corpus: 1,500 before v1.70 promotion, 2,000 after
 const assert=require('assert');
 const fs=require('fs');
 const path=require('path');
@@ -71,7 +72,7 @@ const master=require('../web/data/master-vocabulary.js');
 
 assert.strictEqual(
   master.entries.length,
-  1500,
+  C.count,
   'current browser-target Master corpus must contain 1500 vocabulary records'
 );
 

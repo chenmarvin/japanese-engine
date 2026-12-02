@@ -1,0 +1,34 @@
+'use strict';
+const assert=require('assert');
+const packets=require('../web/data/v170-review-packets.js');
+const staging=require('../web/data/v170-source005-review-staging.js');
+const master=require('../web/data/v170-master-baseline.js');
+const a=packets.prepare(),b=packets.prepare();
+assert.deepStrictEqual(a,b);
+assert.strictEqual(a.packetCount,500);
+assert.strictEqual(a.reviewerApprovalImplied,false);
+assert.strictEqual(a.promotionPerformed,false);
+const staged=staging.stage();
+for(let i=0;i<a.records.length;i++){
+ const p=a.records[i],s=staged.records[i];
+ assert.strictEqual(p.selectionId,s.selectionId);
+ assert.strictEqual(p.source.entryId,s.sourceEntryId);
+ assert.strictEqual(p.source.japanese,s.japanese);
+ assert.strictEqual(p.source.kana,s.kana);
+ assert.strictEqual(p.review.reviewSourceRef,'Source005:'+s.sourceEntryId);
+ assert.strictEqual(p.review.curriculumDecision,'PENDING');
+ assert.strictEqual(p.review.controlledPos,null);
+ assert.strictEqual(p.review.bilingualReviewed,false);
+ assert.strictEqual(p.review.coreExampleReviewed,false);
+ assert.strictEqual(p.eligibleForPromotion,false);
+ assert.ok(Object.isFrozen(p)&&Object.isFrozen(p.review)&&Object.isFrozen(p.source));
+}
+const assessed=packets.evaluatePacketReviews(a.records);
+assert.strictEqual(assessed.total,500);
+assert.strictEqual(assessed.readyCount,0);
+assert.strictEqual(assessed.blockedCount,500);
+assert.strictEqual(assessed.promotionPerformed,false);
+assert.strictEqual(packets.prepare(0).packetCount,0);
+assert.strictEqual(master.entries.length,1500);
+assert.throws(()=>packets.evaluatePacketReviews(null),TypeError);
+console.log('PASS: v1.70 creates 500 traceable bilingual review packets, all pending and none promoted');

@@ -1,4 +1,5 @@
 'use strict';
+const C=require('./helpers/current-corpus.js'); // live corpus: 1,500 before v1.70 promotion, 2,000 after
 const assert=require('assert');
 const fs=require('fs');
 const path=require('path');
@@ -18,9 +19,9 @@ const html=cp.execFileSync(
 const currentPkg=require('../package.json');
 const commands=currentPkg.scripts.test.split(/\s*&&\s*/);
 assert.strictEqual(pkg.version,'1.50.0');
-assert.strictEqual(master.entries.length,1500);
+assert.strictEqual(master.entries.length,C.count);
 assert.strictEqual(master.entries[0].id,'V000001');
-assert.strictEqual(master.entries.at(-1).id,'V001500');
+assert.strictEqual(master.entries.at(-1).id,C.lastId);
 assert.strictEqual(sp.patterns.length,22);
 assert.strictEqual(ep.patterns.length,9);
 assert(html.includes(

@@ -1,0 +1,59 @@
+# Full-entry AI assessment: practice batch 2
+
+Assessment date: 2026-10-23. Reviewer type: AI; reviewer ID: GPT-6; agent: Codex. Exact serving-model ID is not exposed. This report follows [the AI governance policy](../v170-ai-linguistic-editorial-governance.md). It covers workbook positions 26–50: four retained Source005 Batch003 entries (233–236) and 21 Batch004 reserve entries (R007–R099). Both live selection files were read before authoring the fixed evidence snapshots. Selection labels do not establish JLPT membership.
+
+Each entry considers the same 11 dimensions as batch 1: headword/kana, romaji, orthography/POS, meanings, Japanese example, complete example kana, English, Traditional Chinese, curriculum/register, collisions and source traceability. Dictionary evidence, AI usage/translation judgments and repository checks are explicitly distinguished. Full-entry assessment means all dimensions were considered, not that every issue is resolved or an entry is approved. Confidence is MEDIUM and exact JLPT level remains UNVERIFIED.
+
+| Entry / original identity | AI recommendation | Selected sense and evidence |
+| --- | --- | --- |
+| N4S005B003-233 極めて / きわめて | AI_RECOMMEND_ACCEPT | 極めて is the extreme-degree adverb here, not the historical certainly sense. [Dictionary](https://kotobank.jp/word/%E6%A5%B5%E3%82%81%E3%81%A6-480681), inspected 2026-10-23. |
+| N4S005B003-234 極力 / きょくりょく | AI_RECOMMEND_ACCEPT | 極力 means using the utmost effort or as far as possible. [Dictionary](https://kotobank.jp/word/%E6%A5%B5%E5%8A%9B-479557), inspected 2026-10-23. |
+| N4S005B003-235 決まって / きまって | AI_RECOMMEND_ACCEPT | 決まって is an attested habitual adverb, not just the verb 決まる in te-form. [Dictionary](https://kotobank.jp/word/%E6%B1%BA%E3%81%A4%E3%81%A6-3209707), inspected 2026-10-23. |
+| N4S005B003-236 元来 / がんらい | AI_RECOMMEND_ACCEPT | 元来 marks an original state or inherent character; the original-state sense is selected. [Dictionary](https://kotobank.jp/word/%E5%85%83%E6%9D%A5-471682), inspected 2026-10-23. |
+| N4S005B004R007 おなら / おなら | AI_RECOMMEND_ACCEPT | おなら denotes intestinal gas or passing wind; general gas here does not mean fuel. [Dictionary](https://kotobank.jp/word/%E3%81%8A%E3%81%AA%E3%82%89-453633), inspected 2026-10-23. |
+| N4S005B004R010 お化け / おばけ | AI_RECOMMEND_ACCEPT | お化け covers ghosts and apparitions, with monster and unusually-large extensions outside this example. [Dictionary](https://kotobank.jp/word/%E5%BE%A1%E5%8C%96%E3%81%91-453893), inspected 2026-10-23. |
+| N4S005B004R013 お客様 / おきゃくさま | DEFER_FOR_EVIDENCE | お客様 is an attested respectful form of 客, not an unattested spelling. [Dictionary](https://kotobank.jp/word/%E5%BE%A1%E5%AE%A2%E6%A7%98-451636), inspected 2026-10-23. |
+| N4S005B004R017 お好み焼き / おこのみやき | AI_RECOMMEND_ACCEPT | お好み焼き is a savory griddle-cooked dish with Kansai and Hiroshima variants in the dictionary. [Dictionary](https://kotobank.jp/word/%E5%BE%A1%E5%A5%BD%E3%81%BF%E7%84%BC-452047), inspected 2026-10-23. |
+| N4S005B004R023 お絞り / おしぼり | AI_RECOMMEND_ACCEPT | お絞り is a wrung damp towel for hands or face; restaurant use is a valid selected context. [Dictionary](https://kotobank.jp/word/%E5%BE%A1%E7%B5%9E%E3%82%8A-452461), inspected 2026-10-23. |
+| N4S005B004R025 お産 / おさん | AI_RECOMMEND_ACCEPT | お産 denotes childbirth, with the everyday prefixed form attested. [Dictionary](https://kotobank.jp/word/%E5%BE%A1%E7%94%A3-452224), inspected 2026-10-23. |
+| N4S005B004R033 お使い / おつかい | AI_RECOMMEND_ACCEPT | お使い has an errand sense distinct from messenger or divine-messenger senses. [Dictionary](https://kotobank.jp/word/%E5%BE%A1%E4%BD%BF%E3%81%84-453027), inspected 2026-10-23. |
+| N4S005B004R040 お子様 / おこさま | DEFER_FOR_EVIDENCE | お子様 respectfully refers to someone else's child, with other child-related commercial uses also attested. [Dictionary](https://kotobank.jp/word/%E5%BE%A1%E5%AD%90%E6%A7%98-451998), inspected 2026-10-23. |
+| N4S005B004R051 お前 / おまえ | AI_RECOMMEND_ACCEPT | お前 is a second-person pronoun with familiar or downward-address force; old respectful senses do not license modern polite use. [Dictionary](https://kotobank.jp/word/%E5%BE%A1%E5%89%8D-138469), inspected 2026-10-23. |
+| N4S005B004R054 お袋 / おふくろ | AI_RECOMMEND_CORRECT | お袋 is familiar reference to one's own mother; 大辞泉 notes chiefly male speakers in present-day use, not exclusively men. [Dictionary](https://kotobank.jp/word/%E5%BE%A1%E8%A2%8B-454143), inspected 2026-10-23. |
+| N4S005B004R058 お天気 / おてんき | DEFER_FOR_EVIDENCE | お天気 politely/familiarly names the weather; the mood sense is not selected. [Dictionary](https://kotobank.jp/word/%E5%BE%A1%E5%A4%A9%E6%B0%97-453228), inspected 2026-10-23. |
+| N4S005B004R068 しくじる / しくじる | AI_RECOMMEND_ACCEPT | しくじる is a godan ru-verb for blundering/failing, with job-loss extensions outside the example. [Dictionary](https://kotobank.jp/word/%E3%81%97%E3%81%8F%E3%81%98%E3%82%8B-280626), inspected 2026-10-23. |
+| N4S005B004R069 しゃがむ / しゃがむ | AI_RECOMMEND_ACCEPT | しゃがむ is a godan mu-verb meaning lowering the body into a squat/crouch. [Dictionary](https://kotobank.jp/word/%E3%81%97%E3%82%84%E3%81%8C%E3%82%80-3212003), inspected 2026-10-23. |
+| N4S005B004R070 ずらす / ずらす | AI_RECOMMEND_ACCEPT | ずらす is transitive physical shifting or rescheduling; the chair sense is selected. [Dictionary](https://kotobank.jp/word/%E3%81%9A%E3%82%89%E3%81%99-304202), inspected 2026-10-23. |
+| N4S005B004R071 せがむ / せがむ | AI_RECOMMEND_ACCEPT | せがむ means pressing or repeatedly begging for something; older blame senses are excluded. [Dictionary](https://kotobank.jp/word/%E3%81%9B%E3%81%8C%E3%82%80-307080), inspected 2026-10-23. |
+| N4S005B004R084 サボる / サボる | AI_RECOMMEND_ACCEPT | サボる is an attested godan ru-verb for slacking off or skipping duties; mixed script is retained. [Dictionary](https://kotobank.jp/word/%E3%81%95%E3%81%BC%E3%82%8B-3211362), inspected 2026-10-23. |
+| N4S005B004R085 哀れむ / あわれむ | AI_RECOMMEND_ACCEPT | 哀れむ means pitying/feeling compassion; the selected spelling and あわれむ reading are attested. [Dictionary](https://www.kanjipedia.jp/kotoba/0000017400), inspected 2026-10-23. |
+| N4S005B004R089 扱う / あつかう | AI_RECOMMEND_ACCEPT | 扱う covers handling, processing, dealing in goods and treating people; selling/dealing in old books is selected. [Dictionary](https://kotobank.jp/word/%E6%89%B1%E3%81%86-425433), inspected 2026-10-23. |
+| N4S005B004R090 囲う / かこう | AI_RECOMMEND_ACCEPT | 囲う encloses with a protective boundary; dictionary gives fencing/property uses distinct from hiding or keeping a partner. [Dictionary](https://kotobank.jp/word/%E5%9B%B2%E3%81%86-461390), inspected 2026-10-23. |
+| N4S005B004R095 成す / なす | AI_RECOMMEND_ACCEPT | 成す means accomplishing or forming; a major-task accomplishment is selected, not arbitrary replacement of every する. [Dictionary](https://kotobank.jp/word/%E6%88%90%E3%81%99-588735), inspected 2026-10-23. |
+| N4S005B004R099 ずれる / ずれる | AI_RECOMMEND_ACCEPT | ずれる is ichidan and intransitive, for displacement or misalignment; the clock-hand sense is selected. [Dictionary](https://kotobank.jp/word/%E3%81%9A%E3%82%8C%E3%82%8B-304457), inspected 2026-10-23. |
+
+## Findings retained for review
+
+- **お客様:** defer separate-slot curriculum endorsement against Master **V000758 客**. Both the respectful form and the shop/customer example are attested and coherent. An empty exact-collision list does not settle whether this should be a new vocabulary slot or taught with 客.
+- **お子様:** defer separate-slot endorsement against **V000111 子供** and **V000792 子**. Respectful reference to another person's child is valid; the entry also has wider child-related uses. The age question and both translations are coherent.
+- **お天気:** defer separate-slot endorsement against **V000161 天気**. The weather sense and conversational example are valid; the separate mood sense is not selected. This is a curriculum-family decision, not a claim that the prefixed form is invalid.
+- **お袋:** propose English `my mother (informal; chiefly male speech)` and Traditional Chinese `我媽（非正式；現代多為男性用語）`. [大辞泉](https://kotobank.jp/word/%E5%BE%A1%E8%A2%8B-454143), inspected 2026-10-23, describes a present-day chiefly male tendency. It is not an exclusively male word or a rule prohibiting other speakers. The Japanese example and translations remain unchanged. Related Master 母 V000024 and お母さん V000526 are retained as contrast evidence.
+
+The proposed gloss clarification and all deferrals remain unapplied. Other sense/register distinctions were considered individually: informal お前 is not a default polite address; しくじる and サボる are godan while ずれる is ichidan; ずらす is transitive and ずれる intransitive; 囲う is a distinct attested verb with sense overlap against 囲む V001334 rather than an exact duplicate. Original サボる source kana remains katakana and is not silently normalized to hiragana. 大阪燒 is treated as a conventional Taiwanese rendering of お好み焼き, with regional variants acknowledged rather than an Osaka-only restriction. Subject she in the お産 translations is an explicit context inference from subject-omitted Japanese, not an asserted source pronoun.
+
+## Exports, compatibility and cumulative coverage
+
+```sh
+npm run v170:export-ai-assessment -- ai-full-entry-batch-2.json full-entry-2
+npm run v170:export-ai-assessment -- ai-full-entry-coverage.json full-entry-coverage
+```
+
+The original `full-entry` selector still exports batch 1, preserving its authored report. The default/`duplicates`, `reading` and `priority` selectors retain their limited scopes. Batch 2 uses V170-AI-FULL-ENTRY-002 under V170-AI-EDITORIAL-ASSESSMENT-1, with 25 assessments and 475 entries outside **this particular batch**. The separate V170-AI-FULL-ENTRY-COVERAGE-1 summary validates every registered full-entry batch against current live evidence and reports the unique union. Batch 1's legacy `entriesWithoutFullEntryAssessment` field refers only to that historical report; use the cumulative summary for the current total.
+
+Current full-entry coverage is **50/500 entries in two practice batches**, with **450 without a full-entry assessment**. Recommendations across both batches: **43 AI_RECOMMEND_ACCEPT**, **3 AI_RECOMMEND_CORRECT**, **4 DEFER_FOR_EVIDENCE**. The three correction IDs and four deferred IDs remain visible in the coverage export; no earlier finding is discarded. With the earlier 23 disjoint limited-scope recommendations, **73 distinct entries have some AI recommendation and 427 have none**. Limited findings are not relabelled as full-entry reviews.
+
+Validation binds both source cohort formats (selectionId/entryId and reviewId/sourceEntryId), source POS, complete bilingual current/proposed content, allocation order, risk arrays, canonical collisions and related Master identity/POS/meanings snapshots. A change to either batch invalidates cumulative coverage until reassessment. Reports and summaries reject tampering, fabricated approvals/JLPT levels and changed deferrals. Exports exclusively create files and refuse overwrites. Full-source integration verifies all 50 identities, actual sourceRefs, immutable workbook/Master and rejection by legacy editorial/risk APIs. Tests establish binding and invariants, not the linguistic truth of AI judgments.
+
+**Zero editorial approvals**, **500 PENDING decisions**, **63 unresolved production risks**, **1,500 approved Master entries** and **20 provisional practice batches** remain. Empty heuristic risk arrays do not approve any of the new findings. Next assess practice batch 3 and carry all unresolved corrections/deferrals. No content, source, allocation, published version, merge, tag, release or promotion is changed or authorized.
+
+Historical scope notice: the 50/450 and 73/427 counts above describe coverage through batch 2. [Batch 3](v170-ai-full-entry-batch-3-2026-10-23.md) advances cumulative full-entry coverage to 75/500 (425 remaining), with 98 any-AI / 402 none; use the cumulative coverage export for live totals.

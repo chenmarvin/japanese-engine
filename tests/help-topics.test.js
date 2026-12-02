@@ -5,7 +5,7 @@ const gp=require('../web/grammar-patterns.js');
 const sp=require('../web/sentence-patterns.js');
 const ep=require('../web/expression-patterns.js');
 
-assert.strictEqual(help.topics.length,38,'32 prior Help topics plus six append-only Source005 Help topics');
+assert.strictEqual(help.topics.length,63,'38 prior Help topics plus twenty-five append-only v1.70 bilingual reference topics');
 assert.deepStrictEqual(help.topics.slice(0,29).map(t=>t.id),Array.from({length:29},(_,i)=>`HT${String(i+1).padStart(6,'0')}`),'released Help IDs retain their order');
 assert.deepStrictEqual(help.topics.slice(0,30).map(t=>t.id),Array.from({length:30},(_,i)=>`HT${String(i+1).padStart(6,'0')}`),'v0.8.1 Help IDs retain their order');
 const ids=help.topics.map(t=>t.id);
@@ -42,3 +42,5 @@ for(const id of ['GP000007','GP000008','GP000009','GP000010','GP000011','GP00002
 for(const id of ['SP000014','SP000015','SP000016','SP000017']) assert(help.topics.some(t=>t.spRefs.includes(id)),`${id} must have Help coverage`);
 for(const id of ['EP000001','EP000002','EP000003','EP000004','EP000005','EP000006','EP000007']) assert(help.topics.some(t=>t.epRefs.includes(id)),`${id} must have Help coverage`);
 console.log('PASS: 38 controlled Help topics; released IDs stable; GP000022/GP000023 linked to bilingual ～ば／～たら Help');
+
+assert.deepStrictEqual(help.topics.slice(38).map(t=>t.id),Array.from({length:25},(_,i)=>'HT'+String(i+39).padStart(6,'0')),'v1.70 Help topics are append-only and sequential');

@@ -27,12 +27,21 @@
       const evidence=bundle.evidence;
       const trace=bundle.traceability;
 
-      if(!exercise.vocabularyId||
-         !exercise.sentenceId||
+      if(!/^V[0-9]{6}$/.test(exercise.vocabularyId)||
+         !/^S[0-9]{6}$/.test(exercise.sentenceId)||
          exercise.vocabularyId!==trace.vocabularyId||
          exercise.sentenceId!==trace.sentenceId||
          exercise.sentenceId!==evidence.sentenceId){
         throw new Error('learning evidence traceability mismatch');
+      }
+
+      // Restored historical attempts may omit sequence; validate every explicit
+      // sequence without rejecting the legacy persistence contract.
+      if(state.attempts.some((entry,index)=>
+        !entry||(entry.sequence!==undefined&&
+          (!Number.isInteger(entry.sequence)||entry.sequence!==index+1))
+      )){
+        throw new Error('progress attempt sequence history mismatch');
       }
 
       const attempt=state.attempts[state.attempts.length-1];
@@ -40,9 +49,12 @@
       if(!attempt||
          !Number.isInteger(attempt.sequence)||
          attempt.sequence<1||
+         attempt.sequence!==state.attempts.length||
          attempt.type!==exercise.type||
          attempt.vocabularyId!==exercise.vocabularyId||
          attempt.sentenceId!==exercise.sentenceId||
+         attempt.formId!==(exercise.formId||exercise.inputFormId||null)||
+         attempt.grammarPatternId!==(exercise.grammarPatternId||null)||
          typeof attempt.correct!=='boolean'){
         throw new Error('progress attempt mismatch');
       }
@@ -56,6 +68,30 @@
          !Array.isArray(evidence.helpIds)||
          !Array.isArray(evidence.evidenceKinds)){
         throw new Error('invalid sentence evidence');
+      }
+
+      const controlledGroups=[
+        ['sentencePatternIds',/^SP[0-9]{6}$/],
+        ['grammarPatternIds',/^GP[0-9]{6}$/],
+        ['expressionPatternIds',/^EP[0-9]{6}$/]
+      ];
+      const allReferenceIds=[];
+      for(const [name,pattern] of controlledGroups){
+        for(const id of structuralIds[name]){
+          if(typeof id!=='string'||!pattern.test(id)){
+            throw new Error('invalid controlled structural reference ID');
+          }
+          allReferenceIds.push(id);
+        }
+      }
+      for(const id of evidence.helpIds){
+        if(typeof id!=='string'||!/^HT[0-9]{6}$/.test(id)){
+          throw new Error('invalid controlled Help reference ID');
+        }
+        allReferenceIds.push(id);
+      }
+      if(new Set(allReferenceIds).size!==allReferenceIds.length){
+        throw new Error('duplicate controlled reference ID');
       }
 
       if(!Array.isArray(trace.helpIds)||

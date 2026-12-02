@@ -117,6 +117,123 @@ assert.throws(
   /evidence kinds mismatch/
 );
 
+// The last recorded attempt must match the selected form and grammar, not just V/S IDs.
+for(const [field,value] of [['formId','CF009'],['inputFormId','CF009'],['grammarPatternId','GP000001']]){
+ const altered={...bundle.exercise,[field]:value};
+ assert.throws(()=>adapter.link(state,{...bundle,exercise:altered}),/progress attempt mismatch/);
+ const matched=progress.record(original,altered,{correct:true,day:100});
+ const linked=adapter.link(matched,{...bundle,exercise:altered});
+ assert.strictEqual(linked.attemptSequence,1);
+}
+// Progress.record prioritizes formId over inputFormId; the linker must mirror it.
+const dualFormExercise={...bundle.exercise,formId:'CF009',inputFormId:'CF010'};
+const dualFormState=progress.record(original,dualFormExercise,{correct:true,day:100});
+assert.strictEqual(dualFormState.attempts[0].formId,'CF009');
+assert.strictEqual(adapter.link(dualFormState,{...bundle,exercise:dualFormExercise}).attemptSequence,1);
+assert.throws(
+ ()=>adapter.link(dualFormState,{...bundle,exercise:{...dualFormExercise,formId:null}}),
+ /progress attempt mismatch/
+);
+const inputOnlyExercise={...bundle.exercise,formId:null,inputFormId:'CF010'};
+const inputOnlyState=progress.record(original,inputOnlyExercise,{correct:true,day:100});
+assert.strictEqual(inputOnlyState.attempts[0].formId,'CF010');
+assert.strictEqual(adapter.link(inputOnlyState,{...bundle,exercise:inputOnlyExercise}).attemptSequence,1);
+
+// Link only the latest attempt, and reject a stale or out-of-order sequence.
+const secondState=progress.record(state,bundle.exercise,{correct:false,day:101});
+const latest=adapter.link(secondState,bundle);
+assert.strictEqual(latest.attemptSequence,2);
+assert.strictEqual(latest.correct,false);
+assert.strictEqual(state.attempts.length,1);
+for(const sequence of [1,3,0,'2']){
+ const tampered={attempts:[secondState.attempts[0],{...secondState.attempts[1],sequence}]};
+ assert.throws(()=>adapter.link(tampered,bundle),/progress attempt sequence history mismatch/);
+}
+for(const firstSequence of [0,2,'1',null]){
+ const corrupted={attempts:[{...secondState.attempts[0],sequence:firstSequence},secondState.attempts[1]]};
+ assert.throws(()=>adapter.link(corrupted,bundle),/progress attempt sequence history mismatch/);
+}
+assert.strictEqual(adapter.link(secondState,bundle).attemptSequence,2);
+const legacyHistory={attempts:[
+ {vocabularyId:'V000600',correct:false,day:0},
+ secondState.attempts[1]
+]};
+assert.strictEqual(adapter.link(legacyHistory,bundle).attemptSequence,2);
+
+// Mixed legacy and modern histories retain positional sequence semantics.
+const legacyFirst={...secondState.attempts[0]};
+delete legacyFirst.sequence;
+const legacySecond={...secondState.attempts[1]};
+delete legacySecond.sequence;
+for(const attempts of [
+ [legacyFirst,secondState.attempts[1]],
+ [secondState.attempts[0],legacySecond]
+]){
+ const mixed={attempts};
+ if(attempts[1].sequence===undefined){
+  assert.throws(()=>adapter.link(mixed,bundle),/progress attempt mismatch/);
+ }else{
+  assert.strictEqual(adapter.link(mixed,bundle).attemptSequence,2);
+ }
+}
+for(const sequence of [0,1,3,'2',null]){
+ const mixed={attempts:[legacyFirst,{...secondState.attempts[1],sequence}]};
+ assert.throws(()=>adapter.link(mixed,bundle),/progress attempt sequence history mismatch/);
+}
+const differentExercise={...bundle.exercise,vocabularyId:'V001233'};
+const differentState=progress.record(state,differentExercise,{correct:true,day:101});
+assert.throws(()=>adapter.link(differentState,bundle),/progress attempt mismatch/);
+
+for(const [field,bad] of [['vocabularyId','V1'],['sentenceId','S1']]){
+ const exercise={...bundle.exercise,[field]:bad};
+ const evidence=field==='sentenceId'?{...bundle.evidence,sentenceId:bad}:bundle.evidence;
+ const traceability={...bundle.traceability,[field]:bad};
+ const invalidBundle={...bundle,exercise,evidence,traceability};
+ const invalidState=progress.record(original,exercise,{correct:true,day:100});
+ assert.throws(()=>adapter.link(invalidState,invalidBundle),/learning evidence traceability mismatch/);
+}
+
+// Help traceability must agree exactly, including order and multiplicity.
+const controlledHelp=['HT000034','HT000035'];
+const helpEvidence={...bundle.evidence,
+ structuralIds:{sentencePatternIds:[],grammarPatternIds:[],expressionPatternIds:[]},
+ helpIds:controlledHelp,evidenceKinds:['contextual-help']};
+const helpBundle={...bundle,evidence:helpEvidence,
+ traceability:{...bundle.traceability,helpIds:[...controlledHelp]}};
+assert.deepStrictEqual(adapter.link(state,helpBundle).helpIds,controlledHelp);
+for(const mismatched of [
+ ['HT000035','HT000034'],['HT000034'],['HT000034','HT000036'],null
+]){
+ assert.throws(
+  ()=>adapter.link(state,{...helpBundle,traceability:{...helpBundle.traceability,helpIds:mismatched}}),
+  /Help traceability mismatch/
+ );
+}
+
+// Evidence kinds must reflect exactly the presence of structural and Help IDs.
+const emptyStructural={sentencePatternIds:[],grammarPatternIds:[],expressionPatternIds:[]};
+for(const [structuralIds,helpIds,expectedKinds] of [
+ [emptyStructural,[],[]],
+ [{...emptyStructural,sentencePatternIds:['SP000001']},[],['structural']],
+ [emptyStructural,['HT000034'],['contextual-help']],
+ [{...emptyStructural,grammarPatternIds:['GP000001']},['HT000034'],['structural','contextual-help']]
+]){
+ const evidence={...bundle.evidence,structuralIds,helpIds,evidenceKinds:expectedKinds};
+ const candidate={...bundle,evidence,traceability:{...bundle.traceability,helpIds}};
+ assert.deepStrictEqual(adapter.link(state,candidate).evidenceKinds,expectedKinds);
+ for(const invalidKinds of [
+  ['contextual-help','structural'],
+  ['structural','contextual-help','structural'],
+  ['other']
+ ]){
+  if(JSON.stringify(invalidKinds)===JSON.stringify(expectedKinds))continue;
+  assert.throws(
+   ()=>adapter.link(state,{...candidate,evidence:{...evidence,evidenceKinds:invalidKinds}}),
+   /evidence kinds mismatch/
+  );
+ }
+}
+
 console.log(
   'PASS: v1.50 Progress Evidence links recorded attempts '+
   'to immutable Sentence and Help evidence without '+

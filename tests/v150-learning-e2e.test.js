@@ -1,3 +1,4 @@
+const C=require('./helpers/current-corpus.js'); // live corpus: 1,500 before v1.70 promotion, 2,000 after
 const assert=require('assert');
 const fs=require('fs');
 const path=require('path');
@@ -134,8 +135,8 @@ assert(sentenceEvidence,'Sentence Learning Evidence missing');
 
 const vocabulary=context.JapaneseMasterVocabulary.entries;
 
-assert.strictEqual(vocabulary.length,1500);
-assert.strictEqual(vocabulary.at(-1).id,'V001500');
+assert.strictEqual(vocabulary.length,C.count);
+assert.strictEqual(vocabulary.at(-1).id,C.lastId);
 
 const progressKey='japanese-engine-progress-v1';
 
@@ -219,12 +220,12 @@ assert.strictEqual(
 
 assert.strictEqual(
   vocabulary.length,
-  1500
+  C.count
 );
 
 assert.strictEqual(
   vocabulary.at(-1).id,
-  'V001500'
+  C.lastId
 );
 
 console.log(
@@ -366,8 +367,8 @@ assert.strictEqual(
   'Evidence test must not alter browser Progress'
 );
 
-assert.strictEqual(vocabulary.length,1500);
-assert.strictEqual(vocabulary.at(-1).id,'V001500');
+assert.strictEqual(vocabulary.length,C.count);
+assert.strictEqual(vocabulary.at(-1).id,C.lastId);
 
 console.log(
   'PASS: v1.50 E2E verifies eight protected Source005 '+
@@ -438,7 +439,7 @@ assert.strictEqual(
 
 assert.strictEqual(
   vocabulary.length,
-  1500
+  C.count
 );
 
 console.log(

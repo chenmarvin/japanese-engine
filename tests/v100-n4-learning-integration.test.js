@@ -1,3 +1,4 @@
+const C=require('./helpers/current-corpus.js'); // live corpus: 1,500 before v1.70 promotion, 2,000 after
 const assert=require('assert');
 
 const master=require('../web/data/master-vocabulary.js');
@@ -8,7 +9,7 @@ const adaptive=require('../web/adaptive-study-plan.js');
 
 assert.strictEqual(
   master.entries.length,
-  1500,
+  C.count,
   'v1.00 learning integration must operate on the released 1500-word corpus'
 );
 
@@ -122,7 +123,7 @@ assert.strictEqual(
 
 assert.strictEqual(
   master.entries.length,
-  1500,
+  C.count,
   'learning integration must not mutate the released Master Vocabulary'
 );
 
@@ -206,7 +207,7 @@ const fullPlan=adaptive.create(
 
 assert.strictEqual(
   fullGoal.total,
-  1500,
+  C.count,
   'full-corpus learning goal must account for all 1500 released vocabulary records'
 );
 
@@ -297,7 +298,7 @@ assert(
 
 assert.strictEqual(
   fullCorpus.length,
-  1500,
+  C.count,
   'full-corpus adaptive execution must not alter corpus size'
 );
 
@@ -529,13 +530,13 @@ for(const id of ['V001171','V001500']){
 
 assert.strictEqual(
   master.entries.length,
-  1500,
+  C.count,
   'planned-session execution must not mutate Master Vocabulary'
 );
 
 assert.strictEqual(
   master.entries.at(-1).id,
-  'V001500',
+  C.lastId,
   'planned-session execution must preserve released corpus endpoint'
 );
 
