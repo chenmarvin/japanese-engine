@@ -5,7 +5,11 @@ const source=require('../web/data/v170-alternate-spellings-source.js');
 const master=require('../web/data/master-vocabulary.js').entries;
 const owner=require('../web/data/v170-owner-editorial-decisions.js').latest();
 const records=require('../web/data/v170-ai-editorial-packet.js').prepare().records;
-const result=source.prepare({masterEntries:master,packetRecords:records,ownerDecisions:owner});
+// Owner-scoped identity links (V170-IDENTITY-SHEET-001: 火曜 -> 火曜日 short form, 才 -> 歳 age counter only).
+const identityLinks=require('../web/data/v170-effective-entries.js').identityLinks();
+assert.deepStrictEqual(identityLinks.map(l=>l.masterId).sort(),['V000197','V000388']);
+const result=source.prepare({masterEntries:master,packetRecords:records,ownerDecisions:owner,identityLinks});
+assert(result.byMaster.V000388.some(l=>l.spelling==='才'&&/age counter only/.test(l.note)),'才 links to 歳 for the age counter only');
 const browserFile=path.join(__dirname,'..','web','data','v170-alternate-spellings.js');
 assert.strictEqual(fs.readFileSync(browserFile,'utf8'),source.renderBrowser(result),'Alternate spellings are stale; run node scripts/v170-generate-alternate-spellings.js');
 
@@ -14,6 +18,11 @@ const byId=new Map(master.map(e=>[e.id,e])),accepted=new Map(owner.filter(d=>d.d
 assert.strictEqual(master.length,1500);
 for(const l of result.links){
  const m=byId.get(l.masterId),r=records.find(x=>x.selectionId===l.selectionId);
+ if(l.source==='OWNER_IDENTITY_DECISION'){
+  // Owner identity decision: link scope is the owner's note, not the AI citation or same-kana rule.
+  assert(m&&accepted.has(l.selectionId)&&l.note&&/^V170-OWNER-SHEET-\d{3}#\d+$/.test(l.ownerDecision),l.selectionId);
+  continue;
+ }
  assert(m&&accepted.has(l.selectionId)&&m.kana===l.kana&&r.identity.currentKana===l.kana&&r.identity.currentHeadword===l.spelling&&m.japanese!==l.spelling,l.selectionId);
  assert(JSON.stringify(r.fullEntryAssessment).includes(l.masterId),'link must be cited by the AI assessment');
  assert.strictEqual(l.ownerDecision,accepted.get(l.selectionId).sheetId+'#'+accepted.get(l.selectionId).sheetRow);
@@ -45,7 +54,7 @@ const defer=(id,h,en,text)=>({...tie(id,h,'かく',en,text),primaryAIRecommendat
 const syn3=source.prepare({masterEntries:[m8],packetRecords:[defer('H','各','each; every','Same-kana Master 書く V900008 is a different verb'),defer('I','畫く','to write (historical spelling)','matches Master 書く V900008')],
  ownerDecisions:[{selectionId:'H',decision:'ACCEPT',sheetId:'S',sheetRow:1},{selectionId:'I',decision:'ACCEPT',sheetId:'S',sheetRow:2}]});
 assert.deepStrictEqual(syn3.links,[]);assert.deepStrictEqual(syn3.ownerChoice.map(c=>[c.selectionId,c.possibleMasterIds]),[['I',['V900008']]]);
-assert(result.links.every(l=>l.basis==='OWNER_NOTE_ALT'||records.find(x=>x.selectionId===l.selectionId).primaryAIRecommendation==='REJECT_CANDIDATE'));
+assert(result.links.every(l=>l.basis==='OWNER_NOTE_ALT'||l.source==='OWNER_IDENTITY_DECISION'||records.find(x=>x.selectionId===l.selectionId).primaryAIRecommendation==='REJECT_CANDIDATE'));
 // Owner note "alt: <approved headword>" links any ACCEPT; an unknown target is unresolved, never guessed.
 const syn4=source.prepare({masterEntries:[m8],packetRecords:[defer('J','畫く','to write','no phrase'),defer('K','掻く','to scratch','x')],
  ownerDecisions:[{selectionId:'J',decision:'ACCEPT',sheetId:'S',sheetRow:1,ownerNote:'alt: 書く'},{selectionId:'K',decision:'ACCEPT',sheetId:'S',sheetRow:2,ownerNote:'ALT：搔く'}]});

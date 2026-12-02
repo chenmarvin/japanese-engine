@@ -55,7 +55,7 @@ function report(){
   'Counts: '+['textApplied','noChange','afterRiskResolution','identityPending','identityConfirmed','provenance'].map(k=>k+' '+result[k]).join(' · ')+'.','',
   '**Please skim the "Applied text changes" table** for transcription mistakes; it needs no sheet. Identity changes are decided on `V170-IDENTITY-SHEET-NNN.csv`.','');
  const section=(title,filter,render)=>{const rows=result.records.filter(filter);if(!rows.length)return;lines.push('## '+title+' ('+rows.length+')','');render(rows);lines.push('');};
- section('Identity changes awaiting your decision',r=>r.disposition==='IDENTITY_PENDING',rows=>{
+ section('Identity changes',r=>['IDENTITY_PENDING','IDENTITY_CONFIRMED'].includes(r.disposition),rows=>{
   lines.push('| Note | Entry | What you asked | Proposed change | Your decision |','|---|---|---|---|---|');
   for(const r of rows){const x=h.get(r.id)||{};lines.push('| '+r.key.replace('V170-','')+' | '+x.headword+'（'+x.kana+'） | '+r.summary.replace(/\|/g,'/')+' | '+r.proposal.replace(/\|/g,'/')+' | '+(r.ownerIdentityDecision||'pending')+' |');}
  });
@@ -66,9 +66,15 @@ function report(){
  });
  section('No text change needed',r=>r.disposition==='NO_CHANGE',rows=>{for(const r of rows)lines.push('- '+r.key.replace('V170-','')+' '+(h.get(r.id)||{}).headword+': '+r.summary);});
  section('Waiting on source-reading resolution',r=>r.disposition==='AFTER_RISK_RESOLUTION',rows=>{for(const r of rows)lines.push('- '+r.key.replace('V170-','')+' '+(h.get(r.id)||{}).headword+': '+r.summary);});
+ const eff=require('../web/data/v170-effective-entries.js').prepare(),sl=eff.slots,repById=new Map(eff.replacements.map(e=>[e.id,e]));
+ const dupNames=sl.mainExactMasterDuplicates.map(id=>eff.main.find(e=>e.id===id).headword);
+ lines.push('## Slot ledger','','- New words planned: **'+sl.newWordsTotal+'** of 500 ('+sl.mainNewWords+' from the 500 workbook + '+sl.replacementsAssigned+' replacement words).',
+  '- Workbook entries that add no new word: '+sl.mainAlternateSpellings+' alternate spellings, '+sl.mainDropped+' dropped by your identity decisions, '+dupNames.length+' exact duplicates of approved words ('+dupNames.join('、')+').',
+  '- Replacement words are assigned in shortlist order; '+sl.replacementSurplus+' accepted replacements stay in reserve: '+sl.reserveReplacementIds.map(id=>repById.get(id).headword).join('、')+'.','');
  const file=path.join(sheetDir,'OWNER-NOTE-CHANGES.md');fs.writeFileSync(file,lines.join('\n')+'\n');
  const overlay=require('./v170-apply-owner-note-changes.js').generate();
- return {path:path.relative(root,file),overlay};
+ const identityOverlay=require('./v170-apply-owner-identity-changes.js').generate();
+ return {path:path.relative(root,file),overlay,identityOverlay};
 }
 function status(){const {records,...s}=notes.prepare();return {...s,openIdentitySheets:sheetFiles().filter(f=>!new Set(identity.history(readStore()).map(e=>e.sheetId)).has(f.slice(0,-4))).map(f=>f.slice(0,-4))};}
 if(require.main===module){

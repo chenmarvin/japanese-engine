@@ -11,7 +11,7 @@ function note(english){const m=/\(([^)]*(spelling|glyph|character|orthography|us
 const STOP=new Set(['to','a','an','the','of','be','or','and','one','thing','things','spelling','variant','historical','glyph','character','archaic','unusual','uncommon','rare','kanji','literary','usage','polite','with','in','on','for']);
 function words(text){return new Set(String(text||'').replace(/\([^)]*\)/g,' ').toLowerCase().split(/[^a-z]+/).filter(w=>w.length>2&&!STOP.has(w)));}
 function shares(a,b){const x=words(a);return [...words(b)].some(w=>x.has(w));}
-function prepare({masterEntries,packetRecords,ownerDecisions}){
+function prepare({masterEntries,packetRecords,ownerDecisions,identityLinks=[]}){
  const master=new Map(masterEntries.map(e=>[e.id,e]));
  const records=new Map(packetRecords.map(r=>[r.selectionId,r]));
  const links=[],unresolved=[],ownerChoice=[];
@@ -56,6 +56,14 @@ function prepare({masterEntries,packetRecords,ownerDecisions}){
    basis,status:STATUS});
  }
  links.sort((a,b)=>a.masterId.localeCompare(b.masterId)||a.spelling.localeCompare(b.spelling));
+ // Owner-accepted identity changes (V170-IDENTITY-SHEET) may link a dropped entry to a Master word with an owner-scoped note.
+ for(const l of identityLinks){
+  const target=master.get(l.masterId),r=records.get(l.selectionId);
+  if(!target||!r)throw new Error('Identity link to unknown Master word or entry: '+l.ownerDecision);
+  if(links.some(x=>x.selectionId===l.selectionId))throw new Error('Entry already linked: '+l.selectionId);
+  links.push({masterId:target.id,masterHeadword:target.japanese,kana:r.identity.currentKana,spelling:r.identity.currentHeadword,note:l.note,
+   selectionId:l.selectionId,ownerDecision:l.ownerDecision,source:'OWNER_IDENTITY_DECISION'});
+ }
  const byMaster={};
  for(const l of links)(byMaster[l.masterId]||(byMaster[l.masterId]=[])).push({spelling:l.spelling,note:l.note,selectionId:l.selectionId,ownerDecision:l.ownerDecision});
  return freeze({schema:SCHEMA,status:STATUS,linkCount:links.length,masterWordCount:Object.keys(byMaster).length,
@@ -64,7 +72,8 @@ function prepare({masterEntries,packetRecords,ownerDecisions}){
 // ownerDecisions may be passed explicitly (the import CLI passes the store it just wrote; require() caches the old file).
 function current(ownerDecisions=require('./v170-owner-editorial-decisions.js').latest()){
  return prepare({masterEntries:require('./master-vocabulary.js').entries,
-  packetRecords:require('./v170-ai-editorial-packet.js').prepare().records,ownerDecisions});
+  packetRecords:require('./v170-effective-entries.js').packetRecords(),ownerDecisions,
+  identityLinks:require('./v170-effective-entries.js').identityLinks()});
 }
 // Browser file: alternate spellings keyed by Master ID; generated, never edited by hand.
 function renderBrowser(result){

@@ -8,6 +8,7 @@ const ratification=require('../web/data/v170-owner-ratification.js');
 const result=notes.prepare();
 assert.strictEqual(result.unprocessed,0,'every owner note has a disposition: '+result.records.filter(r=>r.disposition==='UNPROCESSED').map(r=>r.key).join(', '));
 assert.strictEqual(result.pending,result.identityPending,'only identity changes remain blocking');
+assert.strictEqual(result.identityPending,0,'every owner-accepted identity change is implemented');
 for(const r of result.records){
  if(/^V170-(OWNER-SHEET-0(1[2-9]|[2-9]\d)|REPLACEMENT-SHEET)/.test(r.key))assert.notStrictEqual(r.disposition,'PROVENANCE',r.key+' is an owner-written note');
  if(r.disposition==='TEXT_APPLIED')assert(Object.keys(r.changes).length,r.key);
@@ -38,15 +39,19 @@ assert.strictEqual(sono.reading,'はなの そのを おとずれました。');
 assert.strictEqual(sono.meaning,'花園；園圃（較文學性的用法） / garden (literary)');
 const kanketsu=show('N4S005B003-212');
 assert.strictEqual(kanketsu.translation,'請讓說明簡潔一些。 / Please keep the explanation concise.');
-// Identity-pending text is not shown before the owner decides (氣 keeps its ratified example).
-assert.strictEqual(show('V170S005D000206').example,'氣をつけて帰ってください。');
+// Identity text reaches learners only through owner-accepted identity changes (氣 -> 気 after V170-IDENTITY-SHEET-001).
+const ki=show('V170S005D000206');
+assert.strictEqual(ki.headword,'気');
+assert.strictEqual(ki.example,'気をつけて帰ってください。');
+assert.strictEqual(Object.keys(byId).includes('V170S005D000206'),false,'identity text is not in the note overlay');
 // Replacement text changes are applied by applyChanges.
 const rep=require('../web/data/v170-replacement-review.js').prepare().records.find(r=>r.draft.japanese==='配る');
 const repChange=notes.changesById('REPLACEMENT',result).get(rep.replacementId);
 assert.strictEqual(notes.applyChanges(rep.draft,repChange.changes).coreExampleJapanese,'先生が試験の問題用紙を配りました。');
 assert.strictEqual(rep.draft.coreExampleJapanese,'先生が試験の紙を配りました。','draft files stay as ratified');
 // Identity sheet round trip (synthetic, empty store).
-const pending=result.records.filter(r=>r.disposition==='IDENTITY_PENDING');
+// Identity notes (pending or already confirmed) feed the synthetic round trip below.
+const pending=result.records.filter(r=>['IDENTITY_PENDING','IDENTITY_CONFIRMED'].includes(r.disposition));
 const empty={schema:identity.SCHEMA,decisions:[]};
 const heads=new Map(pending.map(r=>[r.id,{headword:'x',kana:'x'}]));
 const sheet=identity.prepareSheet(pending.slice(0,3),heads,{number:900,source:empty});

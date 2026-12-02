@@ -1,4 +1,4 @@
-(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./v170-browser-drafts.js'):root.JapaneseV170BrowserDrafts,typeof module==='object'&&module.exports?require('./help-engine.js'):root.JapaneseHelpEngine,typeof module==='object'&&module.exports?require('./data/v170-owner-revisions.js'):root.JapaneseV170OwnerRevisions,typeof module==='object'&&module.exports?require('./data/v170-owner-note-revisions.js'):root.JapaneseV170OwnerNoteRevisions);if(typeof module==='object'&&module.exports)module.exports=api;root.JapaneseV170StudyUI=api;})(typeof globalThis!=='undefined'?globalThis:this,function(baseDrafts,help,ownerRevisions,ownerNoteRevisions){'use strict';
+(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./v170-browser-drafts.js'):root.JapaneseV170BrowserDrafts,typeof module==='object'&&module.exports?require('./help-engine.js'):root.JapaneseHelpEngine,typeof module==='object'&&module.exports?require('./data/v170-owner-revisions.js'):root.JapaneseV170OwnerRevisions,typeof module==='object'&&module.exports?require('./data/v170-owner-note-revisions.js'):root.JapaneseV170OwnerNoteRevisions,typeof module==='object'&&module.exports?require('./data/v170-owner-identity-overlay.js'):root.JapaneseV170OwnerIdentityOverlay);if(typeof module==='object'&&module.exports)module.exports=api;root.JapaneseV170StudyUI=api;})(typeof globalThis!=='undefined'?globalThis:this,function(baseDrafts,help,ownerRevisions,ownerNoteRevisions,ownerIdentity){'use strict';
 if(!baseDrafts||!help)throw new Error('Draft and Help data required');
 // Owner-applied revisions (owner REVISE: apply AI proposal) overlay the AI-assessed draft text shown to learners.
 const revisionById=(ownerRevisions&&ownerRevisions.byId)||{};
@@ -6,7 +6,10 @@ const revisionById=(ownerRevisions&&ownerRevisions.byId)||{};
 const noteById=(ownerNoteRevisions&&ownerNoteRevisions.byId)||{};
 const NOTE_FIELDS={en:['meanings','en'],zh:['meanings','zh-TW'],ja:['coreExampleJapanese'],ka:['coreExampleKana'],xen:['coreExampleTranslations','en'],xzh:['coreExampleTranslations','zh-TW']};
 function applyNote(r,n){if(!n)return r;const out={...r,meanings:{...r.meanings},coreExampleTranslations:{...r.coreExampleTranslations}};for(const k of Object.keys(n.changes)){const f=NOTE_FIELDS[k];if(!f)continue;if(f[1])out[f[0]][f[1]]=n.changes[k];else out[f[0]]=n.changes[k];}Object.freeze(out.meanings);Object.freeze(out.coreExampleTranslations);out.ownerNoteRevised=true;return Object.freeze(out);}
-const drafts=Object.freeze({...baseDrafts,records:Object.freeze(baseDrafts.records.map(r=>{const v=revisionById[r.selectionId];const revised=v?Object.freeze({...r,meanings:Object.freeze({...v.meanings}),coreExampleTranslations:Object.freeze({...v.coreExampleTranslations}),ownerRevised:true}):r;return applyNote(revised,noteById[r.selectionId]);}))});
+// Owner-accepted identity changes (V170-IDENTITY-SHEET): kana-first display, respelling, replacement word or dropped slot.
+const identityById=(ownerIdentity&&ownerIdentity.byId)||{};
+function applyIdentity(r,v){if(!v)return r;const kanaChanged=v.kana&&v.kana!==v.originalKana;return Object.freeze({...r,canonicalHeadword:v.headword,baseForm:v.headword,romaji:v.romaji,...(kanaChanged?{correctedKana:v.kana}:{}),meanings:Object.freeze({...v.meanings}),coreExampleJapanese:v.coreExampleJapanese,coreExampleKana:v.coreExampleKana,coreExampleTranslations:Object.freeze({...v.coreExampleTranslations}),ownerIdentity:Object.freeze({type:v.type,status:v.status,originalHeadword:v.originalHeadword,alsoWritten:Object.freeze([...(v.alsoWritten||[])])})});}
+const drafts=Object.freeze({...baseDrafts,records:Object.freeze(baseDrafts.records.map(r=>{const v=revisionById[r.selectionId];const revised=v?Object.freeze({...r,meanings:Object.freeze({...v.meanings}),coreExampleTranslations:Object.freeze({...v.coreExampleTranslations}),ownerRevised:true}):r;return applyIdentity(applyNote(revised,noteById[r.selectionId]),identityById[r.selectionId]);}))});
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const practiceCopy=Object.freeze({
@@ -46,11 +49,20 @@ const riskLabels=Object.freeze({
  NONSTANDARD_ORTHOGRAPHY:Object.freeze({en:'nonstandard spelling needs verification','zh-TW':'非標準表記尚待核對'}),
  HEADWORD_SURFACE_REQUIRES_INSPECTION:Object.freeze({en:'headword form in the example needs verification','zh-TW':'例句中的詞形尚待核對'})
 });
+function identityNotice(record){
+ const v=record.ownerIdentity;if(!v)return null;
+ if(v.status==='DROPPED')return {en:'Removed from the 2,000 by owner decision; kept here for traceability.',zh:'已依擁有者決定移出 2,000 詞；保留於此以供追溯。'};
+ if(v.type==='REPLACE_WORD')return {en:'Owner replaced this entry (source entry: '+v.originalHeadword+').',zh:'擁有者已將此條目改為此詞（來源條目：'+v.originalHeadword+'）。'};
+ if(v.alsoWritten.length)return {en:'Also written: '+v.alsoWritten.join(', ')+'.',zh:'其他寫法：'+v.alsoWritten.join('、')+'。'};
+ return {en:'Owner normalised this entry (source: '+v.originalHeadword+').',zh:'擁有者已規範此條目（來源：'+v.originalHeadword+'）。'};
+}
 function reviewNotice(record,locale='zh-TW'){
  const reasons=record.linguisticRisks||[];
+ const idn=identityNotice(record);
  const en='Linguistic review pending'+(reasons.length?': '+reasons.map(reason=>riskLabels[reason]?.en||'unresolved language issue').join('; '):'')+'.';
  const zh='語言內容尚待審核'+(reasons.length?'：'+reasons.map(reason=>riskLabels[reason]?.['zh-TW']||'語言內容疑點尚待核對').join('；'):'')+'。';
- return locale==='en'?en:locale==='bi'?zh+' / '+en:zh;
+ const en2=idn?idn.en+' '+en:en,zh2=idn?idn.zh+zh:zh;
+ return locale==='en'?en2:locale==='bi'?zh2+' / '+en2:zh2;
 }
 const aiLabels=Object.freeze({
  AI_RECOMMEND_ACCEPT:['AI recommends accepting this draft.','AI 建議接受這份草稿。'],

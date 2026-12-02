@@ -41,7 +41,10 @@ function prepare(mainStore,replacementStore,table=DEFAULT_TABLE,identityStore){
   if(d.kind==='IDENTITY_CONFIRMED'&&!['ACCEPT','REVISE'].includes(identity.get(key)?.decision))
    throw new Error('IDENTITY_CONFIRMED needs an owner identity ACCEPT/REVISE: '+key);
  }
- const records=list.map(n=>{const d=table[n.key]||(PROVENANCE.test(n.note)?{kind:'PROVENANCE',summary:'Recorded instruction or alt: link, executed when recorded.'}:null);return Object.freeze({...n,disposition:d?.kind||'UNPROCESSED',summary:d?.summary||'',
+ const implemented=require('./v170-owner-identity-changes.js');
+ const records=list.map(n=>{let d=table[n.key]||(PROVENANCE.test(n.note)?{kind:'PROVENANCE',summary:'Recorded instruction or alt: link, executed when recorded.'}:null);
+  if(d&&d.kind==='IDENTITY_PENDING'&&['ACCEPT','REVISE'].includes(identity.get(n.key)?.decision)&&Object.hasOwn(implemented,n.key))
+   d={...d,kind:'IDENTITY_CONFIRMED',summary:d.summary+' Owner '+identity.get(n.key).decision+' on '+identity.get(n.key).sheetId+'; implemented in v170-owner-identity-changes.js.'};return Object.freeze({...n,disposition:d?.kind||'UNPROCESSED',summary:d?.summary||'',
   proposal:d?.proposal||'',changes:Object.freeze({...(d?.c||{})}),ownerIdentityDecision:identity.get(n.key)?.decision||''});});
  const count=k=>records.filter(r=>r.disposition===k).length;
  for(const r of records)if(r.disposition==='PROVENANCE'&&table[r.key])throw new Error('Provenance note must not have a table entry: '+r.key);
