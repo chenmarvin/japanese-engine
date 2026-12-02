@@ -2,7 +2,7 @@
 const assert=require('assert');
 const assessment=require('../web/data/v170-ai-editorial-assessment.js');
 const workbook=require('../web/data/v170-expansion-review-workbook.js');
-const master=require('../web/data/master-vocabulary.js');
+const master=require('../web/data/v170-master-baseline.js');
 const manifest=require('../web/data/v170-linguistic-review-manifest.js');
 const resolution=require('../web/data/v170-linguistic-risk-resolution.js');
 const readiness=require('../web/data/v170-release-readiness-audit.js');

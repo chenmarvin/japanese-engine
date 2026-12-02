@@ -19,7 +19,7 @@ const packet={schema:'V170-AI-EDITORIAL-PACKET-1',totalAllocated:500,fullEntryAs
 // Reuse the recorded scoped report only to exercise artifact preservation; this
 // fixture does not independently verify its dictionary evidence or Japanese.
 const dependencyApi=require('../web/data/v170-ai-master-locale-dependency-proposal.js');
-const dependencyMaster=require('../web/data/master-vocabulary.js').entries.find(r=>r.id==='V001148');
+const dependencyMaster=require('../web/data/v170-master-baseline.js').entries.find(r=>r.id==='V001148');
 const dependencyPlan=require('../web/data/v170-ai-full-entry-assessment-data-020.js').find(r=>r.selectionId===ids[4]);
 const dependency=dependencyApi.prepare(dependencyMaster,dependencyPlan.expectedWorkbookRow);
 records[4].sourceRef=dependency.sourceRef;

@@ -88,7 +88,7 @@ const path=require('path');
 const {spawnSync}=require('child_process');
 const {exportReview}=require('../scripts/v170-export-linguistic-review.js');
 const {assessReviewFiles}=require('../scripts/v170-assess-linguistic-review.js');
-const master=require('../web/data/master-vocabulary.js');
+const master=require('../web/data/v170-master-baseline.js');
 const masterBefore=JSON.stringify(master.entries);
 const folder=fs.mkdtempSync(path.join(os.tmpdir(),'v170-review-roundtrip-'));
 try{

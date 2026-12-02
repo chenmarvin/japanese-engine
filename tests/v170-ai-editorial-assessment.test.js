@@ -2,7 +2,7 @@
 const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm'),os=require('os');
 const browser=require('../web/v170-browser-drafts.js');
 const plans=require('../web/data/v170-ai-duplicate-assessment-data.js');
-const master=require('../web/data/master-vocabulary.js');
+const master=require('../web/data/v170-master-baseline.js');
 const clone=value=>JSON.parse(JSON.stringify(value));
 const byPlan=new Map(plans.map(plan=>[plan.selectionId,plan]));
 let rows=browser.records.map(draft=>{

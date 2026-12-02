@@ -4,7 +4,7 @@ const vm=require('vm');
 const fs=require('fs');
 const path=require('path');
 const {generate}=require('../scripts/v170-generate-browser-drafts.js');
-const master=require('../web/data/master-vocabulary.js');
+const master=require('../web/data/v170-master-baseline.js');
 const triage=require('../web/data/v170-linguistic-risk-triage.js');
 const workbook=require('../web/data/v170-expansion-review-workbook.js');
 const rows=new Map(workbook.prepare().batches.flatMap(b=>b.records).map(r=>[r.selectionId,r]));

@@ -19,7 +19,7 @@ const promotion = require(
 );
 
 const master = require(
-  base + 'master-vocabulary.js'
+  base + 'v170-master-baseline.js'
 );
 
 const selections = batches.flatMap(

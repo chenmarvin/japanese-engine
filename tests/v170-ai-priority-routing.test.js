@@ -7,7 +7,7 @@ const source3={records:plans.filter(p=>!p.selectionSourcePath||p.selectionSource
 const source4={selections:plans.filter(p=>p.selectionSourcePath==='./n4-source005-selection-batch004.js').map(p=>clone(p.expectedSelection))};
 const packets=plans.filter(p=>p.selectionSourcePath==='./v170-review-packets.js').map(p=>{const {selectionId,...source}=clone(p.expectedSelection);return {selectionId,source};});
 const browser=require('../web/v170-browser-drafts.js'),canonical=require('../web/data/v170-canonical-collision-gate.js');
-const master={entries:clone(require('../web/data/master-vocabulary.js').entries)};
+const master={entries:clone(require('../web/data/v170-master-baseline.js').entries)};
 const rows=browser.records.map(d=>byId.get(d.selectionId)?.expectedWorkbookRow?clone(byId.get(d.selectionId).expectedWorkbookRow):({selectionId:d.selectionId,...clone(byId.get(d.selectionId)?.expectedSource||{}),status:'PROVISIONAL_CONTENT_PENDING_REVIEW',eligibleForPromotion:false,review:{...clone(d),draftReviewNote:d.reviewNote,reviewerApproved:false}}));
 const risks=plans.filter(p=>p.expectedDraft.linguisticRisks.length).map(p=>({selectionId:p.selectionId,japanese:p.expectedSelection.japanese,kana:p.expectedSelection.kana,coreExampleJapanese:p.expectedDraft.coreExampleJapanese,coreExampleKana:p.expectedDraft.coreExampleKana,reasons:clone(p.expectedDraft.linguisticRisks)}));
 const bindings={

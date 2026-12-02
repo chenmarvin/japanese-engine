@@ -4,7 +4,7 @@ const preview=require('../web/data/v170-draft-study-preview.js');
 const workbook=require('../web/data/v170-expansion-review-workbook.js');
 const sourceRows=workbook.prepare().batches.flatMap(b=>b.records);
 const help=require('../web/help-topics.js');
-const master=require('../web/data/master-vocabulary.js');
+const master=require('../web/data/v170-master-baseline.js');
 const before=JSON.stringify(master);
 const rows=preview.list();
 assert.strictEqual(rows.length,500);

@@ -5,7 +5,7 @@
 // This test intentionally uses the authoritative aggregate and existing
 // source005 review/promotion modules, not guessed data filenames.
 const assert = require('assert');
-const master = require('../web/data/master-vocabulary.js');
+const master = require('../web/data/v170-master-baseline.js');
 const review = require('../web/data/n4-source005-lexical-review-330.js');
 const promotion = require('../web/data/n4-source005-promotion-330.js');
 

@@ -2,7 +2,7 @@
 // Owner-accepted duplicates attach to approved Master words as alternate spellings.
 const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm');
 const source=require('../web/data/v170-alternate-spellings-source.js');
-const master=require('../web/data/master-vocabulary.js').entries;
+const master=require('../web/data/v170-master-baseline.js').entries;
 const owner=require('../web/data/v170-owner-editorial-decisions.js').latest();
 const records=require('../web/data/v170-ai-editorial-packet.js').prepare().records;
 // Owner-scoped identity links (V170-IDENTITY-SHEET-001: 火曜 -> 火曜日 short form, 才 -> 歳 age counter only).

@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('assert');
 const queue = require('../web/data/v170-source005-review-queue.js');
-const master = require('../web/data/master-vocabulary.js');
+const master = require('../web/data/v170-master-baseline.js');
 assert.strictEqual(queue.baselineMasterCount,1500);
 assert.strictEqual(master.entries.length,1500);
 assert.strictEqual(queue.sourceSelectionCount,426);

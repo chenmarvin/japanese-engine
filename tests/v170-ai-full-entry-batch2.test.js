@@ -20,7 +20,7 @@ const sixteenthPlans=require('../web/data/v170-ai-full-entry-assessment-data-016
 const seventeenthPlans=require('../web/data/v170-ai-full-entry-assessment-data-017.js');
 const finalPlans=[18,19,20].flatMap(n=>require('../web/data/v170-ai-full-entry-assessment-data-'+String(n).padStart(3,'0')+'.js'));
 const plans=[...firstPlans,...secondPlans,...thirdPlans,...fourthPlans,...fifthPlans,...sixthPlans,...seventhPlans,...eighthPlans,...ninthPlans,...tenthPlans,...eleventhPlans,...twelfthPlans,...thirteenthPlans,...fourteenthPlans,...fifteenthPlans,...sixteenthPlans,...seventeenthPlans,...finalPlans],byId=new Map(plans.map(p=>[p.selectionId,p]));
-const browser=require('../web/v170-browser-drafts.js'),master=require('../web/data/master-vocabulary.js');
+const browser=require('../web/v170-browser-drafts.js'),master=require('../web/data/v170-master-baseline.js');
 const source3={records:plans.filter(p=>!p.selectionSourcePath||p.selectionSourcePath.endsWith('003.js')).map(p=>clone(p.expectedSelection))};
 const source4={selections:plans.filter(p=>p.selectionSourcePath?.endsWith('004.js')).map(p=>clone(p.expectedSelection))};
 const masterFixture={entries:clone(master.entries)};

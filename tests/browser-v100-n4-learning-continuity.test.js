@@ -1,3 +1,4 @@
+const C=require('./helpers/current-corpus.js'); // live corpus: 1,500 before v1.70 promotion, 2,000 after
 const assert=require('assert');
 const fs=require('fs');
 const path=require('path');
@@ -123,7 +124,7 @@ const vocabulary=context.JapaneseMasterVocabulary.entries;
 
 assert.strictEqual(
   vocabulary.length,
-  1500,
+  C.count,
   'cross-session integration must execute against the released 1500-word corpus'
 );
 
@@ -482,7 +483,7 @@ for(const id of ['V001171','V001500']){
  */
 assert.strictEqual(
   context.JapaneseMasterVocabulary.entries.length,
-  1500
+  C.count
 );
 
 assert.strictEqual(

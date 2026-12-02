@@ -27,7 +27,7 @@ for(const e of all.filter(e=>e.identityChange&&e.status==='ACTIVE')){
  for(const run of e.coreExampleJapanese.match(/[぀-ヿー。、？！]+/g)||[]){const i=k.indexOf(run,pos);assert(i>=0,e.headword+': '+run);pos=i+run.length;}
 }
 // No surviving new word duplicates an approved Master word or another surviving entry (headword+kana).
-const master=require('../web/data/master-vocabulary.js').entries;
+const master=require('../web/data/v170-master-baseline.js').entries;
 const masterKeys=new Set(master.map(m=>m.japanese+'|'+m.kana));
 const assigned=new Set(result.slots.assignedReplacementIds);
 const alt=new Set(require('../web/data/v170-alternate-spellings-source.js').current().links.map(l=>l.selectionId));

@@ -2,7 +2,7 @@
 const assert=require('assert');
 const staging=require('../web/data/v170-source005-review-staging.js');
 const workflow=require('../web/data/v170-staged-review-workflow.js');
-const master=require('../web/data/master-vocabulary.js');
+const master=require('../web/data/v170-master-baseline.js');
 const [first,second]=staging.stage(2).records;
 const snapshot=JSON.stringify(master.entries);
 const pending=workflow.assess([first,second],2);

@@ -2,7 +2,7 @@
 const assert=require('assert');
 const packets=require('../web/data/v170-review-packets.js');
 const staging=require('../web/data/v170-source005-review-staging.js');
-const master=require('../web/data/master-vocabulary.js');
+const master=require('../web/data/v170-master-baseline.js');
 const a=packets.prepare(),b=packets.prepare();
 assert.deepStrictEqual(a,b);
 assert.strictEqual(a.packetCount,500);

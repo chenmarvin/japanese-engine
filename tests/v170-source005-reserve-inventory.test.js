@@ -8,7 +8,7 @@ const batches = ['001','002','003','004'].map(n =>
   require(base + 'n4-source005-selection-batch' + n + '.js')
 );
 const promoted = require(base + 'n4-source005-promotion-330.js');
-const master = require(base + 'master-vocabulary.js');
+const master = require(base + 'v170-master-baseline.js');
 const selections = batches.flatMap(b => b.selections || b.records || []);
 const key = r => JSON.stringify([r.japanese.normalize('NFKC').trim(),r.kana.normalize('NFKC').trim()]);
 const promotedKeys = new Set(promoted.mappings.map(key));

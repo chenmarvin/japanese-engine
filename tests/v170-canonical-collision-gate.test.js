@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const master = require('../web/data/master-vocabulary.js');
+const master = require('../web/data/v170-master-baseline.js');
 const canonical = require('../web/data/v170-canonical-collision-gate.js');
 const before = JSON.stringify(master.entries);
 for (const entry of master.entries) {

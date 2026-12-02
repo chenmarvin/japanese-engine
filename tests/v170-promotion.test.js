@@ -6,7 +6,7 @@ const assert=require('assert');
 const promotion=require('../web/data/v170-promotion.js');
 const pos=require('../web/data/v170-promotion-pos.js');
 const conj=require('../web/conjugation-engine.js');
-const master=require('../web/data/master-vocabulary.js').entries;
+const master=require('../web/data/v170-master-baseline.js').entries;
 const p=promotion.prepare();
 assert.strictEqual(p.planned,500);
 assert.strictEqual(p.firstId,'V001501');assert.strictEqual(p.lastId,'V002000');

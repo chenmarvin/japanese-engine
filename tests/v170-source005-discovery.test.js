@@ -2,7 +2,7 @@
 const assert=require('assert');
 const discovery=require('../web/data/v170-source005-discovery.js');
 const queue=require('../web/data/v170-source005-review-queue.js');
-const master=require('../web/data/master-vocabulary.js');
+const master=require('../web/data/v170-master-baseline.js');
 const key=r=>JSON.stringify([r.japanese.normalize('NFKC').trim(),r.kana.normalize('NFKC').trim()]);
 const zero=discovery.discover(0),a=discovery.discover(500),b=discovery.discover(500);
 assert.deepStrictEqual(a,b,'evidence discovery must be deterministic');

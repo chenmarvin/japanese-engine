@@ -2,7 +2,7 @@
 const assert=require('assert');
 const packets=require('../web/data/v170-review-packets.js');
 const handoff=require('../web/data/v170-review-handoff.js');
-const master=require('../web/data/master-vocabulary.js');
+const master=require('../web/data/v170-master-baseline.js');
 const original=packets.prepare(3).records.map(p=>({...p.review}));
 const full=handoff.reconcile(original,3);
 assert.strictEqual(full.complete,true);

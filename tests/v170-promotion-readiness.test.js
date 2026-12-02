@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('assert');
-const master=require('../web/data/master-vocabulary.js');
+const master=require('../web/data/v170-master-baseline.js');
 const drafts=require('../web/data/v170-source005-lexical-drafts-001.js');
 const readiness=require('../web/data/v170-promotion-readiness.js');
 const snapshot=JSON.stringify(master.entries);

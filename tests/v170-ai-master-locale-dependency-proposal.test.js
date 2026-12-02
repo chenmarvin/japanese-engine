@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('assert');
 const api=require('../web/data/v170-ai-master-locale-dependency-proposal.js');
-const master=require('../web/data/master-vocabulary.js');
+const master=require('../web/data/v170-master-baseline.js');
 const plan=require('../web/data/v170-ai-full-entry-assessment-data-020.js').find(p=>p.selectionId==='V170S005D000396');
 const clone=x=>JSON.parse(JSON.stringify(x));
 const entry=master.entries.find(r=>r.id==='V001148'),source=clone(plan.expectedWorkbookRow);

@@ -2,7 +2,7 @@
 const assert=require('assert');
 const staging=require('../web/data/v170-source005-review-staging.js');
 const discovery=require('../web/data/v170-source005-discovery.js');
-const master=require('../web/data/master-vocabulary.js');
+const master=require('../web/data/v170-master-baseline.js');
 const queue=require('../web/data/v170-source005-review-queue.js');
 const a=staging.stage(),b=staging.stage();
 assert.deepStrictEqual(a,b);

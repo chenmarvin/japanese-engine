@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('assert');
 const inventory=require('../web/data/v170-expansion-inventory.js');
-const master=require('../web/data/master-vocabulary.js');
+const master=require('../web/data/v170-master-baseline.js');
 const a=inventory.plan(),b=inventory.plan();
 assert.deepStrictEqual(a,b);
 assert.strictEqual(a.baselineCount,1500);

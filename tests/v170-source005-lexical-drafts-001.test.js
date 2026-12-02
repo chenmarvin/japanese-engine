@@ -3,7 +3,7 @@ const assert=require('assert');
 const drafts=require('../web/data/v170-source005-lexical-drafts-001.js');
 const queue=require('../web/data/v170-source005-review-queue.js');
 const workflow=require('../web/data/v170-lexical-review-workflow.js');
-const master=require('../web/data/master-vocabulary.js');
+const master=require('../web/data/v170-master-baseline.js');
 assert.strictEqual(drafts.records.length,50);
 assert.strictEqual(new Set(drafts.records.map(r=>r.selectionId)).size,drafts.records.length);
 assert.strictEqual(drafts.reviewedCount,0);

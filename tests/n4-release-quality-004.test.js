@@ -1,3 +1,4 @@
+const C=require('./helpers/current-corpus.js'); // live corpus: 1,500 before v1.70 promotion, 2,000 after
 const assert=require('assert');
 
 const master=
@@ -42,7 +43,7 @@ assert.strictEqual(
 
 assert.strictEqual(
   master.entries.length,
-  1500,
+  C.count,
   'current Master Vocabulary must reach V001500'
 );
 

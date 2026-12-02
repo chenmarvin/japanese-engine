@@ -2,7 +2,7 @@
 const assert=require('assert');
 const progress=require('../web/data/v170-review-progress.js');
 const packets=require('../web/data/v170-review-packets.js');
-const master=require('../web/data/master-vocabulary.js');
+const master=require('../web/data/v170-master-baseline.js');
 const initial=progress.summarize();
 assert.strictEqual(initial.totalCandidates,500);
 assert.strictEqual(initial.pendingCandidates,500);
