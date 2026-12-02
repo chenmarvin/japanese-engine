@@ -49,3 +49,19 @@ node scripts/v170-replacement-ratification.js status
 ```
 
 Decisions go to `web/data/v170-owner-replacement-decisions.json` (separate from the 500-entry store). The same safeguards apply: snapshot binding, refusal of edited `suggested_decision`, ambiguous shorthands and re-imports.
+
+## Notes on ACCEPT rows are binding (owner choice 2026-12-02)
+
+Since sheets 012–017 and R001–R006, an `ACCEPT` with a correction in `owner_note` means "accept this word **with these changes**". Claude records the decision exactly as written, then gives every note a disposition (`web/data/v170-owner-note-dispositions*.js`):
+
+- **text applied**: glosses, examples and translations from the note are applied as an overlay (`web/data/v170-owner-note-revisions.js`); draft files and AI reports keep the ratified text;
+- **no change**: the note confirms the draft or is teaching guidance;
+- **after risk resolution**: the note asks for a change once a source-reading risk is reconciled;
+- **identity change**: the note changes the word itself (headword, reading, kana-first display, replacement word or alternate-spelling link). These go on `V170-IDENTITY-SHEET-NNN.csv` for your decision and block release (`OWNER_NOTE_CHANGES_PENDING`) until implemented.
+
+`docs/reviews/owner-sheets/OWNER-NOTE-CHANGES.md` lists every applied change (before → after) and every identity proposal. On an identity sheet write `ACCEPT` (make the proposed change), `REJECT` (keep the entry as it is), `REVISE` with `owner_comment` (a different change) or `DEFER`. Then:
+
+```
+node scripts/v170-owner-note-changes.js identity-import docs/reviews/owner-sheets/V170-IDENTITY-SHEET-001.csv
+node scripts/v170-owner-note-changes.js status
+```

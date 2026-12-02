@@ -6,11 +6,13 @@
 **R6-004 documentation integration:** PR #59 merged into `main` as `37abb2920ecd069d10492de94838a9d62bccaad3`  
 **Current package:** `1.60.0` (published baseline; v1.70 remains provisional development)  
 **Latest published baseline:** `v1.60.0` (historical tags and releases preserved)  
-**Last synchronized:** 2026-12-01
+**Last synchronized:** 2026-12-02
 
 **Project authorization preference (2026-10-29):** Treat requests and explicit authorizations as project-level context that persists across conversations where this memory is available. Before asking for routine details or renewed approval, inspect this memory, the current handoff, and prior recorded authorization. Continue already-authorized local development and verification without session-by-session reapproval. Record scope and boundaries here when they change. This preference cannot override platform/environment permission gates or grant access the tools do not provide; request escalation only when the actual platform requires it.
 
 **Push authorization (owner instruction, 2026-11-04):** Commit and push all work to `origin/feature/v1.70-integrated-learning` (GitHub `chenmarvin/japanese-engine`) before finishing each task. This supersedes earlier "no push" notes. Merge, tag, release, published-version change and promotion remain unauthorized.
+
+**Update 2026-12-02:** owner sheets 012–017 and R001–R006 imported as written: 500/500 main entries ACCEPT, 227/227 replacements ACCEPT. Owner choice: notes on ACCEPT rows are **binding**. 256 owner notes dispositioned (196 text applied via `web/data/v170-owner-note-revisions.js` overlay, 10 no change, 2 after risk resolution, 48 identity changes on open `V170-IDENTITY-SHEET-001`); release blocker `OWNER_NOTE_CHANGES_PENDING`. Review list: `docs/reviews/owner-sheets/OWNER-NOTE-CHANGES.md`. Next: owner fills identity sheet 001; implement accepted identity changes; slot assignment of replacements; 63 risks; promotion.
 
 **Update 2026-12-01:** all 227 replacement candidates drafted (`v170-replacement-drafts-001/002.js`) and AI-assessed by Claude Opus 5.5 as a labelled self-assessment (`v170-replacement-assessment-data.js`: 217 ACCEPT, 10 DEFER; 193 slots needed). Separate replacement ratification pipeline (`web/data/v170-replacement-review.js`, `scripts/v170-replacement-ratification.js`, store `v170-owner-replacement-decisions.json`); open owner sheets `V170-REPLACEMENT-SHEET-001`–`006` alongside main sheets 012–017 (all unfilled). Next: owner fills both sets; slot assignment of ACCEPTed replacements and audit integration; priority-case evidence; 63 linguistic risks; promotion builder.
 
