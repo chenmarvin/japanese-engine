@@ -4,13 +4,17 @@
 **Repository:** `chenmarvin/japanese-engine`  
 **Recorded published integration baseline:** `main` @ `4bcb5ca0c6d1ff5655ede4b46239f872600aeecb`  
 **R6-004 documentation integration:** PR #59 merged into `main` as `37abb2920ecd069d10492de94838a9d62bccaad3`  
-**Current package:** `1.60.0` (published baseline; v1.70 remains provisional development)  
+**Current package:** `1.70.0` (v1.70 release in progress: PR to main, tag v1.70.0)  
 **Latest published baseline:** `v1.60.0` (historical tags and releases preserved)  
 **Last synchronized:** 2026-12-02
 
 **Project authorization preference (2026-10-29):** Treat requests and explicit authorizations as project-level context that persists across conversations where this memory is available. Before asking for routine details or renewed approval, inspect this memory, the current handoff, and prior recorded authorization. Continue already-authorized local development and verification without session-by-session reapproval. Record scope and boundaries here when they change. This preference cannot override platform/environment permission gates or grant access the tools do not provide; request escalation only when the actual platform requires it.
 
 **Push authorization (owner instruction, 2026-11-04):** Commit and push all work to `origin/feature/v1.70-integrated-learning` (GitHub `chenmarvin/japanese-engine`) before finishing each task. This supersedes earlier "no push" notes. Merge, tag, release, published-version change and promotion remain unauthorized.
+
+**Release authorization (owner instruction, 2026-12-02):** "do all three once the full check passes" — bump version to 1.70.0, merge `feature/v1.70-integrated-learning` into `main`, tag and publish v1.70.0, conditional on the full local verifier passing.
+
+**Update 2026-12-02 (PROMOTED):** risk sheet 001 recorded (63/63 risks closed) and the 500 v1.70 words promoted into Master (`n4-batch005-v170.js`, V001501–V002000; Master 2,000; corpus `JE-MASTER-VOCABULARY-N4-2000`). Release audit: no blockers, `readyForRelease: true`. Package version still 1.60.0. Next (needs explicit owner approval): version bump to 1.70.0, merge `feature/v1.70-integrated-learning` → `main`, tag/release.
 
 **Update 2026-12-02 (promotion):** promotion package ready and rehearsed (`web/data/v170-promotion.js`, `scripts/v170-promote.js`): 476/500 ready; the 24 live-risk words wait on `V170-RISK-SHEET-001`. When the owner returns that sheet: `node scripts/v170-risk-closure.js import …`, then `node scripts/v170-promote.js`, run the verifier, commit. Review chain reads `v170-master-baseline.js` (frozen 1,500).
 
