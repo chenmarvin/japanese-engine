@@ -3,7 +3,7 @@
 // This is NOT curriculum acceptance, linguistic review, or promotion.
 const evidence=require('./n4-source005-reviewable-evidence.js');
 const queue=require('./v170-source005-review-queue.js');
-const master=require('./master-vocabulary.js');
+const master=require('./v170-master-baseline.js');
 const key=r=>JSON.stringify([r.japanese.normalize('NFKC').trim(),r.kana.normalize('NFKC').trim()]);
 const excludedKeys=new Set([...master.entries,...queue.records].map(key));
 const excludedSourceIds=new Set(queue.records.map(r=>String(r.sourceEntryId)));

@@ -3,7 +3,7 @@
 // This is NOT approval, exclusion, or promotion. Reviewers must decide whether
 // these are alternate spellings of already-controlled vocabulary.
 const packets=require('./v170-review-packets.js');
-const master=require('./master-vocabulary.js');
+const master=require('./v170-master-baseline.js');
 const normalized=s=>String(s).normalize('NFKC').trim();
 const masterByKana=new Map();
 for(const r of master.entries){const k=normalized(r.kana);if(!masterByKana.has(k))masterByKana.set(k,[]);masterByKana.get(k).push(r.id);}

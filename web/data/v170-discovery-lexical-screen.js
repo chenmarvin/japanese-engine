@@ -2,7 +2,7 @@
 // Evidence-based screening: spelling variants and same-reading words require
 // human sense review. Never equate a kana match with lexical identity.
 const inventory=require('./v170-expansion-inventory.js');
-const master=require('./master-vocabulary.js');
+const master=require('./v170-master-baseline.js');
 const triage=require('./v170-discovery-orthography-triage-001.js');
 const norm=s=>String(s).normalize('NFKC').trim();
 const byKana=new Map(),byJapanese=new Map();

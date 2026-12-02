@@ -15,7 +15,7 @@ const LEGACY_COLUMNS=Object.freeze(['sheet_id','row','selection_id','source_ref'
 const COLUMNS=Object.freeze([...LEGACY_COLUMNS.slice(0,9),'approved_same_reading',...LEGACY_COLUMNS.slice(9)]);
 let masterCache=null;
 function sameReading(kana){
- masterCache=masterCache||require('./master-vocabulary.js').entries;
+ masterCache=masterCache||require('./v170-master-baseline.js').entries;
  return masterCache.filter(e=>e.kana===kana).map(e=>e.japanese+' ('+e.meanings.en+') '+e.id).join(' / ');
 }
 function stable(x){return Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;}

@@ -23,7 +23,7 @@ function prepare(){
  const cands=new Map(require('./v170-replacement-candidates.js').prepare().records.map(r=>[repReview.replacementId(r.rank),r]));
  const planned=[...eff.main.filter(e=>e.status==='ACTIVE'&&!alt.has(e.id)&&!dup.has(e.id)),
   ...eff.replacements.filter(e=>assigned.has(e.id)).sort((a,b)=>a.rank-b.rank)];
- const masterKeys=new Set(require('./master-vocabulary.js').entries.map(m=>m.japanese+'|'+m.kana));
+ const masterKeys=new Set(require('./v170-master-baseline.js').entries.map(m=>m.japanese+'|'+m.kana));
  const records=planned.map((e,i)=>{
   const blockers=[];
   const d=e.store==='MAIN'?mainDecisions.get(e.id):repDecisions.get(e.id);

@@ -1,7 +1,7 @@
 'use strict';
 // Recheck the proposed canonical identity, not just the immutable source form.
 // No collision result creates a review decision or mutates the Master.
-const master = require('./master-vocabulary.js');
+const master = require('./v170-master-baseline.js');
 const normalize = value => typeof value === 'string' ? value.normalize('NFKC').trim() : '';
 const key = (headword, kana) => JSON.stringify([headword, kana]);
 const exact = new Map(), readings = new Map();

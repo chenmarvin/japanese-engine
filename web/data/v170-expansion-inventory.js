@@ -3,7 +3,7 @@
 // Source selections and review packets are not approved vocabulary.
 const queue=require('./v170-source005-review-queue.js');
 const packets=require('./v170-review-packets.js');
-const master=require('./master-vocabulary.js');
+const master=require('./v170-master-baseline.js');
 const norm=s=>s.normalize('NFKC').trim();
 const key=r=>JSON.stringify([norm(r.japanese),norm(r.kana)]);
 function plan(target=2000){

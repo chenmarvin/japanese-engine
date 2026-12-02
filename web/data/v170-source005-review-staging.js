@@ -2,7 +2,7 @@
 // Explicit discovery-to-review staging; never invents controlled POS or approval.
 const discovery=require('./v170-source005-discovery.js');
 const queue=require('./v170-source005-review-queue.js');
-const master=require('./master-vocabulary.js');
+const master=require('./v170-master-baseline.js');
 const norm=s=>s.normalize('NFKC').trim();
 const key=r=>JSON.stringify([norm(r.japanese),norm(r.kana)]);
 function stage(limit=500){

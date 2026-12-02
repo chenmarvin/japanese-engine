@@ -3,7 +3,7 @@
 const workbook=require('./v170-expansion-review-workbook.js');
 const canonical=require('./v170-canonical-collision-gate.js');
 const triage=require('./v170-linguistic-risk-triage.js');
-const master=require('./master-vocabulary.js');
+const master=require('./v170-master-baseline.js');
 const plans=require('./v170-ai-duplicate-assessment-data.js');
 const SCHEMA='V170-AI-EDITORIAL-ASSESSMENT-1';
 function freeze(value){

@@ -27,7 +27,7 @@ const nineteenthPlans=require('./v170-ai-full-entry-assessment-data-019.js');
 const twentiethPlans=require('./v170-ai-full-entry-assessment-data-020.js');
 const exampleSurface=require('./v170-core-example-surface-evidence.js');
 const senseAmendments=require('./v170-provisional-sense-amendments.js').records;
-const master=require('./master-vocabulary.js');
+const master=require('./v170-master-baseline.js');
 function freeze(value){
  if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}
  return value;

@@ -71,7 +71,7 @@ function prepare({masterEntries,packetRecords,ownerDecisions,identityLinks=[]}){
 }
 // ownerDecisions may be passed explicitly (the import CLI passes the store it just wrote; require() caches the old file).
 function current(ownerDecisions=require('./v170-owner-editorial-decisions.js').latest()){
- return prepare({masterEntries:require('./master-vocabulary.js').entries,
+ return prepare({masterEntries:require('./v170-master-baseline.js').entries,
   packetRecords:require('./v170-effective-entries.js').packetRecords(),ownerDecisions,
   identityLinks:require('./v170-effective-entries.js').identityLinks()});
 }

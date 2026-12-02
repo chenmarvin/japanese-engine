@@ -2,7 +2,7 @@
 
 // Read-only integration preview. No IDs are allocated to unapproved drafts.
 const workflow=require('./v170-lexical-review-workflow.js');
-const master=require('./master-vocabulary.js');
+const master=require('./v170-master-baseline.js');
 const drafts=require('./v170-source005-lexical-drafts-001.js');
 const queue=require('./v170-source005-review-queue.js');
 const idNumber = id => Number(id.slice(1));

@@ -6,7 +6,7 @@ const batches = ['001','002','003','004'].map(n =>
   require('./n4-source005-selection-batch' + n + '.js')
 );
 const promoted = require('./n4-source005-promotion-330.js');
-const master = require('./master-vocabulary.js');
+const master = require('./v170-master-baseline.js');
 const key = r => JSON.stringify([
   r.japanese.normalize('NFKC').trim(),
   r.kana.normalize('NFKC').trim()

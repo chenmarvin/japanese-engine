@@ -104,12 +104,12 @@ function compute(identityStore,table){
 // dropped do not add vocabulary; accepted, active replacements fill those slots in candidate-rank order.
 function ledger(main,replacements){
  const altSource=require('./v170-alternate-spellings-source.js');
- const alt=new Set(altSource.prepare({masterEntries:require('./master-vocabulary.js').entries,packetRecords:packetRecords(),
+ const alt=new Set(altSource.prepare({masterEntries:require('./v170-master-baseline.js').entries,packetRecords:packetRecords(),
   ownerDecisions:require('./v170-owner-editorial-decisions.js').latest(),identityLinks:identityLinks()}).links.map(l=>l.selectionId));
  const replacementDecisions=new Map(require('./v170-replacement-review.js').latest().map(e=>[e.replacementId,e.decision]));
  // Exact duplicates of an approved Master word (same headword and reading, e.g. 机/客/極める) are already
  // vocabulary: owner-accepted content, but no new word and no slot.
- const masterKeys=new Set(require('./master-vocabulary.js').entries.map(m=>m.japanese+'|'+m.kana));
+ const masterKeys=new Set(require('./v170-master-baseline.js').entries.map(m=>m.japanese+'|'+m.kana));
  const exactDuplicate=e=>masterKeys.has(e.headword+'|'+e.kana);
  const mainNew=main.filter(e=>e.status==='ACTIVE'&&!alt.has(e.id)&&!exactDuplicate(e));
  const pool=replacements.filter(e=>e.status==='ACTIVE'&&!exactDuplicate(e)&&replacementDecisions.get(e.id)==='ACCEPT').sort((a,b)=>a.rank-b.rank);

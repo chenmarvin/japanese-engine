@@ -1,7 +1,7 @@
 'use strict';
 // Supplemental candidates only; original 500 discovery identifiers stay unchanged.
 const discover=require('./v170-source005-discovery.js').discover;
-const master=require('./master-vocabulary.js').entries;
+const master=require('./v170-master-baseline.js').entries;
 const reserve=require('./v170-source005-review-queue.js').records;
 const norm=x=>String(x).normalize('NFKC').trim();
 const words=new Set([...master,...reserve].map(r=>norm(r.japanese)));

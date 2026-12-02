@@ -2,7 +2,7 @@
 // Read-only compilation of existing AI evidence for owner editorial review, never a decision importer.
 const full=require('./v170-ai-full-entry-assessment.js');
 const rechecks=require('./v170-ai-proposal-recheck.js');
-const master=require('./master-vocabulary.js');
+const master=require('./v170-master-baseline.js');
 const koVariant=require('./v170-ai-ko-variant-assessment.js');
 const koContext=require('./v170-ai-ko-context-assessment.js');
 const koRegister=require('./v170-ai-ko-register-assessment.js');

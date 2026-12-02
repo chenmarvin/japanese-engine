@@ -5,7 +5,7 @@
 // JMdict evidence marks the spelling as common, then by learner judgement (N4 core first, then common N3).
 // Each pick is re-validated against Source005, Master, the 500-entry workbook and the reserve below.
 const evidence=require('./n4-source005-reviewable-evidence.js');
-const master=require('./master-vocabulary.js').entries;
+const master=require('./v170-master-baseline.js').entries;
 const queue=require('./v170-source005-review-queue.js');
 const SCHEMA='V170-REPLACEMENT-CANDIDATES-1';
 const EXCLUDED_MISC=Object.freeze(['arch','obs','rare','vulg','sl','X','derog','poet']);

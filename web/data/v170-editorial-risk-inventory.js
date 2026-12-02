@@ -1,7 +1,7 @@
 'use strict';
 // Editorial risk indicators are not linguistic decisions.
 const workbook = require('./v170-expansion-review-workbook.js');
-const master = require('./master-vocabulary.js');
+const master = require('./v170-master-baseline.js');
 const surface = require('./v170-core-example-surface-evidence.js');
 
 const normalize = s => String(s || '').normalize('NFKC').trim();
