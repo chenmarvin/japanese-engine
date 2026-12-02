@@ -1,6 +1,8 @@
 # Replacement candidates for the 2,000 target
 
-Prepared 2026-11-24 by Claude (Opus 5.5). **Shortlist only** — not drafted, not AI-assessed, no editorial decision, no promotion. Data and validation: `web/data/v170-replacement-candidates.js` (test `tests/v170-replacement-candidates.test.js`).
+Prepared 2026-11-24 by Claude (Opus 5.5). **Shortlist only** — no editorial decision, no promotion.
+
+**Status 2026-12-01:** all 227 are drafted (`web/data/v170-replacement-drafts-001.js`, `-002.js`) and AI-assessed by Claude Opus 5.5 as a self-assessment of its own drafts (217 recommend ACCEPT; 10 DEFER: 用いる, 自ら, 一気, 長い間, 年中, 寧ろ, 割に, 心から, 中でも, 今すぐ). Decide them on `docs/reviews/owner-sheets/V170-REPLACEMENT-SHEET-001`–`006.csv` (see the README there). Data and validation: `web/data/v170-replacement-candidates.js` (test `tests/v170-replacement-candidates.test.js`).
 
 ## Why
 
