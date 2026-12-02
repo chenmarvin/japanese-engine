@@ -14,7 +14,7 @@ const bindings={
  './v170-expansion-review-workbook.js':{prepare:()=>({batches:[{records:rows}]})},
  './v170-linguistic-risk-triage.js':{prepare:()=>({records:risks})},
  './n4-source005-selection-batch003.js':source3,'./n4-source005-selection-batch004.js':source4,
- './v170-review-packets.js':{prepare:()=>({records:packets})},'./master-vocabulary.js':master
+ './v170-review-packets.js':{prepare:()=>({records:packets})},'./master-vocabulary.js':master,'./v170-master-baseline.js':master
 };
 function load(file,overrides={}){const module={exports:{}},full=path.join(__dirname,'..',file),bound={...bindings,...overrides};vm.runInNewContext(fs.readFileSync(full,'utf8'),{module,require:name=>Object.hasOwn(bound,name)?bound[name]:require(path.resolve(path.dirname(full),name))},{filename:full});return module.exports;}
 // Portable workflow fixtures only; native integration binds all five routes to live source/full-entry reports.

@@ -22,7 +22,7 @@ const bindings={
  './v170-linguistic-risk-triage.js':{prepare:()=>({records:riskRows})},
  './n4-source005-selection-batch003.js':source3,'./n4-source005-selection-batch004.js':source4,
  './v170-review-packets.js':{prepare:()=>({records:plans.filter(p=>p.selectionSourcePath==='./v170-review-packets.js').map(p=>{const {selectionId,...source}=p.expectedSelection;return {selectionId,source:clone(source)};})})},
- './master-vocabulary.js':master,
+ './master-vocabulary.js':master,'./v170-master-baseline.js':master,
  './v170-canonical-collision-gate.js':{inspect:r=>collisionChanged?{...canonical.inspect(r),blockers:['NEW_BLOCKER']}:canonical.inspect(r)}
 };
 const assessment=load('web/data/v170-ai-full-entry-assessment.js',bindings),before=JSON.stringify(rows);

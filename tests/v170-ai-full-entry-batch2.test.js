@@ -44,7 +44,7 @@ const assessment=load('web/data/v170-ai-full-entry-assessment.js',{
  './v170-linguistic-risk-triage.js':{prepare:()=>({records:riskRows})},
  './n4-source005-selection-batch003.js':source3,'./n4-source005-selection-batch004.js':source4,
  './v170-review-packets.js':{prepare:()=>({records:plans.filter(p=>p.selectionSourcePath==='./v170-review-packets.js').map(p=>{const {selectionId,...source}=p.expectedSelection;return {selectionId,source:clone(source)};})})},
- './master-vocabulary.js':masterFixture
+ './master-vocabulary.js':masterFixture,'./v170-master-baseline.js':masterFixture
 });
 const before=JSON.stringify(rows),first=assessment.prepare(),report=assessment.prepare(2),summary=assessment.coverage();
 assert.strictEqual(report.records.length,25);assert.strictEqual(report.practiceBatchNumber,2);

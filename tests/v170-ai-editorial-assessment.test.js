@@ -21,7 +21,7 @@ function load(filename,bindings){
  return module.exports;
 }
 const assessment=load('web/data/v170-ai-editorial-assessment.js',{
- './v170-expansion-review-workbook.js':workbook,'./master-vocabulary.js':masterFixture,
+ './v170-expansion-review-workbook.js':workbook,'./master-vocabulary.js':masterFixture,'./v170-master-baseline.js':masterFixture,
  './v170-linguistic-risk-triage.js':{prepare:()=>({records:riskRows})}
 });
 const report=assessment.prepare(),before=JSON.stringify(rows);
