@@ -207,7 +207,7 @@ const fullPlan=adaptive.create(
 
 assert.strictEqual(
   fullGoal.total,
-  1500,
+  C.count,
   'full-corpus learning goal must account for all 1500 released vocabulary records'
 );
 
@@ -298,7 +298,7 @@ assert(
 
 assert.strictEqual(
   fullCorpus.length,
-  1500,
+  C.count,
   'full-corpus adaptive execution must not alter corpus size'
 );
 
