@@ -30,6 +30,7 @@ function validateChange(key,ch){
  if(ch.type==='REPLACE_WORD'){
   for(const f of ['headword','kana','romaji'])if(typeof ch[f]!=='string'||!ch[f])throw new Error('REPLACE_WORD missing '+f+': '+key);
   for(const f of ['en','zh','ja','ka','xen','xzh'])if(!ch.c?.[f])throw new Error('REPLACE_WORD needs full bilingual content ('+f+'): '+key);
+  if(!require('./v170-promotion-pos.js').CONTROLLED.includes(ch.pos))throw new Error('REPLACE_WORD needs a controlled POS: '+key);
  }
  if(ch.kana&&!KANA.test(ch.kana))throw new Error('Identity kana must be kana: '+key);
  if(ch.romaji&&ch.kana&&romaji(ch.kana)!==ch.romaji)throw new Error('Identity romaji does not match kana: '+key+' '+ch.romaji+' vs '+romaji(ch.kana));
@@ -92,6 +93,7 @@ function compute(identityStore,table){
   return {store:b.store,id:b.id,sourceRef:b.sourceRef,status,headword,kana,romaji:rom,alsoWritten,
    meanings:{...d.meanings},coreExampleJapanese:d.coreExampleJapanese,coreExampleKana:d.coreExampleKana,
    coreExampleTranslations:{...d.coreExampleTranslations},originalHeadword:b.originalHeadword,originalKana:b.originalKana,
+   ...(ch&&ch.type==='REPLACE_WORD'?{pos:ch.pos}:{}),
    identityChange:ch?{key:ch.key,type:ch.type,...(ch.linkTo?{linkTo:ch.linkTo}:{}),...(ch.note||ch.reason?{note:ch.note||ch.reason}:{})}:null,
    ...(b.rank?{rank:b.rank,tier:b.tier}:{}),eligibleForPromotion:false};
  };

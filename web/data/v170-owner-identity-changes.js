@@ -6,13 +6,13 @@
 // Types:
 //  DISPLAY_KANA - same word; learner-facing headword in kana, kanji spelling(s) kept as also-written;
 //  RESPELL      - same slot and sense; normalised headword and/or reading;
-//  REPLACE_WORD - the slot now holds a different, owner-chosen word (full bilingual content given);
+//  REPLACE_WORD - the slot now holds a different, owner-chosen word (full bilingual content and its own POS);
 //  DROP         - the entry leaves the 2,000 path; its slot is refilled from accepted replacement words.
 //                 linkTo makes the dropped spelling an also-written form of a Master word (owner-scoped).
 // Text changes (c) use the short keys of v170-owner-note-changes.js and apply on top of note text changes.
 const M='V170-OWNER-SHEET-0',R='V170-REPLACEMENT-SHEET-00';
 const K=(headword,alsoWritten,c)=>({type:'DISPLAY_KANA',headword,alsoWritten,c});
-const W=(headword,kana,romaji,c,note)=>({type:'REPLACE_WORD',headword,kana,romaji,c,note});
+const W=(headword,kana,romaji,c,note,pos='N')=>({type:'REPLACE_WORD',headword,kana,romaji,pos,c,note}); // pos: the new word's controlled Master POS
 const D=(reason,linkTo)=>({type:'DROP',reason,...(linkTo?{linkTo}:{})});
 const CHANGES=Object.freeze({
 // ---- main 500-entry workbook ----
@@ -27,9 +27,9 @@ const CHANGES=Object.freeze({
 [M+'13#5']:K('かつ',['且つ'],{ja:'この方法は簡単でかつ便利です。'}),
 [M+'13#6']:D('干る is rare/literary; 乾く is Master V000736.'),
 [M+'13#11']:W('手短','てみじか','temijika',{en:'brief; concise',zh:'簡短的；扼要的',ja:'手短に説明してください。',ka:'てみじかに せつめいして ください。',xen:'Please explain briefly.',xzh:'請簡短說明。'},
- 'Checked: 手短 not in Master, the workbook or replacements.'),
+ 'Checked: 手短 not in Master, the workbook or replacements.','A-na'),
 [M+'13#14']:W('もたれる','もたれる','motareru',{en:'to lean against',zh:'倚靠；靠著',ja:'壁にもたれないでください。',ka:'かべに もたれないで ください。',xen:'Please do not lean against the wall.',xzh:'請不要靠在牆上。'},
- 'Checked: もたれる not in Master, the workbook or replacements.'),
+ 'Checked: もたれる not in Master, the workbook or replacements.','V2'),
 [M+'13#15']:D('Bound element 幾～ is taught through compounds in reference material; 幾つ is Master V000269.'),
 [M+'13#21']:{type:'RESPELL',headword:'気',kana:'き',romaji:'ki',c:{zh:'精神；心情；注意力（依語境）',ja:'気をつけて帰ってください。'},
  note:'Checked: 気 is not in Master or the workbook (Master 木 and workbook 鬼（き） are different words), so it is normalised in place, not linked. Source 氣 retained.'},
