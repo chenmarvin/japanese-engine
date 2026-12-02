@@ -1,4 +1,5 @@
 'use strict';
+const C=require('./helpers/current-corpus.js'); // live corpus: 1,500 before v1.70 promotion, 2,000 after
 const assert=require('assert');
 const handoff=require('../web/data/v170-linguistic-review-handoff.js');
 const queue=require('../web/data/v170-linguistic-risk-review-queue.js');
@@ -67,7 +68,7 @@ assert.strictEqual(assessed.riskResolved,1);
 assert.strictEqual(assessed.riskOutstanding,result.outstanding-1);
 assert.strictEqual(assessed.reviewDecisionCounts.PENDING,500);
 assert.strictEqual(assessed.promotionEligible,0);
-assert.strictEqual(assessed.approvedTotal,1500);
+assert.strictEqual(assessed.approvedTotal,C.count);
 assert.strictEqual(assessed.readyForRelease,false);
 assert.strictEqual(assessed.promotionPerformed,false);
 assert.throws(()=>handoff.assessReviewed(result,[{...editable,sourceHeadword:'FORGED'}]),/snapshot mismatch/);
@@ -103,7 +104,7 @@ try{
  assert.strictEqual(parsed.assessment.riskResolved,1);
  assert.strictEqual(parsed.assessment.riskOutstanding,source.outstanding-1);
  assert.strictEqual(parsed.remainingReview.outstanding,source.outstanding-1);
- assert.strictEqual(parsed.assessment.approvedTotal,1500);
+ assert.strictEqual(parsed.assessment.approvedTotal,C.count);
  assert.strictEqual(parsed.assessment.reviewDecisionCounts.PENDING,500);
  assert.strictEqual(parsed.assessment.promotionEligible,0);
  assert.strictEqual(parsed.assessment.readyForRelease,false);

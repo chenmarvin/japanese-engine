@@ -9,8 +9,16 @@ const riskQueue=require('./v170-linguistic-risk-review-queue.js');
 const ownerDecisions=require('./v170-owner-editorial-decisions.js');
 const alternateSpellings=require('./v170-alternate-spellings.js');
 const ownerNotes=require('./v170-owner-note-changes.js');
+// Controlled promotion is complete only when the live Master holds exactly the 500 planned entries
+// (same IDs, headwords and readings as the gated promotion package).
+function promotionStatus(){
+ const plan=require('./v170-promotion.js').prepare();
+ const live=new Map(require('./master-vocabulary.js').entries.map(e=>[e.id,e]));
+ const promoted=plan.records.filter(r=>{const m=live.get(r.entry.id);return m&&m.japanese===r.entry.japanese&&m.kana===r.entry.kana&&m.pos===r.entry.pos;}).length;
+ return {planned:plan.planned,ready:plan.ready,promoted,complete:plan.planned===500&&promoted===500,liveTotal:live.size};
+}
 // Default decisions are the owner's recorded ratifications; staleness is enforced by tests/v170-owner-ratification.test.js.
-function audit(decisions=ownerDecisions.manifestDecisions(),riskResolutions=[],proposals=[],noteChanges=ownerNotes.prepare(),slots=require('./v170-effective-entries.js').prepare().slots,riskClosure=require('./v170-risk-closure.js').status()){
+function audit(decisions=ownerDecisions.manifestDecisions(),riskResolutions=[],proposals=[],noteChanges=ownerNotes.prepare(),slots=require('./v170-effective-entries.js').prepare().slots,riskClosure=require('./v170-risk-closure.js').status(),promotionState=promotionStatus()){
  const source=workbook.prepare();
  const rows=source.batches.flatMap(b=>b.records);
  const manifest=review.manifest(source,decisions);
@@ -25,7 +33,7 @@ function audit(decisions=ownerDecisions.manifestDecisions(),riskResolutions=[],p
  for(const result of readiness.results)for(const blocker of result.blockers)
   promotionBlockerCounts[blocker]=(promotionBlockerCounts[blocker]||0)+1;
  const reviewDecisionCounts=Object.freeze({...manifest.counts});
- return Object.freeze({
+ const result={
   target:2000,approvedBaseline:1500,allocated:rows.length,
   provisional:source.provisionalContentCount,editorialAccepted:manifest.counts.ACCEPT,
   // Accepted duplicates attach to approved words as alternate spellings; they never add vocabulary.
@@ -36,14 +44,14 @@ function audit(decisions=ownerDecisions.manifestDecisions(),riskResolutions=[],p
   riskReasons:Object.freeze(byReason),reviewDecisionCounts,
   promotionBlockerCounts:Object.freeze(promotionBlockerCounts),proposed:readiness.proposed,
   promotionEligible:readiness.eligible,promotionBlocked:readiness.blocked,
-  approvedNewEntries:0,approvedTotal:1500,
+  approvedNewEntries:promotionState.promoted,approvedTotal:promotionState.liveTotal,promotionReady:promotionState.ready,
   ownerNotes:noteChanges.notes,ownerNoteChangesPending:noteChanges.pending,
   // Slot ledger: surviving main words plus accepted replacements in rank order (not yet promoted).
   // Risk closure (owner choice 2026-12-02): NOT_APPLICABLE for non-new entries, owner-ratified JMdict evidence for live ones.
   riskClosed:riskClosure.closed,riskNotApplicable:riskClosure.notApplicable,riskClosurePending:riskClosure.pending,
   newWordsPlanned:slots.newWordsTotal,replacementsAssigned:slots.replacementsAssigned,replacementShortfall:slots.shortfall,
-  promotionPerformed:false,approvalImplied:false,
-  readyForRelease:false,
+  promotionPerformed:promotionState.complete,approvalImplied:false,
+  readyForRelease:null,
   blockers:Object.freeze([
    ...(source.provisionalContentCount!==500?['INCOMPLETE_DRAFT_COVERAGE']:[]),
    ...(manifest.counts.ACCEPT!==500?['EDITORIAL_REVIEW_INCOMPLETE']:[]),
@@ -52,8 +60,11 @@ function audit(decisions=ownerDecisions.manifestDecisions(),riskResolutions=[],p
    ...(slots.shortfall?['REPLACEMENT_SLOTS_UNFILLED']:[]),
    ...(riskClosure.pending?['LINGUISTIC_RISKS_UNRESOLVED']:[]),
    ...(outstandingQueue.unappliedCorrections?['LINGUISTIC_CORRECTIONS_UNAPPLIED']:[]),
-   ...(readiness.eligible!==500?['CONTROLLED_PROMOTION_INCOMPLETE']:[])
+   ...(promotionState.complete?[]:['CONTROLLED_PROMOTION_INCOMPLETE'])
   ])
- });
+ };
+ // Release readiness is the absence of blockers; merge/tag/release still need explicit owner approval.
+ result.readyForRelease=result.blockers.length===0;
+ return Object.freeze(result);
 }
 module.exports=Object.freeze({audit});

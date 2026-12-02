@@ -1,4 +1,5 @@
 'use strict';
+const C=require('./helpers/current-corpus.js'); // live corpus: 1,500 before v1.70 promotion, 2,000 after
 const assert=require('assert');
 const workbook=require('../web/data/v170-expansion-review-workbook.js');
 const {manifest}=require('../web/data/v170-linguistic-review-manifest.js');
@@ -82,7 +83,7 @@ try{
  assert.strictEqual(assessed.assessment.reviewDecisionCounts.ACCEPT,1);
  assert.strictEqual(assessed.assessment.reviewDecisionCounts.PENDING,499);
  assert.strictEqual(assessed.assessment.riskOutstanding,63);
- assert.strictEqual(assessed.assessment.approvedTotal,1500);
+ assert.strictEqual(assessed.assessment.approvedTotal,C.count);
  assert.strictEqual(assessed.assessment.promotionEligible,0);
  assert.strictEqual(assessed.promotionPerformed,false);
  assert.deepStrictEqual(handoff.prepare(),dossier);

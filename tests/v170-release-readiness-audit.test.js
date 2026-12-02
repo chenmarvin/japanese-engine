@@ -1,4 +1,5 @@
 'use strict';
+const C=require('./helpers/current-corpus.js'); // live corpus: 1,500 before v1.70 promotion, 2,000 after
 const assert=require('assert');
 const {audit}=require('../web/data/v170-release-readiness-audit.js');
 const owner=require('../web/data/v170-owner-editorial-decisions.js').latest();
@@ -23,10 +24,10 @@ assert.strictEqual(a.riskOutstanding,a.riskFlagged);
 assert.strictEqual(a.riskResolved,0);
 assert.strictEqual(a.riskResolutionsUnapplied,0);
 assert(!a.blockers.includes('LINGUISTIC_CORRECTIONS_UNAPPLIED'));
-assert.strictEqual(a.approvedNewEntries,0);
-assert.strictEqual(a.approvedTotal,1500);
-assert.strictEqual(a.readyForRelease,false);
-assert.strictEqual(a.promotionPerformed,false);
+assert.strictEqual(a.approvedNewEntries,C.promoted?500:0);
+assert.strictEqual(a.approvedTotal,C.count);
+assert.strictEqual(a.readyForRelease,a.blockers.length===0);
+assert.strictEqual(a.promotionPerformed,C.promoted);assert.strictEqual(a.blockers.includes('CONTROLLED_PROMOTION_INCOMPLETE'),!C.promoted);
 assert.strictEqual(a.blockers.includes('EDITORIAL_REVIEW_INCOMPLETE'),ownerCount('ACCEPT')!==500);
 // Owner notes are binding: unexecuted notes or unconfirmed identity changes block release.
 const noteChanges=require('../web/data/v170-owner-note-changes.js').prepare();
@@ -36,7 +37,7 @@ assert.strictEqual(audit(undefined,[],[],{notes:1,pending:1}).blockers.includes(
 assert.strictEqual(audit(undefined,[],[],{notes:1,pending:0}).blockers.includes('OWNER_NOTE_CHANGES_PENDING'),false);
 // Risks close via NOT_APPLICABLE or owner risk sheets (owner choice 2026-12-02).
 assert.strictEqual(a.blockers.includes('LINGUISTIC_RISKS_UNRESOLVED'),require('../web/data/v170-risk-closure.js').status().pending>0);
-assert(a.blockers.includes('CONTROLLED_PROMOTION_INCOMPLETE'));
+assert.strictEqual(a.blockers.includes('CONTROLLED_PROMOTION_INCOMPLETE'),!C.promoted);
 assert.deepStrictEqual(a,audit());
 assert(Object.isFrozen(a)&&Object.isFrozen(a.blockers)&&Object.isFrozen(a.riskReasons));
 const risk=require('../web/data/v170-linguistic-risk-triage.js');
@@ -56,8 +57,8 @@ const matchingProposal={selectionId:firstRisk.selectionId,sourceEntryId:sourceRo
 const matchedAudit=audit([], [resolution], [matchingProposal]);
 assert.strictEqual(matchedAudit.riskResolutionsUnapplied,0);
 assert.strictEqual(matchedAudit.riskOutstanding,a.riskOutstanding-1);
-assert.strictEqual(matchedAudit.promotionPerformed,false);
-assert.strictEqual(matchedAudit.approvedTotal,1500);
+assert.strictEqual(matchedAudit.promotionPerformed,C.promoted);
+assert.strictEqual(matchedAudit.approvedTotal,C.count);
 assert.strictEqual(matchedAudit.promotionBlockerCounts.EDITORIAL_ACCEPTANCE_REQUIRED,1);
 assert.strictEqual(Object.values(matchedAudit.promotionBlockerCounts).every(Number.isInteger),true);
 console.log('V170_RELEASE_READINESS='+JSON.stringify(a));

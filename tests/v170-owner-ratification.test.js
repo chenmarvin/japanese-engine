@@ -1,4 +1,5 @@
 'use strict';
+const C=require('./helpers/current-corpus.js'); // live corpus: 1,500 before v1.70 promotion, 2,000 after
 // Owner bulk ratification: exports, imports exactly what the owner wrote, and never
 // turns an AI recommendation into a decision by itself. Simulated fills use a temp store.
 const assert=require('assert');
@@ -67,7 +68,7 @@ const store={schema:decisions.SCHEMA,decisions:clone(result.entries)};
 const m=manifest(workbook,decisions.manifestDecisions(store));
 assert.strictEqual(m.counts.ACCEPT,2);assert.strictEqual(m.counts.PENDING,496);
 const a=audit(decisions.manifestDecisions(store));
-assert.strictEqual(a.editorialAccepted,2);assert.strictEqual(a.readyForRelease,false);assert.strictEqual(a.promotionPerformed,false);
+assert.strictEqual(a.editorialAccepted,2);assert.strictEqual(a.readyForRelease,false);assert.strictEqual(a.promotionPerformed,C.promoted);
 assert(a.blockers.includes('EDITORIAL_REVIEW_INCOMPLETE'));
 
 // Decided and open rows are not offered again; latest decision wins on a correction sheet.
