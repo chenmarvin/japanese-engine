@@ -4,13 +4,15 @@
 **Repository:** `chenmarvin/japanese-engine`  
 **Recorded published integration baseline:** `main` @ `4bcb5ca0c6d1ff5655ede4b46239f872600aeecb`  
 **R6-004 documentation integration:** PR #59 merged into `main` as `37abb2920ecd069d10492de94838a9d62bccaad3`  
-**Current package:** `1.70.0` (v1.70 release in progress: PR to main, tag v1.70.0)  
-**Latest published baseline:** `v1.60.0` (historical tags and releases preserved)  
+**Current package:** `1.70.0` (released)  
+**Latest published baseline:** `v1.70.0` — PR #79 merged into `main` as `727c4b05235c33e27ef8e8d77020693ab6df41a3`, tag `v1.70.0`, GitHub release published 2026-12-02 (historical tags and releases preserved)  
 **Last synchronized:** 2026-12-02
 
 **Project authorization preference (2026-10-29):** Treat requests and explicit authorizations as project-level context that persists across conversations where this memory is available. Before asking for routine details or renewed approval, inspect this memory, the current handoff, and prior recorded authorization. Continue already-authorized local development and verification without session-by-session reapproval. Record scope and boundaries here when they change. This preference cannot override platform/environment permission gates or grant access the tools do not provide; request escalation only when the actual platform requires it.
 
 **Push authorization (owner instruction, 2026-11-04):** Commit and push all work to `origin/feature/v1.70-integrated-learning` (GitHub `chenmarvin/japanese-engine`) before finishing each task. This supersedes earlier "no push" notes. Merge, tag, release, published-version change and promotion remain unauthorized.
+
+**RELEASED v1.70.0 (2026-12-02):** GitHub Actions full regression (Node 22) PASS on `09c6037`; PR #79 merged (merge commit, history preserved) as `727c4b0`; annotated tag `v1.70.0`; GitHub release "Japanese Engine v1.70.0 — 2,000-word Master". Master 2,000. Further merges/tags/releases need new explicit owner approval.
 
 **Release authorization (owner instruction, 2026-12-02):** "do all three once the full check passes" — bump version to 1.70.0, merge `feature/v1.70-integrated-learning` into `main`, tag and publish v1.70.0, conditional on the full local verifier passing.
 
