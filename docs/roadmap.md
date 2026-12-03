@@ -145,7 +145,9 @@ PR #54 merge commit `53cd7a1`.
 
 ## v1.60 requirements and documentation alignment (2026-10-14)
 
-Latest published release remains **v1.50.0**. The current `main` development identity is **v1.60.0**; version identity was aligned in PR #58 (`441e462`), and R6-004 documentation was merged via PR #59 (`37abb292`). It is **not** a tagged or published v1.60 release.
+> Historical section, written before the v1.60 release. **v1.60.0 was later released** (tag `v1.60.0` on `4bcb5ca`, GitHub release 2026-10-15). The status lines below describe the state on 2026-10-14.
+
+At that time the latest published release was **v1.50.0** and the `main` development identity was **v1.60.0**; version identity was aligned in PR #58 (`441e462`), and R6-004 documentation was merged via PR #59 (`37abb292`).
 
 - [x] R6-001 — Source005 end-to-end traceability assurance (PR #56).
 - [x] R6-002 — Approved v1.60 requirements and acceptance baseline (PR #57).
@@ -155,3 +157,31 @@ Latest published release remains **v1.50.0**. The current `main` development ide
 - [ ] F6-001–F6-005 — Approved functional planning scope; implementation not authorized or claimed complete.
 
 The historical v1.50 section above records the released v1.50 baseline. Do not reinterpret its 222-test count as the current v1.60 suite count. Release tags, GitHub Releases, and merge actions require separate approval.
+
+## v1.70 integrated learning — released (2026-12-02)
+
+**v1.70.0 released:** PR #79 merged into `main` as `727c4b0`, tag `v1.70.0`, GitHub release "Japanese Engine v1.70.0 — 2,000-word Master".
+
+- [x] Master Vocabulary 1,500 → 2,000 (V001501–V002000), each with one primary Core Example (S001501–S002000).
+- [x] 500 review-workbook entries and 227 replacement candidates decided by the owner on ratification sheets; owner notes binding (213 text corrections, 49 identity changes).
+- [x] 63/63 linguistic risks closed (39 not applicable, 24 owner-ratified against stored JMdict evidence).
+- [x] Alternate spellings ("其他寫法 / Also written") for 195 rare spellings and for kana-first words.
+- [x] Conjugation fix for one-kanji する verbs (愛する → 愛せる).
+- [x] Release gates: full local 15-stage verifier and GitHub Actions full regression passed.
+
+Details: `docs/development/implementation-log.md` (v1.70 sections) and `docs/v170-ai-linguistic-editorial-governance.md`.
+
+## v1.80 — teach the 2,000 words better (requirements approved 2026-12-03)
+
+Requirements baseline: `docs/requirements/v1.80-requirements.md` (approved with all recommended decisions: separate curriculum-level field, 6 → 12 explained grammar patterns, usage notes ratified in batches of about 40, N3 expansion deferred to v1.90, 10 adjective forms).
+
+- [ ] R8-002 — Documentation alignment (in progress).
+- [ ] F8-001 — Adjective conjugation (い- and な-adjectives, exception registry).
+- [ ] F8-002 — Usage guidance from owner review notes (105 notes → ratified bilingual usage notes).
+- [ ] F8-004 — Grammar explanations for v1.70 vocabulary patterns (6 → 12).
+- [ ] F8-003 — Curriculum level for 79 N3-tier words (`curriculumLevel` field and filter).
+- [ ] F8-005 — Quality maintenance (私見 example, test-suite time, retired tests).
+- [ ] R8-003 — Version identity 1.80.0.
+- [ ] R8-004 — v1.80 release acceptance and regression.
+
+Merge, version change, tag and release each require explicit owner authorization.
