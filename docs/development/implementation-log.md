@@ -1235,3 +1235,7 @@ Help topics HT000066–HT000071 (～て／～で, ～ので, ～になる／～�
 ## v1.80 — F8-004: manual Practice offers 12 grammar patterns (2026-12-03)
 
 Grammar Practice now offers the original six plus the six v1.80 patterns. For a v1.80 pattern it draws the next word the engine can build from (adjectives and nouns included, e.g. 寒い → 寒くなる). The original six still use verbs only, and the v1.60 selection test passes unchanged. Planned Session allocation is unchanged and awaits an owner decision on how adjectives and nouns, or verb items, should receive the new patterns.
+
+## v1.80 — F8-004 complete: Planned Sessions (2026-12-03)
+
+The owner chose "Adjectives & nouns": `web/planned-session.js` now treats grammar as applicable to A-i, A-na and N items, which rotate across the five v1.80 patterns that apply to them (GP000021/024/025/035/036) with the existing least-allocated → unseen → lowest-accuracy → ID rule. Verb items keep the original six-pattern rotation unchanged; restore keeps saved v1.80 patterns and falls back per word class. The app's session runner builds adjective and noun grammar items. Two adaptive-practice tests that encoded "A-i has vocabulary + morphology only" were updated to the new rule (the fixture's failed grammar attempt now makes grammar its weakest mode). The 15-stage verifier passed on `8955d833ae85ad0f35a7eb83237970a6fbc1983e`, `githubCI: false`.

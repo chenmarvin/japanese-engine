@@ -66,4 +66,18 @@ const app=fs.readFileSync(path.join(__dirname,'..','web','app.js'),'utf8');
 assert(app.includes("/^GP00000[1-6]$/.test(p.id)||(JapaneseGrammarEngine.V180_IDS||[]).includes(p.id)"),'Practice offers the original six and the v1.80 six');
 assert(app.includes("((JapaneseGrammarEngine.V180_IDS||[]).includes(practiceGrammarPatternId)&&['A-i','A-na','N'].includes(v.pos))"),'v1.80 patterns use adjectives and nouns');
 assert.strictEqual(practice.createGrammarRecall(w('寒い'),g,patterns,'GP000021','en').answer,'寒くなる');
+// AC-F8-004-03 (Planned Sessions, owner decision 2026-12-03): adjective/noun grammar items use the v1.80 patterns;
+// verb items keep the original six-pattern rotation.
+const planned=require('../web/planned-session.js');
+const nominal=['GP000021','GP000024','GP000025','GP000035','GP000036'];
+const pick=['高い','静か','先生','食べる','行く'].map(w);
+const failedGrammar=pick.map(v=>({type:'grammar-recall',vocabularyId:v.id,correct:false}));
+const session=planned.create(pick,{mode:'accuracy',vocabularyIds:pick.map(v=>v.id)},{attempts:failedGrammar});
+for(const item of session.items.filter(i=>i.mode==='grammar')){
+ const v=pick.find(x=>x.id===item.vocabularyId);
+ if(['V1','V2','V3'].includes(v.pos))assert(g.GENERATIVE_IDS.includes(item.grammarPatternId),v.japanese+' verb keeps the original six');
+ else{assert(nominal.includes(item.grammarPatternId),v.japanese+' uses a v1.80 pattern');assert(g.apply(v,item.grammarPatternId).surface);}
+}
+assert(session.items.some(i=>i.mode==='grammar'&&nominal.includes(i.grammarPatternId)),'adjective or noun grammar items are allocated');
+assert(app.includes("(['A-i','A-na','N'].includes(v.pos)&&(JapaneseGrammarEngine.V180_IDS||[]).includes(item.grammarPatternId))"),'session runner builds adjective/noun grammar items');
 console.log('PASS: v1.80 grammar patterns — six most-used unexplained patterns generate from verbs, adjectives and nouns; original six unchanged');

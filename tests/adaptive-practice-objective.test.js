@@ -148,8 +148,8 @@ assert.deepStrictEqual(
 /*
  * Accuracy must respect applicability.
  *
- * A-i has vocabulary + morphology only. Grammar history is irrelevant.
- * Vocabulary is weaker than morphology and must be selected.
+ * v1.80 (owner decision 2026-12-03): adjectives and nouns now also have grammar items (v1.80 patterns).
+ * This adjective's grammar history (0/1) is its weakest mode, so grammar is selected.
  */
 const adjectiveProgress=Object.freeze({
   attempts:Object.freeze([
@@ -192,8 +192,9 @@ const adjectiveAccuracy=planned.create(
 
 assert.strictEqual(
   adjectiveAccuracy.items[0].mode,
-  'vocabulary'
+  'grammar'
 );
+assert(['GP000021','GP000024','GP000025','GP000035','GP000036'].includes(adjectiveAccuracy.items[0].grammarPatternId),'adjective grammar items use the v1.80 patterns');
 
 assert.strictEqual(
   adjectiveAccuracy.items[0].reason,
@@ -202,12 +203,12 @@ assert.strictEqual(
 
 assert.strictEqual(
   adjectiveAccuracy.items[0].reasonAccuracy,
-  0.5
+  0
 );
 
 assert.strictEqual(
   adjectiveAccuracy.items[0].reasonAttempts,
-  2
+  1
 );
 
 /*
