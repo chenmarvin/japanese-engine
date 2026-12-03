@@ -61,4 +61,9 @@ for(const [x,id] of [['食べる','GP000014'],['高い','GP000036'],['静か','G
  assert(r.references.gpIds.includes(id)&&r.references.htIds.includes(help.getTopicsForGrammar(id)[0].id));
  assert.strictEqual(rule.resolve({...ex,answer:ex.answer+'x'},v).status,'unavailable','tampered answer refused');
 }
+// AC-F8-004-03 (manual Practice): all 12 patterns are offered; new patterns can draw adjectives and nouns.
+const app=fs.readFileSync(path.join(__dirname,'..','web','app.js'),'utf8');
+assert(app.includes("/^GP00000[1-6]$/.test(p.id)||(JapaneseGrammarEngine.V180_IDS||[]).includes(p.id)"),'Practice offers the original six and the v1.80 six');
+assert(app.includes("((JapaneseGrammarEngine.V180_IDS||[]).includes(practiceGrammarPatternId)&&['A-i','A-na','N'].includes(v.pos))"),'v1.80 patterns use adjectives and nouns');
+assert.strictEqual(practice.createGrammarRecall(w('寒い'),g,patterns,'GP000021','en').answer,'寒くなる');
 console.log('PASS: v1.80 grammar patterns — six most-used unexplained patterns generate from verbs, adjectives and nouns; original six unchanged');

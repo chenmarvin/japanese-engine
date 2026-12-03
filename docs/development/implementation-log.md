@@ -1231,3 +1231,7 @@ The 15-stage verifier on `8955d83` (pre-expansion gate fix) is recorded when it 
 ## v1.80 — F8-004: Help topics and rule explanations for the six new patterns (2026-12-03)
 
 Help topics HT000066–HT000071 (～て／～で, ～ので, ～になる／～くなる, ～ないでください, ～が, ～とき): bilingual explanation with formation rule, CF/AF references, and two linked Core Examples each (`sentenceRefs`; detector-confirmed, quoted in full; S000086 was skipped as a detector false positive for ～て). `web/rule-explanation.js` explains Grammar Recall answers for these patterns only when the answer equals the controlled generator output, citing the pattern topic and, for adjective inputs, the adjective-form topic. Help count tests updated 65 → 71. Remaining for F8-004: Practice and Planned Session selection of the new patterns.
+
+## v1.80 — F8-004: manual Practice offers 12 grammar patterns (2026-12-03)
+
+Grammar Practice now offers the original six plus the six v1.80 patterns. For a v1.80 pattern it draws the next word the engine can build from (adjectives and nouns included, e.g. 寒い → 寒くなる). The original six still use verbs only, and the v1.60 selection test passes unchanged. Planned Session allocation is unchanged and awaits an owner decision on how adjectives and nouns, or verb items, should receive the new patterns.
