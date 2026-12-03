@@ -1221,3 +1221,9 @@ Verifier on `116290a` failed at `tests/v170-pre-expansion-gate.test.js` (histori
 ## v1.80 — F8-002 complete: usage notes in Help search (2026-12-03)
 
 `web/usage-note-search.js` searches owner-accepted usage notes by headword, linked words and text in either language. Help (`web/help-ui.js`) appends a "用法說明 / Usage notes" group to its results when the search matches; each result opens the word's detail page. Existing Help return navigation is unchanged (`tests/help-return-navigation.test.js`). AC-F8-002-06 is covered in `tests/v180-usage-notes.test.js`. F8-002 is complete.
+
+## v1.80 — F8-004 engine increment: six more generative grammar patterns (2026-12-03)
+
+Actual model: Claude Opus 5.5 (`claude-opus-5-5`). Counting grammar-pattern detections over the 2,000 Core Examples (OD-2) selects GP000036 ～て／～で (66), GP000024 ～ので (49), GP000021 になる (25), GP000014 ～ないでください (17), GP000035 ～が (16) and GP000025 ～とき (14). The requirements' illustrative list (〜に沿って etc.) is corrected in the document. `web/grammar-engine.js` now generates these from controlled inputs: verbs via CF001/CF002/CF003/CF009, adjectives via the v1.80 adjective forms (AF IDs: teForm, attributive, adverbial, polite/plain present), and nouns (〜で, なので, ですが, のとき, になる). 〜が defaults to the polite form, as in the examples. Inputs that don't apply are refused (〜ないでください is verb-only; になる is noun/adjective-only). `applyAll` still returns exactly the original six (pinned by a hash over all 622 verbs), so the v1.60 six-pattern Practice allocation is unchanged until the Practice increment; `applyAll(v,{includeV180:true})` adds the new ones. New test `tests/v180-grammar-patterns.test.js`. Next: bilingual rule explanations, Help topics, Practice/Planned Session selection.
+
+The 15-stage verifier on `8955d83` (pre-expansion gate fix) is recorded when it completes.
