@@ -2,7 +2,8 @@ const assert=require('assert');
 const engine=require('../web/adjective-engine.js');
 function entry(baseForm,pos){return{baseForm,pos};}
 const ii=engine.generate(entry('高い','A-i'));
-assert.strictEqual(ii.length,10);
+assert.strictEqual(ii.length,12); // v1.80 F8-001 (OD-5): te-form and conditional added
+assert.strictEqual(ii.find(x=>x.key==='teForm').surface,'高くて');assert.strictEqual(ii.find(x=>x.key==='conditional').surface,'高ければ');
 assert.strictEqual(ii.find(x=>x.key==='plainPresentNegative').surface,'高くない');
 assert.strictEqual(ii.find(x=>x.key==='politePresentNegative').surface,'高くないです');
 assert.strictEqual(ii.find(x=>x.key==='plainPastAffirmative').surface,'高かった');
@@ -10,7 +11,8 @@ assert.strictEqual(ii.find(x=>x.key==='politePastNegative').surface,'高くな�
 assert.strictEqual(ii.find(x=>x.key==='attributive').surface,'高い');
 assert.strictEqual(ii.find(x=>x.key==='adverbial').surface,'高く');
 const na=engine.generate(entry('静か','A-na'));
-assert.strictEqual(na.length,10);
+assert.strictEqual(na.length,12);
+assert.strictEqual(na.find(x=>x.key==='teForm').surface,'静かで');assert.strictEqual(na.find(x=>x.key==='conditional').surface,'静かなら');
 assert.strictEqual(na.find(x=>x.key==='politePresentAffirmative').surface,'静かです');
 assert.strictEqual(na.find(x=>x.key==='plainPresentNegative').surface,'静かではない');
 assert.strictEqual(na.find(x=>x.key==='politePastAffirmative').surface,'静かでした');
@@ -20,7 +22,7 @@ assert.strictEqual(na.find(x=>x.key==='adverbial').surface,'静かに');
 const good=engine.generate(entry('いい','A-i'));
 assert.strictEqual(good.find(x=>x.key==='plainPresentNegative').surface,'よくない');
 assert.strictEqual(good.find(x=>x.key==='plainPastAffirmative').surface,'よかった');
-assert.strictEqual(good.find(x=>x.key==='adverbial').surface,'よく');
+assert.strictEqual(good.find(x=>x.key==='adverbial').surface,'よく');assert.strictEqual(good.find(x=>x.key==='teForm').surface,'よくて');assert.strictEqual(good.find(x=>x.key==='conditional').surface,'よければ');
 const cool=engine.generate(entry('かっこいい','A-i'));
 assert.strictEqual(cool.find(x=>x.key==='plainPresentNegative').surface,'かっこよくない');
 assert.strictEqual(cool.find(x=>x.key==='plainPastAffirmative').surface,'かっこよかった');

@@ -5,7 +5,8 @@ const gp=require('../web/grammar-patterns.js');
 const sp=require('../web/sentence-patterns.js');
 const ep=require('../web/expression-patterns.js');
 
-assert.strictEqual(help.topics.length,63,'38 prior Help topics plus twenty-five append-only v1.70 bilingual reference topics');
+assert.strictEqual(help.topics.length,65,'38 prior Help topics, twenty-five append-only v1.70 topics and two v1.80 adjective-conjugation topics');
+const af=require('../web/adjective-forms.js');
 assert.deepStrictEqual(help.topics.slice(0,29).map(t=>t.id),Array.from({length:29},(_,i)=>`HT${String(i+1).padStart(6,'0')}`),'released Help IDs retain their order');
 assert.deepStrictEqual(help.topics.slice(0,30).map(t=>t.id),Array.from({length:30},(_,i)=>`HT${String(i+1).padStart(6,'0')}`),'v0.8.1 Help IDs retain their order');
 const ids=help.topics.map(t=>t.id);
@@ -26,6 +27,8 @@ for(const t of help.topics){
   for(const id of t.gpRefs) assert(gp.getById(id),`${t.id}: unknown GP reference ${id}`);
   for(const id of t.spRefs) assert(sp.getById(id),`${t.id}: unknown SP reference ${id}`);
   for(const id of t.epRefs) assert(ep.getById(id),`${t.id}: unknown EP reference ${id}`);
+  assert(Array.isArray(t.afRefs),`${t.id}: afRefs array required`);
+  for(const id of t.afRefs) assert(af.getById(id),`${t.id}: unknown AF reference ${id}`);
 }
 assert.strictEqual(help.getById('HT000002').key,'teForm');
 assert.strictEqual(help.getByKey('teKudasai').id,'HT000010');
@@ -43,4 +46,5 @@ for(const id of ['SP000014','SP000015','SP000016','SP000017']) assert(help.topic
 for(const id of ['EP000001','EP000002','EP000003','EP000004','EP000005','EP000006','EP000007']) assert(help.topics.some(t=>t.epRefs.includes(id)),`${id} must have Help coverage`);
 console.log('PASS: 38 controlled Help topics; released IDs stable; GP000022/GP000023 linked to bilingual ～ば／～たら Help');
 
-assert.deepStrictEqual(help.topics.slice(38).map(t=>t.id),Array.from({length:25},(_,i)=>'HT'+String(i+39).padStart(6,'0')),'v1.70 Help topics are append-only and sequential');
+assert.deepStrictEqual(help.topics.slice(38,63).map(t=>t.id),Array.from({length:25},(_,i)=>'HT'+String(i+39).padStart(6,'0')),'v1.70 Help topics are append-only and sequential');
+assert.deepStrictEqual(help.topics.slice(63).map(t=>t.key),['adjectiveConjugation','adjectiveTeConditional'],'v1.80 Help topics are appended after v1.70');

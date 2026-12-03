@@ -176,7 +176,7 @@ Details: `docs/development/implementation-log.md` (v1.70 sections) and `docs/v17
 Requirements baseline: `docs/requirements/v1.80-requirements.md` (approved with all recommended decisions: separate curriculum-level field, 6 → 12 explained grammar patterns, usage notes ratified in batches of about 40, N3 expansion deferred to v1.90, 10 adjective forms).
 
 - [x] R8-002 — Documentation alignment (2026-12-03).
-- [ ] F8-001 — Adjective conjugation (い- and な-adjectives, exception registry).
+- [x] F8-001 — Adjective conjugation: AF001–AF012 registry, te-form and conditional, readings, exception registry, notes, Help (2026-12-03).
 - [ ] F8-002 — Usage guidance from owner review notes (105 notes → ratified bilingual usage notes).
 - [ ] F8-004 — Grammar explanations for v1.70 vocabulary patterns (6 → 12).
 - [ ] F8-003 — Curriculum level for 79 N3-tier words (`curriculumLevel` field and filter).

@@ -13,14 +13,15 @@
   function getTopicsForGrammar(patternId){return byReference('gpRefs',patternId);}
   function getTopicsForSentencePattern(patternId){return byReference('spRefs',patternId);}
   function getTopicsForExpression(patternId){return byReference('epRefs',patternId);}
+  function getTopicsForAdjectiveForm(formId){return byReference('afRefs',formId);}
   function getTopic(idOrKey){return helpTopics.getById(idOrKey)||helpTopics.getByKey(idOrKey);}
   function search(query){
     const q=normalize(query);
     if(!q) return topics.slice();
     return topics.filter(t=>[
       t.id,t.key,t.category,t.jlpt,t.titleJa,t.titleZhTW,t.titleEn,t.summaryZhTW,t.summaryEn,
-      ...(t.cfRefs||[]),...(t.gpRefs||[]),...(t.spRefs||[]),...(t.epRefs||[]),...(t.examples||[])
+      ...(t.cfRefs||[]),...(t.gpRefs||[]),...(t.spRefs||[]),...(t.epRefs||[]),...(t.afRefs||[]),...(t.examples||[])
     ].some(v=>normalize(v).includes(q)));
   }
-  return Object.freeze({topics,getTopic,getTopicsForConjugation,getTopicsForGrammar,getTopicsForSentencePattern,getTopicsForExpression,search});
+  return Object.freeze({topics,getTopic,getTopicsForConjugation,getTopicsForGrammar,getTopicsForSentencePattern,getTopicsForExpression,getTopicsForAdjectiveForm,search});
 });
