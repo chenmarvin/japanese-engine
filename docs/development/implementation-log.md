@@ -1175,3 +1175,9 @@ The 15-stage verifier passed on the promotion commit `2a3dcdf199e3692230c1519fbf
 ## v1.70.0 released (2026-12-02)
 
 Owner instruction: "do all three once the full check passes". After the full local verifier passed on the promotion commit `2a3dcdf`, the version was bumped to 1.70.0 (`09c6037`). Draft PR #79 (`feature/v1.70-integrated-learning` → `main`) was updated, marked ready, and both GitHub Actions "Full regression (Node 22)" runs passed on `09c6037`. It was merged with a merge commit (preserving the owner-decision history) as `727c4b05235c33e27ef8e8d77020693ab6df41a3`, whose tree is identical to the CI-tested commit. Annotated tag `v1.70.0` was pushed and the GitHub release "Japanese Engine v1.70.0 — 2,000-word Master" was published.
+
+## v1.80 — requirements approved; R8-002 documentation alignment (2026-12-03)
+
+Actual model: Claude Opus 5.5 (`claude-opus-5-5`). Release docs PR #80 passed both GitHub Actions runs and was merged into `main` (`75d11b5`) with owner approval. Drafted `docs/requirements/v1.80-requirements.md` (theme: teach the 2,000 words better; F8-001 adjective conjugation, F8-002 usage guidance from 105 owner review notes, F8-003 curriculum level for 79 N3-tier words, F8-004 grammar explanations, F8-005 maintenance, R8-001..R8-004). The owner approved it with all recommendations (OD-1..OD-5) and asked to start with documentation.
+
+R8-002: AC-R8-002-01 — `docs/roadmap.md` marks the v1.60 section historical (v1.60.0 was released after it was written) and adds v1.70 (released) and v1.80 (checklist) sections. AC-R8-002-03 — README status now states v1.70.0 released with 2,000 words and v1.80 in development; `PROJECT_MEMORY.md` gains a "Current state (read first)" block and an updated baseline header. AC-R8-002-02 — this entry. No tests read these documents; no code or data changed.
