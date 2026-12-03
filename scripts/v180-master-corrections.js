@@ -1,7 +1,7 @@
 'use strict';
 // v1.80 Master corrections: import SHEET.csv [--date YYYY-MM-DD] | apply | status
 // `apply` writes owner-ratified field corrections into the canonical batch records (idempotent; each change
-// is verified against its recorded from-value). Supported fields: pos, kana.
+// is verified against its recorded from-value). Supported fields: pos, kana (canonical batch records), exampleKana (applied by regenerating the v1.70 batches).
 const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..'),storePath=path.join(root,'web','data','v180-owner-correction-decisions.json');
 const corrections=require('../web/data/v180-master-corrections.js');
@@ -31,7 +31,10 @@ function apply(){
   }
   fs.writeFileSync(file,s);
  }
- return {corrections:reg.size,changed,alreadyApplied:already};
+ // Example corrections apply through the promotion builder; regenerate the generated v1.70 batches.
+ let regenerated=false;
+ if([...reg.values()].some(c=>c.field==='exampleKana')){require('./v170-promote.js').run([]);regenerated=true;}
+ return {corrections:reg.size,changed,alreadyApplied:already,regeneratedV170Batches:regenerated};
 }
 if(require.main===module){
  const [action,...args]=process.argv.slice(2);

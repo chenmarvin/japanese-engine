@@ -47,7 +47,8 @@ function prepare(){
    ...(e.alsoWritten.length?{alsoWritten:[...e.alsoWritten]}:{}),
    // v1.80 F8-003 (owner decision OD-1, option A): N3-tier words carry a provisional curriculum level; jlpt stays N4.
    ...(tier==='tier-n3-common'?{curriculumLevel:'N3-provisional'}:{})};
-  const sentence={id:sid(FIRST_S+i),jlpt:'N4',japanese:e.coreExampleJapanese,kana:e.coreExampleKana,
+  // v1.80: owner-ratified example corrections apply over the effective text (keyed by the planned Master ID).
+  const sentence={id:sid(FIRST_S+i),jlpt:'N4',japanese:e.coreExampleJapanese,kana:require('./v180-master-corrections.js').expected(vid(FIRST_V+i),'exampleKana',e.coreExampleKana),
    translations:{'zh-TW':e.coreExampleTranslations['zh-TW'],en:e.coreExampleTranslations.en},
    tags:['n4','contextual','v170','expansion005'],status:'Reviewed',
    source:'Japanese Engine v1.70 Expansion 005 Core Example; owner-ratified ('+ref+').',confidence:'High',grammarLinks:[]};
