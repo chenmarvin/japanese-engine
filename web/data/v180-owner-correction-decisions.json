@@ -299,6 +299,19 @@
       "reviewerId": "PROJECT_OWNER",
       "reviewDate": "2026-12-03",
       "ownerNote": "Accept V3 → N under Master convention; preserve ID, headword, kana and existing fields. 首尾 is primarily a noun; common expression 首尾よく. Do not automatically expose 首尾する as a standard modern learner verb solely from the supplied dictionary tag."
+    },
+    {
+      "sheetId": "V180-USAGE-SHEET-003",
+      "sheetRow": 2,
+      "masterId": "V001187",
+      "field": "kana",
+      "from": "こうだい",
+      "to": "こうたい",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-03",
+      "ownerNote": "Accept usage pattern, but correct kana こうだい to こうたい for 交代 in the linked Master record through controlled correction. Preserve snapshot. Both 運転を交代する and 選手が交代する are valid; English for the latter: players change over / a player is replaced."
     }
   ]
 }

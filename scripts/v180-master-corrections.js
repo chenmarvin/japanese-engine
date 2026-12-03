@@ -1,7 +1,7 @@
 'use strict';
 // v1.80 Master corrections: import SHEET.csv [--date YYYY-MM-DD] | apply | status
 // `apply` writes owner-ratified field corrections into the canonical batch records (idempotent; each change
-// is verified against its recorded from-value). Only POS corrections are supported.
+// is verified against its recorded from-value). Supported fields: pos, kana.
 const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..'),storePath=path.join(root,'web','data','v180-owner-correction-decisions.json');
 const corrections=require('../web/data/v180-master-corrections.js');
@@ -21,10 +21,10 @@ function apply(){
  const reg=corrections.registry(readStore());let changed=0,already=0;
  for(const b of BATCHES){
   const file=path.join(root,'web','data',b);let s=fs.readFileSync(file,'utf8');
-  for(const [id,c] of reg){
-   const i=s.indexOf('"id": "'+id+'"');if(i<0)continue;
-   const end=s.indexOf('}',s.indexOf('"meanings"',i)+1),seg=s.slice(i,s.indexOf('"baseForm"',i));
-   const from='"pos": "'+c.from+'"',to='"pos": "'+c.to+'"';
+  for(const c of reg.values()){
+   const id=c.masterId,i=s.indexOf('"id": "'+id+'"');if(i<0)continue;
+   const seg=s.slice(i,s.indexOf('"baseForm"',i));
+   const from='"'+c.field+'": "'+c.from+'"',to='"'+c.field+'": "'+c.to+'"';
    if(seg.includes(to)){already++;continue;}
    if(!seg.includes(from))throw new Error(id+': expected '+from);
    s=s.slice(0,i)+seg.replace(from,to)+s.slice(i+seg.length);changed++;

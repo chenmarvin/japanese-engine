@@ -384,7 +384,7 @@
       "id": "V001187",
       "jlpt": "N4",
       "japanese": "交代",
-      "kana": "こうだい",
+      "kana": "こうたい",
       "romaji": "koutai",
       "pos": "N",
       "meanings": {

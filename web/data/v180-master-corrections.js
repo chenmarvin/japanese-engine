@@ -8,11 +8,13 @@ const SCHEMA='V180-OWNER-CORRECTION-DECISIONS-1';
 const DECISIONS=Object.freeze(['ACCEPT','REJECT','DEFER']);
 const AMBIGUOUS=Object.freeze(['AGREE','Y','YES','OK','APPROVE']);
 const COLUMNS=Object.freeze(['sheet_id','row','master_id','headword','kana','meaning_en','meaning_zh_tw','current_pos','proposed_pos','jmdict_evidence','rationale','owner_decision','owner_note']);
+const KANA=/^[\u3040-\u30ffー]+$/;
 const POS=Object.freeze(['V1','V2','V3','A-i','A-na','N','ADV','CONJ','PRON','EXP','Q','DET','Expression','Prenoun']);
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
 function validateEntry(e){
- if(!e||!/^V180-CORRECTION-SHEET-\d{3}$/.test(e.sheetId||'')||!Number.isInteger(e.sheetRow)||!/^V\d{6}$/.test(e.masterId||'')||
-  !DECISIONS.includes(e.decision)||e.field!=='pos'||!POS.includes(e.from)||!POS.includes(e.to)||e.from===e.to||
+ if(!e||!/^V180-(CORRECTION|USAGE)-SHEET-\d{3}$/.test(e.sheetId||'')||!Number.isInteger(e.sheetRow)||!/^V\d{6}$/.test(e.masterId||'')||
+  !DECISIONS.includes(e.decision)||!['pos','kana'].includes(e.field)||e.from===e.to||
+  (e.field==='pos'&&(!POS.includes(e.from)||!POS.includes(e.to)))||(e.field==='kana'&&(!KANA.test(e.from)||!KANA.test(e.to)))||
   e.reviewerType!=='OWNER'||e.reviewerId!=='PROJECT_OWNER'||!/^\d{4}-\d{2}-\d{2}$/.test(e.reviewDate||'')||typeof e.ownerNote!=='string')
   throw new Error('Invalid owner correction decision');
  return e;
@@ -22,16 +24,17 @@ function history(source=storeData){
  return freeze(source.decisions.map(e=>validateEntry(JSON.parse(JSON.stringify(e)))));
 }
 function latest(source=storeData){const m=new Map();for(const e of history(source))m.set(e.masterId+'|'+e.field,e);return m;}
-// Ratified corrections in force: masterId -> {field, from, to, ref, ownerNote}.
+// Ratified corrections in force: 'masterId|field' -> {masterId, field, from, to, ref, ownerNote}. A correction is
+// authorized on a correction sheet or, when the owner explicitly asks for one in a note, on another v1.80 sheet.
 function registry(source=storeData){
  const out=new Map();
- for(const e of latest(source).values())if(e.decision==='ACCEPT')out.set(e.masterId,{field:e.field,from:e.from,to:e.to,ref:e.sheetId+'#'+e.sheetRow,ownerNote:e.ownerNote});
+ for(const e of latest(source).values())if(e.decision==='ACCEPT')out.set(e.masterId+'|'+e.field,{masterId:e.masterId,field:e.field,from:e.from,to:e.to,ref:e.sheetId+'#'+e.sheetRow,ownerNote:e.ownerNote});
  return out;
 }
 // The value a historical source record implies for a Master field, after ratified corrections.
 function expected(masterId,field,historicalValue,source=storeData){
- const c=registry(source).get(masterId);
- if(c&&c.field===field){if(historicalValue!==c.from)throw new Error('Correction '+c.ref+' expects '+field+' '+c.from+' for '+masterId);return c.to;}
+ const c=registry(source).get(masterId+'|'+field);
+ if(c){if(historicalValue!==c.from)throw new Error('Correction '+c.ref+' expects '+field+' '+c.from+' for '+masterId);return c.to;}
  return historicalValue;
 }
 function importSheet(csvText,{reviewDate,source=storeData}={}){
