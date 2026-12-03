@@ -63,8 +63,9 @@ for(const [x,id] of [['食べる','GP000014'],['高い','GP000036'],['静か','G
 }
 // AC-F8-004-03 (manual Practice): all 12 patterns are offered; new patterns can draw adjectives and nouns.
 const app=fs.readFileSync(path.join(__dirname,'..','web','app.js'),'utf8');
-assert(app.includes("/^GP00000[1-6]$/.test(p.id)||(JapaneseGrammarEngine.V180_IDS||[]).includes(p.id)"),'Practice offers the original six and the v1.80 six');
-assert(app.includes("((JapaneseGrammarEngine.V180_IDS||[]).includes(practiceGrammarPatternId)&&['A-i','A-na','N'].includes(v.pos))"),'v1.80 patterns use adjectives and nouns');
+const V180_REF="((globalThis.JapaneseGrammarEngine&&globalThis.JapaneseGrammarEngine.V180_IDS)||[])";
+assert(app.includes("/^GP00000[1-6]$/.test(p.id)||"+V180_REF+".includes(p.id)"),'Practice offers the original six and the v1.80 six');
+assert(app.includes("("+V180_REF+".includes(practiceGrammarPatternId)&&['A-i','A-na','N'].includes(v.pos))"),'v1.80 patterns use adjectives and nouns');
 assert.strictEqual(practice.createGrammarRecall(w('寒い'),g,patterns,'GP000021','en').answer,'寒くなる');
 // AC-F8-004-03 (Planned Sessions, owner decision 2026-12-03): adjective/noun grammar items use the v1.80 patterns;
 // verb items keep the original six-pattern rotation.
@@ -79,5 +80,5 @@ for(const item of session.items.filter(i=>i.mode==='grammar')){
  else{assert(nominal.includes(item.grammarPatternId),v.japanese+' uses a v1.80 pattern');assert(g.apply(v,item.grammarPatternId).surface);}
 }
 assert(session.items.some(i=>i.mode==='grammar'&&nominal.includes(i.grammarPatternId)),'adjective or noun grammar items are allocated');
-assert(app.includes("(['A-i','A-na','N'].includes(v.pos)&&(JapaneseGrammarEngine.V180_IDS||[]).includes(item.grammarPatternId))"),'session runner builds adjective/noun grammar items');
+assert(app.includes("(['A-i','A-na','N'].includes(v.pos)&&"+V180_REF+".includes(item.grammarPatternId))"),'session runner builds adjective/noun grammar items');
 console.log('PASS: v1.80 grammar patterns — six most-used unexplained patterns generate from verbs, adjectives and nouns; original six unchanged');
