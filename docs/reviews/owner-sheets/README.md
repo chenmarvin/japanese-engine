@@ -86,3 +86,14 @@ node scripts/v170-risk-closure.js status
 Corrections to released Master records (v1.80 rule: released data changes only with owner ratification). Each row shows the record, the current and proposed value, dictionary evidence and the reason. In `owner_decision` write `ACCEPT` (apply this correction), `REJECT` (keep as is) or `DEFER`. On these sheets `ACCEPT` means only "apply the proposed correction".
 
 Sheet 001: 23 released words tagged V3 whose headwords lack する (学習, 握手, 暗記 …). JMdict lists all 23 as する-nouns. The proposal is POS V3 → N, matching how Master stores する-nouns (練習, 結婚). Nothing else in the record changes.
+
+## v1.80 usage-note sheets (`V180-USAGE-SHEET-NNN.csv`, from 2026-12-03)
+
+During v1.70 review you wrote 105 notes with usage guidance ("distinguish 答える", "formal; use 理由 in speech", "teach 〜に沿って"…). Claude drafted 85 bilingual usage notes from them (the other 17 notes are replacement rationale, a translation fix, reading provenance, or belong to dropped or reserve words; the reasons are recorded). Each row shows your original note(s), the draft in Traditional Chinese and English, and the words it links to. Contrast notes show on both linked words.
+
+Write `ACCEPT` (show it to learners), `REVISE` with what to change in `owner_note`, `REJECT`, or `DEFER`. Only `ACCEPT` makes a note visible. Then:
+
+```
+node scripts/v180-usage-notes.js import docs/reviews/owner-sheets/V180-USAGE-SHEET-001.csv
+node scripts/v180-usage-notes.js status
+```
