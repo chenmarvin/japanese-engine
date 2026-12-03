@@ -112,5 +112,38 @@ const NOT_DRAFTED=Object.freeze({
  'V170-OWNER-SHEET-015#15':'Translation correction only (講演 example); applied as text, no learner guidance.',
  'V170-RISK-SHEET-001#20':'Reading-provenance note (左右: さゆう selected, source そう retained); recorded in risk evidence, no learner guidance.'
 });
+// Second batch: guidance from the owner's notes on V180-CORRECTION-SHEET-001 (23 する-nouns corrected V3 -> N).
+// [masterId, type, partners, zh-TW, English, source correction-sheet key]
+const CORRECTION_DRAFTS=[
+['V001183','PATTERN',[],'名詞，也作他動詞「学習する」使用，如「日本語を学習する」。','A noun that is also used as the transitive する-verb 学習する, as in 日本語を学習する.','V180-CORRECTION-SHEET-001#1'],
+['V001187','PATTERN',[],'名詞，也作「交代する」使用，可為他動詞或自動詞，如「運転を交代する」（輪流開車）、「選手が交代する」（換人）。','A noun also used as 交代する, which can be transitive or intransitive, as in 運転を交代する (to take turns driving) or 選手が交代する (players are substituted).','V180-CORRECTION-SHEET-001#2'],
+['V001264','PATTERN',[],'也作自動詞「握手する」，常說「人と握手する」（與人握手）。','Also used as the intransitive verb 握手する, typically 人と握手する ("to shake hands with someone").','V180-CORRECTION-SHEET-001#3'],
+['V001265','PATTERN',[],'也作自動詞「朝寝坊する」（早上睡過頭）。','Also used as the intransitive verb 朝寝坊する ("to oversleep in the morning").','V180-CORRECTION-SHEET-001#4'],
+['V001266','PATTERN',[],'「足止めする」是他動詞（使人無法離開）；被困、滯留時常用被動「足止めされる」。','足止めする is transitive ("to keep someone from leaving"); being stranded is usually the passive 足止めされる.','V180-CORRECTION-SHEET-001#5'],
+['V001267','PATTERN',[],'也作自動詞「悪化する」（變差）；使某事變差說「悪化させる」。','Also used as the intransitive verb 悪化する ("to get worse"); making something worse is 悪化させる.','V180-CORRECTION-SHEET-001#6'],
+['V001268','PATTERN',[],'也作自動詞「厚着する」（穿得很厚）。','Also used as the intransitive verb 厚着する ("to dress warmly").','V180-CORRECTION-SHEET-001#7'],
+['V001269','PATTERN',[],'也作他動詞「後押しする」，常用於比喻支持、鼓勵。','Also used as the transitive verb 後押しする, often figuratively for supporting or encouraging someone.','V180-CORRECTION-SHEET-001#8'],
+['V001270','PATTERN',[],'也作他動詞「アドバイスする」（給予建議）。','Also used as the transitive verb アドバイスする ("to give advice").','V180-CORRECTION-SHEET-001#9'],
+['V001271','PATTERN',[],'也作他動詞「アナウンスする」（廣播、宣布）。','Also used as the transitive verb アナウンスする ("to announce").','V180-CORRECTION-SHEET-001#10'],
+['V001272','PATTERN',[],'也作他動詞「暗記する」（背誦、記住）。','Also used as the transitive verb 暗記する ("to memorize").','V180-CORRECTION-SHEET-001#11'],
+['V001273','PATTERN',[],'也作する動詞「言い訳する」（找藉口、辯解）。','Also used as the する-verb 言い訳する ("to make excuses").','V180-CORRECTION-SHEET-001#12'],
+['V001274','PATTERN',[],'也作自動詞「行き来する」（來來往往）。','Also used as the intransitive verb 行き来する ("to come and go").','V180-CORRECTION-SHEET-001#13'],
+['V001453','PATTERN',[],'可說「一人暮らしする」，也常說「一人暮らしをする」（一個人住）。','Used as 一人暮らしする or, very commonly, 一人暮らしをする ("to live alone").','V180-CORRECTION-SHEET-001#14'],
+['V001454','PATTERN',[],'可說「下書きする」或「下書きをする」（打草稿）。','Used as 下書きする or 下書きをする ("to make a draft").','V180-CORRECTION-SHEET-001#15'],
+['V001455','PATTERN',[],'可說「下請けする」或「下請けをする」（承包下游工作）。','Used as 下請けする or 下請けをする ("to work as a subcontractor").','V180-CORRECTION-SHEET-001#16'],
+['V001456','PATTERN',[],'可說「回り道する」或「回り道をする」（繞遠路）。','Used as 回り道する or 回り道をする ("to take a detour").','V180-CORRECTION-SHEET-001#17'],
+['V001457','PATTERN',[],'「娯楽」一般作名詞使用，如「娯楽を楽しむ」；不教「娯楽する」。','娯楽 is normally a noun, as in 娯楽を楽しむ ("to enjoy entertainment"); 娯楽する is not taught.','V180-CORRECTION-SHEET-001#18'],
+['V001459','PATTERN',[],'可說「失格する」，但「失格になる」更常見。','失格する is possible, but 失格になる ("to be disqualified") is more common.','V180-CORRECTION-SHEET-001#19'],
+['V001460','PATTERN',[],'可說「写真撮影する」或「写真撮影をする」（拍照、攝影）。','Used as 写真撮影する or 写真撮影をする ("to take photographs").','V180-CORRECTION-SHEET-001#20'],
+['V001461','PATTERN',[],'「若返り」是名詞；表示「變年輕」的動詞是「若返る」，不教「若返りする」。','若返り is a noun; the verb "to become young again" is 若返る, and 若返りする is not taught.','V180-CORRECTION-SHEET-001#21'],
+['V001462','PATTERN',[],'表示治療、處置時可說「手当てする」「手当てをする」；表示津貼時只作名詞。','In the sense of treatment or care, it is used as 手当てする or 手当てをする; in the sense of an allowance it is only a noun.','V180-CORRECTION-SHEET-001#22'],
+['V001463','PATTERN',[],'「首尾」一般作名詞使用，常見說法是「首尾よく」（順利地）；不教「首尾する」。','首尾 is normally a noun; a common expression is 首尾よく ("successfully"); 首尾する is not taught.','V180-CORRECTION-SHEET-001#23']
+];
+// Correction-sheet note parts that are recorded, not applied (the owner marked them optional).
+const CORRECTION_OPTIONAL=Object.freeze({
+ 'V180-CORRECTION-SHEET-001#5':'Optional zh gloss expansion for 足止め (阻止離開；使人滯留) recorded, not applied.',
+ 'V180-CORRECTION-SHEET-001#16':'Optional zh gloss refinement for 下請け (分包商；次承包商) recorded, not applied.'
+});
 module.exports=Object.freeze({drafter:Object.freeze({reviewerType:'AI',model:'claude-opus-5-5',draftedOn:'2026-12-03',basis:'owner v1.70 review notes'}),
- DRAFTS:Object.freeze(DRAFTS.map(d=>Object.freeze(d))),NOT_DRAFTED});
+ DRAFTS:Object.freeze(DRAFTS.map(d=>Object.freeze(d))),NOT_DRAFTED,
+ CORRECTION_DRAFTS:Object.freeze(CORRECTION_DRAFTS.map(d=>Object.freeze(d))),CORRECTION_OPTIONAL});

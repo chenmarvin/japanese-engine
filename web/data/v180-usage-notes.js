@@ -41,6 +41,15 @@ function prepare(){
   return {usageId:'UN'+String(i+1).padStart(6,'0'),masterId,headword:e.japanese,kana:e.kana,type,partnerWords:[...partners],linkedMasterIds:[...new Set(links)],
    zhTW:zh,en,sourceNoteKeys:sources.map(n=>n.key),sourceNotes:sources.map(n=>n.note),drafter:drafts.drafter};
  });
+ // Second batch: drafts from owner notes on V180-CORRECTION-SHEET-001 (each traced to its correction-sheet row).
+ const corr=require('./v180-master-corrections.js').latest();const corrByKey=new Map([...corr.values()].map(e=>[e.sheetId+'#'+e.sheetRow,e]));
+ for(const [masterId,type,partners,zh,en,key] of drafts.CORRECTION_DRAFTS){
+  const e=byId.get(masterId),src=corrByKey.get(key);
+  if(!e||!src||src.masterId!==masterId||!src.ownerNote)throw new Error('Correction-note draft without its owner note: '+key);
+  if(!TYPES.includes(type)||!zh.trim()||!en.trim())throw new Error('Invalid correction-note draft '+key);
+  records.push({usageId:'UN'+String(records.length+1).padStart(6,'0'),masterId,headword:e.japanese,kana:e.kana,type,partnerWords:[...partners],linkedMasterIds:[],
+   zhTW:zh,en,sourceNoteKeys:[key],sourceNotes:[src.ownerNote],drafter:drafts.drafter});
+ }
  const ids=records.map(r=>r.masterId);if(new Set(ids).size!==ids.length)throw new Error('One usage note per Master entry');
  const accounted=notes.filter(n=>covered.has(n.key)||Object.hasOwn(drafts.NOT_DRAFTED,n.key)).length;
  for(const k of Object.keys(drafts.NOT_DRAFTED))if(!notes.some(n=>n.key===k))throw new Error('NOT_DRAFTED key is not a guidance note: '+k);
@@ -60,10 +69,27 @@ function history(source=storeData){
  return freeze(source.decisions.map(e=>validateEntry(JSON.parse(JSON.stringify(e)))));
 }
 function latest(source=storeData){const m=new Map();for(const e of history(source))m.set(e.usageId,e);return m;}
-// Learner-facing notes: owner ACCEPT whose snapshot still matches the draft.
+// Owner notes on ACCEPT rows are binding (v1.70 rule): each note has a recorded disposition, and TEXT_REVISED
+// replaces the learner-facing text (the ratified draft stays the snapshot baseline).
+function revisions(source=storeData,table=require('./v180-usage-note-revisions.js')){
+ const d=latest(source),map=new Map();
+ for(const [id,kind,summary,zh,en] of table){
+  if(map.has(id))throw new Error('Duplicate usage-note revision '+id);
+  if(!['TEXT_REVISED','NO_CHANGE'].includes(kind)||typeof summary!=='string'||!summary.trim())throw new Error('Invalid usage-note revision '+id);
+  if(kind==='TEXT_REVISED'&&!(zh||en))throw new Error('TEXT_REVISED without text: '+id);
+  const e=d.get(id);
+  // Strict against the recorded store; other (synthetic) stores use a revision only where a note exists.
+  if(!e||!e.ownerNote){if(source===storeData)throw new Error('Usage-note revision without an owner note: '+id);continue;}
+  map.set(id,{kind,summary,zhTW:zh||null,en:en||null});
+ }
+ for(const [id,e] of d)if(e.decision==='ACCEPT'&&e.ownerNote&&!map.has(id))throw new Error('Owner note without a disposition: '+id);
+ return map;
+}
+// Learner-facing notes: owner ACCEPT whose snapshot still matches the draft, with binding owner notes applied.
 function accepted(source=storeData){
- const d=latest(source);
- return prepare().records.filter(r=>d.get(r.usageId)?.decision==='ACCEPT'&&d.get(r.usageId).snapshot===snapshot(r));
+ const d=latest(source),rev=revisions(source);
+ return prepare().records.filter(r=>d.get(r.usageId)?.decision==='ACCEPT'&&d.get(r.usageId).snapshot===snapshot(r))
+  .map(r=>{const v=rev.get(r.usageId);return v&&v.kind==='TEXT_REVISED'?{...r,zhTW:v.zhTW||r.zhTW,en:v.en||r.en,revisedByOwnerNote:true}:r;});
 }
 function status(source=storeData){
  const p=prepare(),d=latest(source),counts={ACCEPT:0,REVISE:0,REJECT:0,DEFER:0};let stale=0;
@@ -118,4 +144,4 @@ function renderBrowser(source=storeData){
   "(function(root,data){if(typeof module==='object'&&module.exports)module.exports=data;else root.JapaneseUsageNotes=data;})"+
   "(typeof globalThis!=='undefined'?globalThis:this,Object.freeze("+JSON.stringify({schema:'V180-USAGE-NOTES-BROWSER-1',count:Object.keys(notes).length,notes,byMaster})+"));\n";
 }
-module.exports=Object.freeze({SCHEMA,TYPES,DECISIONS,COLUMNS,GUIDANCE,prepare,snapshot,history,latest,accepted,status,sheetId,prepareSheet,importSheet,renderBrowser});
+module.exports=Object.freeze({SCHEMA,TYPES,DECISIONS,COLUMNS,GUIDANCE,prepare,snapshot,history,latest,revisions,accepted,status,sheetId,prepareSheet,importSheet,renderBrowser});

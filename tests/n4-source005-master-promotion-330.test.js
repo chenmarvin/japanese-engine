@@ -78,7 +78,8 @@ for(const r of batch.entries){
   assert.strictEqual(r.japanese,source.japanese);
   assert.strictEqual(r.kana,source.kana);
   assert.strictEqual(r.romaji,source.romaji);
-  assert.strictEqual(r.pos,source.controlledPos);
+  // v1.80: owner-ratified corrections (V180-CORRECTION-SHEET-001: 23 V3 noun headwords -> N) apply over the historical POS.
+  assert.strictEqual(r.pos,require('../web/data/v180-master-corrections.js').expected(r.id,'pos',source.controlledPos));
 
   assert.deepStrictEqual(
     r.meanings,

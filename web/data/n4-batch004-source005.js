@@ -294,7 +294,7 @@
       "japanese": "学習",
       "kana": "がくしゅう",
       "romaji": "gakushuu",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "學習",
         "en": "learning; study"
@@ -386,7 +386,7 @@
       "japanese": "交代",
       "kana": "こうだい",
       "romaji": "koutai",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "交替；替換；輪班",
         "en": "change; replacement; taking turns"
@@ -2157,7 +2157,7 @@
       "japanese": "握手",
       "kana": "あくしゅ",
       "romaji": "akushu",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "握手",
         "en": "handshake; shaking hands"
@@ -2180,7 +2180,7 @@
       "japanese": "朝寝坊",
       "kana": "あさねぼう",
       "romaji": "asanebou",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "睡懶覺；睡過頭",
         "en": "sleeping late; oversleeping"
@@ -2203,7 +2203,7 @@
       "japanese": "足止め",
       "kana": "あしどめ",
       "romaji": "ashidome",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "被阻止離開；受困；滯留",
         "en": "being prevented from leaving; being stranded"
@@ -2226,7 +2226,7 @@
       "japanese": "悪化",
       "kana": "あっか",
       "romaji": "akka",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "惡化；變壞",
         "en": "deterioration; worsening"
@@ -2249,7 +2249,7 @@
       "japanese": "厚着",
       "kana": "あつぎ",
       "romaji": "atsugi",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "穿厚衣服；穿得暖和",
         "en": "wearing thick clothes; dressing warmly"
@@ -2272,7 +2272,7 @@
       "japanese": "後押し",
       "kana": "あとおし",
       "romaji": "atooshi",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "支持；後援；推動",
         "en": "support; backing; encouragement"
@@ -2295,7 +2295,7 @@
       "japanese": "アドバイス",
       "kana": "アドバイス",
       "romaji": "adobaisu",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "建議；忠告",
         "en": "advice"
@@ -2318,7 +2318,7 @@
       "japanese": "アナウンス",
       "kana": "アナウンス",
       "romaji": "anaunsu",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "廣播；公告；宣布",
         "en": "announcement; public announcement"
@@ -2341,7 +2341,7 @@
       "japanese": "暗記",
       "kana": "あんき",
       "romaji": "anki",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "背誦；記住",
         "en": "memorization; learning by heart"
@@ -2364,7 +2364,7 @@
       "japanese": "言い訳",
       "kana": "いいわけ",
       "romaji": "iiwake",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "藉口；辯解；解釋",
         "en": "excuse; explanation"
@@ -2387,7 +2387,7 @@
       "japanese": "行き来",
       "kana": "いきき",
       "romaji": "ikiki",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "往來；來來往往",
         "en": "coming and going; going back and forth"
@@ -6504,7 +6504,7 @@
       "japanese": "一人暮らし",
       "kana": "ひとりぐらし",
       "romaji": "hitorigurashi",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "獨居；一個人生活",
         "en": "living alone; living by oneself"
@@ -6527,7 +6527,7 @@
       "japanese": "下書き",
       "kana": "したがき",
       "romaji": "shitagaki",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "草稿；底稿",
         "en": "draft; rough copy"
@@ -6550,7 +6550,7 @@
       "japanese": "下請け",
       "kana": "したうけ",
       "romaji": "shitauke",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "轉包；分包；承包商",
         "en": "subcontract; subcontractor"
@@ -6573,7 +6573,7 @@
       "japanese": "回り道",
       "kana": "まわりみち",
       "romaji": "mawarimichi",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "繞道；迂迴路線",
         "en": "detour; roundabout route"
@@ -6596,7 +6596,7 @@
       "japanese": "娯楽",
       "kana": "ごらく",
       "romaji": "goraku",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "娛樂；消遣；休閒",
         "en": "amusement; entertainment; recreation"
@@ -6642,7 +6642,7 @@
       "japanese": "失格",
       "kana": "しっかく",
       "romaji": "shikkaku",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "失格；喪失資格；不合格",
         "en": "disqualification; being unfit"
@@ -6665,7 +6665,7 @@
       "japanese": "写真撮影",
       "kana": "しゃしんさつえい",
       "romaji": "shashin-satsuei",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "攝影；拍照",
         "en": "photography; taking photographs"
@@ -6688,7 +6688,7 @@
       "japanese": "若返り",
       "kana": "わかがえり",
       "romaji": "wakagaeri",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "返老還童；恢復年輕",
         "en": "rejuvenation; becoming young again"
@@ -6711,7 +6711,7 @@
       "japanese": "手当",
       "kana": "てあて",
       "romaji": "teate",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "津貼；醫療處置；準備",
         "en": "allowance; medical treatment; preparation"
@@ -6734,7 +6734,7 @@
       "japanese": "首尾",
       "kana": "しゅび",
       "romaji": "shubi",
-      "pos": "V3",
+      "pos": "N",
       "meanings": {
         "zh-TW": "結果；成果；事情的進展",
         "en": "result; outcome; course of events"

@@ -40,9 +40,8 @@ for(const e of adjectives.filter(e=>e.pos==='A-i'&&/いい$/.test(e.kana))){
 }
 assert.strictEqual(s('同じ','attributive').surface,'同じ','同じ takes no な before a noun');
 // AC-F8-001-03: verb outputs (CF001–CF017, readings, applicability) are unchanged for every conjugable Master verb.
-// 23 released V3 records have noun headwords without する and cannot be conjugated (known data defect,
-// pending owner-ratified correction; v1.80 F8-005). When they are corrected, update this list and the hash.
-const KNOWN_V3_NOUN_HEADWORDS=['V001183','V001187','V001264','V001265','V001266','V001267','V001268','V001269','V001270','V001271','V001272','V001273','V001274','V001453','V001454','V001455','V001456','V001457','V001459','V001460','V001461','V001462','V001463'];
+// Corrected to N by owner ratification (V180-CORRECTION-SHEET-001, 2026-12-03); no Master verb fails any more.
+const KNOWN_V3_NOUN_HEADWORDS=[];
 const verbRows=[],failing=[];
 for(const e of master.filter(e=>['V1','V2','V3'].includes(e.pos))){
  try{verbRows.push([e.id,verbs.generate(e).map(f=>[f.id,f.surface,f.reading,f.applicability])]);}catch(_){failing.push(e.id);}

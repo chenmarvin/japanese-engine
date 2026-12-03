@@ -15,6 +15,7 @@ assert(Object.values(drafts.NOT_DRAFTED).every(r=>typeof r==='string'&&r.length>
 const tok=s=>(s.match(/[぀-ヿ一-鿿々〜～ー]{2,}/g)||[]);
 for(const r of p.records){
  assert(master.has(r.masterId),r.usageId);
+ if(r.masterId>='V001183'&&r.masterId<='V001463'&&r.sourceNoteKeys[0].startsWith('V180-CORRECTION'))assert.strictEqual(master.get(r.masterId).pos,'N',r.usageId+' corrected to N');
  assert(r.zhTW.trim()&&r.en.trim()&&usage.TYPES.includes(r.type),r.usageId);
  for(const t of tok(r.en))assert(r.zhTW.includes(t),r.usageId+' '+r.headword+': '+t+' missing in zh-TW');
  assert(r.sourceNoteKeys.length>0,r.usageId+' traces to an owner note');
@@ -24,9 +25,15 @@ for(const r of p.records){
 assert(p.unresolvedPartners.every(x=>/\(0\)$/.test(x)),p.unresolvedPartners.join(', '));
 // AC-F8-002-05: stable, contiguous IDs in draft order.
 assert.deepStrictEqual(p.records.map(r=>r.usageId),Array.from({length:p.records.length},(_,i)=>'UN'+String(i+1).padStart(6,'0')));
-assert.strictEqual(p.records.length,85);
+assert.strictEqual(p.records.length,108,'85 drafts from v1.70 notes + 23 from correction-sheet notes');
+assert(p.records.slice(85).every(r=>r.sourceNoteKeys[0].startsWith('V180-CORRECTION-SHEET-001#')),'second batch traces to correction-sheet notes');
 // AC-F8-002-04: register notes agree with formal glosses where the gloss marks register.
 for(const w of ['V001788','V001957','V001986']){const r=p.records.find(x=>x.masterId===w);assert.strictEqual(r.type,'REGISTER');assert(/formal/.test(master.get(w).meanings.en),w);}
+// Binding owner notes: every accepted row with a note has a disposition; revised text stays aligned.
+const rev=usage.revisions();
+for(const [id,e] of usage.latest())if(e.decision==='ACCEPT'&&e.ownerNote)assert(rev.has(id),id+' owner note has a disposition');
+for(const a of usage.accepted()){assert(a.zhTW.trim()&&a.en.trim());for(const t of tok(a.en))assert(a.zhTW.includes(t),a.usageId+' revised: '+t);}
+assert(!usage.accepted().find(a=>a.headword==='我').en.includes('あれ'),'あれ rarity claim removed from learner text (owner note)');
 // Nothing is learner-facing without an owner ACCEPT; the committed browser file matches the store.
 const browserFile=path.join(__dirname,'..','web','data','v180-usage-notes-browser.js');
 assert.strictEqual(fs.readFileSync(browserFile,'utf8'),usage.renderBrowser(),'run node scripts/v180-usage-notes.js browser');

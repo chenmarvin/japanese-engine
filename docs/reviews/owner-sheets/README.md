@@ -97,3 +97,5 @@ Write `ACCEPT` (show it to learners), `REVISE` with what to change in `owner_not
 node scripts/v180-usage-notes.js import docs/reviews/owner-sheets/V180-USAGE-SHEET-001.csv
 node scripts/v180-usage-notes.js status
 ```
+
+**Usage sheet 003 (2026-12-03):** 23 usage notes drafted from your notes on correction sheet 001 (学習する, 失格になる, 首尾よく, 若返る, not teaching 娯楽する …). Same columns and decisions as sheets 001–002.
