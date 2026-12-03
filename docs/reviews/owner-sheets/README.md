@@ -80,3 +80,9 @@ Owner choice 2026-12-02: linguistic risks close by real dictionary evidence plus
 node scripts/v170-risk-closure.js import docs/reviews/owner-sheets/V170-RISK-SHEET-001.csv
 node scripts/v170-risk-closure.js status
 ```
+
+## v1.80 correction sheets (`V180-CORRECTION-SHEET-NNN.csv`, from 2026-12-03)
+
+Corrections to released Master records (v1.80 rule: released data changes only with owner ratification). Each row shows the record, the current and proposed value, dictionary evidence and the reason. In `owner_decision` write `ACCEPT` (apply this correction), `REJECT` (keep as is) or `DEFER`. On these sheets `ACCEPT` means only "apply the proposed correction".
+
+Sheet 001: 23 released words tagged V3 whose headwords lack する (学習, 握手, 暗記 …). JMdict lists all 23 as する-nouns. The proposal is POS V3 → N, matching how Master stores する-nouns (練習, 結婚). Nothing else in the record changes.
