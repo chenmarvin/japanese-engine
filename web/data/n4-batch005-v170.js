@@ -11023,7 +11023,8 @@
    "confidence": "High",
    "candidateRef": "V170R128",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#8",
-   "sourceRef": "Source005:1216880"
+   "sourceRef": "Source005:1216880",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001923",
@@ -11049,7 +11050,8 @@
    "confidence": "High",
    "candidateRef": "V170R129",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#9",
-   "sourceRef": "Source005:1242230"
+   "sourceRef": "Source005:1242230",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001924",
@@ -11075,7 +11077,8 @@
    "confidence": "High",
    "candidateRef": "V170R130",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#10",
-   "sourceRef": "Source005:1244350"
+   "sourceRef": "Source005:1244350",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001925",
@@ -11101,7 +11104,8 @@
    "confidence": "High",
    "candidateRef": "V170R131",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#11",
-   "sourceRef": "Source005:1259740"
+   "sourceRef": "Source005:1259740",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001926",
@@ -11127,7 +11131,8 @@
    "confidence": "High",
    "candidateRef": "V170R132",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#12",
-   "sourceRef": "Source005:1259370"
+   "sourceRef": "Source005:1259370",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001927",
@@ -11153,7 +11158,8 @@
    "confidence": "High",
    "candidateRef": "V170R133",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#13",
-   "sourceRef": "Source005:1259900"
+   "sourceRef": "Source005:1259900",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001928",
@@ -11179,7 +11185,8 @@
    "confidence": "High",
    "candidateRef": "V170R134",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#14",
-   "sourceRef": "Source005:1259990"
+   "sourceRef": "Source005:1259990",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001929",
@@ -11205,7 +11212,8 @@
    "confidence": "High",
    "candidateRef": "V170R135",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#15",
-   "sourceRef": "Source005:1263490"
+   "sourceRef": "Source005:1263490",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001930",
@@ -11231,7 +11239,8 @@
    "confidence": "High",
    "candidateRef": "V170R136",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#16",
-   "sourceRef": "Source005:1264080"
+   "sourceRef": "Source005:1264080",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001931",
@@ -11257,7 +11266,8 @@
    "confidence": "High",
    "candidateRef": "V170R137",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#17",
-   "sourceRef": "Source005:1270990"
+   "sourceRef": "Source005:1270990",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001932",
@@ -11283,7 +11293,8 @@
    "confidence": "High",
    "candidateRef": "V170R138",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#18",
-   "sourceRef": "Source005:1277520"
+   "sourceRef": "Source005:1277520",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001933",
@@ -11309,7 +11320,8 @@
    "confidence": "High",
    "candidateRef": "V170R139",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#19",
-   "sourceRef": "Source005:1278450"
+   "sourceRef": "Source005:1278450",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001934",
@@ -11335,7 +11347,8 @@
    "confidence": "High",
    "candidateRef": "V170R140",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#20",
-   "sourceRef": "Source005:1278460"
+   "sourceRef": "Source005:1278460",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001935",
@@ -11361,7 +11374,8 @@
    "confidence": "High",
    "candidateRef": "V170R141",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#21",
-   "sourceRef": "Source005:1283220"
+   "sourceRef": "Source005:1283220",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001936",
@@ -11387,7 +11401,8 @@
    "confidence": "High",
    "candidateRef": "V170R142",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#22",
-   "sourceRef": "Source005:1283240"
+   "sourceRef": "Source005:1283240",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001937",
@@ -11413,7 +11428,8 @@
    "confidence": "High",
    "candidateRef": "V170R143",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#23",
-   "sourceRef": "Source005:1288790"
+   "sourceRef": "Source005:1288790",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001938",
@@ -11439,7 +11455,8 @@
    "confidence": "High",
    "candidateRef": "V170R144",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#24",
-   "sourceRef": "Source005:1581730"
+   "sourceRef": "Source005:1581730",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001939",
@@ -11465,7 +11482,8 @@
    "confidence": "High",
    "candidateRef": "V170R145",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#25",
-   "sourceRef": "Source005:1295040"
+   "sourceRef": "Source005:1295040",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001940",
@@ -11491,7 +11509,8 @@
    "confidence": "High",
    "candidateRef": "V170R146",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#26",
-   "sourceRef": "Source005:1303420"
+   "sourceRef": "Source005:1303420",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001941",
@@ -11517,7 +11536,8 @@
    "confidence": "High",
    "candidateRef": "V170R147",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#27",
-   "sourceRef": "Source005:1303490"
+   "sourceRef": "Source005:1303490",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001942",
@@ -11543,7 +11563,8 @@
    "confidence": "High",
    "candidateRef": "V170R148",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#28",
-   "sourceRef": "Source005:1315600"
+   "sourceRef": "Source005:1315600",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001943",
@@ -11569,7 +11590,8 @@
    "confidence": "High",
    "candidateRef": "V170R149",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#29",
-   "sourceRef": "Source005:1324650"
+   "sourceRef": "Source005:1324650",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001944",
@@ -11595,7 +11617,8 @@
    "confidence": "High",
    "candidateRef": "V170R150",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#30",
-   "sourceRef": "Source005:1326940"
+   "sourceRef": "Source005:1326940",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001945",
@@ -11621,7 +11644,8 @@
    "confidence": "High",
    "candidateRef": "V170R151",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#31",
-   "sourceRef": "Source005:1326990"
+   "sourceRef": "Source005:1326990",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001946",
@@ -11647,7 +11671,8 @@
    "confidence": "High",
    "candidateRef": "V170R152",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#32",
-   "sourceRef": "Source005:1335800"
+   "sourceRef": "Source005:1335800",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001947",
@@ -11673,7 +11698,8 @@
    "confidence": "High",
    "candidateRef": "V170R153",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#33",
-   "sourceRef": "Source005:1335830"
+   "sourceRef": "Source005:1335830",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001948",
@@ -11699,7 +11725,8 @@
    "confidence": "High",
    "candidateRef": "V170R154",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#34",
-   "sourceRef": "Source005:1338720"
+   "sourceRef": "Source005:1338720",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001949",
@@ -11725,7 +11752,8 @@
    "confidence": "High",
    "candidateRef": "V170R155",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#35",
-   "sourceRef": "Source005:1350780"
+   "sourceRef": "Source005:1350780",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001950",
@@ -11754,7 +11782,8 @@
    "sourceRef": "Source005:1414190",
    "alsoWritten": [
     "大人しい"
-   ]
+   ],
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001951",
@@ -11780,7 +11809,8 @@
    "confidence": "High",
    "candidateRef": "V170R157",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#37",
-   "sourceRef": "Source005:1418260"
+   "sourceRef": "Source005:1418260",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001952",
@@ -11806,7 +11836,8 @@
    "confidence": "High",
    "candidateRef": "V170R158",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#38",
-   "sourceRef": "Source005:1420450"
+   "sourceRef": "Source005:1420450",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001953",
@@ -11832,7 +11863,8 @@
    "confidence": "High",
    "candidateRef": "V170R159",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#39",
-   "sourceRef": "Source005:1497420"
+   "sourceRef": "Source005:1497420",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001954",
@@ -11858,7 +11890,8 @@
    "confidence": "High",
    "candidateRef": "V170R160",
    "reviewRef": "V170-REPLACEMENT-SHEET-004#40",
-   "sourceRef": "Source005:1518080"
+   "sourceRef": "Source005:1518080",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001955",
@@ -11884,7 +11917,8 @@
    "confidence": "High",
    "candidateRef": "V170R161",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#1",
-   "sourceRef": "Source005:1531790"
+   "sourceRef": "Source005:1531790",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001956",
@@ -11910,7 +11944,8 @@
    "confidence": "High",
    "candidateRef": "V170R162",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#2",
-   "sourceRef": "Source005:1538090"
+   "sourceRef": "Source005:1538090",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001957",
@@ -11936,7 +11971,8 @@
    "confidence": "High",
    "candidateRef": "V170R163",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#3",
-   "sourceRef": "Source005:1546210"
+   "sourceRef": "Source005:1546210",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001958",
@@ -11962,7 +11998,8 @@
    "confidence": "High",
    "candidateRef": "V170R164",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#4",
-   "sourceRef": "Source005:1548570"
+   "sourceRef": "Source005:1548570",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001959",
@@ -11988,7 +12025,8 @@
    "confidence": "High",
    "candidateRef": "V170R165",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#5",
-   "sourceRef": "Source005:1550380"
+   "sourceRef": "Source005:1550380",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001960",
@@ -12014,7 +12052,8 @@
    "confidence": "High",
    "candidateRef": "V170R166",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#6",
-   "sourceRef": "Source005:1551300"
+   "sourceRef": "Source005:1551300",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001961",
@@ -12040,7 +12079,8 @@
    "confidence": "High",
    "candidateRef": "V170R167",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#7",
-   "sourceRef": "Source005:1591240"
+   "sourceRef": "Source005:1591240",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001962",
@@ -12066,7 +12106,8 @@
    "confidence": "High",
    "candidateRef": "V170R168",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#8",
-   "sourceRef": "Source005:1598890"
+   "sourceRef": "Source005:1598890",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001963",
@@ -12092,7 +12133,8 @@
    "confidence": "High",
    "candidateRef": "V170R169",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#9",
-   "sourceRef": "Source005:1600080"
+   "sourceRef": "Source005:1600080",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001964",
@@ -12121,7 +12163,8 @@
    "sourceRef": "Source005:1577490",
    "alsoWritten": [
     "格好いい"
-   ]
+   ],
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001965",
@@ -12147,7 +12190,8 @@
    "confidence": "High",
    "candidateRef": "V170R171",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#11",
-   "sourceRef": "Source005:1578210"
+   "sourceRef": "Source005:1578210",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001966",
@@ -12173,7 +12217,8 @@
    "confidence": "High",
    "candidateRef": "V170R172",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#12",
-   "sourceRef": "Source005:1360680"
+   "sourceRef": "Source005:1360680",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001967",
@@ -12199,7 +12244,8 @@
    "confidence": "High",
    "candidateRef": "V170R173",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#13",
-   "sourceRef": "Source005:1403000"
+   "sourceRef": "Source005:1403000",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001968",
@@ -12225,7 +12271,8 @@
    "confidence": "High",
    "candidateRef": "V170R174",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#14",
-   "sourceRef": "Source005:1594270"
+   "sourceRef": "Source005:1594270",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001969",
@@ -12251,7 +12298,8 @@
    "confidence": "High",
    "candidateRef": "V170R175",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#15",
-   "sourceRef": "Source005:1594600"
+   "sourceRef": "Source005:1594600",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001970",
@@ -12280,7 +12328,8 @@
    "sourceRef": "Source005:1006880",
    "alsoWritten": [
     "その上"
-   ]
+   ],
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001971",
@@ -12309,7 +12358,8 @@
    "sourceRef": "Source005:1006930",
    "alsoWritten": [
     "その内"
-   ]
+   ],
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001972",
@@ -12335,7 +12385,8 @@
    "confidence": "High",
    "candidateRef": "V170R178",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#18",
-   "sourceRef": "Source005:1155210"
+   "sourceRef": "Source005:1155210",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001973",
@@ -12361,7 +12412,8 @@
    "confidence": "High",
    "candidateRef": "V170R179",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#19",
-   "sourceRef": "Source005:1156740"
+   "sourceRef": "Source005:1156740",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001974",
@@ -12387,7 +12439,8 @@
    "confidence": "High",
    "candidateRef": "V170R181",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#21",
-   "sourceRef": "Source005:1165600"
+   "sourceRef": "Source005:1165600",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001975",
@@ -12413,7 +12466,8 @@
    "confidence": "High",
    "candidateRef": "V170R182",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#22",
-   "sourceRef": "Source005:1165960"
+   "sourceRef": "Source005:1165960",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001976",
@@ -12439,7 +12493,8 @@
    "confidence": "High",
    "candidateRef": "V170R183",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#23",
-   "sourceRef": "Source005:1166180"
+   "sourceRef": "Source005:1166180",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001977",
@@ -12465,7 +12520,8 @@
    "confidence": "High",
    "candidateRef": "V170R184",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#24",
-   "sourceRef": "Source005:1200120"
+   "sourceRef": "Source005:1200120",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001978",
@@ -12491,7 +12547,8 @@
    "confidence": "High",
    "candidateRef": "V170R185",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#25",
-   "sourceRef": "Source005:1208410"
+   "sourceRef": "Source005:1208410",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001979",
@@ -12517,7 +12574,8 @@
    "confidence": "High",
    "candidateRef": "V170R186",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#26",
-   "sourceRef": "Source005:1212450"
+   "sourceRef": "Source005:1212450",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001980",
@@ -12543,7 +12601,8 @@
    "confidence": "High",
    "candidateRef": "V170R187",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#27",
-   "sourceRef": "Source005:1222010"
+   "sourceRef": "Source005:1222010",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001981",
@@ -12569,7 +12628,8 @@
    "confidence": "High",
    "candidateRef": "V170R188",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#28",
-   "sourceRef": "Source005:1245380"
+   "sourceRef": "Source005:1245380",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001982",
@@ -12598,7 +12658,8 @@
    "sourceRef": "Source005:1289150",
    "alsoWritten": [
     "今更"
-   ]
+   ],
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001983",
@@ -12624,7 +12685,8 @@
    "confidence": "High",
    "candidateRef": "V170R190",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#30",
-   "sourceRef": "Source005:1289620"
+   "sourceRef": "Source005:1289620",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001984",
@@ -12650,7 +12712,8 @@
    "confidence": "High",
    "candidateRef": "V170R191",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#31",
-   "sourceRef": "Source005:1293720"
+   "sourceRef": "Source005:1293720",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001985",
@@ -12676,7 +12739,8 @@
    "confidence": "High",
    "candidateRef": "V170R192",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#32",
-   "sourceRef": "Source005:1298230"
+   "sourceRef": "Source005:1298230",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001986",
@@ -12702,7 +12766,8 @@
    "confidence": "High",
    "candidateRef": "V170R193",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#33",
-   "sourceRef": "Source005:1317340"
+   "sourceRef": "Source005:1317340",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001987",
@@ -12728,7 +12793,8 @@
    "confidence": "High",
    "candidateRef": "V170R194",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#34",
-   "sourceRef": "Source005:1354230"
+   "sourceRef": "Source005:1354230",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001988",
@@ -12754,7 +12820,8 @@
    "confidence": "High",
    "candidateRef": "V170R195",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#35",
-   "sourceRef": "Source005:1186230"
+   "sourceRef": "Source005:1186230",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001989",
@@ -12780,7 +12847,8 @@
    "confidence": "High",
    "candidateRef": "V170R196",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#36",
-   "sourceRef": "Source005:1360270"
+   "sourceRef": "Source005:1360270",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001990",
@@ -12806,7 +12874,8 @@
    "confidence": "High",
    "candidateRef": "V170R197",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#37",
-   "sourceRef": "Source005:1362100"
+   "sourceRef": "Source005:1362100",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001991",
@@ -12832,7 +12901,8 @@
    "confidence": "High",
    "candidateRef": "V170R198",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#38",
-   "sourceRef": "Source005:1375040"
+   "sourceRef": "Source005:1375040",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001992",
@@ -12858,7 +12928,8 @@
    "confidence": "High",
    "candidateRef": "V170R199",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#39",
-   "sourceRef": "Source005:1376760"
+   "sourceRef": "Source005:1376760",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001993",
@@ -12884,7 +12955,8 @@
    "confidence": "High",
    "candidateRef": "V170R200",
    "reviewRef": "V170-REPLACEMENT-SHEET-005#40",
-   "sourceRef": "Source005:1378790"
+   "sourceRef": "Source005:1378790",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001994",
@@ -12910,7 +12982,8 @@
    "confidence": "High",
    "candidateRef": "V170R201",
    "reviewRef": "V170-REPLACEMENT-SHEET-006#1",
-   "sourceRef": "Source005:1388170"
+   "sourceRef": "Source005:1388170",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001995",
@@ -12936,7 +13009,8 @@
    "confidence": "High",
    "candidateRef": "V170R202",
    "reviewRef": "V170-REPLACEMENT-SHEET-006#2",
-   "sourceRef": "Source005:1392680"
+   "sourceRef": "Source005:1392680",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001996",
@@ -12962,7 +13036,8 @@
    "confidence": "High",
    "candidateRef": "V170R203",
    "reviewRef": "V170-REPLACEMENT-SHEET-006#3",
-   "sourceRef": "Source005:1412880"
+   "sourceRef": "Source005:1412880",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001997",
@@ -12988,7 +13063,8 @@
    "confidence": "High",
    "candidateRef": "V170R204",
    "reviewRef": "V170-REPLACEMENT-SHEET-006#4",
-   "sourceRef": "Source005:1417030"
+   "sourceRef": "Source005:1417030",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001998",
@@ -13014,7 +13090,8 @@
    "confidence": "High",
    "candidateRef": "V170R205",
    "reviewRef": "V170-REPLACEMENT-SHEET-006#5",
-   "sourceRef": "Source005:1418670"
+   "sourceRef": "Source005:1418670",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V001999",
@@ -13040,7 +13117,8 @@
    "confidence": "High",
    "candidateRef": "V170R206",
    "reviewRef": "V170-REPLACEMENT-SHEET-006#6",
-   "sourceRef": "Source005:1421490"
+   "sourceRef": "Source005:1421490",
+   "curriculumLevel": "N3-provisional"
   },
   {
    "id": "V002000",
@@ -13066,7 +13144,8 @@
    "confidence": "High",
    "candidateRef": "V170R207",
    "reviewRef": "V170-REPLACEMENT-SHEET-006#7",
-   "sourceRef": "Source005:1429760"
+   "sourceRef": "Source005:1429760",
+   "curriculumLevel": "N3-provisional"
   }
  ]
 });});

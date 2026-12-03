@@ -179,7 +179,7 @@ Requirements baseline: `docs/requirements/v1.80-requirements.md` (approved with 
 - [x] F8-001 — Adjective conjugation: AF001–AF012 registry, te-form and conditional, readings, exception registry, notes, Help (2026-12-03).
 - [x] F8-002 — Usage guidance: 108 owner-ratified bilingual usage notes on word pages and in Help search (2026-12-03).
 - [x] F8-004 — Grammar explanations for six more patterns, chosen by example usage (6 → 12) (2026-12-03).
-- [ ] F8-003 — Curriculum level for 79 N3-tier words (`curriculumLevel` field and filter).
+- [x] F8-003 — Curriculum level for 79 N3-tier words: `curriculumLevel: N3-provisional`, "N3 (provisional)" filter (2026-12-03).
 - [ ] F8-005 — Quality maintenance (私見 example, test-suite time, retired tests).
 - [ ] R8-003 — Version identity 1.80.0.
 - [ ] R8-004 — v1.80 release acceptance and regression.

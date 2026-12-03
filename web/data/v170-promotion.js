@@ -44,7 +44,9 @@ function prepare(){
    source:'Japanese Engine v1.70 Expansion 005; promoted from '+(e.store==='MAIN'?'the v1.70 Source005 review workbook':'the v1.70 replacement shortlist')+
     ' after owner ratification ('+ref+'); AI-assisted review with owner decisions.',
    confidence:'High',candidateRef:e.id,reviewRef:ref,sourceRef:e.sourceRef,
-   ...(e.alsoWritten.length?{alsoWritten:[...e.alsoWritten]}:{})};
+   ...(e.alsoWritten.length?{alsoWritten:[...e.alsoWritten]}:{}),
+   // v1.80 F8-003 (owner decision OD-1, option A): N3-tier words carry a provisional curriculum level; jlpt stays N4.
+   ...(tier==='tier-n3-common'?{curriculumLevel:'N3-provisional'}:{})};
   const sentence={id:sid(FIRST_S+i),jlpt:'N4',japanese:e.coreExampleJapanese,kana:e.coreExampleKana,
    translations:{'zh-TW':e.coreExampleTranslations['zh-TW'],en:e.coreExampleTranslations.en},
    tags:['n4','contextual','v170','expansion005'],status:'Reviewed',
