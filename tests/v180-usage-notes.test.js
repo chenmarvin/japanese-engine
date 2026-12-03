@@ -67,4 +67,15 @@ for(const f of fs.readdirSync(dir).filter(f=>/^V180-USAGE-SHEET-\d{3}\.csv$/.tes
 const app=fs.readFileSync(path.join(__dirname,'..','web','app.js'),'utf8'),html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8');
 assert(app.includes('function usageNotePanel(v)')&&app.includes('${usageNotePanel(v)}'));
 assert(html.indexOf('data/v180-usage-notes-browser.js')>0&&html.indexOf('data/v180-usage-notes-browser.js')<html.indexOf('src="app.js'));
+// AC-F8-002-06: usage notes are searchable in Help and open their word; Help return is unchanged.
+const search=require('../web/usage-note-search.js');
+const browserData=require('../web/data/v180-usage-notes-browser.js');
+const nameOf=id=>master.get(id)?.japanese||'';
+assert.deepStrictEqual(search.search(browserData,'答える',nameOf).map(n=>n.headword),['応える'],'a linked word finds the contrast note');
+assert(search.search(browserData,'formal',nameOf).some(n=>n.headword==='事由'),'English text is searchable');
+assert(search.search(browserData,'顧慮',nameOf).some(n=>n.headword==='遣う'),'Chinese text is searchable');
+assert.deepStrictEqual(search.search(browserData,'',nameOf),[]);
+const helpUi=fs.readFileSync(path.join(__dirname,'..','web','help-ui.js'),'utf8');
+assert(helpUi.includes("join('')+usageResults(q,l);")&&helpUi.includes('data-usage-word="${n.masterId}"'),'Help lists matching usage notes linked to their word');
+assert(html.indexOf('usage-note-search.js')>0&&html.indexOf('usage-note-search.js')<html.indexOf('help-ui.js'),'search loads before the Help UI');
 console.log('PASS: v1.80 usage notes — 105 owner guidance notes accounted (88 in 85 drafts, 17 with reasons), aligned zh-TW/en, '+rows+' rows on open sheets, ACCEPT-only learner display');

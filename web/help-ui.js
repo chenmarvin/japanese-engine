@@ -25,18 +25,29 @@
     document.querySelector('#vocabView').hidden=true;document.querySelector('#detailView').hidden=true;document.querySelector('#statusView').hidden=true;document.querySelector('#practiceView').hidden=true;if(document.querySelector('#v170Preview'))document.querySelector('#v170Preview').hidden=true;document.querySelector('#helpView').hidden=false;
     setActiveTab('help');renderHelp();window.scrollTo(0,0);
   }
+  // v1.80: owner-accepted usage notes matching the search; each opens its word's detail page.
+  function usageResults(q,l){
+    const S=globalThis.JapaneseUsageNoteSearch,data=globalThis.JapaneseUsageNotes;if(!q||!S||!data)return '';
+    const vocab=(globalThis.JapaneseMasterVocabulary&&globalThis.JapaneseMasterVocabulary.entries)||[];
+    const name=id=>{const w=vocab.find(x=>x.id===id);return w?w.japanese:'';};
+    const hits=S.search(data,q,name);if(!hits.length)return '';
+    const head=l==='en'?'Usage notes':l==='bi'?'用法說明 / Usage notes':'用法說明';
+    return `<div class="help-usage-notes"><strong>${head}</strong>${hits.map(n=>`<button class="help-usage-note" data-usage-word="${n.masterId}" data-usage-id="${n.usageId}"><strong>${esc(n.headword)}</strong><small>${n.usageId} · ${esc(l==='en'?n.en:n.zhTW)}</small></button>`).join('')}</div>`;
+  }
   function renderHelp(){
     const l=locale(),q=document.querySelector('#helpSearch').value.trim(),rows=engine.search(q),selected=engine.getTopic(selectedId)||rows[0]||engine.topics[0];
     document.querySelector('#helpTitle').textContent=l==='en'?'Japanese Learning Help / Reference':l==='bi'?'日語學習 Help / Reference / Japanese Learning Help':'日語學習 Help / Reference';
     document.querySelector('#helpIntro').textContent=l==='en'?'Traceable explanations of conjugation, grammar, exceptions, readings, and common contrasts.':l==='bi'?'動詞變化、文法、例外、讀音與常見混淆的可追溯學習參考。 / Traceable explanations of conjugation, grammar, exceptions, readings, and common contrasts.':'從動詞變化、文法、例外、讀音與常見混淆建立可追溯的日語學習參考。';
     document.querySelector('#helpCount').textContent=`${rows.length} ${l==='en'?'topics':'topics / 主題'}`;
-    document.querySelector('#helpList').innerHTML=rows.map(t=>`<button class="help-topic${t.id===selected.id?' selected':''}" data-help-id="${t.id}"><strong>${esc(title(t))}</strong><small>${t.id} · ${t.jlpt} · ${esc(t.category)}</small></button>`).join('');
+    document.querySelector('#helpList').innerHTML=rows.map(t=>`<button class="help-topic${t.id===selected.id?' selected':''}" data-help-id="${t.id}"><strong>${esc(title(t))}</strong><small>${t.id} · ${t.jlpt} · ${esc(t.category)}</small></button>`).join('')+usageResults(q,l);
     const refs=[...(selected.cfRefs||[]),...(selected.gpRefs||[]),...(selected.spRefs||[]),...(selected.epRefs||[])];
     document.querySelector('#helpDetail').innerHTML=`<div class="chips"><span class="chip">${selected.id}</span><span class="chip">${selected.jlpt}</span><span class="chip">${esc(selected.category)}</span></div><h2>${esc(title(selected))}</h2><p class="jp help-ja">${esc(selected.titleJa)}</p><div class="help-summary">${summary(selected)}</div>${selected.examples?.length?`<h3>${l==='en'?'Examples':'例 / Examples'}</h3><ul>${selected.examples.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${refs.length?`<h3>${l==='en'?'Related Engine IDs':'相關 Engine IDs'}</h3><div class="chips">${refs.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`:''}`;
   }
   document.querySelector('#helpSearch').addEventListener('input',renderHelp);
   document.querySelector('#locale').addEventListener('change',()=>{if(!document.querySelector('#helpView').hidden)renderHelp();});
   document.addEventListener('click',e=>{
+    const usage=e.target.closest&&e.target.closest('[data-usage-word]');
+    if(usage&&typeof globalThis.showDetail==='function'){document.querySelector('#helpView').hidden=true;globalThis.showDetail(usage.dataset.usageWord);return;}
     const tab=e.target.closest('.tabs button[data-view]');if(tab){
       detailOrigin=null;
       document.querySelector('#helpBack').hidden=true;

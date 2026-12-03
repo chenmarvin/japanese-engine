@@ -177,7 +177,7 @@ Requirements baseline: `docs/requirements/v1.80-requirements.md` (approved with 
 
 - [x] R8-002 — Documentation alignment (2026-12-03).
 - [x] F8-001 — Adjective conjugation: AF001–AF012 registry, te-form and conditional, readings, exception registry, notes, Help (2026-12-03).
-- [ ] F8-002 — Usage guidance from owner review notes (105 notes → ratified bilingual usage notes).
+- [x] F8-002 — Usage guidance: 108 owner-ratified bilingual usage notes on word pages and in Help search (2026-12-03).
 - [ ] F8-004 — Grammar explanations for v1.70 vocabulary patterns (6 → 12).
 - [ ] F8-003 — Curriculum level for 79 N3-tier words (`curriculumLevel` field and filter).
 - [ ] F8-005 — Quality maintenance (私見 example, test-suite time, retired tests).

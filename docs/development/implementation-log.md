@@ -1217,3 +1217,7 @@ Actual model: Claude Opus 5.5 (`claude-opus-5-5`). The owner returned `V180-USAG
 
 The owner's note on row 2 asked for a controlled correction of 交代's reading こうだい → こうたい (JMdict lists こうたい first; the record's romaji was already `koutai` and its example already read こうたい). `v180-master-corrections.js` now supports `kana` corrections, authorized on a correction sheet or by an explicit owner note on another v1.80 sheet. The correction was recorded with the owner's note verbatim and applied to `web/data/n4-batch004-source005.js` (one line). Historical source files keep こうだい for traceability; `tests/source005-end-to-end-traceability.test.js` applies ratified corrections over the historical surface.
 Verifier on `116290a` failed at `tests/v170-pre-expansion-gate.test.js` (historical kana comparison did not honour the ratified 交代 correction); fixed in the next commit. Full verifier on the fix not yet run.
+
+## v1.80 — F8-002 complete: usage notes in Help search (2026-12-03)
+
+`web/usage-note-search.js` searches owner-accepted usage notes by headword, linked words and text in either language. Help (`web/help-ui.js`) appends a "用法說明 / Usage notes" group to its results when the search matches; each result opens the word's detail page. Existing Help return navigation is unchanged (`tests/help-return-navigation.test.js`). AC-F8-002-06 is covered in `tests/v180-usage-notes.test.js`. F8-002 is complete.
