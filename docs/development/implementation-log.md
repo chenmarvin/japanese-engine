@@ -1247,3 +1247,7 @@ Owner decision OD-1, option A. The promotion builder (`web/data/v170-promotion.j
 ## v1.80 — F8-005: retired-test inventory (2026-12-03)
 
 `docs/development/retired-tests.md` classifies the 97 test files that are not in `npm test`: 67 pass (historical, runnable by hand) and 30 fail. All 30 also fail at the `v1.70.0` tag, so none is a v1.80 regression; they are retired release-baseline pins. The F8-004/F8-003 per-file sweep of all 362 registered tests at `93e217d` found three sandbox failures, which `7c65135` fixed.
+
+## v1.80 — local verification (2026-12-03)
+
+The 15-stage verifier (`scripts/v170-verify-local.js`) passed at `7c651357ffa4164f5d065c0b7780548a687cf0e6` (F8-004 complete) and at `f490fd00b2fe924ef734ff065bc33bd49e35d769` (F8-003, generic correction sheets, retired-test inventory); `githubCI: false`.
