@@ -43,4 +43,22 @@ const rows=verbs.map(e=>[e.id,g.applyAll(e).map(r=>[r.grammarPatternId,r.surface
 assert(rows.every(([,r])=>r.length===6));
 assert.strictEqual(crypto.createHash('sha256').update(JSON.stringify(rows)).digest('hex'),'8c0c4ea280fa54df2f63cbcbc53feeaaf911b765e222a6607e111e3dddb276c4','original six-pattern outputs changed');
 assert.strictEqual(g.applyAll(w('食べる'),{includeV180:true}).length,11,'verbs: original six + five v1.80 (not になる)');
+// AC-F8-004-01/04: one Help topic per pattern, bilingual, with at least two linked Core Examples that show the pattern.
+const help=require('../web/help-engine.js');
+const sentences=new Map();for(const f of files)for(const x of require('../web/'+f).sentences)sentences.set(x.id,x);
+for(const id of g.V180_IDS){
+ const t=help.getTopicsForGrammar(id);
+ assert.strictEqual(t.length,1,id+' has one Help topic');
+ assert(t[0].summaryZhTW&&t[0].summaryEn&&t[0].titleJa,id+' bilingual explanation');
+ assert(t[0].sentenceRefs.length>=2,id+' links two Core Examples');
+ for(const sid of t[0].sentenceRefs){const x=sentences.get(sid);assert(x,sid);assert(se.detectGrammarPatterns(x.japanese).some(p=>p.id===id),sid+' shows '+id);assert(t[0].examples.includes(x.japanese),sid+' quoted');}
+}
+// Rule explanations: the answer must equal the controlled output; explanation cites the pattern topic.
+const rule=require('../web/rule-explanation.js'),practice=require('../web/practice-engine.js'),patterns=require('../web/grammar-patterns.js');
+for(const [x,id] of [['食べる','GP000014'],['高い','GP000036'],['静か','GP000025'],['先生','GP000021'],['行く','GP000024'],['小さい','GP000035']]){
+ const v=w(x),ex=practice.createGrammarRecall(v,g,patterns,id,'en'),r=rule.resolve(ex,v);
+ assert.strictEqual(r.status,'applicable',x+' '+id);
+ assert(r.references.gpIds.includes(id)&&r.references.htIds.includes(help.getTopicsForGrammar(id)[0].id));
+ assert.strictEqual(rule.resolve({...ex,answer:ex.answer+'x'},v).status,'unavailable','tampered answer refused');
+}
 console.log('PASS: v1.80 grammar patterns — six most-used unexplained patterns generate from verbs, adjectives and nouns; original six unchanged');
