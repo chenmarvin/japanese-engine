@@ -1243,3 +1243,7 @@ The owner chose "Adjectives & nouns": `web/planned-session.js` now treats gramma
 ## v1.80 — F8-003 curriculum level (2026-12-03)
 
 Owner decision OD-1, option A. The promotion builder (`web/data/v170-promotion.js`) adds `curriculumLevel: "N3-provisional"` to the 79 words from the N3-tier shortlist (`tier-n3-common`), and `scripts/v170-promote.js` regenerated `web/data/n4-batch005-v170.js`. A parsed comparison confirms that field is the only change (no ID, headword, reading, meaning, example or other field changed). `jlpt` stays `N4`, so the N5/N4 filters, Progress, Learning Goals and Planned Sessions behave exactly as before (AC-F8-003-03/04). The vocabulary filter gains "N3 (provisional)" (value `N3P`, matching the field), and the word page shows an "N3（暫定）/ N3 (provisional)" chip. New test `tests/v180-curriculum-level.test.js`.
+
+## v1.80 — F8-005: retired-test inventory (2026-12-03)
+
+`docs/development/retired-tests.md` classifies the 97 test files that are not in `npm test`: 67 pass (historical, runnable by hand) and 30 fail. All 30 also fail at the `v1.70.0` tag, so none is a v1.80 regression; they are retired release-baseline pins. The F8-004/F8-003 per-file sweep of all 362 registered tests at `93e217d` found three sandbox failures, which `7c65135` fixed.
