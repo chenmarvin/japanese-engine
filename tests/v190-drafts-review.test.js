@@ -21,6 +21,11 @@ assert.strictEqual(checks.usesWord({headword:'迫る',pos:'V1',example:{japanese
 {const fake=JSON.parse(JSON.stringify(drafts.drafts.find(d=>d.headword==='右')));fake.example.kana='えきは ひだりに あります。';
  const line=fake.example.kana.replace(/ /g,'');assert(!line.includes(fake.kana),'test fixture: reading absent');}
 assert(checks.BLOCK.includes('EXAMPLE_READING_MISSING'));
+// v5u-s verbs keep う before て/た (問うて, not 問って); irregular verb classes must be handled explicitly.
+{const g=require('../web/morphology-engine.js').generate({id:'T',japanese:'問う',kana:'とう',baseForm:'問う',pos:'V1'}),f=k=>g.forms.find(x=>x.key===k);
+ assert.deepStrictEqual([f('teForm').surface,f('teForm').reading,f('plainPastAffirmative').surface],['問うて','とうて','問うた']);
+ assert.strictEqual(require('../web/morphology-engine.js').generate({id:'U',japanese:'買う',kana:'かう',baseForm:'買う',pos:'V1'}).forms.find(x=>x.key==='teForm').surface,'買って');
+ assert(checks.BLOCK.includes('IRREGULAR_VERB_UNHANDLED'));}
 // AC-F9-002-02..05: every issued draft passes the blocking checks.
 const c=checks.prepare();
 assert.strictEqual(c.checked,drafts.draftedCount);

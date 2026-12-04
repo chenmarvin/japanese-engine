@@ -4,7 +4,9 @@
 const SCHEMA='V190-DRAFT-CHECKS-1';
 const POS=Object.freeze(['V1','V2','V3','A-i','A-na','N','ADV','CONJ','PRON','EXP','Q','DET','Expression','Prenoun']);
 const BLOCK=Object.freeze(['POS_INVALID','ROMAJI_INVALID','SOURCE_PAIR_MISSING','CONJUGATION_FAILED','EXAMPLE_KANA_MISMATCH',
- 'EXAMPLE_MISSING_WORD','EXAMPLE_READING_MISSING','TRANSLATION_INVALID','DUPLICATE_DRAFT']);
+ 'EXAMPLE_MISSING_WORD','EXAMPLE_READING_MISSING','TRANSLATION_INVALID','DUPLICATE_DRAFT','IRREGULAR_VERB_UNHANDLED']);
+// JMdict irregular verb classes and the headwords the engines handle explicitly for each (v1.90: v5u-s added).
+const IRREGULAR_HANDLED=Object.freeze({'v5u-s':['問う','乞う','請う'],'v5k-s':['行く','いく'],'v5r-i':['ある']});
 const INFO=Object.freeze(['SAME_KANA_MASTER','SAME_HEADWORD_MASTER','BASIC_LEVEL_GAP']);
 const KANA=/[ぁ-ゖァ-ヺー]/;
 const PUNCT=/[、。？！「」・…]/g;
@@ -40,7 +42,7 @@ function check(drafts){
  const master=require('./master-vocabulary.js').entries;
  const byKana=new Map(),byHead=new Map();
  for(const e of master){for(const [m,k] of [[byKana,norm(e.kana)],[byHead,norm(e.japanese)]]){if(!m.has(k))m.set(k,[]);m.get(k).push(e.id);}}
- const seen=new Map();
+ const seen=new Map(),selPos=new Map(require('./v190-selection.js').prepare().selected.map(x=>[x.entryId,x.pos||[]]));
  const results=drafts.map(d=>{
   const flags=[],info={};
   if(!POS.includes(d.pos))flags.push('POS_INVALID');
@@ -50,6 +52,9 @@ function check(drafts){
   try{const g=morph.generate({id:'V190-'+d.entryId,japanese:d.headword,kana:d.kana,baseForm:d.headword,pos:d.pos});forms=g.forms||[];
    if(/^(V[123]|A-i|A-na)$/.test(d.pos)&&!forms.length)flags.push('CONJUGATION_FAILED');}catch(_){if(/^(V[123]|A-i|A-na)$/.test(d.pos))flags.push('CONJUGATION_FAILED');}
   if(!kanaRunCheck(d.example.japanese,d.example.kana))flags.push('EXAMPLE_KANA_MISMATCH');
+  // A verb in an irregular JMdict class must be handled explicitly by the engine, or its forms may be wrong (問った).
+  const jpos=(selPos.get(d.entryId)||[]).filter(p=>/^(v5u-s|v5aru|v5r-i|v1-s|vz|vs-s|v5k-s|vs-i|vk)$/.test(p));
+  if(jpos.some(p=>!(IRREGULAR_HANDLED[p]||[]).includes(d.headword)))flags.push('IRREGULAR_VERB_UNHANDLED');
   if(!usesWord(d,forms))flags.push('EXAMPLE_MISSING_WORD');
   // The word's own reading (or, for verbs and i-adjectives, its reading stem or a generated reading) is in the kana line.
   const kanaLine=d.example.kana.replace(/ /g,''),stem=(/^V[123]$/.test(d.pos)||d.pos==='A-i')?d.kana.slice(0,-1):d.kana;

@@ -1351,3 +1351,7 @@ The file-by-file sweep at `c5c14e8` found one failure: `v190-n3-candidates.js` e
 ## v1.90 — review sheets 008–009 and confirmation sheet 002 imported (2026-12-04)
 
 80/80 ACCEPT (360 accepted words). 19 binding refinements were added, for 97 revised entries in total. One is a kana-spacing change: 大使's example uses たいしとして. Confirmation sheet 002 ACCEPTed 健康 N3 → N4, which is now applied in the effective entries. Verification requested in the notes: 西, 道路, 二つ and 馬 are not in Master. 伝統 differs from V000978 電灯 (でんとう, electric light), which only shares its reading. All 360 effective entries pass the blocking checks.
+
+## v1.90 — conjugation fix for v5u-s verbs; sheet 010 issued (2026-12-04)
+
+While drafting 問う, the verb engine produced 問った/問って for the て-form and past, where 問うて/問うた is correct (JMdict class v5u-s). `web/conjugation-engine.js` now handles 問う/乞う/請う explicitly, for both surfaces and readings. No Master verb before v1.90 is in this class, so the pinned 622-verb hash and all conjugation tests are unchanged (RG-03). A new blocking check, `IRREGULAR_VERB_UNHANDLED`, stops any selected verb in an irregular JMdict class (v5u-s, v5aru, v5r-i, v1-s, vz, vs-s, v5k-s, vs-i, vk) unless the engine handles its headword explicitly; among the 1,000, only 問う is in such a class. **V190-REVIEW-SHEET-010** is issued (orders 361–400).
