@@ -1363,3 +1363,7 @@ While drafting 問う, the verb engine produced 問った/問って for the て-
 ## v1.90 — review sheets 012–013 and confirmation sheet 003 imported; confirmation sheet 004 issued (2026-12-04)
 
 80/80 ACCEPT (520 accepted words). 24 binding refinements were added, for 135 revised entries in total. Among them: owner-written examples for 決意, 成功 and 制限; 現象's English becomes "Thunder is a natural phenomenon." because 雷 is ambiguous. Confirmation sheet 003 ACCEPTed 何か N4 → N5 and the new 何度 example (富士山に何度登ったことがありますか。), and both are applied. 選択 vs V000302 洗濯 (laundry) was checked: different words. **V190-CONFIRM-SHEET-004** (2 rows) covers 現金 N3 → N4 (the owner suggested earlier placement) and 請求's English, aligned to the owner's Chinese ("I was asked to pay for the repair.").
+
+## v1.90 — review sheets 014–015 and confirmation sheet 004 imported; confirmation sheet 005 issued (2026-12-04)
+
+80/80 ACCEPT (600 accepted words). 25 binding refinements were added ("prefer", "improve", "closer to source"), for 159 revised entries in total. Among them are owner-written examples for 定期, 農家, 俳優, 谷 and 逆転. Notes phrased as "may", "could" or "also possible" (大量, 挑戦, 低下, 来日, 巨人) are optional and leave the text unchanged. Confirmation sheet 004 ACCEPTed 現金 N3 → N4 and 請求's English ("I was asked to pay for the repair."), and both are applied. 銃 vs V000571 十 was checked: different words. **V190-CONFIRM-SHEET-005** (3 rows) covers the owner's suggestion to move 緑, 毎年 and 何も from N4 to N5, which Claude agrees with.

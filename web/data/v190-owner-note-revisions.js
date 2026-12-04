@@ -174,7 +174,31 @@ const REVIEW=Object.freeze({
  'V190-REVIEW-SHEET-013#28':{exZh:'醫生拯救著許多生命。'},
  'V190-REVIEW-SHEET-013#29':{zh:'請求；要求給付；請款',exZh:'我被要求支付修理費。'},
  'V190-REVIEW-SHEET-013#34':{exZh:'請選出一個正確的答案。'},
- 'V190-REVIEW-SHEET-013#40':{exZh:'我代替部長出席了會議。'}});
+ 'V190-REVIEW-SHEET-013#40':{exZh:'我代替部長出席了會議。'},
+ 'V190-REVIEW-SHEET-014#11':{exZh:'我國中時參加了網球社。'},
+ 'V190-REVIEW-SHEET-014#18':{exJa:'年に一度、定期健康診断があります。',exKana:'ねんに いちど、ていき けんこう しんだんが あります。'},
+ 'V190-REVIEW-SHEET-014#19':{exEn:'Some people are resistant to the new way of doing things.'},
+ 'V190-REVIEW-SHEET-014#21':{exZh:'請最晚在明天繳交作業。'},
+ 'V190-REVIEW-SHEET-014#22':{exZh:'這個城鎮新建了一條鐵路。'},
+ 'V190-REVIEW-SHEET-014#23':{exZh:'我在這個網站登錄了姓名和電子郵件地址。'},
+ 'V190-REVIEW-SHEET-014#25':{zh:'同類的人；彼此（接於名詞後）'},
+ 'V190-REVIEW-SHEET-014#26':{zh:'特定的；確定；辨識（依語境）'},
+ 'V190-REVIEW-SHEET-014#27':{exZh:'如果是日常會話，我可以用日文溝通。'},
+ 'V190-REVIEW-SHEET-014#29':{exZh:'車子的燃料不多了。'},
+ 'V190-REVIEW-SHEET-014#30':{exZh:'睡眠對於讓大腦休息很重要。'},
+ 'V190-REVIEW-SHEET-014#31':{exJa:'祖父母は農家です。',exKana:'そふぼは のうかです。',exEn:'My grandparents are farmers.',exZh:'我的祖父母務農。'},
+ 'V190-REVIEW-SHEET-014#33':{exJa:'その俳優は映画で警察官の役を演じました。',exKana:'その はいゆうは えいがで けいさつかんの やくを えんじました。'},
+ 'V190-REVIEW-SHEET-014#38':{exZh:'這個城鎮的犯罪事件很少。'},
+ 'V190-REVIEW-SHEET-014#40':{zh:'微妙的；細微的；難以判斷的；不太理想的（口語，依語境）'},
+ 'V190-REVIEW-SHEET-015#4':{zh:'複數；兩個以上；多個'},
+ 'V190-REVIEW-SHEET-015#6':{exZh:'祖母跟我說了一個從前的故事。'},
+ 'V190-REVIEW-SHEET-015#9':{exZh:'這些字太小了，無法辨讀。'},
+ 'V190-REVIEW-SHEET-015#14':{en:'pattern; design; situation; apparent state (e.g. ～模様)'},
+ 'V190-REVIEW-SHEET-015#22':{exJa:'谷底に川が流れています。',exKana:'たにぞこに かわが ながれて います。',exZh:'山谷底部有一條河流過。'},
+ 'V190-REVIEW-SHEET-015#25':{exZh:'與疾病的抗爭持續了很久。'},
+ 'V190-REVIEW-SHEET-015#33':{exJa:'最後の一分で形勢が逆転しました。',exKana:'さいごの いっぷんで けいせいが ぎゃくてんしました。',exEn:'The tide turned in the last minute.',exZh:'局勢在最後一分鐘逆轉了。'},
+ 'V190-REVIEW-SHEET-015#35':{zh:'教育訓練；研習',exZh:'新進員工要接受一個月的教育訓練。'},
+ 'V190-REVIEW-SHEET-015#36':{exZh:'上課時我被老師點名了。'}});
 // Changes where Claude completed or interpreted the owner's wording, plus the requested identity change. Each must be
 // confirmed on V190-CONFIRM-SHEET-001 before release (owner rule: identity changes block release until confirmed).
 const CONFIRM=Object.freeze([
@@ -197,7 +221,13 @@ const CONFIRM=Object.freeze([
   why:'Owner note: "Consider earlier curriculum placement." Claude judges N4 (everyday word); not in Master.'}),
  Object.freeze({ref:'V190-REVIEW-SHEET-013#29',kind:'WORDING',change:'請求 example English "I was billed for the repair." → "I was asked to pay for the repair."',
   why:'Owner note: an actual bill is not explicit (Chinese changed to 我被要求支付修理費。). Claude aligned the English to match.',
-  apply:Object.freeze({exEn:'I was asked to pay for the repair.'})})]);
+  apply:Object.freeze({exEn:'I was asked to pay for the repair.'})}),
+ Object.freeze({ref:'V190-REVIEW-SHEET-015#21',kind:'LEVEL',field:'proposedLevel',from:'N4',to:'N5',change:'緑 proposed level N4 → N5',
+  why:'Owner note: "consider N5" (basic vocabulary). Claude agrees; not in Master.'}),
+ Object.freeze({ref:'V190-REVIEW-SHEET-015#23',kind:'LEVEL',field:'proposedLevel',from:'N4',to:'N5',change:'毎年 proposed level N4 → N5',
+  why:'Owner note: "consider N5" (basic vocabulary). Claude agrees; not in Master.'}),
+ Object.freeze({ref:'V190-REVIEW-SHEET-015#31',kind:'LEVEL',field:'proposedLevel',from:'N4',to:'N5',change:'何も proposed level N4 → N5',
+  why:'Owner note: "consider N5" (basic vocabulary). Claude agrees; not in Master.'})]);
 // Notes recorded as teaching guidance (no text change now): kept for v1.90 usage-note drafting.
 const GUIDANCE_PATTERN=/Retain N identity and document applicable する construction separately|Retain N;|teach|Teach|record ADV capability|Retain sense-specific|do not teach|distinguish|Distinguish/;
 module.exports=Object.freeze({SCHEMA,CORRECTION_ZH,REVIEW,CONFIRM,GUIDANCE_PATTERN});

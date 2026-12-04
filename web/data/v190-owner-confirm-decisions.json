@@ -77,6 +77,28 @@
    "reviewerType": "OWNER",
    "reviewerId": "PROJECT_OWNER",
    "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-004",
+   "sheetRow": 1,
+   "sourceRef": "V190-REVIEW-SHEET-012#12",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 現金 N3→N4 as a curriculum estimate; preserve identity and other fields.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-004",
+   "sheetRow": 2,
+   "sourceRef": "V190-REVIEW-SHEET-013#29",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept English replacement I was asked to pay for the repair. It aligns with the supplied Chinese and avoids implying an actual invoice; preserve other fields.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
   }
  ]
 }
