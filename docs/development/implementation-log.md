@@ -1267,3 +1267,7 @@ The owner authorized the release: "All three after check" (version 1.80.0, then 
 ## v1.90 — requirements draft (2026-12-04)
 
 The owner asked to "go ahead with v1.90". Branch `feature/v1.90-requirements` was created from `main` @ `b13406d`. Draft requirements are in `docs/requirements/v1.90-requirements.md`; the theme is the first N3 vocabulary expansion (v1.80 OD-4). Baseline facts were measured on `b13406d`: Source005 has only common/not-common evidence with no frequency ranks or levels, and v1.70 needed 885 owner rows for 500 words. Five owner decisions are open (size, selection method, level field, review format, the 20 reserve words). No implementation starts until the owner decides them.
+
+## v1.90 — requirements approved (2026-12-04)
+
+Owner decisions: OD-1 1,000 words (2,000 → 3,000; chosen over the 500 recommendation), OD-2 JMdict frequency markers plus judgement, OD-3 `jlpt: "N3"` plus `curriculumLevel: "N3-provisional"`, OD-4 one row per complete entry, OD-5 include the 20 reserve words first. `docs/requirements/v1.90-requirements.md` is now APPROVED, with ID ranges V002001–V003000 / S002001–S003000 and corpus `JE-MASTER-VOCABULARY-N3-3000`.
