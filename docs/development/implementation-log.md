@@ -1263,3 +1263,7 @@ Profiling showed the slowest registered tests spent most of their time rebuildin
 ## v1.80 — R8-003 version identity 1.80.0 (2026-12-04)
 
 The owner authorized the release: "All three after check" (version 1.80.0, then merge PR #81, tag and GitHub release once the full local check and GitHub CI pass). `package.json` is now 1.80.0, and the browser title, header and footer read `v1.80.0`. `tests/v180-version-identity.test.js` replaces `tests/v170-version-identity.test.js` in `npm test`; the old test is listed in `docs/development/retired-tests.md`.
+
+## v1.90 — requirements draft (2026-12-04)
+
+The owner asked to "go ahead with v1.90". Branch `feature/v1.90-requirements` was created from `main` @ `b13406d`. Draft requirements are in `docs/requirements/v1.90-requirements.md`; the theme is the first N3 vocabulary expansion (v1.80 OD-4). Baseline facts were measured on `b13406d`: Source005 has only common/not-common evidence with no frequency ranks or levels, and v1.70 needed 885 owner rows for 500 words. Five owner decisions are open (size, selection method, level field, review format, the 20 reserve words). No implementation starts until the owner decides them.
