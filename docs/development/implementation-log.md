@@ -1379,3 +1379,14 @@ While drafting 問う, the verb engine produced 問った/問って for the て-
 ## v1.90 — review sheets 020–021 and confirmation sheet 007 imported; confirmation sheet 008 issued (2026-12-04)
 
 80/80 ACCEPT (840 accepted words). 28 binding refinements were added, for 243 revised entries in total; options phrased as "or …" or "acceptable" are left unchanged. 早急 records さっきゅう as an alternate reading, as the owner asked; effective entries now support `alsoRead`. Confirmation sheet 007 ACCEPTed the nine earlier levels (先に, 太陽, 注文, 貯金, 土, 入院, 入学, 博物館 → N4; 答え → N5), now applied. Verification requested in the notes: 役, 油, 位置, 抑える and 詩 only share readings with different Master words (焼く, 脂, 一/市, 押さえる, 四/死/誌). 抑える (JMdict 2836285) and 押さえる (1589080) are separate JMdict entries. **V190-CONFIRM-SHEET-008** (1 row) covers 一階 N4 → N5. 桜 stays N4, because the owner's note made N5 conditional ("if curriculum needs").
+
+## v1.90 — all 1,000 drafts complete; review sheets 022–025 issued (2026-12-04)
+
+Drafts 841–1000 were written following the owner's accumulated notes:
+- faithful to the Japanese, with nothing implied that the source doesn't say;
+- Taiwanese usage, avoiding Chinese false friends (東洋, 工作, 質量, 東西);
+- neutral English;
+- として without a space;
+- verb-derived nouns linked to their verbs in notes rather than given automatic suru meanings.
+
+All 1,000 drafts pass the blocking checks. **V190-REVIEW-SHEET-022 to 025** are issued, so every review sheet has now been issued. Pending owner input: review sheets 022–025 and confirmation sheet 008 (一階 → N5).
