@@ -2,20 +2,36 @@
 
 **Purpose:** Current cross-session handoff context for humans and coding agents.  
 **Repository:** `chenmarvin/japanese-engine`  
-**Recorded published integration baseline:** `main` @ `75d11b5` (v1.70.0 release merge `727c4b0` + release docs PR #80)  
-**Current package:** `1.80.0` on `feature/v1.80-requirements` (release authorized 2026-12-04, pending check/CI/merge); `main` is `1.70.0`  
-**Latest published baseline:** `v1.70.0` — PR #79 merged into `main` as `727c4b05235c33e27ef8e8d77020693ab6df41a3`, tag `v1.70.0`, GitHub release published 2026-12-02 (historical tags and releases preserved)  
+**Recorded published integration baseline:** `main` @ `2e5c122` (v1.90.0 release merge of PR #83)  
+**Current package:** `1.90.0` (released)  
+**Latest published baseline:** `v1.90.0`: PR #83 merged into `main` as `2e5c12281ba9943cd0302a8c587e32340870ded8`, annotated tag `v1.90.0`, GitHub release published 2026-12-04 (earlier tags and releases kept, including `v1.80.0` from merge `b13406d`)  
 **Last synchronized:** 2026-12-04
 
 ## Current state (read first — 2026-12-04)
 
-- **Released:** v1.70.0 (2026-12-02). Master Vocabulary 2,000 records (V000001–V002000), 2,000 primary Core Examples. `main` @ `75d11b5`.
-- **In development:** v1.80 on branch `feature/v1.80-requirements` (draft PR #81). Requirements `docs/requirements/v1.80-requirements.md` APPROVED 2026-12-03 with all recommended decisions (OD-1 `curriculumLevel` field; OD-2 6 → 12 explained grammar patterns; OD-3 usage notes in batches of ~40; OD-4 N3 expansion deferred to v1.90; OD-5 10 adjective forms).
-- **v1.80 release authorization (owner, 2026-12-04):** "All three after check": version 1.80.0 (done), full local check plus GitHub CI, then merge PR #81 into `main`, tag `v1.80.0` and publish the GitHub release. Stop if any check fails. Later merges, tags or releases need new approval.
-- **v1.80 progress (2026-12-04):** R8-002, F8-001, F8-002, F8-004, F8-003 and F8-005 are implemented; all owner sheets imported (usage 001–003, correction 001–002); 15-stage verifier PASS at `41859dd`. Remaining: R8-003 version 1.80.0 and R8-004 release acceptance/merge/tag. Each needs explicit owner approval.
-- **Order:** R8-002 documentation → F8-001 adjective conjugation → F8-002 usage guidance → F8-004 grammar explanations → F8-003 curriculum level → F8-005 maintenance → R8-003 version 1.80.0 → R8-004 release acceptance.
-- **Controls:** implementing the approved scope is authorized; merges, version changes, tags and releases each need explicit owner approval. Owner notes on sheets are binding; AI content never becomes learner-facing without owner decisions.
-- **v1.70 review chain:** reads the frozen 1,500-word baseline `web/data/v170-master-baseline.js`; live corpus tests use `tests/helpers/current-corpus.js`.
+- **Released:** v1.90.0 (2026-12-04), the first N3 expansion. Master Vocabulary has 3,000 records (V000001–V003000, `JE-MASTER-VOCABULARY-N3-3000`) and 3,000 primary Core Examples. The v1.90 words (V002001–V003000) are 923 N3 (`jlpt: N3`, `curriculumLevel: N3-provisional`) plus 77 basic gap words (N4 39 / N5 38, `N4-gap-provisional` / `N5-gap-provisional`), all owner-accepted. Other v1.90 changes:
+  - 170 Traditional Chinese meanings replace the 「待審」 placeholders (V001001–V001170);
+  - V001094 is now headed 真ん中;
+  - v5u-s verbs conjugate correctly (問うて, 問うた).
+
+  The verifier and GitHub CI passed on `a698fbd`, which was merged as `2e5c122` (tree identical). Requirements: `docs/requirements/v1.90-requirements.md`.
+- **Previously released:** v1.80.0 (2026-12-04; merge `b13406d`): adjective conjugation (12 forms), 108 owner-ratified usage notes, 12 explained grammar patterns, the N3-provisional level for 79 v1.70 words, ratified corrections, and a faster test suite. v1.70.0 (2026-12-02): Master 2,000.
+- **Baselines for review data:**
+  - `web/data/v170-master-baseline.js` (V000001–V001500) serves the v1.70 review chain.
+  - `web/data/v180-master-baseline.js` (V000001–V002000) serves v1.80 usage-note linking and the v1.90 review checks.
+  - Live corpus tests use `tests/helpers/current-corpus.js`, which reports 1,500, 2,000 or 3,000 depending on the batch files present.
+- **v1.90 review data:**
+  - Source006 snapshot: `web/data/v190-source-snapshot-006.js`;
+  - selection: `web/data/v190-selection.js`;
+  - drafts and checks: `web/data/v190-drafts.js` and `web/data/v190-draft-checks.js`;
+  - owner decisions: the `v190-owner-*-decisions.json` files;
+  - binding note revisions: `web/data/v190-owner-note-revisions.js`;
+  - effective entries: `web/data/v190-effective-entries.js`;
+  - promotion: `web/data/v190-promotion.js` and `scripts/v190-promote.js`.
+
+  247 owner guidance notes from the review sheets are recorded for future usage-note drafting.
+- **Controls:** implementing approved scope is authorized. Merges, version changes, promotions, tags and releases each need explicit owner approval, and all v1.90 authorizations are used up. Owner notes on sheets are binding; AI content never becomes learner-facing without owner decisions.
+- **Next:** v2.00 planning (the rest of N3; usage notes from the 247 guidance notes). It needs a requirements document and owner approval. PR #82 (the v1.80 release record) is superseded by this record.
 
 The dated entries below are historical handoff records; when they conflict with this section, this section is current.
 
