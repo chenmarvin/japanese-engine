@@ -45,7 +45,8 @@ const confirmCsv=fs.readFileSync(path.join(__dirname,'..','docs','reviews','owne
 assert.throws(()=>confirm.importSheet(confirmCsv.replace('真中 → 真ん中','真中 → まんなか'),{reviewDate:'2026-12-04',store:{schema:confirm.SCHEMA,decisions:[]}}),/edited or is unknown/);
 // Confirmed identity change (V190-CONFIRM-SHEET-001#1): 真中 → 真ん中 on V001094 and its Core Example; reading unchanged.
 const confirmed=confirm.readStore().decisions;
-assert.deepStrictEqual(confirmed.map(d=>d.decision),['ACCEPT','ACCEPT','ACCEPT','ACCEPT']);
+assert.deepStrictEqual(confirmed.slice(0,4).map(d=>d.decision),['ACCEPT','ACCEPT','ACCEPT','ACCEPT'],'V190-CONFIRM-SHEET-001 rows');
+assert(confirmed.every(d=>notes.CONFIRM.some(c=>c.ref===d.sourceRef)),'every confirmation refers to a listed change');
 const mannaka=master.find(e=>e.id==='V001094');
 assert.deepStrictEqual([mannaka.japanese,mannaka.baseForm,mannaka.kana,mannaka.romaji],['真ん中','真ん中','まんなか','mannaka']);
 const ex3=require('../web/data/n4-batch003-examples-reviewed-003.js');
