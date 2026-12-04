@@ -283,7 +283,39 @@ const REVIEW=Object.freeze({
  'V190-REVIEW-SHEET-021#28':{zh:'幕；布幕；（戲劇的）一幕',exZh:'舞台的布幕升起了。'},
  // Owner note: both readings valid; keep そうきゅう and register さっきゅう as an alternate reading.
  'V190-REVIEW-SHEET-021#32':{zh:'緊急的；迅速的；儘快（副詞）',alsoRead:['さっきゅう']},
- 'V190-REVIEW-SHEET-021#37':{exZh:'父親也一起分擔育兒工作。'}});
+ 'V190-REVIEW-SHEET-021#37':{exZh:'父親也一起分擔育兒工作。'},
+ 'V190-REVIEW-SHEET-022#5':{exZh:'這間工廠從事魚類加工。'},
+ 'V190-REVIEW-SHEET-022#16':{zh:'願望；心願；請求（依語境）'},
+ 'V190-REVIEW-SHEET-022#18':{zh:'犧牲；犧牲者'},
+ 'V190-REVIEW-SHEET-022#28':{zh:'經過；過程；病程；恢復情況'},
+ 'V190-REVIEW-SHEET-022#29':{zh:'演藝；表演藝術'},
+ 'V190-REVIEW-SHEET-022#39':{zh:'巧思；想辦法；設計上的巧思'},
+ 'V190-REVIEW-SHEET-023#1':{exJa:'学校の行事の一つに運動会があります。',exKana:'がっこうの ぎょうじの ひとつに うんどうかいが あります。',exZh:'學校的活動之一是運動會。'},
+ 'V190-REVIEW-SHEET-023#5':{exJa:'電話詐欺に気をつけてください。',exKana:'でんわさぎに きを つけて ください。'},
+ 'V190-REVIEW-SHEET-023#7':{exEn:'A sign saying “Preparing to open” hangs on the door.'},
+ 'V190-REVIEW-SHEET-023#12':{exZh:'我明年起就要踏入職場了。'},
+ 'V190-REVIEW-SHEET-023#19':{exZh:'姊姊上個月平安生下了孩子。'},
+ 'V190-REVIEW-SHEET-023#21':{exZh:'這塊土地由市政府所有。'},
+ 'V190-REVIEW-SHEET-023#24':{exZh:'這條街上排列著許多老店。'},
+ 'V190-REVIEW-SHEET-023#30':{zh:'裁判員；裁判；審判'},
+ 'V190-REVIEW-SHEET-023#32':{exEn:'The tax return is due by the end of March.'},
+ 'V190-REVIEW-SHEET-023#33':{exZh:'牙齒的神經在痛。'},
+ 'V190-REVIEW-SHEET-023#34':{exZh:'一對親子正在公園裡玩耍。'},
+ 'V190-REVIEW-SHEET-023#35':{exZh:'醫師診斷我得了感冒。'},
+ 'V190-REVIEW-SHEET-023#36':{exJa:'この湖は人工湖です。',exKana:'この みずうみは じんこうこです。',exEn:'This is an artificial lake.',exZh:'這座湖是人工湖。'},
+ 'V190-REVIEW-SHEET-023#38':{exZh:'健康檢查的數值都沒有問題。'},
+ 'V190-REVIEW-SHEET-023#39':{exJa:'このマンションには百世帯が住んでいます。',exKana:'この マンションには ひゃくせたいが すんで います。'},
+ 'V190-REVIEW-SHEET-024#4':{exZh:'正在透過電視宣傳新商品。'},
+ 'V190-REVIEW-SHEET-024#8':{zh:'訴求；申訴；控告；訴訟（依語境）'},
+ 'V190-REVIEW-SHEET-024#29':{exZh:'父親明年將達到退休年齡。'},
+ 'V190-REVIEW-SHEET-024#30':{exZh:'我正在大學修習哲學課程。'},
+ 'V190-REVIEW-SHEET-025#6':{exJa:'裁判所で罰金を科されました。',exKana:'さいばんしょで ばっきんを かされました。',exEn:'I was fined by the court.',exZh:'我被法院處以罰金。'},
+ 'V190-REVIEW-SHEET-025#9':{exZh:'他否認了那個說法。'},
+ 'V190-REVIEW-SHEET-025#18':{exJa:'電車の中で文庫本を読んでいます。',exKana:'でんしゃの なかで ぶんこぼんを よんで います。',exEn:'I am reading a paperback on the train.',exZh:'我正在電車上看文庫本。'},
+ 'V190-REVIEW-SHEET-025#19':{en:'writing; text; passage'},
+ 'V190-REVIEW-SHEET-025#24':{exZh:'我用木棍在地上畫了一幅畫。'},
+ 'V190-REVIEW-SHEET-025#32':{zh:'隔年；次年'},
+ 'V190-REVIEW-SHEET-025#34':{exZh:'不只要懂理論，實際動手試試也很重要。'}});
 // Changes where Claude completed or interpreted the owner's wording, plus the requested identity change. Each must be
 // confirmed on V190-CONFIRM-SHEET-001 before release (owner rule: identity changes block release until confirmed).
 const CONFIRM=Object.freeze([
@@ -345,7 +377,11 @@ const CONFIRM=Object.freeze([
  Object.freeze({ref:'V190-REVIEW-SHEET-019#37',kind:'LEVEL',field:'proposedLevel',from:'N3',to:'N4',change:'博物館 proposed level N3 → N4',
   why:'Owner note: consider earlier placement. Claude agrees; not in Master.'}),
  Object.freeze({ref:'V190-REVIEW-SHEET-021#38',kind:'LEVEL',field:'proposedLevel',from:'N4',to:'N5',change:'一階 proposed level N4 → N5',
-  why:'Owner note: consider N5 for basic floor navigation. Claude agrees; not in Master.'})]);
+  why:'Owner note: consider N5 for basic floor navigation. Claude agrees; not in Master.'}),
+ Object.freeze({ref:'V190-REVIEW-SHEET-022#6',kind:'LEVEL',field:'proposedLevel',from:'N4',to:'N5',change:'夏休み proposed level N4 → N5',
+  why:'Owner note: consider/recommend N5 (foundational; consistent with 一階). Claude agrees; not in Master.'}),
+ Object.freeze({ref:'V190-REVIEW-SHEET-024#40',kind:'LEVEL',field:'proposedLevel',from:'N4',to:'N5',change:'二階 proposed level N4 → N5',
+  why:'Owner note: consider/recommend N5 (foundational; consistent with 一階). Claude agrees; not in Master.'})]);
 // Notes recorded as teaching guidance (no text change now): kept for v1.90 usage-note drafting.
 const GUIDANCE_PATTERN=/Retain N identity and document applicable する construction separately|Retain N;|teach|Teach|record ADV capability|Retain sense-specific|do not teach|distinguish|Distinguish/;
 module.exports=Object.freeze({SCHEMA,CORRECTION_ZH,REVIEW,CONFIRM,GUIDANCE_PATTERN});

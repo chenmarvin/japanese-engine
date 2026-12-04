@@ -1,2 +1,2 @@
 ﻿sheet_id,row,source_ref,kind,change,why,owner_decision,owner_note
-V190-CONFIRM-SHEET-008,1,V190-REVIEW-SHEET-021#38,LEVEL,一階 proposed level N4 → N5,Owner note: consider N5 for basic floor navigation. Claude agrees; not in Master.,,
+V190-CONFIRM-SHEET-008,1,V190-REVIEW-SHEET-021#38,LEVEL,一階 proposed level N4 → N5,Owner note: consider N5 for basic floor navigation. Claude agrees; not in Master.,ACCEPT,Approve N4 to N5 for 一階（いっかい） as foundational floor-navigation vocabulary. Verify Master absence before promotion; retain identity and example.
