@@ -55,9 +55,9 @@ An item counts as implemented only after its acceptance criteria and applicable 
 
 ## Status
 
-**Latest release: v1.70.0 (2026-12-02).** Master Vocabulary: 2,000 controlled records (JLPT N5–N4 curriculum), each with one primary Core Example in Japanese, Traditional Chinese and English. See the [v1.70.0 release](https://github.com/chenmarvin/japanese-engine/releases/tag/v1.70.0).
+**Latest release: v1.80.0 (2026-12-04).** Master Vocabulary: 2,000 controlled records (JLPT N5–N4 curriculum), each with one primary Core Example in Japanese, Traditional Chinese and English. v1.80 adds 12-form adjective conjugation, 108 owner-ratified usage notes, 12 explained grammar patterns and an N3 (provisional) level for 79 words. See the [v1.80.0 release](https://github.com/chenmarvin/japanese-engine/releases/tag/v1.80.0).
 
-**In development: v1.80**, "teach the 2,000 words better" (adjective conjugation, usage guidance, grammar explanations, curriculum levels). Requirements: `docs/requirements/v1.80-requirements.md`; progress: `docs/roadmap.md`.
+**In development: v1.90**, the first N3 vocabulary expansion: 1,000 new words (2,000 → 3,000), chosen by JMdict frequency evidence and reviewed by the owner. Requirements: `docs/requirements/v1.90-requirements.md`; progress: `docs/roadmap.md`.
 
 The design baseline above (v0.1, established 2026-09-16) remains the architectural foundation.
 

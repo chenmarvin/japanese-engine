@@ -87,8 +87,8 @@ function main() {
     lockOwned = true;
     summary.sourceCommit = run('git', ['rev-parse', 'HEAD']);
     summary.branch = run('git', ['branch', '--show-current']);
-    // v1.70 development branch, or a v1.80 feature branch (v1.80 requirements, 2026-12-03).
-    if (!/^feature\/v1\.(70-integrated-learning|80-[a-z0-9-]+)$/.test(summary.branch)) throw new Error('Expected feature/v1.70-integrated-learning or a feature/v1.80-* branch');
+    // v1.70 development branch, or a v1.80 / v1.90 feature branch (v1.90 requirements F9-006, 2026-12-04).
+    if (!/^feature\/v1\.(70-integrated-learning|[89]0-[a-z0-9-]+)$/.test(summary.branch)) throw new Error('Expected feature/v1.70-integrated-learning or a feature/v1.80-* / v1.90-* branch');
     if (run('git', ['status', '--porcelain', '--untracked-files=all'])) throw new Error('Clean working tree required; commit or preserve existing work before running');
     env.V170_REVIEW_SOURCE_COMMIT = summary.sourceCommit;
     fs.mkdirSync(path.join(directory, 'review-output'));

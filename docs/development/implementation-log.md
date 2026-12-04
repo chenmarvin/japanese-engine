@@ -1271,3 +1271,7 @@ The owner asked to "go ahead with v1.90". Branch `feature/v1.90-requirements` wa
 ## v1.90 — requirements approved (2026-12-04)
 
 Owner decisions: OD-1 1,000 words (2,000 → 3,000; chosen over the 500 recommendation), OD-2 JMdict frequency markers plus judgement, OD-3 `jlpt: "N3"` plus `curriculumLevel: "N3-provisional"`, OD-4 one row per complete entry, OD-5 include the 20 reserve words first. `docs/requirements/v1.90-requirements.md` is now APPROVED, with ID ranges V002001–V003000 / S002001–S003000 and corpus `JE-MASTER-VOCABULARY-N3-3000`.
+
+## v1.90 — R9-002 documentation and F9-006 tooling (2026-12-04)
+
+README and roadmap now show v1.80.0 as released and v1.90 as in development. GitHub CI runs on this branch through draft PR #83, because `ci.yml` runs on pull requests to `main`. A push that edited `ci.yml` was refused because the token lacks the `workflow` scope, so the workflow file is unchanged. `scripts/v170-verify-local.js` accepts `feature/v1.90-*` branches. AC-R9-002-02 (merge docs PR #82 or fold it in) waits for owner approval; PR #82 is still open.
