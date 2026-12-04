@@ -115,3 +115,7 @@ node scripts/v180-usage-notes.js status
   - `DEFER`: decide later.
   - Leave it blank if undecided.
 - Do not edit the other columns. Import refuses edited draft columns; put every change in `owner_note`.
+
+## v1.90 correction sheets: Traditional Chinese meanings (2026-12-04)
+
+`V190-CORRECTION-SHEET-001`–`005` (170 rows). These released words show 「待審：<English>」 instead of a Traditional Chinese meaning. `proposed_value` is Claude's draft, and `evidence` gives the English meaning it must match. Write `ACCEPT` (use the proposal), `REJECT` or `DEFER`. To use a different wording, write `ACCEPT` and put your wording in `owner_note`; notes are binding. Do not edit `proposed_value` itself.
