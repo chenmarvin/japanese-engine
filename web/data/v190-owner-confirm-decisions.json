@@ -297,6 +297,28 @@
    "reviewerType": "OWNER",
    "reviewerId": "PROJECT_OWNER",
    "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-009",
+   "sheetRow": 1,
+   "sourceRef": "V190-REVIEW-SHEET-022#6",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Approve N4 to N5 for 夏休み (なつやすみ): foundational everyday vocabulary for school holidays and summer vacation; retain lexical identity and provenance. Verify Master absence before promotion.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-009",
+   "sheetRow": 2,
+   "sourceRef": "V190-REVIEW-SHEET-024#40",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Approve N4 to N5 for 二階 (にかい): foundational floor-number vocabulary, consistent with approved N5 一階 (いっかい). Retain lexical identity and provenance; verify Master absence before promotion.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
   }
  ]
 }
