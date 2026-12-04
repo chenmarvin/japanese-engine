@@ -1390,3 +1390,7 @@ Drafts 841–1000 were written following the owner's accumulated notes:
 - verb-derived nouns linked to their verbs in notes rather than given automatic suru meanings.
 
 All 1,000 drafts pass the blocking checks. **V190-REVIEW-SHEET-022 to 025** are issued, so every review sheet has now been issued. Pending owner input: review sheets 022–025 and confirmation sheet 008 (一階 → N5).
+
+## v1.90 — local verification (2026-12-04)
+
+The 15-stage verifier passed at `ddb7d54e0e8e824929a52895938175f18d0d5489` (all 1,000 drafts; review sheets 001–025 issued), `githubCI: false`.
