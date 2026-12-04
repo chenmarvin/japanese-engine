@@ -1,0 +1,49 @@
+{
+ "schema": "V190-OWNER-CONFIRM-DECISIONS-1",
+ "decisions": [
+  {
+   "sheetId": "V190-CONFIRM-SHEET-001",
+   "sheetRow": 1,
+   "sourceRef": "V190-CORRECTION-SHEET-003#14",
+   "kind": "IDENTITY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept controlled headword normalization 真中 → 真ん中; preserve reading まんなか, ID and provenance; check duplicate identity and dependent references before applying.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-001",
+   "sheetRow": 2,
+   "sourceRef": "V190-REVIEW-SHEET-001#4",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept wording 不小心（的）；疏忽（的）; more explicit learner-facing adjective gloss 不小心的；疏忽的 is also acceptable. Preserve A-na usage if applicable.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-001",
+   "sheetRow": 3,
+   "sourceRef": "V190-REVIEW-SHEET-002#13",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept removal of unsupported rental inference. Prefer 我簽了新房間的合約。 unless the original Japanese explicitly indicates rental; source sentence not supplied in this confirmation sheet, so verify alignment before implementation.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-001",
+   "sheetRow": 4,
+   "sourceRef": "V190-REVIEW-SHEET-003#16",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept school-specific scope. Japanese: うちの学校は七月から夏休みです。 Kana: うちの がっこうは しちがつから なつやすみです。 EN: At our school, summer vacation starts in July. ZH: 我們學校從七月開始放暑假。",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  }
+ ]
+}

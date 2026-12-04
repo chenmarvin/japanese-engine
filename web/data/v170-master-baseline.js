@@ -8,7 +8,12 @@ const LAST=1500;
 // v1.90 (OD-7): ratified zh-TW meaning corrections are learner-facing in the live Master, but the review chain keeps
 // the historical text it assessed, so recorded AI assessments and owner decisions stay bound to what they saw.
 const zhFixes=new Map([...require('./v180-master-corrections.js').registry().values()].filter(c=>c.field==='meaningZhTW').map(c=>[c.masterId,c.from]));
-const entries=Object.freeze(live.entries.filter(e=>Number(e.id.slice(1))<=LAST).map(e=>zhFixes.has(e.id)?
- Object.freeze({...e,meanings:Object.freeze({...e.meanings,'zh-TW':zhFixes.get(e.id)})}):e));
+const identity=(require('./v190-zh-tw-corrections.js').identityById)||{};
+const entries=Object.freeze(live.entries.filter(e=>Number(e.id.slice(1))<=LAST).map(e=>{
+ let x=e;
+ if(zhFixes.has(e.id))x={...x,meanings:Object.freeze({...x.meanings,'zh-TW':zhFixes.get(e.id)})};
+ if(identity[e.id]&&identity[e.id].field==='headword')x={...x,japanese:identity[e.id].from,baseForm:identity[e.id].from};
+ return x===e?e:Object.freeze(x);
+}));
 if(entries.length!==LAST||entries[LAST-1].id!=='V001500')throw new Error('v1.70 Master baseline must be V000001–V001500');
 module.exports=Object.freeze({...live,corpusId:'JE-MASTER-VOCABULARY-N4-1500',baselineFor:'v1.70 review chain',entries});

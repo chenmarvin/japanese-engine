@@ -1319,3 +1319,20 @@ The 15-stage verifier passed at `095285ce64e85c0210ef360f03b67c30744705fd` (bran
 ## v1.90 — sheets 004–005 issued (2026-12-04)
 
 The full registered suite (368 files) passed file by file at `d4258e1`, after the zh-TW corrections. Drafts 121–200 follow the owner's sheet 001–003 notes: natural Taiwanese wording, no claims the Japanese doesn't make, examples that use the target word directly, no universal calendar or regional claims. **V190-REVIEW-SHEET-004 and -005 are issued.** `tests/v190-drafts-review.test.js` now derives the basic-level flags from the proposed levels instead of pinning a list.
+
+## v1.90 — review sheets 004–005 and confirmation sheet 001 imported (2026-12-04)
+
+- **Review sheets 004–005:** 80/80 ACCEPT. Binding notes add 24 revisions (examples, translations, meanings), recorded in `v190-owner-note-revisions.js`. Guidance notes ("Retain N; teach …", "distinguish …") are recorded for usage-note drafting; there are now 53 in total. All 200 effective entries pass the blocking checks.
+- **Verification requested in the notes:**
+  - 都市 is distinct from Master V000435 年 (とし, year/age).
+  - Master has no other いちじ entry.
+  - Numeral coverage: Master has 一, 三–七, 九, 十, 百 and 千; 二, 八 and 万 were missing, so 二 and 八 fill real gaps.
+- **Confirmation sheet 001:** 4/4 ACCEPT.
+  - The 七月 example English uses the owner's wording ("At our school, summer vacation starts in July.").
+  - 契約: the Japanese 新しい部屋の契約をしました。 does not say rental, so 合約 stands.
+  - **Identity change 真中 → 真ん中 (V001094) is applied.** The owner asked to check duplicate identity and dependent references first:
+    - no other Master entry has 真ん中 or まんなか;
+    - the only dependent learner-facing reference is Core Example S001094 (`n4-batch003-examples-reviewed-003.js`, matched by headword), which now reads 部屋の真ん中に大きな机があります。 with the kana unchanged;
+    - `n4-candidates-003.js` is frozen source evidence and is unchanged.
+
+    The change flows through `identityById` in the generated overlay `v190-zh-tw-corrections.js`, built only from ACCEPTed IDENTITY rows on confirmation sheets. Reading, romaji, ID and provenance are unchanged. The v1.70 review baseline presents the historical headword.

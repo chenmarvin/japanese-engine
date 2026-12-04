@@ -32,7 +32,7 @@ const html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8');
 assert(html.indexOf('data/v190-zh-tw-corrections.js')>0&&html.indexOf('data/v190-zh-tw-corrections.js')<html.indexOf('data/n4-batch003.js'));
 // Review-sheet effective entries: accepted words with binding note revisions still pass every blocking check.
 const eff=require('../web/data/v190-effective-entries.js').prepare();
-assert.strictEqual(eff.accepted,120);assert.strictEqual(eff.checks.blocked,0);
+assert.strictEqual(eff.accepted,200);assert.strictEqual(eff.checks.blocked,0);
 assert.strictEqual(eff.revisedByNote,Object.keys(notes.REVIEW).length);
 const iryou=eff.entries.find(e=>e.headword==='医療');assert.strictEqual(iryou.example.japanese,'この町では医療体制が十分に整っていません。');
 assert.strictEqual(eff.entries.find(e=>e.headword==='久々').pos,'N');
@@ -41,4 +41,15 @@ const confirm=require('../web/data/v190-confirm-sheets.js');
 assert.deepStrictEqual(notes.CONFIRM.map(c=>c.ref),['V190-CORRECTION-SHEET-003#14','V190-REVIEW-SHEET-001#4','V190-REVIEW-SHEET-002#13','V190-REVIEW-SHEET-003#16']);
 const confirmCsv=fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V190-CONFIRM-SHEET-001.csv'),'utf8');
 assert.throws(()=>confirm.importSheet(confirmCsv.replace('真中 → 真ん中','真中 → まんなか'),{reviewDate:'2026-12-04',store:{schema:confirm.SCHEMA,decisions:[]}}),/edited or is unknown/);
+// Confirmed identity change (V190-CONFIRM-SHEET-001#1): 真中 → 真ん中 on V001094 and its Core Example; reading unchanged.
+const confirmed=confirm.readStore().decisions;
+assert.deepStrictEqual(confirmed.map(d=>d.decision),['ACCEPT','ACCEPT','ACCEPT','ACCEPT']);
+const mannaka=master.find(e=>e.id==='V001094');
+assert.deepStrictEqual([mannaka.japanese,mannaka.baseForm,mannaka.kana,mannaka.romaji],['真ん中','真ん中','まんなか','mannaka']);
+const ex3=require('../web/data/n4-batch003-examples-reviewed-003.js');
+assert.strictEqual(ex3.sentences.find(x=>x.id==='S001094').japanese,'部屋の真ん中に大きな机があります。');
+assert.strictEqual(ex3.links.find(l=>l.sentenceId==='S001094').surfaceForm,'真ん中');
+assert.strictEqual(require('../web/data/v170-master-baseline.js').entries.find(e=>e.id==='V001094').japanese,'真中','v1.70 baseline keeps the historical headword');
+assert.deepStrictEqual(Object.keys(overlay.identityById),['V001094']);
+assert.strictEqual(eff.entries.find(e=>e.headword==='七月').example.en,'At our school, summer vacation starts in July.');
 console.log('PASS: v1.90 zh-TW corrections — 170 ratified ('+reg.filter(c=>c.revisedByNote).length+' in owner wording), no placeholders; '+eff.accepted+' accepted words with '+eff.revisedByNote+' note revisions pass checks');

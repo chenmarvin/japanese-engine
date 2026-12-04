@@ -64,7 +64,8 @@ const REVIEW=Object.freeze({
  'V190-REVIEW-SHEET-003#11':{exZh:'因為家裡的緣故，後來決定搬家了。'},
  'V190-REVIEW-SHEET-003#13':{exZh:'現在是櫻花盛開的季節。'},
  'V190-REVIEW-SHEET-003#15':{zh:'自己家中；自己的住處'},
- 'V190-REVIEW-SHEET-003#16':{exJa:'うちの学校は七月から夏休みです。',exKana:'うちの がっこうは しちがつから なつやすみです。',exEn:'Summer vacation at our school starts in July.',exZh:'我們學校從七月開始放暑假。'},
+ // English per the owner's confirmation note (V190-CONFIRM-SHEET-001#4).
+ 'V190-REVIEW-SHEET-003#16':{exJa:'うちの学校は七月から夏休みです。',exKana:'うちの がっこうは しちがつから なつやすみです。',exEn:'At our school, summer vacation starts in July.',exZh:'我們學校從七月開始放暑假。'},
  'V190-REVIEW-SHEET-003#19':{exJa:'この辺りには住宅が多いです。',exKana:'この あたりには じゅうたくが おおいです。',exEn:'There are many homes in this area.',exZh:'這一帶有許多住宅。'},
  'V190-REVIEW-SHEET-003#25':{zh:'出身地；來自……；畢業於……（依語境）'},
  'V190-REVIEW-SHEET-003#26':{exZh:'這個班的女生很多。'},
@@ -72,11 +73,35 @@ const REVIEW=Object.freeze({
  'V190-REVIEW-SHEET-003#32':{exZh:'我向圖書館的工作人員詢問那本書放在哪裡。'},
  'V190-REVIEW-SHEET-003#35':{exJa:'会社に新しい休暇制度ができました。',exKana:'かいしゃに あたらしい きゅうかせいどが できました。',exEn:'The company introduced a new leave system.',exZh:'公司實施了新的休假制度。'},
  'V190-REVIEW-SHEET-003#39':{exZh:'上課時讓我們更積極地發問吧。'},
- 'V190-REVIEW-SHEET-003#40':{exZh:'這份工作由我負責。'}});
+ 'V190-REVIEW-SHEET-003#40':{exZh:'這份工作由我負責。'},
+ 'V190-REVIEW-SHEET-004#4':{exEn:'This organization has at least 100 members.'},
+ 'V190-REVIEW-SHEET-004#5':{zh:'對方；對手；夥伴；搭檔'},
+ 'V190-REVIEW-SHEET-004#6':{exEn:'The store clerk was very polite in dealing with us.'},
+ 'V190-REVIEW-SHEET-004#7':{exJa:'暑さ対策として、水をたくさん飲みます。',exKana:'あつさ たいさくとして、みずを たくさん のみます。'},
+ 'V190-REVIEW-SHEET-004#8':{exZh:'這次特賣活動的對象是學生。'},
+ 'V190-REVIEW-SHEET-004#13':{exZh:'計畫仍處於初始階段。'},
+ 'V190-REVIEW-SHEET-004#15':{zh:'地區；區域；地方'},
+ 'V190-REVIEW-SHEET-004#27':{zh:'動作；動向；移動；動態（依語境）'},
+ 'V190-REVIEW-SHEET-004#30':{exEn:'My room has a window on the south side.',exZh:'我的房間南側有一扇窗戶。'},
+ 'V190-REVIEW-SHEET-004#33':{zh:'（……）年間；為期……年；全年（依語境）'},
+ 'V190-REVIEW-SHEET-004#35':{exZh:'照片的背景中可以看到山。'},
+ 'V190-REVIEW-SHEET-004#36':{exEn:'I went to the seaside with my family in August.'},
+ 'V190-REVIEW-SHEET-004#40':{exZh:'那個意見受到許多人的批評。'},
+ 'V190-REVIEW-SHEET-005#4':{zh:'和平；和平的；安寧的（依語境）'},
+ 'V190-REVIEW-SHEET-005#6':{exZh:'這座公園的鳥類受到保護。'},
+ 'V190-REVIEW-SHEET-005#8':{exJa:'その事件は新聞で報道されました。',exKana:'その じけんは しんぶんで ほうどうされました。',exEn:'The incident was reported in the newspaper.',exZh:'那起事件經由報紙報導。'},
+ 'V190-REVIEW-SHEET-005#12':{exZh:'我拜訪了老師的家。'},
+ 'V190-REVIEW-SHEET-005#18':{exZh:'這道題目非常難。'},
+ 'V190-REVIEW-SHEET-005#21':{exZh:'我們的隊伍在比賽中奪冠了。'},
+ 'V190-REVIEW-SHEET-005#29':{exJa:'この店は全国に店舗があります。',exKana:'この みせは ぜんこくに てんぽが あります。',exEn:'This store has branches nationwide.',exZh:'這家店在全國各地都有分店。'},
+ 'V190-REVIEW-SHEET-005#31':{exZh:'考試的平均分數是七十分。'},
+ 'V190-REVIEW-SHEET-005#35':{zh:'綜合；整體；總合（依語境）',exZh:'他獲得總成績第一名。'},
+ 'V190-REVIEW-SHEET-005#37':{exJa:'長時間の労働は体によくありません。',exKana:'ちょうじかんの ろうどうは からだに よく ありません。'},
+ 'V190-REVIEW-SHEET-005#40':{exZh:'這個地區有許多老房子。'}});
 // Changes where Claude completed or interpreted the owner's wording, plus the requested identity change. Each must be
 // confirmed on V190-CONFIRM-SHEET-001 before release (owner rule: identity changes block release until confirmed).
 const CONFIRM=Object.freeze([
- Object.freeze({ref:'V190-CORRECTION-SHEET-003#14',masterId:'V001094',kind:'IDENTITY',change:'headword 真中 → 真ん中 (reading まんなか unchanged)',
+ Object.freeze({ref:'V190-CORRECTION-SHEET-003#14',masterId:'V001094',kind:'IDENTITY',field:'headword',from:'真中',to:'真ん中',sentenceId:'S001094',change:'headword 真中 → 真ん中 (reading まんなか unchanged)',
   why:'Owner note: "Prefer conventional 真ん中 display via controlled identity change; reading まんなか."'}),
  Object.freeze({ref:'V190-REVIEW-SHEET-001#4',kind:'WORDING',change:'meaning zh-TW 不小心；疏忽 → 不小心（的）；疏忽（的）',
   why:'Owner note: "Chinese add 不小心的；疏忽的". Claude merged the adjectival forms into one wording.'}),
@@ -85,5 +110,5 @@ const CONFIRM=Object.freeze([
  Object.freeze({ref:'V190-REVIEW-SHEET-003#16',kind:'WORDING',change:'example 七月から夏休みです。 → うちの学校は七月から夏休みです。 (with kana and both translations)',
   why:'Owner note: no universal calendar claim. Claude limited the statement to "our school".'})]);
 // Notes recorded as teaching guidance (no text change now): kept for v1.90 usage-note drafting.
-const GUIDANCE_PATTERN=/Retain N identity and document applicable する construction separately|teach|Teach|record ADV capability|Retain sense-specific|do not teach/;
+const GUIDANCE_PATTERN=/Retain N identity and document applicable する construction separately|Retain N;|teach|Teach|record ADV capability|Retain sense-specific|do not teach|distinguish|Distinguish/;
 module.exports=Object.freeze({SCHEMA,CORRECTION_ZH,REVIEW,CONFIRM,GUIDANCE_PATTERN});
