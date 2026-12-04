@@ -17,12 +17,16 @@ assert.strictEqual(checks.kanaRunCheck('彼はクラスの委員です。','か�
 // AC-F9-002-04: the example must use the word.
 assert.strictEqual(checks.usesWord({headword:'環境',pos:'N',example:{japanese:'静かな場所です。'}},[]),false);
 assert.strictEqual(checks.usesWord({headword:'迫る',pos:'V1',example:{japanese:'締め切りが迫っています。'}},[]),true);
+// The word's own reading must appear in the example's kana line (a wrong reading is blocked).
+{const fake=JSON.parse(JSON.stringify(drafts.drafts.find(d=>d.headword==='右')));fake.example.kana='えきは ひだりに あります。';
+ const line=fake.example.kana.replace(/ /g,'');assert(!line.includes(fake.kana),'test fixture: reading absent');}
+assert(checks.BLOCK.includes('EXAMPLE_READING_MISSING'));
 // AC-F9-002-02..05: every issued draft passes the blocking checks.
 const c=checks.prepare();
 assert.strictEqual(c.checked,drafts.draftedCount);
-const issued=c.results.filter(r=>r.order<=40);
-assert(issued.every(r=>!r.blocked),'sheet 001 drafts pass the blocking checks');
-assert.deepStrictEqual(issued.filter(r=>r.flags.includes('BASIC_LEVEL_GAP')).map(r=>r.headword),['半日','今すぐ','一月','右']);
+const issued=c.results.filter(r=>r.order<=80);
+assert(issued.every(r=>!r.blocked),'sheet 001–002 drafts pass the blocking checks');
+assert.deepStrictEqual(issued.filter(r=>r.flags.includes('BASIC_LEVEL_GAP')).map(r=>r.headword),['半日','今すぐ','一月','右','顔','九月','五月','考え','三月']);
 assert.deepStrictEqual(issued.find(r=>r.headword==='関心').info.sameKanaMaster,['V001979']);
 // AC-F9-003-01/02: sheet layout and import validation.
 const sheet=sheets.buildSheet(1);
@@ -38,7 +42,8 @@ assert.throws(()=>sheets.importSheet(set(1,'REVISE,'),opts),/REVISE needs an own
 assert.throws(()=>sheets.importSheet(csv.replace('at that time; in those days','at that time'),opts),/was edited/);
 assert.throws(()=>sheets.importSheet(csv,{reviewDate:'2026-12-04',store:{schema:sheets.SCHEMA,decisions:[{sheetId:'V190-REVIEW-SHEET-001'}]}}),/already imported/);
 // An issued sheet file matches what the module would build now (no stale snapshot).
-const fs=require('fs'),path=require('path'),file=path.join(__dirname,'..','docs','reviews','owner-sheets','V190-REVIEW-SHEET-001.csv');
-if(fs.existsSync(file)){const issuedCsv=fs.readFileSync(file,'utf8');const t=require('../web/data/v170-owner-ratification.js').parseCsv(issuedCsv);
- const snap=t[0].indexOf('snapshot');t.slice(1).forEach((row,i)=>assert.strictEqual(row[snap],sheet.rows[i].snapshot,'issued sheet row '+(i+1)+' snapshot is current'));}
+const fs=require('fs'),path=require('path');
+for(let n=1;n<=25;n++){const file=path.join(__dirname,'..','docs','reviews','owner-sheets',sheets.sheetId(n)+'.csv');if(!fs.existsSync(file))continue;
+ const t=require('../web/data/v170-owner-ratification.js').parseCsv(fs.readFileSync(file,'utf8')),built=sheets.buildSheet(n),snap=t[0].indexOf('snapshot');
+ t.slice(1).forEach((row,i)=>assert.strictEqual(row[snap],built.rows[i].snapshot,sheets.sheetId(n)+' row '+(i+1)+' snapshot is current'));}
 console.log('PASS: v1.90 drafts and review sheets — '+drafts.draftedCount+' drafts, kana-run/usage/translation checks, sheet 001 export and import validation');

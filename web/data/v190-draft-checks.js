@@ -4,7 +4,7 @@
 const SCHEMA='V190-DRAFT-CHECKS-1';
 const POS=Object.freeze(['V1','V2','V3','A-i','A-na','N','ADV','CONJ','PRON','EXP','Q','DET','Expression','Prenoun']);
 const BLOCK=Object.freeze(['POS_INVALID','ROMAJI_INVALID','SOURCE_PAIR_MISSING','CONJUGATION_FAILED','EXAMPLE_KANA_MISMATCH',
- 'EXAMPLE_MISSING_WORD','TRANSLATION_INVALID','DUPLICATE_DRAFT']);
+ 'EXAMPLE_MISSING_WORD','EXAMPLE_READING_MISSING','TRANSLATION_INVALID','DUPLICATE_DRAFT']);
 const INFO=Object.freeze(['SAME_KANA_MASTER','SAME_HEADWORD_MASTER','BASIC_LEVEL_GAP']);
 const KANA=/[ぁ-ゖァ-ヺー]/;
 const PUNCT=/[、。？！「」・…]/g;
@@ -48,6 +48,9 @@ function prepare(){
    if(/^(V[123]|A-i|A-na)$/.test(d.pos)&&!forms.length)flags.push('CONJUGATION_FAILED');}catch(_){if(/^(V[123]|A-i|A-na)$/.test(d.pos))flags.push('CONJUGATION_FAILED');}
   if(!kanaRunCheck(d.example.japanese,d.example.kana))flags.push('EXAMPLE_KANA_MISMATCH');
   if(!usesWord(d,forms))flags.push('EXAMPLE_MISSING_WORD');
+  // The word's own reading (or, for verbs and i-adjectives, its reading stem or a generated reading) is in the kana line.
+  const kanaLine=d.example.kana.replace(/ /g,''),stem=(/^V[123]$/.test(d.pos)||d.pos==='A-i')?d.kana.slice(0,-1):d.kana;
+  if(!kanaLine.includes(stem)&&!forms.some(f=>f.reading&&kanaLine.includes(f.reading)))flags.push('EXAMPLE_READING_MISSING');
   const texts=[d.meanings.en,d.meanings['zh-TW'],d.example.en,d.example['zh-TW']];
   if(texts.some(t=>!t||!String(t).trim()||/待審|TODO|TBD/i.test(t))||KANA.test(d.meanings['zh-TW'])||KANA.test(d.example['zh-TW'])||KANA.test(d.meanings.en)||KANA.test(d.example.en))flags.push('TRANSLATION_INVALID');
   const key=norm(d.headword)+'|'+norm(d.kana);
