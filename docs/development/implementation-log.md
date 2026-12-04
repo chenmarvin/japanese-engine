@@ -1426,3 +1426,9 @@ Owner authorization: "Please add the 1,000 words to Master." Before running it, 
 ## v1.90 — R9-003 version identity 1.90.0 (2026-12-04)
 
 Owner authorization: "Set the version to 1.90.0". `package.json` is now 1.90.0, and the browser title, header and footer read `v1.90.0`. `tests/v190-version-identity.test.js` replaces the v1.80 identity test, which is now listed as retired. The owner also authorized "Merge into main, tag and release v1.90.0", on condition that the local verifier and GitHub CI pass.
+
+## v1.90.0 released (2026-12-04)
+
+Under the owner's authorizations ("Please add the 1,000 words to Master", "Set the version to 1.90.0", "Merge into main, tag and release v1.90.0"), the 15-stage local verifier passed at `a698fbd679febec9416758fdbde57369dd57a795` and GitHub Actions CI (run 47293665550) succeeded on the same commit. PR #83 was marked ready and merged into `main` with a merge commit as `2e5c12281ba9943cd0302a8c587e32340870ded8` (parents `b13406d`, `a698fbd`). The merged tree is identical to the verified commit. Annotated tag `v1.90.0` and the GitHub release "Japanese Engine v1.90.0 — first N3 expansion (3,000 words)" are published.
+
+`PROJECT_MEMORY.md` on `main` still described the state before v1.80 was released, because PR #82 (the v1.80 record) was never merged. This record rewrites its header and "Current state" section for v1.90.0, so PR #82 is superseded. It is on `docs/v1.90.0-release-record`, which needs owner approval to merge.
