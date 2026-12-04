@@ -40,8 +40,8 @@ assert.strictEqual(new Set(c.ranked.map(r=>r.entryId)).size,c.ranked.length,'one
 for(let i=1;i<c.ranked.length;i++)assert(c.ranked[i-1].band<=c.ranked[i].band,'ranked by frequency band');
 assert.strictEqual(c.reserve.length,20);assert(c.reserve.every(r=>r.inSource006));
 assert(!c.ranked.some(r=>c.reserve.some(x=>x.entryId===r.entryId)),'reserve words are not ranked twice');
-// A later correction (e.g. V001094 真中 → 真ん中) never shifts the frozen ranking, and no selected word is in live Master.
-const live=new Set(require('../web/data/master-vocabulary.js').entries.map(e=>key(e.japanese,e.kana)));
+// A later correction (e.g. V001094 真中 → 真ん中) never shifts the frozen ranking, and no selected word is in the v1.80 Master.
+const live=new Set(require('../web/data/v180-master-baseline.js').entries.map(e=>key(e.japanese,e.kana)));
 assert(require('../web/data/v190-selection.js').prepare().selected.every(x=>!live.has(key(x.headword,x.kana))));
 assert.strictEqual(c.selectionPerformed,false);assert.strictEqual(c.promotionAllowed,false);
 console.log('PASS: v1.90 Source006 — 32,979 JMdict pairs (CC BY-SA 4.0, 2026-12-03); 20 reserve + 20,270 ranked candidates; no Master overlap');

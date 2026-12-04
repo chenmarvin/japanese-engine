@@ -17,7 +17,7 @@ assert.strictEqual(sel.skipped.length+picks.length+sel.overflow.length,sel.judge
 assert(sel.skipped.every(s=>s.reason&&s.code!=='S'));
 assert.deepStrictEqual(sel.skipCounts,{H:535,C:41,J:231,P:53,N:37,D:13,X:50,M:4});
 // AC-F9-002-05: no selected word is a Master word (exact pair, or the four same-word cases judged M).
-const master=require('../web/data/master-vocabulary.js').entries,norm=s=>s.normalize('NFKC');
+const master=require('../web/data/v180-master-baseline.js').entries,norm=s=>s.normalize('NFKC');
 const keys=new Set(master.map(e=>norm(e.japanese)+'|'+norm(e.kana)));
 assert(sel.selected.every(s=>!keys.has(norm(s.headword)+'|'+norm(s.kana))));
 for(const w of ['値段','是非','熱心','他'])assert(sel.skipped.some(s=>s.headword===w&&s.code==='M'),w+' is the same word as a Master entry');

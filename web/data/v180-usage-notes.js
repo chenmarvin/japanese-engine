@@ -18,7 +18,8 @@ const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Obj
 let cache=null;
 function prepare(){
  if(cache)return cache;
- const master=require('./master-vocabulary.js').entries,byId=new Map(master.map(e=>[e.id,e]));
+ // Bound to Master as released at v1.80 (V000001–V002000), so later promotions never change ratified notes or links.
+ const master=require('./v180-master-baseline.js').entries,byId=new Map(master.map(e=>[e.id,e]));
  const promoted=new Map(require('./v170-promotion.js').prepare().records.map(r=>[r.candidateRef,r.entry.id]));
  const notes=require('./v170-owner-note-changes.js').prepare().records.filter(r=>GUIDANCE.test(r.note));
  const byMaster=new Map();

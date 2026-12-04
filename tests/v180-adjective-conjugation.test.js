@@ -16,7 +16,8 @@ assert.deepStrictEqual(forms.FORM_DEFINITIONS.slice(10).map(f=>f.key),['teForm',
 assert(forms.FORM_DEFINITIONS.every(f=>f.labelJa&&f.labelZhTW&&f.labelEn));
 // AC-F8-001-01: every Master adjective generates every form, with readings when the record has kana.
 const adjectives=master.filter(e=>e.pos==='A-i'||e.pos==='A-na');
-assert.strictEqual(adjectives.length,255);
+// 255 adjectives in the v1.80 Master; v1.90 promotion adds its owner-accepted adjectives.
+assert.strictEqual(adjectives.length,255+(require('./helpers/current-corpus.js').promotedV190?master.filter(e=>Number(e.id.slice(1))>2000&&(e.pos==='A-i'||e.pos==='A-na')).length:0));
 for(const e of adjectives){
  const f=adj.generate(e);
  assert.deepStrictEqual(f.map(x=>x.formDefinitionId),forms.FORM_DEFINITIONS.map(d=>d.id),e.id);
@@ -43,7 +44,8 @@ assert.strictEqual(s('同じ','attributive').surface,'同じ','同じ takes no �
 // Corrected to N by owner ratification (V180-CORRECTION-SHEET-001, 2026-12-03); no Master verb fails any more.
 const KNOWN_V3_NOUN_HEADWORDS=[];
 const verbRows=[],failing=[];
-for(const e of master.filter(e=>['V1','V2','V3'].includes(e.pos))){
+// Pinned over the v1.80 Master verbs (V000001–V002000): existing conjugation outputs never change (RG-03).
+for(const e of master.filter(e=>['V1','V2','V3'].includes(e.pos)&&Number(e.id.slice(1))<=2000)){
  try{verbRows.push([e.id,verbs.generate(e).map(f=>[f.id,f.surface,f.reading,f.applicability])]);}catch(_){failing.push(e.id);}
 }
 assert.deepStrictEqual(failing,KNOWN_V3_NOUN_HEADWORDS,'only the documented V3 noun-headword records fail to conjugate');

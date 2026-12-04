@@ -14,7 +14,7 @@ function prepare(){
  const blocked=new Map(eff.checks.results.map(r=>[r.order,r]));
  const sel=new Map(require('./v190-selection.js').prepare().selected.map(s=>[s.order,s]));
  // Duplicates are checked against the live Master before v1.90 (V000001–V002000).
- const master=require('./master-vocabulary.js').entries.filter(e=>Number(e.id.slice(1))<=2000);
+ const master=require('./v180-master-baseline.js').entries;
  const masterKeys=new Set(master.flatMap(e=>[e.japanese+'|'+e.kana,...(e.alsoWritten||[]).map(a=>(typeof a==='string'?a:a.spelling)+'|'+e.kana)]));
  const records=eff.entries.map((e,i)=>{
   const blockers=[];

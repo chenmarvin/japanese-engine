@@ -39,7 +39,8 @@ function check(drafts){
  // A word matches Source006 by its spelling and reading, or by its JMdict entry and reading (kana-written words
  // such as むしろ, whose JMdict pair is 寧ろ|むしろ).
  const source=new Set([...src.map(r=>norm(r.japanese)+'|'+norm(r.kana)),...src.map(r=>r.entryId+'#'+norm(r.kana))]);
- const master=require('./master-vocabulary.js').entries;
+ // Compared with Master as released at v1.80 (V000001–V002000): promoting v1.90 must not flag every word as its own duplicate.
+ const master=require('./v180-master-baseline.js').entries;
  const byKana=new Map(),byHead=new Map();
  for(const e of master){for(const [m,k] of [[byKana,norm(e.kana)],[byHead,norm(e.japanese)]]){if(!m.has(k))m.set(k,[]);m.get(k).push(e.id);}}
  const kanaNew=new Map();for(const x of drafts){const k=norm(x.kana);if(!kanaNew.has(k))kanaNew.set(k,[]);kanaNew.get(k).push(x.headword);}

@@ -1398,3 +1398,14 @@ The 15-stage verifier passed at `ddb7d54e0e8e824929a52895938175f18d0d5489` (all 
 ## v1.90 — final review sheets 022–025 and confirmation sheet 008 imported: 1,000/1,000 ACCEPT (2026-12-04)
 
 160/160 ACCEPT. **All 1,000 selected words are owner-accepted**, with no REJECT and no DEFER, so the 56-word overflow was not needed. 32 binding refinements were added, for 275 revised entries in total. Among them are owner-written examples for 行事, 詐欺, 人工 (人工湖), 世帯, 罰金 (court fine, for legal precision) and 文庫 (文庫本). Optional notes ("may be", "also natural", "if desired") leave the text unchanged. Confirmation sheet 008 ACCEPTed 一階 → N5. Verification requested in the notes: 加工, 人工, 贈る and 容易 only share readings with different Master words (囲う, 人口, 送る, 用意). **V190-CONFIRM-SHEET-009** (2 rows) covers 夏休み and 二階 → N5, as the owner recommended. Once it is decided, the expansion content is complete and ready for promotion (F9-004), which needs owner authorization.
+
+## v1.90 — promotion rehearsal; promotion-safe review data and tests (2026-12-04)
+
+`web/data/v190-promotion.js` and `scripts/v190-promote.js` are built. The script refuses to write to the repository without `--authorized`; `--rehearse DIR` writes into a copy. All 1,000 words pass every gate: V002001–V003000 and S002001–S003000; levels N3 923 / N4 39 / N5 38; corpus `JE-MASTER-VOCABULARY-N3-3000`.
+
+A rehearsal into a clean clone, followed by a sweep of the full registered suite, found 22 failing files. Each was fixed so that the result is the same before and after promotion:
+- **Corpus-count tests** (15): `tests/helpers/current-corpus.js` now recognises the v1.90 batch (3,000 words, corpus N3-3000).
+- **A real defect:** once the new words exist, usage-note partner linking found extra headword matches, which would have **dropped 4 ratified usage notes** (京, 向上, 際, 作). The new `web/data/v180-master-baseline.js` (Master as released at v1.80, V000001–V002000) now binds v1.80 usage-note linking, the v1.90 draft checks and the promotion duplicate check.
+- **v1.80 assertions that must stay pinned** are now restricted to V000001–V002000: the 622-verb conjugation hash, the original six grammar-pattern outputs, the six-pattern selection over the 2,000 Core Examples, the 79 N3-tier words, and "the v1.80 Master is N5/N4 only".
+- **Adjective count:** 255 v1.80 adjectives plus the promoted ones.
+- **Master metadata:** after promotion `developmentExpansion` is v1.90/N3 (1,000), and v1.70 moves to `previousExpansion`.
