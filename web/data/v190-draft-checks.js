@@ -7,7 +7,7 @@ const BLOCK=Object.freeze(['POS_INVALID','ROMAJI_INVALID','SOURCE_PAIR_MISSING',
  'EXAMPLE_MISSING_WORD','EXAMPLE_READING_MISSING','TRANSLATION_INVALID','DUPLICATE_DRAFT','IRREGULAR_VERB_UNHANDLED']);
 // JMdict irregular verb classes and the headwords the engines handle explicitly for each (v1.90: v5u-s added).
 const IRREGULAR_HANDLED=Object.freeze({'v5u-s':['問う','乞う','請う'],'v5k-s':['行く','いく'],'v5r-i':['ある']});
-const INFO=Object.freeze(['SAME_KANA_MASTER','SAME_HEADWORD_MASTER','BASIC_LEVEL_GAP']);
+const INFO=Object.freeze(['SAME_KANA_MASTER','SAME_HEADWORD_MASTER','SAME_KANA_NEW','BASIC_LEVEL_GAP']);
 const KANA=/[ぁ-ゖァ-ヺー]/;
 const PUNCT=/[、。？！「」・…]/g;
 const norm=s=>String(s).normalize('NFKC').trim();
@@ -42,6 +42,7 @@ function check(drafts){
  const master=require('./master-vocabulary.js').entries;
  const byKana=new Map(),byHead=new Map();
  for(const e of master){for(const [m,k] of [[byKana,norm(e.kana)],[byHead,norm(e.japanese)]]){if(!m.has(k))m.set(k,[]);m.get(k).push(e.id);}}
+ const kanaNew=new Map();for(const x of drafts){const k=norm(x.kana);if(!kanaNew.has(k))kanaNew.set(k,[]);kanaNew.get(k).push(x.headword);}
  const seen=new Map(),selPos=new Map(require('./v190-selection.js').prepare().selected.map(x=>[x.entryId,x.pos||[]]));
  const results=drafts.map(d=>{
   const flags=[],info={};
@@ -65,6 +66,9 @@ function check(drafts){
   if(seen.has(key))flags.push('DUPLICATE_DRAFT');seen.set(key,d.order);
   if(byKana.has(norm(d.kana))){flags.push('SAME_KANA_MASTER');info.sameKanaMaster=byKana.get(norm(d.kana));}
   if(byHead.has(norm(d.headword))){flags.push('SAME_HEADWORD_MASTER');info.sameHeadwordMaster=byHead.get(norm(d.headword));}
+  // Another new v1.90 word with the same reading (e.g. 私立 / 市立), shown so the owner can tell them apart.
+  const twins=(kanaNew.get(norm(d.kana))||[]).filter(h=>h!==d.headword);
+  if(twins.length){flags.push('SAME_KANA_NEW');info.sameKanaNew=twins;}
   if(d.proposedLevel!=='N3')flags.push('BASIC_LEVEL_GAP');
   return Object.freeze({order:d.order,entryId:d.entryId,headword:d.headword,flags:Object.freeze(flags),info:Object.freeze(info),
    blocked:flags.some(f=>BLOCK.includes(f))});

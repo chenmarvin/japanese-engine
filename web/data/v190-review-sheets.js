@@ -20,6 +20,7 @@ function flagText(r){
   if(f==='SAME_KANA_MASTER')parts.push('same reading as Master '+r.info.sameKanaMaster.join('/'));
   else if(f==='SAME_HEADWORD_MASTER')parts.push('same spelling as Master '+r.info.sameHeadwordMaster.join('/'));
   else if(f==='BASIC_LEVEL_GAP')parts.push('basic word missing from Master: confirm level');
+  else if(f==='SAME_KANA_NEW')parts.push('same reading as new word '+r.info.sameKanaNew.join('/'));
   else parts.push(f);
  }
  return parts.join('; ');
