@@ -24,7 +24,12 @@ const strength=pri=>COMMON.filter(p=>pri.includes(p)).length;
 let cached=null;
 function prepare(){
  if(cached)return cached;
- const master=require('./master-vocabulary.js').entries;
+ // Frozen against Master as released at v1.80.0 (V000001–V002000, original headwords), so later corrections and the
+ // v1.90 promotion itself never change the candidate evidence or the recorded selection.
+ const identity=require('./v190-zh-tw-corrections.js').identityById||{};
+ const master=require('./master-vocabulary.js').entries.filter(e=>Number(e.id.slice(1))<=2000)
+  .map(e=>identity[e.id]&&identity[e.id].field==='headword'?{...e,japanese:identity[e.id].from,baseForm:identity[e.id].from}:e);
+ if(master.length!==2000)throw new Error('v1.80 Master baseline must have 2,000 records');
  const alternates=require('./v170-alternate-spellings.js').byMaster;
  const effective=require('./v170-effective-entries.js').prepare();
  const masterKeys=new Set();

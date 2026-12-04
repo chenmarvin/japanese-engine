@@ -28,7 +28,10 @@ assert.deepStrictEqual(t.records[0].slice(3,7),[['news1','nf05'],[],['n'],['uk']
 const c=cand.prepare();
 assert.deepStrictEqual(c.counts,{sourcePairs:32979,masterEntry:1895,numeral:2,v170Dropped:7,registerExcluded:393,searchOnlyForm:30,v170Reserve:20,ranked:20270});
 const norm=s=>s.normalize('NFKC').trim(),key=(j,k)=>norm(j)+'|'+norm(k);
-const master=require('../web/data/master-vocabulary.js').entries,masterKeys=new Set(master.map(e=>key(e.japanese,e.kana)));
+// Candidates are frozen against Master as released at v1.80.0 (V000001–V002000, original headwords).
+const identity=require('../web/data/v190-zh-tw-corrections.js').identityById||{};
+const master=require('../web/data/master-vocabulary.js').entries.filter(e=>Number(e.id.slice(1))<=2000).map(e=>identity[e.id]?{...e,japanese:identity[e.id].from}:e);
+const masterKeys=new Set(master.map(e=>key(e.japanese,e.kana)));
 assert(c.ranked.every(r=>!masterKeys.has(key(r.japanese,r.kana))),'no Master word is a candidate');
 assert(!c.ranked.some(r=>r.japanese==='勉強'),'勉強 is Master 勉強する');
 assert(c.ranked.every(r=>!r.misc.some(m=>cand.EXCLUDED_MISC.includes(m))));
@@ -37,5 +40,8 @@ assert.strictEqual(new Set(c.ranked.map(r=>r.entryId)).size,c.ranked.length,'one
 for(let i=1;i<c.ranked.length;i++)assert(c.ranked[i-1].band<=c.ranked[i].band,'ranked by frequency band');
 assert.strictEqual(c.reserve.length,20);assert(c.reserve.every(r=>r.inSource006));
 assert(!c.ranked.some(r=>c.reserve.some(x=>x.entryId===r.entryId)),'reserve words are not ranked twice');
+// A later correction (e.g. V001094 真中 → 真ん中) never shifts the frozen ranking, and no selected word is in live Master.
+const live=new Set(require('../web/data/master-vocabulary.js').entries.map(e=>key(e.japanese,e.kana)));
+assert(require('../web/data/v190-selection.js').prepare().selected.every(x=>!live.has(key(x.headword,x.kana))));
 assert.strictEqual(c.selectionPerformed,false);assert.strictEqual(c.promotionAllowed,false);
 console.log('PASS: v1.90 Source006 — 32,979 JMdict pairs (CC BY-SA 4.0, 2026-12-03); 20 reserve + 20,270 ranked candidates; no Master overlap');
