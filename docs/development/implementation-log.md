@@ -1340,3 +1340,10 @@ The full registered suite (368 files) passed file by file at `d4258e1`, after th
 ## v1.90 — candidate evidence frozen; local verification (2026-12-04)
 
 The file-by-file sweep at `c5c14e8` found one failure: `v190-n3-candidates.js` excluded words against the *live* Master, so the confirmed 真ん中 headword shifted the ranked counts. Promoting the v1.90 words would have shifted them far more and broken the selection. Fixed at `51e0322`: candidates are now computed against Master as released at v1.80.0 (V000001–V002000, original headwords). Counts and the selection are unchanged, and the test also checks that no selected word is in live Master. The 15-stage verifier passed at `51e0322d1b3e83e3bcb51f23b71b791b301b06e4`, `githubCI: false`.
+
+## v1.90 — review sheets 006–007 imported (2026-12-04)
+
+- 80/80 ACCEPT; 280 words accepted in total.
+- 20 binding refinements ("Accept with … refinement: X = …") are added to `v190-owner-note-revisions.js`, for 78 revised entries in total. Notes phrased as "… may be …" (衛星, 確実, 基地, 実力) are optional and leave the text unchanged. All 280 effective entries pass the blocking checks.
+- Verification requested in the notes: 胸, 健康, 交通 and 作家 are not in Master.
+- 健康's level: the owner asked whether N4 fits better. Claude judges N4, and the change N3 → N4 is on **V190-CONFIRM-SHEET-002**. Level changes apply only after confirmation; `v190-effective-entries.js` now supports confirmed LEVEL changes.

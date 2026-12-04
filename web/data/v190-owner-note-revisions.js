@@ -97,7 +97,27 @@ const REVIEW=Object.freeze({
  'V190-REVIEW-SHEET-005#31':{exZh:'考試的平均分數是七十分。'},
  'V190-REVIEW-SHEET-005#35':{zh:'綜合；整體；總合（依語境）',exZh:'他獲得總成績第一名。'},
  'V190-REVIEW-SHEET-005#37':{exJa:'長時間の労働は体によくありません。',exKana:'ちょうじかんの ろうどうは からだに よく ありません。'},
- 'V190-REVIEW-SHEET-005#40':{exZh:'這個地區有許多老房子。'}});
+ 'V190-REVIEW-SHEET-005#40':{exZh:'這個地區有許多老房子。'},
+ 'V190-REVIEW-SHEET-006#3':{exEn:'Mindful of my health, I try to eat vegetables.',exZh:'我注重健康，盡量吃蔬菜。'},
+ 'V190-REVIEW-SHEET-006#6':{zh:'營業；銷售業務'},
+ 'V190-REVIEW-SHEET-006#11':{exEn:'After class, we will disperse here.'},
+ 'V190-REVIEW-SHEET-006#13':{exJa:'生活習慣を改善したいです。',exKana:'せいかつしゅうかんを かいぜんしたいです。'},
+ 'V190-REVIEW-SHEET-006#17':{en:'faculty; school (university academic division)',zh:'（大學的）學院；學部'},
+ 'V190-REVIEW-SHEET-006#22':{exEn:'I got into the university I wanted to attend.'},
+ 'V190-REVIEW-SHEET-006#28':{zh:'恐懼；（不良情況發生的）可能性；風險'},
+ 'V190-REVIEW-SHEET-006#30':{exZh:'跑完步後，我感到胸口不適。'},
+ 'V190-REVIEW-SHEET-006#34':{exJa:'最近、雨の日が増える傾向にあります。',exKana:'さいきん、あめの ひが ふえる けいこうに あります。',exEn:'Recently, the number of rainy days has tended to increase.',exZh:'最近雨天有增加的趨勢。'},
+ 'V190-REVIEW-SHEET-006#37':{exZh:'我們的隊伍晉級決賽了。'},
+ 'V190-REVIEW-SHEET-007#2':{zh:'考量；研議；評估；探討',exZh:'我們會再仔細考量一下那個方案。'},
+ 'V190-REVIEW-SHEET-007#10':{en:'the public; public affairs; public (attributive)'},
+ 'V190-REVIEW-SHEET-007#12':{zh:'工程；施工；施工工程'},
+ 'V190-REVIEW-SHEET-007#13':{exJa:'新聞で求人広告を見つけました。',exKana:'しんぶんで きゅうじんこうこくを みつけました。'},
+ 'V190-REVIEW-SHEET-007#15':{exZh:'在電車上大聲說話是造成他人困擾的行為。'},
+ 'V190-REVIEW-SHEET-007#17':{zh:'購買；購置'},
+ 'V190-REVIEW-SHEET-007#18':{zh:'國界；國境'},
+ 'V190-REVIEW-SHEET-007#23':{zh:'差距；差異；差額（依語境）'},
+ 'V190-REVIEW-SHEET-007#24':{zh:'採用；錄取；聘用',exZh:'她獲得那家公司的聘用。'},
+ 'V190-REVIEW-SHEET-007#32':{exZh:'牙齒治療花了一個月。'}});
 // Changes where Claude completed or interpreted the owner's wording, plus the requested identity change. Each must be
 // confirmed on V190-CONFIRM-SHEET-001 before release (owner rule: identity changes block release until confirmed).
 const CONFIRM=Object.freeze([
@@ -108,7 +128,9 @@ const CONFIRM=Object.freeze([
  Object.freeze({ref:'V190-REVIEW-SHEET-002#13',kind:'WORDING',change:'example zh-TW 我簽了新房間的租約。 → 我簽了新房間的合約。',
   why:'Owner note: the Japanese does not say rental. Claude chose 合約 instead of 租約.'}),
  Object.freeze({ref:'V190-REVIEW-SHEET-003#16',kind:'WORDING',change:'example 七月から夏休みです。 → うちの学校は七月から夏休みです。 (with kana and both translations)',
-  why:'Owner note: no universal calendar claim. Claude limited the statement to "our school".'})]);
+  why:'Owner note: no universal calendar claim. Claude limited the statement to "our school".'}),
+ Object.freeze({ref:'V190-REVIEW-SHEET-006#40',kind:'LEVEL',field:'proposedLevel',from:'N3',to:'N4',change:'健康 proposed level N3 → N4',
+  why:'Owner note: "check whether N4 placement better fits the curriculum". Claude judges N4 (a common everyday word); not in Master.'})]);
 // Notes recorded as teaching guidance (no text change now): kept for v1.90 usage-note drafting.
 const GUIDANCE_PATTERN=/Retain N identity and document applicable する construction separately|Retain N;|teach|Teach|record ADV capability|Retain sense-specific|do not teach|distinguish|Distinguish/;
 module.exports=Object.freeze({SCHEMA,CORRECTION_ZH,REVIEW,CONFIRM,GUIDANCE_PATTERN});

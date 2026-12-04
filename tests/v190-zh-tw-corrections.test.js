@@ -32,13 +32,15 @@ const html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8');
 assert(html.indexOf('data/v190-zh-tw-corrections.js')>0&&html.indexOf('data/v190-zh-tw-corrections.js')<html.indexOf('data/n4-batch003.js'));
 // Review-sheet effective entries: accepted words with binding note revisions still pass every blocking check.
 const eff=require('../web/data/v190-effective-entries.js').prepare();
-assert.strictEqual(eff.accepted,200);assert.strictEqual(eff.checks.blocked,0);
+assert.strictEqual(eff.accepted,280);assert.strictEqual(eff.checks.blocked,0);
 assert.strictEqual(eff.revisedByNote,Object.keys(notes.REVIEW).length);
 const iryou=eff.entries.find(e=>e.headword==='医療');assert.strictEqual(iryou.example.japanese,'この町では医療体制が十分に整っていません。');
 assert.strictEqual(eff.entries.find(e=>e.headword==='久々').pos,'N');
 // Changes Claude interpreted, and the 真中 identity change, wait on V190-CONFIRM-SHEET-001.
 const confirm=require('../web/data/v190-confirm-sheets.js');
-assert.deepStrictEqual(notes.CONFIRM.map(c=>c.ref),['V190-CORRECTION-SHEET-003#14','V190-REVIEW-SHEET-001#4','V190-REVIEW-SHEET-002#13','V190-REVIEW-SHEET-003#16']);
+assert.deepStrictEqual(notes.CONFIRM.map(c=>c.ref),['V190-CORRECTION-SHEET-003#14','V190-REVIEW-SHEET-001#4','V190-REVIEW-SHEET-002#13','V190-REVIEW-SHEET-003#16','V190-REVIEW-SHEET-006#40']);
+// An unconfirmed level change is not applied: 健康 stays N3 until V190-CONFIRM-SHEET-002 is accepted.
+{const k=eff.entries.find(e=>e.headword==='健康');assert.strictEqual(k.proposedLevel,confirm.readStore().decisions.some(d=>d.sourceRef==='V190-REVIEW-SHEET-006#40'&&d.decision==='ACCEPT')?'N4':'N3');}
 const confirmCsv=fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V190-CONFIRM-SHEET-001.csv'),'utf8');
 assert.throws(()=>confirm.importSheet(confirmCsv.replace('真中 → 真ん中','真中 → まんなか'),{reviewDate:'2026-12-04',store:{schema:confirm.SCHEMA,decisions:[]}}),/edited or is unknown/);
 // Confirmed identity change (V190-CONFIRM-SHEET-001#1): 真中 → 真ん中 on V001094 and its Core Example; reading unchanged.
