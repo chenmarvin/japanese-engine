@@ -1418,3 +1418,7 @@ A rehearsal into a clean clone, followed by a sweep of the full registered suite
 - v1.90 basic gap words show their level marked provisional, e.g. "N5（暫定）".
 
 Only controlled level values (N3/N4/N5) are rendered. The existing "N3 (provisional)" filter matches every N3-provisional word: 79 before promotion, 1,002 after. The N5/N4 filters include the gap words through `jlpt`. The learning engines (goals, planned sessions, practice) do not depend on JLPT values, so N3 words work in them unchanged; the full suite on the rehearsed promoted copy confirms this. New test `tests/v190-n3-level-app.test.js`, verified in both states.
+
+## v1.90 — PROMOTED: 1,000 words added to Master (2026-12-04)
+
+Owner authorization: "Please add the 1,000 words to Master." Before running it, the full registered suite (369 files) passed both before promotion and on a rehearsed promoted copy at `2484809`. `node scripts/v190-promote.js --authorized` wrote `web/data/n3-batch006-v190.js` and `web/data/n3-batch006-v190-examples.js` and wired them into `master-vocabulary.js` and `index.html`. Master is now **3,000 words** (V000001–V003000; corpus `JE-MASTER-VOCABULARY-N3-3000`). The new words are V002001–V003000 with Core Examples S002001–S003000: N3 923 (`jlpt: N3`, N3-provisional), plus N4 39 and N5 38 basic-gap words (provisional). Existing IDs, headwords, readings and conjugation outputs are unchanged.
