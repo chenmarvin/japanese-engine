@@ -1299,3 +1299,7 @@ Result: 1,000 selected words. The 20 v1.70 reserve words come first, then 980 ra
 ## v1.90 — F9-007 Traditional Chinese meanings for batch 003 (2026-12-04)
 
 Owner decision OD-7: fix the 170 placeholders in v1.90. The placeholder comes from the generator in `web/data/n4-batch003.js` (`'待審：'+meaningEn`). It now reads `web/data/v190-zh-tw-corrections.js`, a generated overlay holding only owner-ACCEPTed `meaningZhTW` corrections, and uses the placeholder only where no correction exists. The browser loads the overlay before the batch. `web/data/v180-master-corrections.js` accepts the `meaningZhTW` field: the current value must be the placeholder, and the proposed value must contain no kana and no 「待審」. It also accepts the `V190-CORRECTION-SHEET-NNN` names. `apply` regenerates the overlay. Claude drafted the 170 meanings in `web/data/v190-zh-tw-drafts.js`. **V190-CORRECTION-SHEET-001–005 are issued** (40/40/40/40/10 rows). Learner-facing data is unchanged until the owner decides. New test `tests/v190-zh-tw-corrections.test.js`.
+
+## v1.90 — local verification (2026-12-04)
+
+The 15-stage verifier passed at `095285ce64e85c0210ef360f03b67c30744705fd` (branch `feature/v1.90-requirements`; sheets 001–003 and correction sheets 001–005 issued), `githubCI: false`.
