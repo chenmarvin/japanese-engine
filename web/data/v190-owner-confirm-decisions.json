@@ -132,6 +132,61 @@
    "reviewerType": "OWNER",
    "reviewerId": "PROJECT_OWNER",
    "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-006",
+   "sheetRow": 1,
+   "sourceRef": "V190-REVIEW-SHEET-016#11",
+   "kind": "IDENTITY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept orthographic normalization to きっかけ; retain reading, lexical identity and provenance; update example and matching kana consistently; verify Master absence before promotion.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-006",
+   "sheetRow": 2,
+   "sourceRef": "V190-REVIEW-SHEET-016#40",
+   "kind": "IDENTITY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept すでに and proposed 出発 example; kana and translations consistent; retain 既に as spelling variant and verify Master absence before promotion.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-006",
+   "sheetRow": 3,
+   "sourceRef": "V190-REVIEW-SHEET-017#6",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept N5 curriculum placement for 教科書; verify Master absence as reported.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-006",
+   "sheetRow": 4,
+   "sourceRef": "V190-REVIEW-SHEET-017#33",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept N5 for 時（とき）as foundational; distinguish 時（じ）time counter; verify Master absence.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-006",
+   "sheetRow": 5,
+   "sourceRef": "V190-REVIEW-SHEET-017#37",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept N5 for 週（しゅう）as foundational time vocabulary; verify Master absence.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
   }
  ]
 }
