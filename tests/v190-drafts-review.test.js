@@ -24,9 +24,9 @@ assert(checks.BLOCK.includes('EXAMPLE_READING_MISSING'));
 // AC-F9-002-02..05: every issued draft passes the blocking checks.
 const c=checks.prepare();
 assert.strictEqual(c.checked,drafts.draftedCount);
-const issued=c.results.filter(r=>r.order<=80);
-assert(issued.every(r=>!r.blocked),'sheet 001–002 drafts pass the blocking checks');
-assert.deepStrictEqual(issued.filter(r=>r.flags.includes('BASIC_LEVEL_GAP')).map(r=>r.headword),['半日','今すぐ','一月','右','顔','九月','五月','考え','三月']);
+const issued=c.results.filter(r=>r.order<=120);
+assert(issued.every(r=>!r.blocked),'issued sheet drafts pass the blocking checks');
+assert.deepStrictEqual(issued.filter(r=>r.flags.includes('BASIC_LEVEL_GAP')).map(r=>r.headword),['半日','今すぐ','一月','右','顔','九月','五月','考え','三月','四月','七月','十一月','十月','十二月','情報','人間','人気']);
 assert.deepStrictEqual(issued.find(r=>r.headword==='関心').info.sameKanaMaster,['V001979']);
 // AC-F9-003-01/02: sheet layout and import validation.
 const sheet=sheets.buildSheet(1);
