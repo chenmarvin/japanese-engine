@@ -1336,3 +1336,7 @@ The full registered suite (368 files) passed file by file at `d4258e1`, after th
     - `n4-candidates-003.js` is frozen source evidence and is unchanged.
 
     The change flows through `identityById` in the generated overlay `v190-zh-tw-corrections.js`, built only from ACCEPTed IDENTITY rows on confirmation sheets. Reading, romaji, ID and provenance are unchanged. The v1.70 review baseline presents the historical headword.
+
+## v1.90 — candidate evidence frozen; local verification (2026-12-04)
+
+The file-by-file sweep at `c5c14e8` found one failure: `v190-n3-candidates.js` excluded words against the *live* Master, so the confirmed 真ん中 headword shifted the ranked counts. Promoting the v1.90 words would have shifted them far more and broken the selection. Fixed at `51e0322`: candidates are now computed against Master as released at v1.80.0 (V000001–V002000, original headwords). Counts and the selection are unchanged, and the test also checks that no selected word is in live Master. The 15-stage verifier passed at `51e0322d1b3e83e3bcb51f23b71b791b301b06e4`, `githubCI: false`.
