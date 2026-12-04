@@ -42,6 +42,8 @@
 
 - `tests/v170-version-identity.test.js` pins package version 1.70.0. It was replaced by `tests/v180-version-identity.test.js` at v1.80.0 (2026-12-04), as `v160-version-identity` was at v1.70.0.
 
+- `tests/v180-version-identity.test.js` pins package version 1.80.0. It was replaced by `tests/v190-version-identity.test.js` at v1.90.0 (2026-12-04).
+
 ## Unregistered but passing (historical, runnable by hand)
 
 - `tests/adaptive-review-timing.test.js`

@@ -1422,3 +1422,7 @@ Only controlled level values (N3/N4/N5) are rendered. The existing "N3 (provisio
 ## v1.90 — PROMOTED: 1,000 words added to Master (2026-12-04)
 
 Owner authorization: "Please add the 1,000 words to Master." Before running it, the full registered suite (369 files) passed both before promotion and on a rehearsed promoted copy at `2484809`. `node scripts/v190-promote.js --authorized` wrote `web/data/n3-batch006-v190.js` and `web/data/n3-batch006-v190-examples.js` and wired them into `master-vocabulary.js` and `index.html`. Master is now **3,000 words** (V000001–V003000; corpus `JE-MASTER-VOCABULARY-N3-3000`). The new words are V002001–V003000 with Core Examples S002001–S003000: N3 923 (`jlpt: N3`, N3-provisional), plus N4 39 and N5 38 basic-gap words (provisional). Existing IDs, headwords, readings and conjugation outputs are unchanged.
+
+## v1.90 — R9-003 version identity 1.90.0 (2026-12-04)
+
+Owner authorization: "Set the version to 1.90.0". `package.json` is now 1.90.0, and the browser title, header and footer read `v1.90.0`. `tests/v190-version-identity.test.js` replaces the v1.80 identity test, which is now listed as retired. The owner also authorized "Merge into main, tag and release v1.90.0", on condition that the local verifier and GitHub CI pass.
