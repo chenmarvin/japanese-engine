@@ -38,6 +38,10 @@
 - `tests/v105-acceptance.test.js`
 - `tests/v160-version-identity.test.js`
 
+## Retired at a version change
+
+- `tests/v170-version-identity.test.js` pins package version 1.70.0. It was replaced by `tests/v180-version-identity.test.js` at v1.80.0 (2026-12-04), as `v160-version-identity` was at v1.70.0.
+
 ## Unregistered but passing (historical, runnable by hand)
 
 - `tests/adaptive-review-timing.test.js`

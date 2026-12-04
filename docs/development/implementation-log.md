@@ -1259,3 +1259,7 @@ The owner wrote ACCEPT on `V180-CORRECTION-SHEET-002` row 1. The note confirms t
 ## v1.80 — F8-005: test-suite time (2026-12-04)
 
 Profiling showed the slowest registered tests spent most of their time rebuilding the same Source005 review-pipeline data (`discover` alone took 119 s inside one test). The inputs are static module data (nothing is read from disk) and every result was confirmed deep-frozen, so `web/data/v180-static-memo.js` computes each result once per argument for `discover`, `stage`, `packets.prepare`, `inventory.plan`, `plan.allocate`, `workbook.prepare` and the AI editorial packet's `prepare`; `validate` compares against a cached canonical JSON of that packet. A call that throws is never cached, so argument validation still runs. No assertion was removed or weakened. Per-file sweep of the registered suite: **589 s → 207 s**, 364/364 files pass (slowest file 162 s → 6 s). The 15-stage verifier passed at `41859dd9839e2ce7ea42a983c4a1034d22f2d9b7` (290 s), `githubCI: false`. F8-005 is complete.
+
+## v1.80 — R8-003 version identity 1.80.0 (2026-12-04)
+
+The owner authorized the release: "All three after check" (version 1.80.0, then merge PR #81, tag and GitHub release once the full local check and GitHub CI pass). `package.json` is now 1.80.0, and the browser title, header and footer read `v1.80.0`. `tests/v180-version-identity.test.js` replaces `tests/v170-version-identity.test.js` in `npm test`; the old test is listed in `docs/development/retired-tests.md`.
