@@ -99,6 +99,39 @@
    "reviewerType": "OWNER",
    "reviewerId": "PROJECT_OWNER",
    "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-005",
+   "sheetRow": 1,
+   "sourceRef": "V190-REVIEW-SHEET-015#21",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept N5 for 緑（みどり） as foundational color vocabulary. Preserve identity and verify absence of duplicates before promotion; level is a curriculum estimate.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-005",
+   "sheetRow": 2,
+   "sourceRef": "V190-REVIEW-SHEET-015#23",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept N5 for 毎年（まいとし） as foundational temporal vocabulary; recognize まいねん as an alternative reading. Preserve identity and verify duplicates.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-005",
+   "sheetRow": 3,
+   "sourceRef": "V190-REVIEW-SHEET-015#31",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept N5 for 何も（なにも） as foundational vocabulary; teach 何も～ない and distinguish affirmative constructions such as 何もかも. Preserve identity.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
   }
  ]
 }

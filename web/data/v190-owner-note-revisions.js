@@ -198,7 +198,33 @@ const REVIEW=Object.freeze({
  'V190-REVIEW-SHEET-015#25':{exZh:'與疾病的抗爭持續了很久。'},
  'V190-REVIEW-SHEET-015#33':{exJa:'最後の一分で形勢が逆転しました。',exKana:'さいごの いっぷんで けいせいが ぎゃくてんしました。',exEn:'The tide turned in the last minute.',exZh:'局勢在最後一分鐘逆轉了。'},
  'V190-REVIEW-SHEET-015#35':{zh:'教育訓練；研習',exZh:'新進員工要接受一個月的教育訓練。'},
- 'V190-REVIEW-SHEET-015#36':{exZh:'上課時我被老師點名了。'}});
+ 'V190-REVIEW-SHEET-015#36':{exZh:'上課時我被老師點名了。'},
+ 'V190-REVIEW-SHEET-016#1':{exZh:'他在馬拉松比賽中名列前茅。'},
+ 'V190-REVIEW-SHEET-016#5':{exJa:'部屋の窓は東南を向いています。',exKana:'へやの まどは とうなんを むいて います。'},
+ 'V190-REVIEW-SHEET-016#6':{exJa:'彼の得点は三点でした。',exKana:'かれの とくてんは さんてんでした。',exEn:'He scored three points.',exZh:'他得了三分。'},
+ 'V190-REVIEW-SHEET-016#8':{exZh:'選舉是民主制度的基礎。'},
+ 'V190-REVIEW-SHEET-016#10':{exJa:'その映画は国内外で人気があります。',exKana:'その えいがは こくないがいで にんきが あります。'},
+ 'V190-REVIEW-SHEET-016#12':{exZh:'這個城鎮的高齡人口正在增加。'},
+ 'V190-REVIEW-SHEET-016#13':{zh:'最終的；最後的'},
+ 'V190-REVIEW-SHEET-016#15':{exZh:'事故發生後，相關車輛接受了檢查。'},
+ 'V190-REVIEW-SHEET-016#17':{zh:'搬遷；遷移；移轉（權利等）'},
+ 'V190-REVIEW-SHEET-016#21':{exEn:'Their opinions coincided.'},
+ 'V190-REVIEW-SHEET-016#25':{exZh:'那座島上有一座大型火山。'},
+ 'V190-REVIEW-SHEET-016#26':{exZh:'我的手機螢幕裂了。'},
+ 'V190-REVIEW-SHEET-016#27':{zh:'消除；解除；紓解'},
+ 'V190-REVIEW-SHEET-016#28':{exEn:'The teacher explained the answer to the question in detail.'},
+ 'V190-REVIEW-SHEET-016#34':{zh:'完整的；完全的；完美的'},
+ 'V190-REVIEW-SHEET-016#38':{exZh:'這場比賽吸引了一萬名觀眾到場。'},
+ 'V190-REVIEW-SHEET-016#39':{exZh:'學校前面豎著一面旗子。'},
+ 'V190-REVIEW-SHEET-017#2':{exEn:'Thank you for your valuable feedback.'},
+ 'V190-REVIEW-SHEET-017#5':{exZh:'這台吸塵器的吸力很強。'},
+ 'V190-REVIEW-SHEET-017#9':{exZh:'刑警來詢問案情。'},
+ 'V190-REVIEW-SHEET-017#12':{exZh:'跑了整整三個小時後，我感覺自己的體力已達極限。'},
+ 'V190-REVIEW-SHEET-017#16':{zh:'勞作；手工製作'},
+ 'V190-REVIEW-SHEET-017#19':{exZh:'提了重物後，我的腰開始痛了。'},
+ 'V190-REVIEW-SHEET-017#20':{exZh:'我跌倒時摔斷了腿部的骨頭。'},
+ 'V190-REVIEW-SHEET-017#29':{exEn:'A senior pointed out my mistake.'},
+ 'V190-REVIEW-SHEET-017#31':{zh:'觀點；視角；角度'}});
 // Changes where Claude completed or interpreted the owner's wording, plus the requested identity change. Each must be
 // confirmed on V190-CONFIRM-SHEET-001 before release (owner rule: identity changes block release until confirmed).
 const CONFIRM=Object.freeze([
@@ -227,7 +253,19 @@ const CONFIRM=Object.freeze([
  Object.freeze({ref:'V190-REVIEW-SHEET-015#23',kind:'LEVEL',field:'proposedLevel',from:'N4',to:'N5',change:'毎年 proposed level N4 → N5',
   why:'Owner note: "consider N5" (basic vocabulary). Claude agrees; not in Master.'}),
  Object.freeze({ref:'V190-REVIEW-SHEET-015#31',kind:'LEVEL',field:'proposedLevel',from:'N4',to:'N5',change:'何も proposed level N4 → N5',
-  why:'Owner note: "consider N5" (basic vocabulary). Claude agrees; not in Master.'})]);
+  why:'Owner note: "consider N5" (basic vocabulary). Claude agrees; not in Master.'}),
+ Object.freeze({ref:'V190-REVIEW-SHEET-016#11',kind:'IDENTITY',change:'new word 切っ掛け → headword きっかけ (reading きっかけ unchanged); example 旅行をきっかけに日本語の勉強を始めました。',
+  why:'Owner note: orthographic normalization to the kana spelling; no Master entry has きっかけ.',
+  apply:Object.freeze({head:'きっかけ',exJa:'旅行をきっかけに日本語の勉強を始めました。'})}),
+ Object.freeze({ref:'V190-REVIEW-SHEET-016#40',kind:'IDENTITY',change:'new word 既に → headword すでに; example 駅に着いたとき、電車はすでに出発していました。 / えきに ついた とき、でんしゃは すでに しゅっぱつして いました。 (translations unchanged)',
+  why:'Owner note: prefer common kana spelling すでに and the clearer 出発 example; no Master entry has すでに.',
+  apply:Object.freeze({head:'すでに',exJa:'駅に着いたとき、電車はすでに出発していました。',exKana:'えきに ついた とき、でんしゃは すでに しゅっぱつして いました。'})}),
+ Object.freeze({ref:'V190-REVIEW-SHEET-017#6',kind:'LEVEL',field:'proposedLevel',from:'N4',to:'N5',change:'教科書 proposed level N4 → N5',
+  why:'Owner note: consider/recommend N5 (basic vocabulary). Claude agrees; not in Master.'}),
+ Object.freeze({ref:'V190-REVIEW-SHEET-017#33',kind:'LEVEL',field:'proposedLevel',from:'N4',to:'N5',change:'時 proposed level N4 → N5',
+  why:'Owner note: consider/recommend N5 (basic vocabulary). Claude agrees; not in Master.'}),
+ Object.freeze({ref:'V190-REVIEW-SHEET-017#37',kind:'LEVEL',field:'proposedLevel',from:'N4',to:'N5',change:'週 proposed level N4 → N5',
+  why:'Owner note: consider/recommend N5 (basic vocabulary). Claude agrees; not in Master.'})]);
 // Notes recorded as teaching guidance (no text change now): kept for v1.90 usage-note drafting.
 const GUIDANCE_PATTERN=/Retain N identity and document applicable する construction separately|Retain N;|teach|Teach|record ADV capability|Retain sense-specific|do not teach|distinguish|Distinguish/;
 module.exports=Object.freeze({SCHEMA,CORRECTION_ZH,REVIEW,CONFIRM,GUIDANCE_PATTERN});
