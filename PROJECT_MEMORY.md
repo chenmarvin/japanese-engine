@@ -31,7 +31,7 @@
 
   247 owner guidance notes from the review sheets are recorded for future usage-note drafting.
 - **Controls:** implementing approved scope is authorized. Merges, version changes, promotions, tags and releases each need explicit owner approval, and all v1.90 authorizations are used up. Owner notes on sheets are binding; AI content never becomes learner-facing without owner decisions.
-- **Next:** v2.00 planning (the rest of N3; usage notes from the 247 guidance notes). It needs a requirements document and owner approval. PR #82 (the v1.80 release record) is superseded by this record.
+- **Pause point (2026-12-04, resume Monday 2026-12-07):** v2.00 requirements are drafted on `feature/v2.00-requirements` (draft PR #85, `docs/requirements/v2.00-requirements.md`). Four owner decisions are open: OD-1 more N3 words or depth only; OD-2 which of the 247 teaching notes become usage notes; OD-3 する-verb support; OD-4 version number. The owner asked to **clarify these before answering**, so resume by asking what they want clarified. No v2.00 implementation has started.
 
 ## Owner working agreements (portable; from the owner's standing instructions)
 
