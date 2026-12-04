@@ -150,7 +150,31 @@ const REVIEW=Object.freeze({
  'V190-REVIEW-SHEET-011#17':{exZh:'我去比賽現場為朋友加油。'},
  'V190-REVIEW-SHEET-011#20':{en:'how many times; how many degrees',zh:'幾次；幾度'},
  'V190-REVIEW-SHEET-011#30':{exJa:'ほかの人が感染しないように、マスクをしています。',exKana:'ほかの ひとが かんせんしないように、マスクを して います。',exEn:'I wear a mask so others do not get infected.',exZh:'我戴著口罩，以免其他人受到感染。'},
- 'V190-REVIEW-SHEET-011#31':{exZh:'報告的繳交期限是星期五。'}});
+ 'V190-REVIEW-SHEET-011#31':{exZh:'報告的繳交期限是星期五。'},
+ 'V190-REVIEW-SHEET-012#5':{exZh:'我們在學校進行了地震演練。'},
+ 'V190-REVIEW-SHEET-012#8':{exJa:'彼は留学する決意を固めました。',exKana:'かれは りゅうがくする けついを かためました。',exEn:'He firmly resolved to study abroad.',exZh:'他下定決心要去留學。'},
+ 'V190-REVIEW-SHEET-012#13':{exEn:'Thunder is a natural phenomenon.',exZh:'雷聲是一種自然現象。'},
+ 'V190-REVIEW-SHEET-012#14':{exZh:'這本書由五章構成。'},
+ 'V190-REVIEW-SHEET-012#21':{exZh:'為了因應災害，我備有水。'},
+ 'V190-REVIEW-SHEET-012#22':{exZh:'我去買了做咖哩的食材。'},
+ 'V190-REVIEW-SHEET-012#26':{exZh:'我參考了前輩的意見。'},
+ 'V190-REVIEW-SHEET-012#27':{zh:'剩餘部分；剩下的東西'},
+ 'V190-REVIEW-SHEET-012#29':{exZh:'父親擔任合唱團指揮。'},
+ 'V190-REVIEW-SHEET-012#32':{exZh:'這起事故無人死亡。'},
+ 'V190-REVIEW-SHEET-012#38':{zh:'耳朵；聽力'},
+ 'V190-REVIEW-SHEET-013#3':{zh:'周圍；周遭；周遭的人'},
+ 'V190-REVIEW-SHEET-013#4':{exZh:'姊姊到銀行任職了。'},
+ 'V190-REVIEW-SHEET-013#7':{zh:'重大的；嚴重的'},
+ 'V190-REVIEW-SHEET-013#9':{zh:'出演；登台表演；參與節目演出'},
+ 'V190-REVIEW-SHEET-013#11':{zh:'勝負；競賽；較量',exZh:'直到最後都不知道勝負。'},
+ 'V190-REVIEW-SHEET-013#13':{zh:'章；篇章'},
+ 'V190-REVIEW-SHEET-013#18':{exZh:'我不太能相信他說的話。'},
+ 'V190-REVIEW-SHEET-013#21':{exJa:'この道は速度制限が厳しいです。',exKana:'この みちは そくどせいげんが きびしいです。'},
+ 'V190-REVIEW-SHEET-013#24':{exJa:'実験は成功しました。',exKana:'じっけんは せいこうしました。',exEn:'The experiment was a success.',exZh:'實驗成功了。'},
+ 'V190-REVIEW-SHEET-013#28':{exZh:'醫生拯救著許多生命。'},
+ 'V190-REVIEW-SHEET-013#29':{zh:'請求；要求給付；請款',exZh:'我被要求支付修理費。'},
+ 'V190-REVIEW-SHEET-013#34':{exZh:'請選出一個正確的答案。'},
+ 'V190-REVIEW-SHEET-013#40':{exZh:'我代替部長出席了會議。'}});
 // Changes where Claude completed or interpreted the owner's wording, plus the requested identity change. Each must be
 // confirmed on V190-CONFIRM-SHEET-001 before release (owner rule: identity changes block release until confirmed).
 const CONFIRM=Object.freeze([
@@ -168,7 +192,12 @@ const CONFIRM=Object.freeze([
   why:'Owner note: "consider N5 as foundational curriculum placement". Claude agrees (basic word); not in Master.'}),
  Object.freeze({ref:'V190-REVIEW-SHEET-011#20',kind:'WORDING',change:'何度 example 何度も電話しましたが、出ませんでした。 → 富士山に何度登ったことがありますか。 / ふじさんに なんど のぼった ことが ありますか。 / How many times have you climbed Mount Fuji? / 你爬過富士山幾次？',
   why:'Owner note: distinguish 何度 from 何度も and teach 何度も separately. Claude replaced the 何度も example with one using 何度 alone.',
-  apply:Object.freeze({exJa:'富士山に何度登ったことがありますか。',exKana:'ふじさんに なんど のぼった ことが ありますか。',exEn:'How many times have you climbed Mount Fuji?',exZh:'你爬過富士山幾次？'})})]);
+  apply:Object.freeze({exJa:'富士山に何度登ったことがありますか。',exKana:'ふじさんに なんど のぼった ことが ありますか。',exEn:'How many times have you climbed Mount Fuji?',exZh:'你爬過富士山幾次？'})}),
+ Object.freeze({ref:'V190-REVIEW-SHEET-012#12',kind:'LEVEL',field:'proposedLevel',from:'N3',to:'N4',change:'現金 proposed level N3 → N4',
+  why:'Owner note: "Consider earlier curriculum placement." Claude judges N4 (everyday word); not in Master.'}),
+ Object.freeze({ref:'V190-REVIEW-SHEET-013#29',kind:'WORDING',change:'請求 example English "I was billed for the repair." → "I was asked to pay for the repair."',
+  why:'Owner note: an actual bill is not explicit (Chinese changed to 我被要求支付修理費。). Claude aligned the English to match.',
+  apply:Object.freeze({exEn:'I was asked to pay for the repair.'})})]);
 // Notes recorded as teaching guidance (no text change now): kept for v1.90 usage-note drafting.
 const GUIDANCE_PATTERN=/Retain N identity and document applicable する construction separately|Retain N;|teach|Teach|record ADV capability|Retain sense-specific|do not teach|distinguish|Distinguish/;
 module.exports=Object.freeze({SCHEMA,CORRECTION_ZH,REVIEW,CONFIRM,GUIDANCE_PATTERN});

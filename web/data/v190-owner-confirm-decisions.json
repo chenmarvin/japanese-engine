@@ -55,6 +55,28 @@
    "reviewerType": "OWNER",
    "reviewerId": "PROJECT_OWNER",
    "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-003",
+   "sheetRow": 1,
+   "sourceRef": "V190-REVIEW-SHEET-011#9",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept. Accept N5 placement for 何か as a foundational indefinite pronoun; preserve identity and examples. Verify Master absence before promotion; JLPT level is a curriculum estimate.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-003",
+   "sheetRow": 2,
+   "sourceRef": "V190-REVIEW-SHEET-011#20",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept. Accept the proposed four-field example replacement exactly as supplied. 何度（なんど） asks how many times; 何度も means repeatedly/many times. Japanese, kana, English and Chinese align. Teach 何度も separately; preserve identity and snapshot.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
   }
  ]
 }

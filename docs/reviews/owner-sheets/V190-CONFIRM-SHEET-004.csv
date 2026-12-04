@@ -1,0 +1,3 @@
+﻿sheet_id,row,source_ref,kind,change,why,owner_decision,owner_note
+V190-CONFIRM-SHEET-004,1,V190-REVIEW-SHEET-012#12,LEVEL,現金 proposed level N3 → N4,"Owner note: ""Consider earlier curriculum placement."" Claude judges N4 (everyday word); not in Master.",,
+V190-CONFIRM-SHEET-004,2,V190-REVIEW-SHEET-013#29,WORDING,"請求 example English ""I was billed for the repair."" → ""I was asked to pay for the repair.""",Owner note: an actual bill is not explicit (Chinese changed to 我被要求支付修理費。). Claude aligned the English to match.,,

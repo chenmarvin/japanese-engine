@@ -1359,3 +1359,7 @@ While drafting 問う, the verb engine produced 問った/問って for the て-
 ## v1.90 — review sheets 010–011 imported; confirmation sheet 003 issued (2026-12-04)
 
 80/80 ACCEPT (440 accepted words). 14 binding refinements were added, for 111 revised entries in total. Among them: new owner-written examples for 圧力 and 感染, the gender-neutral 応援 translation, and 問う's English "Age does not matter.". Verification requested in the notes: 父親, 母親, 料金, 何, 何か and 何度 are not in Master. 防止, 思い, 期限 and 急 only share readings with different Master words (帽子, 重い, 機嫌, and 九/球/旧). **V190-CONFIRM-SHEET-003** (2 rows) covers 何か N4 → N5 (the owner suggested N5) and a new 何度 example without 何度も, which Claude wrote after the owner asked to teach 何度も separately. Confirmation items can now carry proposed wording (`apply`), applied only after ACCEPT.
+
+## v1.90 — review sheets 012–013 and confirmation sheet 003 imported; confirmation sheet 004 issued (2026-12-04)
+
+80/80 ACCEPT (520 accepted words). 24 binding refinements were added, for 135 revised entries in total. Among them: owner-written examples for 決意, 成功 and 制限; 現象's English becomes "Thunder is a natural phenomenon." because 雷 is ambiguous. Confirmation sheet 003 ACCEPTed 何か N4 → N5 and the new 何度 example (富士山に何度登ったことがありますか。), and both are applied. 選択 vs V000302 洗濯 (laundry) was checked: different words. **V190-CONFIRM-SHEET-004** (2 rows) covers 現金 N3 → N4 (the owner suggested earlier placement) and 請求's English, aligned to the owner's Chinese ("I was asked to pay for the repair.").
