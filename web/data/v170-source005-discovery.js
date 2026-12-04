@@ -7,8 +7,14 @@ const master=require('./v170-master-baseline.js');
 const key=r=>JSON.stringify([r.japanese.normalize('NFKC').trim(),r.kana.normalize('NFKC').trim()]);
 const excludedKeys=new Set([...master.entries,...queue.records].map(key));
 const excludedSourceIds=new Set(queue.records.map(r=>String(r.sourceEntryId)));
+// v1.80 F8-005: the inputs are static module data and the result is deeply frozen, so it is computed once per limit.
+const cache=new Map();
 function discover(limit=500){
   if(!Number.isSafeInteger(limit)||limit<0||limit>40000)throw new RangeError('limit must be an integer from 0 to 40000');
+  if(!cache.has(limit))cache.set(limit,compute(limit));
+  return cache.get(limit);
+}
+function compute(limit){
   const seenKeys=new Set(),seenEntries=new Set(),records=[];
   const excludedReasons={masterOrReserveSurface:0,reserveSourceEntry:0,duplicateSurface:0,duplicateSourceEntry:0,invalidSourceRecord:0};
   let eligibleEvidenceCount=0;

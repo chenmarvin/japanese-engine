@@ -3,7 +3,7 @@
 // A packet is not a review decision, and contains no synthetic approval.
 const staging=require('./v170-source005-review-staging.js');
 const workflow=require('./v170-staged-review-workflow.js');
-function prepare(limit=500){
+const prepare=require('./v180-static-memo.js').memoStatic(function prepare(limit=500){
  const staged=staging.stage(limit);
  const records=staged.records.map(r=>Object.freeze({
   selectionId:r.selectionId,
@@ -53,7 +53,7 @@ function prepare(limit=500){
   reviewerApprovalImplied:false,
   promotionPerformed:false
  });
-}
+});
 function evaluatePacketReviews(packets,limit=500){
  if(!Array.isArray(packets))throw new TypeError('packets must be an array');
  return workflow.assess(packets.map(p=>p&&p.review),limit);

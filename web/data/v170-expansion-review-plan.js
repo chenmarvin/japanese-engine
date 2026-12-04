@@ -3,7 +3,7 @@
 // Slots are review assignments, not approved or promoted vocabulary.
 const inventory=require('./v170-expansion-inventory.js');
 const targetSize=500;
-function allocate(batchSize=100){
+const allocate=require('./v180-static-memo.js').memoStatic(function allocate(batchSize=100){
  if(!Number.isSafeInteger(batchSize)||batchSize<1||batchSize>targetSize)throw new RangeError('batchSize must be an integer from 1 to 500');
  const source=inventory.plan();
  const required=source.neededCount;
@@ -25,5 +25,5 @@ function allocate(batchSize=100){
   batchCount:batches.length,batches:Object.freeze(batches),
   linguisticApprovalCount:0,coreExampleApprovalCount:0,
   promotionAllowed:false,promotionPerformed:false});
-}
+});
 module.exports=Object.freeze({allocate});

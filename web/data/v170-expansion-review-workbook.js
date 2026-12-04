@@ -14,7 +14,7 @@ if(new Set(allDrafts.map(r=>r.selectionId)).size!==allDrafts.length)throw new Er
 const draftById=new Map(allDrafts.map(r=>[r.selectionId,r]));
 const reserve=new Map(queue.records.map(r=>[r.selectionId,r]));
 const discovery=new Map(packets.prepare().records.map(r=>[r.selectionId,r]));
-function prepare(batchSize=100){
+const prepare=require('./v180-static-memo.js').memoStatic(function prepare(batchSize=100){
  const allocation=plan.allocate(batchSize);
  const batches=allocation.batches.map(b=>Object.freeze({
   batchId:b.batchId,
@@ -50,7 +50,7 @@ function prepare(batchSize=100){
   batchCount:batches.length,recordCount:batches.reduce((n,b)=>n+b.count,0),
   provisionalContentCount:batches.flatMap(b=>b.records).filter(r=>r.status==='PROVISIONAL_CONTENT_PENDING_REVIEW').length,
   batches:Object.freeze(batches),approvalImplied:false,promotionPerformed:false});
-}
+});
 function supplementary(batchSize=25,limit=100){
  const pool=require('./v170-distinct-candidate-pool.js');
  const batches=pool.reviewBatches(limit,batchSize);
