@@ -16,7 +16,7 @@ assert(n3.every(e=>e.jlpt==='N4'));
 const app=fs.readFileSync(path.join(__dirname,'..','web','app.js'),'utf8'),html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8');
 assert(app.includes("(j==='all'||v.jlpt===j||(j==='N3P'&&v.curriculumLevel==='N3-provisional'))"),'N3 (provisional) filter matches the field; jlpt filters unchanged');
 assert(html.includes('<option value="N3P">N3 (provisional)</option>'));
-assert(app.includes("v.curriculumLevel==='N3-provisional'?`<span class=\"chip curriculum-level\">"),'word page shows the provisional level');
+assert(app.includes("if(v.curriculumLevel==='N3-provisional')return(v.jlpt==='N3'?'':")&&app.includes('${levelChips(v)}'),'word page shows the provisional level');
 // The promotion builder is the source of the field (the batch is generated, not edited by hand).
 const promotion=require('../web/data/v170-promotion.js').prepare();
 const batch=require('../web/data/n4-batch005-v170.js');

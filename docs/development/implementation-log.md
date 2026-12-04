@@ -1409,3 +1409,12 @@ A rehearsal into a clean clone, followed by a sweep of the full registered suite
 - **v1.80 assertions that must stay pinned** are now restricted to V000001–V002000: the 622-verb conjugation hash, the original six grammar-pattern outputs, the six-pattern selection over the 2,000 Core Examples, the 79 N3-tier words, and "the v1.80 Master is N5/N4 only".
 - **Adjective count:** 255 v1.80 adjectives plus the promoted ones.
 - **Master metadata:** after promotion `developmentExpansion` is v1.90/N3 (1,000), and v1.70 moves to `previousExpansion`.
+
+## v1.90 — F9-005 N3 level in the app (2026-12-04)
+
+`levelChips(v)` in `web/app.js` renders level chips on the word page and in list rows. Because there is no official JLPT list, provisional levels are always marked:
+- v1.70 N3-tier words keep their N4 chip plus "N3（暫定）", as in v1.80;
+- v1.90 N3 words show only "N3（暫定）", with no redundant N3 chip;
+- v1.90 basic gap words show their level marked provisional, e.g. "N5（暫定）".
+
+Only controlled level values (N3/N4/N5) are rendered. The existing "N3 (provisional)" filter matches every N3-provisional word: 79 before promotion, 1,002 after. The N5/N4 filters include the gap words through `jlpt`. The learning engines (goals, planned sessions, practice) do not depend on JLPT values, so N3 words work in them unchanged; the full suite on the rehearsed promoted copy confirms this. New test `tests/v190-n3-level-app.test.js`, verified in both states.
