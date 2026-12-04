@@ -32,7 +32,7 @@ const html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8');
 assert(html.indexOf('data/v190-zh-tw-corrections.js')>0&&html.indexOf('data/v190-zh-tw-corrections.js')<html.indexOf('data/n4-batch003.js'));
 // Review-sheet effective entries: accepted words with binding note revisions still pass every blocking check.
 const eff=require('../web/data/v190-effective-entries.js').prepare();
-assert.strictEqual(eff.accepted,280);assert.strictEqual(eff.checks.blocked,0);
+{const store=require('../web/data/v190-review-sheets.js').readStore();assert.strictEqual(eff.accepted,new Set(store.decisions.filter(d=>d.decision==='ACCEPT').map(d=>d.order)).size);}assert.strictEqual(eff.checks.blocked,0);
 assert.strictEqual(eff.revisedByNote,Object.keys(notes.REVIEW).length);
 const iryou=eff.entries.find(e=>e.headword==='医療');assert.strictEqual(iryou.example.japanese,'この町では医療体制が十分に整っていません。');
 assert.strictEqual(eff.entries.find(e=>e.headword==='久々').pos,'N');

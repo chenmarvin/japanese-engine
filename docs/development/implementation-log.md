@@ -1347,3 +1347,7 @@ The file-by-file sweep at `c5c14e8` found one failure: `v190-n3-candidates.js` e
 - 20 binding refinements ("Accept with … refinement: X = …") are added to `v190-owner-note-revisions.js`, for 78 revised entries in total. Notes phrased as "… may be …" (衛星, 確実, 基地, 実力) are optional and leave the text unchanged. All 280 effective entries pass the blocking checks.
 - Verification requested in the notes: 胸, 健康, 交通 and 作家 are not in Master.
 - 健康's level: the owner asked whether N4 fits better. Claude judges N4, and the change N3 → N4 is on **V190-CONFIRM-SHEET-002**. Level changes apply only after confirmation; `v190-effective-entries.js` now supports confirmed LEVEL changes.
+
+## v1.90 — review sheets 008–009 and confirmation sheet 002 imported (2026-12-04)
+
+80/80 ACCEPT (360 accepted words). 19 binding refinements were added, for 97 revised entries in total. One is a kana-spacing change: 大使's example uses たいしとして. Confirmation sheet 002 ACCEPTed 健康 N3 → N4, which is now applied in the effective entries. Verification requested in the notes: 西, 道路, 二つ and 馬 are not in Master. 伝統 differs from V000978 電灯 (でんとう, electric light), which only shares its reading. All 360 effective entries pass the blocking checks.

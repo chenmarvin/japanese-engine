@@ -117,7 +117,26 @@ const REVIEW=Object.freeze({
  'V190-REVIEW-SHEET-007#18':{zh:'國界；國境'},
  'V190-REVIEW-SHEET-007#23':{zh:'差距；差異；差額（依語境）'},
  'V190-REVIEW-SHEET-007#24':{zh:'採用；錄取；聘用',exZh:'她獲得那家公司的聘用。'},
- 'V190-REVIEW-SHEET-007#32':{exZh:'牙齒治療花了一個月。'}});
+ 'V190-REVIEW-SHEET-007#32':{exZh:'牙齒治療花了一個月。'},
+ 'V190-REVIEW-SHEET-008#8':{exZh:'我修正了報告中的錯誤。'},
+ 'V190-REVIEW-SHEET-008#9':{exZh:'我們在鎮上的集會中討論了新公園。'},
+ 'V190-REVIEW-SHEET-008#17':{zh:'障礙；故障；身心障礙（依語境）'},
+ 'V190-REVIEW-SHEET-008#19':{exZh:'今年有五位新進員工加入公司。'},
+ 'V190-REVIEW-SHEET-008#21':{exZh:'情況危險，請壓低身體。'},
+ 'V190-REVIEW-SHEET-008#23':{exZh:'人生中會遇到各種各樣的事情。'},
+ 'V190-REVIEW-SHEET-008#28':{exZh:'每天練習終於有了成果。'},
+ 'V190-REVIEW-SHEET-008#29':{zh:'成立；達成（協議等）',exZh:'兩家公司達成了合約。'},
+ 'V190-REVIEW-SHEET-008#35':{exZh:'太陽在西方落下。'},
+ 'V190-REVIEW-SHEET-008#38':{exZh:'我的專業領域是經濟學。'},
+ 'V190-REVIEW-SHEET-009#5':{exZh:'許多人贊成那個意見。'},
+ 'V190-REVIEW-SHEET-009#11':{exKana:'かれは にほんの たいしとして フランスに すんで います。'},
+ 'V190-REVIEW-SHEET-009#18':{zh:'緊接在……之後；剛……之後'},
+ 'V190-REVIEW-SHEET-009#20':{zh:'緊接在……之前；就在……之前',exZh:'我就在考試前感冒了。'},
+ 'V190-REVIEW-SHEET-009#27':{exZh:'哥哥去年離開父母，開始獨立生活。'},
+ 'V190-REVIEW-SHEET-009#34':{exZh:'我請市政府核發了證明書。'},
+ 'V190-REVIEW-SHEET-009#36':{exZh:'明天我要在課堂上發表研究成果。'},
+ 'V190-REVIEW-SHEET-009#38':{zh:'損害；受害；災損（依語境）'},
+ 'V190-REVIEW-SHEET-009#40':{exZh:'緊急時請使用這座樓梯。'}});
 // Changes where Claude completed or interpreted the owner's wording, plus the requested identity change. Each must be
 // confirmed on V190-CONFIRM-SHEET-001 before release (owner rule: identity changes block release until confirmed).
 const CONFIRM=Object.freeze([

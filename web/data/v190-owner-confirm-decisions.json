@@ -44,6 +44,17 @@
    "reviewerType": "OWNER",
    "reviewerId": "PROJECT_OWNER",
    "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-002",
+   "sheetRow": 1,
+   "sourceRef": "V190-REVIEW-SHEET-006#40",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept N3 → N4 for 健康（けんこう） as an everyday foundational curriculum word; retain noun and な-adjective capability. Level is a curriculum estimate, not official JLPT classification. Verify Master absence before promotion.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
   }
  ]
 }
