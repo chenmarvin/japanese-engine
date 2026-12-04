@@ -101,3 +101,25 @@ node scripts/v180-usage-notes.js status
 **Usage sheet 003 (2026-12-03):** 23 usage notes drafted from your notes on correction sheet 001 (学習する, 失格になる, 首尾よく, 若返る, not teaching 娯楽する …). Same columns and decisions as sheets 001–002.
 
 **Correction sheet 002 (2026-12-03):** one row. 私見's example sentence has a comma in the Japanese (これは私見ですが、改善が必要です。) that its kana line lacks. Proposed: add the comma to the kana line; nothing else changes. Sheets from 002 on use a general layout (field / current_value / proposed_value). Write `ACCEPT`, `REJECT` or `DEFER`.
+
+## v1.90 review sheets (N3 expansion, from 2026-12-04)
+
+`V190-REVIEW-SHEET-NNN.csv` holds 40 complete entries per sheet. 25 sheets cover the 1,000 new words. Each row is one word as it would enter Master: headword, reading, romaji, part of speech, proposed level, English and Traditional Chinese meanings, and one Core Example in Japanese, kana and both translations. All text was drafted by Claude, except the 20 v1.70 reserve words on sheet 001, which reuse the text you accepted in v1.70. Automated checks have already passed: reading matches JMdict, the word conjugates, the example uses the word, and the kana line matches the sentence including punctuation.
+
+- `check_flags` lists things for you to look at: another Master word with the same reading or spelling, or a basic N5/N4 word missing from Master (confirm the level; decision OD-6).
+- `proposed_level`: N3 for expansion words; N5 or N4 for basic words Master lacks. All levels are provisional, since there is no official list.
+- Write one decision in `owner_decision`:
+  - `ACCEPT`: add this word as shown. If you add a note, it is binding and its changes are applied (as in v1.70).
+  - `REVISE`: change something first. Say what in `owner_note`, for example "meaning_en: …", "example: …" or "level N4".
+  - `REJECT`: do not add this word. The next ranked word replaces it on a later sheet.
+  - `DEFER`: decide later.
+  - Leave it blank if undecided.
+- Do not edit the other columns. Import refuses edited draft columns; put every change in `owner_note`.
+
+## v1.90 correction sheets: Traditional Chinese meanings (2026-12-04)
+
+`V190-CORRECTION-SHEET-001`–`005` (170 rows). These released words show 「待審：<English>」 instead of a Traditional Chinese meaning. `proposed_value` is Claude's draft, and `evidence` gives the English meaning it must match. Write `ACCEPT` (use the proposal), `REJECT` or `DEFER`. To use a different wording, write `ACCEPT` and put your wording in `owner_note`; notes are binding. Do not edit `proposed_value` itself.
+
+## v1.90 confirmation sheet (2026-12-04)
+
+`V190-CONFIRM-SHEET-001` (4 rows) covers changes I derived from your notes where I had to complete or interpret wording, plus the 真中 → 真ん中 headword change you asked for. `change` shows exactly what would be applied. Write `ACCEPT` to confirm it, `REVISE` with a note to change it, or `REJECT` to keep the previous text. The headword change blocks release until it is confirmed.

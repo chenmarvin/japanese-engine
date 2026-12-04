@@ -1,4 +1,4 @@
-(function(root,factory){const d=factory(typeof module==='object'&&module.exports?require('./n4-batch003.js'):root.JapaneseN4Batch003);if(typeof module==='object'&&module.exports)module.exports=d;else root.JapaneseN4Examples003Reviewed003=d;})(typeof globalThis!=='undefined'?globalThis:this,function(b){
+(function(root,factory){const d=factory(typeof module==='object'&&module.exports?require('./n4-batch003.js'):root.JapaneseN4Batch003,typeof module==='object'&&module.exports?require('./v190-zh-tw-corrections.js'):root.JapaneseV190ZhTwCorrections);if(typeof module==='object'&&module.exports)module.exports=d;else root.JapaneseN4Examples003Reviewed003=d;})(typeof globalThis!=='undefined'?globalThis:this,function(b,fix){
 const rows=[
 ['ほとんど','宿題はほとんど終わりました。','しゅくだいはほとんどおわりました。','作業幾乎都做完了。','I have finished almost all of my homework.'],
 ['ほめる','先生は私の作文をほめてくれました。','せんせいはわたしのさくぶんをほめてくれました。','老師稱讚了我的作文。','My teacher praised my composition.'],
@@ -42,7 +42,9 @@ const rows=[
 ['森','森の中を一時間歩きました。','もりのなかをいちじかんあるきました。','在森林裡走了一個小時。','I walked in the forest for an hour.']
 ];
 const vocab=b.entries.slice(80,120);if(rows.length!==40)throw new Error('Slice 003 must contain exactly 40 reviewed rows');
-const sentences=vocab.map((v,i)=>{const x=rows[i];if(x[0]!==v.japanese)throw new Error('Reviewed example order mismatch for '+v.id+' expected '+v.japanese+' got '+x[0]);return Object.freeze({id:'S'+String(1081+i).padStart(6,'0'),jlpt:'N4',japanese:x[1],kana:x[2],translations:Object.freeze({'zh-TW':x[3],en:x[4]}),tags:Object.freeze(['n4','contextual','batch003','slice003']),status:'Reviewed',source:'Japanese Engine v0.35 contextual Core Example linguistic review slice 003.',confidence:'High',grammarLinks:Object.freeze([])})});
+// v1.90: an owner-confirmed headword change (e.g. 真中 → 真ん中) also updates the headword inside its Core Example.
+const idOf=v=>fix&&fix.identityById&&fix.identityById[v.id];
+const sentences=vocab.map((v,i)=>{const x=rows[i],c=idOf(v),head=c?c.from:v.japanese;if(x[0]!==head||(c&&v.japanese!==c.to))throw new Error('Reviewed example order mismatch for '+v.id+' expected '+head+' got '+x[0]);return Object.freeze({id:'S'+String(1081+i).padStart(6,'0'),jlpt:'N4',japanese:c?x[1].split(c.from).join(c.to):x[1],kana:x[2],translations:Object.freeze({'zh-TW':x[3],en:x[4]}),tags:Object.freeze(['n4','contextual','batch003','slice003']),status:'Reviewed',source:'Japanese Engine v0.35 contextual Core Example linguistic review slice 003.',confidence:'High',grammarLinks:Object.freeze([])})});
 const links=vocab.map((v,i)=>Object.freeze({sentenceId:'S'+String(1081+i).padStart(6,'0'),vocabularyId:v.id,role:'primary',surfaceForm:v.japanese}));
 return Object.freeze({schemaVersion:'0.3',batchId:'N4-B003-EXAMPLES-REVIEWED-003',sentences:Object.freeze(sentences),links:Object.freeze(links)});
 });

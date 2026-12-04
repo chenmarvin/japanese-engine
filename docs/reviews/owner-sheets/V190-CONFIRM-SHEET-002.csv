@@ -1,0 +1,2 @@
+﻿sheet_id,row,source_ref,kind,change,why,owner_decision,owner_note
+V190-CONFIRM-SHEET-002,1,V190-REVIEW-SHEET-006#40,LEVEL,健康 proposed level N3 → N4,"Owner note: ""check whether N4 placement better fits the curriculum"". Claude judges N4 (a common everyday word); not in Master.",ACCEPT,"Accept N3 → N4 for 健康（けんこう） as an everyday foundational curriculum word; retain noun and な-adjective capability. Level is a curriculum estimate, not official JLPT classification. Verify Master absence before promotion."

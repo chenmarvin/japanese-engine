@@ -171,7 +171,7 @@ The historical v1.50 section above records the released v1.50 baseline. Do not r
 
 Details: `docs/development/implementation-log.md` (v1.70 sections) and `docs/v170-ai-linguistic-editorial-governance.md`.
 
-## v1.80 — teach the 2,000 words better (requirements approved 2026-12-03)
+## v1.80 — teach the 2,000 words better (released 2026-12-04)
 
 Requirements baseline: `docs/requirements/v1.80-requirements.md` (approved with all recommended decisions: separate curriculum-level field, 6 → 12 explained grammar patterns, usage notes ratified in batches of about 40, N3 expansion deferred to v1.90, 10 adjective forms).
 
@@ -181,7 +181,21 @@ Requirements baseline: `docs/requirements/v1.80-requirements.md` (approved with 
 - [x] F8-004 — Grammar explanations for six more patterns, chosen by example usage (6 → 12) (2026-12-03).
 - [x] F8-003 — Curriculum level for 79 N3-tier words: `curriculumLevel: N3-provisional`, "N3 (provisional)" filter (2026-12-03).
 - [x] F8-005 — Quality maintenance: 私見 example kana, test suite 589 s → 207 s, retired-test inventory (2026-12-04).
-- [ ] R8-003 — Version identity 1.80.0.
-- [ ] R8-004 — v1.80 release acceptance and regression.
+- [x] R8-003 — Version identity 1.80.0 (2026-12-04).
+- [x] R8-004 — Release acceptance: 15-stage verifier and GitHub CI PASS on `1409841`; PR #81 merged as `b13406d`; tag and release `v1.80.0` (2026-12-04).
 
-Merge, version change, tag and release each require explicit owner authorization.
+## v1.90 — first N3 vocabulary expansion (requirements approved 2026-12-04)
+
+Requirements baseline: `docs/requirements/v1.90-requirements.md`. Owner decisions: 1,000 words (2,000 → 3,000), JMdict frequency evidence, `jlpt: "N3"` with a provisional label, one review row per word, the 20 v1.70 reserve words first.
+
+- [x] R9-002 — Documentation alignment: README and roadmap (2026-12-04); PR #82 awaits owner approval.
+- [x] F9-006 — Tooling: local verifier accepts `feature/v1.90-*`; CI runs through PR #83 (2026-12-04).
+- [x] F9-001 — Source006 snapshot (32,979 JMdict pairs, CC BY-SA 4.0) and 20,270 ranked candidates (2026-12-04).
+- [ ] F9-002 — Selection and complete-entry drafting with automated checks.
+- [ ] F9-003 — Owner review sheets (about 25).
+- [ ] F9-005 — N3 level in the app.
+- [ ] F9-004 — Promotion (V002001–V003000), after owner authorization.
+- [ ] R9-003 — Version identity 1.90.0.
+- [ ] R9-004 — Release acceptance.
+
+Promotion, merge, version change, tag and release each require explicit owner authorization.
