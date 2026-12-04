@@ -33,6 +33,29 @@
 - **Controls:** implementing approved scope is authorized. Merges, version changes, promotions, tags and releases each need explicit owner approval, and all v1.90 authorizations are used up. Owner notes on sheets are binding; AI content never becomes learner-facing without owner decisions.
 - **Next:** v2.00 planning (the rest of N3; usage notes from the 247 guidance notes). It needs a requirements document and owner approval. PR #82 (the v1.80 release record) is superseded by this record.
 
+## Owner working agreements (portable; from the owner's standing instructions)
+
+These used to live only in one computer's Claude Code memory; they are recorded here so every session on any machine follows them.
+
+- **Commit and push** all work at the end of every task (the feature branch; never `main` directly).
+- **Approvals:** implementing approved scope is fine. Every promotion into Master, version change, merge, tag and GitHub release needs the owner's explicit approval, and each authorization covers only the release it names.
+- **Owner sheets:**
+  - Only the owner fills `owner_decision`. Ambiguous answers (AGREE, OK) are refused.
+  - ACCEPT plus a note means accept with the note's changes. Notes are binding.
+  - Where Claude must complete or interpret wording, or where an identity, spelling or level changes, the change goes on a confirmation sheet first. Identity changes block release until confirmed.
+  - Notes phrased "may", "could", "optional", "also acceptable" or "if desired" are optional, and the text stays as it is.
+  - Notes asking to "verify Master absence" or to "check V0xxxxx" are verified and the result reported.
+- **Alt-links:** the owner delegates `alt:` alternate-spelling choices to Claude's judgement.
+- **Drafting style** (learned from v1.90 notes):
+  - Translations must be faithful: add nothing the Japanese doesn't say.
+  - Use natural Taiwanese Traditional Chinese and avoid false friends (東洋, 工作, 質量, 東西, 演出).
+  - Use neutral English: no assumed gender, job titles, rental, exams or a universal calendar.
+  - Examples use the target word directly rather than a compound, where possible.
+  - Write として without a space.
+  - Link verb-derived nouns to their verbs instead of giving them automatic suru meanings.
+- **Never fabricate:** never invent citations or owner decisions; AI content is never learner-facing without an owner decision.
+- **Housekeeping:** delete the owner's `*:Zone.Identifier` files in `docs/reviews/owner-sheets`; never commit them.
+
 The dated entries below are historical handoff records; when they conflict with this section, this section is current.
 
 **Project authorization preference (2026-10-29):** Treat requests and explicit authorizations as project-level context that persists across conversations where this memory is available. Before asking for routine details or renewed approval, inspect this memory, the current handoff, and prior recorded authorization. Continue already-authorized local development and verification without session-by-session reapproval. Record scope and boundaries here when they change. This preference cannot override platform/environment permission gates or grant access the tools do not provide; request escalation only when the actual platform requires it.
