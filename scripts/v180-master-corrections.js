@@ -22,6 +22,7 @@ function apply(){
  for(const b of BATCHES){
   const file=path.join(root,'web','data',b);let s=fs.readFileSync(file,'utf8');
   for(const c of reg.values()){
+   if(c.field==='exampleKana')continue;
    const id=c.masterId,i=s.indexOf('"id": "'+id+'"');if(i<0)continue;
    const seg=s.slice(i,s.indexOf('"baseForm"',i));
    const from='"'+c.field+'": "'+c.from+'"',to='"'+c.field+'": "'+c.to+'"';
@@ -32,9 +33,12 @@ function apply(){
   fs.writeFileSync(file,s);
  }
  // Example corrections apply through the promotion builder; regenerate the generated v1.70 batches.
- let regenerated=false;
- if([...reg.values()].some(c=>c.field==='exampleKana')){require('./v170-promote.js').run([]);regenerated=true;}
- return {corrections:reg.size,changed,alreadyApplied:already,regeneratedV170Batches:regenerated};
+ const examples=[...reg.values()].filter(c=>c.field==='exampleKana');let regenerated=false;
+ if(examples.length){require('./v170-promote.js').run([]);regenerated=true;}
+ // Confirm each example correction landed in the regenerated sentence.
+ const ex=require(path.join(root,'web','data','n4-batch005-v170-examples.js'));delete require.cache[require.resolve(path.join(root,'web','data','n4-batch005-v170-examples.js'))];
+ for(const c of examples){const l=ex.links.find(x=>x.vocabularyId===c.masterId),sen=l&&ex.sentences.find(x=>x.id===l.sentenceId);if(!sen||sen.kana!==c.to)throw new Error(c.masterId+': example kana correction did not apply');}
+ return {corrections:reg.size,changed,alreadyApplied:already,exampleCorrections:examples.length,regeneratedV170Batches:regenerated};
 }
 if(require.main===module){
  const [action,...args]=process.argv.slice(2);

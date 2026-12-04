@@ -312,6 +312,19 @@
       "reviewerId": "PROJECT_OWNER",
       "reviewDate": "2026-12-03",
       "ownerNote": "Accept usage pattern, but correct kana こうだい to こうたい for 交代 in the linked Master record through controlled correction. Preserve snapshot. Both 運転を交代する and 選手が交代する are valid; English for the latter: players change over / a player is replaced."
+    },
+    {
+      "sheetId": "V180-CORRECTION-SHEET-002",
+      "sheetRow": 1,
+      "masterId": "V001784",
+      "field": "exampleKana",
+      "from": "これは しけんですが かいぜんが ひつようです。",
+      "to": "これは しけんですが、かいぜんが ひつようです。",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-04",
+      "ownerNote": "Accept the proposed punctuation-only correction to exampleKana: これは しけんですが、かいぜんが ひつようです。 The Japanese example contains a comma after が; the proposed kana matches its punctuation and readings (私見＝しけん、改善＝かいぜん、必要＝ひつよう). Preserve the existing spacing, sentence meaning, master ID and all other fields. Apply the proposed value through the controlled correction workflow and verify against S001784 after import."
     }
   ]
 }

@@ -1251,3 +1251,7 @@ Owner decision OD-1, option A. The promotion builder (`web/data/v170-promotion.j
 ## v1.80 — local verification (2026-12-03)
 
 The 15-stage verifier (`scripts/v170-verify-local.js`) passed at `7c651357ffa4164f5d065c0b7780548a687cf0e6` (F8-004 complete) and at `f490fd00b2fe924ef734ff065bc33bd49e35d769` (F8-003, generic correction sheets, retired-test inventory); `githubCI: false`.
+
+## v1.80 — correction sheet 002 imported (2026-12-04)
+
+The owner wrote ACCEPT on `V180-CORRECTION-SHEET-002` row 1. The note confirms the proposal (これは しけんですが、かいぜんが ひつようです。) and asks to keep the spacing, meaning, Master ID and all other fields, apply the change through the controlled workflow, and check it against S001784. The import was recorded in `web/data/v180-owner-correction-decisions.json` (review date 2026-12-04). `apply` regenerated the v1.70 batches through the promotion builder. The only data change is the S001784 `kana` line in `web/data/n4-batch005-v170-examples.js`; S001784's Japanese and V001784's record are unchanged. `apply` now reports example corrections separately and checks each one against the regenerated sentence. New test `tests/v180-master-corrections.test.js` covers all 25 ratified corrections (23 POS, 1 kana, 1 example kana). This completes the F8-005 私見 item.
