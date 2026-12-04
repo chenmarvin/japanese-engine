@@ -1,0 +1,5 @@
+﻿sheet_id,row,source_ref,kind,change,why,owner_decision,owner_note
+V190-CONFIRM-SHEET-001,1,V190-CORRECTION-SHEET-003#14,IDENTITY,headword 真中 → 真ん中 (reading まんなか unchanged),"Owner note: ""Prefer conventional 真ん中 display via controlled identity change; reading まんなか.""",,
+V190-CONFIRM-SHEET-001,2,V190-REVIEW-SHEET-001#4,WORDING,meaning zh-TW 不小心；疏忽 → 不小心（的）；疏忽（的）,"Owner note: ""Chinese add 不小心的；疏忽的"". Claude merged the adjectival forms into one wording.",,
+V190-CONFIRM-SHEET-001,3,V190-REVIEW-SHEET-002#13,WORDING,example zh-TW 我簽了新房間的租約。 → 我簽了新房間的合約。,Owner note: the Japanese does not say rental. Claude chose 合約 instead of 租約.,,
+V190-CONFIRM-SHEET-001,4,V190-REVIEW-SHEET-003#16,WORDING,example 七月から夏休みです。 → うちの学校は七月から夏休みです。 (with kana and both translations),"Owner note: no universal calendar claim. Claude limited the statement to ""our school"".",,

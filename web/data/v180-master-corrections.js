@@ -36,7 +36,13 @@ function latest(source=storeData){const m=new Map();for(const e of history(sourc
 // authorized on a correction sheet or, when the owner explicitly asks for one in a note, on another v1.80 sheet.
 function registry(source=storeData){
  const out=new Map();
- for(const e of latest(source).values())if(e.decision==='ACCEPT')out.set(e.masterId+'|'+e.field,{masterId:e.masterId,field:e.field,from:e.from,to:e.to,ref:e.sheetId+'#'+e.sheetRow,ownerNote:e.ownerNote});
+ // v1.90: a binding owner note on a meaningZhTW row replaces the proposed wording (v190-owner-note-revisions.js).
+ const revised=require('./v190-owner-note-revisions.js').CORRECTION_ZH;
+ for(const e of latest(source).values())if(e.decision==='ACCEPT'){
+  const ref=e.sheetId+'#'+e.sheetRow,to=e.field==='meaningZhTW'&&revised[ref]?revised[ref]:e.to;
+  if(e.field==='meaningZhTW'&&(!to.trim()||/待審/.test(to)||KANA_CHAR.test(to)))throw new Error('Invalid zh-TW revision '+ref);
+  out.set(e.masterId+'|'+e.field,{masterId:e.masterId,field:e.field,from:e.from,to,ref,ownerNote:e.ownerNote,revisedByNote:to!==e.to});
+ }
  return out;
 }
 // The value a historical source record implies for a Master field, after ratified corrections.

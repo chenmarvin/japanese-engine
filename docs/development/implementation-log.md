@@ -1303,3 +1303,15 @@ Owner decision OD-7: fix the 170 placeholders in v1.90. The placeholder comes fr
 ## v1.90 — local verification (2026-12-04)
 
 The 15-stage verifier passed at `095285ce64e85c0210ef360f03b67c30744705fd` (branch `feature/v1.90-requirements`; sheets 001–003 and correction sheets 001–005 issued), `githubCI: false`.
+
+## v1.90 — sheets returned: review 001–003 and correction 001–005 imported (2026-12-04)
+
+- **Review sheets:** 120/120 ACCEPT, recorded in `web/data/v190-owner-review-decisions.json` (all snapshots valid).
+  - Binding notes are in `web/data/v190-owner-note-revisions.js` (REVIEW): 34 entries change examples, translations, meanings, or POS (久々 → N).
+  - 23 notes are teaching guidance, recorded verbatim for usage-note drafting: "Retain N identity and document applicable する construction separately", 割に patterns, 所々 adverbial use.
+  - Verification asked for in the notes was done. None of the 120 duplicates a Master word. The flagged Master IDs are different words: 関心 vs 感心 (V001979); 自身 vs 地震 (V000831) and 自信 (V001794).
+  - `web/data/v190-effective-entries.js` applies the revisions, and all 120 effective entries pass the blocking checks again.
+- **Correction sheets:** 170/170 ACCEPT. 32 notes give the owner's preferred wording, which replaces the proposal through the registry (`revisedByNote`). Two notes repeat the proposal unchanged (または, 虫), and one is teaching guidance with no wording change (開く: teach 会議を開く).
+  - `apply` regenerated `web/data/v190-zh-tw-corrections.js`. **No Master record shows a 「待審」 placeholder any more.**
+  - `web/data/v170-master-baseline.js` now presents the historical text for these records, so the frozen v1.70 review chain (AI full-entry snapshots) is unchanged.
+- **Confirmation needed:** four changes go on `V190-CONFIRM-SHEET-001` before release (`web/data/v190-confirm-sheets.js`): the 真中 → 真ん中 headword change on released record V001094, and three wordings Claude interpreted (不注意 meaning, 契約 example translation, 七月 example).

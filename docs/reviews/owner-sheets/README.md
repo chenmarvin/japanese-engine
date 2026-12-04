@@ -119,3 +119,7 @@ node scripts/v180-usage-notes.js status
 ## v1.90 correction sheets: Traditional Chinese meanings (2026-12-04)
 
 `V190-CORRECTION-SHEET-001`–`005` (170 rows). These released words show 「待審：<English>」 instead of a Traditional Chinese meaning. `proposed_value` is Claude's draft, and `evidence` gives the English meaning it must match. Write `ACCEPT` (use the proposal), `REJECT` or `DEFER`. To use a different wording, write `ACCEPT` and put your wording in `owner_note`; notes are binding. Do not edit `proposed_value` itself.
+
+## v1.90 confirmation sheet (2026-12-04)
+
+`V190-CONFIRM-SHEET-001` (4 rows) covers changes I derived from your notes where I had to complete or interpret wording, plus the 真中 → 真ん中 headword change you asked for. `change` shows exactly what would be applied. Write `ACCEPT` to confirm it, `REVISE` with a note to change it, or `REJECT` to keep the previous text. The headword change blocks release until it is confirmed.

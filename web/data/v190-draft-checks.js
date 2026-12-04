@@ -27,8 +27,11 @@ function usesWord(d,forms){
 }
 let cached=null;
 function prepare(){
- if(cached)return cached;
- const drafts=require('./v190-drafts.js').prepare().drafts;
+ if(!cached)cached=check(require('./v190-drafts.js').prepare().drafts);
+ return cached;
+}
+// Run the checks over any list of entries shaped like drafts (drafts, or owner-revised effective entries).
+function check(drafts){
  const morph=require('../morphology-engine.js');
  const src=require('./v190-source-snapshot-006.js').records();
  // A word matches Source006 by its spelling and reading, or by its JMdict entry and reading (kana-written words
@@ -62,7 +65,6 @@ function prepare(){
    blocked:flags.some(f=>BLOCK.includes(f))});
  });
  const counts={};results.forEach(r=>r.flags.forEach(f=>counts[f]=(counts[f]||0)+1));
- cached=Object.freeze({schema:SCHEMA,checked:results.length,blocked:results.filter(r=>r.blocked).length,counts:Object.freeze(counts),results:Object.freeze(results)});
- return cached;
+ return Object.freeze({schema:SCHEMA,checked:results.length,blocked:results.filter(r=>r.blocked).length,counts:Object.freeze(counts),results:Object.freeze(results)});
 }
-module.exports=Object.freeze({SCHEMA,BLOCK,INFO,kanaRunCheck,usesWord,prepare});
+module.exports=Object.freeze({SCHEMA,BLOCK,INFO,kanaRunCheck,usesWord,check,prepare});
