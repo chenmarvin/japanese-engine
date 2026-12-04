@@ -1315,3 +1315,7 @@ The 15-stage verifier passed at `095285ce64e85c0210ef360f03b67c30744705fd` (bran
   - `apply` regenerated `web/data/v190-zh-tw-corrections.js`. **No Master record shows a 「待審」 placeholder any more.**
   - `web/data/v170-master-baseline.js` now presents the historical text for these records, so the frozen v1.70 review chain (AI full-entry snapshots) is unchanged.
 - **Confirmation needed:** four changes go on `V190-CONFIRM-SHEET-001` before release (`web/data/v190-confirm-sheets.js`): the 真中 → 真ん中 headword change on released record V001094, and three wordings Claude interpreted (不注意 meaning, 契約 example translation, 七月 example).
+
+## v1.90 — sheets 004–005 issued (2026-12-04)
+
+The full registered suite (368 files) passed file by file at `d4258e1`, after the zh-TW corrections. Drafts 121–200 follow the owner's sheet 001–003 notes: natural Taiwanese wording, no claims the Japanese doesn't make, examples that use the target word directly, no universal calendar or regional claims. **V190-REVIEW-SHEET-004 and -005 are issued.** `tests/v190-drafts-review.test.js` now derives the basic-level flags from the proposed levels instead of pinning a list.
