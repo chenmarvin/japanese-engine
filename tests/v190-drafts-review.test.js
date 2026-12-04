@@ -1,0 +1,44 @@
+'use strict';
+// v1.90 F9-002 (drafting and checks) and F9-003 (review sheets).
+const assert=require('assert');
+const drafts=require('../web/data/v190-drafts.js').prepare();
+const checks=require('../web/data/v190-draft-checks.js');
+const sheets=require('../web/data/v190-review-sheets.js');
+// AC-F9-002-06: drafts are AI-drafted and not learner-facing; reserve words reuse v1.70 accepted text.
+assert.strictEqual(drafts.learnerFacing,false);
+assert(drafts.drafts.every(d=>d.aiDrafted===true));
+assert(drafts.drafts.slice(0,20).every(d=>/^V170_ACCEPTED_DRAFT \(V170R\d{3}\)$/.test(d.draftSource)));
+assert(drafts.drafts.length>=40&&drafts.drafts.every((d,i)=>d.order===i+1),'drafts are a contiguous prefix of the selection');
+// AC-F9-002-04: the kana-run check (the v1.80 私見 defect is caught; spacing alone is not a mismatch).
+assert.strictEqual(checks.kanaRunCheck('これは私見ですが、改善が必要です。','これは しけんですが かいぜんが ひつようです。'),false);
+assert.strictEqual(checks.kanaRunCheck('これは私見ですが、改善が必要です。','これは しけんですが、かいぜんが ひつようです。'),true);
+assert.strictEqual(checks.kanaRunCheck('駅は右にあります。','えきは ひだりに あります。'),true,'readings of kanji are not checked here, only kana runs and punctuation');
+assert.strictEqual(checks.kanaRunCheck('彼はクラスの委員です。','かれは くらすの いいんです。'),false,'katakana must stay katakana');
+// AC-F9-002-04: the example must use the word.
+assert.strictEqual(checks.usesWord({headword:'環境',pos:'N',example:{japanese:'静かな場所です。'}},[]),false);
+assert.strictEqual(checks.usesWord({headword:'迫る',pos:'V1',example:{japanese:'締め切りが迫っています。'}},[]),true);
+// AC-F9-002-02..05: every issued draft passes the blocking checks.
+const c=checks.prepare();
+assert.strictEqual(c.checked,drafts.draftedCount);
+const issued=c.results.filter(r=>r.order<=40);
+assert(issued.every(r=>!r.blocked),'sheet 001 drafts pass the blocking checks');
+assert.deepStrictEqual(issued.filter(r=>r.flags.includes('BASIC_LEVEL_GAP')).map(r=>r.headword),['半日','今すぐ','一月','右']);
+assert.deepStrictEqual(issued.find(r=>r.headword==='関心').info.sameKanaMaster,['V001979']);
+// AC-F9-003-01/02: sheet layout and import validation.
+const sheet=sheets.buildSheet(1);
+assert.strictEqual(sheet.sheetId,'V190-REVIEW-SHEET-001');assert.strictEqual(sheet.rows.length,40);
+const csv=sheets.toCsv(sheet),store={schema:sheets.SCHEMA,decisions:[]};
+const set=(row,val)=>csv.split('\n').map((l,i)=>i===row?l.replace(/,,(\r?)$/,','+val+'$1'):l).join('\n');
+const opts={reviewDate:'2026-12-04',store};
+assert.strictEqual(sheets.importSheet(csv,opts).pending,40);
+assert.deepStrictEqual(sheets.importSheet(set(1,'ACCEPT,'),opts).counts,{ACCEPT:1});
+assert.strictEqual(sheets.importSheet(set(2,'REVISE,use a different example'),opts).entries[0].ownerNote,'use a different example');
+assert.throws(()=>sheets.importSheet(set(1,'OK,'),opts),/ambiguous/);
+assert.throws(()=>sheets.importSheet(set(1,'REVISE,'),opts),/REVISE needs an owner_note/);
+assert.throws(()=>sheets.importSheet(csv.replace('at that time; in those days','at that time'),opts),/was edited/);
+assert.throws(()=>sheets.importSheet(csv,{reviewDate:'2026-12-04',store:{schema:sheets.SCHEMA,decisions:[{sheetId:'V190-REVIEW-SHEET-001'}]}}),/already imported/);
+// An issued sheet file matches what the module would build now (no stale snapshot).
+const fs=require('fs'),path=require('path'),file=path.join(__dirname,'..','docs','reviews','owner-sheets','V190-REVIEW-SHEET-001.csv');
+if(fs.existsSync(file)){const issuedCsv=fs.readFileSync(file,'utf8');const t=require('../web/data/v170-owner-ratification.js').parseCsv(issuedCsv);
+ const snap=t[0].indexOf('snapshot');t.slice(1).forEach((row,i)=>assert.strictEqual(row[snap],sheet.rows[i].snapshot,'issued sheet row '+(i+1)+' snapshot is current'));}
+console.log('PASS: v1.90 drafts and review sheets — '+drafts.draftedCount+' drafts, kana-run/usage/translation checks, sheet 001 export and import validation');

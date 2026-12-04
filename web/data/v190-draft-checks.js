@@ -1,0 +1,65 @@
+'use strict';
+// v1.90 F9-002: automated checks that run before a draft reaches the owner (AC-F9-002-02 to -05).
+// BLOCK flags keep a draft off the review sheet until it is fixed; INFO flags are shown to the owner on the sheet.
+const SCHEMA='V190-DRAFT-CHECKS-1';
+const POS=Object.freeze(['V1','V2','V3','A-i','A-na','N','ADV','CONJ','PRON','EXP','Q','DET','Expression','Prenoun']);
+const BLOCK=Object.freeze(['POS_INVALID','ROMAJI_INVALID','SOURCE_PAIR_MISSING','CONJUGATION_FAILED','EXAMPLE_KANA_MISMATCH',
+ 'EXAMPLE_MISSING_WORD','TRANSLATION_INVALID','DUPLICATE_DRAFT']);
+const INFO=Object.freeze(['SAME_KANA_MASTER','SAME_HEADWORD_MASTER','BASIC_LEVEL_GAP']);
+const KANA=/[ぁ-ゖァ-ヺー]/;
+const PUNCT=/[、。？！「」・…]/g;
+const norm=s=>String(s).normalize('NFKC').trim();
+// Every kana run and punctuation mark of the Japanese sentence must appear, in order, in the kana line.
+function kanaRunCheck(japanese,kana){
+ if(!/^[ぁ-ゖァ-ヺー 、。？！「」・…]+$/.test(kana))return false;
+ if((japanese.match(PUNCT)||[]).join('')!==(kana.match(PUNCT)||[]).join(''))return false;
+ const compact=kana.replace(/ /g,'');let at=0;
+ for(const run of japanese.match(/[ぁ-ゖァ-ヺー]+/g)||[]){const i=compact.indexOf(run,at);if(i<0)return false;at=i+run.length;}
+ return true;
+}
+// The example must use the word: the headword itself, one of its generated forms, or (verbs/i-adjectives) its stem.
+function usesWord(d,forms){
+ const s=d.example.japanese;
+ if(s.includes(d.headword))return true;
+ if(forms.some(f=>f.surface&&s.includes(f.surface)))return true;
+ if(/^V[123]$/.test(d.pos)||d.pos==='A-i'){const stem=d.headword.slice(0,-1);if(stem.length&&s.includes(stem))return true;}
+ return false;
+}
+let cached=null;
+function prepare(){
+ if(cached)return cached;
+ const drafts=require('./v190-drafts.js').prepare().drafts;
+ const morph=require('../morphology-engine.js');
+ const src=require('./v190-source-snapshot-006.js').records();
+ // A word matches Source006 by its spelling and reading, or by its JMdict entry and reading (kana-written words
+ // such as むしろ, whose JMdict pair is 寧ろ|むしろ).
+ const source=new Set([...src.map(r=>norm(r.japanese)+'|'+norm(r.kana)),...src.map(r=>r.entryId+'#'+norm(r.kana))]);
+ const master=require('./master-vocabulary.js').entries;
+ const byKana=new Map(),byHead=new Map();
+ for(const e of master){for(const [m,k] of [[byKana,norm(e.kana)],[byHead,norm(e.japanese)]]){if(!m.has(k))m.set(k,[]);m.get(k).push(e.id);}}
+ const seen=new Map();
+ const results=drafts.map(d=>{
+  const flags=[],info={};
+  if(!POS.includes(d.pos))flags.push('POS_INVALID');
+  if(!/^[a-z' -]+$/.test(d.romaji||''))flags.push('ROMAJI_INVALID');
+  if(!source.has(norm(d.headword)+'|'+norm(d.kana))&&!source.has(d.entryId+'#'+norm(d.kana)))flags.push('SOURCE_PAIR_MISSING');
+  let forms=[];
+  try{const g=morph.generate({id:'V190-'+d.entryId,japanese:d.headword,kana:d.kana,baseForm:d.headword,pos:d.pos});forms=g.forms||[];
+   if(/^(V[123]|A-i|A-na)$/.test(d.pos)&&!forms.length)flags.push('CONJUGATION_FAILED');}catch(_){if(/^(V[123]|A-i|A-na)$/.test(d.pos))flags.push('CONJUGATION_FAILED');}
+  if(!kanaRunCheck(d.example.japanese,d.example.kana))flags.push('EXAMPLE_KANA_MISMATCH');
+  if(!usesWord(d,forms))flags.push('EXAMPLE_MISSING_WORD');
+  const texts=[d.meanings.en,d.meanings['zh-TW'],d.example.en,d.example['zh-TW']];
+  if(texts.some(t=>!t||!String(t).trim()||/待審|TODO|TBD/i.test(t))||KANA.test(d.meanings['zh-TW'])||KANA.test(d.example['zh-TW'])||KANA.test(d.meanings.en)||KANA.test(d.example.en))flags.push('TRANSLATION_INVALID');
+  const key=norm(d.headword)+'|'+norm(d.kana);
+  if(seen.has(key))flags.push('DUPLICATE_DRAFT');seen.set(key,d.order);
+  if(byKana.has(norm(d.kana))){flags.push('SAME_KANA_MASTER');info.sameKanaMaster=byKana.get(norm(d.kana));}
+  if(byHead.has(norm(d.headword))){flags.push('SAME_HEADWORD_MASTER');info.sameHeadwordMaster=byHead.get(norm(d.headword));}
+  if(d.proposedLevel!=='N3')flags.push('BASIC_LEVEL_GAP');
+  return Object.freeze({order:d.order,entryId:d.entryId,headword:d.headword,flags:Object.freeze(flags),info:Object.freeze(info),
+   blocked:flags.some(f=>BLOCK.includes(f))});
+ });
+ const counts={};results.forEach(r=>r.flags.forEach(f=>counts[f]=(counts[f]||0)+1));
+ cached=Object.freeze({schema:SCHEMA,checked:results.length,blocked:results.filter(r=>r.blocked).length,counts:Object.freeze(counts),results:Object.freeze(results)});
+ return cached;
+}
+module.exports=Object.freeze({SCHEMA,BLOCK,INFO,kanaRunCheck,usesWord,prepare});
