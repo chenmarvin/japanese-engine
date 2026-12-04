@@ -2,16 +2,17 @@
 
 **Purpose:** Current cross-session handoff context for humans and coding agents.  
 **Repository:** `chenmarvin/japanese-engine`  
-**Recorded published integration baseline:** `main` @ `75d11b5` (v1.70.0 release merge `727c4b0` + release docs PR #80)  
-**Current package:** `1.80.0` on `feature/v1.80-requirements` (release authorized 2026-12-04, pending check/CI/merge); `main` is `1.70.0`  
-**Latest published baseline:** `v1.70.0` — PR #79 merged into `main` as `727c4b05235c33e27ef8e8d77020693ab6df41a3`, tag `v1.70.0`, GitHub release published 2026-12-02 (historical tags and releases preserved)  
+**Recorded published integration baseline:** `main` @ `b13406d` (v1.80.0 release merge of PR #81)  
+**Current package:** `1.80.0` (released)  
+**Latest published baseline:** `v1.80.0`: PR #81 merged into `main` as `b13406d27f36cba79ab21e254085bdf04ecbeba5`, annotated tag `v1.80.0`, GitHub release published 2026-12-04 (earlier tags and releases kept)
 **Last synchronized:** 2026-12-04
 
 ## Current state (read first — 2026-12-04)
 
-- **Released:** v1.70.0 (2026-12-02). Master Vocabulary 2,000 records (V000001–V002000), 2,000 primary Core Examples. `main` @ `75d11b5`.
-- **In development:** v1.80 on branch `feature/v1.80-requirements` (draft PR #81). Requirements `docs/requirements/v1.80-requirements.md` APPROVED 2026-12-03 with all recommended decisions (OD-1 `curriculumLevel` field; OD-2 6 → 12 explained grammar patterns; OD-3 usage notes in batches of ~40; OD-4 N3 expansion deferred to v1.90; OD-5 10 adjective forms).
-- **v1.80 release authorization (owner, 2026-12-04):** "All three after check": version 1.80.0 (done), full local check plus GitHub CI, then merge PR #81 into `main`, tag `v1.80.0` and publish the GitHub release. Stop if any check fails. Later merges, tags or releases need new approval.
+- **Released:** v1.80.0 (2026-12-04): adjective conjugation (12 forms), 108 owner-ratified usage notes, 12 explained grammar patterns (Help topics: 71), N3-provisional curriculum level for 79 words, 25 ratified data corrections, test suite 589 s → 207 s. The 15-stage verifier and GitHub CI passed on `1409841`; merged as `b13406d` (tree identical); tag and release `v1.80.0`. Next: v1.90 (N3 expansion, OD-4); it needs a requirements document and owner approval.
+- **Previously released:** v1.70.0 (2026-12-02). Master Vocabulary 2,000 records (V000001–V002000), 2,000 primary Core Examples. `main` @ `75d11b5`.
+- **v1.80 (released):** branch `feature/v1.80-requirements`, PR #81 merged. Requirements `docs/requirements/v1.80-requirements.md` APPROVED 2026-12-03 with all recommended decisions (OD-1 `curriculumLevel` field; OD-2 6 → 12 explained grammar patterns; OD-3 usage notes in batches of ~40; OD-4 N3 expansion deferred to v1.90; OD-5 10 adjective forms).
+- **v1.80 release authorization (owner, 2026-12-04):** "All three after check". Carried out on 2026-12-04; it is now used up. Any later merge, tag or release needs new approval.
 - **v1.80 progress (2026-12-04):** R8-002, F8-001, F8-002, F8-004, F8-003 and F8-005 are implemented; all owner sheets imported (usage 001–003, correction 001–002); 15-stage verifier PASS at `41859dd`. Remaining: R8-003 version 1.80.0 and R8-004 release acceptance/merge/tag. Each needs explicit owner approval.
 - **Order:** R8-002 documentation → F8-001 adjective conjugation → F8-002 usage guidance → F8-004 grammar explanations → F8-003 curriculum level → F8-005 maintenance → R8-003 version 1.80.0 → R8-004 release acceptance.
 - **Controls:** implementing the approved scope is authorized; merges, version changes, tags and releases each need explicit owner approval. Owner notes on sheets are binding; AI content never becomes learner-facing without owner decisions.

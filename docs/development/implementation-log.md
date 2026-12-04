@@ -1263,3 +1263,7 @@ Profiling showed the slowest registered tests spent most of their time rebuildin
 ## v1.80 — R8-003 version identity 1.80.0 (2026-12-04)
 
 The owner authorized the release: "All three after check" (version 1.80.0, then merge PR #81, tag and GitHub release once the full local check and GitHub CI pass). `package.json` is now 1.80.0, and the browser title, header and footer read `v1.80.0`. `tests/v180-version-identity.test.js` replaces `tests/v170-version-identity.test.js` in `npm test`; the old test is listed in `docs/development/retired-tests.md`.
+
+## v1.80.0 released (2026-12-04)
+
+Under the owner's authorization ("All three after check"), the 15-stage local verifier passed at `14098418539a3a8d1348817940442b567be9aa19` and GitHub Actions CI (run 47250587375) succeeded on the same commit. PR #81 was marked ready and merged into `main` with a merge commit as `b13406d27f36cba79ab21e254085bdf04ecbeba5` (parents `75d11b5`, `1409841`). The merged tree is identical to the verified commit. Annotated tag `v1.80.0` and the GitHub release "Japanese Engine v1.80.0 — adjectives, usage guidance, 12 grammar patterns" are published. This record was added on `docs/v1.80.0-release-record`, which needs owner approval to merge.
