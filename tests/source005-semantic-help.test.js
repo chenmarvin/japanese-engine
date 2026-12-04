@@ -12,10 +12,10 @@ const cases=[
  ['S001395','HT000036','実際の結果は私たちの予想から大きくかけ離れていました。']
 ];
 
-assert.strictEqual(help.topics.length,63);
+assert.strictEqual(help.topics.length,71); // v1.80 adds HT000064–HT000071 (adjective conjugation, grammar)
 assert.deepStrictEqual(
  help.topics.map(t=>t.id),
- Array.from({length:63},(_,i)=>'HT'+String(i+1).padStart(6,'0'))
+ Array.from({length:71},(_,i)=>'HT'+String(i+1).padStart(6,'0'))
 );
 
 for(const [id,helpId,ja] of cases){

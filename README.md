@@ -55,9 +55,11 @@ An item counts as implemented only after its acceptance criteria and applicable 
 
 ## Status
 
-**Design Baseline v0.1 — established 2026-09-16.**
+**Latest release: v1.70.0 (2026-12-02).** Master Vocabulary: 2,000 controlled records (JLPT N5–N4 curriculum), each with one primary Core Example in Japanese, Traditional Chinese and English. See the [v1.70.0 release](https://github.com/chenmarvin/japanese-engine/releases/tag/v1.70.0).
 
-Application implementation follows this baseline.
+**In development: v1.80**, "teach the 2,000 words better" (adjective conjugation, usage guidance, grammar explanations, curriculum levels). Requirements: `docs/requirements/v1.80-requirements.md`; progress: `docs/roadmap.md`.
+
+The design baseline above (v0.1, established 2026-09-16) remains the architectural foundation.
 
 ## Current release and development status
 

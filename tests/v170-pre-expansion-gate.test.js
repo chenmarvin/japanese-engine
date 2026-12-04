@@ -33,6 +33,7 @@ for (const p of promotion.mappings) {
   assert.strictEqual(r.japanese, p.japanese);
   assert.strictEqual(r.kana, p.kana);
   assert.strictEqual(v.japanese, p.japanese);
-  assert.strictEqual(v.kana, p.kana);
+  // v1.80 owner-ratified corrections (V001187 交代 こうだい -> こうたい) apply over the historical promotion.
+  assert.strictEqual(v.kana, require('../web/data/v180-master-corrections.js').expected(p.vocabularyId, 'kana', p.kana));
 }
 console.log('PASS: v1.70 frozen-prefix gate preserves first 1500 Master entries and 330 Source005 reviewed promotions');

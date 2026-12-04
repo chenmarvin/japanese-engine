@@ -1,8 +1,8 @@
 const assert=require('assert'),engine=require('../web/morphology-engine.js');
 const cases=[
   [{id:'VTEST','japanese':'食べる',kana:'たべる',baseForm:'食べる',pos:'V2'},'verb',17],
-  [{baseForm:'高い',pos:'A-i'},'adjective',10],
-  [{baseForm:'静か',pos:'A-na'},'adjective',10],
+  [{baseForm:'高い',pos:'A-i'},'adjective',12],
+  [{baseForm:'静か',pos:'A-na'},'adjective',12],
   [{baseForm:'学生',pos:'N'},'noun-copula',8],
   [{baseForm:'とても',pos:'ADV'},'lexical',0],
   [{baseForm:'そして',pos:'CONJ'},'lexical',0],

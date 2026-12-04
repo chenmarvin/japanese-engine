@@ -1175,3 +1175,91 @@ The 15-stage verifier passed on the promotion commit `2a3dcdf199e3692230c1519fbf
 ## v1.70.0 released (2026-12-02)
 
 Owner instruction: "do all three once the full check passes". After the full local verifier passed on the promotion commit `2a3dcdf`, the version was bumped to 1.70.0 (`09c6037`). Draft PR #79 (`feature/v1.70-integrated-learning` → `main`) was updated, marked ready, and both GitHub Actions "Full regression (Node 22)" runs passed on `09c6037`. It was merged with a merge commit (preserving the owner-decision history) as `727c4b05235c33e27ef8e8d77020693ab6df41a3`, whose tree is identical to the CI-tested commit. Annotated tag `v1.70.0` was pushed and the GitHub release "Japanese Engine v1.70.0 — 2,000-word Master" was published.
+
+## v1.80 — requirements approved; R8-002 documentation alignment (2026-12-03)
+
+Actual model: Claude Opus 5.5 (`claude-opus-5-5`). Release docs PR #80 passed both GitHub Actions runs and was merged into `main` (`75d11b5`) with owner approval. Drafted `docs/requirements/v1.80-requirements.md` (theme: teach the 2,000 words better; F8-001 adjective conjugation, F8-002 usage guidance from 105 owner review notes, F8-003 curriculum level for 79 N3-tier words, F8-004 grammar explanations, F8-005 maintenance, R8-001..R8-004). The owner approved it with all recommendations (OD-1..OD-5) and asked to start with documentation.
+
+R8-002: AC-R8-002-01 — `docs/roadmap.md` marks the v1.60 section historical (v1.60.0 was released after it was written) and adds v1.70 (released) and v1.80 (checklist) sections. AC-R8-002-03 — README status now states v1.70.0 released with 2,000 words and v1.80 in development; `PROJECT_MEMORY.md` gains a "Current state (read first)" block and an updated baseline header. AC-R8-002-02 — this entry. No tests read these documents; no code or data changed.
+
+## v1.80 — F8-001 adjective conjugation (2026-12-03)
+
+Actual model: Claude Opus 5.5 (`claude-opus-5-5`). **Correction to the requirements draft:** adjectives already had an engine (`web/adjective-engine.js`, released v0.12, reached through `morphology-engine.js`) with 10 forms by key. The draft's claim that adjectives had no forms came from testing the verb-only engine. The real gaps were no stable form IDs, no readings, no te-form/conditional, no applicability notes, a suffix-based いい rule (would turn かわいい into かわよくない on a kana path) and 同じ getting な.
+
+- `web/adjective-forms.js`: registry AF001–AF012; AF001–AF010 are the released keys and labels unchanged, AF011 te-form and AF012 conditional added (owner decision OD-5).
+- `web/adjective-engine.js`: いい-type stems by explicit headword list (いい, かっこいい, 格好いい), 同じ without な, te-form (〜くて／〜で), conditional (〜ければ／〜なら), reading surfaces from the kana headword, form IDs in `formDefinitionId` (Practice keeps keying progress by form key, so saved learner progress is unaffected), labels and applicability.
+- `web/adjective-applicability.js`: conditional restricted for N5 words (OD-5); な-words usually taking の before a noun (最高, 最低, 当然, 本気, 夢中, 過多, 不足, 寝不足, 機嫌) restricted for the attributive; 同じ adverbial restricted (同じように). Notes aligned ja / zh-TW / en.
+- App: adjective forms render like verb forms (label, AF ID, reading, restricted marker, note) and link Help; new Help topics HT000064 (adjective forms) and HT000065 (te-form and conditional) with `afRefs`; `getTopicsForAdjectiveForm`. Practice now accepts kana answers for adjectives.
+- **Pre-existing defect found:** 23 released Master records (V001183 学習, V001264 握手 … V001463 首尾; v1.00 expansion004) are V3 with noun headwords without する, so the verb engine throws and their detail pages failed to open. Code-only fix now: the detail page catches the error and shows the word without a forms panel. The data correction (V3 → N, Master convention for する-nouns) changes released records and goes to the owner for ratification (F8-005).
+- Tests: count updates for the approved change (adjective forms 10 → 12, Help topics 63 → 65), new `tests/v180-adjective-conjugation.test.js` (AC-F8-001-01..06; verb outputs pinned by hash over 622 conjugable verbs, the 23 known records listed).
+
+## v1.80 — F8-002 usage guidance: drafts, sheets and display (2026-12-03)
+
+Actual model: Claude Opus 5.5 (`claude-opus-5-5`). The 105 guidance-bearing owner notes from v1.70 were mapped to promoted Master words (97) or recorded as not applicable (8: dropped words and reserve replacements). From them Claude drafted 85 bilingual usage notes (`web/data/v180-usage-note-drafts.js`, labelled AI / claude-opus-5-5): CONTRAST (e.g. 応える ↔ 答える, 絞める / 締める / 絞る), REGISTER (事由, 用いる, 自ら, かつ …), PATTERN (〜に沿って, 気を遣う, prefixes 各〜/旧〜/再〜, counters 〜個/〜画/〜誌), COMPOUND (歌謡曲). Notes on 我, 改定 and 事由 merge two owner notes each; 17 guidance notes are recorded with reasons instead (replacement rationale, a translation fix, reading provenance, dropped or reserve words). Every Japanese term quoted in an English note also appears in its Chinese text.
+
+`web/data/v180-usage-notes.js` assigns stable IDs UN000001–UN000085, resolves partner words to Master IDs (unique matches only; words outside Master stay text-only), runs the ratification sheets, import and store (`web/data/v180-owner-usage-decisions.json`), and renders `web/data/v180-usage-notes-browser.js` with only owner-ACCEPTed notes, indexed by every linked Master ID so contrast notes show on both words. CLI `scripts/v180-usage-notes.js`. The word detail page has a "用法說明 / Usage notes" panel (empty until the owner accepts notes). Exported `V180-USAGE-SHEET-001` (43) and `002` (42), following OD-3. New test `tests/v180-usage-notes.test.js` (AC-F8-002-01..05). AC-06 (Help search and return) is the next increment.
+The 15-stage verifier passed on `1828676e10240d2bcc1c4e92516c4cf3be6bb38b` (F8-001 complete), `githubCI: false`.
+
+## v1.80 — usage sheets 001/002 and correction sheet 001 recorded (2026-12-03)
+
+Actual model: Claude Opus 5.5 (`claude-opus-5-5`). The owner returned `V180-USAGE-SHEET-001` (43), `002` (42) and `V180-CORRECTION-SHEET-001` (23), all ACCEPT, each row with a note. All were imported exactly as written.
+
+Usage notes: owner notes are binding. `web/data/v180-usage-note-revisions.js` records a disposition for each of the 85: 78 TEXT_REVISED (for example 我 no longer mentions the source reading あれ; absolute rules such as "not used on its own" softened for 各, 旧 and 再; collocations added: 要求に応える, 問いに答える, 方針に沿って, 判断を誤る, お申し込みの際; 刺す / 差す / 挿す / 指す clarified; 太い phrased without prohibition) and 7 NO_CHANGE (画, 開場, 競走, 絞める, 事由, 移す, 飼う). Revised text replaces learner-facing text; the ratified drafts stay the snapshot baseline. All 85 notes are now learner-facing (`web/data/v180-usage-notes-browser.js`), and every Japanese term in each English note also appears in its Chinese text.
+
+Corrections: `web/data/v180-master-corrections.js` (registry, import; store `v180-owner-correction-decisions.json`) and `scripts/v180-master-corrections.js import|apply|status`. `apply` changed exactly the 23 `pos` values V3 → N in `web/data/n4-batch004-source005.js` (idempotent; IDs, headwords, readings, meanings, examples and tags unchanged, as the owner notes require). The historical traceability test now expects the ratified correction over the promotion record's V3. No Master verb fails to conjugate any more; the verb-output hash is unchanged, since those records were never conjugated. The owner's verbal-noun guidance on these rows (学習する transitive, 失格になる common, 首尾よく, 若返る instead of 若返りする, no 娯楽する …) became 23 more usage-note drafts (UN000086–UN000108) on `V180-USAGE-SHEET-003`. The two gloss refinements marked optional (足止め, 下請け) are recorded, not applied.
+
+The 15-stage verifier passed on `ea364a094948cd1231febc0bf32445459018dc21` (F8-002 drafts), `githubCI: false`.
+The 15-stage verifier passed on `2eed7dbe217c10de2fea06a9bdb4624931822015` (usage sheets 001/002 and correction sheet 001 recorded), `githubCI: false`.
+
+## v1.80 — usage sheet 003 recorded; 交代 reading correction (2026-12-03)
+
+Actual model: Claude Opus 5.5 (`claude-opus-5-5`). The owner returned `V180-USAGE-SHEET-003` (23 ACCEPT, each with a note); imported as written. Binding notes: 20 TEXT_REVISED (frequency claims removed for 失格 and 一人暮らし; "not taught" replaced by "not a usual everyday verb form" for 娯楽する, 若返りする and 首尾する; examples added: 大雪で駅に足止めされた, 計画を後押しする, 変更をアナウンスする, 単語を暗記する, 二つの町を行き来する (route を), けがの手当てをする / 手当を支給する, 首尾よく仕事を終えた; 人にアドバイスする, where the recipient takes に) and 3 NO_CHANGE (学習, 握手, 朝寝坊). All 108 usage notes are learner-facing.
+
+The owner's note on row 2 asked for a controlled correction of 交代's reading こうだい → こうたい (JMdict lists こうたい first; the record's romaji was already `koutai` and its example already read こうたい). `v180-master-corrections.js` now supports `kana` corrections, authorized on a correction sheet or by an explicit owner note on another v1.80 sheet. The correction was recorded with the owner's note verbatim and applied to `web/data/n4-batch004-source005.js` (one line). Historical source files keep こうだい for traceability; `tests/source005-end-to-end-traceability.test.js` applies ratified corrections over the historical surface.
+Verifier on `116290a` failed at `tests/v170-pre-expansion-gate.test.js` (historical kana comparison did not honour the ratified 交代 correction); fixed in the next commit. Full verifier on the fix not yet run.
+
+## v1.80 — F8-002 complete: usage notes in Help search (2026-12-03)
+
+`web/usage-note-search.js` searches owner-accepted usage notes by headword, linked words and text in either language. Help (`web/help-ui.js`) appends a "用法說明 / Usage notes" group to its results when the search matches; each result opens the word's detail page. Existing Help return navigation is unchanged (`tests/help-return-navigation.test.js`). AC-F8-002-06 is covered in `tests/v180-usage-notes.test.js`. F8-002 is complete.
+
+## v1.80 — F8-004 engine increment: six more generative grammar patterns (2026-12-03)
+
+Actual model: Claude Opus 5.5 (`claude-opus-5-5`). Counting grammar-pattern detections over the 2,000 Core Examples (OD-2) selects GP000036 ～て／～で (66), GP000024 ～ので (49), GP000021 になる (25), GP000014 ～ないでください (17), GP000035 ～が (16) and GP000025 ～とき (14). The requirements' illustrative list (〜に沿って etc.) is corrected in the document. `web/grammar-engine.js` now generates these from controlled inputs: verbs via CF001/CF002/CF003/CF009, adjectives via the v1.80 adjective forms (AF IDs: teForm, attributive, adverbial, polite/plain present), and nouns (〜で, なので, ですが, のとき, になる). 〜が defaults to the polite form, as in the examples. Inputs that don't apply are refused (〜ないでください is verb-only; になる is noun/adjective-only). `applyAll` still returns exactly the original six (pinned by a hash over all 622 verbs), so the v1.60 six-pattern Practice allocation is unchanged until the Practice increment; `applyAll(v,{includeV180:true})` adds the new ones. New test `tests/v180-grammar-patterns.test.js`. Next: bilingual rule explanations, Help topics, Practice/Planned Session selection.
+
+The 15-stage verifier on `8955d83` (pre-expansion gate fix) is recorded when it completes.
+
+## v1.80 — F8-004: Help topics and rule explanations for the six new patterns (2026-12-03)
+
+Help topics HT000066–HT000071 (～て／～で, ～ので, ～になる／～くなる, ～ないでください, ～が, ～とき): bilingual explanation with formation rule, CF/AF references, and two linked Core Examples each (`sentenceRefs`; detector-confirmed, quoted in full; S000086 was skipped as a detector false positive for ～て). `web/rule-explanation.js` explains Grammar Recall answers for these patterns only when the answer equals the controlled generator output, citing the pattern topic and, for adjective inputs, the adjective-form topic. Help count tests updated 65 → 71. Remaining for F8-004: Practice and Planned Session selection of the new patterns.
+
+## v1.80 — F8-004: manual Practice offers 12 grammar patterns (2026-12-03)
+
+Grammar Practice now offers the original six plus the six v1.80 patterns. For a v1.80 pattern it draws the next word the engine can build from (adjectives and nouns included, e.g. 寒い → 寒くなる). The original six still use verbs only, and the v1.60 selection test passes unchanged. Planned Session allocation is unchanged and awaits an owner decision on how adjectives and nouns, or verb items, should receive the new patterns.
+
+## v1.80 — F8-004 complete: Planned Sessions (2026-12-03)
+
+The owner chose "Adjectives & nouns": `web/planned-session.js` now treats grammar as applicable to A-i, A-na and N items, which rotate across the five v1.80 patterns that apply to them (GP000021/024/025/035/036) with the existing least-allocated → unseen → lowest-accuracy → ID rule. Verb items keep the original six-pattern rotation unchanged; restore keeps saved v1.80 patterns and falls back per word class. The app's session runner builds adjective and noun grammar items. Two adaptive-practice tests that encoded "A-i has vocabulary + morphology only" were updated to the new rule (the fixture's failed grammar attempt now makes grammar its weakest mode). The 15-stage verifier passed on `8955d833ae85ad0f35a7eb83237970a6fbc1983e`, `githubCI: false`.
+
+## v1.80 — F8-003 curriculum level (2026-12-03)
+
+Owner decision OD-1, option A. The promotion builder (`web/data/v170-promotion.js`) adds `curriculumLevel: "N3-provisional"` to the 79 words from the N3-tier shortlist (`tier-n3-common`), and `scripts/v170-promote.js` regenerated `web/data/n4-batch005-v170.js`. A parsed comparison confirms that field is the only change (no ID, headword, reading, meaning, example or other field changed). `jlpt` stays `N4`, so the N5/N4 filters, Progress, Learning Goals and Planned Sessions behave exactly as before (AC-F8-003-03/04). The vocabulary filter gains "N3 (provisional)" (value `N3P`, matching the field), and the word page shows an "N3（暫定）/ N3 (provisional)" chip. New test `tests/v180-curriculum-level.test.js`.
+
+## v1.80 — F8-005: retired-test inventory (2026-12-03)
+
+`docs/development/retired-tests.md` classifies the 97 test files that are not in `npm test`: 67 pass (historical, runnable by hand) and 30 fail. All 30 also fail at the `v1.70.0` tag, so none is a v1.80 regression; they are retired release-baseline pins. The F8-004/F8-003 per-file sweep of all 362 registered tests at `93e217d` found three sandbox failures, which `7c65135` fixed.
+
+## v1.80 — local verification (2026-12-03)
+
+The 15-stage verifier (`scripts/v170-verify-local.js`) passed at `7c651357ffa4164f5d065c0b7780548a687cf0e6` (F8-004 complete) and at `f490fd00b2fe924ef734ff065bc33bd49e35d769` (F8-003, generic correction sheets, retired-test inventory); `githubCI: false`.
+
+## v1.80 — correction sheet 002 imported (2026-12-04)
+
+The owner wrote ACCEPT on `V180-CORRECTION-SHEET-002` row 1. The note confirms the proposal (これは しけんですが、かいぜんが ひつようです。) and asks to keep the spacing, meaning, Master ID and all other fields, apply the change through the controlled workflow, and check it against S001784. The import was recorded in `web/data/v180-owner-correction-decisions.json` (review date 2026-12-04). `apply` regenerated the v1.70 batches through the promotion builder. The only data change is the S001784 `kana` line in `web/data/n4-batch005-v170-examples.js`; S001784's Japanese and V001784's record are unchanged. `apply` now reports example corrections separately and checks each one against the regenerated sentence. New test `tests/v180-master-corrections.test.js` covers all 25 ratified corrections (23 POS, 1 kana, 1 example kana). This completes the F8-005 私見 item.
+
+## v1.80 — F8-005: test-suite time (2026-12-04)
+
+Profiling showed the slowest registered tests spent most of their time rebuilding the same Source005 review-pipeline data (`discover` alone took 119 s inside one test). The inputs are static module data (nothing is read from disk) and every result was confirmed deep-frozen, so `web/data/v180-static-memo.js` computes each result once per argument for `discover`, `stage`, `packets.prepare`, `inventory.plan`, `plan.allocate`, `workbook.prepare` and the AI editorial packet's `prepare`; `validate` compares against a cached canonical JSON of that packet. A call that throws is never cached, so argument validation still runs. No assertion was removed or weakened. Per-file sweep of the registered suite: **589 s → 207 s**, 364/364 files pass (slowest file 162 s → 6 s). The 15-stage verifier passed at `41859dd9839e2ce7ea42a983c4a1034d22f2d9b7` (290 s), `githubCI: false`. F8-005 is complete.
+
+## v1.80 — R8-003 version identity 1.80.0 (2026-12-04)
+
+The owner authorized the release: "All three after check" (version 1.80.0, then merge PR #81, tag and GitHub release once the full local check and GitHub CI pass). `package.json` is now 1.80.0, and the browser title, header and footer read `v1.80.0`. `tests/v180-version-identity.test.js` replaces `tests/v170-version-identity.test.js` in `npm test`; the old test is listed in `docs/development/retired-tests.md`.

@@ -295,11 +295,12 @@ assert.deepStrictEqual(
     accuracy:adjectiveMaintain.items[0].reasonAccuracy,
     attempts:adjectiveMaintain.items[0].reasonAttempts
   },
+  // v1.80 (owner decision 2026-12-03): grammar is now applicable to adjectives; its 0/1 history is the weakest mode.
   {
-    mode:'vocabulary',
+    mode:'grammar',
     reason:'weakness',
-    accuracy:0.5,
-    attempts:2
+    accuracy:0,
+    attempts:1
   },
   'maintain scheduled review must reinforce only applicable modes'
 );

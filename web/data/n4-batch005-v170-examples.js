@@ -5667,7 +5667,7 @@
    "id": "S001784",
    "jlpt": "N4",
    "japanese": "これは私見ですが、改善が必要です。",
-   "kana": "これは しけんですが かいぜんが ひつようです。",
+   "kana": "これは しけんですが、かいぜんが ひつようです。",
    "translations": {
     "zh-TW": "這是我的個人看法，但需要改善。",
     "en": "This is my personal view, but improvement is needed."

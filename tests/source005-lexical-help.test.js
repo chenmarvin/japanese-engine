@@ -37,14 +37,14 @@ const expected=[
 
 assert.strictEqual(
   help.topics.length,
-  63,
-  'live Help registry includes 38 historical and 25 append-only v1.70 topics'
+  71, // v1.80 appends HT000064–HT000071 (adjective conjugation, grammar)
+  'live Help registry includes 38 historical, 25 append-only v1.70 and 8 v1.80 topics'
 );
 
 assert.deepStrictEqual(
   help.topics.map(x=>x.id),
   Array.from(
-    {length:63},
+    {length:71},
     (_,i)=>'HT'+String(i+1).padStart(6,'0')
   ),
   'live Help IDs must be contiguous'

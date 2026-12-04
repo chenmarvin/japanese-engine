@@ -5,7 +5,7 @@ const queue=require('./v170-source005-review-queue.js');
 const master=require('./v170-master-baseline.js');
 const norm=s=>s.normalize('NFKC').trim();
 const key=r=>JSON.stringify([norm(r.japanese),norm(r.kana)]);
-function stage(limit=500){
+const stage=require('./v180-static-memo.js').memoStatic(function stage(limit=500){
  const found=discovery.discover(limit);
  const existing=new Set([...master.entries,...queue.records].map(key));
  const records=found.records.map((r,index)=>Object.freeze({
@@ -40,5 +40,5 @@ function stage(limit=500){
    promotionAllowed:false,
    promotionPerformed:false
  });
-}
+});
 module.exports=Object.freeze({stage});

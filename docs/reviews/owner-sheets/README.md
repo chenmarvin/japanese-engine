@@ -80,3 +80,24 @@ Owner choice 2026-12-02: linguistic risks close by real dictionary evidence plus
 node scripts/v170-risk-closure.js import docs/reviews/owner-sheets/V170-RISK-SHEET-001.csv
 node scripts/v170-risk-closure.js status
 ```
+
+## v1.80 correction sheets (`V180-CORRECTION-SHEET-NNN.csv`, from 2026-12-03)
+
+Corrections to released Master records (v1.80 rule: released data changes only with owner ratification). Each row shows the record, the current and proposed value, dictionary evidence and the reason. In `owner_decision` write `ACCEPT` (apply this correction), `REJECT` (keep as is) or `DEFER`. On these sheets `ACCEPT` means only "apply the proposed correction".
+
+Sheet 001: 23 released words tagged V3 whose headwords lack する (学習, 握手, 暗記 …). JMdict lists all 23 as する-nouns. The proposal is POS V3 → N, matching how Master stores する-nouns (練習, 結婚). Nothing else in the record changes.
+
+## v1.80 usage-note sheets (`V180-USAGE-SHEET-NNN.csv`, from 2026-12-03)
+
+During v1.70 review you wrote 105 notes with usage guidance ("distinguish 答える", "formal; use 理由 in speech", "teach 〜に沿って"…). Claude drafted 85 bilingual usage notes from them (the other 17 notes are replacement rationale, a translation fix, reading provenance, or belong to dropped or reserve words; the reasons are recorded). Each row shows your original note(s), the draft in Traditional Chinese and English, and the words it links to. Contrast notes show on both linked words.
+
+Write `ACCEPT` (show it to learners), `REVISE` with what to change in `owner_note`, `REJECT`, or `DEFER`. Only `ACCEPT` makes a note visible. Then:
+
+```
+node scripts/v180-usage-notes.js import docs/reviews/owner-sheets/V180-USAGE-SHEET-001.csv
+node scripts/v180-usage-notes.js status
+```
+
+**Usage sheet 003 (2026-12-03):** 23 usage notes drafted from your notes on correction sheet 001 (学習する, 失格になる, 首尾よく, 若返る, not teaching 娯楽する …). Same columns and decisions as sheets 001–002.
+
+**Correction sheet 002 (2026-12-03):** one row. 私見's example sentence has a comma in the Japanese (これは私見ですが、改善が必要です。) that its kana line lacks. Proposed: add the comma to the kana line; nothing else changes. Sheets from 002 on use a general layout (field / current_value / proposed_value). Write `ACCEPT`, `REJECT` or `DEFER`.

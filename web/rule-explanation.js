@@ -13,6 +13,26 @@
     return Object.freeze({status:'unavailable',references:Object.freeze({cfIds:EMPTY,gpIds:EMPTY,spIds:EMPTY,epIds:EMPTY,htIds:EMPTY}),explanation:Object.freeze({zhTW:'',en:''})});
   }
   function resolveGrammar(exercise,vocabulary){
+    // v1.80 F8-004: the six data-selected patterns (GP000014/021/024/025/035/036). The answer must equal the
+    // controlled generator's output; the explanation is the pattern's Help topic, plus the adjective-form topic
+    // when the input is an adjective form.
+    if(grammar.V180_IDS&&grammar.V180_IDS.includes(exercise.grammarPatternId)){
+      const id=exercise.grammarPatternId;
+      if(!vocabulary||!vocabulary.id||exercise.vocabularyId!==vocabulary.id||typeof exercise.answer!=='string')return unavailable();
+      let generated;
+      try{generated=grammar.apply(vocabulary,id);}catch(_){return unavailable();}
+      if(!generated||generated.grammarPatternId!==id||generated.sourceVocabularyId!==vocabulary.id||
+         generated.surface!==exercise.answer||(exercise.inputFormId||null)!==(generated.inputFormId||null))return unavailable();
+      const topics=help.getTopicsForGrammar(id);
+      if(topics.length!==1)return unavailable();
+      const input=generated.inputFormId;
+      if(input&&/^AF\d{3}$/.test(input)&&help.getTopicsForAdjectiveForm)topics.push(...help.getTopicsForAdjectiveForm(input).filter(t=>!topics.includes(t)));
+      return Object.freeze({
+        status:'applicable',
+        references:Object.freeze({cfIds:Object.freeze(input&&/^CF/.test(input)?[input]:[]),gpIds:Object.freeze([id]),spIds:EMPTY,epIds:EMPTY,htIds:Object.freeze(topics.map(t=>t.id))}),
+        explanation:Object.freeze({zhTW:topics.map(x=>x.summaryZhTW).join(' '),en:topics.map(x=>x.summaryEn).join(' ')})
+      });
+    }
     if(exercise.grammarPatternId==='GP000006'){
       if(!vocabulary||!vocabulary.id||exercise.vocabularyId!==vocabulary.id||
          !['V1','V2','V3'].includes(vocabulary.pos)||

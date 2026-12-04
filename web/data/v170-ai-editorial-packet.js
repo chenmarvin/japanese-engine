@@ -31,7 +31,7 @@ const same=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
 function freeze(x){if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x);}return x;}
 const fields=['meanings.en','meanings.zh-TW','coreExampleJapanese','coreExampleKana','coreExampleTranslations.en','coreExampleTranslations.zh-TW'];
 const value=(object,key)=>key.split('.').reduce((x,k)=>x?.[k],object);
-function prepare(){
+const prepare=require('./v180-static-memo.js').memoStatic(function prepare(){
  const coverage=full.coverage(),batches=Array.from({length:20},(_,i)=>full.prepare(i+1));
  const scoped=rechecks.prepare();rechecks.validate(scoped);
  const all=batches.flatMap(b=>b.records),ids=new Set(all.map(r=>r.selectionId));
@@ -170,8 +170,9 @@ function prepare(){
    'Current/source and original/revised AI proposal snapshots are preserved; compilation is not reviewer authentication.',
    'Master-variant reuse, form mentions, bound/compound contexts and historical attestations do not become ordinary lexical approval.',
    'Original upstream sense licensing and unresolved source/display/curriculum decisions remain pending.']});
-}
-function validate(packet){if(!packet||packet.schema!==schema||!same(packet,prepare()))throw new Error('Editorial packet changed or stale; regenerate');
+});
+let expectedJson=null;
+function validate(packet){if(!packet||packet.schema!==schema||JSON.stringify(stable(packet))!==(expectedJson??=JSON.stringify(stable(prepare()))))throw new Error('Editorial packet changed or stale; regenerate');
  return Object.freeze({entries:500,batches:20,proposalRechecks:packet.scopedProposalRecheckCount,scopedExampleProposals:packet.scopedExampleProposalCount,scopedGuUsageScopeAssessments:packet.scopedGuUsageScopeAssessmentCount,scopedGuUsageScopeJudgments:packet.scopedGuUsageScopeJudgmentCount,scopedExamplesOnOriginalProposalEntries:packet.scopedExampleProposalsOnOriginalProposalEntries,scopedExamplesOutsideOriginalProposalEntries:packet.scopedExampleProposalsOutsideOriginalProposalEntries,unappliedProposalBearingEntries:packet.unappliedProposalBearingEntries,newFullEntryAssessments:0,
   pendingEditorialDecisions:500,editorialDecisionsApplied:0,currentDraftChanges:0,promotionPerformed:false});}
 function cell(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\|/g,'\\|').replace(/`/g,'\\`').replace(/\r?\n/g,' / ');}

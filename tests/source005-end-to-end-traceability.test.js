@@ -156,9 +156,14 @@ for (const record of promotion.mappings) {
     `Missing Master Vocabulary: ${record.vocabularyId}`
   );
 
+  // v1.80: owner-ratified corrections (e.g. V001187 交代 reading こうだい -> こうたい) apply over the historical record.
+  const corrections = require('../web/data/v180-master-corrections.js');
   assert.strictEqual(
     surfaceKey(vocabulary),
-    surfaceKey(record),
+    surfaceKey({
+      ...record,
+      kana: corrections.expected(record.vocabularyId, 'kana', record.kana)
+    }),
     `Master mismatch: ${record.vocabularyId}`
   );
 }
