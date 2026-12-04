@@ -190,7 +190,7 @@ Requirements baseline: `docs/requirements/v1.90-requirements.md`. Owner decision
 
 - [x] R9-002 — Documentation alignment: README and roadmap (2026-12-04); PR #82 awaits owner approval.
 - [x] F9-006 — Tooling: local verifier accepts `feature/v1.90-*`; CI runs through PR #83 (2026-12-04).
-- [ ] F9-001 — Source006 snapshot with JMdict frequency markers.
+- [x] F9-001 — Source006 snapshot (32,979 JMdict pairs, CC BY-SA 4.0) and 20,270 ranked candidates (2026-12-04).
 - [ ] F9-002 — Selection and complete-entry drafting with automated checks.
 - [ ] F9-003 — Owner review sheets (about 25).
 - [ ] F9-005 — N3 level in the app.
