@@ -20,6 +20,8 @@ function prepare(){
   if(dec.decision==='REVISE'&&!change){pending.push(Object.freeze({ref,order,headword:d.headword,reason:'REVISE note not yet applied'}));continue;}
   const e=JSON.parse(JSON.stringify(d));
   for(const [k,v] of Object.entries(change||{})){const p=FIELD[k](e);let o=e;for(const x of p.slice(0,-1))o=o[x];o[p[p.length-1]]=v;}
+  // Wording Claude proposed on a confirmation sheet (CONFIRM.apply) takes effect only once the owner confirms it.
+  for(const c of notes.CONFIRM.filter(c=>c.ref===ref&&c.apply))if(confirmed.has(c.ref))for(const [k,v] of Object.entries(c.apply)){const p=FIELD[k](e);let o=e;for(const x of p.slice(0,-1))o=o[x];o[p[p.length-1]]=v;}
   // Level changes take effect only once the owner confirms them on a confirmation sheet.
   for(const c of notes.CONFIRM.filter(c=>c.ref===ref&&c.kind==='LEVEL'))if(confirmed.has(c.ref)){if(e.proposedLevel!==c.from)throw new Error('Level change '+c.ref+' expects '+c.from);e.proposedLevel=c.to;}
   e.ownerDecision=ref;e.revisedByNote=!!change;

@@ -136,7 +136,21 @@ const REVIEW=Object.freeze({
  'V190-REVIEW-SHEET-009#34':{exZh:'我請市政府核發了證明書。'},
  'V190-REVIEW-SHEET-009#36':{exZh:'明天我要在課堂上發表研究成果。'},
  'V190-REVIEW-SHEET-009#38':{zh:'損害；受害；災損（依語境）'},
- 'V190-REVIEW-SHEET-009#40':{exZh:'緊急時請使用這座樓梯。'}});
+ 'V190-REVIEW-SHEET-009#40':{exZh:'緊急時請使用這座樓梯。'},
+ 'V190-REVIEW-SHEET-010#6':{zh:'不明的；不清楚的；未知的'},
+ 'V190-REVIEW-SHEET-010#15':{exZh:'為了防止事故，大家一起遵守規則吧。'},
+ 'V190-REVIEW-SHEET-010#18':{exEn:'Age does not matter.'},
+ 'V190-REVIEW-SHEET-010#26':{zh:'流動；水流；流程；趨勢（依語境）'},
+ 'V190-REVIEW-SHEET-010#27':{exZh:'公車車資是兩百日圓。'},
+ 'V190-REVIEW-SHEET-010#37':{zh:'想法；心情；情感；心意'},
+ 'V190-REVIEW-SHEET-011#9':{zh:'某物；某件事；一些東西（依語境）'},
+ 'V190-REVIEW-SHEET-011#12':{exJa:'圧力をかけると、形が変わります。',exKana:'あつりょくを かけると、かたちが かわります。',exEn:'Applying pressure changes the shape.',exZh:'施加壓力後，形狀會改變。'},
+ 'V190-REVIEW-SHEET-011#13':{zh:'固定的；恆定的；一定的（數量或程度）'},
+ 'V190-REVIEW-SHEET-011#15':{zh:'導演手法；舞台呈現；藝術效果的安排'},
+ 'V190-REVIEW-SHEET-011#17':{exZh:'我去比賽現場為朋友加油。'},
+ 'V190-REVIEW-SHEET-011#20':{en:'how many times; how many degrees',zh:'幾次；幾度'},
+ 'V190-REVIEW-SHEET-011#30':{exJa:'ほかの人が感染しないように、マスクをしています。',exKana:'ほかの ひとが かんせんしないように、マスクを して います。',exEn:'I wear a mask so others do not get infected.',exZh:'我戴著口罩，以免其他人受到感染。'},
+ 'V190-REVIEW-SHEET-011#31':{exZh:'報告的繳交期限是星期五。'}});
 // Changes where Claude completed or interpreted the owner's wording, plus the requested identity change. Each must be
 // confirmed on V190-CONFIRM-SHEET-001 before release (owner rule: identity changes block release until confirmed).
 const CONFIRM=Object.freeze([
@@ -149,7 +163,12 @@ const CONFIRM=Object.freeze([
  Object.freeze({ref:'V190-REVIEW-SHEET-003#16',kind:'WORDING',change:'example 七月から夏休みです。 → うちの学校は七月から夏休みです。 (with kana and both translations)',
   why:'Owner note: no universal calendar claim. Claude limited the statement to "our school".'}),
  Object.freeze({ref:'V190-REVIEW-SHEET-006#40',kind:'LEVEL',field:'proposedLevel',from:'N3',to:'N4',change:'健康 proposed level N3 → N4',
-  why:'Owner note: "check whether N4 placement better fits the curriculum". Claude judges N4 (a common everyday word); not in Master.'})]);
+  why:'Owner note: "check whether N4 placement better fits the curriculum". Claude judges N4 (a common everyday word); not in Master.'}),
+ Object.freeze({ref:'V190-REVIEW-SHEET-011#9',kind:'LEVEL',field:'proposedLevel',from:'N4',to:'N5',change:'何か proposed level N4 → N5',
+  why:'Owner note: "consider N5 as foundational curriculum placement". Claude agrees (basic word); not in Master.'}),
+ Object.freeze({ref:'V190-REVIEW-SHEET-011#20',kind:'WORDING',change:'何度 example 何度も電話しましたが、出ませんでした。 → 富士山に何度登ったことがありますか。 / ふじさんに なんど のぼった ことが ありますか。 / How many times have you climbed Mount Fuji? / 你爬過富士山幾次？',
+  why:'Owner note: distinguish 何度 from 何度も and teach 何度も separately. Claude replaced the 何度も example with one using 何度 alone.',
+  apply:Object.freeze({exJa:'富士山に何度登ったことがありますか。',exKana:'ふじさんに なんど のぼった ことが ありますか。',exEn:'How many times have you climbed Mount Fuji?',exZh:'你爬過富士山幾次？'})})]);
 // Notes recorded as teaching guidance (no text change now): kept for v1.90 usage-note drafting.
 const GUIDANCE_PATTERN=/Retain N identity and document applicable する construction separately|Retain N;|teach|Teach|record ADV capability|Retain sense-specific|do not teach|distinguish|Distinguish/;
 module.exports=Object.freeze({SCHEMA,CORRECTION_ZH,REVIEW,CONFIRM,GUIDANCE_PATTERN});

@@ -38,7 +38,11 @@ const iryou=eff.entries.find(e=>e.headword==='医療');assert.strictEqual(iryou.
 assert.strictEqual(eff.entries.find(e=>e.headword==='久々').pos,'N');
 // Changes Claude interpreted, and the 真中 identity change, wait on V190-CONFIRM-SHEET-001.
 const confirm=require('../web/data/v190-confirm-sheets.js');
-assert.deepStrictEqual(notes.CONFIRM.map(c=>c.ref),['V190-CORRECTION-SHEET-003#14','V190-REVIEW-SHEET-001#4','V190-REVIEW-SHEET-002#13','V190-REVIEW-SHEET-003#16','V190-REVIEW-SHEET-006#40']);
+assert.deepStrictEqual(notes.CONFIRM.slice(0,5).map(c=>c.ref),['V190-CORRECTION-SHEET-003#14','V190-REVIEW-SHEET-001#4','V190-REVIEW-SHEET-002#13','V190-REVIEW-SHEET-003#16','V190-REVIEW-SHEET-006#40']);
+assert.strictEqual(new Set(notes.CONFIRM.map(c=>c.ref)).size,notes.CONFIRM.length,'one confirmation item per source row');
+// Proposed wording on a confirmation sheet (CONFIRM.apply) is not applied before the owner confirms it.
+{const nd=eff.entries.find(e=>e.headword==='何度'),done=confirm.readStore().decisions.some(d=>d.sourceRef==='V190-REVIEW-SHEET-011#20'&&d.decision==='ACCEPT');
+ assert.strictEqual(nd.example.japanese,done?'富士山に何度登ったことがありますか。':'何度も電話しましたが、出ませんでした。');}
 // An unconfirmed level change is not applied: 健康 stays N3 until V190-CONFIRM-SHEET-002 is accepted.
 {const k=eff.entries.find(e=>e.headword==='健康');assert.strictEqual(k.proposedLevel,confirm.readStore().decisions.some(d=>d.sourceRef==='V190-REVIEW-SHEET-006#40'&&d.decision==='ACCEPT')?'N4':'N3');}
 const confirmCsv=fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V190-CONFIRM-SHEET-001.csv'),'utf8');

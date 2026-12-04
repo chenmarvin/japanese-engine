@@ -1355,3 +1355,7 @@ The file-by-file sweep at `c5c14e8` found one failure: `v190-n3-candidates.js` e
 ## v1.90 — conjugation fix for v5u-s verbs; sheet 010 issued (2026-12-04)
 
 While drafting 問う, the verb engine produced 問った/問って for the て-form and past, where 問うて/問うた is correct (JMdict class v5u-s). `web/conjugation-engine.js` now handles 問う/乞う/請う explicitly, for both surfaces and readings. No Master verb before v1.90 is in this class, so the pinned 622-verb hash and all conjugation tests are unchanged (RG-03). A new blocking check, `IRREGULAR_VERB_UNHANDLED`, stops any selected verb in an irregular JMdict class (v5u-s, v5aru, v5r-i, v1-s, vz, vs-s, v5k-s, vs-i, vk) unless the engine handles its headword explicitly; among the 1,000, only 問う is in such a class. **V190-REVIEW-SHEET-010** is issued (orders 361–400).
+
+## v1.90 — review sheets 010–011 imported; confirmation sheet 003 issued (2026-12-04)
+
+80/80 ACCEPT (440 accepted words). 14 binding refinements were added, for 111 revised entries in total. Among them: new owner-written examples for 圧力 and 感染, the gender-neutral 応援 translation, and 問う's English "Age does not matter.". Verification requested in the notes: 父親, 母親, 料金, 何, 何か and 何度 are not in Master. 防止, 思い, 期限 and 急 only share readings with different Master words (帽子, 重い, 機嫌, and 九/球/旧). **V190-CONFIRM-SHEET-003** (2 rows) covers 何か N4 → N5 (the owner suggested N5) and a new 何度 example without 何も, which Claude wrote after the owner asked to teach 何度も separately. Confirmation items can now carry proposed wording (`apply`), applied only after ACCEPT.
