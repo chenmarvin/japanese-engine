@@ -2,7 +2,7 @@
 // v1.90: effective entry = accepted draft + binding owner-note revisions. Only ACCEPTed (or REVISE, once its note is
 // applied) words are effective; the checks run again on the revised text. Promotion (F9-004) reads this module.
 const SCHEMA='V190-EFFECTIVE-ENTRIES-1';
-const FIELD={also:d=>['alsoWritten'],head:d=>['headword'],pos:d=>['pos'],en:d=>['meanings','en'],zh:d=>['meanings','zh-TW'],exJa:d=>['example','japanese'],exKana:d=>['example','kana'],exEn:d=>['example','en'],exZh:d=>['example','zh-TW']};
+const FIELD={alsoRead:d=>['alsoRead'],also:d=>['alsoWritten'],head:d=>['headword'],pos:d=>['pos'],en:d=>['meanings','en'],zh:d=>['meanings','zh-TW'],exJa:d=>['example','japanese'],exKana:d=>['example','kana'],exEn:d=>['example','en'],exZh:d=>['example','zh-TW']};
 function prepare(){
  const drafts=new Map(require('./v190-drafts.js').prepare().drafts.map(d=>[d.order,d]));
  const store=require('./v190-review-sheets.js').readStore();

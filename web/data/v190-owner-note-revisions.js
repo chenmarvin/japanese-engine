@@ -254,7 +254,36 @@ const REVIEW=Object.freeze({
  'V190-REVIEW-SHEET-019#35':{exZh:'今天海浪很大。'},
  'V190-REVIEW-SHEET-019#36':{exZh:'小時候，我曾想成為一名學者。'},
  'V190-REVIEW-SHEET-019#38':{exZh:'工廠發生了一起小規模爆炸。'},
- 'V190-REVIEW-SHEET-019#39':{zh:'田地；旱田；菜園（依語境）'}});
+ 'V190-REVIEW-SHEET-019#39':{zh:'田地；旱田；菜園（依語境）'},
+ 'V190-REVIEW-SHEET-020#3':{exZh:'我仔細反省了自己的失敗。'},
+ 'V190-REVIEW-SHEET-020#6':{exZh:'他的身高比平均身高稍高一些。'},
+ 'V190-REVIEW-SHEET-020#11':{exZh:'古老的祭典睽違三十年再次舉辦。'},
+ 'V190-REVIEW-SHEET-020#12':{exZh:'我每個月逐步償還借款。'},
+ 'V190-REVIEW-SHEET-020#14':{exZh:'這家店正在招募兼職人員。'},
+ 'V190-REVIEW-SHEET-020#16':{exZh:'無論有什麼理由，都不應使用暴力。'},
+ 'V190-REVIEW-SHEET-020#19':{zh:'末尾；（期間的）末、底'},
+ 'V190-REVIEW-SHEET-020#23':{exZh:'我整理了一份參加者名單。'},
+ 'V190-REVIEW-SHEET-020#25':{exEn:'What is the area of this park?'},
+ 'V190-REVIEW-SHEET-020#26':{exJa:'劇で王様の役を演じました。',exKana:'げきで おうさまの やくを えんじました。',exZh:'我在劇中飾演國王。'},
+ 'V190-REVIEW-SHEET-020#27':{exZh:'請在平底鍋上抹一點油。'},
+ 'V190-REVIEW-SHEET-020#31':{zh:'星期中的某一天；星期幾（疑問用法）'},
+ 'V190-REVIEW-SHEET-020#33':{exZh:'考試隔天我睡了一整天。'},
+ 'V190-REVIEW-SHEET-020#34':{exZh:'電影結尾時，我流下了眼淚。'},
+ 'V190-REVIEW-SHEET-020#36':{exEn:"I read my teacher's paper."},
+ 'V190-REVIEW-SHEET-020#37':{exZh:'隔壁那一家人上個月搬來了。'},
+ 'V190-REVIEW-SHEET-021#4':{zh:'隊伍最前端；最前面'},
+ 'V190-REVIEW-SHEET-021#8':{exZh:'請不要剩下食物，要全部吃完。'},
+ 'V190-REVIEW-SHEET-021#10':{exZh:'講座報名截止至明天。'},
+ 'V190-REVIEW-SHEET-021#13':{exZh:'我和家人分享了通過考試的喜悅。'},
+ 'V190-REVIEW-SHEET-021#14':{zh:'勝利；獲勝'},
+ 'V190-REVIEW-SHEET-021#18':{exZh:'我在會場入口負責維安。'},
+ 'V190-REVIEW-SHEET-021#21':{exZh:'搬家後，要向市町村的行政機關申報。'},
+ 'V190-REVIEW-SHEET-021#25':{zh:'受害者；被害人'},
+ 'V190-REVIEW-SHEET-021#27':{exZh:'那部電影獲得評論家高度評價。'},
+ 'V190-REVIEW-SHEET-021#28':{zh:'幕；布幕；（戲劇的）一幕',exZh:'舞台的布幕升起了。'},
+ // Owner note: both readings valid; keep そうきゅう and register さっきゅう as an alternate reading.
+ 'V190-REVIEW-SHEET-021#32':{zh:'緊急的；迅速的；儘快（副詞）',alsoRead:['さっきゅう']},
+ 'V190-REVIEW-SHEET-021#37':{exZh:'父親也一起分擔育兒工作。'}});
 // Changes where Claude completed or interpreted the owner's wording, plus the requested identity change. Each must be
 // confirmed on V190-CONFIRM-SHEET-001 before release (owner rule: identity changes block release until confirmed).
 const CONFIRM=Object.freeze([
@@ -314,7 +343,9 @@ const CONFIRM=Object.freeze([
  Object.freeze({ref:'V190-REVIEW-SHEET-019#27',kind:'LEVEL',field:'proposedLevel',from:'N3',to:'N4',change:'入学 proposed level N3 → N4',
   why:'Owner note: consider earlier placement. Claude agrees; not in Master.'}),
  Object.freeze({ref:'V190-REVIEW-SHEET-019#37',kind:'LEVEL',field:'proposedLevel',from:'N3',to:'N4',change:'博物館 proposed level N3 → N4',
-  why:'Owner note: consider earlier placement. Claude agrees; not in Master.'})]);
+  why:'Owner note: consider earlier placement. Claude agrees; not in Master.'}),
+ Object.freeze({ref:'V190-REVIEW-SHEET-021#38',kind:'LEVEL',field:'proposedLevel',from:'N4',to:'N5',change:'一階 proposed level N4 → N5',
+  why:'Owner note: consider N5 for basic floor navigation. Claude agrees; not in Master.'})]);
 // Notes recorded as teaching guidance (no text change now): kept for v1.90 usage-note drafting.
 const GUIDANCE_PATTERN=/Retain N identity and document applicable する construction separately|Retain N;|teach|Teach|record ADV capability|Retain sense-specific|do not teach|distinguish|Distinguish/;
 module.exports=Object.freeze({SCHEMA,CORRECTION_ZH,REVIEW,CONFIRM,GUIDANCE_PATTERN});

@@ -187,6 +187,105 @@
    "reviewerType": "OWNER",
    "reviewerId": "PROJECT_OWNER",
    "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-007",
+   "sheetRow": 1,
+   "sourceRef": "V190-REVIEW-SHEET-018#31",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 先に: N4 is appropriate as a curriculum estimate; retain lexical identity and verify Master absence before implementation.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-007",
+   "sheetRow": 2,
+   "sourceRef": "V190-REVIEW-SHEET-018#36",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 太陽: N4 is appropriate as a curriculum estimate; retain lexical identity and verify Master absence before implementation.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-007",
+   "sheetRow": 3,
+   "sourceRef": "V190-REVIEW-SHEET-019#7",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 注文: N4 is appropriate as a curriculum estimate; retain lexical identity and verify Master absence before implementation.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-007",
+   "sheetRow": 4,
+   "sourceRef": "V190-REVIEW-SHEET-019#8",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 貯金: N4 is appropriate as a curriculum estimate; retain lexical identity and verify Master absence before implementation.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-007",
+   "sheetRow": 5,
+   "sourceRef": "V190-REVIEW-SHEET-019#16",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 土: N4 is appropriate as a curriculum estimate; retain lexical identity and verify Master absence before implementation.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-007",
+   "sheetRow": 6,
+   "sourceRef": "V190-REVIEW-SHEET-019#19",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 答え: N5 is appropriate as a curriculum estimate; retain lexical identity and verify Master absence before implementation.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-007",
+   "sheetRow": 7,
+   "sourceRef": "V190-REVIEW-SHEET-019#26",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 入院: N4 is appropriate as a curriculum estimate; retain lexical identity and verify Master absence before implementation.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-007",
+   "sheetRow": 8,
+   "sourceRef": "V190-REVIEW-SHEET-019#27",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 入学: N4 is appropriate as a curriculum estimate; retain lexical identity and verify Master absence before implementation.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
+  },
+  {
+   "sheetId": "V190-CONFIRM-SHEET-007",
+   "sheetRow": 9,
+   "sourceRef": "V190-REVIEW-SHEET-019#37",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 博物館: N4 is appropriate as a curriculum estimate; retain lexical identity and verify Master absence before implementation.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-04"
   }
  ]
 }
