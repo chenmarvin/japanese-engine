@@ -120,10 +120,11 @@ Completeness update
 
 An unchecked roadmap item is not considered implemented merely because its design has been discussed.
 
-## Current release and development status
+## Historical status: v1.50 integrated learning (recorded 2026-10)
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
+Current status: v1.90.0 is the latest release; v2.00 is in development (section below).
 
 ### v1.50 integrated learning
 
@@ -199,20 +200,20 @@ Requirements baseline: `docs/requirements/v1.90-requirements.md`. Owner decision
 - [x] R9-003 — Version identity 1.90.0 (2026-12-04).
 - [x] R9-004 — Release acceptance: 15-stage verifier and GitHub CI PASS on `a698fbd`; PR #83 merged as `2e5c122`; tag and release `v1.90.0` (2026-12-04).
 
-## v2.00 — N3 vocabulary (provisional) and usage notes (requirements approved 2026-12-05)
+## v2.00 — N3 vocabulary (provisional) and usage notes (in development; requirements approved 2026-12-05)
 
 Requirements baseline: `docs/requirements/v2.00-requirements.md`. Owner decisions (all recommendations accepted): 750 words (3,000 → 3,750, V003001–V003750), the 56 v1.90 overflow words first, "provisional" level labels kept, the 37 verbal-noun する notes taught as usage notes, N3 grammar deferred to v2.10, usage-note and vocabulary sheets side by side.
 
 - [x] R20-001 — Requirements baseline approved (2026-12-05).
-- [ ] R20-002 — Documentation alignment.
-- [ ] F20-007 — Tooling: CI on `feature/v2.00-*`; shared pipeline code.
-- [ ] F20-005 — Usage notes from the 247 v1.90 guidance notes.
-- [ ] F20-001 — Candidate continuation from Source006 (rank 1,998 onward, after the 56 overflow words).
-- [ ] F20-002 — Selection and complete-entry drafting.
-- [ ] F20-003 — Owner review sheets (about 19).
-- [ ] F20-006 — N3 learning in the app.
-- [ ] F20-004 — Promotion (V003001–V003750), after owner authorization.
-- [ ] R20-003 — Version identity 2.00.0.
+- [x] R20-002 — Documentation alignment: README, roadmap, project memory and requirements describe v1.90.0 as released and v2.00 as current; draft release notes `docs/releases/v2.00.0.md` (2026-12-05).
+- [x] F20-007 — Tooling: verifier and CI on `feature/v2.00-*`; shared selection-check, draft-check, review-sheet, effective-entry, confirmation-sheet, promotion and usage-note code (v1.90 output unchanged, hash-checked); suite about 2 min 50 s locally (2026-12-05).
+- [x] F20-005 — Usage notes from the 247 v1.90 guidance notes: all 247 accounted for: 245 drafted (UN000109–UN000353), 2 recorded with reasons; owner sheets 001–006 decided: 245 ACCEPT, 48 with owner text (2026-12-05); app display with F20-006.
+- [x] F20-001 — Candidate continuation from Source006: the 56 v1.90 overflow words, then positions 2,000 onward (2026-12-05).
+- [x] F20-002 — 750 words (selected as N3 718, N4 26, N5 6; N3 713, N4 27, N5 10 after the owner's level confirmations) + 72 spares from 4,109 judged candidates; 750 complete-entry drafts, 0 blocked by the checks (2026-12-05).
+- [x] F20-003 — Owner review: 750 ACCEPT with binding notes (206 revised); `V200-CONFIRM-SHEET-001` all 27 ACCEPTed (2026-12-05). All owner review is complete.
+- [x] F20-006 — App checks on the promoted corpus: N3 filter (1,715 words), level chips, conjugation of all 74 new verbs/adjectives, 353 usage notes on word pages and in Help search, progress/goals/plans/sessions counting the new words with N5/N4 results unchanged, browser tests (2026-12-05).
+- [x] F20-004 — Promotion: 750 words into Master, V003001–V003750, corpus JE-MASTER-VOCABULARY-N3-3750 (owner authorization 2026-12-05).
+- [x] R20-003 — Version identity 2.00.0 (owner approval 2026-12-05).
 - [ ] R20-004 — Release acceptance.
 
 Promotion, merge, version change, tag and release each require explicit owner authorization.

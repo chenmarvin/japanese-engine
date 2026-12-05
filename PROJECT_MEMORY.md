@@ -3,11 +3,23 @@
 **Purpose:** Current cross-session handoff context for humans and coding agents.  
 **Repository:** `chenmarvin/japanese-engine`  
 **Recorded published integration baseline:** `main` @ `2e5c122` (v1.90.0 release merge of PR #83)  
-**Current package:** `1.90.0` (released)  
+**Current package:** `2.00.0` on `feature/v2.00-n3-completion` (owner-approved version change 2026-12-05; not yet merged, tagged or released); `main` is `1.90.0`  
 **Latest published baseline:** `v1.90.0`: PR #83 merged into `main` as `2e5c12281ba9943cd0302a8c587e32340870ded8`, annotated tag `v1.90.0`, GitHub release published 2026-12-04 (earlier tags and releases kept, including `v1.80.0` from merge `b13406d`)  
-**Last synchronized:** 2026-12-04
+**Last synchronized:** 2026-12-05  
+**In development:** v2.00 on `feature/v2.00-n3-completion` (draft PR #88): 750 words promoted on the branch (Master 3,750); version 2.00.0, merge, tag and release await owner approval
 
-## Current state (read first — 2026-12-04)
+## Current state (read first — 2026-12-05)
+
+- **In development: v2.00** (`feature/v2.00-n3-completion`, draft PR #88; requirements `docs/requirements/v2.00-requirements.md`; draft release notes `docs/releases/v2.00.0.md`). Done on the branch:
+  - F20-001/002 selection and drafting;
+  - F20-003 owner review (all sheets returned and imported);
+  - F20-004 promotion of 750 words (V003001–V003750, corpus JE-MASTER-VOCABULARY-N3-3750; N3 713, N4 27, N5 10) under the owner's authorization;
+  - F20-005 245 usage notes (353 in the app);
+  - F20-006 app checks;
+  - F20-007 shared tooling;
+  - R20-002 documentation alignment.
+
+  R20-003 version 2.00.0 done under owner approval (2026-12-05). Remaining, each needing explicit owner approval: R20-004 release acceptance (rerun the full local verifier on the release candidate), merge of PR #88, tag and release. Details are in the "Next" bullet below.
 
 - **Released:** v1.90.0 (2026-12-04), the first N3 expansion. Master Vocabulary has 3,000 records (V000001–V003000, `JE-MASTER-VOCABULARY-N3-3000`) and 3,000 primary Core Examples. The v1.90 words (V002001–V003000) are 923 N3 (`jlpt: N3`, `curriculumLevel: N3-provisional`) plus 77 basic gap words (N4 39 / N5 38, `N4-gap-provisional` / `N5-gap-provisional`), all owner-accepted. Other v1.90 changes:
   - 170 Traditional Chinese meanings replace the 「待審」 placeholders (V001001–V001170);
@@ -19,7 +31,7 @@
 - **Baselines for review data:**
   - `web/data/v170-master-baseline.js` (V000001–V001500) serves the v1.70 review chain.
   - `web/data/v180-master-baseline.js` (V000001–V002000) serves v1.80 usage-note linking and the v1.90 review checks.
-  - Live corpus tests use `tests/helpers/current-corpus.js`, which reports 1,500, 2,000 or 3,000 depending on the batch files present.
+  - Live corpus tests use `tests/helpers/current-corpus.js`, which reports 1,500, 2,000, 3,000 or 3,750 depending on the batch files present.
 - **v1.90 review data:**
   - Source006 snapshot: `web/data/v190-source-snapshot-006.js`;
   - selection: `web/data/v190-selection.js`;
@@ -31,12 +43,13 @@
 
   247 owner guidance notes from the review sheets are recorded for future usage-note drafting.
 - **Controls:** implementing approved scope is authorized. Merges, version changes, promotions, tags and releases each need explicit owner approval, and all v1.90 authorizations are used up. Owner notes on sheets are binding; AI content never becomes learner-facing without owner decisions.
-- **Next:** v2.00 implementation. Requirements approved 2026-12-05 (`docs/requirements/v2.00-requirements.md`, all recommendations accepted): 750 words (3,000 → 3,750), usage notes from the 247 guidance notes, N3 grammar deferred to v2.10. Implementing the approved scope is authorized; promotion, merges, version change, tag and release each still need explicit owner approval. PR #82 (the v1.80 release record) is superseded by this record.
+- **Next:** v2.00 implementation. Requirements approved 2026-12-05 (`docs/requirements/v2.00-requirements.md`, all recommendations accepted): 750 words (3,000 → 3,750), usage notes from the 247 guidance notes, N3 grammar deferred to v2.10. Implementing the approved scope is authorized; promotion, merges, version change, tag and release each still need explicit owner approval. Work branch: `feature/v2.00-n3-completion` (draft PR #88 runs CI). Progress 2026-12-05: shared `usage-note-pipeline.js`; all 247 guidance notes accounted for: 245 usage-note drafts (UN000109–UN000353) on open owner sheets `V200-USAGE-SHEET-001`–`006`, 2 recorded as not drafted (解説, 論文: translation-only notes); import each with `node scripts/v200-usage-notes.js import <csv>`. Selection 2026-12-05: `web/data/v200-candidates.js` (F20-001) and `web/data/v200-selection.js` (F20-002): 56 v1.90 overflow words + 694 picks from 4,109 judged candidates (positions 2,000–6,109) = 750 (now N3 718, N4 26, N5 6 after 7 お-prefixed Master duplicates were recoded M), 72 spares. Drafts 2026-12-05: 750 complete entries (`web/data/v200-entry-drafts.js`, 0 blocked) on owner sheets `V200-REVIEW-SHEET-001`–`019`; import with `node scripts/v200-review-sheets.js import <csv> --date YYYY-MM-DD`. Sheet and draft-check code is shared with v1.90 (`entry-review-pipeline.js`; v1.90 output hash-pinned). Owner review 2026-12-05: review sheets 001–019 all ACCEPT with binding notes, imported; notes applied in `web/data/v200-owner-note-revisions.js` (206 verbatim REVIEW changes; 27 CONFIRM items on `V200-CONFIRM-SHEET-001`: 6 identity, 9 level, 9 wording, 1 romaji, 2 check waivers; 245 guidance notes recorded for v2.10 per OD-7). Usage sheets 001–005 all ACCEPT (204; 35 with owner replacement text in `v200-usage-note-revisions.js`); usage sheet 006 (41 rows) came back blank. Effective entries: `web/data/v200-effective-entries.js` (0 blocked). Effective-entry and confirm-sheet code is shared with v1.90 (`effective-entries-pipeline.js`, hash-pinned). Confirmation sheet returned 2026-12-05: all 27 ACCEPT, applied (levels N3 713, N4 27, N5 10; man'in for 満員 only, any Master-wide romaji change is a separate decision). Usage sheet 006 returned 2026-12-05: 41 ACCEPT (13 with owner text); all 245 usage notes ratified (48 with owner text). All owner review sheets are complete. App rehearsal 2026-12-05: promotion package `web/data/v200-promotion.js` (shared `promotion-pipeline.js`) has 750/750 ready, V003001–V003750; v2.00 usage notes now display in the app via `web/data/v200-usage-notes-browser.js` (merged after the v1.80 file; 353 notes); `tests/v200-app-rehearsal.test.js`. Promotion 2026-12-05 under owner authorization ("Please go ahead"): `node scripts/v200-promote.js --authorized` wrote `web/data/n3-batch007-v200.js` and `-examples.js` (V003001–V003750, S003001–S003750) and wired them into `master-vocabulary.js` (corpus JE-MASTER-VOCABULARY-N3-3750) and `web/index.html`; `tests/helpers/current-corpus.js` knows 3,750. F20-006 done (`tests/v200-learning-integration.test.js` added). Next: R20-002 documentation alignment, then owner approvals for version 2.00.0 (R20-003), merge of PR #88, tag and release (R20-004). PR #82 (the v1.80 release record) is superseded by this record.
 - **v2.00 planning inputs (recorded 2026-12-05):**
   - Requirements go in a new file, `docs/requirements/v2.00-requirements.md`, modelled on `v1.90-requirements.md`: purpose, scope (in/out), baseline facts at the release merge commit, traceability matrix, feature requirements (F-IDs) with acceptance criteria (AC-IDs), release requirements (R-IDs), non-functional requirements, release gates, owner decisions (OD-n, each with a recommendation) and increment order. Approved 2026-12-05. `JE-SRS-001-requirements.md` is the product-wide SRS and is not revised per release.
   - Baseline for v2.00: `main` @ `2e5c122` (v1.90.0), Master 3,000 (V000001–V003000), 923 N3 words plus 79 N3-provisional words from v1.70 (the N3 filter shows 1,002).
   - The 247 guidance notes are not a stored list: they are computed by `require('./web/data/v190-effective-entries.js').prepare().guidance` (owner notes matching the guidance pattern; each has `ref`, `order`, `headword`, `note`). Precedent for turning them into usage notes: v1.80 F8-002 (`docs/development/implementation-log.md`, "v1.80 — F8-002"), which drafted from guidance notes, mapped each to a Master word or recorded why not, and had the owner ratify on usage sheets.
   - Source006 (`web/data/v190-source-snapshot-006.js`, 20,270 ranked candidates) is the evidence for the remaining N3 words; v1.90 used the first 1,000 selected.
+- **Local Chrome for the verifier (WSL):** full Playwright Chromium (`~/.cache/ms-playwright/chromium-*/chrome-linux64/chrome`) hangs on every page here. Use the headless shell instead: `CHROME_BIN=/home/marvinchen/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell node scripts/v170-verify-local.js`. The verifier requires a clean working tree, so run it in a temporary `git worktree` on a `feature/v2.00-*` branch when untracked owner files (`runapp.sh`, `*:Zone.Identifier`) are present.
 - **Repository access:** if `git pull` over SSH fails (the key needs a passphrase that non-interactive sessions cannot enter), pull over HTTPS with the GitHub CLI login: `git -c credential.helper='!gh auth git-credential' pull --ff-only https://github.com/chenmarvin/japanese-engine.git main`. This leaves the `origin/main` tracking ref stale, so `git status` reports "ahead" until the next successful fetch from `origin`.
 
 The dated entries below are historical handoff records; when they conflict with this section, this section is current.
