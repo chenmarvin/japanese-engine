@@ -41,5 +41,5 @@ function prepare(){
   records,unresolvedPartners});
  return cache;
 }
-const api=pipeline.create({version:'V200',prepare,store:storeData,revisionTable:[],masterEntries});
+const api=pipeline.create({version:'V200',prepare,store:storeData,revisionTable:require('./v200-usage-note-revisions.js').REVISIONS,masterEntries});
 module.exports=Object.freeze({...api,TYPES:pipeline.TYPES,DECISIONS:pipeline.DECISIONS,COLUMNS:pipeline.COLUMNS,snapshot:pipeline.snapshot,FIRST_ID,prepare});

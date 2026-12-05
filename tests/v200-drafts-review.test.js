@@ -36,7 +36,13 @@ for(let n=1;n<=19;n++){
  const built=sheets.buildSheet(n),file=path.join(__dirname,'..','docs','reviews','owner-sheets',sheets.sheetId(n)+'.csv');
  assert.strictEqual(built.rows.length,n<19?40:30);rows+=built.rows.length;
  assert(fs.existsSync(file),sheets.sheetId(n)+' issued');
- assert.strictEqual(fs.readFileSync(file,'utf8'),sheets.toCsv(built),sheets.sheetId(n)+' is current');
+ // Returned sheets: snapshots still current, and the recorded decisions are the ones on the file.
+ const t=require('../web/data/v170-owner-ratification.js').parseCsv(fs.readFileSync(file,'utf8')),H=t[0];
+ t.slice(1).forEach((row,i)=>{
+  assert.strictEqual(row[H.indexOf('snapshot')],built.rows[i].snapshot,sheets.sheetId(n)+' row '+(i+1)+' snapshot is current');
+  const rec=sheets.readStore().decisions.find(e=>e.sheetId===sheets.sheetId(n)&&e.sheetRow===i+1);
+  assert(rec&&rec.decision===row[H.indexOf('owner_decision')]&&rec.ownerNote===row[H.indexOf('owner_note')].trim(),sheets.sheetId(n)+' row '+(i+1)+' decision recorded');
+ });
 }
 assert.strictEqual(rows,750);
 assert.throws(()=>sheets.buildSheet(20),/1–19/);
@@ -51,5 +57,5 @@ assert.throws(()=>sheets.importSheet(edit(1,'snapshot','0000000000000000'),{revi
 const ok=sheets.importSheet(edit(1,'owner_decision','ACCEPT'),{reviewDate:'2026-12-05',store});
 assert.strictEqual(ok.entries.length,1);assert.strictEqual(ok.entries[0].decision,'ACCEPT');
 assert.throws(()=>sheets.importSheet(csv,{reviewDate:'2026-12-05',store:{schema:sheets.SCHEMA,decisions:[{sheetId:'V200-REVIEW-SHEET-001'}]}}),/already imported/);
-assert.deepStrictEqual(sheets.readStore(),{schema:'V200-OWNER-REVIEW-DECISIONS-1',decisions:[]});
+assert.strictEqual(sheets.readStore().decisions.length,750);
 console.log('PASS: v2.00 drafts and review sheets — '+drafts.draftedCount+' drafts, 0 blocked, '+rows+' rows on 19 sheets; v1.90 output unchanged');
