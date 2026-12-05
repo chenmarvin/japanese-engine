@@ -205,8 +205,8 @@ Requirements baseline: `docs/requirements/v2.00-requirements.md`. Owner decision
 
 - [x] R20-001 — Requirements baseline approved (2026-12-05).
 - [ ] R20-002 — Documentation alignment.
-- [ ] F20-007 — Tooling: CI on `feature/v2.00-*`; shared pipeline code.
-- [ ] F20-005 — Usage notes from the 247 v1.90 guidance notes.
+- [ ] F20-007 — Tooling: verifier accepts `feature/v2.00-*` and shared usage-note pipeline (2026-12-05); suite-time check pending.
+- [ ] F20-005 — Usage notes from the 247 v1.90 guidance notes: batch 1 drafted (40), `V200-USAGE-SHEET-001` open (2026-12-05).
 - [ ] F20-001 — Candidate continuation from Source006 (rank 1,998 onward, after the 56 overflow words).
 - [ ] F20-002 — Selection and complete-entry drafting.
 - [ ] F20-003 — Owner review sheets (about 19).
