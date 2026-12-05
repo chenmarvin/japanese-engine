@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v1.90.0 is the latest release; v2.00 is in development (section below).
+Current status: v2.00.0 is the latest release (section below).
 
 ### v1.50 integrated learning
 
@@ -200,7 +200,7 @@ Requirements baseline: `docs/requirements/v1.90-requirements.md`. Owner decision
 - [x] R9-003 — Version identity 1.90.0 (2026-12-04).
 - [x] R9-004 — Release acceptance: 15-stage verifier and GitHub CI PASS on `a698fbd`; PR #83 merged as `2e5c122`; tag and release `v1.90.0` (2026-12-04).
 
-## v2.00 — N3 vocabulary (provisional) and usage notes (in development; requirements approved 2026-12-05)
+## v2.00 — N3 vocabulary (provisional) and usage notes (released 2026-12-05)
 
 Requirements baseline: `docs/requirements/v2.00-requirements.md`. Owner decisions (all recommendations accepted): 750 words (3,000 → 3,750, V003001–V003750), the 56 v1.90 overflow words first, "provisional" level labels kept, the 37 verbal-noun する notes taught as usage notes, N3 grammar deferred to v2.10, usage-note and vocabulary sheets side by side.
 
@@ -214,6 +214,6 @@ Requirements baseline: `docs/requirements/v2.00-requirements.md`. Owner decision
 - [x] F20-006 — App checks on the promoted corpus: N3 filter (1,715 words), level chips, conjugation of all 74 new verbs/adjectives, 353 usage notes on word pages and in Help search, progress/goals/plans/sessions counting the new words with N5/N4 results unchanged, browser tests (2026-12-05).
 - [x] F20-004 — Promotion: 750 words into Master, V003001–V003750, corpus JE-MASTER-VOCABULARY-N3-3750 (owner authorization 2026-12-05).
 - [x] R20-003 — Version identity 2.00.0 (owner approval 2026-12-05).
-- [ ] R20-004 — Release acceptance.
+- [x] R20-004 — Release acceptance: npm test, 15-stage local verifier and GitHub CI run 47500597282 passed on `d36a91f`; merged as `930af67` (PR #88, tree identical); tag `v2.00.0`; GitHub release published (2026-12-05).
 
 Promotion, merge, version change, tag and release each require explicit owner authorization.

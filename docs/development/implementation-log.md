@@ -1536,3 +1536,12 @@ Requirements baseline `docs/requirements/v2.00-requirements.md` approved by the 
 - `package.json` version `2.00.0`; the three browser labels in `web/index.html` (title, header, footer) read `v2.00.0`.
 - `tests/v200-version-identity.test.js` replaces `tests/v190-version-identity.test.js` in `npm test`; the v1.90 test is listed as retired in `docs/development/retired-tests.md` (it pins 1.90.0 and now fails by design).
 - Note: "2.00.0" follows the approved requirement and the project's version naming. npm accepts it for this private, unpublished package (`npm test` runs normally); strict semver would normalise it to 2.0.0.
+
+## v2.00.0 released (2026-12-05)
+
+Under the owner's authorizations ("Please go ahead" for the promotion, "Yes" to the version change, and "Merge into main, tag and release v2.00.0"):
+
+- Release candidate `d36a91fea6941cfd44df805fcdae1fb971da1bda`: full `npm test` (375 commands) passed; the 15-stage local verifier passed (with the Chromium headless shell as `CHROME_BIN`, in a clean temporary worktree); GitHub CI run 47500597282 passed.
+- PR #88 was marked ready and merged with a merge commit as `930af676323802d1e974c6bb96433be0c19f6302` (parents `1c36902`, `d36a91f`; `--match-head-commit` on the verified commit). The merged tree is identical to the verified commit (`a157dc7`).
+- Annotated tag `v2.00.0` on `930af67`; GitHub release "Japanese Engine v2.00.0 — second N3 expansion (3,750 words)" published, with the text of `docs/releases/v2.00.0.md`.
+- This record (`docs/v2.00.0-release-record`): the release notes are marked published, and README, roadmap, requirements and `PROJECT_MEMORY.md` describe v2.00.0 as released. Merging it needs owner approval.
