@@ -32,6 +32,12 @@
   247 owner guidance notes from the review sheets are recorded for future usage-note drafting.
 - **Controls:** implementing approved scope is authorized. Merges, version changes, promotions, tags and releases each need explicit owner approval, and all v1.90 authorizations are used up. Owner notes on sheets are binding; AI content never becomes learner-facing without owner decisions.
 - **Next:** v2.00 planning (the rest of N3; usage notes from the 247 guidance notes). It needs a requirements document and owner approval. PR #82 (the v1.80 release record) is superseded by this record.
+- **v2.00 planning inputs (recorded 2026-12-05):**
+  - Requirements go in a new file, `docs/requirements/v2.00-requirements.md`, modelled on `v1.90-requirements.md`: purpose, scope (in/out), baseline facts at the release merge commit, traceability matrix, feature requirements (F-IDs) with acceptance criteria (AC-IDs), release requirements (R-IDs), non-functional requirements, release gates, owner decisions (OD-n, each with a recommendation) and increment order. It starts as a DRAFT and becomes the baseline only after owner approval. `JE-SRS-001-requirements.md` is the product-wide SRS and is not revised per release.
+  - Baseline for v2.00: `main` @ `2e5c122` (v1.90.0), Master 3,000 (V000001–V003000), 923 N3 words plus 79 N3-provisional words from v1.70 (the N3 filter shows 1,002).
+  - The 247 guidance notes are not a stored list: they are computed by `require('./web/data/v190-effective-entries.js').prepare().guidance` (owner notes matching the guidance pattern; each has `ref`, `order`, `headword`, `note`). Precedent for turning them into usage notes: v1.80 F8-002 (`docs/development/implementation-log.md`, "v1.80 — F8-002"), which drafted from guidance notes, mapped each to a Master word or recorded why not, and had the owner ratify on usage sheets.
+  - Source006 (`web/data/v190-source-snapshot-006.js`, 20,270 ranked candidates) is the evidence for the remaining N3 words; v1.90 used the first 1,000 selected.
+- **Repository access:** if `git pull` over SSH fails (the key needs a passphrase that non-interactive sessions cannot enter), pull over HTTPS with the GitHub CLI login: `git -c credential.helper='!gh auth git-credential' pull --ff-only https://github.com/chenmarvin/japanese-engine.git main`. This leaves the `origin/main` tracking ref stale, so `git status` reports "ahead" until the next successful fetch from `origin`.
 
 The dated entries below are historical handoff records; when they conflict with this section, this section is current.
 

@@ -184,18 +184,23 @@ Requirements baseline: `docs/requirements/v1.80-requirements.md` (approved with 
 - [x] R8-003 — Version identity 1.80.0 (2026-12-04).
 - [x] R8-004 — Release acceptance: 15-stage verifier and GitHub CI PASS on `1409841`; PR #81 merged as `b13406d`; tag and release `v1.80.0` (2026-12-04).
 
-## v1.90 — first N3 vocabulary expansion (requirements approved 2026-12-04)
+## v1.90 — first N3 vocabulary expansion (released 2026-12-04)
 
 Requirements baseline: `docs/requirements/v1.90-requirements.md`. Owner decisions: 1,000 words (2,000 → 3,000), JMdict frequency evidence, `jlpt: "N3"` with a provisional label, one review row per word, the 20 v1.70 reserve words first.
 
-- [x] R9-002 — Documentation alignment: README and roadmap (2026-12-04); PR #82 awaits owner approval.
+- [x] R9-002 — Documentation alignment: README and roadmap (2026-12-04); PR #82 superseded by the v1.90.0 release record (PR #84).
 - [x] F9-006 — Tooling: local verifier accepts `feature/v1.90-*`; CI runs through PR #83 (2026-12-04).
 - [x] F9-001 — Source006 snapshot (32,979 JMdict pairs, CC BY-SA 4.0) and 20,270 ranked candidates (2026-12-04).
-- [ ] F9-002 — Selection and complete-entry drafting with automated checks.
-- [ ] F9-003 — Owner review sheets (about 25).
-- [ ] F9-005 — N3 level in the app.
-- [ ] F9-004 — Promotion (V002001–V003000), after owner authorization.
-- [ ] R9-003 — Version identity 1.90.0.
-- [ ] R9-004 — Release acceptance.
+- [x] F9-002 — Selection and complete-entry drafting: 1,000/1,000 drafts pass the blocking checks (2026-12-04).
+- [x] F9-003 — Owner review: 25 review sheets, 1,000/1,000 ACCEPT; confirmation sheets 001–009 decided (2026-12-04).
+- [x] F9-007 — Traditional Chinese meanings for 170 released records; no 「待審」 placeholders remain (2026-12-04).
+- [x] F9-005 — N3 level in the app: provisional level chips; N3 filter covers 1,002 words (2026-12-04).
+- [x] F9-004 — Promotion: V002001–V003000, Master 3,000 (`JE-MASTER-VOCABULARY-N3-3000`) (2026-12-04).
+- [x] R9-003 — Version identity 1.90.0 (2026-12-04).
+- [x] R9-004 — Release acceptance: 15-stage verifier and GitHub CI PASS on `a698fbd`; PR #83 merged as `2e5c122`; tag and release `v1.90.0` (2026-12-04).
+
+## v2.00 — rest of N3 and usage notes (planning)
+
+No requirements baseline yet. Planned themes: the remaining N3 vocabulary (from Source006 candidates) and owner-ratified usage notes drafted from the 247 v1.90 guidance notes. A draft goes in `docs/requirements/v2.00-requirements.md` and needs owner approval before implementation.
 
 Promotion, merge, version change, tag and release each require explicit owner authorization.
