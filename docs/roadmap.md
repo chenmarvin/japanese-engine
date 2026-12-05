@@ -209,7 +209,7 @@ Requirements baseline: `docs/requirements/v2.00-requirements.md`. Owner decision
 - [ ] F20-005 — Usage notes from the 247 v1.90 guidance notes: all 247 accounted for: 245 drafted (UN000109–UN000353), 2 recorded with reasons; owner sheets 001–005 decided (204 ACCEPT), `V200-USAGE-SHEET-006` open (2026-12-05).
 - [x] F20-001 — Candidate continuation from Source006: the 56 v1.90 overflow words, then positions 2,000 onward (2026-12-05).
 - [x] F20-002 — 750 words (N3 718, N4 26, N5 6) + 72 spares from 4,109 judged candidates; 750 complete-entry drafts, 0 blocked by the checks (2026-12-05).
-- [ ] F20-003 — Owner review: 750 ACCEPT with binding notes (206 revised); `V200-CONFIRM-SHEET-001` (27 changes) awaiting confirmation (2026-12-05).
+- [ ] F20-003 — Owner review: 750 ACCEPT with binding notes (206 revised); `V200-CONFIRM-SHEET-001` all 27 ACCEPTed (2026-12-05). Remaining: usage sheet 006.
 - [ ] F20-006 — N3 learning in the app.
 - [ ] F20-004 — Promotion (V003001–V003750), after owner authorization.
 - [ ] R20-003 — Version identity 2.00.0.

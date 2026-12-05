@@ -1,4 +1,302 @@
 {
  "schema": "V200-OWNER-CONFIRM-DECISIONS-1",
- "decisions": []
+ "decisions": [
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 1,
+   "sourceRef": "V200-REVIEW-SHEET-009#20",
+   "kind": "IDENTITY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept kana-first よかったら; retain 良かったら as an alternate spelling. The invitation is natural.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 2,
+   "sourceRef": "V200-REVIEW-SHEET-009#29",
+   "kind": "IDENTITY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept なんと as the primary spelling, with 何と as an alternate. The exclamatory example and gloss are appropriate.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 3,
+   "sourceRef": "V200-REVIEW-SHEET-016#39",
+   "kind": "IDENTITY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept ご存じ as the primary spelling and ご存知 as an alternate. The honorific example is natural.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 4,
+   "sourceRef": "V200-REVIEW-SHEET-018#12",
+   "kind": "IDENTITY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept あまりに with 余りに as an alternate. The Japanese and Traditional Chinese example match.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 5,
+   "sourceRef": "V200-REVIEW-SHEET-018#40",
+   "kind": "IDENTITY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept kana-first したがって for the conjunction; retain 従って as an alternate, distinct from the verb 従う.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 6,
+   "sourceRef": "V200-REVIEW-SHEET-001#10",
+   "kind": "IDENTITY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept まいげつ as an additional reading; retain the existing primary reading まいつき.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 7,
+   "sourceRef": "V200-REVIEW-SHEET-010#40",
+   "kind": "ROMAJI",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept man'in for 満員 only, to distinguish syllabic ん from the following vowel. Any Master-wide romaji harmonization is a separate decision.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 8,
+   "sourceRef": "V200-REVIEW-SHEET-001#16",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept N4 as a pedagogical placement for this common meal word.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 9,
+   "sourceRef": "V200-REVIEW-SHEET-002#34",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept N5 as a foundational animal word.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 10,
+   "sourceRef": "V200-REVIEW-SHEET-003#8",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept N5 for this frequent everyday scheduling word.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 11,
+   "sourceRef": "V200-REVIEW-SHEET-004#2",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept N5 for this basic body-related word.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 12,
+   "sourceRef": "V200-REVIEW-SHEET-006#17",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept N5 for this common time word, including 昨日の晩 and 今晩.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 13,
+   "sourceRef": "V200-REVIEW-SHEET-004#36",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept N4 for this practical housing vocabulary.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 14,
+   "sourceRef": "V200-REVIEW-SHEET-006#40",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept N4 for this frequent indefinite expression.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 15,
+   "sourceRef": "V200-REVIEW-SHEET-007#9",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept N4 for this practical body/direction vocabulary.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 16,
+   "sourceRef": "V200-REVIEW-SHEET-007#15",
+   "kind": "LEVEL",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept N4 for this common everyday noun.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 17,
+   "sourceRef": "V200-REVIEW-SHEET-001#6",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 缺陷 as a figurative sense of 傷, alongside the physical senses.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 18,
+   "sourceRef": "V200-REVIEW-SHEET-002#17",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 請託；委託；請求協助 for 依頼; the revised gloss better reflects requesting or entrusting a task.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 19,
+   "sourceRef": "V200-REVIEW-SHEET-002#19",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 十部 for ten copies, not ten individual sheets. Align example kana with じゅうぶ; the English and Traditional Chinese copy counts now match.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 20,
+   "sourceRef": "V200-REVIEW-SHEET-002#25",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 泡溫泉 as a natural contextual translation for this leisure outing; the Japanese literally says the family went to a hot spring and does not explicitly state bathing.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 21,
+   "sourceRef": "V200-REVIEW-SHEET-003#2",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept the context-dependent 高速公路 sense, explicitly identified as an abbreviation of 高速道路.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 22,
+   "sourceRef": "V200-REVIEW-SHEET-003#25",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 森林裡有一處小泉。 as the intended short rendering of the Japanese sentence.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 23,
+   "sourceRef": "V200-REVIEW-SHEET-003#37",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 貢獻 as an additional contextual sense of 働き alongside work, action and function.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 24,
+   "sourceRef": "V200-REVIEW-SHEET-004#10",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept 真正的事物 alongside 真貨 and 真品 to cover non-commercial uses of 本物.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 25,
+   "sourceRef": "V200-REVIEW-SHEET-019#7",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept the revised English gloss; the example 身の回りの物 supplies context for the belongings sense.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 26,
+   "sourceRef": "V200-REVIEW-SHEET-012#40",
+   "kind": "CHECK",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept the exact quoted nickname and the entry-specific TRANSLATION_INVALID exception only. 小健 is an illustrative Chinese rendering, not a claim about the original name kanji.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  },
+  {
+   "sheetId": "V200-CONFIRM-SHEET-001",
+   "sheetRow": 27,
+   "sourceRef": "V200-REVIEW-SHEET-018#15",
+   "kind": "CHECK",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept the natural polite variant 間違いありません and its matching kana. Limit both validation exceptions to this entry; retain 間違いない as the headword.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-05"
+  }
+ ]
 }

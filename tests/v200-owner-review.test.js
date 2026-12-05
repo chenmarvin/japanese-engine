@@ -30,23 +30,28 @@ assert.strictEqual(eff.checks.blocked,0,eff.checks.results.filter(r=>r.blocked).
 assert.strictEqual(eff.guidance.length,245,'teaching guidance recorded for v2.10 (OD-7)');
 assert.strictEqual(eff.entries.find(e=>e.headword==='実感').meanings['zh-TW'],'真實感；切身感受');
 assert.strictEqual(eff.entries.find(e=>e.headword==='時差').example.japanese,'時差のため、友達に電話する時間に気をつけています。');
-// With every confirmation accepted, the applied changes still pass the checks (identity changes, levels, waivers).
-const all=require('../web/data/effective-entries-pipeline.js').createEffectiveEntries({schema:'TEST',
- drafts:()=>require('../web/data/v200-drafts.js').prepare().drafts,reviewStore:()=>store,notes:()=>notes,
- confirmStore:()=>({decisions:notes.CONFIRM.map(c=>({sourceRef:c.ref,decision:'ACCEPT'}))}),
- check:entries=>require('../web/data/v190-draft-checks.js').check(entries,{master:require('../web/data/master-vocabulary.js').entries.filter(e=>e.id<='V003000'),selection:require('../web/data/v200-selection.js').prepare()})})();
-assert.strictEqual(all.checks.blocked,0);
-assert.deepStrictEqual(all.entries.reduce((m,x)=>(m[x.proposedLevel]=(m[x.proposedLevel]||0)+1,m),{}),{N3:713,N5:10,N4:27});
-const nanto=all.entries.find(e=>e.entryId===eff.entries.find(x=>x.headword==='何と').entryId);
-assert.strictEqual(nanto.headword,'なんと');assert.deepStrictEqual(nanto.alsoWritten,['何と']);
-assert.deepStrictEqual(all.checks.results.find(r=>r.headword==='間違いない').waived,['EXAMPLE_MISSING_WORD','EXAMPLE_READING_MISSING']);
-// AC-F20-003-03: the confirmation sheet is issued and current; import refuses edited changes.
+// AC-F20-003-03: V200-CONFIRM-SHEET-001 returned with all 27 changes ACCEPTed; they are in effect and still pass the checks.
+const conf=confirm.readStore().decisions;
+assert.strictEqual(conf.length,27);assert(conf.every(d=>d.decision==='ACCEPT'));
+assert.deepStrictEqual(new Set(conf.map(d=>d.sourceRef)),new Set(notes.CONFIRM.map(c=>c.ref)));
+assert(eff.entries.every(e=>!e.pendingConfirmation.length));
+assert.deepStrictEqual(eff.entries.reduce((m,x)=>(m[x.proposedLevel]=(m[x.proposedLevel]||0)+1,m),{}),{N3:713,N5:10,N4:27});
+const byDraft=h=>{const d=require('../web/data/v200-drafts.js').prepare().drafts.find(x=>x.headword===h);return eff.entries.find(e=>e.order===d.order);};
+for(const [old,head] of [['良かったら','よかったら'],['何と','なんと'],['ご存知','ご存じ'],['余りに','あまりに'],['従って','したがって']]){
+ const e=byDraft(old);assert.strictEqual(e.headword,head);assert.deepStrictEqual(e.alsoWritten,[old]);}
+assert.deepStrictEqual(byDraft('毎月').alsoRead,['まいげつ']);
+assert.strictEqual(byDraft('満員').romaji,"man'in");
+assert.strictEqual(eff.entries.filter(e=>e.romaji.includes("'")).length,1,'the apostrophe applies to 満員 only (owner decision)');
+assert.strictEqual(byDraft('牛').proposedLevel,'N5');assert.strictEqual(byDraft('昼食').proposedLevel,'N4');
+const waivers=eff.checks.results.filter(r=>r.waived).map(r=>[r.headword,r.waived]);
+assert.deepStrictEqual(waivers,[['愛称',['TRANSLATION_INVALID']],['間違いない',['EXAMPLE_MISSING_WORD','EXAMPLE_READING_MISSING']]]);
+// The issued confirmation sheet: import refuses edited changes.
 const file=path.join(__dirname,'..','docs','reviews','owner-sheets','V200-CONFIRM-SHEET-001.csv'),R=require('../web/data/v170-owner-ratification.js');
 const issued=R.parseCsv(fs.readFileSync(file,'utf8'));
 assert.strictEqual(issued.length-1,27);
-if(!confirm.readStore().decisions.length)assert.strictEqual(fs.readFileSync(file,'utf8'),R.toCsv(confirm.buildSheet(1),confirm.COLUMNS));
 const bad=issued.map(r=>r.slice());bad[1][4]='changed';
 assert.throws(()=>confirm.importSheet(bad.map(r=>r.map(c=>'"'+c.replace(/"/g,'""')+'"').join(',')).join('\n'),{reviewDate:'2026-12-05',store:{decisions:[]}}),/edited/);
+assert.throws(()=>confirm.importSheet(fs.readFileSync(file,'utf8'),{reviewDate:'2026-12-05'}),/already imported/);
 // F20-005: usage sheets 001–005 decided (204 ACCEPT); sheet 006 open; 35 notes carry owner text.
 const usage=require('../web/data/v200-usage-notes.js'),st=usage.status(),rev=require('../web/data/v200-usage-note-revisions.js').REVISIONS;
 assert.strictEqual(st.decided,204);assert.strictEqual(st.pending,41);assert.strictEqual(st.stale,0);assert.strictEqual(st.learnerFacing,204);
@@ -54,4 +59,4 @@ assert.strictEqual(rev.filter(r=>r[1]==='TEXT_REVISED').length,35);
 const P=require('../web/data/usage-note-pipeline.js');
 for(const n of usage.accepted())for(const t of P.japaneseTerms(n.en))assert(n.zhTW.includes(t),n.usageId+': '+t+' missing from the Chinese text');
 for(const [,kind,,,en] of rev)if(kind==='TEXT_REVISED')assert(!/\bAvoid\b/.test(en),'drafter instruction left in learner text');
-console.log('PASS: v2.00 owner review — 750 ACCEPT (206 revised by note, '+notes.CONFIRM.length+' awaiting confirmation, '+eff.guidance.length+' guidance notes for v2.10); usage notes 204 ACCEPT, 41 pending');
+console.log('PASS: v2.00 owner review — 750 ACCEPT (206 revised by note, '+conf.length+' confirmed, '+eff.guidance.length+' guidance notes for v2.10); usage notes 204 ACCEPT, 41 pending');

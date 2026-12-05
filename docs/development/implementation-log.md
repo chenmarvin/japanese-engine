@@ -1480,3 +1480,11 @@ Requirements baseline `docs/requirements/v2.00-requirements.md` approved by the 
 - **Usage sheets 001–005:** 204 ACCEPT, each with a note. 35 notes give replacement Chinese and English text, applied verbatim (`web/data/v200-usage-note-revisions.js`, TEXT_REVISED); a trailing sentence addressed to the drafter ("Avoid …") is left out. Every Japanese term in the new English text appears in the Chinese text. The other 169 confirm the draft (NO_CHANGE with the note summarised). **Usage sheet 006 (41 rows) came back with no decisions**, so those notes stay pending.
 - **Shared code (AC-F20-007-02):** the v1.90 effective-entry and confirmation-sheet logic moved to `web/data/effective-entries-pipeline.js`; `v190-effective-entries.js` and `v190-confirm-sheets.js` are thin configurations, and their output is hash-identical (pinned in `tests/v200-owner-review.test.js`). `scripts/entry-review-sheets.js` gained `confirm-export` and `confirm-import`.
 - **Tests:** `tests/v200-owner-review.test.js` (registered; 373 files); `tests/v200-drafts-review.test.js` now checks the returned sheets against the recorded decisions.
+
+## v2.00 — V200-CONFIRM-SHEET-001 returned (2026-12-05)
+
+- All 27 changes ACCEPTed and imported with `node scripts/v200-review-sheets.js confirm-import`. The owner's notes confirm each change as written and ask for nothing further.
+- Now in effect: headwords よかったら, なんと, ご存じ, あまりに and したがって (kanji spellings as "also written"); second reading まいげつ for 毎月; 満員 romaji man'in; nine level changes; nine completed wordings; and the two entry-specific check exemptions (愛称: TRANSLATION_INVALID; 間違いない: EXAMPLE_MISSING_WORD and EXAMPLE_READING_MISSING).
+- **Romaji:** the owner accepted man'in "for 満員 only"; any Master-wide harmonisation of ん before a vowel is a separate decision. The test checks that the apostrophe appears on 満員 alone.
+- **Result:** 750 effective entries, 0 blocked, nothing awaiting confirmation. Levels: N3 713, N4 27, N5 10.
+- **Still open:** usage sheet 006 (41 rows) came back blank.
