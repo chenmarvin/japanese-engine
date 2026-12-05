@@ -30,10 +30,11 @@
     typeof module==='object'&&module.exports?require('./n4-batch003.js'):root.JapaneseN4Batch003,
     typeof module==='object'&&module.exports?require('./n4-batch004-source005.js'):root.JapaneseN4Batch004Source005,
     typeof module==='object'&&module.exports?require('./n4-batch005-v170.js'):root.JapaneseN4Batch005V170,
-    typeof module==='object'&&module.exports?require('./n3-batch006-v190.js'):root.JapaneseN3Batch006V190
+    typeof module==='object'&&module.exports?require('./n3-batch006-v190.js'):root.JapaneseN3Batch006V190,
+    typeof module==='object'&&module.exports?require('./n3-batch007-v200.js'):root.JapaneseN3Batch007V200
   );
   if(typeof module==='object'&&module.exports)module.exports=data; else root.JapaneseMasterVocabulary=data;
 })(typeof globalThis!=='undefined'?globalThis:this,function(base,...batches){
   const entries=[...base.entries,...batches.flatMap(b=>b.entries)];
-  return Object.freeze({schemaVersion:'0.10',corpusId:'JE-MASTER-VOCABULARY-N3-3000',curriculumNote:base.curriculumNote,releasedBaseline:Object.freeze({tag:'v0.14.0',firstId:'V000001',lastId:'V000600',count:600}),developmentExpansion:Object.freeze({version:'v1.90.0',level:'N3',firstId:'V002001',lastId:'V003000',count:1000,targetCount:3000}),previousExpansion:Object.freeze({version:'v1.70.0',level:'N4',firstId:'V000601',lastId:'V002000',count:1400,targetCount:2000}),historicalBaseline:Object.freeze({tag:'v0.7.0',firstId:'V000001',lastId:'V000233',count:233}),entries:Object.freeze(entries)});
+  return Object.freeze({schemaVersion:'0.10',corpusId:'JE-MASTER-VOCABULARY-N3-3750',curriculumNote:base.curriculumNote,releasedBaseline:Object.freeze({tag:'v0.14.0',firstId:'V000001',lastId:'V000600',count:600}),developmentExpansion:Object.freeze({version:'v2.00.0',level:'N3',firstId:'V003001',lastId:'V003750',count:750,targetCount:3750}),previousExpansion:Object.freeze({version:'v1.90.0',level:'N3',firstId:'V002001',lastId:'V003000',count:1000,targetCount:3000}),historicalBaseline:Object.freeze({tag:'v0.7.0',firstId:'V000001',lastId:'V000233',count:233}),entries:Object.freeze(entries)});
 });
