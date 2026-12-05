@@ -33,18 +33,19 @@ function prepare(){
  return cached;
 }
 // Run the checks over any list of entries shaped like drafts (drafts, or owner-revised effective entries).
-function check(drafts){
+// v2.00 (AC-F20-007-02) reuses this code by passing its own Master baseline and selection; the defaults are v1.90's.
+function check(drafts,{master:masterOpt,selection:selectionOpt}={}){
  const morph=require('../morphology-engine.js');
  const src=require('./v190-source-snapshot-006.js').records();
  // A word matches Source006 by its spelling and reading, or by its JMdict entry and reading (kana-written words
  // such as むしろ, whose JMdict pair is 寧ろ|むしろ).
  const source=new Set([...src.map(r=>norm(r.japanese)+'|'+norm(r.kana)),...src.map(r=>r.entryId+'#'+norm(r.kana))]);
  // Compared with Master as released at v1.80 (V000001–V002000): promoting v1.90 must not flag every word as its own duplicate.
- const master=require('./v180-master-baseline.js').entries;
+ const master=masterOpt||require('./v180-master-baseline.js').entries;
  const byKana=new Map(),byHead=new Map();
  for(const e of master){for(const [m,k] of [[byKana,norm(e.kana)],[byHead,norm(e.japanese)]]){if(!m.has(k))m.set(k,[]);m.get(k).push(e.id);}}
  const kanaNew=new Map();for(const x of drafts){const k=norm(x.kana);if(!kanaNew.has(k))kanaNew.set(k,[]);kanaNew.get(k).push(x.headword);}
- const seen=new Map(),selPos=new Map(require('./v190-selection.js').prepare().selected.map(x=>[x.entryId,x.pos||[]]));
+ const seen=new Map(),selPos=new Map((selectionOpt||require('./v190-selection.js').prepare()).selected.map(x=>[x.entryId,x.pos||[]]));
  const results=drafts.map(d=>{
   const flags=[],info={};
   if(!POS.includes(d.pos))flags.push('POS_INVALID');

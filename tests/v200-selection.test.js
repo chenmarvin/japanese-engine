@@ -35,7 +35,14 @@ assert(Object.values(sel.skipCounts).reduce((a,b)=>a+b,0)+sel.selected.length-56
 // AC-F20-002-05: no selected word or spare is already in Master; known same-word spellings are coded M.
 for(const s of [...sel.selected,...sel.overflow])assert(!keys.has(norm(s.headword)+'|'+norm(s.kana)),s.headword+' already in Master');
 const mCoded=sel.skipped.filter(s=>s.code==='M').map(s=>s.headword).sort();
-assert.deepStrictEqual(mCoded,['又は','大分','背','縦','良い','菓子'].sort());
+assert.deepStrictEqual(mCoded,['又は','大分','背','縦','良い','菓子','祭り','弁当','祝い','皿','土産','見舞い','小遣い'].sort());
+// A word whose お/ご/御 form is in Master (お弁当, お土産) is the same word: it must be coded M. Pairs that are
+// different words are listed with the reason.
+const DIFFERENT=Object.freeze({'礼':'bow, etiquette (お礼 = thanks)','飯':'casual めし (ご飯 = ごはん)','袋':'bag (お袋 = mum)',
+ '釣り':'fishing (お釣り = change)','得':'profit, gain (お得 = good deal)'});
+const heads=new Set(master.map(e=>norm(e.japanese)));
+for(const s of [...sel.selected,...sel.overflow])for(const p of ['お','ご','御'])
+ if(heads.has(p+s.headword))assert(DIFFERENT[s.headword],s.headword+': '+p+s.headword+' is in Master; code it M or list why it differs');
 assert(sel.selected.every(s=>['N3','N4','N5'].includes(s.proposedLevel)));
 assert.strictEqual(new Set([...sel.selected,...sel.overflow].map(s=>s.entryId)).size,sel.selected.length+sel.overflow.length);
 assert.strictEqual(sel.reviewPerformed,false);
