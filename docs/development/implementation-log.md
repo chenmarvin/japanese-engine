@@ -1523,3 +1523,9 @@ Requirements baseline `docs/requirements/v2.00-requirements.md` approved by the 
 - `PROJECT_MEMORY.md`: header and "Current state" lead with v2.00 in development and the remaining owner approvals.
 - `docs/releases/v2.00.0.md`: **draft** release notes (AC-R20-002-02), marked not released. They give the promoted count, levels, usage-note count, owner decisions and verification so far, including that the local Chrome stages are still owed for AC-R20-004-02.
 - Correction: the registered suite has 375 test commands (an earlier summary to the owner said 376).
+
+## v2.00 — local verifier passes all 15 stages (2026-12-05)
+
+- Cause of the earlier local Chrome failure: full Playwright Chromium (builds 1228 and 1234) never completes a page on this WSL machine, even with GPU, single-process or old-headless flags, outside the sandbox too. Playwright's **Chromium headless shell** (`~/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell`) works: the DOM test takes 9 s, the keyboard test 49 s, and the study UI test under 1 s.
+- `CHROME_BIN=<headless shell> node scripts/v170-verify-local.js`, run in a clean temporary worktree of `b7eb302` (the main checkout has untracked owner files): **all 15 stages pass**, "PASS: local verification at b7eb302834b2e0e4828335df73109390f4f61ce5". The temporary worktree and branch were removed afterwards.
+- AC-R20-004-02 is met for this commit; it is rerun on the release candidate after the version change.

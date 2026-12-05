@@ -19,7 +19,7 @@
   - F20-007 shared tooling;
   - R20-002 documentation alignment.
 
-  Remaining, each needing explicit owner approval: R20-003 version 2.00.0; R20-004 release acceptance (the full local verifier must pass, which needs a working local Chrome, since headless Chromium hangs on this WSL machine), merge of PR #88, tag and release. Details are in the "Next" bullet below.
+  Remaining, each needing explicit owner approval: R20-003 version 2.00.0; R20-004 release acceptance (rerun the full local verifier on the release candidate), merge of PR #88, tag and release. Details are in the "Next" bullet below.
 
 - **Released:** v1.90.0 (2026-12-04), the first N3 expansion. Master Vocabulary has 3,000 records (V000001–V003000, `JE-MASTER-VOCABULARY-N3-3000`) and 3,000 primary Core Examples. The v1.90 words (V002001–V003000) are 923 N3 (`jlpt: N3`, `curriculumLevel: N3-provisional`) plus 77 basic gap words (N4 39 / N5 38, `N4-gap-provisional` / `N5-gap-provisional`), all owner-accepted. Other v1.90 changes:
   - 170 Traditional Chinese meanings replace the 「待審」 placeholders (V001001–V001170);
@@ -49,6 +49,7 @@
   - Baseline for v2.00: `main` @ `2e5c122` (v1.90.0), Master 3,000 (V000001–V003000), 923 N3 words plus 79 N3-provisional words from v1.70 (the N3 filter shows 1,002).
   - The 247 guidance notes are not a stored list: they are computed by `require('./web/data/v190-effective-entries.js').prepare().guidance` (owner notes matching the guidance pattern; each has `ref`, `order`, `headword`, `note`). Precedent for turning them into usage notes: v1.80 F8-002 (`docs/development/implementation-log.md`, "v1.80 — F8-002"), which drafted from guidance notes, mapped each to a Master word or recorded why not, and had the owner ratify on usage sheets.
   - Source006 (`web/data/v190-source-snapshot-006.js`, 20,270 ranked candidates) is the evidence for the remaining N3 words; v1.90 used the first 1,000 selected.
+- **Local Chrome for the verifier (WSL):** full Playwright Chromium (`~/.cache/ms-playwright/chromium-*/chrome-linux64/chrome`) hangs on every page here. Use the headless shell instead: `CHROME_BIN=/home/marvinchen/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell node scripts/v170-verify-local.js`. The verifier requires a clean working tree, so run it in a temporary `git worktree` on a `feature/v2.00-*` branch when untracked owner files (`runapp.sh`, `*:Zone.Identifier`) are present.
 - **Repository access:** if `git pull` over SSH fails (the key needs a passphrase that non-interactive sessions cannot enter), pull over HTTPS with the GitHub CLI login: `git -c credential.helper='!gh auth git-credential' pull --ff-only https://github.com/chenmarvin/japanese-engine.git main`. This leaves the `origin/main` tracking ref stale, so `git status` reports "ahead" until the next successful fetch from `origin`.
 
 The dated entries below are historical handoff records; when they conflict with this section, this section is current.
