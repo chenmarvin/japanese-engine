@@ -5,9 +5,21 @@
 **Recorded published integration baseline:** `main` @ `2e5c122` (v1.90.0 release merge of PR #83)  
 **Current package:** `1.90.0` (released)  
 **Latest published baseline:** `v1.90.0`: PR #83 merged into `main` as `2e5c12281ba9943cd0302a8c587e32340870ded8`, annotated tag `v1.90.0`, GitHub release published 2026-12-04 (earlier tags and releases kept, including `v1.80.0` from merge `b13406d`)  
-**Last synchronized:** 2026-12-04
+**Last synchronized:** 2026-12-05  
+**In development:** v2.00 on `feature/v2.00-n3-completion` (draft PR #88): 750 words promoted on the branch (Master 3,750); version 2.00.0, merge, tag and release await owner approval
 
-## Current state (read first — 2026-12-04)
+## Current state (read first — 2026-12-05)
+
+- **In development: v2.00** (`feature/v2.00-n3-completion`, draft PR #88; requirements `docs/requirements/v2.00-requirements.md`; draft release notes `docs/releases/v2.00.0.md`). Done on the branch:
+  - F20-001/002 selection and drafting;
+  - F20-003 owner review (all sheets returned and imported);
+  - F20-004 promotion of 750 words (V003001–V003750, corpus JE-MASTER-VOCABULARY-N3-3750; N3 713, N4 27, N5 10) under the owner's authorization;
+  - F20-005 245 usage notes (353 in the app);
+  - F20-006 app checks;
+  - F20-007 shared tooling;
+  - R20-002 documentation alignment.
+
+  Remaining, each needing explicit owner approval: R20-003 version 2.00.0; R20-004 release acceptance (the full local verifier must pass, which needs a working local Chrome, since headless Chromium hangs on this WSL machine), merge of PR #88, tag and release. Details are in the "Next" bullet below.
 
 - **Released:** v1.90.0 (2026-12-04), the first N3 expansion. Master Vocabulary has 3,000 records (V000001–V003000, `JE-MASTER-VOCABULARY-N3-3000`) and 3,000 primary Core Examples. The v1.90 words (V002001–V003000) are 923 N3 (`jlpt: N3`, `curriculumLevel: N3-provisional`) plus 77 basic gap words (N4 39 / N5 38, `N4-gap-provisional` / `N5-gap-provisional`), all owner-accepted. Other v1.90 changes:
   - 170 Traditional Chinese meanings replace the 「待審」 placeholders (V001001–V001170);
@@ -19,7 +31,7 @@
 - **Baselines for review data:**
   - `web/data/v170-master-baseline.js` (V000001–V001500) serves the v1.70 review chain.
   - `web/data/v180-master-baseline.js` (V000001–V002000) serves v1.80 usage-note linking and the v1.90 review checks.
-  - Live corpus tests use `tests/helpers/current-corpus.js`, which reports 1,500, 2,000 or 3,000 depending on the batch files present.
+  - Live corpus tests use `tests/helpers/current-corpus.js`, which reports 1,500, 2,000, 3,000 or 3,750 depending on the batch files present.
 - **v1.90 review data:**
   - Source006 snapshot: `web/data/v190-source-snapshot-006.js`;
   - selection: `web/data/v190-selection.js`;
