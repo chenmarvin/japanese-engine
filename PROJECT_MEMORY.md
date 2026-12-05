@@ -8,6 +8,31 @@
 **Last synchronized:** 2026-12-05  
 **In development:** nothing; v2.10 is not yet specified  
 
+## Owner working agreements (portable; from the owner's standing instructions)
+
+These used to live only in one computer's Claude Code memory; they are recorded here so every session on any machine follows them.
+
+- **Commit and push** all work at the end of every task (the feature branch; never `main` directly).
+- **Approvals:** implementing approved scope is fine. Every promotion into Master, version change, merge, tag and GitHub release needs the owner's explicit approval, and each authorization covers only the release it names.
+- **Owner sheets:**
+  - Only the owner fills `owner_decision`. Ambiguous answers (AGREE, OK) are refused.
+  - ACCEPT plus a note means accept with the note's changes. Notes are binding.
+  - Where Claude must complete or interpret wording, or where an identity, spelling or level changes, the change goes on a confirmation sheet first. Identity changes block release until confirmed.
+  - Notes phrased "may", "could", "optional", "also acceptable" or "if desired" are optional, and the text stays as it is.
+  - Notes asking to "verify Master absence" or to "check V0xxxxx" are verified and the result reported.
+- **Alt-links:** the owner delegates `alt:` alternate-spelling choices to Claude's judgement.
+- **Drafting style** (learned from v1.90 notes):
+  - Translations must be faithful: add nothing the Japanese doesn't say.
+  - Use natural Taiwanese Traditional Chinese and avoid false friends (東洋, 工作, 質量, 東西, 演出).
+  - Use neutral English: no assumed gender, job titles, rental, exams or a universal calendar.
+  - Examples use the target word directly rather than a compound, where possible.
+  - Write として without a space.
+  - Link verb-derived nouns to their verbs instead of giving them automatic suru meanings.
+- **Never fabricate:** never invent citations or owner decisions; AI content is never learner-facing without an owner decision.
+- **Housekeeping:** delete the owner's `*:Zone.Identifier` files in `docs/reviews/owner-sheets`; never commit them.
+
+The dated entries below are historical handoff records; when they conflict with this section, this section is current.
+
 ## Current state (read first — 2026-12-05)
 
 - **Released: v2.00.0 (2026-12-05)**, the second N3 expansion. Master Vocabulary has 3,750 records (V000001–V003750, `JE-MASTER-VOCABULARY-N3-3750`) and 3,750 primary Core Examples. The v2.00 words (V003001–V003750, batch `web/data/n3-batch007-v200.js`) are N3 713, N4 27, N5 10; the N3 filter shows 1,715 words. 353 owner-ratified usage notes (108 from v1.80, 245 from v2.00) show on word pages and in Help search (`web/data/v200-usage-notes-browser.js` merges after the v1.80 file). Verified on `d36a91f` (npm test, 15-stage local verifier, CI run 47500597282), merged as `930af67`. Requirements: `docs/requirements/v2.00-requirements.md`; release notes: `docs/releases/v2.00.0.md`.
