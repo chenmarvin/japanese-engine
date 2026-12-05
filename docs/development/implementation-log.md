@@ -1488,3 +1488,9 @@ Requirements baseline `docs/requirements/v2.00-requirements.md` approved by the 
 - **Romaji:** the owner accepted man'in "for 満員 only"; any Master-wide harmonisation of ん before a vowel is a separate decision. The test checks that the apostrophe appears on 満員 alone.
 - **Result:** 750 effective entries, 0 blocked, nothing awaiting confirmation. Levels: N3 713, N4 27, N5 10.
 - **Still open:** usage sheet 006 (41 rows) came back blank.
+
+## v2.00 — V200-USAGE-SHEET-006 returned; all usage notes ratified (2026-12-05)
+
+- 41 ACCEPT, each with a note: 13 give replacement Chinese and English text (TEXT_REVISED, applied verbatim), 28 confirm the draft (NO_CHANGE). Two replacements end with "Retain the proposed link; verify V000676 / V001140 against Master before import"; that sentence is an instruction, not learner text, and is left out. Verified: V000676 is 送る (おくる, send), linked from 贈る (UN000335); V001140 is 用意 (ようい, preparation), linked from 容易 (UN000352).
+- All Japanese terms in the new English text appear in the Chinese text.
+- **Result:** all 245 v2.00 usage notes ratified (48 with owner text), 0 pending, 0 stale. With the vocabulary sheets and the confirmation sheet, all v2.00 owner review is complete.

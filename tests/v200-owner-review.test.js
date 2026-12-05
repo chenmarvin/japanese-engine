@@ -52,11 +52,15 @@ assert.strictEqual(issued.length-1,27);
 const bad=issued.map(r=>r.slice());bad[1][4]='changed';
 assert.throws(()=>confirm.importSheet(bad.map(r=>r.map(c=>'"'+c.replace(/"/g,'""')+'"').join(',')).join('\n'),{reviewDate:'2026-12-05',store:{decisions:[]}}),/edited/);
 assert.throws(()=>confirm.importSheet(fs.readFileSync(file,'utf8'),{reviewDate:'2026-12-05'}),/already imported/);
-// F20-005: usage sheets 001–005 decided (204 ACCEPT); sheet 006 open; 35 notes carry owner text.
+// F20-005: usage sheets 001–006 decided (245 ACCEPT); 48 notes carry owner text.
 const usage=require('../web/data/v200-usage-notes.js'),st=usage.status(),rev=require('../web/data/v200-usage-note-revisions.js').REVISIONS;
-assert.strictEqual(st.decided,204);assert.strictEqual(st.pending,41);assert.strictEqual(st.stale,0);assert.strictEqual(st.learnerFacing,204);
-assert.strictEqual(rev.filter(r=>r[1]==='TEXT_REVISED').length,35);
+assert.strictEqual(st.decided,245);assert.strictEqual(st.pending,0);assert.strictEqual(st.stale,0);assert.strictEqual(st.learnerFacing,245);
+assert.strictEqual(rev.filter(r=>r[1]==='TEXT_REVISED').length,48);
+for(const [,kind,,,en] of rev)if(kind==='TEXT_REVISED')assert(!/verify V\d+|Retain the proposed link/.test(en),'drafter instruction left in learner text');
+// The links the owner asked to verify point at the intended Master words.
+const rec=id=>usage.prepare().records.find(r=>r.usageId===id);
+assert.deepStrictEqual(rec('UN000335').linkedMasterIds,['V000676']);assert.deepStrictEqual(rec('UN000352').linkedMasterIds,['V001140']);
 const P=require('../web/data/usage-note-pipeline.js');
 for(const n of usage.accepted())for(const t of P.japaneseTerms(n.en))assert(n.zhTW.includes(t),n.usageId+': '+t+' missing from the Chinese text');
 for(const [,kind,,,en] of rev)if(kind==='TEXT_REVISED')assert(!/\bAvoid\b/.test(en),'drafter instruction left in learner text');
-console.log('PASS: v2.00 owner review — 750 ACCEPT (206 revised by note, '+conf.length+' confirmed, '+eff.guidance.length+' guidance notes for v2.10); usage notes 204 ACCEPT, 41 pending');
+console.log('PASS: v2.00 owner review — 750 ACCEPT (206 revised by note, '+conf.length+' confirmed, '+eff.guidance.length+' guidance notes for v2.10); usage notes 245 ACCEPT, 0 pending');

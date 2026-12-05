@@ -1,5 +1,5 @@
 'use strict';
-// v2.00 F20-005: dispositions of the owner notes on V200-USAGE-SHEET-001–005 (every ACCEPT carried a note, which is
+// v2.00 F20-005: dispositions of the owner notes on V200-USAGE-SHEET-001–006 (every ACCEPT carried a note, which is
 // binding). TEXT_REVISED: the owner supplied replacement Chinese and English text, applied verbatim; a trailing sentence
 // addressed to the drafter ("Avoid …") is not learner text and is left out. NO_CHANGE: the note confirms the draft.
 // Row: [usageId, kind, summary, zh-TW, en]
@@ -208,5 +208,46 @@ const REVISIONS=Object.freeze([
  ["UN000310","NO_CHANGE","Owner confirmed: 汗をかく and 汗が止まらない natural."],
  ["UN000311","NO_CHANGE","Owner confirmed: 看護 nursing versus 介護 daily support; distinction is not exclusive by age/disability."],
  ["UN000312","NO_CHANGE","Owner confirmed: script versus general manuscript."],
+ ["UN000313","TEXT_REVISED","Owner text (sheet V200-USAGE-SHEET-006 row 1)","「休暇」指一段休假時間，如工作上獲准的休假、特休等，常說「休暇を取る」（請假、休假）：「一週間の休暇を取る」（休假一週）。","休暇 means leave or a period of vacation, especially leave from work: 休暇を取る (to take leave), 一週間の休暇を取る (to take a week's leave)."],
+ ["UN000314","TEXT_REVISED","Owner text (sheet V200-USAGE-SHEET-006 row 2)","「休日」指不用上班、上學或例行工作的日子，如週末、國定假日：「休日は家で過ごす」。「休暇」則指休假或一段假期，如「休暇を取る」，不一定由本人主動申請。","休日 is a day off, such as a weekend or public holiday: 休日は家で過ごす. 休暇 refers to leave or a period of vacation, as in 休暇を取る; it need not be personally requested."],
+ ["UN000315","NO_CHANGE","Owner confirmed: 急激な／急激に and both examples are accurate."],
+ ["UN000316","TEXT_REVISED","Owner text (sheet V200-USAGE-SHEET-006 row 4)","「強盗」可指搶劫行為，也可指搶匪本人：「強盗事件」（搶劫案件）、「銀行に強盗が入った」（有搶匪闖入銀行）、「強盗をつかまえる」（抓到搶匪）。","強盗 can mean robbery or a robber: 強盗事件 (a robbery case), 銀行に強盗が入った (a robber broke into a bank), 強盗をつかまえる (to catch a robber)."],
+ ["UN000317","NO_CHANGE","Owner confirmed: 決まった形式で and 形式的な are natural; distinguish neutral format from merely formal/perfunctory in context."],
+ ["UN000318","NO_CHANGE","Owner confirmed: もと reading and examples correct; keep proverb explicitly identified as a saying, not medical fact."],
+ ["UN000319","NO_CHANGE","Owner confirmed: distinguish the recommendation ～に限る from ～とは限らない; both examples natural."],
+ ["UN000320","NO_CHANGE","Owner confirmed: intransitive 故障する and resulting state 故障している are accurate."],
+ ["UN000321","TEXT_REVISED","Owner text (sheet V200-USAGE-SHEET-006 row 9)","「公立」（こうりつ）在日本通常指由地方公共團體（如都道府縣、市町村）設立的機構：「公立の学校」（地方政府設立的公立學校）。國家設立的稱「国立」，民間設立的稱「私立」。「効率」（こうりつ，效率）與「公立」同音但意思不同。","In Japan, 公立 (こうりつ) usually refers to institutions established by local public authorities: 公立の学校 (a local-government public school). National institutions are 国立 and private institutions are 私立. 効率 (こうりつ, efficiency) is a homophone with a different meaning."],
+ ["UN000322","NO_CHANGE","Owner confirmed: ～に合格する and 大学に合格する are natural."],
+ ["UN000323","TEXT_REVISED","Owner text (sheet V200-USAGE-SHEET-006 row 11)","「罪」可指法律上的罪行，也可指道德、宗教上的罪過：「罪を犯す」（犯罪、犯下罪過）、「罪の意識がある」（有罪惡感）。感到內疚不等於法律上有罪。","罪 can mean a crime in law or a sin or wrongdoing in a moral or religious sense: 罪を犯す (to commit a crime or sin), 罪の意識がある (to have a sense of guilt). Feeling guilty does not establish legal guilt."],
+ ["UN000324","NO_CHANGE","Owner confirmed: 室内で and 室内の are natural."],
+ ["UN000325","NO_CHANGE","Owner confirmed: prefer 芝居をする and 一芝居打つ as taught; the idiomatic meaning is accurate."],
+ ["UN000326","NO_CHANGE","Owner confirmed: 借金をする／借金する and 借金を返す are natural."],
+ ["UN000327","NO_CHANGE","Owner confirmed: formal ～を取得する with the driver's licence example is appropriate."],
+ ["UN000328","TEXT_REVISED","Owner text (sheet V200-USAGE-SHEET-006 row 16)","「所有」是名詞，動詞「所有する」是他動詞：「土地を所有する」（擁有土地）。也可用「～の所有だ」或「～によって所有されている」表示所有權：「この土地は市の所有だ」（這塊土地由市政府所有）。","所有 is a noun; 所有する is a transitive verb: 土地を所有する (to own land). Ownership can also be expressed with ～の所有だ or ～によって所有されている: この土地は市の所有だ (this land belongs to the city)."],
+ ["UN000329","NO_CHANGE","Owner confirmed: 将棋を指す is the conventional collocation, with 将棋をする also usable."],
+ ["UN000330","NO_CHANGE","Owner confirmed: 上下に動く and 上下する are natural."],
+ ["UN000331","TEXT_REVISED","Owner text (sheet V200-USAGE-SHEET-006 row 19)","「審判」可指體育競賽中的裁判（人），也可指審判、裁決（行為）：「審判が笛を吹いた」（裁判吹哨了）、「審判を下す」（作出裁決）。","審判 can mean the person officiating a sport (referee or umpire) or the act of judging: 審判が笛を吹いた (the referee blew the whistle), 審判を下す (to pass judgment)."],
+ ["UN000332","NO_CHANGE","Owner confirmed: 慎重な／慎重に and Traditional Chinese 謹慎 are appropriate."],
+ ["UN000333","NO_CHANGE","Owner confirmed: 整理する with physical objects and thoughts is appropriate."],
+ ["UN000334","NO_CHANGE","Owner confirmed: 前向きな／前向きに naturally convey a positive, constructive attitude."],
+ ["UN000335","TEXT_REVISED","Owner text (sheet V200-USAGE-SHEET-006 row 23)","「贈る」指贈送禮物等：「誕生日にプレゼントを贈る」（生日送禮）。一般寄送物品或送人到某處則用「送る」：「手紙を送る」（寄信）、「駅まで送る」（送某人到車站）。兩者都讀「おくる」。","贈る means to give something as a gift: 誕生日にプレゼントを贈る. 送る is used for sending things or accompanying/taking someone to a destination: 手紙を送る (to send a letter), 駅まで送る (to take someone to the station). Both are read おくる."],
+ ["UN000336","NO_CHANGE","Owner confirmed: 息をする、息が苦しい、息を止める are established collocations."],
+ ["UN000337","TEXT_REVISED","Owner text (sheet V200-USAGE-SHEET-006 row 25)","「損」是名詞（損失、吃虧），動詞可說「損をする」或「損する」：「安い物を買って損をした」（買了便宜貨反而吃虧）。反義詞是「得」（とく）。","損 is a noun meaning loss or disadvantage; both 損をする and 損する are used: 安い物を買って損をした (I lost out by buying something cheap). Its opposite is 得 (とく, gain or advantage)."],
+ ["UN000338","NO_CHANGE","Owner confirmed: 代金 for the price of goods or services versus broader 費用 is accurate."],
+ ["UN000339","NO_CHANGE","Owner confirmed: 目標を達成する is an appropriate core collocation."],
+ ["UN000340","NO_CHANGE","Owner confirmed: 追う and 王 are homophones; 追って is the correct te-form."],
+ ["UN000341","TEXT_REVISED","Owner text (sheet V200-USAGE-SHEET-006 row 29)","「倒産」是名詞，動詞「倒産する」是自動詞：「会社が倒産した」（公司倒閉了）。指企業因財務困難而無法繼續經營，通常涉及無法償還債務；不一定已進入正式的破產程序。","倒産 is a noun; 倒産する is intransitive: 会社が倒産した (the company went bust). It denotes business collapse due to financial distress, typically inability to meet debts, and does not necessarily mean formal legal bankruptcy."],
+ ["UN000342","NO_CHANGE","Owner confirmed: ～について討論する is natural and appropriate."],
+ ["UN000343","NO_CHANGE","Owner confirmed: retain Master N classification while teaching both 独特の and 独特な (adjectival use), without implying that な is incorrect."],
+ ["UN000344","NO_CHANGE","Owner confirmed: both 読書する and 読書をする are appropriate."],
+ ["UN000345","NO_CHANGE","Owner confirmed: ～を比較する and ～と比較して are useful patterns."],
+ ["UN000346","NO_CHANGE","Owner confirmed: distinguish intransitive 避難する from causative 避難させる."],
+ ["UN000347","TEXT_REVISED","Owner text (sheet V200-USAGE-SHEET-006 row 35)","「必ずしも」通常與否定表達搭配，表示「不一定」，常見句型「必ずしも～とは限らない」：「高い物が必ずしもいいとは限らない」（貴的東西不一定好）。這是部分否定，不表示貴的東西一定不好。","必ずしも is normally used with a negative expression and means \"not necessarily\", typically 必ずしも～とは限らない: 高い物が必ずしもいいとは限らない (expensive things are not necessarily good). It denies an unconditional claim; it does not assert that expensive things are always bad."],
+ ["UN000348","NO_CHANGE","Owner confirmed: 文庫 as a bunko-format edition or book collection, not every paperback; 文庫本 is the correct term in the example."],
+ ["UN000349","TEXT_REVISED","Owner text (sheet V200-USAGE-SHEET-006 row 37)","「文章」指書寫的文字、文章或一段文字，通常由一個或多個句子組成：「文章を書く」「長い文章」。在文法說明中，單一的句子稱為「文」。","文章 means a piece of writing, text or passage, often consisting of multiple sentences: 文章を書く, 長い文章. In grammar, an individual sentence is called a 文."],
+ ["UN000350","NO_CHANGE","Owner confirmed: 本店 versus 支店 is accurate for shops and businesses."],
+ ["UN000351","NO_CHANGE","Owner confirmed: ～に満足する、満足な、満足できない are natural."],
+ ["UN000352","TEXT_REVISED","Owner text (sheet V200-USAGE-SHEET-006 row 40)","「容易」（ようい）是な形容詞，表示容易、簡單，語氣較正式，常見於書面或正式用語：「容易な問題」「容易ではない」。與「用意」（ようい，準備）同音，意思不同。","容易 (ようい) is a na-adjective meaning easy or readily achievable, with a relatively formal tone: 容易な問題, 容易ではない. It is a homophone of 用意 (ようい, preparation)."],
+ ["UN000353","NO_CHANGE","Owner confirmed: ～に留学する and 留学生 are natural."],
 ]);
 module.exports=Object.freeze({REVISIONS});
