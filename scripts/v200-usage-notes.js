@@ -1,12 +1,14 @@
 'use strict';
-// v2.00 F20-005 usage notes: status | sheet [--size N] | import SHEET.csv [--date YYYY-MM-DD]
-// The browser file for ratified v2.00 notes is added once the first sheet is imported (F20-006).
+// v2.00 F20-005 usage notes: status | sheet [--size N] | import SHEET.csv [--date YYYY-MM-DD] | browser
+// The browser file web/data/v200-usage-notes-browser.js (owner-accepted notes only) is rewritten on every import.
 const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..'),sheetDir=path.join(root,'docs','reviews','owner-sheets');
 const storePath=path.join(root,'web','data','v200-owner-usage-decisions.json');
 const usage=require('../web/data/v200-usage-notes.js');
 const ratification=require('../web/data/v170-owner-ratification.js');
 const readStore=()=>JSON.parse(fs.readFileSync(storePath,'utf8'));
+const browserPath=path.join(root,'web','data','v200-usage-notes-browser.js');
+function browser(store=readStore()){fs.writeFileSync(browserPath,usage.renderBrowser(store,'scripts/v200-usage-notes.js'));return path.relative(root,browserPath);}
 const PATTERN=/^V200-USAGE-SHEET-(\d{3})\.csv$/;
 function option(a,n,f){const i=a.indexOf(n);return i<0?f:a[i+1];}
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -29,15 +31,16 @@ function importFile(args){
  const next={...store,decisions:[...store.decisions,...result.entries]};usage.history(next);
  fs.writeFileSync(storePath,JSON.stringify(next,null,2)+'\n');
  const counts={};for(const e of result.entries)counts[e.decision]=(counts[e.decision]||0)+1;
- return {sheetId:result.sheetId,rows:result.rows,recorded:result.entries.length,leftPending:result.pending,counts};
+ return {browser:browser(next),sheetId:result.sheetId,rows:result.rows,recorded:result.entries.length,leftPending:result.pending,counts};
 }
 if(require.main===module){
  const [action,...args]=process.argv.slice(2);
  try{
   if(action==='status')console.log(JSON.stringify(usage.status(readStore()),null,1));
   else if(action==='sheet')console.log(JSON.stringify(sheet(args)));
+  else if(action==='browser')console.log(browser());
   else if(action==='import')console.log(JSON.stringify(importFile(args)));
-  else{console.error('Usage: node scripts/v200-usage-notes.js status | sheet [--size N] | import SHEET.csv [--date YYYY-MM-DD]');process.exitCode=2;}
+  else{console.error('Usage: node scripts/v200-usage-notes.js status | sheet [--size N] | import SHEET.csv [--date YYYY-MM-DD] | browser');process.exitCode=2;}
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
-module.exports=Object.freeze({sheet,importFile});
+module.exports=Object.freeze({sheet,importFile,browser});

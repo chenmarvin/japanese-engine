@@ -210,8 +210,8 @@ Requirements baseline: `docs/requirements/v2.00-requirements.md`. Owner decision
 - [x] F20-001 — Candidate continuation from Source006: the 56 v1.90 overflow words, then positions 2,000 onward (2026-12-05).
 - [x] F20-002 — 750 words (N3 718, N4 26, N5 6) + 72 spares from 4,109 judged candidates; 750 complete-entry drafts, 0 blocked by the checks (2026-12-05).
 - [ ] F20-003 — Owner review: 750 ACCEPT with binding notes (206 revised); `V200-CONFIRM-SHEET-001` all 27 ACCEPTed (2026-12-05). All owner review is complete.
-- [ ] F20-006 — N3 learning in the app.
-- [ ] F20-004 — Promotion (V003001–V003750), after owner authorization.
+- [ ] F20-006 — App checks on a rehearsed promotion: N3 filter, level chips, conjugation of all 74 new verbs/adjectives, and all 353 usage notes on word pages and in Help search pass (2026-12-05); progress/session counts and browser tests at 3,750 words run after promotion.
+- [ ] F20-004 — Promotion (V003001–V003750): package ready, 750/750 pass the gates; writing into Master after owner authorization.
 - [ ] R20-003 — Version identity 2.00.0.
 - [ ] R20-004 — Release acceptance.
 
