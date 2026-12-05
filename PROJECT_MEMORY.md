@@ -2,26 +2,20 @@
 
 **Purpose:** Current cross-session handoff context for humans and coding agents.  
 **Repository:** `chenmarvin/japanese-engine`  
-**Recorded published integration baseline:** `main` @ `2e5c122` (v1.90.0 release merge of PR #83)  
-**Current package:** `2.00.0` on `feature/v2.00-n3-completion` (owner-approved version change 2026-12-05; not yet merged, tagged or released); `main` is `1.90.0`  
-**Latest published baseline:** `v1.90.0`: PR #83 merged into `main` as `2e5c12281ba9943cd0302a8c587e32340870ded8`, annotated tag `v1.90.0`, GitHub release published 2026-12-04 (earlier tags and releases kept, including `v1.80.0` from merge `b13406d`)  
+**Recorded published integration baseline:** `main` @ `930af67` (v2.00.0 release merge of PR #88)  
+**Current package:** `2.00.0` (released)  
+**Latest published baseline:** `v2.00.0`: PR #88 merged into `main` as `930af676323802d1e974c6bb96433be0c19f6302` (tree identical to the verified `d36a91f`), annotated tag `v2.00.0`, GitHub release published 2026-12-05 (earlier tags and releases kept, including `v1.90.0` from merge `2e5c122`)  
 **Last synchronized:** 2026-12-05  
-**In development:** v2.00 on `feature/v2.00-n3-completion` (draft PR #88): 750 words promoted on the branch (Master 3,750); version 2.00.0, merge, tag and release await owner approval
+**In development:** nothing; v2.10 is not yet specified  
 
 ## Current state (read first — 2026-12-05)
 
-- **In development: v2.00** (`feature/v2.00-n3-completion`, draft PR #88; requirements `docs/requirements/v2.00-requirements.md`; draft release notes `docs/releases/v2.00.0.md`). Done on the branch:
-  - F20-001/002 selection and drafting;
-  - F20-003 owner review (all sheets returned and imported);
-  - F20-004 promotion of 750 words (V003001–V003750, corpus JE-MASTER-VOCABULARY-N3-3750; N3 713, N4 27, N5 10) under the owner's authorization;
-  - F20-005 245 usage notes (353 in the app);
-  - F20-006 app checks;
-  - F20-007 shared tooling;
-  - R20-002 documentation alignment.
+- **Released: v2.00.0 (2026-12-05)**, the second N3 expansion. Master Vocabulary has 3,750 records (V000001–V003750, `JE-MASTER-VOCABULARY-N3-3750`) and 3,750 primary Core Examples. The v2.00 words (V003001–V003750, batch `web/data/n3-batch007-v200.js`) are N3 713, N4 27, N5 10; the N3 filter shows 1,715 words. 353 owner-ratified usage notes (108 from v1.80, 245 from v2.00) show on word pages and in Help search (`web/data/v200-usage-notes-browser.js` merges after the v1.80 file). Verified on `d36a91f` (npm test, 15-stage local verifier, CI run 47500597282), merged as `930af67`. Requirements: `docs/requirements/v2.00-requirements.md`; release notes: `docs/releases/v2.00.0.md`.
+  - v2.00 review data: `web/data/v200-*` (selection, drafts, owner decisions, note revisions, effective entries, promotion); shared pipeline code in `web/data/{usage-note,entry-review,effective-entries,promotion}-pipeline.js`, with v1.90 outputs hash-pinned.
+  - 245 teaching notes from the v2.00 review are recorded for v2.10 (`require('./web/data/v200-effective-entries.js').prepare().guidance`), as is the v2.00 OD-4 deferral of N3 grammar. The selection yield question (everyday words without a newspaper rank start at Source006 position 13,453) is also open for v2.10.
+  - **All v2.00 authorizations are used up.** The next release needs new requirements and new owner approvals.
 
-  R20-003 version 2.00.0 done under owner approval (2026-12-05). Remaining, each needing explicit owner approval: R20-004 release acceptance (rerun the full local verifier on the release candidate), merge of PR #88, tag and release. Details are in the "Next" bullet below.
-
-- **Released:** v1.90.0 (2026-12-04), the first N3 expansion. Master Vocabulary has 3,000 records (V000001–V003000, `JE-MASTER-VOCABULARY-N3-3000`) and 3,000 primary Core Examples. The v1.90 words (V002001–V003000) are 923 N3 (`jlpt: N3`, `curriculumLevel: N3-provisional`) plus 77 basic gap words (N4 39 / N5 38, `N4-gap-provisional` / `N5-gap-provisional`), all owner-accepted. Other v1.90 changes:
+- **Previously released:** v1.90.0 (2026-12-04), the first N3 expansion. Master Vocabulary has 3,000 records (V000001–V003000, `JE-MASTER-VOCABULARY-N3-3000`) and 3,000 primary Core Examples. The v1.90 words (V002001–V003000) are 923 N3 (`jlpt: N3`, `curriculumLevel: N3-provisional`) plus 77 basic gap words (N4 39 / N5 38, `N4-gap-provisional` / `N5-gap-provisional`), all owner-accepted. Other v1.90 changes:
   - 170 Traditional Chinese meanings replace the 「待審」 placeholders (V001001–V001170);
   - V001094 is now headed 真ん中;
   - v5u-s verbs conjugate correctly (問うて, 問うた).
