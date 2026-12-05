@@ -13,6 +13,10 @@ assert.strictEqual(p.guidanceNotes,247);
 assert.strictEqual(p.accounted+p.undrafted,247);
 assert.strictEqual(p.covered+p.notDrafted,p.accounted);
 assert.strictEqual(p.undraftedRefs.length,p.undrafted);
+// All drafted (2026-12-05): 245 notes, plus 2 recorded with reasons (解説, 論文: matched only through "teacher").
+assert.strictEqual(p.undrafted,0);
+assert.strictEqual(p.records.length,245);
+assert.strictEqual(p.notDrafted,2);
 assert(Object.values(drafts.NOT_DRAFTED).every(r=>typeof r==='string'&&r.length>20));
 // AC-F20-005-02/03: valid type, v1.90 Master word, aligned bilingual text; Japanese terms in the English appear in the Chinese.
 for(const r of p.records){
