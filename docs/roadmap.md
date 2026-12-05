@@ -213,7 +213,7 @@ Requirements baseline: `docs/requirements/v2.00-requirements.md`. Owner decision
 - [x] F20-003 — Owner review: 750 ACCEPT with binding notes (206 revised); `V200-CONFIRM-SHEET-001` all 27 ACCEPTed (2026-12-05). All owner review is complete.
 - [x] F20-006 — App checks on the promoted corpus: N3 filter (1,715 words), level chips, conjugation of all 74 new verbs/adjectives, 353 usage notes on word pages and in Help search, progress/goals/plans/sessions counting the new words with N5/N4 results unchanged, browser tests (2026-12-05).
 - [x] F20-004 — Promotion: 750 words into Master, V003001–V003750, corpus JE-MASTER-VOCABULARY-N3-3750 (owner authorization 2026-12-05).
-- [ ] R20-003 — Version identity 2.00.0.
+- [x] R20-003 — Version identity 2.00.0 (owner approval 2026-12-05).
 - [ ] R20-004 — Release acceptance.
 
 Promotion, merge, version change, tag and release each require explicit owner authorization.

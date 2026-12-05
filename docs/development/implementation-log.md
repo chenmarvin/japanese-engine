@@ -1529,3 +1529,10 @@ Requirements baseline `docs/requirements/v2.00-requirements.md` approved by the 
 - Cause of the earlier local Chrome failure: full Playwright Chromium (builds 1228 and 1234) never completes a page on this WSL machine, even with GPU, single-process or old-headless flags, outside the sandbox too. Playwright's **Chromium headless shell** (`~/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell`) works: the DOM test takes 9 s, the keyboard test 49 s, and the study UI test under 1 s.
 - `CHROME_BIN=<headless shell> node scripts/v170-verify-local.js`, run in a clean temporary worktree of `b7eb302` (the main checkout has untracked owner files): **all 15 stages pass**, "PASS: local verification at b7eb302834b2e0e4828335df73109390f4f61ce5". The temporary worktree and branch were removed afterwards.
 - AC-R20-004-02 is met for this commit; it is rerun on the release candidate after the version change.
+
+## v2.00 — R20-003 version identity 2.00.0 (2026-12-05)
+
+- Owner approval: "Yes" to "Should I set the version to 2.00.0?"
+- `package.json` version `2.00.0`; the three browser labels in `web/index.html` (title, header, footer) read `v2.00.0`.
+- `tests/v200-version-identity.test.js` replaces `tests/v190-version-identity.test.js` in `npm test`; the v1.90 test is listed as retired in `docs/development/retired-tests.md` (it pins 1.90.0 and now fails by design).
+- Note: "2.00.0" follows the approved requirement and the project's version naming. npm accepts it for this private, unpublished package (`npm test` runs normally); strict semver would normalise it to 2.0.0.
