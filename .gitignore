@@ -40,3 +40,6 @@ id_*
 
 # Office lock files
 ~$*
+
+# Windows download metadata (owner working agreement: never commit)
+*:Zone.Identifier
