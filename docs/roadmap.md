@@ -207,8 +207,8 @@ Requirements baseline: `docs/requirements/v2.00-requirements.md`. Owner decision
 - [ ] R20-002 — Documentation alignment.
 - [ ] F20-007 — Tooling: verifier accepts `feature/v2.00-*` and shared usage-note pipeline (2026-12-05); suite-time check pending.
 - [ ] F20-005 — Usage notes from the 247 v1.90 guidance notes: all 247 accounted for: 245 drafted (UN000109–UN000353), 2 recorded with reasons; owner sheets `V200-USAGE-SHEET-001`–`006` open (2026-12-05).
-- [ ] F20-001 — Candidate continuation from Source006 (rank 1,998 onward, after the 56 overflow words).
-- [ ] F20-002 — Selection and complete-entry drafting.
+- [x] F20-001 — Candidate continuation from Source006: the 56 v1.90 overflow words, then positions 2,000 onward (2026-12-05).
+- [ ] F20-002 — Selection done: 750 words (N3 716, N4 27, N5 7) + 79 spares from 4,109 judged candidates (2026-12-05); drafting next.
 - [ ] F20-003 — Owner review sheets (about 19).
 - [ ] F20-006 — N3 learning in the app.
 - [ ] F20-004 — Promotion (V003001–V003750), after owner authorization.
