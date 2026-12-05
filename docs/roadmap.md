@@ -199,8 +199,20 @@ Requirements baseline: `docs/requirements/v1.90-requirements.md`. Owner decision
 - [x] R9-003 — Version identity 1.90.0 (2026-12-04).
 - [x] R9-004 — Release acceptance: 15-stage verifier and GitHub CI PASS on `a698fbd`; PR #83 merged as `2e5c122`; tag and release `v1.90.0` (2026-12-04).
 
-## v2.00 — rest of N3 and usage notes (planning)
+## v2.00 — N3 vocabulary (provisional) and usage notes (requirements approved 2026-12-05)
 
-No requirements baseline yet. Planned themes: the remaining N3 vocabulary (from Source006 candidates) and owner-ratified usage notes drafted from the 247 v1.90 guidance notes. A draft goes in `docs/requirements/v2.00-requirements.md` and needs owner approval before implementation.
+Requirements baseline: `docs/requirements/v2.00-requirements.md`. Owner decisions (all recommendations accepted): 750 words (3,000 → 3,750, V003001–V003750), the 56 v1.90 overflow words first, "provisional" level labels kept, the 37 verbal-noun する notes taught as usage notes, N3 grammar deferred to v2.10, usage-note and vocabulary sheets side by side.
+
+- [x] R20-001 — Requirements baseline approved (2026-12-05).
+- [ ] R20-002 — Documentation alignment.
+- [ ] F20-007 — Tooling: CI on `feature/v2.00-*`; shared pipeline code.
+- [ ] F20-005 — Usage notes from the 247 v1.90 guidance notes.
+- [ ] F20-001 — Candidate continuation from Source006 (rank 1,998 onward, after the 56 overflow words).
+- [ ] F20-002 — Selection and complete-entry drafting.
+- [ ] F20-003 — Owner review sheets (about 19).
+- [ ] F20-006 — N3 learning in the app.
+- [ ] F20-004 — Promotion (V003001–V003750), after owner authorization.
+- [ ] R20-003 — Version identity 2.00.0.
+- [ ] R20-004 — Release acceptance.
 
 Promotion, merge, version change, tag and release each require explicit owner authorization.
