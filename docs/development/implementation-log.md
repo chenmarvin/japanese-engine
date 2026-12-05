@@ -1545,3 +1545,9 @@ Under the owner's authorizations ("Please go ahead" for the promotion, "Yes" to 
 - PR #88 was marked ready and merged with a merge commit as `930af676323802d1e974c6bb96433be0c19f6302` (parents `1c36902`, `d36a91f`; `--match-head-commit` on the verified commit). The merged tree is identical to the verified commit (`a157dc7`).
 - Annotated tag `v2.00.0` on `930af67`; GitHub release "Japanese Engine v2.00.0 — second N3 expansion (3,750 words)" published, with the text of `docs/releases/v2.00.0.md`.
 - This record (`docs/v2.00.0-release-record`): the release notes are marked published, and README, roadmap, requirements and `PROJECT_MEMORY.md` describe v2.00.0 as released. Merging it needs owner approval.
+
+## Owner working agreements carried into `main` (2026-12-05)
+
+- The "Owner working agreements" section of `PROJECT_MEMORY.md` existed only on the unmerged branch `feature/v2.00-requirements` (draft PR #85, commit `17d9646`). It is copied verbatim into `main`'s `PROJECT_MEMORY.md`, before "Current state", at the owner's request.
+- The rest of that branch is superseded: its v2.00 requirements draft became the approved `docs/requirements/v2.00-requirements.md` (PR #87), and its pause-point note is obsolete. PR #85 is closed and the branch deleted.
+- Following the agreement's housekeeping rule, the `*:Zone.Identifier` files in `docs/reviews/owner-sheets/` were deleted. **Correction:** 26 of them had been committed by mistake in the version-change commit `d36a91f` (`git add … docs …` staged the whole directory, bypassing the exclude pattern used in earlier commits), so they are part of the v2.00.0 release. Each contains only `[ZoneTransfer] ZoneId=3` (no URLs or other data). They are removed from the repository here, and `.gitignore` now ignores `*:Zone.Identifier`. The published v2.00.0 tag is left unchanged.
