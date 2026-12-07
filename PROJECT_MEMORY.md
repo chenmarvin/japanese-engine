@@ -6,7 +6,7 @@
 **Current package:** `2.00.0` (released)  
 **Latest published baseline:** `v2.00.0`: PR #88 merged into `main` as `930af676323802d1e974c6bb96433be0c19f6302` (tree identical to the verified `d36a91f`), annotated tag `v2.00.0`, GitHub release published 2026-12-05 (earlier tags and releases kept, including `v1.90.0` from merge `2e5c122`)  
 **Last synchronized:** 2026-12-05  
-**In development:** nothing; v2.10 is not yet specified  
+**In development:** v2.10 requirements draft (`docs/requirements/v2.10-requirements.md`, branch `feature/v2.10-requirements`), awaiting owner decisions OD-1 to OD-8  
 
 ## Owner working agreements (portable; from the owner's standing instructions)
 
@@ -35,6 +35,7 @@ The dated entries below are historical handoff records; when they conflict with 
 
 ## Current state (read first — 2026-12-05)
 
+- **v2.10 (2026-12-07):** requirements drafted, not approved: N3 grammar (owner-selected patterns from a ranked inventory, new grammar example sentences), usage notes from the 245 v2.00 teaching notes, and a selection-yield study instead of new words. Open decisions OD-1 to OD-8 in section 9 of the draft. Nothing is implemented; implementation starts after approval.
 - **Released: v2.00.0 (2026-12-05)**, the second N3 expansion. Master Vocabulary has 3,750 records (V000001–V003750, `JE-MASTER-VOCABULARY-N3-3750`) and 3,750 primary Core Examples. The v2.00 words (V003001–V003750, batch `web/data/n3-batch007-v200.js`) are N3 713, N4 27, N5 10; the N3 filter shows 1,715 words. 353 owner-ratified usage notes (108 from v1.80, 245 from v2.00) show on word pages and in Help search (`web/data/v200-usage-notes-browser.js` merges after the v1.80 file). Verified on `d36a91f` (npm test, 15-stage local verifier, CI run 47500597282), merged as `930af67`. Requirements: `docs/requirements/v2.00-requirements.md`; release notes: `docs/releases/v2.00.0.md`.
   - v2.00 review data: `web/data/v200-*` (selection, drafts, owner decisions, note revisions, effective entries, promotion); shared pipeline code in `web/data/{usage-note,entry-review,effective-entries,promotion}-pipeline.js`, with v1.90 outputs hash-pinned.
   - 245 teaching notes from the v2.00 review are recorded for v2.10 (`require('./web/data/v200-effective-entries.js').prepare().guidance`), as is the v2.00 OD-4 deferral of N3 grammar. The selection yield question (everyday words without a newspaper rank start at Source006 position 13,453) is also open for v2.10.
