@@ -6,7 +6,7 @@
 **Current package:** `2.00.0` (released)  
 **Latest published baseline:** `v2.00.0`: PR #88 merged into `main` as `930af676323802d1e974c6bb96433be0c19f6302` (tree identical to the verified `d36a91f`), annotated tag `v2.00.0`, GitHub release published 2026-12-05 (earlier tags and releases kept, including `v1.90.0` from merge `2e5c122`)  
 **Last synchronized:** 2026-12-05  
-**In development:** v2.10 on `feature/v2.10-n3-grammar`. Requirements approved 2026-12-07 (`docs/requirements/v2.10-requirements.md`); waiting for the owner on `V210-USAGE-SHEET-001`–`006` and `V210-GRAMMAR-SELECTION-SHEET-001`  
+**In development:** v2.10 on `feature/v2.10-n3-grammar`. Requirements approved 2026-12-07 (`docs/requirements/v2.10-requirements.md`); usage sheets and grammar selection imported 2026-12-07 (226 usage notes live, 9 waiting on `V210-USAGE-CONFIRM-SHEET-001`; 12 patterns selected, GP000037–GP000048); next F21-002/003 engine work and grammar sheets  
 
 ## Owner working agreements (portable; from the owner's standing instructions)
 

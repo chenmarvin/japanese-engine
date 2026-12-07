@@ -54,11 +54,21 @@ assert.strictEqual(sel.selected(after)[0].ownerDecision,'V210-GRAMMAR-SELECTION-
 assert.throws(()=>sel.importSheet(fill(t=>{t[1][col('owner_decision')]='OK';}),{reviewDate:'2026-12-07',source:empty}),/ambiguous/);
 assert.throws(()=>sel.importSheet(fill(t=>{t[1][col('owner_decision')]='ACCEPT';}),{reviewDate:'2026-12-07',source:empty}),/ambiguous/);
 assert.throws(()=>sel.importSheet(fill(t=>{t[1][col('owner_decision')]='REVISE';}),{reviewDate:'2026-12-07',source:empty}),/owner_note/);
+// ACCEPT adopts the recommendation only when the note names the same decision.
+const rec1=sheet.rows[0].claude_recommendation,other=rec1==='SELECT'?'NOT NOW':'SELECT';
+const viaAccept=sel.importSheet(fill(t=>{t[1][col('owner_decision')]='ACCEPT';t[1][col('owner_note')]='Owner: Accept '+rec1+'; fine.';}),{reviewDate:'2026-12-07',source:empty});
+assert.strictEqual(viaAccept.entries[0].decision,rec1);assert.strictEqual(viaAccept.entries[0].ownerAnswer,'ACCEPT');
+assert.throws(()=>sel.importSheet(fill(t=>{t[1][col('owner_decision')]='ACCEPT';t[1][col('owner_note')]='Owner: Accept '+other+'.';}),{reviewDate:'2026-12-07',source:empty}),/recommendation was/);
 assert.throws(()=>sel.importSheet(fill(t=>{t[1][col('snapshot')]='sha256:'+'0'.repeat(64);t[1][col('owner_decision')]='SELECT';}),{reviewDate:'2026-12-07',source:empty}),/changed since export/);
 assert.throws(()=>sel.importSheet(fill(t=>{t[0][2]='key';}),{reviewDate:'2026-12-07',source:empty}),/header changed/);
 assert.throws(()=>sel.importSheet(fill(()=>{}),{reviewDate:'2026-12-07',source:after}),/already imported/);
 // The committed store is valid, and committed open sheets are current.
 const st=sel.status();assert.strictEqual(st.stale,0);
+// Owner decision 2026-12-07 (V210-GRAMMAR-SELECTION-SHEET-001): 12 SELECT, 20 NOT NOW, all through ACCEPT of the recommendation.
+assert.deepStrictEqual(st.counts,{SELECT:12,'NOT NOW':20,REVISE:0});
+assert(sel.history().every(e=>e.ownerAnswer==='ACCEPT'&&/^Owner: Accept (SELECT|NOT NOW)/.test(e.ownerNote)));
+assert.deepStrictEqual(sel.selected().map(s=>s.key),[...sel.RECOMMENDED].sort((a,b)=>inv.candidates.findIndex(r=>r.key===a)-inv.candidates.findIndex(r=>r.key===b)));
+assert.deepStrictEqual(sel.selected().map(s=>s.gpId),Array.from({length:12},(_,i)=>'GP'+String(37+i).padStart(6,'0')));
 const dir=path.join(__dirname,'..','docs','reviews','owner-sheets'),done=new Set(sel.history().map(e=>e.sheetId)),live=new Map(inv.candidates.map(r=>[r.key,r]));
 for(const f of fs.readdirSync(dir).filter(f=>/^V210-GRAMMAR-SELECTION-SHEET-\d{3}\.csv$/.test(f))){
  if(done.has(f.slice(0,-4)))continue;

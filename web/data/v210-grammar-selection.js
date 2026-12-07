@@ -9,7 +9,10 @@ const ratification=require('./v170-owner-ratification.js');
 const storeData=require('./v210-owner-grammar-selection.json');
 const SCHEMA='V210-OWNER-GRAMMAR-SELECTION-1',SHEET=/^V210-GRAMMAR-SELECTION-SHEET-\d{3}$/,TARGET=12,FIRST_GP=37;
 const DECISIONS=Object.freeze(['SELECT','NOT NOW','REVISE']);
-const AMBIGUOUS=Object.freeze(['AGREE','Y','YES','OK','APPROVE','ACCEPT']);
+const AMBIGUOUS=Object.freeze(['AGREE','Y','YES','OK','APPROVE']);
+// ACCEPT adopts Claude's recommendation for the row, but only when the owner note names that same decision
+// ("Accept SELECT" / "Accept NOT NOW"); otherwise it is refused as ambiguous. The stored decision is the resolved one.
+const ACCEPT_NOTE=/^(?:Owner:\s*)?Accept\s+(SELECT|NOT NOW)\b/i;
 const COLUMNS=Object.freeze(['sheet_id','row','candidate_key','rank','pattern_ja','meaning_en','meaning_zh_tw','core_examples','usage_notes',
  'teaching_notes','generation','claude_recommendation','claude_reason','snapshot','owner_decision','owner_note']);
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
@@ -30,7 +33,7 @@ function reason(r){
 function validateEntry(e){
  if(!e||!SHEET.test(e.sheetId||'')||!Number.isInteger(e.sheetRow)||typeof e.candidateKey!=='string'||!DECISIONS.includes(e.decision)||
   e.reviewerType!=='OWNER'||e.reviewerId!=='PROJECT_OWNER'||!/^\d{4}-\d{2}-\d{2}$/.test(e.reviewDate||'')||!/^[a-f0-9]{64}$/.test(e.snapshot||'')||
-  typeof e.ownerNote!=='string')throw new Error('Invalid owner grammar-selection decision');
+  typeof e.ownerNote!=='string'||(e.ownerAnswer!==undefined&&e.ownerAnswer!=='ACCEPT'))throw new Error('Invalid owner grammar-selection decision');
  if(e.decision==='REVISE'&&!e.ownerNote.trim())throw new Error('REVISE needs an owner note');
  return e;
 }
@@ -64,13 +67,20 @@ function importSheet(csvText,{reviewDate,source=storeData}={}){
   seen.add(r.candidate_key);
   const rec=live.get(r.candidate_key);
   if(!rec||'sha256:'+inventory.snapshot(rec)!==r.snapshot)throw new Error('Sheet line '+line+' ('+r.candidate_key+'): candidate changed since export; re-export');
-  const dec=r.owner_decision.toUpperCase().replace(/[_-]/g,' ').replace(/\s+/g,' ');
+  let dec=r.owner_decision.toUpperCase().replace(/[_-]/g,' ').replace(/\s+/g,' ');
   if(!dec)return;
+  let ownerAnswer=null;
+  if(dec==='ACCEPT'){
+   const m=ACCEPT_NOTE.exec(r.owner_note),rec=RECOMMENDED.includes(r.candidate_key)?'SELECT':'NOT NOW';
+   if(!m)throw new Error('Sheet line '+line+': ACCEPT is ambiguous unless owner_note says "Accept SELECT" or "Accept NOT NOW"');
+   if(m[1].toUpperCase()!==rec)throw new Error('Sheet line '+line+': owner_note says Accept '+m[1]+' but the recommendation was '+rec+'; write SELECT or NOT NOW');
+   ownerAnswer='ACCEPT';dec=rec;
+  }
   if(AMBIGUOUS.includes(dec))throw new Error('Sheet line '+line+': "'+r.owner_decision+'" is ambiguous; write SELECT, NOT NOW or REVISE');
   if(!DECISIONS.includes(dec))throw new Error('Sheet line '+line+': owner_decision must be blank, SELECT, NOT NOW or REVISE');
   if(dec==='REVISE'&&!r.owner_note)throw new Error('Sheet line '+line+': REVISE needs owner_note');
   entries.push(validateEntry({sheetId:id,sheetRow:Number(r.row),candidateKey:r.candidate_key,decision:dec,reviewerType:'OWNER',
-   reviewerId:'PROJECT_OWNER',reviewDate,snapshot:r.snapshot.slice(7),ownerNote:r.owner_note}));
+   reviewerId:'PROJECT_OWNER',reviewDate,snapshot:r.snapshot.slice(7),ownerNote:r.owner_note,...(ownerAnswer?{ownerAnswer}:{})}));
  });
  if(id===null)throw new Error('Sheet has no rows');
  return freeze({sheetId:id,rows:seen.size,entries,pending:seen.size-entries.length,approvalImplied:false});

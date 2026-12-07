@@ -39,6 +39,22 @@ assert.strictEqual(require('../web/data/v180-usage-notes.js').status().learnerFa
 assert.strictEqual(require('../web/data/v200-usage-notes.js').status().learnerFacing,245);
 // AC-F21-005-06: nothing is learner-facing without an owner ACCEPT.
 assert.strictEqual(usage.status().learnerFacing,usage.accepted().length);
+// Owner review 2026-12-07: sheets 001-006 all ACCEPT with notes. 23 replacement texts applied verbatim (drafter-addressed
+// sentences left out); 9 wordings completed by Claude are held until V210-USAGE-CONFIRM-SHEET-001; the rest NO_CHANGE.
+const rev=require('../web/data/v210-usage-note-revisions.js'),confirm=require('../web/data/v210-usage-confirm.js');
+const st=usage.status();
+assert.deepStrictEqual([st.decided,st.counts.ACCEPT,st.stale],[235,235,0]);
+assert.strictEqual(rev.REVISIONS.filter(r=>r[1]==='TEXT_REVISED').length,32);
+assert.strictEqual(rev.CONFIRM.length,9);
+for(const r of rev.REVISIONS)assert(!/Retain source identity|Prefer this precise|Compare nouns with nouns|Keep distinct readings/.test((r[3]||'')+(r[4]||'')),r[0]);
+const held=confirm.held(),acc=new Map(usage.accepted().map(r=>[r.usageId,r]));
+for(const id of rev.CONFIRM)assert(held.has(id)&&!acc.has(id),id+' held until confirmed');
+assert.strictEqual(st.learnerFacing,235-held.size);
+assert(acc.get('UN000362').revisedByOwnerNote&&acc.get('UN000362').en.startsWith('必死 is often used as 必死に'));
+// The open confirmation sheet is current.
+const csheet=path.join(__dirname,'..','docs','reviews','owner-sheets','V210-USAGE-CONFIRM-SHEET-001.csv');
+if(!new Set(confirm.history().map(e=>e.sheetId)).has('V210-USAGE-CONFIRM-SHEET-001'))
+ for(const c of ratification.parseCsv(fs.readFileSync(csheet,'utf8')).slice(1))assert.strictEqual(c[confirm.COLUMNS.indexOf('snapshot')],'sha256:'+confirm.snapshot(confirm.items().find(i=>i.usageId===c[2])));
 // Synthetic ratification round trip through the shared pipeline (empty store).
 const empty={schema:usage.SCHEMA,decisions:[]};
 assert.strictEqual(usage.SCHEMA,'V210-OWNER-USAGE-DECISIONS-1');
