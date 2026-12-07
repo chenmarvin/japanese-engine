@@ -1623,3 +1623,24 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - **AC-F21-002-03:** every applicable Master word generates each generative pattern, in every variant, with a kana reading. The only refusals are owner-confirmed verb limits, the そうだ adjective exclusions, and potentials the Conjugation Engine marks not applicable (ある, 関する …) or restricted (5 verbs, refused for ようになる to stay conservative).
 - **Labels:** the passive and ようになる English labels are restored to the selection-sheet text exactly. The てしまう and 間（に） English labels were reworded by Claude from the owner's notes and go on the first grammar review sheet for confirmation.
 - Tests: `tests/v210-grammar-detection.test.js`.
+
+## v2.10 — F21-003 drafts: explanations, SG examples, grammar sheets 001–002 (2026-12-07)
+
+- **Drafts** (`web/data/v210-grammar-drafts.js`, AI-drafted by Claude, claude-opus-5-5):
+  - One bilingual explanation per pattern. It becomes Help topic HT000072–HT000083 and the pattern's Rule Explanation, and covers formation, meaning and the confusions named in the owner's selection notes.
+  - Three example sentences per pattern, SG000001–SG000036 (Japanese, spaced kana line, English, Traditional Chinese).
+  - Two detected Core Examples linked per Help topic.
+  - Every example word is in Master. Examples were reworded around basic words Master lacks (日本, 前, 中, なる, 日曜日, メモ, ビール, スマホ; cf. the selection-yield study). Ambiguous headwords are linked explicitly (開ける V000125, バス V000471, 空 V000164, 子供 V000111).
+- **Checks** (all pass):
+  - Each example is detected as its own pattern and no other N3 pattern.
+  - Each kana line passes the v1.90 kana-run check.
+  - Each linked Core Example is detected as the pattern.
+  - Every Japanese form in an English explanation also appears in the Chinese.
+  - ために and passive examples use only verbs the confirmed limits ALLOW.
+  - Detection-only patterns say so in their explanation.
+- **Review** (`web/data/v210-grammar-review.js`, `scripts/v210-grammar-review.js`):
+  - 51 items: 12 explanations, 36 examples, 2 LABEL rows (the てしまう and 間（に） English labels Claude reworded from the owner's notes) and 1 GENERATION row (そうだ not generated for かわいい or colour adjectives).
+  - Sheets: `V210-GRAMMAR-SHEET-001` (GP000037–042, 25 rows) and `-002` (GP000043–048, 26 rows).
+  - Decisions are ACCEPT, REVISE or REJECT. REVISE and REJECT need a note. An ACCEPT with a note becomes learner-facing only once it has a disposition in `web/data/v210-grammar-revisions.js`.
+- **Help wiring:** `web/data/v210-grammar-browser.js` is generated with accepted content only. It loads before `help-topics.js`, which appends its topics. It is empty now, so Help still has 71 topics. `tests/help-ui.test.js` now pins `help-topics.js?v=2101` and the load order.
+- Tests: `tests/v210-grammar-review.test.js`.

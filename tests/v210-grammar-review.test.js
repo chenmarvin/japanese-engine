@@ -1,0 +1,65 @@
+'use strict';
+// v2.10 F21-003: grammar drafts (explanations, SG examples, labels, generation decisions) and their owner review.
+const assert=require('assert'),fs=require('fs'),path=require('path');
+const drafts=require('../web/data/v210-grammar-drafts.js'),review=require('../web/data/v210-grammar-review.js');
+const se=require('../web/sentence-engine.js'),checks=require('../web/data/v190-draft-checks.js'),pl=require('../web/data/usage-note-pipeline.js');
+const ratification=require('../web/data/v170-owner-ratification.js'),gp=require('../web/grammar-patterns.js'),sel=require('../web/data/v210-grammar-selection.js');
+const d=drafts.prepare();
+// One explanation per selected pattern, Help IDs from HT000072, three examples each with IDs SG000001+ (OD-3).
+assert.deepStrictEqual(d.patterns.map(p=>p.gpId),sel.selected().map(s=>s.gpId));
+assert.deepStrictEqual(d.patterns.map(p=>p.helpId),Array.from({length:12},(_,i)=>'HT'+String(72+i).padStart(6,'0')));
+const ex=d.patterns.flatMap(p=>p.examples);
+assert.deepStrictEqual(ex.map(x=>x.id),Array.from({length:36},(_,i)=>'SG'+String(i+1).padStart(6,'0')));
+assert(d.patterns.every(p=>p.examples.length===3));
+const n3=j=>se.detectGrammarPatterns(j,{includeV210:true}).map(p=>p.id).filter(id=>+id.slice(2)>=37);
+for(const p of d.patterns){
+ // AC-F21-003-01/05: aligned explanation; every Japanese form in the English is in the Chinese; no spaced として.
+ assert(p.summaryZhTW&&p.summaryEn&&p.titleZhTW&&p.titleEn&&p.titleJa);
+ for(const t of pl.japaneseTerms(p.summaryEn))assert(p.summaryZhTW.includes(t),p.helpId+' '+t);
+ assert(!/として |と して/.test(p.summaryZhTW+p.summaryEn));
+ // Detection-only patterns say so; generative ones do not.
+ assert.strictEqual(/not generated for practice/.test(p.summaryEn),gp.getById(p.gpId).generation==='detection-only',p.gpId);
+ // Linked Core Examples are detected as the pattern.
+ for(const id of p.coreRefs)assert(review.items().find(i=>i.id===p.helpId).links.includes(id));
+ // AC-F21-003-02/03: examples detected as their pattern (and no other N3 pattern), kana line matches, Master-linked.
+ for(const x of p.examples){
+  assert(checks.kanaRunCheck(x.japanese,x.kana),x.id+' kana');
+  assert.deepStrictEqual(n3(x.japanese),[p.gpId],x.id+' detection');
+  assert(x.words.length&&x.words.every(([,id])=>/^V\d{6}$/.test(id)));assert.deepStrictEqual(x.outside,[]);
+  assert(x.en&&x.zhTW);
+ }
+}
+const core=new Map();for(const m of fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8').matchAll(/src="(data\/[^"?]*(?:examples|core-examples-coverage)[^"?]*\.js)/g))
+ for(const s of require(path.join(__dirname,'..','web',m[1])).sentences||[])core.set(s.id,s.japanese);
+for(const p of d.patterns)for(const id of p.coreRefs)assert(n3(core.get(id)).includes(p.gpId),id+' '+p.gpId);
+// Examples for limited patterns use verbs the owner-confirmed limits allow.
+const lim=require('../web/data/v210-verb-limits.js').effective(),M=require('../web/data/master-vocabulary.js').entries;
+const field={GP000037:'tameNi',GP000038:'passive'};
+for(const p of d.patterns.filter(p=>field[p.gpId]))for(const x of p.examples)for(const [,id] of x.words){const r=lim[id];if(r)assert.strictEqual(r[field[p.gpId]],'ALLOW',x.id+' '+id);}
+// Items and sheets: 12 explanations + 36 examples + 2 labels + 1 generation decision, split 25 / 26.
+const items=review.items();
+assert.strictEqual(items.length,51);
+assert.deepStrictEqual(items.filter(i=>i.kind==='LABEL').map(i=>i.id),['GP000040-labelEn','GP000043-labelEn']);
+for(const l of items.filter(i=>i.kind==='LABEL'))assert.strictEqual(l.content.proposed,gp.getById(l.gpId).labelEn);
+assert.deepStrictEqual([1,2].map(n=>items.filter(i=>review.SHEET_OF(i.gpId)===n).length),[25,26]);
+const done=new Set(review.history().map(e=>e.sheetId));
+for(const n of [1,2]){const id='V210-GRAMMAR-SHEET-'+String(n).padStart(3,'0');if(done.has(id))continue;
+ const t=ratification.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets',id+'.csv'),'utf8'));
+ assert.deepStrictEqual(t[0],[...review.COLUMNS]);const live=new Map(items.map(i=>[i.id,i]));
+ for(const c of t.slice(1))assert.strictEqual(c[review.COLUMNS.indexOf('snapshot')],'sha256:'+review.snapshot(live.get(c[2])),c[2]);}
+// AC-F21-003-07: only ACCEPT is learner-facing; ACCEPT with a note waits for a disposition; the browser file and Help
+// carry accepted content only.
+const st=review.status(),browser=require('../web/data/v210-grammar-browser.js');
+assert.deepStrictEqual(browser,JSON.parse(JSON.stringify(review.browserData())));
+assert.strictEqual(require('../web/help-topics.js').topics.length,71+browser.topics.length);
+const empty={schema:review.SCHEMA,decisions:[]};
+const csv=ratification.toCsv(review.prepareSheet({number:99,part:1,source:empty}),review.COLUMNS),tab=ratification.parseCsv(csv),col=c=>review.COLUMNS.indexOf(c);
+const fill=f=>{const t=tab.map(r=>[...r]);f(t);return ratification.toCsv({rows:t.slice(1).map(r=>Object.fromEntries(review.COLUMNS.map((c,i)=>[c,r[i]])))},review.COLUMNS);};
+const all=review.importSheet(fill(t=>{for(const r of t.slice(1))r[col('owner_decision')]='ACCEPT';t[2][col('owner_note')]='Owner: Accept; fine.';t[3][col('owner_decision')]='REJECT';t[3][col('owner_note')]='Owner: no.';}),{reviewDate:'2026-12-07',source:empty});
+const acc={schema:review.SCHEMA,decisions:all.entries},bd=review.browserData(acc);
+assert.strictEqual(review.accepted(acc).length,25-2);
+assert.strictEqual(bd.topics.length,6);assert(bd.topics.every(t=>t.jlpt==='N3'&&t.aiDrafted&&t.gpRefs.length===1));
+assert.strictEqual(bd.topics[0].examples.length,3-[tab[2][2],tab[3][2]].filter(id=>/^SG/.test(id)&&d.patterns[0].examples.some(x=>x.id===id)).length);
+assert.throws(()=>review.importSheet(fill(t=>{t[1][col('owner_decision')]='OK';}),{reviewDate:'2026-12-07',source:empty}),/ambiguous/);
+assert.throws(()=>review.importSheet(fill(t=>{t[1][col('owner_decision')]='REVISE';}),{reviewDate:'2026-12-07',source:empty}),/owner_note/);
+console.log('v2.10 grammar review: 12 explanations, 36 SG examples, 2 labels, 1 generation decision; '+st.decided+' decided, '+st.learnerFacing+' learner-facing');
