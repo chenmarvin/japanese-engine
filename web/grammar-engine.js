@@ -99,7 +99,7 @@
       case 'GP000046':return neg?tail(nai(),'CF003','ことになる','negative'):tail(dict(),'CF001','ことになる','affirmative');
       case 'GP000048':
         if(neg)return tail(nai(),'CF003','ようになる','negative');
-        if(variant==='potential')return tail(formById(v,'CF010'),'CF010','ようになる','potential');
+        if(variant==='potential'){const f=formById(v,'CF010');if(f.applicability==='restricted')throw new Error('Potential form is restricted for '+v.japanese);return tail(f,'CF010','ようになる','potential');}
         return tail(dict(),'CF001','ようになる','affirmative');
     }
     throw new Error('Unsupported v2.10 pattern '+p.id);

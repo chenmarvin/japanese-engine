@@ -1604,3 +1604,22 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - `*:Zone.Identifier` files deleted.
 - **V210-USAGE-CONFIRM-SHEET-001:** all 9 ACCEPT. The 真実 note gave exact wording for the 事実 half ("實際存在或發生的事實" / "something that actually exists or happened"). It is applied verbatim through `AMENDMENTS` in `web/data/v210-usage-note-revisions.js`, layered on the confirmed text, so the recorded confirmation snapshots stay valid. The other notes confirm the drafts. **All 235 v2.10 usage notes are now learner-facing (588 usage notes in all).**
 - **V210-VERB-LIMITS-SHEET-001:** all 145 ACCEPT. 76 rows are "Accept with correction", each setting one or more flags to ALLOW under the condition "ALLOW is for context-validated examples/templates only; if unsupported, retain EXCLUDE for automatic generation". These are recorded as a third value, **CONTEXT**, in `OWNER_CONTEXT` (`web/data/v210-verb-limits.js`), layered on the reviewed draft. CONTEXT means usable in owner-reviewed example sentences and never generated automatically; the Grammar Engine generates only on ALLOW. The test checks `OWNER_CONTEXT` against the flags named in the stored notes. Other notes confirm the limits as conservative register or generation controls, not grammatical prohibitions (honorific and humble verbs; 失う: 命が失われる is normal, but fixed Nに agent templates are awkward). Effective table: 35 ALLOW, 102 CONTEXT, 443 EXCLUDE flags across the 145 listed verbs. Unlisted verbs are allowed. ために, ようにする and the passive are now open in the engine (`options.limits = effective()`); Practice wiring is F21-004.
+
+## v2.10 — F21-002 complete: detection rules for GP000037–048 (2026-12-07)
+
+- **Detection** (`web/sentence-engine.js`, `V210_RULES`): one rule per pattern, kept apart from the N5/N4 rules and used only with `detectGrammarPatterns(j,{includeV210:true})`. So GP000001–036 results cannot change, and N3 detections reach learners only once wired in after owner review (F21-003/004). AC-F21-002-05: a hash of GP000001–036 detection over all 3,750 Core Examples, taken before the rules were added (`31006bff…`), is pinned. The 12 existing generators stay pinned by `tests/v180-grammar-patterns.test.js`.
+- **Boundaries:**
+  - ために: excludes cause readings (ている／いる／ある／できる＋ために, cause nouns such as 雨の／事故の).
+  - Passive:
+    - Matches a passive after any に phrase. This is mostly the agent, but also time or place (三時に変更された); the owner reviews the linked Core Examples on the grammar sheets.
+    - ら＋れ is passive only in past／て forms, since the non-past and negative are usually the potential (耐えられます, 出られません).
+    - Excludes 生まれる, 含まれる, 恵まれる, もたれる and standalone ばれる.
+  - ことがある: excludes Vた (experience).
+  - によって: excludes によると／によれば.
+  - てある: excludes copula である.
+  - 間（に）: excludes 間に合う, この間, いつの間にか and AとBの間.
+  - そうだ: stems only, so plain form＋そうだ (hearsay), ごちそう and かわいそう are excluded. Stems ending in い (買いそう) are not matched, since 高いそうだ is hearsay.
+- **Core Examples detected** (every hit read by hand): ために 24, passive 32, ことがある 14, てしまう 12, によって 5, てある 4, 間（に） 6, ておく 6, ようにする 5, ことになる 5, そうだ 4, ようになる 3 (120 detections).
+- **AC-F21-002-03:** every applicable Master word generates each generative pattern, in every variant, with a kana reading. The only refusals are owner-confirmed verb limits, the そうだ adjective exclusions, and potentials the Conjugation Engine marks not applicable (ある, 関する …) or restricted (5 verbs, refused for ようになる to stay conservative).
+- **Labels:** the passive and ようになる English labels are restored to the selection-sheet text exactly. The てしまう and 間（に） English labels were reworded by Claude from the owner's notes and go on the first grammar review sheet for confirmation.
+- Tests: `tests/v210-grammar-detection.test.js`.
