@@ -1,3 +1,4 @@
+// v2.10 appends N3 (provisional) patterns GP000037+; the N5/N4 registry below is unchanged.
 const assert=require('assert');
 const grammar=require('../web/grammar-patterns.js');
 const engine=require('../web/sentence-engine.js');
@@ -51,13 +52,13 @@ for(const [key,value] of Object.entries(expected)){
 }
 
 assert.strictEqual(
-  grammar.patterns.length,
+  grammar.patterns.filter(p=>p.jlpt!=='N3').length,
   36,
   'live grammar registry must contain exactly 36 patterns'
 );
 
 assert.deepStrictEqual(
-  grammar.patterns.map(x=>x.id),
+  grammar.patterns.filter(p=>p.jlpt!=='N3').map(x=>x.id),
   Array.from(
     {length:36},
     (_,i)=>`GP${String(i+1).padStart(6,'0')}`
@@ -72,7 +73,7 @@ assert.strictEqual(
 );
 
 assert.strictEqual(
-  grammar.patterns.at(-1).id,
+  grammar.patterns.filter(p=>p.jlpt!=='N3').at(-1).id,
   'GP000036',
   'live append-only grammar registry endpoint must be GP000036'
 );

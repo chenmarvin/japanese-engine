@@ -1,3 +1,4 @@
+// v2.10 appends N3 (provisional) patterns GP000037+; the N5/N4 registry below is unchanged.
 const assert=require('assert');
 const grammar=require('../web/grammar-patterns.js');
 const engine=require('../web/sentence-engine.js');
@@ -5,13 +6,13 @@ const engine=require('../web/sentence-engine.js');
 const patterns=grammar.patterns || [];
 
 assert.strictEqual(
-  patterns.length,
+  patterns.filter(p=>p.jlpt!=='N3').length,
   36,
   'GP registry must contain GP000001-GP000036'
 );
 
 assert.deepStrictEqual(
-  patterns.map(function(p){ return p.id; }),
+  patterns.filter(p=>p.jlpt!=='N3').map(function(p){ return p.id; }),
   Array.from({length:36},function(_,i){
     return 'GP' + String(i+1).padStart(6,'0');
   }),

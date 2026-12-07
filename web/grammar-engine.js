@@ -49,6 +49,60 @@
     }
     throw new Error('Unsupported v1.80 pattern '+p.id);
   }
+  // v2.10 F21-002: N3 (provisional) patterns GP000037–GP000048 (owner selection 2026-12-07). Generative ones consume
+  // controlled CF/AF output only; GP000041–043 are detection-only. ために, ようにする and the passive need the owner-confirmed
+  // verb-limit table (web/data/v210-verb-limits.js effective(), passed as options.limits): without it they are closed.
+  const V210_IDS=new Set(['GP000037','GP000038','GP000039','GP000040','GP000044','GP000045','GP000046','GP000047','GP000048']);
+  const V210_DETECTION_ONLY=new Set(['GP000041','GP000042','GP000043']);
+  const V210_LIMITED={GP000037:'tameNi',GP000038:'passive',GP000045:'youNiSuru'};
+  // そうだ (appearance) is not generated for these adjectives: かわいそう is a different word (pitiful); colour adjectives
+  // are judged by sight, so 〜そう is unnatural. Flagged for the owner on the grammar review sheet.
+  const SOU_SKIP=new Set(['かわいい','可愛い','赤い','青い','白い','黒い','黄色い','茶色い']);
+  const POLITE_END=[['しまう','しまいます'],['おく','おきます'],['ある','あります'],['する','します'],['なる','なります'],['そうだ','そうです']];
+  function politeOf(x){if(x==null)return null;for(const [a,b] of POLITE_END)if(x.endsWith(a))return x.slice(0,-a.length)+b;throw new Error('No polite ending for '+x);}
+  function v210Limit(v,p,key,options){
+    const t=options&&options.limits;
+    if(!t)throw new Error(p.id+' is closed until the owner confirms the verb limits (V210-VERB-LIMITS-SHEET)');
+    const row=t[v.id];if(row&&row[key]==='EXCLUDE')throw new Error(p.id+' is not generated for '+v.japanese+' (owner-confirmed verb limit)');
+  }
+  function applyV210(v,p,options){
+    const polite=!!(options&&options.polite),variant=(options&&options.variant)||null;
+    const isVerb=VERB_POS.has(v.pos),isI=v.pos==='A-i',isNa=v.pos==='A-na';
+    const end=(x)=>polite?politeOf(x):x;
+    const out=(inputId,inS,inR,surf,read,vr)=>generated(v,p,inputId,inS,inR,surf,read,(vr||'default')+(polite?'-polite':''));
+    const tail=(f,id,suffix,vr)=>out(id,f.surface,f.reading,end(f.surface+suffix),f.reading==null?null:end(f.reading+suffix),vr);
+    if(p.id==='GP000047'){
+      if(isVerb){const st=masuStem(v),rs=masuStemReading(v);return out('CF002',st,rs,end(st+'そうだ'),rs==null?null:end(rs+'そうだ'),'verb');}
+      if(!isI&&!isNa)throw new Error('〜そうだ (appearance) takes a verb or adjective');
+      if(SOU_SKIP.has(v.japanese))throw new Error('〜そうだ (appearance) is not generated for '+v.japanese);
+      const f=adjForm(v,'adverbial'),cut=isI?'く':'に';
+      if(!f.surface.endsWith(cut))throw new Error('Unexpected adverbial form '+f.surface);
+      // いい／よい → よさそう (and かっこいい → かっこよさそう): the stem よ takes さ.
+      const ext=isI&&/(いい|よい)$/.test(v.japanese)?'さ':'';
+      const st=f.surface.slice(0,-1)+ext,rs=f.reading==null?null:f.reading.slice(0,-1)+ext;
+      return out(f.formDefinitionId,f.surface,f.reading,end(st+'そうだ'),rs==null?null:end(rs+'そうだ'),isI?'i-adjective':'na-adjective');
+    }
+    if(!isVerb)throw new Error(p.id+' requires a verb');
+    const neg=variant==='negative';
+    if(V210_LIMITED[p.id])v210Limit(v,p,p.id==='GP000045'&&neg?'youNiSuruNegative':V210_LIMITED[p.id],options);
+    const dict=()=>formById(v,'CF001'),nai=()=>{const f=formById(v,'CF003');if(!f.surface.endsWith('ない'))throw new Error('CF003 must end in ない');return f;};
+    switch(p.id){
+      case 'GP000037':if(neg)throw new Error('〜ために (purpose) takes the dictionary form');return out('CF001',dict().surface,dict().reading,dict().surface+'ために',cat(dict().reading,'ために'),'verb');
+      case 'GP000038':{const f=formById(v,'CF011');if(!f.surface.endsWith('れる'))throw new Error('CF011 must end in れる');
+        const ps=polite?f.surface.slice(0,-1)+'ます':f.surface,pr=f.reading==null?null:(polite?f.reading.slice(0,-1)+'ます':f.reading);
+        return out('CF011',f.surface,f.reading,ps,pr,'passive');}
+      case 'GP000039':return neg?tail(nai(),'CF003','ことがある','negative'):tail(dict(),'CF001','ことがある','affirmative');
+      case 'GP000040':{const f=formById(v,'CF009');return tail(f,'CF009','しまう');}
+      case 'GP000044':{const f=formById(v,'CF009');return tail(f,'CF009','おく');}
+      case 'GP000045':return neg?tail(nai(),'CF003','ようにする','negative'):tail(dict(),'CF001','ようにする','affirmative');
+      case 'GP000046':return neg?tail(nai(),'CF003','ことになる','negative'):tail(dict(),'CF001','ことになる','affirmative');
+      case 'GP000048':
+        if(neg)return tail(nai(),'CF003','ようになる','negative');
+        if(variant==='potential')return tail(formById(v,'CF010'),'CF010','ようになる','potential');
+        return tail(dict(),'CF001','ようになる','affirmative');
+    }
+    throw new Error('Unsupported v2.10 pattern '+p.id);
+  }
   function assertVerb(v){if(!v||!VERB_POS.has(v.pos)) throw new Error('Grammar pattern requires a supported verb');}
   function formsFor(v){assertVerb(v);return conjugationEngine.generate(v);}
   function formById(v,id){const f=formsFor(v).find(x=>x.id===id);if(!f) throw new Error('Required conjugation form unavailable: '+id);if(f.applicability==='not-applicable') throw new Error('Required conjugation form is not applicable: '+id);return f;}
@@ -58,6 +112,8 @@
   function generated(v,p,inputFormId,inputSurface,inputReading,surface,reading,variant){return Object.freeze({grammarPatternId:p.id,sourceVocabularyId:v.id||null,inputFormId:inputFormId||null,inputSurface:inputSurface||null,inputReading:inputReading||null,surface,reading:reading||null,patternKey:p.key,variant:variant||'default',applicability:'applicable',meaningZhTW:p.labelZhTW,meaningEn:p.labelEn});}
   function apply(v,patternId,options){
     const p0=patternRegistry.getById(patternId);
+    if(p0&&V210_DETECTION_ONLY.has(p0.id))throw new Error('Pattern is detection-only and cannot be generated: '+p0.id);
+    if(p0&&V210_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');return applyV210(v,p0,options);}
     if(p0&&V180_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');
       // 〜が (but) defaults to the polite form (食べますが, 高いですが), as in the Core Examples; others default to plain.
       const polite=p0.id==='GP000035'?!(options&&options.polite===false):!!(options&&options.polite);
@@ -76,8 +132,8 @@
     }
   }
   function applyAll(v,options){
-    const ids=options&&options.includeV180?new Set([...GENERATIVE_IDS,...V180_IDS]):GENERATIVE_IDS;
-    return patternRegistry.patterns.filter(p=>ids.has(p.id)).map(p=>{try{return apply(v,p.id,options);}catch(e){if(V180_IDS.has(p.id))return null;throw e;}}).filter(Boolean);
+    const ids=new Set([...GENERATIVE_IDS,...(options&&options.includeV180?V180_IDS:[]),...(options&&options.includeV210?V210_IDS:[])]);
+    return patternRegistry.patterns.filter(p=>ids.has(p.id)).map(p=>{try{return apply(v,p.id,options);}catch(e){if(V180_IDS.has(p.id)||V210_IDS.has(p.id))return null;throw e;}}).filter(Boolean);
   }
-  return Object.freeze({apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS])});
+  return Object.freeze({apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY])});
 });

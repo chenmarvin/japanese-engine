@@ -30,10 +30,10 @@ assert.strictEqual(inv.drafter.model,'claude-opus-5-5');
 const src=fs.readFileSync(path.join(__dirname,'..','web','data','v210-grammar-inventory.js'),'utf8');
 assert(/no outside list is cited/.test(src)&&!/https?:\/\//.test(src));
 // AC-F21-001-03: no candidate duplicates an existing pattern.
-const existing=new Set(patterns.map(p=>p.patternJa));
+const existing=new Set(patterns.filter(p=>p.jlpt!=='N3').map(p=>p.patternJa));
 for(const r of inv.candidates)assert(!existing.has(r.patternJa),r.key);
 for(const k of Object.keys(inventory.EXCLUDED_OVERLAPS))assert(!inv.candidates.some(r=>r.patternJa.includes(k)),k);
-assert.strictEqual(patterns.length,36,'existing pattern registry unchanged');
+assert.strictEqual(patterns.filter(p=>p.jlpt!=='N3').length,36,'existing N5/N4 pattern registry unchanged');
 // Claude's recommendation: 12 existing candidates, shown on the sheet but not a decision.
 assert.strictEqual(sel.RECOMMENDED.length,sel.TARGET);
 for(const k of sel.RECOMMENDED)assert(inv.candidates.some(r=>r.key===k),k);
