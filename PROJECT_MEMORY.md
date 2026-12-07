@@ -6,7 +6,7 @@
 **Current package:** `2.00.0` (released)  
 **Latest published baseline:** `v2.00.0`: PR #88 merged into `main` as `930af676323802d1e974c6bb96433be0c19f6302` (tree identical to the verified `d36a91f`), annotated tag `v2.00.0`, GitHub release published 2026-12-05 (earlier tags and releases kept, including `v1.90.0` from merge `2e5c122`)  
 **Last synchronized:** 2026-12-05  
-**In development:** v2.10 on `feature/v2.10-n3-grammar`. Requirements approved 2026-12-07 (`docs/requirements/v2.10-requirements.md`); usage sheets and grammar selection imported 2026-12-07 (226 usage notes live, 9 waiting on `V210-USAGE-CONFIRM-SHEET-001`; 12 patterns selected, GP000037–GP000048, now in the registry and Grammar Engine (9 generative, 3 detection-only); ために／ようにする／passive closed until `V210-VERB-LIMITS-SHEET-001` (145 verbs) is confirmed); next F21-003 explanations and SG examples, then grammar review sheets  
+**In development:** v2.10 on `feature/v2.10-n3-grammar`. Requirements approved 2026-12-07 (`docs/requirements/v2.10-requirements.md`); usage sheets and grammar selection imported 2026-12-07 (all 235 v2.10 usage notes live after `V210-USAGE-CONFIRM-SHEET-001`; 12 patterns selected, GP000037–GP000048, now in the registry and Grammar Engine (9 generative, 3 detection-only); verb limits confirmed on `V210-VERB-LIMITS-SHEET-001`: 145 verbs, owner corrections recorded as CONTEXT = examples only, never auto-generated); next F21-003 explanations and SG examples, then grammar review sheets  
 
 ## Owner working agreements (portable; from the owner's standing instructions)
 

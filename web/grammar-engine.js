@@ -63,7 +63,8 @@
   function v210Limit(v,p,key,options){
     const t=options&&options.limits;
     if(!t)throw new Error(p.id+' is closed until the owner confirms the verb limits (V210-VERB-LIMITS-SHEET)');
-    const row=t[v.id];if(row&&row[key]==='EXCLUDE')throw new Error(p.id+' is not generated for '+v.japanese+' (owner-confirmed verb limit)');
+    // Only ALLOW generates; EXCLUDE and CONTEXT (owner-reviewed examples only) do not.
+    const row=t[v.id];if(row&&row[key]!=='ALLOW')throw new Error(p.id+' is not generated for '+v.japanese+' (owner-confirmed verb limit)');
   }
   function applyV210(v,p,options){
     const polite=!!(options&&options.polite),variant=(options&&options.variant)||null;

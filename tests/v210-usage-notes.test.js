@@ -48,7 +48,11 @@ assert.strictEqual(rev.REVISIONS.filter(r=>r[1]==='TEXT_REVISED').length,32);
 assert.strictEqual(rev.CONFIRM.length,9);
 for(const r of rev.REVISIONS)assert(!/Retain source identity|Prefer this precise|Compare nouns with nouns|Keep distinct readings/.test((r[3]||'')+(r[4]||'')),r[0]);
 const held=confirm.held(),acc=new Map(usage.accepted().map(r=>[r.usageId,r]));
-for(const id of rev.CONFIRM)assert(held.has(id)&&!acc.has(id),id+' held until confirmed');
+// V210-USAGE-CONFIRM-SHEET-001 returned 2026-12-07: all 9 ACCEPT; UN000488 carries the owner's exact amendment.
+assert.deepStrictEqual(confirm.history().map(e=>e.decision),Array(9).fill('ACCEPT'));
+for(const id of rev.CONFIRM)assert(!held.has(id)&&acc.has(id),id+' confirmed and learner-facing');
+assert.strictEqual(acc.get('UN000488').en,rev.AMENDMENTS[0][3]);assert.strictEqual(acc.get('UN000488').zhTW,rev.AMENDMENTS[0][2]);
+assert(acc.get('UN000549').zhTW.includes('10分休憩しましょう'));
 assert.strictEqual(st.learnerFacing,235-held.size);
 assert(acc.get('UN000362').revisedByOwnerNote&&acc.get('UN000362').en.startsWith('必死 is often used as 必死に'));
 // The open confirmation sheet is current.

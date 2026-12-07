@@ -164,6 +164,89 @@ const LIMITS=Object.freeze([
  ["役に立つ","RELATIONAL","EXCLUDE","EXCLUDE","EXCLUDE","EXCLUDE"],
  ["限る","RELATIONAL","EXCLUDE","EXCLUDE","EXCLUDE","EXCLUDE"],
 ].map(Object.freeze));
+// Owner corrections on V210-VERB-LIMITS-SHEET-001 (2026-12-07): 76 rows were "Accept with correction", setting a flag to
+// ALLOW with the condition "ALLOW is for context-validated examples/templates only; if unsupported, retain EXCLUDE for
+// automatic generation". They are recorded as CONTEXT: usable in owner-reviewed example sentences, never generated
+// automatically from a bare verb. Applied on top of the reviewed draft above, so the recorded snapshots stay valid.
+// Row: [verb, [fields set to CONTEXT]]
+const OWNER_CONTEXT=Object.freeze([
+ ["消える",["youNiSuru"]],
+ ["咲く",["youNiSuru"]],
+ ["閉まる",["youNiSuru","youNiSuruNegative"]],
+ ["かかる",["youNiSuruNegative"]],
+ ["違う",["youNiSuruNegative"]],
+ ["決まる",["youNiSuru"]],
+ ["空く",["youNiSuru","youNiSuruNegative"]],
+ ["過ぎる",["youNiSuruNegative"]],
+ ["足りる",["youNiSuru"]],
+ ["続く",["youNiSuru","youNiSuruNegative"]],
+ ["直る",["youNiSuru"]],
+ ["治る",["youNiSuru"]],
+ ["冷える",["youNiSuru"]],
+ ["光る",["youNiSuru","youNiSuruNegative"]],
+ ["増える",["youNiSuru","youNiSuruNegative"]],
+ ["見つかる",["youNiSuru","youNiSuruNegative"]],
+ ["焼ける",["youNiSuru","youNiSuruNegative"]],
+ ["痩せる",["tameNi"]],
+ ["揺れる",["youNiSuruNegative"]],
+ ["沸く",["youNiSuru","youNiSuruNegative"]],
+ ["相次ぐ",["youNiSuruNegative"]],
+ ["温まる",["youNiSuru","youNiSuruNegative"]],
+ ["浮かび上がる",["youNiSuru"]],
+ ["荒れる",["youNiSuruNegative"]],
+ ["育つ",["youNiSuru"]],
+ ["引っかかる",["youNiSuruNegative"]],
+ ["煙る",["youNiSuruNegative"]],
+ ["叶う",["youNiSuru"]],
+ ["緩む",["youNiSuruNegative"]],
+ ["陥る",["youNiSuruNegative"]],
+ ["映える",["youNiSuru"]],
+ ["栄える",["youNiSuru"]],
+ ["延びる",["youNiSuruNegative"]],
+ ["覚める",["youNiSuru"]],
+ ["溢れる",["youNiSuruNegative"]],
+ ["しおれる",["youNiSuruNegative"]],
+ ["萎える",["youNiSuruNegative"]],
+ ["ぼやける",["youNiSuruNegative"]],
+ ["ばれる",["youNiSuruNegative"]],
+ ["ばてる",["youNiSuruNegative"]],
+ ["ずれる",["youNiSuruNegative"]],
+ ["起こる",["youNiSuruNegative"]],
+ ["欠ける",["youNiSuruNegative"]],
+ ["済む",["youNiSuru"]],
+ ["乾く",["youNiSuru"]],
+ ["映る",["youNiSuru","youNiSuruNegative"]],
+ ["破れる",["youNiSuruNegative"]],
+ ["伝わる",["youNiSuru","youNiSuruNegative"]],
+ ["転がる",["youNiSuru","youNiSuruNegative"]],
+ ["売れる",["youNiSuru"]],
+ ["取れる",["youNiSuru","youNiSuruNegative"]],
+ ["重なる",["youNiSuruNegative"]],
+ ["震える",["youNiSuruNegative"]],
+ ["輝く",["youNiSuru"]],
+ ["響く",["youNiSuruNegative"]],
+ ["広まる",["youNiSuru","youNiSuruNegative"]],
+ ["高まる",["youNiSuru"]],
+ ["傾く",["youNiSuruNegative"]],
+ ["静まる",["youNiSuru"]],
+ ["片付く",["youNiSuru"]],
+ ["驚く",["youNiSuruNegative"]],
+ ["怯える",["youNiSuruNegative"]],
+ ["気づく",["youNiSuru","youNiSuruNegative"]],
+ ["浮く",["youNiSuru","youNiSuruNegative"]],
+ ["折れる",["youNiSuruNegative"]],
+ ["届く",["youNiSuru","youNiSuruNegative"]],
+ ["出会う",["tameNi"]],
+ ["知り合う",["tameNi"]],
+ ["適する",["youNiSuru"]],
+ ["反する",["youNiSuruNegative"]],
+ ["達する",["tameNi","youNiSuru","youNiSuruNegative"]],
+ ["発する",["tameNi","youNiSuru","youNiSuruNegative"]],
+ ["接する",["tameNi","youNiSuru","youNiSuruNegative"]],
+ ["役立つ",["youNiSuru"]],
+ ["役に立つ",["tameNi","youNiSuru"]],
+ ["限る",["tameNi","youNiSuru","youNiSuruNegative"]],
+].map(Object.freeze));
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
 function masterVerbs(){return require('./master-vocabulary.js').entries.filter(e=>['V1','V2','V3'].includes(e.pos));}
 function rows(){
@@ -197,9 +280,13 @@ function status(source=storeData){
  return {listed:all.length,confirmed:ok,pending:all.length-ok,open:ok!==all.length,verbs:masterVerbs().length};
 }
 // The generation table the Grammar Engine consumes: null while any row is unconfirmed (the three patterns stay closed).
+// Values: ALLOW (generated), EXCLUDE (not generated), CONTEXT (owner-reviewed examples only; not generated).
 function effective(source=storeData){
  if(status(source).open)return null;
- const out={};for(const r of rows())out[r.masterId]={tameNi:r.tameNi,youNiSuru:r.youNiSuru,youNiSuruNegative:r.youNiSuruNegative,passive:r.passive};
+ const ctx=new Map(OWNER_CONTEXT.map(([v,f])=>[v,f])),out={};
+ for(const r of rows()){const x={tameNi:r.tameNi,youNiSuru:r.youNiSuru,youNiSuruNegative:r.youNiSuruNegative,passive:r.passive};
+  for(const f of ctx.get(r.verb)||[]){if(x[f]==='ALLOW')throw new Error('Owner correction on an ALLOW flag: '+r.verb+' '+f);x[f]='CONTEXT';}
+  out[r.masterId]=x;}
  return freeze(out);
 }
 function prepareSheet({number=1,source=storeData}={}){
@@ -231,4 +318,4 @@ function importSheet(csvText,{reviewDate,source=storeData}={}){
  if(id===null)throw new Error('Sheet has no rows');
  return freeze({sheetId:id,rows:seen.size,entries,pending:seen.size-entries.length,approvalImplied:false});
 }
-module.exports=Object.freeze({SCHEMA,COLUMNS,PATTERNS,LIMITS,rows,snapshot,history,latest,status,effective,prepareSheet,importSheet});
+module.exports=Object.freeze({SCHEMA,COLUMNS,PATTERNS,LIMITS,OWNER_CONTEXT,rows,snapshot,history,latest,status,effective,prepareSheet,importSheet});

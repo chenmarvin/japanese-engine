@@ -42,6 +42,6 @@ function prepare(){
  return cache;
 }
 // Notes whose wording Claude completed from an owner note stay hidden until confirmed (v210-usage-confirm.js).
-const api=pipeline.create({version:'V210',prepare,store:storeData,revisionTable:require('./v210-usage-note-revisions.js').REVISIONS,masterEntries,
+const api=pipeline.create({version:'V210',prepare,store:storeData,revisionTable:require('./v210-usage-note-revisions.js').EFFECTIVE,masterEntries,
  held:()=>require('./v210-usage-confirm.js').held()});
 module.exports=Object.freeze({...api,TYPES:pipeline.TYPES,DECISIONS:pipeline.DECISIONS,COLUMNS:pipeline.COLUMNS,snapshot:pipeline.snapshot,FIRST_ID,prepare});

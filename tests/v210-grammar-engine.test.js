@@ -48,7 +48,18 @@ for(const id of ['GP000039','GP000040','GP000044','GP000046','GP000048']){let ok
 const st=limits.status();
 assert.strictEqual(st.listed,145);assert.strictEqual(new Set(limits.rows().map(r=>r.masterId)).size,145);
 for(const r of limits.rows())for(const k of ['tameNi','youNiSuru','youNiSuruNegative','passive'])assert(['ALLOW','EXCLUDE'].includes(r[k]));
-if(st.open)assert.strictEqual(limits.effective(),null);
+// V210-VERB-LIMITS-SHEET-001 returned 2026-12-07: 145 ACCEPT, 76 "with correction" recorded as CONTEXT (owner-reviewed
+// examples only, never generated automatically). The table is open.
+assert.strictEqual(st.open,false);assert.strictEqual(limits.history().length,145);
+const hist=new Map(limits.history().map(e=>[e.masterId,e])),eff=limits.effective();
+const corrected=limits.rows().filter(r=>/with correction/.test(hist.get(r.masterId).ownerNote));
+assert.deepStrictEqual(corrected.map(r=>r.verb),limits.OWNER_CONTEXT.map(r=>r[0]));
+const FIELD={tame_ni:'tameNi',you_ni_suru:'youNiSuru',nai_you_ni_suru:'youNiSuruNegative',passive:'passive'};
+for(const r of corrected){const want=[...hist.get(r.masterId).ownerNote.matchAll(/\b(tame_ni|nai_you_ni_suru|you_ni_suru|passive)\s*:\s*ALLOW/g)].map(m=>FIELD[m[1]]);
+ assert.deepStrictEqual(limits.OWNER_CONTEXT.find(x=>x[0]===r.verb)[1],want,r.verb);for(const f of want)assert.strictEqual(eff[r.masterId][f],'CONTEXT');}
+assert.throws(()=>g.apply(w('咲く',V),'GP000045',{limits:eff}),/verb limit/);
+assert.deepStrictEqual(s('分かる','GP000045',{limits:eff}),['分かるようにする','わかるようにする','CF001']);
+assert.deepStrictEqual(s('書く','GP000038',{limits:eff}),['書かれる','かかれる','CF011']);
 // The open sheet is current.
 const sheetFile=path.join(__dirname,'..','docs','reviews','owner-sheets','V210-VERB-LIMITS-SHEET-001.csv');
 if(!new Set(limits.history().map(e=>e.sheetId)).has('V210-VERB-LIMITS-SHEET-001')){

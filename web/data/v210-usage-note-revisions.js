@@ -244,4 +244,13 @@ const REVISIONS=Object.freeze([
  ["UN000588","TEXT_REVISED","Owner replacement text applied verbatim","「搭乗」主要指登上飛機，也可用於特定載人交通工具（如太空船）；一般搭船常用「乗船」：「飛行機への搭乗が始まりました」（已經開始登機了）。它和「登場」（とうじょう，登場、出現）同音。","搭乗 chiefly means boarding an aircraft and may also apply to certain passenger craft such as spacecraft; boarding a ship is usually 乗船. 飛行機への搭乗が始まりました (boarding the plane has begun). 登場 (とうじょう, appearing on stage) is a distinct homophone."],
 ]);
 const CONFIRM=Object.freeze(["UN000455","UN000488","UN000506","UN000522","UN000526","UN000549","UN000576","UN000514","UN000492"]);
-module.exports=Object.freeze({REVISIONS,CONFIRM});
+// Owner amendments given with ACCEPT on V210-USAGE-CONFIRM-SHEET-001 (exact wording, applied verbatim on top of the
+// confirmed text; CONFIRM snapshots stay on the confirmed text). Row: [usageId, summary, zh-TW, en]
+const AMENDMENTS=Object.freeze([
+ ['UN000488','Owner amendment on V210-USAGE-CONFIRM-SHEET-001: a fact can also be an actual state of affairs, not only an event (owner wording applied verbatim)',
+  '「真実」是真相、真實的情況：「真実を話す」。「事実」是實際存在或發生的事實：「事実を確認する」。',
+  '真実 means the truth: 真実を話す. 事実 is a fact, something that actually exists or happened: 事実を確認する.'],
+].map(Object.freeze));
+// The table the usage-note pipeline applies: REVISIONS with AMENDMENTS on top.
+const EFFECTIVE=Object.freeze(REVISIONS.map(r=>{const a=AMENDMENTS.find(x=>x[0]===r[0]);return a?Object.freeze([r[0],'TEXT_REVISED',r[2]+' | '+a[1],a[2],a[3]]):r;}));
+module.exports=Object.freeze({REVISIONS,CONFIRM,AMENDMENTS,EFFECTIVE});
