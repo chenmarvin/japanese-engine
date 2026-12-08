@@ -55,6 +55,9 @@
   const V210_IDS=new Set(['GP000037','GP000038','GP000039','GP000040','GP000044','GP000045','GP000046','GP000047','GP000048']);
   const V210_DETECTION_ONLY=new Set(['GP000041','GP000042','GP000043']);
   const V210_LIMITED={GP000037:'tameNi',GP000038:'passive',GP000045:'youNiSuru'};
+  // v2.10 F21-004: the variants Practice and Planned Sessions rotate through (null = the pattern's default input form).
+  const V210_VARIANTS=Object.freeze(Object.fromEntries(Object.entries({GP000037:[null],GP000038:[null],GP000039:[null,'negative'],GP000040:[null],
+   GP000044:[null],GP000045:[null,'negative'],GP000046:[null,'negative'],GP000047:[null],GP000048:['potential',null,'negative']}).map(([k,v])=>[k,Object.freeze(v)])));
   // そうだ (appearance) is not generated for these adjectives: かわいそう is a different word (pitiful); colour adjectives
   // are judged by sight, so 〜そう is unnatural. Flagged for the owner on the grammar review sheet.
   const SOU_SKIP=new Set(['かわいい','可愛い','赤い','青い','白い','黒い','黄色い','茶色い']);
@@ -136,5 +139,5 @@
     const ids=new Set([...GENERATIVE_IDS,...(options&&options.includeV180?V180_IDS:[]),...(options&&options.includeV210?V210_IDS:[])]);
     return patternRegistry.patterns.filter(p=>ids.has(p.id)).map(p=>{try{return apply(v,p.id,options);}catch(e){if(V180_IDS.has(p.id)||V210_IDS.has(p.id))return null;throw e;}}).filter(Boolean);
   }
-  return Object.freeze({apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY])});
+  return Object.freeze({apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS});
 });

@@ -1669,3 +1669,44 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
   - The Help count and contiguity pins moved from 71 to 83 (`help-topics`, `source005-lexical-help`, `source005-semantic-help`).
   - Full `npm test` passes.
 - **Next:** F21-004 (Practice and Planned Sessions for the N3 patterns).
+
+## v2.10 — F21-004: N3 grammar in Practice and Planned Sessions (2026-12-08)
+
+- **Verb limits in the page:** `scripts/v210-verb-limits.js browser` writes `web/data/v210-verb-limits-browser.js`, the owner-confirmed effective table (`import` now also rewrites it). It loads after `grammar-engine.js` and before Rule Explanation and Planned Session. The Grammar Engine still refuses ために, ようにする and the passive when no limits are passed.
+- **Variants:** `JapaneseGrammarEngine.V210_VARIANTS` lists the practised variants of each pattern:
+  - ことがある, ようにする, ことになる: dictionary form, negative.
+  - ようになる: potential first, then dictionary form, negative.
+  - The other patterns have one form.
+- **AC-F21-004-01, manual Practice:**
+  - The pattern menu offers 21 patterns: the earlier 12 plus the 9 generative N3 ones. The detection-only three are not offered.
+  - An N3 exercise draws the next word the pattern applies to under the limits: verbs, plus い/な-adjectives for ～そうだ. The variant rotates with the question number.
+  - The prompt names the input form when a pattern has several (辭書形 / ない形 / 可能形).
+  - `createGrammarRecall` takes an optional `options` argument and records `grammarVariant`. Earlier patterns build identical exercises.
+  - Rule Explanation (`web/rule-explanation.js`) regenerates the answer with the same limits and variant. It cites the pattern's owner-accepted Help topic (HT000072+), or reports unavailable if the answer or variant does not match.
+- **AC-F21-004-02, Planned Sessions:**
+  - The Session start panel has a checkbox "包含 N3 文法（暫定）/ Include N3 grammar (provisional)". It is off by default and remembered under `japanese-engine-n3-grammar-v1`.
+  - With the option on (`create(..., {n3Grammar:true})`), verb items rotate across the original six plus every N3 pattern the word takes, and adjective items across the v1.80 five plus ～そうだ. Noun items are unchanged.
+  - Unseen N3 patterns win the unseen tie-break, so an N3 learner meets them first.
+  - Each N3 item stores a `grammarVariant`. The variant rotates with practice and allocation counts and skips variants the word does not take.
+  - The session saves `n3Grammar: true`. Restore keeps or validates the saved pattern and variant, falling back per word class.
+  - **With the option off, sessions are byte-identical to v2.00:**
+    - checked against the previous `planned-session.js` on 300 random plans and histories, some with N3 attempts, and on restore;
+    - the fingerprint `f10622a9…` is pinned.
+- **AC-F21-004-03:** Progress records an N3 answer as a `grammar-recall` attempt with its pattern ID and input form. Earlier attempts and engines are unchanged.
+- **AC-F21-004-04:**
+  - Detection-only patterns are never generated.
+  - `analyze()` now reports N3 detections, all 12 patterns, in a separate `n3GrammarPatternIds`. The word page lists them with the example's other patterns.
+  - `grammarPatternIds` and traceability stay N5/N4, so sentence learning evidence is unchanged.
+- **Cache-bust:** grammar-engine, practice-engine, rule-explanation, planned-session, sentence-engine `?v=2102`; `app.js?v=2103`. The new app code sits inside `practiceExercise`, `renderPractice`, `makeSessionExercise` and `renderSession`, because tests extract those functions.
+- **Tests:**
+  - New `tests/v210-practice-sessions.test.js`:
+    - 9,028 word/variant exercises, each answer equal to the engine output and explained by the right Help topic;
+    - the limits hold;
+    - the default-session fingerprint;
+    - N3 session allocation and restore;
+    - progress;
+    - detection-only behaviour;
+    - in-page checks of Practice (all 9 patterns answered and recorded) and of an N3 session.
+  - Full `npm test` passes in 3 min 21 s.
+- **Design choice (Claude):** the N3 option is a learner opt-in on the session start, per AC-F21-004-02's "N3 filter or goal". The owner can ask for a different trigger, such as an N3 vocabulary filter or goal.
+- **Next:** R21-002 documentation alignment, then the owner's approval for version 2.10.0 (R21-003) and the release steps (R21-004).
