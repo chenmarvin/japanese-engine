@@ -1743,3 +1743,10 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
   - then version 2.10.0 (R21-003, owner approval);
   - release acceptance (R21-004);
   - merge, tag and release, each with owner approval.
+
+## v2.10 — grammar confirmation sheet returned (2026-12-08)
+
+- `V210-GRAMMAR-CONFIRM-SHEET-001`: HT000078, HT000081 and HT000083 all ACCEPT. The notes confirm the proposed text without changes. Imported with `node scripts/v210-grammar-confirm.js import … --date 2026-12-08`, which rewrote `web/data/v210-grammar-browser.js` (`?v=2103`).
+- All 51 grammar items are learner-facing, and Help has 83 topics (HT000072–HT000083 live). The ことになる and ようになる Rule Explanations are available again.
+- All v2.10 owner review is complete: usage sheets 001–006, the usage confirmation sheet, the grammar selection sheet, the verb-limits sheet, grammar sheets 001–002 and the grammar confirmation sheet.
+- Next: the owner's approval for version 2.10.0 (R21-003), then release acceptance (R21-004) and merge, tag and release, each with owner approval.
