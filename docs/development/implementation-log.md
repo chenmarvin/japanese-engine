@@ -1750,3 +1750,10 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - All 51 grammar items are learner-facing, and Help has 83 topics (HT000072–HT000083 live). The ことになる and ようになる Rule Explanations are available again.
 - All v2.10 owner review is complete: usage sheets 001–006, the usage confirmation sheet, the grammar selection sheet, the verb-limits sheet, grammar sheets 001–002 and the grammar confirmation sheet.
 - Next: the owner's approval for version 2.10.0 (R21-003), then release acceptance (R21-004) and merge, tag and release, each with owner approval.
+
+## v2.10 — R21-003 version identity 2.10.0 (2026-12-08)
+
+- Owner approval: "Yes" to "Shall I set the version to 2.10.0 on the feature/v2.10-n3-grammar branch?"
+- `package.json` version is `2.10.0`. The three browser labels in `web/index.html` (title, header, footer) read `v2.10.0`.
+- `tests/v210-version-identity.test.js` replaces `tests/v200-version-identity.test.js` in `npm test`. The v2.00 test is listed as retired in `docs/development/retired-tests.md`; it pins 2.00.0, so it now fails by design.
+- Next: R21-004 release acceptance (npm test, the 15-stage local verifier, GitHub CI on PR #92). Merge, tag and release each need the owner's approval.

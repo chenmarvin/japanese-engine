@@ -231,5 +231,5 @@ Requirements baseline: `docs/requirements/v2.10-requirements.md` (approved 2026-
 - [x] F21-002 — The 12 patterns in the registry and Grammar Engine (9 generative, 3 detection-only); owner-confirmed verb limits for ために, ようにする and the passive (145 verbs); detection rules, existing GP000001–036 detection unchanged (hash-checked) (2026-12-07).
 - [x] F21-003 — 12 explanations (HT000072–HT000083) and 36 grammar examples (SG000001–SG000036), AI-drafted by Claude Opus 5.5; grammar sheets 001–002 all ACCEPT, 16 owner corrections applied (2026-12-08). `V210-GRAMMAR-CONFIRM-SHEET-001`: the 3 explanations whose wording Claude completed from notes, all ACCEPT (2026-12-08). All owner review for v2.10 is complete.
 - [x] F21-004 — Practice offers the 9 generative patterns; Planned Sessions add them with the learner's "Include N3 grammar" option (default sessions unchanged); detection-only patterns in sentence analysis and Help (2026-12-08).
-- [ ] R21-003 — Version identity 2.10.0 (needs owner approval).
+- [x] R21-003 — Version identity 2.10.0 (owner approval 2026-12-08).
 - [ ] R21-004 — Release acceptance: npm test, 15-stage local verifier, GitHub CI; merge, tag and release (each needs owner approval).
