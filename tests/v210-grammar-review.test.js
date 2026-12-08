@@ -40,7 +40,22 @@ for(const p of d.patterns.filter(p=>field[p.gpId]))for(const x of p.examples)for
 const items=review.items();
 assert.strictEqual(items.length,51);
 assert.deepStrictEqual(items.filter(i=>i.kind==='LABEL').map(i=>i.id),['GP000040-labelEn','GP000043-labelEn']);
-for(const l of items.filter(i=>i.kind==='LABEL'))assert.strictEqual(l.content.proposed,gp.getById(l.gpId).labelEn);
+// The registry carries the effective label: the text put to the owner, or the owner's revision once accepted.
+const accNow=new Map(review.accepted().map(i=>[i.id,i]));
+for(const l of items.filter(i=>i.kind==='LABEL'))assert.strictEqual(gp.getById(l.gpId).labelEn,(accNow.get(l.id)||l).content.proposed,l.id);
+// Owner-revised content (v210-grammar-revisions.js) passes the same checks as the drafts.
+const M2=new Map(require('../web/data/master-vocabulary.js').entries.map(e=>[e.id,e]));
+for(const r of require('../web/data/v210-grammar-revisions.js').REVISIONS){
+ assert(items.some(i=>i.id===r[0]),r[0]);assert(['TEXT_REVISED','NO_CHANGE'].includes(r[1]));
+ if(r[1]==='NO_CHANGE'){assert.deepStrictEqual(r[3],{});continue;}
+ const c=accNow.get(r[0]).content,kind=accNow.get(r[0]).kind,gpId=accNow.get(r[0]).gpId;
+ if(kind==='EXPLANATION'){for(const t of pl.japaneseTerms(c.summaryEn))assert(c.summaryZhTW.includes(t),r[0]+' '+t);
+  assert.strictEqual(/not generated for practice/.test(c.summaryEn),gp.getById(gpId).generation==='detection-only',r[0]);}
+ if(kind==='EXAMPLE'){assert(checks.kanaRunCheck(c.japanese,c.kana),r[0]+' kana');assert.deepStrictEqual(n3(c.japanese),[gpId],r[0]+' detection');
+  // Every linked word (refreshed with the Japanese, or the draft's) is a Master entry whose stem is in the sentence.
+  const x=ex.find(e=>e.id===r[0]);if(r[3].words)assert(r[3].japanese,r[0]+' words without new Japanese');
+  for(const [w,id] of r[3].words||x.words){assert.strictEqual(M2.get(id).japanese,w,r[0]+' '+w);assert(c.japanese.includes(w.replace(/[ぁ-ゖ]+$/,'')),r[0]+' '+w);}}
+}
 assert.deepStrictEqual([1,2].map(n=>items.filter(i=>review.SHEET_OF(i.gpId)===n).length),[25,26]);
 const done=new Set(review.history().map(e=>e.sheetId));
 for(const n of [1,2]){const id='V210-GRAMMAR-SHEET-'+String(n).padStart(3,'0');if(done.has(id))continue;
@@ -57,9 +72,12 @@ const csv=ratification.toCsv(review.prepareSheet({number:99,part:1,source:empty}
 const fill=f=>{const t=tab.map(r=>[...r]);f(t);return ratification.toCsv({rows:t.slice(1).map(r=>Object.fromEntries(review.COLUMNS.map((c,i)=>[c,r[i]])))},review.COLUMNS);};
 const all=review.importSheet(fill(t=>{for(const r of t.slice(1))r[col('owner_decision')]='ACCEPT';t[2][col('owner_note')]='Owner: Accept; fine.';t[3][col('owner_decision')]='REJECT';t[3][col('owner_note')]='Owner: no.';}),{reviewDate:'2026-12-07',source:empty});
 const acc={schema:review.SCHEMA,decisions:all.entries},bd=review.browserData(acc);
-assert.strictEqual(review.accepted(acc).length,25-2);
+// Every item now has a disposition for its note (sheets 001–002 returned 2026-12-08), so only the REJECT drops out;
+// an ACCEPT whose note has no disposition was held back before then (status().notesAwaitingDisposition).
+assert(review.items().every(i=>require('../web/data/v210-grammar-revisions.js').REVISIONS.some(r=>r[0]===i.id)));
+assert.strictEqual(review.accepted(acc).length,25-1);
 assert.strictEqual(bd.topics.length,6);assert(bd.topics.every(t=>t.jlpt==='N3'&&t.aiDrafted&&t.gpRefs.length===1));
-assert.strictEqual(bd.topics[0].examples.length,3-[tab[2][2],tab[3][2]].filter(id=>/^SG/.test(id)&&d.patterns[0].examples.some(x=>x.id===id)).length);
+assert.strictEqual(bd.topics[0].examples.length,3-[tab[3][2]].filter(id=>/^SG/.test(id)&&d.patterns[0].examples.some(x=>x.id===id)).length);
 assert.throws(()=>review.importSheet(fill(t=>{t[1][col('owner_decision')]='OK';}),{reviewDate:'2026-12-07',source:empty}),/ambiguous/);
 assert.throws(()=>review.importSheet(fill(t=>{t[1][col('owner_decision')]='REVISE';}),{reviewDate:'2026-12-07',source:empty}),/owner_note/);
 console.log('v2.10 grammar review: 12 explanations, 36 SG examples, 2 labels, 1 generation decision; '+st.decided+' decided, '+st.learnerFacing+' learner-facing');

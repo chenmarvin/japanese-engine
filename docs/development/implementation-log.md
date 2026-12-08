@@ -1644,3 +1644,28 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
   - Decisions are ACCEPT, REVISE or REJECT. REVISE and REJECT need a note. An ACCEPT with a note becomes learner-facing only once it has a disposition in `web/data/v210-grammar-revisions.js`.
 - **Help wiring:** `web/data/v210-grammar-browser.js` is generated with accepted content only. It loads before `help-topics.js`, which appends its topics. It is empty now, so Help still has 71 topics. `tests/help-ui.test.js` now pins `help-topics.js?v=2101` and the load order.
 - Tests: `tests/v210-grammar-review.test.js`.
+
+## v2.10 — grammar sheets 001–002 returned: 51 ACCEPT, 16 owner corrections applied (2026-12-08)
+
+- **Imported** `V210-GRAMMAR-SHEET-001` (25) and `-002` (26) with `--date 2026-12-08`: all 51 ACCEPT, every row with a note. 16 notes are "Accept with correction"; the other 35 confirm the draft.
+- **Dispositions** (`web/data/v210-grammar-revisions.js`, all 51; generated from the drafts by exact-substring replacement, each phrase checked to occur once):
+  - 16 TEXT_REVISED, applied with the owner's wording:
+    - 9 explanations: HT000072, HT000073, HT000074, HT000077, HT000078, HT000080, HT000081, HT000082, HT000083.
+    - 5 examples: SG000012 (会議に遅れる instead of バスに遅れる; word links refreshed to 寝坊 V001008, 会議 V000706, 遅れる V000677), SG000014 (zh 損害), SG000017 (お茶は冷蔵庫で冷やしてあります), SG000025, SG000035 (translations).
+    - The GP000043 English label.
+    - The GP000047 そうだ generation reason. The exclusion list is unchanged: かわいい and six colour adjectives, now described as conservative generation exclusions, not grammatical prohibitions.
+  - 35 NO_CHANGE.
+  - **Claude's wording, for the owner to check:** two notes gave the English only, and Claude wrote the Chinese. HT000081: ことにする 著重做出決定這個動作，並不表示決定者不同. HT000083: the ようになる／ようにする contrast, reusing the owner's HT000080 Chinese 著重有意識的努力或安排. HT000078's examples are kept inside the owner's new English sentences, as the note asked.
+- **Labels:** `LABELS` in `v210-grammar-drafts.js` now stores the `proposed` text that went on the sheet, so its review snapshot stays fixed. The registry (`web/grammar-patterns.js`) carries the effective label: GP000043 labelEn is now the owner's text. The test checks that registry = accepted effective label.
+- **Browser data:** revised examples carry `words`; `browserData` uses them for `vocabularyIds`.
+- **Learner-facing:** 51/51 items. Help now has 83 topics: 71 + HT000072–HT000083 (N3, AI-drafted, owner-reviewed). Cache-bust: `grammar-patterns.js?v=2102`, `v210-grammar-browser.js?v=2102`.
+- **Tests:**
+  - `tests/v210-grammar-review.test.js` now checks the owner-revised content with the same checks as the drafts:
+    - kana line;
+    - detected as its own pattern only;
+    - word links are Master entries whose stems appear in the sentence;
+    - every English Japanese form also appears in the Chinese;
+    - the detection-only wording.
+  - The Help count and contiguity pins moved from 71 to 83 (`help-topics`, `source005-lexical-help`, `source005-semantic-help`).
+  - Full `npm test` passes.
+- **Next:** F21-004 (Practice and Planned Sessions for the N3 patterns).

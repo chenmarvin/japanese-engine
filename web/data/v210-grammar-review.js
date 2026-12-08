@@ -77,7 +77,7 @@ function browserData(source=storeData){
  const acc=accepted(source),d=drafts.prepare(),byId=new Map(acc.map(i=>[i.id,i]));
  const topics=[],examples=[];
  for(const p of d.patterns){
-  const ex=p.examples.filter(x=>byId.has(x.id)).map(x=>({id:x.id,gpId:p.gpId,...byId.get(x.id).content,vocabularyIds:x.words.map(w=>w[1])}));
+  const ex=p.examples.filter(x=>byId.has(x.id)).map(x=>{const {words,...c}=byId.get(x.id).content;return {id:x.id,gpId:p.gpId,...c,vocabularyIds:(words||x.words).map(w=>w[1])};});
   examples.push(...ex);
   const e=byId.get(p.helpId);if(!e)continue;const c=e.content;
   topics.push({id:p.helpId,key:p.key,category:'grammar',jlpt:'N3',curriculumLevel:'N3-provisional',titleJa:c.titleJa,titleZhTW:c.titleZhTW,titleEn:c.titleEn,

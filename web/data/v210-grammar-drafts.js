@@ -99,10 +99,12 @@ const PATTERNS=[
   X('最近、子供が自分で起きるようになりました。','さいきん、こどもが じぶんで おきるように なりました。','Recently, my child has started getting up on their own.','最近孩子開始會自己起床了。',[['最近'],['子供','V000111'],['自分'],['起きる']])]),
 ];
 // Registry labels Claude reworded from the owner's selection-sheet notes (not the owner's own wording): confirm them.
+// `proposed` is the text put to the owner on V210-GRAMMAR-SHEET-001/002; the registry carries the effective label
+// (proposed, or the owner's revision in v210-grammar-revisions.js).
 const LABELS=[
- {gpId:'GP000040',field:'labelEn',sheetText:'end up doing ~ / do ~ completely (often with regret)',
+ {gpId:'GP000040',field:'labelEn',proposed:'do ~ completely / end up doing ~ (regret depends on context)',sheetText:'end up doing ~ / do ~ completely (often with regret)',
   note:'Your note: regret is context-dependent, not mandatory. Reworded to match your corrected Chinese label.'},
- {gpId:'GP000043',field:'labelEn',sheetText:'while ~ / during ~',
+ {gpId:'GP000043',field:'labelEn',proposed:'while ~ / during ~ (間: throughout the time; 間に: at some point within it)',sheetText:'while ~ / during ~',
   note:'Your note: 間 denotes duration throughout an interval; 間に an event or change within it. The parenthesis carries that distinction.'},
 ];
 // Generation decisions Claude made without an owner instruction.
@@ -117,7 +119,7 @@ function prepare(){
  const gp=require('../grammar-patterns.js');let n=0;
  const patterns=PATTERNS.map(p=>({...p,examples:p.examples.map(x=>({...x,id:'SG'+String(++n).padStart(6,'0'),gpId:p.gpId,
   words:x.words.map(([w,id])=>{const ids=byHead.get(w)||[];if(id?!ids.includes(id):ids.length!==1)throw new Error('Master link for '+w+': '+ids.join(','));return [w,id||ids[0]];})}))}));
- const labels=LABELS.map(l=>({...l,id:l.gpId+'-'+l.field,proposed:gp.getById(l.gpId)[l.field],patternJa:gp.getById(l.gpId).patternJa}));
+ const labels=LABELS.map(l=>({...l,id:l.gpId+'-'+l.field,patternJa:gp.getById(l.gpId).patternJa}));
  const generation=GENERATION.map(g=>({...g,id:g.gpId+'-'+g.key}));
  const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
  cache=freeze({drafter:DRAFTER,patterns,labels,generation});
