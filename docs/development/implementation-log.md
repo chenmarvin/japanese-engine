@@ -1757,3 +1757,14 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - `package.json` version is `2.10.0`. The three browser labels in `web/index.html` (title, header, footer) read `v2.10.0`.
 - `tests/v210-version-identity.test.js` replaces `tests/v200-version-identity.test.js` in `npm test`. The v2.00 test is listed as retired in `docs/development/retired-tests.md`; it pins 2.00.0, so it now fails by design.
 - Next: R21-004 release acceptance (npm test, the 15-stage local verifier, GitHub CI on PR #92). Merge, tag and release each need the owner's approval.
+
+## v2.10 — R21-004 release acceptance on 7cced7f (2026-12-08)
+
+- **`npm test`:** passes.
+- **Local verifier:** `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages.
+  - Output: "PASS: local verification at 7cced7fefe7978eb7c2bd20f7898e744ee8b97ed".
+  - Node v24.16.0, 304 s, results in `/tmp/v170-local-verification-j0tLSZ/`.
+  - The verifier refuses a detached HEAD, so it ran on a temporary branch `feature/v2.10-verify-7cced7f` in a clean worktree; both were removed afterwards.
+- **GitHub CI:** "Full regression (Node 22)" run 48016934103 on PR #92 head `7cced7f` passed.
+- **Release notes:** the verification section is filled in. This record is a documentation-only commit after `7cced7f`; CI reruns on it.
+- **Next:** the owner's approval to merge PR #92 into `main`, tag `v2.10.0` and publish the GitHub Release.
