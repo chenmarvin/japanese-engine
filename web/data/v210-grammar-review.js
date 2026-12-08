@@ -62,15 +62,16 @@ function history(source=storeData){
 function latest(source=storeData){const m=new Map();for(const e of history(source))m.set(e.itemId,e);return m;}
 const disposition=new Map(revisions.REVISIONS.map(r=>[r[0],r]));
 // Learner-facing items with their effective content (owner revisions applied).
-function accepted(source=storeData){
+// Explanations whose wording Claude completed from a note also wait for V210-GRAMMAR-CONFIRM-SHEET (v210-grammar-confirm.js).
+function accepted(source=storeData,heldIds=require('./v210-grammar-confirm.js').held()){
  const d=latest(source);
- return freeze(items().filter(i=>{const e=d.get(i.id);return e&&e.decision==='ACCEPT'&&e.snapshot===snapshot(i)&&(!e.ownerNote||disposition.has(i.id));})
+ return freeze(items().filter(i=>{const e=d.get(i.id);return e&&e.decision==='ACCEPT'&&e.snapshot===snapshot(i)&&(!e.ownerNote||disposition.has(i.id))&&!heldIds.has(i.id);})
   .map(i=>{const r=disposition.get(i.id);return {...i,content:r&&r[1]==='TEXT_REVISED'?{...i.content,...r[3]}:i.content,revisedByOwnerNote:!!(r&&r[1]==='TEXT_REVISED')};}));
 }
 function status(source=storeData){
  const d=latest(source),all=items(),c={ACCEPT:0,REVISE:0,REJECT:0};let stale=0,waiting=0;
  for(const i of all){const e=d.get(i.id);if(!e)continue;if(e.snapshot!==snapshot(i)){stale++;continue;}c[e.decision]++;if(e.decision==='ACCEPT'&&e.ownerNote&&!disposition.has(i.id))waiting++;}
- return {items:all.length,decided:c.ACCEPT+c.REVISE+c.REJECT,pending:all.length-c.ACCEPT-c.REVISE-c.REJECT-stale,counts:c,stale,notesAwaitingDisposition:waiting,learnerFacing:accepted(source).length};
+ return {items:all.length,decided:c.ACCEPT+c.REVISE+c.REJECT,pending:all.length-c.ACCEPT-c.REVISE-c.REJECT-stale,counts:c,stale,notesAwaitingDisposition:waiting,awaitingConfirmation:[...require('./v210-grammar-confirm.js').held()],learnerFacing:accepted(source).length};
 }
 // Help topics and examples for the browser: only accepted content.
 function browserData(source=storeData){

@@ -5,8 +5,9 @@
 // example: japanese/kana/en/zhTW, plus words [[headword, Master ID]] when the Japanese changes; label: proposed;
 // generation: text).
 // 2026-12-08: sheets 001–002 returned, all 51 ACCEPT with notes. 16 "Accept with correction" notes are applied here with
-// the owner's wording; the rest confirm the draft (NO_CHANGE). Where a note gave English only, Claude wrote the matching
-// Chinese: HT000081 (ことにする contrast) and HT000083 (ようにする contrast, reusing the owner's HT000080 wording).
+// the owner's wording; the rest confirm the draft (NO_CHANGE). CONFIRM lists the explanations where Claude completed or
+// restructured wording from the note; they stay hidden until confirmed on V210-GRAMMAR-CONFIRM-SHEET-nnn
+// (v210-grammar-confirm.js).
 const REVISIONS=Object.freeze([
  ["HT000072","TEXT_REVISED","ために is an intentionally pursued goal, not necessarily a fully controllable outcome; ように for an ability or non-volitional result",{"summaryZhTW":"「～ために」表示目的，意思是「為了～」。動詞用辭書形接「ために」（買うために），名詞用「Nのために」（健康のために）。「～ために」通常表示主語有意追求的目標，不要求結果完全可控制；如果著重能力或希望促成的非意志性結果，通常用「～ように」（よく聞こえるように）。另外，「ため（に）」也可以表示原因（雨のために試合が中止になった），要依上下文判斷。","summaryEn":"～ために expresses purpose: \"in order to ~\" or \"for the sake of ~\". Verbs take the dictionary form + ために (買うために); nouns take Nのために (健康のために). It generally expresses an intentionally pursued goal (often with the same intended actor in both clauses), not necessarily a fully controllable outcome; ～ように is often used for an ability or a desired non-volitional result (よく聞こえるように). ため（に） can also give a cause (雨のために試合が中止になった), so read it in context."}],
  ["SG000001","NO_CHANGE","Note confirms the draft",{}],
@@ -60,4 +61,9 @@ const REVISIONS=Object.freeze([
  ["SG000035","TEXT_REVISED","Translations revised: 読める is being able to read (owner text)",{"zhTW":"我現在已經能讀一些漢字了。","en":"I can now read some kanji."}],
  ["SG000036","NO_CHANGE","Note confirms the draft",{}]
 ]);
-module.exports=Object.freeze({REVISIONS});
+const CONFIRM=Object.freeze({
+ HT000078:'English: your note gave the new sentences and said to keep the original examples, so Claude put the two examples inside your sentences and turned "(not necessarily instantaneously)" into ", not necessarily instantaneously" before the example. Chinese is your wording.',
+ HT000081:'Your note gave the ことにする contrast only as an instruction, so Claude wrote it in both languages: zh 「ことにする」著重做出決定這個動作，並不表示決定者不同。 en "Compare ～ことにする, which highlights the act of deciding rather than implying a different decision-maker." The rest is your wording.',
+ HT000083:'Your note said "in both languages contrast ようになる (change that takes place) with ようにする (intentional effort or arrangement)" and gave English only for the rest. Claude wrote the Chinese contrast (reusing your HT000080 wording 著重有意識的努力或安排) and fitted your English sentence about gradual change into the opening sentence ("; the change need not be gradual") and the dictionary-form clause.',
+});
+module.exports=Object.freeze({REVISIONS,CONFIRM});

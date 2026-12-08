@@ -21,6 +21,11 @@ function prepare(){
  for(const n of notes)(byMaster.get(n.masterId)||byMaster.set(n.masterId,[]).get(n.masterId)).push(n);
  for(const k of Object.keys(drafts.NOT_DRAFTED))if(!notes.some(n=>n.ref===k))throw new Error('NOT_DRAFTED key is not a guidance note: '+k);
  const covered=new Set(),unresolvedPartners=[];
+ // OD-5 / AC-F21-005-05: of the 6 teaching notes that name a grammar construction (～てある, ～てもらう, ～と共に, 二度と～ない,
+ // 徐々に～なる, 延期になる), only ～てある was selected (GP000042); its note links to that pattern's Help topic. The others are
+ // usage notes only. Keyed by the owner guidance note.
+ const GRAMMAR_REFS={'V200-REVIEW-SHEET-005#34':['GP000042']};
+ for(const k of Object.keys(GRAMMAR_REFS))if(!notes.some(n=>n.ref===k))throw new Error('GRAMMAR_REFS key is not a guidance note: '+k);
  const records=drafts.DRAFTS.map(([masterId,type,partners,zh,en],i)=>{
   const e=byId.get(masterId);
   if(!e)throw new Error('Usage note for unknown Master ID '+masterId);
@@ -32,7 +37,8 @@ function prepare(){
   const {links,unresolved}=pipeline.resolvePartners(master,masterId,partners);
   unresolvedPartners.push(...unresolved);
   return {usageId:'UN'+String(FIRST_ID+i).padStart(6,'0'),masterId,headword:e.japanese,kana:e.kana,type,partnerWords:[...partners],linkedMasterIds:links,
-   zhTW:zh,en,sourceNoteKeys:sources.map(n=>n.ref),sourceNotes:sources.map(n=>n.note),drafter:drafts.drafter};
+   zhTW:zh,en,sourceNoteKeys:sources.map(n=>n.ref),sourceNotes:sources.map(n=>n.note),drafter:drafts.drafter,
+   ...(sources.some(n=>GRAMMAR_REFS[n.ref])?{grammarRefs:sources.flatMap(n=>GRAMMAR_REFS[n.ref]||[])}:{})};
  });
  const ids=records.map(r=>r.masterId);if(new Set(ids).size!==ids.length)throw new Error('One usage note per Master entry');
  const notDrafted=notes.filter(n=>Object.hasOwn(drafts.NOT_DRAFTED,n.ref)).length;

@@ -1710,3 +1710,36 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
   - Full `npm test` passes in 3 min 21 s.
 - **Design choice (Claude):** the N3 option is a learner opt-in on the session start, per AC-F21-004-02's "N3 filter or goal". The owner can ask for a different trigger, such as an N3 vocabulary filter or goal.
 - **Next:** R21-002 documentation alignment, then the owner's approval for version 2.10.0 (R21-003) and the release steps (R21-004).
+
+## v2.10 — grammar confirmation sheet, OD-5 usage-note link, R21-002 documentation (2026-12-08)
+
+- **Correction to the sheets 001–002 entry above:**
+  - The owner working agreement in `PROJECT_MEMORY.md` says wording Claude completes or interprets from a note goes on a confirmation sheet first. Three explanations were made learner-facing without one:
+    - HT000078: the owner's English restructured around the kept examples;
+    - HT000081: the ことにする contrast in both languages, and the Chinese;
+    - HT000083: the Chinese contrast, and the English sentence about gradual change fitted into the text.
+  - They are now held:
+    - `web/data/v210-grammar-confirm.js` lists them, with `CONFIRM` in `v210-grammar-revisions.js` describing exactly what Claude wrote.
+    - `accepted()` leaves out held items, and `status()` reports `awaitingConfirmation`.
+    - `scripts/v210-grammar-confirm.js sheet | import` handles the sheet, with the same import rules as the usage confirmation sheet: ACCEPT or REVISE with a reply; ambiguous answers and stale rows are refused.
+  - Exported `docs/reviews/owner-sheets/V210-GRAMMAR-CONFIRM-SHEET-001.csv` (3 rows). Until it returns:
+    - 48/51 items are learner-facing and Help has 80 topics.
+    - The Rule Explanation for ことになる (GP000046) and ようになる (GP000048) reports "unavailable". Their exercises still work.
+    - HT000078 (間（に）, detection-only) is not in Help.
+  - The Help tests now derive the v2.10 count from the generated browser file and require HT000001–071 contiguous, with v2.10 topics in order within HT000072–083. The F21-004 test allows held topics.
+- **AC-F21-005-05 (OD-5), previously not implemented:**
+  - The six teaching notes that name a grammar construction are ～てある (倉庫), ～てもらう (修理), ～と共に (共に), 二度と～ない (二度), 徐々に～なる (徐々に) and 延期になる (延期). Only ～てある was selected.
+  - 倉庫's usage note UN000494 now carries `grammarRefs: ['GP000042']`. The word page shows the HT000077 Help button beside the note, using the delegated `data-help-id` handler.
+  - The shared pipeline writes `grammarRefs` only when present, so the v1.80 and v2.00 browser files are byte-identical.
+  - The other five stay usage notes only.
+- **R21-002:**
+  - README status: v2.10 in development, draft PR #92.
+  - Roadmap: new v2.10 section.
+  - Requirements status table: F21-001/002/005/007 implemented; F21-003 notes the confirmation sheet; R21-002 implemented.
+  - Draft `docs/releases/v2.10.0.md`: patterns, usage-note counts, the study's result, owner decisions, and verification still to come.
+- Cache-bust: `v210-usage-notes-browser.js?v=2102`, `app.js?v=2104`. Full `npm test` passes.
+- **Next:**
+  - the owner returns `V210-GRAMMAR-CONFIRM-SHEET-001`;
+  - then version 2.10.0 (R21-003, owner approval);
+  - release acceptance (R21-004);
+  - merge, tag and release, each with owner approval.

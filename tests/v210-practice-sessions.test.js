@@ -16,16 +16,21 @@ assert.deepStrictEqual(Object.keys(g.V210_VARIANTS),GEN);
 // AC-F21-004-01: every generative pattern and variant, over every Master word it applies to: the answer is the Grammar
 // Engine's output, and the Rule Explanation is the pattern's owner-accepted Help topic.
 const words={};
+// An explanation held for wording confirmation (v210-grammar-confirm.js) has no Help topic yet; its exercises still work
+// and report the Rule Explanation as unavailable.
+const heldTopics=require('../web/data/v210-grammar-confirm.js').held(),drafts=require('../web/data/v210-grammar-drafts.js').prepare().patterns;
+const heldGp=new Set(drafts.filter(p=>heldTopics.has(p.helpId)).map(p=>p.gpId));
 for(const id of GEN){
- const topic=help.topics.find(t=>t.gpRefs.includes(id)&&Number(t.id.slice(2))>=72);assert(topic,id+' Help topic');
+ const topic=help.topics.find(t=>t.gpRefs.includes(id)&&Number(t.id.slice(2))>=72);assert.strictEqual(!topic,heldGp.has(id),id+' Help topic');
  let n=0;
  for(const variant of g.V210_VARIANTS[id])for(const v of M){
   let out;try{out=g.apply(v,id,{limits,variant});}catch(_){continue;}
   const ex=pe.createGrammarRecall(v,g,gp,id,'en',{limits,variant});
   assert.strictEqual(ex.answer,out.surface);assert.strictEqual(ex.grammarVariant,variant);assert.strictEqual(ex.inputFormId,out.inputFormId);
   if(g.V210_VARIANTS[id].length>1)assert(/ · (dictionary form|ない form|potential form)$/.test(ex.prompt),ex.prompt);
-  const r=re.resolve(ex,v);assert.strictEqual(r.status,'applicable',id+' '+v.japanese);assert.deepStrictEqual([...r.references.htIds],[topic.id]);
-  assert.strictEqual(r.explanation.en,topic.summaryEn);
+  const r=re.resolve(ex,v);
+  if(topic){assert.strictEqual(r.status,'applicable',id+' '+v.japanese);assert.deepStrictEqual([...r.references.htIds],[topic.id]);assert.strictEqual(r.explanation.en,topic.summaryEn);}
+  else assert.strictEqual(r.status,'unavailable');
   // A wrong answer or a variant the exercise did not ask for is not explained.
   assert.strictEqual(re.resolve({...ex,answer:ex.answer+'x'},v).status,'unavailable');
   n++;words[id]=(words[id]||0)+1;
@@ -88,7 +93,7 @@ assert.strictEqual(require('../web/adaptive-practice.js').modeForAttemptType(aft
 
 // AC-F21-004-04: detection-only patterns are never generated; they appear in sentence analysis (n3GrammarPatternIds)
 // and Help, while grammarPatternIds (learning evidence) stays N5/N4.
-for(const id of DET){assert.throws(()=>g.apply(w('食べる'),id,{limits}),/detection-only/);assert(help.topics.some(t=>t.gpRefs.includes(id)&&Number(t.id.slice(2))>=72),id);}
+for(const id of DET){assert.throws(()=>g.apply(w('食べる'),id,{limits}),/detection-only/);assert.strictEqual(help.topics.some(t=>t.gpRefs.includes(id)&&Number(t.id.slice(2))>=72),!heldGp.has(id),id);}
 const a1=se.analyze({id:'X1',japanese:'留守の間に、荷物が届きました。'});
 assert.deepStrictEqual([...a1.n3GrammarPatternIds],['GP000043']);assert(!a1.grammarPatternIds.some(id=>Number(id.slice(2))>=37));
 assert(!('n3GrammarPatternIds' in a1.traceability));
@@ -133,7 +138,7 @@ b2.node('#sessionStart').onclick();
 const session=JSON.parse(storage.get('japanese-engine-active-session-v1'));assert.strictEqual(session.n3Grammar,true);
 for(const item of session.items.filter(i=>i.mode==='grammar')){
  const q=b2.context.makeSessionExercise(item),v=byId.get(item.vocabularyId);
- assert.strictEqual(q.grammarPatternId,item.grammarPatternId);assert.strictEqual(re.resolve(q,v).status==='applicable'||!GEN.includes(item.grammarPatternId),true);
+ assert.strictEqual(q.grammarPatternId,item.grammarPatternId);assert.strictEqual(re.resolve(q,v).status==='applicable'||!GEN.includes(item.grammarPatternId)||heldGp.has(item.grammarPatternId),true);
 }
 const app=fs.readFileSync(path.join(web,'app.js'),'utf8');
 assert(app.includes('...(a.n3GrammarPatternIds||[]).map(id=>JapaneseGrammarPatterns.getById(id))'),'word page lists N3 patterns found in its example');

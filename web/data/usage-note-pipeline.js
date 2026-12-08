@@ -106,7 +106,8 @@ function create({version,prepare,store,revisionTable=[],masterEntries,held=()=>n
  function renderBrowser(source=store,generator='the usage-note pipeline'){
   const byMaster={},notes={};
   for(const r of accepted(source)){
-   notes[r.usageId]={usageId:r.usageId,masterId:r.masterId,headword:r.headword,type:r.type,linkedMasterIds:r.linkedMasterIds,zhTW:r.zhTW,en:r.en};
+   // grammarRefs (v2.10 OD-5): grammar patterns whose Help topic the note points to; absent for earlier notes, so their output is unchanged.
+   notes[r.usageId]={usageId:r.usageId,masterId:r.masterId,headword:r.headword,type:r.type,linkedMasterIds:r.linkedMasterIds,zhTW:r.zhTW,en:r.en,...(r.grammarRefs?{grammarRefs:r.grammarRefs}:{})};
    for(const id of [r.masterId,...r.linkedMasterIds])(byMaster[id]||(byMaster[id]=[])).push(r.usageId);
   }
   const data={schema:version+'-USAGE-NOTES-BROWSER-1',count:Object.keys(notes).length,notes,byMaster};

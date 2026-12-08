@@ -41,7 +41,7 @@ const items=review.items();
 assert.strictEqual(items.length,51);
 assert.deepStrictEqual(items.filter(i=>i.kind==='LABEL').map(i=>i.id),['GP000040-labelEn','GP000043-labelEn']);
 // The registry carries the effective label: the text put to the owner, or the owner's revision once accepted.
-const accNow=new Map(review.accepted().map(i=>[i.id,i]));
+const accNow=new Map(review.accepted(undefined,new Set()).map(i=>[i.id,i])); // effective content, confirmation holds aside
 for(const l of items.filter(i=>i.kind==='LABEL'))assert.strictEqual(gp.getById(l.gpId).labelEn,(accNow.get(l.id)||l).content.proposed,l.id);
 // Owner-revised content (v210-grammar-revisions.js) passes the same checks as the drafts.
 const M2=new Map(require('../web/data/master-vocabulary.js').entries.map(e=>[e.id,e]));
@@ -80,4 +80,18 @@ assert.strictEqual(bd.topics.length,6);assert(bd.topics.every(t=>t.jlpt==='N3'&&
 assert.strictEqual(bd.topics[0].examples.length,3-[tab[3][2]].filter(id=>/^SG/.test(id)&&d.patterns[0].examples.some(x=>x.id===id)).length);
 assert.throws(()=>review.importSheet(fill(t=>{t[1][col('owner_decision')]='OK';}),{reviewDate:'2026-12-07',source:empty}),/ambiguous/);
 assert.throws(()=>review.importSheet(fill(t=>{t[1][col('owner_decision')]='REVISE';}),{reviewDate:'2026-12-07',source:empty}),/owner_note/);
+// Wording Claude completed from a note waits for V210-GRAMMAR-CONFIRM-SHEET: held items are not learner-facing until an
+// owner ACCEPT on the current wording; REVISE needs a reply; ambiguous answers are refused.
+const confirm=require('../web/data/v210-grammar-confirm.js'),revs=require('../web/data/v210-grammar-revisions.js');
+assert.deepStrictEqual(confirm.items().map(i=>i.itemId),Object.keys(revs.CONFIRM));
+for(const i of confirm.items()){const r=revs.REVISIONS.find(x=>x[0]===i.itemId);assert.strictEqual(r[1],'TEXT_REVISED');assert.strictEqual(i.en,r[3].summaryEn);}
+const held=confirm.held();for(const id of held)assert(!review.accepted().some(i=>i.id===id),id+' held');
+assert.strictEqual(review.accepted().length,51-held.size);
+const cEmpty={schema:confirm.SCHEMA,decisions:[]},cTab=ratification.parseCsv(ratification.toCsv(confirm.prepareSheet({number:99,source:cEmpty}),confirm.COLUMNS));
+const cFill=f=>{const t=cTab.map(r=>[...r]);f(t);return ratification.toCsv({rows:t.slice(1).map(r=>Object.fromEntries(confirm.COLUMNS.map((c,i)=>[c,r[i]])))},confirm.COLUMNS);},cc=c=>confirm.COLUMNS.indexOf(c);
+const cAll=confirm.importSheet(cFill(t=>{for(const r of t.slice(1))r[cc('owner_decision')]='ACCEPT';t[1][cc('owner_decision')]='REVISE';t[1][cc('owner_note_reply')]='Owner: change X.';}),{reviewDate:'2026-12-08',source:cEmpty});
+assert.deepStrictEqual([...confirm.held({schema:confirm.SCHEMA,decisions:cAll.entries})],[cTab[1][2]]);
+assert.strictEqual(review.accepted(undefined,confirm.held({schema:confirm.SCHEMA,decisions:cAll.entries})).length,50);
+assert.throws(()=>confirm.importSheet(cFill(t=>{t[1][cc('owner_decision')]='OK';}),{reviewDate:'2026-12-08',source:cEmpty}),/ambiguous/);
+assert.throws(()=>confirm.importSheet(cFill(t=>{t[1][cc('owner_decision')]='REVISE';}),{reviewDate:'2026-12-08',source:cEmpty}),/owner_note_reply/);
 console.log('v2.10 grammar review: 12 explanations, 36 SG examples, 2 labels, 1 generation decision; '+st.decided+' decided, '+st.learnerFacing+' learner-facing');

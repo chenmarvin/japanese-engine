@@ -86,4 +86,11 @@ assert(at('data/v200-usage-notes-browser.js')>0&&at('data/v200-usage-notes-brows
 const ctx=vm.createContext({});
 for(const f of ['v180-usage-notes-browser.js','v200-usage-notes-browser.js','v210-usage-notes-browser.js'])vm.runInContext(fs.readFileSync(path.join(web,'data',f),'utf8'),ctx);
 assert.strictEqual(vm.runInContext('JapaneseUsageNotes.count',ctx),353+usage.status().learnerFacing);
+// AC-F21-005-05 (OD-5): of the 6 notes naming a grammar construction, only ～てある was selected; 倉庫's note links to GP000042,
+// and the word page shows that pattern's Help topic (HT000077) next to the note.
+const withRefs=p.records.filter(r=>r.grammarRefs);
+assert.deepStrictEqual(withRefs.map(r=>[r.headword,r.usageId,r.grammarRefs]),[['倉庫','UN000494',['GP000042']]]);
+assert.deepStrictEqual(require('../web/data/v210-usage-notes-browser.js').notes.UN000494.grammarRefs,['GP000042']);
+assert(require('../web/help-topics.js').topics.some(t=>t.id==='HT000077'&&t.gpRefs.includes('GP000042')));
+assert(fs.readFileSync(path.join(web,'..','web','app.js'),'utf8').includes('[].concat(...(n.grammarRefs||[]).map(id=>globalThis.JapaneseHelpEngine?JapaneseHelpEngine.getTopicsForGrammar(id):[]))'));
 console.log('v2.10 usage notes: '+p.records.length+' drafts, '+p.notDrafted+' recorded with reasons, '+usage.status().learnerFacing+' learner-facing');
