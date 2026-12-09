@@ -6,7 +6,7 @@
 **Current package:** `2.10.0` (released)  
 **Latest published baseline:** `v2.10.0`: PR #92 merged into `main` as `a8fd4154de799890a90a1db412b6fb6e681a655f` (tree identical to `05580f6`, a documentation-only commit after the verified `7cced7f`), annotated tag `v2.10.0`, GitHub release published 2026-12-09 (earlier tags and releases kept, including `v2.00.0` from merge `930af67`)  
 **Last synchronized:** 2026-12-09  
-**In development:** v2.20 requirements draft (2026-12-09, `docs/requirements/v2.20-requirements.md`, branch `feature/v2.20-requirements`): owner-chosen scope A + C, a 750-word vocabulary expansion by the v2.10 study method and explanations for the 24 N5/N4 grammar patterns without one; open decisions OD-1 to OD-9 await the owner. All v2.10 authorizations are used up; implementation needs the approved requirements. PR #91 needed no closing (GitHub marked it merged with PR #92).
+**In development:** v2.20 requirements draft (2026-12-09, `docs/requirements/v2.20-requirements.md`, branch `feature/v2.20-requirements`): owner-chosen scope A + C, a 750-word vocabulary expansion by the v2.10 study method and explanations for the 24 N5/N4 grammar patterns without one; approved 2026-12-09 ("accept all recommendations", OD-1 to OD-9 = Claude's recommendations). All v2.10 authorizations are used up; implementation needs the approved requirements. PR #91 needed no closing (GitHub marked it merged with PR #92).
 
 ## Owner working agreements (portable; from the owner's standing instructions)
 

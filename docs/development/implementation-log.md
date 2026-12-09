@@ -1783,3 +1783,9 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - Draft: `docs/requirements/v2.20-requirements.md` (F22-001 to F22-007, R22-001 to R22-004, open decisions OD-1 to OD-9 with recommendations). Branch `feature/v2.20-requirements`.
 - Baseline figures measured on `ea41212`: Core Example occurrences of the 24 patterns (9 have fewer than 3); 2,684 Source006 pairs carry JMdict `uk`; 99 katakana headwords in Master; 382 registered test commands.
 - Next: the owner's decisions on OD-1 to OD-9. Implementation starts only after approval.
+
+## v2.20 — R22-001 requirements approved (2026-12-09)
+
+- Owner approval: "accept all recommendations" (OD-1 to OD-9). Document status APPROVED.
+- Implementing the approved scope is authorized. Promotion into Master, merges, version change, tag and release each need explicit owner approval.
+- Next: work branch `feature/v2.20-everyday-vocabulary`; R22-002 documentation alignment and F22-007 tooling, then F22-005/006 (grammar sheet first, OD-7).
