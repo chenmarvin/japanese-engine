@@ -1796,3 +1796,14 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - `scripts/v170-verify-local.js` accepts `feature/v2.20-*` branches.
 - README, roadmap (new v2.20 section) and `PROJECT_MEMORY.md` describe v2.10.0 as released and v2.20 as current; draft release notes `docs/releases/v2.20.0.md`.
 - Next: F22-005 grammar drafts for the 24 N5/N4 patterns and the grammar sheet (OD-7: grammar first).
+
+## v2.20 — F22-005 grammar drafts and V220-GRAMMAR-SHEET-001; shared grammar review code (2026-12-09)
+
+- **Drafts** (`web/data/v220-grammar-drafts.js`, AI-drafted by Claude Opus 5.5): 24 bilingual explanations (HT000084–HT000107) for GP000007–013, 015–020, 022, 023 and 026–034. Each pattern has three examples (OD-6): 55 owner-ratified Core Examples that the existing rule detects, and 17 new grammar examples (SG000037–SG000053) for the 9 patterns with fewer than three.
+- **Core Example choice:** made by hand among the rule's matches. Some matches are false and were left out, without changing the rules (AC-F22-005-03): だらし無い and 見当たらない (～たら), 落として (～として), もう一度 and もう少し (もう～ました), あまりに (あまり～ません). The そんなに～ない rule finds only a sentence-final ない or ありません (not ～くないです), so SG000045 uses the plain form. These rule gaps are recorded for a later release.
+- **Earlier topics:** 7 of the 24 patterns already had a short Help topic (HT000017, 018, 019, 028, 032). They stay unchanged as overviews (RG-02); the requirements carry a correction note, and each of the seven sheet rows names its earlier topic.
+- **Checks:** every new example is detected as its pattern, its kana line matches, all its words are in Master; every Japanese term in the English text is in the Chinese text.
+- **Shared code (F22-007, AC-F22-007-02):** the v2.10 review logic moved to `web/data/grammar-review-pipeline.js` and `scripts/grammar-review-cli.js`; `web/data/v210-grammar-review.js` and `scripts/v210-grammar-review.js` are now thin configurations. The v2.10 items, snapshots, accepted items, browser data and browser file are unchanged (`tests/grammar-review-pipeline.test.js`, hashes taken before the move).
+- **Owner sheet:** `docs/reviews/owner-sheets/V220-GRAMMAR-SHEET-001.csv`, 41 rows (24 explanations, each listing its Core Examples, and 17 examples). Import: `node scripts/v220-grammar-review.js import <csv> --date YYYY-MM-DD`.
+- **Tests:** `tests/v220-grammar-review.test.js` and `tests/grammar-review-pipeline.test.js` added to `npm test`.
+- Next: F22-006 generators for the 10 generative patterns (independent of the sheet), then F22-001 candidate ordering.

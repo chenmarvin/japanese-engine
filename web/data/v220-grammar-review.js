@@ -1,0 +1,23 @@
+'use strict';
+// v2.20 F22-005 — owner review of the N5/N4 grammar drafts (web/data/v220-grammar-drafts.js) on V220-GRAMMAR-SHEET-nnn:
+// one row per explanation (Help topic HT000084–HT000107, with the Core Examples it uses) and per new grammar example
+// (SG000037 onward) (AC-F22-005-06). Only ACCEPTed items are learner-facing (AC-F22-005-07). Shared logic:
+// grammar-review-pipeline.js.
+const pipeline=require('./grammar-review-pipeline.js');
+const revisions=require('./v220-grammar-revisions.js');
+module.exports=pipeline.create({
+ release:'V220',
+ drafts:require('./v220-grammar-drafts.js'),
+ revisions,
+ storeData:require('./v220-owner-grammar-decisions.json'),
+ schema:'V220-OWNER-GRAMMAR-DECISIONS-1',
+ // One sheet: 24 explanations + 17 examples = 41 rows (OD-9).
+ sheetOf:()=>1,
+ detectOptions:{},
+ relevant:()=>true,
+ coreLabel:'Core Examples used as this pattern\'s examples (owner-ratified; name a replacement in owner_note if one does not fit)',
+ // Explanations whose wording Claude completes from an owner note wait for confirmation (none yet).
+ held:()=>new Set(Object.keys(revisions.CONFIRM)),
+ topicLevel:(p,g)=>({jlpt:g.jlpt}),
+ browserSchema:'V220-GRAMMAR-BROWSER-1',
+});

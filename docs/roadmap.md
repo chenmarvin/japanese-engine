@@ -241,7 +241,7 @@ Requirements baseline: `docs/requirements/v2.20-requirements.md` (approved 2026-
 - [x] R22-001 — Requirements baseline approved (2026-12-09).
 - [x] R22-002 — Documentation alignment: README, roadmap, project memory and requirements describe v2.10.0 as released and v2.20 as current; draft release notes `docs/releases/v2.20.0.md` (2026-12-09).
 - [ ] F22-007 — Tooling: verifier on `feature/v2.20-*` (done 2026-12-09), CI through the v2.20 PR; shared pipelines with earlier outputs unchanged.
-- [ ] F22-005 — Explanations, examples and Help topics for the 24 N5/N4 patterns; grammar sheet.
+- [ ] F22-005 — Explanations, examples and Help topics for the 24 N5/N4 patterns: drafts done and `V220-GRAMMAR-SHEET-001` (41 rows) open with the owner (2026-12-09).
 - [ ] F22-006 — Generators and Practice for the 10 generative N5/N4 patterns; default Planned Sessions.
 - [ ] F22-001 — Candidate ordering (ichi1 first, then band 49).
 - [ ] F22-002 — Selection and complete-entry drafts (750 words).
