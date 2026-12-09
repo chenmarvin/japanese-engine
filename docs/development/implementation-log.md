@@ -1789,3 +1789,10 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - Owner approval: "accept all recommendations" (OD-1 to OD-9). Document status APPROVED.
 - Implementing the approved scope is authorized. Promotion into Master, merges, version change, tag and release each need explicit owner approval.
 - Next: work branch `feature/v2.20-everyday-vocabulary`; R22-002 documentation alignment and F22-007 tooling, then F22-005/006 (grammar sheet first, OD-7).
+
+## v2.20 — R22-002 documentation alignment, F22-007 verifier branch rule (2026-12-09)
+
+- Work branch `feature/v2.20-everyday-vocabulary` (from the approved requirements branch).
+- `scripts/v170-verify-local.js` accepts `feature/v2.20-*` branches.
+- README, roadmap (new v2.20 section) and `PROJECT_MEMORY.md` describe v2.10.0 as released and v2.20 as current; draft release notes `docs/releases/v2.20.0.md`.
+- Next: F22-005 grammar drafts for the 24 N5/N4 patterns and the grammar sheet (OD-7: grammar first).
