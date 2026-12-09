@@ -1846,3 +1846,12 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - **Result:** 7,647 word/variant items (was 8,052); つもり 449 (+449 negative), ～てみます 445, ことにする 449 (+449 negative).
 - **Confirmation:** the five revised texts (`web/data/v220-grammar-revisions.js`, TEXT_REVISED + CONFIRM) are on `docs/reviews/owner-sheets/V220-GRAMMAR-CONFIRM-SHEET-002.csv`. `grammar-confirm-pipeline.js` now accepts GENERATION rows (English `text`); v2.10 confirmation output is still hash-equal.
 - Next: V220-GRAMMAR-CONFIRM-SHEET-002; F22-001 candidate ordering.
+
+## v2.20 — F22-001 candidate ordering; OD-2 amended (2026-12-09)
+
+- **Module:** `web/data/v220-candidates.js` (schema `V220-CANDIDATES-1`) over the frozen v1.90 ranking (`v190-n3-candidates.js`); Source006 hash checked (AC-F22-001-01).
+- **Pool (AC-F22-001-02):** 14,160 ranked candidates from position 6,110. No Master headword, alternate spelling or same-entry spelling remained (v2.00 had already removed them). Excluded: 55 Master words written in kana — 51 by JMdict's `uk` marker (下さる → くださる, 綺麗 → きれい …) and 4 checked by hand without it (素晴らしい, 真面目, 褒める, 濡れる; `SAME_WORD_IN_KANA`, AI judgement); 3 v1.70 words the owner replaced by note (稿 → 初稿, 幸 → 幸運, 侯 → 侯爵). No v1.70/v1.90/v2.00 REJECT or DEFER fell in the range. A kana match without `uk` is a homophone (射る / いる): 7 stay in the pool, flagged `sameKanaMaster` for F22-002.
+- **Order (AC-F22-001-03):** all 1,885 band-49 candidates are also ichi1 and rank after the 2,406 ranked ichi1 words. At the study's rates (55% / 83%) literal OD-2 (a) would fill 750 words before band 49. Owner decision (2026-12-09): interleave two ranked ichi1, then one band-49 candidate. 9,811 candidates without ichi1 are not used.
+- **Study judgements (AC-F22-001-04):** 598 candidates carry their v2.10 study code as an AI draft (read from the study module's source, which stays unchanged); 577 candidates are `uk`.
+- **Tests:** `tests/v220-candidates.test.js` added to `npm test`; v1.90/v2.00 selection and v2.10 study tests unchanged (AC-F22-001-05).
+- Next: F22-002 selection and complete-entry drafts in this order.

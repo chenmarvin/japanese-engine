@@ -243,7 +243,7 @@ Requirements baseline: `docs/requirements/v2.20-requirements.md` (approved 2026-
 - [ ] F22-007 — Tooling: verifier on `feature/v2.20-*` (done 2026-12-09), CI through the v2.20 PR; shared pipelines with earlier outputs unchanged.
 - [ ] F22-005 — Explanations, examples and Help topics for the 24 N5/N4 patterns: drafts done; `V220-GRAMMAR-SHEET-001` returned (41 ACCEPT, 19 owner corrections applied); `V220-GRAMMAR-CONFIRM-SHEET-001` all ACCEPT; all 41 items learner-facing, Help 107 topics (2026-12-09).
 - [ ] F22-006 — Generators and Practice for the 10 generative N5/N4 patterns; default Planned Sessions: implemented, 7,647 word/variant items, earlier generators / CF / AF / detection hash-unchanged; `V220-GRAMMAR-SHEET-002` returned (5 ACCEPT with corrections, applied); revised decisions on `V220-GRAMMAR-CONFIRM-SHEET-002` (2026-12-09).
-- [ ] F22-001 — Candidate ordering (ichi1 first, then band 49).
+- [x] F22-001 — Candidate ordering: 4,291 candidates, two ranked ichi1 then one band-49 (OD-2 amended by the owner, 2026-12-09).
 - [ ] F22-002 — Selection and complete-entry drafts (750 words).
 - [ ] F22-003 — Owner review sheets, overlays and confirmation sheet.
 - [ ] F22-004 — Promotion into Master (needs owner authorization) and learning in the app.
