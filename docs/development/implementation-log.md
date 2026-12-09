@@ -1768,3 +1768,11 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - **GitHub CI:** "Full regression (Node 22)" run 48016934103 on PR #92 head `7cced7f` passed.
 - **Release notes:** the verification section is filled in. This record is a documentation-only commit after `7cced7f`; CI reruns on it.
 - **Next:** the owner's approval to merge PR #92 into `main`, tag `v2.10.0` and publish the GitHub Release.
+
+## v2.10 — release record (2026-12-09)
+
+- **Owner approval:** "Yes, approve all three" to merging PR #92 into `main`, tagging the merge commit `v2.10.0` and publishing the GitHub Release.
+- **Merge:** PR #92 merged into `main` as `a8fd4154de799890a90a1db412b6fb6e681a655f` (merge commit; parents `25cd75e` and `05580f6`). Its tree `b329bff` is identical to `05580f6`, which differs from the verified `7cced7f` only in documentation; CI run 48018195516 passed on `05580f6`.
+- **Tag:** annotated `v2.10.0` on `a8fd415`.
+- **GitHub Release:** "Japanese Engine v2.10.0 — N3 grammar and usage notes", marked latest, body from `docs/releases/v2.10.0.md`.
+- **Records:** release notes marked published; README, roadmap, v2.10 requirements and `PROJECT_MEMORY.md` describe v2.10.0 as the latest release. All v2.10 authorizations are used up.
