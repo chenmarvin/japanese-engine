@@ -59,4 +59,10 @@ const CONFIRM=Object.freeze({
  HT000098:"Your note gave the \"common and versatile\" wording in both languages (used as written). Claude added 学生だったら to the forms and wrote the \"past shape, not past time\" sentence in both languages from your instruction.",
  HT000101:"Your note gave the だ sentence in both languages and the third-person sentence in English only (used as written; Claude kept the example 彼は本気で医者になりたいと思っています in it). Claude wrote the Chinese third-person sentence: 轉述第三人稱的想法時，常用「～と思っている」（…）；在適合的敘述或轉述語境中，也可以用「と思う」。"
 });
-module.exports=Object.freeze({REVISIONS,CONFIRM});
+// Owner text from V220-GRAMMAR-CONFIRM-SHEET-001 replies (2026-12-09), applied over the confirmed wording so the
+// confirmation stays bound to what the owner confirmed. HT000089: "Accept with correction", counter guidance added
+// after the quantity sentence in each language, as written by the owner.
+const AFTER_CONFIRM=Object.freeze({
+ HT000089:{"summaryZhTW": "「名詞＋をください」用來向對方要東西，意思是「請給我～」「我要～」，常用於購物或點餐（水をください）。數量可放在「を」後面、「ください」前面（りんごを一つください），口語也常省略「を」（りんご一つください），或用其他合適的數量詞位置。使用數量詞時，應依物品選用合適的助數詞（例如りんごを一つ、水を一杯）。「～をお願いします」是另一種客氣的說法，但不一定在所有場合都比較客氣。要請對方做某個動作時，則用「動詞て形＋ください」（參看「～てください」）。", "summaryEn": "Noun + をください asks for something: \"please give me ~\" or \"I'd like ~\", common in shops and restaurants (水をください). A counter phrase commonly goes after を and before ください (りんごを一つください); in conversational orders を is also commonly omitted (りんご一つください). Other quantity positions are possible depending on context. When specifying a quantity, use a counter appropriate to the item (e.g. りんごを一つ, 水を一杯). ～をお願いします is another courteous alternative, not invariably more polite in every context. To ask someone to do something, use the te-form + ください instead (see ～てください)."}
+});
+module.exports=Object.freeze({REVISIONS,CONFIRM,AFTER_CONFIRM});

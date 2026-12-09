@@ -78,6 +78,14 @@ assert.throws(()=>confirm.importSheet(cFill(t=>{t[1][cc('owner_decision')]='OK';
 for(const id of [...held].filter(id=>!new Set(confirm.history().map(e=>e.itemId)).has(id))){
  const t=ratification.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V220-GRAMMAR-CONFIRM-SHEET-001.csv'),'utf8'));
  assert(t.slice(1).some(r=>r[2]===id),id+' on the open confirmation sheet');}
+// Owner text from confirmation-sheet replies is applied over the confirmed wording only after confirmation, and passes
+// the same checks; the confirmation snapshot stays bound to the confirmed wording.
+for(const [id,f] of Object.entries(revs.AFTER_CONFIRM||{})){
+ assert(id in revs.CONFIRM,id);const conf=confirm.items().find(i=>i.itemId===id);
+ const live=review.accepted().find(i=>i.id===id);if(!live){assert(held.has(id));continue;}
+ assert.strictEqual(live.content.summaryEn,f.summaryEn);assert(f.summaryEn.length>conf.en.length&&f.summaryZhTW.length>conf.zhTW.length,id);
+ for(const t of pl.japaneseTerms(f.summaryEn))assert(f.summaryZhTW.includes(t),id+' '+t);
+}
 // Help: accepted v2.20 topics follow the v2.10 topics; earlier topics are unchanged.
 const st=review.status(),browser=require('../web/data/v220-grammar-browser.js');
 const allTopics=require('../web/help-topics.js').topics;

@@ -20,4 +20,6 @@ module.exports=pipeline.create({
  held:()=>require('./v220-grammar-confirm.js').held(),
  topicLevel:(p,g)=>({jlpt:g.jlpt}),
  browserSchema:'V220-GRAMMAR-BROWSER-1',
+ // Owner text from confirmation-sheet replies (HT000089 counter guidance).
+ afterConfirm:revisions.AFTER_CONFIRM,
 });

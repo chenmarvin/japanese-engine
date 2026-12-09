@@ -1817,3 +1817,10 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - **Shared code:** the v2.10 confirmation module and script moved to `web/data/grammar-confirm-pipeline.js` and `scripts/grammar-confirm-cli.js`; v2.10 confirmation output hash-pinned in `tests/grammar-review-pipeline.test.js`.
 - **Help:** `web/help-topics.js` appends the accepted v2.20 topics after the v2.10 ones (`web/data/v220-grammar-browser.js`, loaded in `web/index.html`). 35 of 41 items learner-facing: 18 topics and 17 examples; Help has 101 topics.
 - Next: the owner's confirmation sheet; F22-006 generators; F22-001 candidate ordering.
+
+## v2.20 — V220-GRAMMAR-CONFIRM-SHEET-001 returned; F22-005 complete (2026-12-09)
+
+- **Returned:** the owner filled the sheet in the repository. All 6 rows ACCEPT (HT000084, 089, 091, 097, 098, 101). Imported with `node scripts/v220-grammar-confirm.js import … --date 2026-12-09`.
+- **HT000089:** the reply is "Accept with correction", adding counter guidance in both languages ("When specifying a quantity, use a counter appropriate to the item (e.g. りんごを一つ, 水を一杯)." / 「使用數量詞時，應依物品選用合適的助數詞（例如りんごを一つ、水を一杯）。」) after the quantity sentence. It is applied as written through `AFTER_CONFIRM` in `web/data/v220-grammar-revisions.js`, over the confirmed wording, so the confirmation stays bound to what the owner confirmed. The shared review pipeline gained an optional `afterConfirm` setting (v2.10 output unchanged).
+- **Result:** all 41 items learner-facing: 24 Help topics (HT000084–HT000107; Help has 107 topics) and 17 grammar examples. Owner review for F22-005 is complete.
+- Next: F22-006 generators and Practice for the 10 generative patterns; F22-001 candidate ordering.

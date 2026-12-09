@@ -1,4 +1,71 @@
 {
   "schema": "V220-OWNER-GRAMMAR-CONFIRM-DECISIONS-1",
-  "decisions": []
+  "decisions": [
+    {
+      "sheetId": "V220-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 1,
+      "itemId": "HT000084",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-09",
+      "snapshot": "0d89d9d72be9990ac1a8e82eb0cc34be470966e90e8fb68e91ca81a11d8df929",
+      "ownerNote": "Owner: Accept; both proposed explanations accurately distinguish low degree, amount or frequency from total negation, include the frequency example, and treat あまりに（も） as a separate construction. The negation forms and bilingual examples are natural and appropriate."
+    },
+    {
+      "sheetId": "V220-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 2,
+      "itemId": "HT000089",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-09",
+      "snapshot": "8f1a7a365cf3177f610e7f27949e0cdabf226b0b08d5d61ef00169504cd26c73",
+      "ownerNote": "Owner: Accept with correction; the proposed explanations correctly allow alternative quantity positions and conversational omission of を, and avoid an absolute politeness ranking. Add the explicit counter guidance from my original note after the quantity explanation in each language: zh_tw: 「使用數量詞時，應依物品選用合適的助數詞（例如りんごを一つ、水を一杯）。」 en: \"When specifying a quantity, use a counter appropriate to the item (e.g. りんごを一つ, 水を一杯).\" Retain the remaining proposed wording."
+    },
+    {
+      "sheetId": "V220-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 3,
+      "itemId": "HT000091",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-09",
+      "snapshot": "1015857350f37f1f7047984c6d06b72d6250714a523c91517abda17db00e7b33",
+      "ownerNote": "Owner: Accept; both proposed explanations correctly present an existing intention rather than necessarily a fixed arrangement, distinguish Vない＋つもり from ～つもりはありません, and explain that the strength of the denial depends on context. Examples are natural."
+    },
+    {
+      "sheetId": "V220-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 4,
+      "itemId": "HT000097",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-09",
+      "snapshot": "ed439cfe397291d0391e05987f3a25b46dad45ef96105be498a52e950217671e",
+      "ownerNote": "Owner: Accept; both proposed explanations correctly show the conjugation patterns, 来れば（くれば）, the related なら（ば） and であれば forms, and the context-dependent restrictions on requests, commands and intentions. They no longer exclude all action verbs. Examples are appropriate."
+    },
+    {
+      "sheetId": "V220-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 5,
+      "itemId": "HT000098",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-09",
+      "snapshot": "eb137178308b16ce83e1fe04d08bb8a2c747eaaa900a0cbe680aad482976272c",
+      "ownerNote": "Owner: Accept; both proposed explanations correctly include the noun form 学生だったら, distinguish the past-shaped form from past time, and present ～たら as a common and versatile conditional. The conditional, temporal and discovery examples are natural."
+    },
+    {
+      "sheetId": "V220-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 6,
+      "itemId": "HT000101",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-09",
+      "snapshot": "72691eeefb2b8cfe71462a52d69d8cbaad3527e88809b98b2105f05ab73cdd72",
+      "ownerNote": "Owner: Accept; both proposed explanations correctly limit だ to the affirmative nonpast plain form of nouns and な-adjectives, retain appropriate negative and past forms, and explain the contextual distinction between third-person と思っている and と思う. The volitional construction and examples are appropriate."
+    }
+  ]
 }

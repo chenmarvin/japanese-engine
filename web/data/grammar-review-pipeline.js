@@ -22,9 +22,10 @@ const snapshot=i=>crypto.createHash('sha256').update(JSON.stringify([i.id,i.kind
 // config: release ('V210'), drafts ({prepare}), revisions ({REVISIONS}), storeData, schema, sheetOf(gpId) → part,
 // detectOptions (for sentence-engine), relevant(id) → whether a detected pattern is reported on an example row,
 // coreLabel (explanation-row text before the Core Examples), held() → Set of item IDs waiting for confirmation,
-// topicLevel(pattern, registryEntry) → level fields of the Help topic, browserSchema.
+// topicLevel(pattern, registryEntry) → level fields of the Help topic, browserSchema, and optionally afterConfirm
+// ({itemId: fields}): owner text from a confirmation-sheet reply, applied over the confirmed wording.
 function create(config){
- const {release,drafts,revisions,storeData,schema,sheetOf,detectOptions,relevant,coreLabel,held,topicLevel,browserSchema}=config;
+ const {release,drafts,revisions,storeData,schema,sheetOf,detectOptions,relevant,coreLabel,held,topicLevel,browserSchema}=config,afterConfirm=config.afterConfirm||{};
  const SHEET=new RegExp('^'+release+'-GRAMMAR-SHEET-\\d{3}$');
  let itemCache=null;
  function items(){
@@ -71,7 +72,7 @@ function create(config){
  function accepted(source=storeData,heldIds=held()){
   const d=latest(source);
   return freeze(items().filter(i=>{const e=d.get(i.id);return e&&e.decision==='ACCEPT'&&e.snapshot===snapshot(i)&&(!e.ownerNote||disposition.has(i.id))&&!heldIds.has(i.id);})
-   .map(i=>{const r=disposition.get(i.id);return {...i,content:r&&r[1]==='TEXT_REVISED'?{...i.content,...r[3]}:i.content,revisedByOwnerNote:!!(r&&r[1]==='TEXT_REVISED')};}));
+   .map(i=>{const r=disposition.get(i.id),c=r&&r[1]==='TEXT_REVISED'?{...i.content,...r[3]}:i.content;return {...i,content:afterConfirm[i.id]?{...c,...afterConfirm[i.id]}:c,revisedByOwnerNote:!!(r&&r[1]==='TEXT_REVISED')};}));
  }
  function status(source=storeData){
   const d=latest(source),all=items(),c={ACCEPT:0,REVISE:0,REJECT:0};let stale=0,waiting=0;
