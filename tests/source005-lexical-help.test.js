@@ -37,7 +37,7 @@ const expected=[
 
 assert.strictEqual(
   help.topics.length,
-  71+require('../web/data/v210-grammar-browser.js').topics.length, // v1.80 appends HT000064–HT000071; v2.10 adds accepted HT000072–HT000083
+  71+require('../web/data/v210-grammar-browser.js').topics.length+require('../web/data/v220-grammar-browser.js').topics.length, // v1.80 appends HT000064–HT000071; v2.10 adds accepted HT000072–HT000083; v2.20 adds accepted HT000084–HT000107
   'live Help registry includes 38 historical, 25 append-only v1.70 and 8 v1.80 topics'
 );
 

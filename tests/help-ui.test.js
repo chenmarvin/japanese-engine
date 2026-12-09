@@ -5,9 +5,11 @@ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 const html=read('web/index.html'),app=read('web/app.js'),ui=read('web/help-ui.js');
 assert(html.includes('data-view="help"'),'Help tab missing');
 assert(html.includes('id="helpView"'),'Help view missing');
-assert(html.includes('help-topics.js?v=2101'),'Help topics module not loaded');
+assert(html.includes('help-topics.js?v=2201'),'Help topics module not loaded');
 // v2.10: owner-accepted N3 grammar topics load before help-topics.js, which appends them.
 assert(html.indexOf('data/v210-grammar-browser.js')>-1&&html.indexOf('data/v210-grammar-browser.js')<html.indexOf('help-topics.js'),'v2.10 grammar topics must load before Help topics');
+// v2.20: owner-accepted N5/N4 grammar topics also load before help-topics.js.
+assert(html.indexOf('data/v220-grammar-browser.js')>-1&&html.indexOf('data/v220-grammar-browser.js')<html.indexOf('help-topics.js'),'v2.20 grammar topics must load before Help topics');
 assert(html.includes('help-engine.js?v=0501'),'Help engine module not loaded');
 assert(html.includes('help-ui.js?v=0501'),'Help UI module not loaded');
 assert(app.includes('data-form-id="${f.id}"'),'CF cards must expose form IDs');

@@ -13,6 +13,8 @@ const help=require('../web/help-topics.js').topics;
 // Seven of the 24 have an earlier short Help topic (kept unchanged; the sheet row names it): HT000017, HT000018 (もう/まだ),
 // HT000019, HT000028 and HT000032 (ば vs たら). No other pattern has one.
 const earlier=d.patterns.filter(p=>help.some(t=>t.category!=='engine-concept'&&t.id<'HT000084'&&(t.gpRefs||[]).includes(p.gpId))).map(p=>p.gpId);
+// Help keys stay unique (three v2.20 keys carry a Pattern suffix because the earlier short topics use the plain key).
+const earlierKeys=new Set(help.filter(t=>t.id<'HT000084').map(t=>t.key));for(const p of d.patterns)assert(!earlierKeys.has(p.key),p.key);
 assert.deepStrictEqual(earlier,['GP000007','GP000008','GP000009','GP000010','GP000011','GP000022','GP000023']);
 // AC-F22-005-02 (OD-6): three examples per pattern, Core Examples first, new SG examples SG000037+ for the rest.
 const ex=d.patterns.flatMap(p=>p.examples);
@@ -47,7 +49,40 @@ for(const id of ['V220-GRAMMAR-SHEET-001']){if(done.has(id))continue;
  assert.deepStrictEqual(t[0],[...review.COLUMNS]);assert.strictEqual(t.length-1,41);
  for(const c of t.slice(1))assert.strictEqual(c[review.COLUMNS.indexOf('snapshot')],'sha256:'+review.snapshot(live.get(c[2])),c[2]);}
 // AC-F22-005-07: only ACCEPT is learner-facing; the browser file carries accepted content only.
+// Owner notes (V220-GRAMMAR-SHEET-001, 2026-12-09): every item has a disposition; revised content passes the draft checks.
+const revs=require('../web/data/v220-grammar-revisions.js'),M2=new Map(require('../web/data/master-vocabulary.js').entries.map(e=>[e.id,e]));
+assert.deepStrictEqual(revs.REVISIONS.map(r=>r[0]).sort(),items.map(i=>i.id).sort());
+const accNow=new Map(review.accepted(undefined,new Set()).map(i=>[i.id,i]));
+for(const r of revs.REVISIONS){
+ assert(['TEXT_REVISED','NO_CHANGE'].includes(r[1]));if(r[1]==='NO_CHANGE'){assert.deepStrictEqual(r[3],{});continue;}
+ const a=accNow.get(r[0]),c=a.content;
+ if(a.kind==='EXPLANATION'){for(const t of pl.japaneseTerms(c.summaryEn))assert(c.summaryZhTW.includes(t),r[0]+' '+t);assert(!/として |と して/.test(c.summaryZhTW+c.summaryEn),r[0]);}
+ if(a.kind==='EXAMPLE'){assert(checks.kanaRunCheck(c.japanese,c.kana),r[0]+' kana');assert(se.detectGrammarPatterns(c.japanese).some(q=>q.id===a.gpId),r[0]+' detection');
+  const x=ex.find(e=>e.id===r[0]);if(r[3].words)assert(r[3].japanese,r[0]+' words without new Japanese');
+  for(const [w,id] of r[3].words||x.words){assert.strictEqual(M2.get(id).japanese,w,r[0]+' '+w);assert(c.japanese.includes(w.replace(/[ぁ-ゖ]+$/,'')),r[0]+' '+w);}}
+}
+// The HT000107 note renames GP000034 in the registry; the explanation title matches.
+assert.strictEqual(gp.getById('GP000034').patternJa,'もう少しで／あと少しで～ところ');
+assert.strictEqual(accNow.get('HT000107').content.titleJa,gp.getById('GP000034').patternJa);
+// Wording Claude completed from a note waits for V220-GRAMMAR-CONFIRM-SHEET.
+const confirm=require('../web/data/v220-grammar-confirm.js');
+assert.deepStrictEqual(confirm.items().map(i=>i.itemId),Object.keys(revs.CONFIRM));
+for(const i of confirm.items()){const r=revs.REVISIONS.find(x=>x[0]===i.itemId);assert.strictEqual(r[1],'TEXT_REVISED');assert.strictEqual(i.en,r[3].summaryEn);assert(i.ownerNote);}
+const held=confirm.held();for(const id of held)assert(!review.accepted().some(i=>i.id===id),id+' held');
+assert.strictEqual(review.accepted().length,41-held.size);
+const cEmpty={schema:confirm.SCHEMA,decisions:[]},cTab=ratification.parseCsv(ratification.toCsv(confirm.prepareSheet({number:99,source:cEmpty}),confirm.COLUMNS));
+const cFill=f=>{const t=cTab.map(r=>[...r]);f(t);return ratification.toCsv({rows:t.slice(1).map(r=>Object.fromEntries(confirm.COLUMNS.map((c,i)=>[c,r[i]])))},confirm.COLUMNS);},cc=c=>confirm.COLUMNS.indexOf(c);
+const cAll=confirm.importSheet(cFill(t=>{for(const r of t.slice(1))r[cc('owner_decision')]='ACCEPT';t[1][cc('owner_decision')]='REVISE';t[1][cc('owner_note_reply')]='Owner: change X.';}),{reviewDate:'2026-12-09',source:cEmpty});
+assert.deepStrictEqual([...confirm.held({schema:confirm.SCHEMA,decisions:cAll.entries})],[cTab[1][2]]);
+assert.throws(()=>confirm.importSheet(cFill(t=>{t[1][cc('owner_decision')]='OK';}),{reviewDate:'2026-12-09',source:cEmpty}),/ambiguous/);
+for(const id of [...held].filter(id=>!new Set(confirm.history().map(e=>e.itemId)).has(id))){
+ const t=ratification.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V220-GRAMMAR-CONFIRM-SHEET-001.csv'),'utf8'));
+ assert(t.slice(1).some(r=>r[2]===id),id+' on the open confirmation sheet');}
+// Help: accepted v2.20 topics follow the v2.10 topics; earlier topics are unchanged.
 const st=review.status(),browser=require('../web/data/v220-grammar-browser.js');
+const allTopics=require('../web/help-topics.js').topics;
+assert.strictEqual(allTopics.length,71+require('../web/data/v210-grammar-browser.js').topics.length+browser.topics.length);
+assert.deepStrictEqual(browser.topics.map(t=>t.id),d.patterns.map(p=>p.helpId).filter(id=>review.accepted().some(i=>i.id===id)));
 assert.deepStrictEqual(browser,JSON.parse(JSON.stringify(review.browserData())));
 const empty={schema:review.SCHEMA,decisions:[]};
 const tab=ratification.parseCsv(ratification.toCsv(review.prepareSheet({number:99,part:1,source:empty}),review.COLUMNS)),col=c=>review.COLUMNS.indexOf(c);
@@ -57,10 +92,11 @@ const all=review.importSheet(fill(t=>{for(const r of t.slice(1))r[col('owner_dec
  t[row('SG000037')][col('owner_decision')]='REJECT';t[row('SG000037')][col('owner_note')]='Owner: no.';
  t[row('HT000085')][col('owner_note')]='Owner: accept, but change X.';}),{reviewDate:'2026-12-09',source:empty});
 const acc={schema:review.SCHEMA,decisions:all.entries},bd=review.browserData(acc);
-// The REJECT drops out; the ACCEPT with a note waits for a disposition in v220-grammar-revisions.js.
-assert.strictEqual(review.accepted(acc).length,41-2);
-assert.strictEqual(review.status(acc).notesAwaitingDisposition,1);
-assert.strictEqual(bd.topics.length,23);
+// The REJECT drops out. Every note now has a disposition (sheet 001 returned 2026-12-09), so the ACCEPT with a note
+// stays; explanations held for confirmation drop out of the browser data until confirmed.
+assert.strictEqual(review.accepted(acc,new Set()).length,41-1);
+assert.strictEqual(review.status(acc).notesAwaitingDisposition,0);
+assert.strictEqual(bd.topics.length,24-require('../web/data/v220-grammar-confirm.js').held().size);
 assert(bd.topics.every(t=>['N5','N4'].includes(t.jlpt)&&t.jlpt===gp.getById(t.gpRefs[0]).jlpt&&!('curriculumLevel' in t)&&t.aiDrafted));
 assert.strictEqual(bd.topics.find(t=>t.id==='HT000086').examples.length,0);
 assert.deepStrictEqual(bd.topics.find(t=>t.id==='HT000086').sentenceRefs,['S000082','S002811']);

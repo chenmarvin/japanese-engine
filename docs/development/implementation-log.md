@@ -1807,3 +1807,13 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - **Owner sheet:** `docs/reviews/owner-sheets/V220-GRAMMAR-SHEET-001.csv`, 41 rows (24 explanations, each listing its Core Examples, and 17 examples). Import: `node scripts/v220-grammar-review.js import <csv> --date YYYY-MM-DD`.
 - **Tests:** `tests/v220-grammar-review.test.js` and `tests/grammar-review-pipeline.test.js` added to `npm test`.
 - Next: F22-006 generators for the 10 generative patterns (independent of the sheet), then F22-001 candidate ordering.
+
+## v2.20 — V220-GRAMMAR-SHEET-001 returned; confirmation sheet; v2.20 topics in Help (2026-12-09)
+
+- **Returned:** the owner filled `V220-GRAMMAR-SHEET-001` in the repository (over the exported copy). All 41 rows ACCEPT, every row with a note. Imported with `node scripts/v220-grammar-review.js import … --date 2026-12-09`.
+- **Dispositions** (`web/data/v220-grammar-revisions.js`): 19 TEXT_REVISED with the owner's wording (HT000084, 086, 087, 089, 091, 093, 094, 095, 097, 098, 100, 101, 102, 104, 106, 107; SG000041, 051, 052), 22 NO_CHANGE. SG000052 now reads もう少しで会議に遅れるところでした (会議 V000706, as the owner asked). HT000102: ～ added to the owner's two Chinese quotes so they match the English (formatting only).
+- **Registry:** the HT000107 note renames GP000034 to もう少しで／あと少しで～ところ (`web/grammar-patterns.js`); the pinned expectation in `tests/n4-source005-remaining-coverage-consolidation.test.js` is updated with a comment. This is a ratified correction (RG-02).
+- **Confirmation:** 6 explanations where Claude wrote wording from an instruction (HT000084, 089, 091, 097, 098, 101) stay hidden until confirmed on `V220-GRAMMAR-CONFIRM-SHEET-001` (`web/data/v220-grammar-confirm.js`; import `node scripts/v220-grammar-confirm.js import <csv> --date YYYY-MM-DD`).
+- **Shared code:** the v2.10 confirmation module and script moved to `web/data/grammar-confirm-pipeline.js` and `scripts/grammar-confirm-cli.js`; v2.10 confirmation output hash-pinned in `tests/grammar-review-pipeline.test.js`.
+- **Help:** `web/help-topics.js` appends the accepted v2.20 topics after the v2.10 ones (`web/data/v220-grammar-browser.js`, loaded in `web/index.html`). 35 of 41 items learner-facing: 18 topics and 17 examples; Help has 101 topics.
+- Next: the owner's confirmation sheet; F22-006 generators; F22-001 candidate ordering.

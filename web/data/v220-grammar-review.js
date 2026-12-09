@@ -16,8 +16,8 @@ module.exports=pipeline.create({
  detectOptions:{},
  relevant:()=>true,
  coreLabel:'Core Examples used as this pattern\'s examples (owner-ratified; name a replacement in owner_note if one does not fit)',
- // Explanations whose wording Claude completes from an owner note wait for confirmation (none yet).
- held:()=>new Set(Object.keys(revisions.CONFIRM)),
+ // Explanations whose wording Claude completed from an owner note wait for V220-GRAMMAR-CONFIRM-SHEET (v220-grammar-confirm.js).
+ held:()=>require('./v220-grammar-confirm.js').held(),
  topicLevel:(p,g)=>({jlpt:g.jlpt}),
  browserSchema:'V220-GRAMMAR-BROWSER-1',
 });

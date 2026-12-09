@@ -14,7 +14,7 @@ const P=(gpId,helpId,key,titleJa,titleZhTW,titleEn,summaryZhTW,summaryEn,refs,co
  summaryZhTW,summaryEn,cfRefs:refs.cf||[],afRefs:refs.af||[],coreRefs,examples});
 const X=(japanese,kana,en,zhTW,words,outside=[])=>({japanese,kana,en,zhTW,words,outside});
 const PATTERNS=[
- P('GP000007','HT000084','amariNegative','あまり～ません','「あまり～ません」：不太～','あまり～ません: not very ~',
+ P('GP000007','HT000084','amariNegativePattern','あまり～ません','「あまり～ません」：不太～','あまり～ません: not very ~',
   '「あまり＋否定」表示「不太～」「不怎麼～」，用來減弱否定的程度。動詞用「ません」或「ない」（あまり飲みません），形容詞用否定形（あまり高くない、あまり静かではありません）。接肯定句時意思不同：「あまりに（も）～」表示「太過～」（あまりに高くて買えなかった）。',
   'あまり + a negative predicate means "not very ~" or "not much": it softens the negative. Verbs take ません or ない (あまり飲みません); adjectives take their negative form (あまり高くない, あまり静かではありません). With a positive predicate the meaning changes: あまりに（も）～ means "too ~" (あまりに高くて買えなかった).',
   {cf:['CF003','CF004'],af:['AF003','AF004']},['S000079','S002498','S002641']),
@@ -27,13 +27,13 @@ const PATTERNS=[
   'まだ + ～ていません means "have not ~ yet": something expected has not happened up to now (電車はまだ来ていません). Because it describes the present state, Japanese uses ～ていない, not the past negative; まだ食べませんでした is unnatural. In conversation まだです alone is enough. It pairs with もう～ました in questions and answers.',
   {cf:['CF009']},['S000082','S002811'],[
   X('宿題はまだ終わっていません。','しゅくだいは まだ おわって いません。','My homework is not finished yet.','作業還沒寫完。',[['宿題'],['終わる']])]),
- P('GP000010','HT000087','keredomoContrast','～けれども、～','「～けれども、～」：雖然～但是～','～けれども、～: although ~ / ~, but ...',
+ P('GP000010','HT000087','keredomoContrastPattern','～けれども、～','「～けれども、～」：雖然～但是～','～けれども、～: although ~ / ~, but ...',
   '「～けれども、～」連接兩個子句，表示「雖然～但是～」（この部屋は小さいけれども、駅から近くて便利です）。前面用普通形或禮貌形都可以。口語常縮短成「けれど」「けど」；「が」意思相近，多用於書面和禮貌的說法。也可以放在句尾，讓語氣緩和（すみませんけど…）。',
   '～けれども、～ joins two clauses in contrast: "although ~" or "~, but ..." (この部屋は小さいけれども、駅から近くて便利です). The first clause may be plain or polite. In speech it is often shortened to けれど or けど; が has a similar meaning and is common in writing and polite speech. It can also end a sentence to soften what is said (すみませんけど…).',
   {},['S000090'],[
   X('この料理は辛いけれども、とてもおいしいです。','この りょうりは からいけれども、とても おいしいです。','This dish is spicy, but it is very tasty.','這道菜雖然很辣，但是非常好吃。',[['料理'],['辛い'],['とても'],['おいしい']]),
   X('雨が降っていたけれども、試合は続きました。','あめが ふって いたけれども、しあいは つづきました。','It was raining, but the game went on.','雖然在下雨，但比賽還是繼續進行。',[['雨'],['降る'],['試合'],['続く']])]),
- P('GP000011','HT000088','taAtoDe','Vた後で～','「Vた後で～」：做完～之後','Vた後で～: after doing ~',
+ P('GP000011','HT000088','taAtoDePattern','Vた後で～','「Vた後で～」：做完～之後','Vた後で～: after doing ~',
   '「動詞た形＋後で」表示「做完～之後（再）～」（晩ご飯を食べた後で、テレビを見ます）。前面的動詞一定用た形，即使說的是未來的事。名詞用「Nの後で」（授業の後で）。和「～てから」相比，「後で」單純表示時間的先後；「てから」則強調先完成前一個動作，再接著做下一個。',
   'The た form + 後で means "after doing ~" (晩ご飯を食べた後で、テレビを見ます). The verb is always in the た form, even about the future. With a noun, use Nの後で (授業の後で). Compared with ～てから, 後で simply orders the two events in time, while てから stresses finishing the first action and then doing the next.',
   {cf:['CF005']},[],[
