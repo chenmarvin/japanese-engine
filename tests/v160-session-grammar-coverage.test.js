@@ -12,9 +12,13 @@ const allGrammarProgress={attempts:vocab.flatMap(v=>[
 ])};
 const baseline=planned.create(vocab,plan,allGrammarProgress);
 assert(grammarItems(baseline).length===10);
-assert.deepStrictEqual(grammarItems(baseline).map(x=>x.grammarPatternId),[...ids,...ids.slice(0,4)]);
+// v2.20 F22-006 (OD-5): the generative N5/N4 patterns follow the original six in the rotation.
+const V220=['GP000011','GP000015','GP000016','GP000017','GP000022','GP000023','GP000026','GP000029','GP000030','GP000031'];
+assert.deepStrictEqual(grammarItems(baseline).map(x=>x.grammarPatternId),[...ids,...V220.slice(0,4)]);
 function attempt(id,correct=true,type='grammar-recall'){return {type,vocabularyId:'V1',grammarPatternId:id,correct};}
-const historical=[...allGrammarProgress.attempts,
+// The weakness scenario among the original six: the v2.20 patterns have already been practised well (four correct each).
+const practisedV220=V220.flatMap(id=>Array.from({length:4},()=>attempt(id)));
+const historical=[...allGrammarProgress.attempts,...practisedV220,
  ...Array.from({length:3},()=>attempt(ids[0])),
  ...Array.from({length:3},()=>attempt(ids[1])),
  attempt(ids[2]),attempt(ids[4]),attempt(ids[4]),attempt(ids[5]),
@@ -24,8 +28,11 @@ const input={attempts:historical};
 const selected=planned.create(vocab,plan,input);
 assert.deepStrictEqual(grammarItems(selected).map(x=>x.grammarPatternId),[
  'GP000004','GP000003','GP000006','GP000005','GP000001','GP000002',
- 'GP000004','GP000003','GP000006','GP000005'
+ 'GP000011','GP000015','GP000016','GP000017'
 ]);
+// Without that v2.20 history, unseen v2.20 patterns come straight after the unseen GP000004.
+const withoutV220=historical.filter(x=>!practisedV220.includes(x));
+assert.deepStrictEqual(grammarItems(planned.create(vocab,plan,{attempts:withoutV220})).map(x=>x.grammarPatternId),['GP000004',...V220.slice(0,9)]);
 assert.deepStrictEqual(grammarItems(planned.create(vocab,plan,input)).map(x=>x.grammarPatternId),grammarItems(selected).map(x=>x.grammarPatternId));
 assert.strictEqual(historical.length,input.attempts.length);
 assert.strictEqual(historical.filter(x=>x.grammarPatternId==='GP000007').length,1);
@@ -42,4 +49,4 @@ const legacy=JSON.parse(JSON.stringify(selected));
 for(const item of legacy.items)delete item.grammarPatternId;
 assert(grammarItems(planned.restore(vocab,legacy)).every(x=>x.grammarPatternId==='GP000001'));
 assert(selected.items.every(x=>x.mode==='grammar'||x.grammarPatternId===null));
-console.log('PASS: F6-003-C cross-session six-pattern coverage uses unseen-first GP selection with F6-003-D weakness-aware ordering, deterministic ties, incremental counts, invalid-history guards and immutable restore');
+console.log('PASS: F6-003-C cross-session grammar coverage (six patterns, then v2.20) uses unseen-first GP selection with F6-003-D weakness-aware ordering, deterministic ties, incremental counts, invalid-history guards and immutable restore');

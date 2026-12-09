@@ -11,8 +11,8 @@ module.exports=pipeline.create({
  revisions,
  storeData:require('./v220-owner-grammar-decisions.json'),
  schema:'V220-OWNER-GRAMMAR-DECISIONS-1',
- // One sheet: 24 explanations + 17 examples = 41 rows (OD-9).
- sheetOf:()=>1,
+ // Sheet 1: 24 explanations + 17 examples = 41 rows (OD-9). Sheet 2: F22-006 generation decisions.
+ sheetOf:(gpId,item)=>item&&item.kind==='GENERATION'?2:1,
  detectOptions:{},
  relevant:()=>true,
  coreLabel:'Core Examples used as this pattern\'s examples (owner-ratified; name a replacement in owner_note if one does not fit)',

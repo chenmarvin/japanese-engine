@@ -107,6 +107,55 @@
     }
     throw new Error('Unsupported v2.10 pattern '+p.id);
   }
+  // v2.20 F22-006 (OD-5): the ten N5/N4 patterns that can be built from controlled conjugation and adjective forms.
+  // The other fourteen patterns explained in v2.20 (adverb + negative frames, connectors, clause patterns) stay
+  // detection-only. Variants as in v2.10 (null = the pattern's default input form).
+  const V220_IDS=new Set(['GP000011','GP000015','GP000016','GP000017','GP000022','GP000023','GP000026','GP000029','GP000030','GP000031']);
+  const V220_VARIANTS=Object.freeze(Object.fromEntries(Object.entries({GP000011:[null],GP000015:[null,'negative'],GP000016:[null],GP000017:[null],
+   GP000022:[null],GP000023:[null],GP000026:[null],GP000029:[null,'negative'],GP000030:[null],GP000031:[null]}).map(([k,v])=>[k,Object.freeze(v)])));
+  // つもり, てみる and ことにする need a deliberate action: they use the owner-confirmed ようにする verb limits
+  // (V210-VERB-LIMITS-SHEET-001; ようにしない for the negative variants). Claude's decision, put to the owner as a
+  // generation decision on a V220 grammar sheet.
+  const V220_VOLITIONAL={GP000015:true,GP000016:true,GP000029:true};
+  // Generation decisions (also put to the owner): stative verbs, where the pattern makes an unnatural practice item
+  // (あってから, あった後で, あってくれる, あり始める), are not generated for Vた後で, ～てくれる, ～てから or ～始める;
+  // ～ば, ～たら and ～ても stay open (あれば, あったら, あっても). Honorific and humble verbs are not generated for
+  // ～てくれる, whose respectful form is ～てくださる.
+  const STATIVE_SKIP=new Set(['ある','いる','要る','できる','分かる','違う','異なる','関する','対する','属する','反する']);
+  const STATIVE_PATTERNS=new Set(['GP000011','GP000017','GP000026','GP000030']);
+  const KEIGO_SKIP=new Set(['いただく','いらっしゃる','伺う','おいでになる','おっしゃる','くださる','差し上げる','参る','召し上がる','申し上げる','申す','致す','拝見する']);
+  function applyV220(v,p,options){
+    const variant=(options&&options.variant)||null,neg=variant==='negative';
+    const isVerb=VERB_POS.has(v.pos),isI=v.pos==='A-i',isNa=v.pos==='A-na';
+    if(variant&&!(V220_VARIANTS[p.id]||[]).includes(variant))throw new Error('Unsupported variant '+variant+' for '+p.id);
+    const out=(inputId,inS,inR,surf,read,vr)=>generated(v,p,inputId,inS,inR,surf,read,vr||'default');
+    const tail=(f,id,suffix,rsuffix,vr)=>out(id,f.surface,f.reading,f.surface+suffix,f.reading==null?null:f.reading+(rsuffix==null?suffix:rsuffix),vr);
+    const adjTail=(key,suffix,vr)=>{const f=adjForm(v,key);return out(f.formDefinitionId,f.surface,f.reading,f.surface+suffix,f.reading==null?null:f.reading+suffix,vr);};
+    // Adjectives: ～たら and ～ても take い- and な-adjectives; ～ば takes い-adjectives (～ければ). Other patterns need a verb.
+    if(!isVerb){
+     if(p.id==='GP000023'&&(isI||isNa))return adjTail('plainPastAffirmative','ら',isI?'i-adjective':'na-adjective');
+     if(p.id==='GP000031'&&(isI||isNa))return adjTail('teForm','も',isI?'i-adjective':'na-adjective');
+     if(p.id==='GP000022'&&isI){const f=adjForm(v,'conditional');if(!f.surface.endsWith('ければ'))throw new Error('Unexpected conditional form '+f.surface);return out(f.formDefinitionId,f.surface,f.reading,f.surface,f.reading,'i-adjective');}
+     throw new Error(p.id+' requires a verb');
+    }
+    if(V220_VOLITIONAL[p.id])v210Limit(v,p,neg?'youNiSuruNegative':'youNiSuru',options);
+    if(STATIVE_PATTERNS.has(p.id)&&STATIVE_SKIP.has(v.japanese))throw new Error(p.id+' is not generated for the stative verb '+v.japanese);
+    if(p.id==='GP000017'&&KEIGO_SKIP.has(v.japanese))throw new Error('～てくれる is not generated for the honorific or humble verb '+v.japanese);
+    const dict=()=>formById(v,'CF001'),nai=()=>{const f=formById(v,'CF003');if(!f.surface.endsWith('ない'))throw new Error('CF003 must end in ない');return f;};
+    switch(p.id){
+      case 'GP000011':return tail(formById(v,'CF005'),'CF005','後で','あとで');
+      case 'GP000015':return neg?tail(nai(),'CF003','つもりです',null,'negative'):tail(dict(),'CF001','つもりです',null,'affirmative');
+      case 'GP000016':{const polite=!(options&&options.polite===false);return tail(formById(v,'CF009'),'CF009',polite?'みます':'みる',null,polite?'polite':'plain');}
+      case 'GP000017':{const polite=!!(options&&options.polite);return tail(formById(v,'CF009'),'CF009',polite?'くれます':'くれる',null,polite?'polite':'plain');}
+      case 'GP000022':{const f=formById(v,'CF016');return out('CF016',f.surface,f.reading,f.surface,f.reading,'verb');}
+      case 'GP000023':return tail(formById(v,'CF005'),'CF005','ら',null,'verb');
+      case 'GP000026':return tail(formById(v,'CF009'),'CF009','から');
+      case 'GP000029':return neg?tail(nai(),'CF003','ことにする',null,'negative'):tail(dict(),'CF001','ことにする',null,'affirmative');
+      case 'GP000030':{const st=masuStem(v),rs=masuStemReading(v);return out('CF002',st,rs,st+'始める',rs==null?null:rs+'はじめる');}
+      case 'GP000031':return tail(formById(v,'CF009'),'CF009','も',null,'verb');
+    }
+    throw new Error('Unsupported v2.20 pattern '+p.id);
+  }
   function assertVerb(v){if(!v||!VERB_POS.has(v.pos)) throw new Error('Grammar pattern requires a supported verb');}
   function formsFor(v){assertVerb(v);return conjugationEngine.generate(v);}
   function formById(v,id){const f=formsFor(v).find(x=>x.id===id);if(!f) throw new Error('Required conjugation form unavailable: '+id);if(f.applicability==='not-applicable') throw new Error('Required conjugation form is not applicable: '+id);return f;}
@@ -118,6 +167,7 @@
     const p0=patternRegistry.getById(patternId);
     if(p0&&V210_DETECTION_ONLY.has(p0.id))throw new Error('Pattern is detection-only and cannot be generated: '+p0.id);
     if(p0&&V210_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');return applyV210(v,p0,options);}
+    if(p0&&V220_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');return applyV220(v,p0,options);}
     if(p0&&V180_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');
       // 〜が (but) defaults to the polite form (食べますが, 高いですが), as in the Core Examples; others default to plain.
       const polite=p0.id==='GP000035'?!(options&&options.polite===false):!!(options&&options.polite);
@@ -136,8 +186,8 @@
     }
   }
   function applyAll(v,options){
-    const ids=new Set([...GENERATIVE_IDS,...(options&&options.includeV180?V180_IDS:[]),...(options&&options.includeV210?V210_IDS:[])]);
-    return patternRegistry.patterns.filter(p=>ids.has(p.id)).map(p=>{try{return apply(v,p.id,options);}catch(e){if(V180_IDS.has(p.id)||V210_IDS.has(p.id))return null;throw e;}}).filter(Boolean);
+    const ids=new Set([...GENERATIVE_IDS,...(options&&options.includeV180?V180_IDS:[]),...(options&&options.includeV210?V210_IDS:[]),...(options&&options.includeV220?V220_IDS:[])]);
+    return patternRegistry.patterns.filter(p=>ids.has(p.id)).map(p=>{try{return apply(v,p.id,options);}catch(e){if(V180_IDS.has(p.id)||V210_IDS.has(p.id)||V220_IDS.has(p.id))return null;throw e;}}).filter(Boolean);
   }
-  return Object.freeze({apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS});
+  return Object.freeze({apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS,V220_IDS:Object.freeze([...V220_IDS]),V220_VARIANTS,V220_STATIVE_SKIP:Object.freeze([...STATIVE_SKIP]),V220_KEIGO_SKIP:Object.freeze([...KEIGO_SKIP])});
 });

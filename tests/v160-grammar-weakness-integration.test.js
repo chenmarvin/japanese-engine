@@ -39,19 +39,22 @@ assert.deepStrictEqual(history.map(a=>a.grammarPatternId),ids);
 assert.strictEqual(history.filter(a=>a.correct===false).length,1);
 assert.strictEqual(history.find(a=>a.grammarPatternId==='GP000002').correct,false);
 
-const after=planned.create(vocab,plan,progress);
+const V220=['GP000011','GP000015','GP000016','GP000017','GP000022','GP000023','GP000026','GP000029','GP000030','GP000031'];
+// v2.20 F22-006 (OD-5): the v2.20 patterns in the rotation have already been practised well (four correct each), so the
+// weaker original pattern still leads; the least-allocated v2.20 patterns fill the second half.
+const after=planned.create(vocab,plan,{attempts:[...progress.attempts,...V220.flatMap(id=>Array.from({length:4},()=>({type:'grammar-recall',vocabularyId:'V_HISTORY',grammarPatternId:id,correct:true})))]});
 assert(after.items.every(item=>item.mode==='grammar'));
 assert.strictEqual(after.items[0].grammarPatternId,'GP000002');
 assert.deepStrictEqual(after.items.slice(0,6).map(item=>item.grammarPatternId),[
   'GP000002','GP000001','GP000003','GP000004','GP000005','GP000006'
 ]);
-assert.deepStrictEqual(after.items.slice(6).map(item=>item.grammarPatternId),
-  after.items.slice(0,6).map(item=>item.grammarPatternId));
+assert.deepStrictEqual(after.items.slice(6).map(item=>item.grammarPatternId),V220.slice(0,6));
 for(const item of after.items){
   const v=vocab.find(x=>x.id===item.vocabularyId);
-  const exercise=practice.createGrammarRecall(v,grammar,patterns,item.grammarPatternId);
+  const o=V220.includes(item.grammarPatternId)?{limits:require('../web/data/v210-verb-limits.js').effective(),variant:item.grammarVariant}:null;
+  const exercise=o?practice.createGrammarRecall(v,grammar,patterns,item.grammarPatternId,'zh-TW',o):practice.createGrammarRecall(v,grammar,patterns,item.grammarPatternId);
   assert.strictEqual(exercise.grammarPatternId,item.grammarPatternId);
-  assert.strictEqual(exercise.answer,grammar.apply(v,item.grammarPatternId).surface);
+  assert.strictEqual(exercise.answer,(o?grammar.apply(v,item.grammarPatternId,o):grammar.apply(v,item.grammarPatternId)).surface);
 }
 const restored=planned.restore(vocab,JSON.parse(JSON.stringify(after)));
 assert(restored);

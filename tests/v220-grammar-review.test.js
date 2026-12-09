@@ -39,19 +39,22 @@ for(const p of d.patterns){
 }
 // Items and the sheet: 24 explanations + 17 examples on one sheet (OD-9).
 const items=review.items();
-assert.strictEqual(items.length,41);
+// Sheet 1: 41 explanation/example rows; sheet 2: five F22-006 generation decisions (V220-GRAMMAR-SHEET-002).
+assert.strictEqual(items.length,46);
+assert.deepStrictEqual(items.filter(i=>i.kind==='GENERATION').map(i=>i.id),['GP000015-volitionalLimits','GP000016-answerForms','GP000017-keigoSkip','GP000022-adjectives','GP000030-stativeSkip']);
+assert(items.every(i=>review.SHEET_OF(i.gpId,i)===(i.kind==='GENERATION'?2:1)));
 assert.deepStrictEqual(items.filter(i=>i.kind==='EXPLANATION').length,24);
 for(const i of items.filter(i=>i.kind==='EXAMPLE'))assert(/kana line OK; detected as GP\d{6}/.test(i.checks),i.id);
 for(const i of items.filter(i=>i.kind==='EXPLANATION'))assert.strictEqual(/earlier short Help topic kept unchanged/.test(i.links),earlier.includes(i.gpId),i.id);
 const done=new Set(review.history().map(e=>e.sheetId)),live=new Map(items.map(i=>[i.id,i]));
-for(const id of ['V220-GRAMMAR-SHEET-001']){if(done.has(id))continue;
+for(const [id,n] of [['V220-GRAMMAR-SHEET-001',41],['V220-GRAMMAR-SHEET-002',5]]){if(done.has(id))continue;
  const t=ratification.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets',id+'.csv'),'utf8'));
- assert.deepStrictEqual(t[0],[...review.COLUMNS]);assert.strictEqual(t.length-1,41);
+ assert.deepStrictEqual(t[0],[...review.COLUMNS]);assert.strictEqual(t.length-1,n);
  for(const c of t.slice(1))assert.strictEqual(c[review.COLUMNS.indexOf('snapshot')],'sha256:'+review.snapshot(live.get(c[2])),c[2]);}
 // AC-F22-005-07: only ACCEPT is learner-facing; the browser file carries accepted content only.
 // Owner notes (V220-GRAMMAR-SHEET-001, 2026-12-09): every item has a disposition; revised content passes the draft checks.
 const revs=require('../web/data/v220-grammar-revisions.js'),M2=new Map(require('../web/data/master-vocabulary.js').entries.map(e=>[e.id,e]));
-assert.deepStrictEqual(revs.REVISIONS.map(r=>r[0]).sort(),items.map(i=>i.id).sort());
+assert.deepStrictEqual(revs.REVISIONS.map(r=>r[0]).sort(),items.filter(i=>i.kind!=='GENERATION').map(i=>i.id).sort());
 const accNow=new Map(review.accepted(undefined,new Set()).map(i=>[i.id,i]));
 for(const r of revs.REVISIONS){
  assert(['TEXT_REVISED','NO_CHANGE'].includes(r[1]));if(r[1]==='NO_CHANGE'){assert.deepStrictEqual(r[3],{});continue;}

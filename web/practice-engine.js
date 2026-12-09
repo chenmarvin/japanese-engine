@@ -20,7 +20,8 @@ function createGrammarRecall(vocabulary,grammar,patterns,patternId,locale='zh-TW
   if(!vocabulary||!grammar||!patterns||!patternId)throw new Error('vocabulary, grammar, patterns, and patternId are required');
   const pattern=patterns.getById(patternId);if(!pattern)throw new Error('unknown grammar pattern');
   const generated=options?grammar.apply(vocabulary,patternId,options):grammar.apply(vocabulary,patternId),label=locale==='en'?pattern.labelEn:pattern.labelZhTW;
-  const variants=grammar.V210_VARIANTS&&grammar.V210_VARIANTS[patternId],variant=options&&options.variant||null;
+  // v2.20 F22-006: the generative N5/N4 patterns carry variants the same way.
+  const variants=(grammar.V210_VARIANTS&&grammar.V210_VARIANTS[patternId])||(grammar.V220_VARIANTS&&grammar.V220_VARIANTS[patternId]),variant=options&&options.variant||null;
   const hint=variants&&variants.length>1?' · '+VARIANT_LABELS[variant||'default'][locale==='en'?'en':'zh']:'';
   return Object.freeze({type:'grammar-recall',vocabularyId:vocabulary.id,grammarPatternId:pattern.id,inputFormId:generated.inputFormId||null,...(variants?{grammarVariant:variant}:{}),prompt:`${vocabulary.japanese} → ${pattern.patternJa} · ${label}${hint}`,answer:generated.surface,acceptedAnswers:Object.freeze([...new Set([generated.surface,generated.reading].filter(Boolean))])});
 }

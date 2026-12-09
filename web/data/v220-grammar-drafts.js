@@ -130,6 +130,14 @@ const PATTERNS=[
 ];
 // IDs continue after v2.10's SG000036 (OD-6).
 const FIRST_SG=37;
+// v2.20 F22-006: generation decisions Claude made without an owner instruction (V220-GRAMMAR-SHEET-002).
+const GENERATION=[
+ {gpId:'GP000015',key:'volitionalLimits',text:'Vる／Vない＋つもりです, ～てみます and ～ことにする need a deliberate action, so they are generated only for verbs your verb-limits sheet (V210-VERB-LIMITS-SHEET-001) allows with ～ようにする; the negative つもり / ことにする variants follow its ～ようにしない column. Non-volitional verbs (降る, 分かる, ある, できる ...) are not generated.'},
+ {gpId:'GP000030',key:'stativeSkip',text:'Stative verbs (ある, いる, 要る, できる, 分かる, 違う, 異なる, 関する, 対する, 属する, 反する) are not generated for Vた後で, ～てくれる, ～てから or ～始める, where they make unnatural practice items (あってから, あり始める). They stay open for ～ば, ～たら and ～ても (あれば, あったら, あっても).'},
+ {gpId:'GP000017',key:'keigoSkip',text:'Honorific and humble verbs (いらっしゃる, おっしゃる, 召し上がる, くださる, いただく, 伺う, 参る, 申す, 申し上げる, 差し上げる, 致す, 拝見する, おいでになる) are not generated for ～てくれる, whose respectful counterpart is ～てくださる.'},
+ {gpId:'GP000022',key:'adjectives',text:'Adjectives: ～ば is generated for い-adjectives only (高ければ); な-adjectives take ～なら, a different pattern, so they are not generated. ～たら and ～ても are generated for both (高かったら / 静かだったら, 高くても / 静かでも). Nouns are not generated for any of the ten patterns.'},
+ {gpId:'GP000016',key:'answerForms',text:'Practice answers follow each pattern heading: ～てみます and ～つもりです polite; ～てくれる, ～ことにする, ～始める, Vた後で, ～てから, ～ば, ～たら and ～ても plain. Both kanji and kana answers are accepted.'},
+];
 let cache=null;
 // IDs, Master links and the registry text for each item; fails if a word is not in Master.
 function prepare(){
@@ -139,7 +147,7 @@ function prepare(){
  const patterns=PATTERNS.map(p=>({...p,examples:p.examples.map(x=>({...x,id:'SG'+String(++n).padStart(6,'0'),gpId:p.gpId,
   words:x.words.map(([w,id])=>{const ids=byHead.get(w)||[];if(id?!ids.includes(id):ids.length!==1)throw new Error('Master link for '+w+': '+ids.join(','));return [w,id||ids[0]];})}))}));
  const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
- cache=freeze({drafter:DRAFTER,patterns,labels:[],generation:[]});
+ cache=freeze({drafter:DRAFTER,patterns,labels:[],generation:GENERATION.map(g=>({...g,id:g.gpId+'-'+g.key}))});
  return cache;
 }
 module.exports=Object.freeze({DRAFTER,prepare});

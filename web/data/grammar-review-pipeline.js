@@ -19,7 +19,7 @@ function coreSentences(){
  return out;
 }
 const snapshot=i=>crypto.createHash('sha256').update(JSON.stringify([i.id,i.kind,i.gpId,i.content])).digest('hex');
-// config: release ('V210'), drafts ({prepare}), revisions ({REVISIONS}), storeData, schema, sheetOf(gpId) → part,
+// config: release ('V210'), drafts ({prepare}), revisions ({REVISIONS}), storeData, schema, sheetOf(gpId, item) → part,
 // detectOptions (for sentence-engine), relevant(id) → whether a detected pattern is reported on an example row,
 // coreLabel (explanation-row text before the Core Examples), held() → Set of item IDs waiting for confirmation,
 // topicLevel(pattern, registryEntry) → level fields of the Help topic, browserSchema, and optionally afterConfirm
@@ -97,7 +97,7 @@ function create(config){
  // number is the sheet number; part selects the patterns (sheetOf); part defaults to number.
  function prepareSheet({number,part=number,source=storeData}={}){
   const id=release+'-GRAMMAR-SHEET-'+String(number).padStart(3,'0'),d=latest(source);
-  const rows=items().filter(i=>sheetOf(i.gpId)===part).filter(i=>{const e=d.get(i.id);return !e||e.snapshot!==snapshot(i)||e.decision==='REVISE';})
+  const rows=items().filter(i=>sheetOf(i.gpId,i)===part).filter(i=>{const e=d.get(i.id);return !e||e.snapshot!==snapshot(i)||e.decision==='REVISE';})
    .map((i,n)=>{const c=i.content;
     const ja=i.kind==='EXPLANATION'?c.titleJa:i.kind==='EXAMPLE'?c.japanese:i.kind==='LABEL'?i.patternJa:'';
     const zh=i.kind==='EXPLANATION'?c.titleZhTW+'\n'+c.summaryZhTW:i.kind==='EXAMPLE'?c.zhTW:i.kind==='LABEL'?'(Chinese label unchanged)':'';

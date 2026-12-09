@@ -46,7 +46,7 @@ assert.throws(()=>pe.createGrammarRecall(w('赤い'),g,gp,'GP000047','en',{limit
 assert.deepStrictEqual(pe.createGrammarRecall(w('泳ぐ'),g,gp,'GP000001','en'),{type:'grammar-recall',vocabularyId:w('泳ぐ').id,grammarPatternId:'GP000001',
  inputFormId:'CF009',prompt:'泳ぐ → ～てください · please do ~',answer:'泳いでください',acceptedAnswers:['泳いでください','およいでください']});
 
-// AC-F21-004-02: Planned Sessions. Without the N3 option sessions are exactly what v2.00 built for the same history
+// AC-F21-004-02: Planned Sessions. Without the N3 option sessions carry no N3 pattern (until v2.10 they were exactly what v2.00 built)
 // (fingerprint taken from the previous planned-session.js over 300 random plans and histories, some with N3 attempts).
 let seed=7;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;
 const types=['vocabulary-recall','morphology-recall','grammar-recall'],gps=['GP000001','GP000002','GP000003','GP000004','GP000005','GP000006','GP000021','GP000024','GP000025','GP000035','GP000036','GP000037','GP000040'];
@@ -56,11 +56,14 @@ for(let t=0;t<300;t++){
  const attempts=[];const k=Math.floor(rnd()*60);for(let i=0;i<k;i++){const ty=types[Math.floor(rnd()*3)];attempts.push({sequence:i+1,type:ty,vocabularyId:ids[Math.floor(rnd()*10)],grammarPatternId:ty==='grammar-recall'?gps[Math.floor(rnd()*gps.length)]:null,correct:rnd()<.6,day:Math.floor(rnd()*20)});}
  const plan={mode:['mastery','accuracy','maintain'][t%3],vocabularyIds:ids},a=ps.create(M,plan,{attempts});
  assert.deepStrictEqual(ps.create(M,plan,{attempts},null,{n3Grammar:false}),a);assert(!('n3Grammar' in a));
- assert(a.items.every(i=>!('grammarVariant' in i)&&!GEN.includes(i.grammarPatternId)));
+ // v2.20 (OD-5): default sessions may carry the generative N5/N4 patterns (with a variant); never an N3 pattern.
+ assert(a.items.every(i=>(!('grammarVariant' in i)||g.V220_IDS.includes(i.grammarPatternId))&&!GEN.includes(i.grammarPatternId)));
  assert.deepStrictEqual(ps.restore(M,JSON.parse(JSON.stringify(a))).items,a.items);
  fingerprint.update(JSON.stringify(a));
 }
-assert.strictEqual(fingerprint.digest('hex'),'f10622a94bc7a6d2898aacd028379e6ea9c849c21f363910f2cfe1d375ddb9d8','default Planned Sessions unchanged');
+// v2.20 F22-006 (owner decision OD-5, 2026-12-09): the generative N5/N4 patterns join the default rotation, so default
+// sessions change from v2.00/v2.10 (fingerprint f10622a9… until v2.10.0). This pins the v2.20 default.
+assert.strictEqual(fingerprint.digest('hex'),'d15b3a660f03c1ea255a6831117cc6c99e7ad358a014be738341a237c7068542','default Planned Sessions (v2.20)');
 // With N3 grammar on: verbs and adjectives may get N3 patterns (unseen N3 patterns first), only ones the word takes, with a
 // variant it takes; nouns keep their rotation; the session restores to the same items.
 const sample=M.filter(v=>['V1','V2','V3','A-i','A-na','N'].includes(v.pos)).filter((_,i)=>i%7===0).slice(0,60).map(v=>v.id);
@@ -121,8 +124,8 @@ const b=loadBrowser();
 b.node('#practiceGrammar').onclick();
 const options=[...b.node('#practice').innerHTML.matchAll(/<option value="(GP\d{6})"/g)].map(m=>m[1]);
 for(const id of GEN)assert(options.includes(id),'Practice offers '+id);for(const id of DET)assert(!options.includes(id),'Practice does not offer '+id);
-assert.strictEqual(options.length,12+9);
-for(const id of GEN){
+assert.strictEqual(options.length,12+9+10,'v2.20 adds the ten generative N5/N4 patterns');
+for(const id of [...GEN,...g.V220_IDS]){
  b.node('#practiceGrammarPattern').value=id;b.node('#practiceGrammarPattern').onchange();
  const h=b.node('#practice').innerHTML;assert(h.includes('<span class="chip">'+id+'</span>'),id);
  const q=vm.runInContext('practiceExercise()',b.context),v=byId.get(q.vocabularyId);
@@ -138,8 +141,9 @@ b2.node('#sessionStart').onclick();
 const session=JSON.parse(storage.get('japanese-engine-active-session-v1'));assert.strictEqual(session.n3Grammar,true);
 for(const item of session.items.filter(i=>i.mode==='grammar')){
  const q=b2.context.makeSessionExercise(item),v=byId.get(item.vocabularyId);
+ if(g.V220_IDS.includes(item.grammarPatternId)){assert.strictEqual(q.answer,g.apply(v,item.grammarPatternId,{limits,variant:item.grammarVariant}).surface);assert.strictEqual(re.resolve(q,v).status,'applicable');}
  assert.strictEqual(q.grammarPatternId,item.grammarPatternId);assert.strictEqual(re.resolve(q,v).status==='applicable'||!GEN.includes(item.grammarPatternId)||heldGp.has(item.grammarPatternId),true);
 }
 const app=fs.readFileSync(path.join(web,'app.js'),'utf8');
 assert(app.includes('...(a.n3GrammarPatternIds||[]).map(id=>JapaneseGrammarPatterns.getById(id))'),'word page lists N3 patterns found in its example');
-console.log('v2.10 N3 grammar in Practice and Planned Sessions: 9 patterns, '+GEN.map(id=>words[id]).reduce((x,y)=>x+y)+' word/variant exercises explained; default sessions unchanged; detection-only in analysis and Help');
+console.log('v2.10 N3 grammar in Practice and Planned Sessions: 9 patterns, '+GEN.map(id=>words[id]).reduce((x,y)=>x+y)+' word/variant exercises explained; default sessions carry no N3 pattern; detection-only in analysis and Help');
