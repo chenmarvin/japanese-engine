@@ -37,17 +37,17 @@ const expected=[
 
 assert.strictEqual(
   help.topics.length,
-  71, // v1.80 appends HT000064–HT000071 (adjective conjugation, grammar)
+  71+require('../web/data/v210-grammar-browser.js').topics.length, // v1.80 appends HT000064–HT000071; v2.10 adds accepted HT000072–HT000083
   'live Help registry includes 38 historical, 25 append-only v1.70 and 8 v1.80 topics'
 );
 
 assert.deepStrictEqual(
-  help.topics.map(x=>x.id),
+  help.topics.slice(0,71).map(x=>x.id),
   Array.from(
     {length:71},
     (_,i)=>'HT'+String(i+1).padStart(6,'0')
   ),
-  'live Help IDs must be contiguous'
+  'live Help IDs through HT000071 must be contiguous (v2.10 topics appear as they are accepted and confirmed)'
 );
 
 for(const item of expected){

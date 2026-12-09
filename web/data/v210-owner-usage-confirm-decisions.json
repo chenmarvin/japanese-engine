@@ -1,0 +1,104 @@
+{
+  "schema": "V210-OWNER-USAGE-CONFIRM-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V210-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 1,
+      "usageId": "UN000455",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-07",
+      "snapshot": "8a41935a69d4be0e39fc44ff035c5f2dd878264a11bf5ec0704a00e4747cd1b1",
+      "ownerNote": "Owner: Accept; 流行る（はやる） reading added correctly; distinguish 流行する（りゅうこうする）."
+    },
+    {
+      "sheetId": "V210-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 2,
+      "usageId": "UN000488",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-07",
+      "snapshot": "e1273790b1ec164116b39a96ec0b19c6174ebbc00d54993c6bbc568a2805416c",
+      "ownerNote": "Owner: Accept; 真実 truth versus 事実 fact; note that a fact can also be an actual state of affairs, not only an event that occurred. For full precision, prefer 「事実」是實際存在或發生的事實。 / 事実 is a fact, something that actually exists or happened."
+    },
+    {
+      "sheetId": "V210-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 3,
+      "usageId": "UN000506",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-07",
+      "snapshot": "1c783d4b6a776c538afd8574e29cac017bb32a980aa0ed16bfc9b918e0779a21",
+      "ownerNote": "Owner: Accept; 檢查 is the principal Taiwanese rendering; 檢點 can mean checking, and 点検に出す does not necessarily involve repairs."
+    },
+    {
+      "sheetId": "V210-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 4,
+      "usageId": "UN000522",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-07",
+      "snapshot": "cd63bbfed6527913bead7df60c83b6058f6153d5d0d5b37656e75e0cf7af7312",
+      "ownerNote": "Owner: Accept; 役者 may refer to film, television or stage actors; register is a tendency, not a restriction."
+    },
+    {
+      "sheetId": "V210-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 5,
+      "usageId": "UN000526",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-07",
+      "snapshot": "70f383b14a76da7cafbc8ba057842f3862deaa45cde8e83a127078aad7ca2eb5",
+      "ownerNote": "Owner: Accept; current Taiwanese educational term 幼兒園 included; Japanese 幼稚園 and ～に通う correct."
+    },
+    {
+      "sheetId": "V210-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 6,
+      "usageId": "UN000549",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-07",
+      "snapshot": "5d3d1ed6d53853fb33a525e4cee1c777a58b59ab5471bafcc6d510312ffea4b8",
+      "ownerNote": "Owner: Accept; 10分（じゅっぷん／じっぷん） removes ambiguity with 十分（じゅうぶん）."
+    },
+    {
+      "sheetId": "V210-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 7,
+      "usageId": "UN000576",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-07",
+      "snapshot": "1f22810733861c3cce7b91e7417ff9c74eed2e72f0f52870aed3118d665ec95a",
+      "ownerNote": "Owner: Accept; 10分間隔で clearly means every ten minutes; 感覚 is a distinct homophone."
+    },
+    {
+      "sheetId": "V210-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 8,
+      "usageId": "UN000514",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-07",
+      "snapshot": "339b84d5c36ec698f1c3d1e2993fd4b786407a16eef7ae1b817f8fc9b28112cd",
+      "ownerNote": "Owner: Accept; 品質 can apply to products and services, with 質 broader."
+    },
+    {
+      "sheetId": "V210-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 9,
+      "usageId": "UN000492",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-07",
+      "snapshot": "cfd064858cfd4f16a73496cb63169bf1764e68e91b70449494758629d17f9635",
+      "ownerNote": "Owner: Accept; 青春 may be used without nostalgia; 青春時代の思い出 is natural."
+    }
+  ]
+}

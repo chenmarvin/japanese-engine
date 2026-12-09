@@ -24,7 +24,9 @@ function resolvePartners(master,masterId,partners){
  return {links:[...new Set(links)],unresolved};
 }
 // version: e.g. 'V200'; prepare(): {records,...}; store: the committed decision store; revisionTable: [[usageId,kind,summary,zh,en]].
-function create({version,prepare,store,revisionTable=[],masterEntries}){
+// held(): usage IDs kept back from learners although ACCEPTed (v2.10: wording Claude completed from an owner note,
+// waiting on a confirmation sheet). Defaults to none, so earlier releases are unchanged.
+function create({version,prepare,store,revisionTable=[],masterEntries,held=()=>new Set()}){
  if(!/^V\d{3}$/.test(version))throw new Error('Version tag like V200 required');
  const SCHEMA=version+'-OWNER-USAGE-DECISIONS-1',SHEET=new RegExp('^'+version+'-USAGE-SHEET-\\d{3}$');
  function validateEntry(e){
@@ -53,7 +55,8 @@ function create({version,prepare,store,revisionTable=[],masterEntries}){
  }
  function accepted(source=store){
   const d=latest(source),rev=revisions(source);
-  return prepare().records.filter(r=>d.get(r.usageId)?.decision==='ACCEPT'&&d.get(r.usageId).snapshot===snapshot(r))
+  const hold=held();
+  return prepare().records.filter(r=>d.get(r.usageId)?.decision==='ACCEPT'&&d.get(r.usageId).snapshot===snapshot(r)&&!hold.has(r.usageId))
    .map(r=>{const v=rev.get(r.usageId);return v&&v.kind==='TEXT_REVISED'?{...r,zhTW:v.zhTW||r.zhTW,en:v.en||r.en,revisedByOwnerNote:true}:r;});
  }
  function status(source=store){
@@ -103,7 +106,8 @@ function create({version,prepare,store,revisionTable=[],masterEntries}){
  function renderBrowser(source=store,generator='the usage-note pipeline'){
   const byMaster={},notes={};
   for(const r of accepted(source)){
-   notes[r.usageId]={usageId:r.usageId,masterId:r.masterId,headword:r.headword,type:r.type,linkedMasterIds:r.linkedMasterIds,zhTW:r.zhTW,en:r.en};
+   // grammarRefs (v2.10 OD-5): grammar patterns whose Help topic the note points to; absent for earlier notes, so their output is unchanged.
+   notes[r.usageId]={usageId:r.usageId,masterId:r.masterId,headword:r.headword,type:r.type,linkedMasterIds:r.linkedMasterIds,zhTW:r.zhTW,en:r.en,...(r.grammarRefs?{grammarRefs:r.grammarRefs}:{})};
    for(const id of [r.masterId,...r.linkedMasterIds])(byMaster[id]||(byMaster[id]=[])).push(r.usageId);
   }
   const data={schema:version+'-USAGE-NOTES-BROWSER-1',count:Object.keys(notes).length,notes,byMaster};

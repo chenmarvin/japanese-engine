@@ -57,7 +57,7 @@ An item counts as implemented only after its acceptance criteria and applicable 
 
 **Latest release: v2.00.0 (2026-12-05).** Master Vocabulary: 3,750 controlled records (JLPT N5–N4 curriculum plus two N3 expansions; 1,715 words carry the N3 (provisional) level), each with one primary Core Example in Japanese, Traditional Chinese and English; 353 owner-ratified usage notes, shown on word pages and searchable in Help. See the [v2.00.0 release](https://github.com/chenmarvin/japanese-engine/releases/tag/v2.00.0) and `docs/releases/v2.00.0.md`.
 
-**Next:** v2.10 (not yet specified). The owner deferred N3 grammar to v2.10 (v2.00 OD-4), and 245 teaching notes from the v2.00 review are recorded for it.
+**In development: v2.10** (branch `feature/v2.10-n3-grammar`, draft PR #92; requirements `docs/requirements/v2.10-requirements.md`, approved 2026-12-07). v2.10 adds 12 owner-selected N3 (provisional) grammar patterns (GP000037–GP000048: 9 generated for practice, 3 recognised in sentences only), each with a bilingual explanation (Help topics HT000072–HT000083) and three grammar example sentences (SG000001–SG000036); the patterns are in Practice and, when the learner opts in, in Planned Sessions. It also adds 235 owner-ratified usage notes (588 in all) and a selection-yield study for the next vocabulary expansion. Master Vocabulary stays at 3,750. Draft release notes: `docs/releases/v2.10.0.md`. Version 2.10.0, merge, tag and release each need the owner's approval.
 
 The design baseline above (v0.1, established 2026-09-16) remains the architectural foundation.
 

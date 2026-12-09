@@ -1551,3 +1551,220 @@ Under the owner's authorizations ("Please go ahead" for the promotion, "Yes" to 
 - The "Owner working agreements" section of `PROJECT_MEMORY.md` existed only on the unmerged branch `feature/v2.00-requirements` (draft PR #85, commit `17d9646`). It is copied verbatim into `main`'s `PROJECT_MEMORY.md`, before "Current state", at the owner's request.
 - The rest of that branch is superseded: its v2.00 requirements draft became the approved `docs/requirements/v2.00-requirements.md` (PR #87), and its pause-point note is obsolete. PR #85 is closed and the branch deleted.
 - Following the agreement's housekeeping rule, the `*:Zone.Identifier` files in `docs/reviews/owner-sheets/` were deleted. **Correction:** 26 of them had been committed by mistake in the version-change commit `d36a91f` (`git add … docs …` staged the whole directory, bypassing the exclude pattern used in earlier commits), so they are part of the v2.00.0 release. Each contains only `[ZoneTransfer] ZoneId=3` (no URLs or other data). They are removed from the repository here, and `.gitignore` now ignores `*:Zone.Identifier`. The published v2.00.0 tag is left unchanged.
+
+## v2.10 — R21-001 requirements draft (2026-12-07)
+
+At the owner's request ("draft v2.10 requirements covering all three"), Claude (Opus 5.5) drafted `docs/requirements/v2.10-requirements.md` on `feature/v2.10-requirements`, modelled on the v2.00 document. Status: **DRAFT, awaiting owner approval**; nothing is implemented.
+
+- **Scope:** N3 grammar (F21-001 inventory and owner selection, F21-002 engine, F21-003 explanations, grammar examples and Help topics, F21-004 Practice), usage notes from the 245 v2.00 teaching notes (F21-005), and a selection-yield study (F21-006). The draft recommends no new Master words in v2.10 (OD-4).
+- **Baseline measured on `25cd75e`:** Master 3,750 (JLPT N5 648, N4 1,466, N3 1,636); 36 grammar patterns, none N3, 12 explained; 353 usage notes; 375 registered test commands. Commonly taught N3 constructions are rare in the 3,750 Core Examples (～ために 31, most others 0–8), so the draft proposes new grammar example sentences (`SG` IDs) rather than relying on Core Examples. Of the 14,160 unjudged Source006 candidates, 1,912 are band 49 (news1/ichi1 without a newspaper rank) from position 13,453.
+- **Open owner decisions:** OD-1 to OD-8, each with a recommendation (12 patterns, owner-selected from a ranked inventory, "N3 (provisional)", about 10 owner sheets in total).
+- **Approved 2026-12-07:** the owner replied "accept all recommendations". The document is marked APPROVED, section 9 records the resolutions, and R21-001 is approved. Implementing the approved scope may proceed; merging this document (PR #91), version change, tag and release still need explicit owner approval.
+
+## v2.10 — F21-007 tooling, F21-005 usage notes, F21-001 grammar inventory (2026-12-07)
+
+Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
+
+- **F21-007 (AC-01):** `scripts/v170-verify-local.js` accepts `feature/v2.10-*` branches.
+- **F21-005:** `web/data/v210-usage-notes.js` configures the shared `usage-note-pipeline.js` for v2.10 (`V210`), mapping the 245 v2.00 teaching notes (`v200-effective-entries.js` `prepare().guidance`) to their Master words through `v200-promotion.js`, bound to Master V000001–V003750. `web/data/v210-usage-note-drafts.js` (AI, claude-opus-5-5) holds 235 drafts, UN000354–UN000588: PATTERN 152, CONTRAST 72, COMPOUND 6, REGISTER 5. Ten notes are recorded in `NOT_DRAFTED` with reasons: 殺す and 襲う ask only for forms the Conjugation Engine already generates; 王国, 砂漠, 運命, 産地, 古典, 大工 and 国旗 accept the entry and give no further guidance; 塔's same-reading Master word is the verb 問う, so there is no contrast to draft. Owner notes forbidding a する form are kept (最新, 睡眠, 問い). Twenty partner words are not in Master and stay text only; among them are basic words that Master lacks (目, 米, 中国, 泊まる, 匂い), which is evidence for F21-006.
+- **Owner sheets:** `docs/reviews/owner-sheets/V210-USAGE-SHEET-001`–`006` (5 × 40 + 35 rows). Import with `node scripts/v210-usage-notes.js import <csv> --date YYYY-MM-DD`. The browser file `web/data/v210-usage-notes-browser.js` (no notes yet) loads after the v2.00 file in `web/index.html`.
+- **F21-001:** `web/data/v210-grammar-inventory.js` lists 32 AI-proposed candidates (no outside list cited), each with English and Chinese meanings, the controlled forms a generator would use or the reason it is detection-only (for example ～てある needs transitivity, which Master does not record), and evidence counted by text search: Core Examples, the 353 ratified usage notes and the 245 teaching notes. Overlaps with GP000020, GP000027 and GP000029 are excluded. Ranked by evidence: ～ために 24, passive with に 24, ～ことがある 14, ～てしまう 12, ～によって 10, ～てある 8, ～間に 7, ～ておく 6 … The search patterns were tightened after spot checks (生まれました and 含まれます are not passives; 間に合う and 時間に are not ～間に).
+- **Selection sheet:** `web/data/v210-grammar-selection.js` and `scripts/v210-grammar-selection.js`; `docs/reviews/owner-sheets/V210-GRAMMAR-SELECTION-SHEET-001.csv` (32 rows) is open. Decisions are SELECT, NOT NOW or REVISE (with a note); ambiguous answers (including ACCEPT) and stale rows are refused. Claude's recommendation column (12 SELECT: the 12 best-evidenced, with ようになる in place of 使役Vて＋ください so that ようにする and ようになる are taught together) is shown but is not a decision. SELECT rows get GP IDs from GP000037 in rank order.
+- **Tests:** `tests/v210-usage-notes.test.js` and `tests/v210-grammar-selection.test.js` (registered; 377 commands). Full `npm test` passes in 2 min 56 s.
+
+## v2.10 — F21-006 selection-yield study (2026-12-07)
+
+- **Data:** `web/data/v210-selection-study.js` compares three orderings of the 14,106 unjudged Source006 candidates that are not in Master (positions 6,110 onward; 54 now-Master words excluded): A, the current newspaper rank; B, band 49 first (news1/ichi1 without a newspaper rank); C, ichi1 candidates in rank order. Claude (Opus 5.5) judged the first 300 of each (897 distinct candidates) with the v1.90/v2.00 codes. Source006's records hash is checked, and the v1.90 and v2.00 selections are unchanged.
+- **Result:** A selects 16 (5.3%, all N3; mostly above-N3 and journalese skips); B 249 (83.0%: N5 5, N4 39, N3 205, mostly everyday loanwords); C 166 (55.3%: N5 2, N4 7, N3 157). 素晴らしい and 下さる are Master words written in kana (V000889, V000769) and are coded M; every other same-reading pick was checked and is a different word.
+- **Findings:** the newspaper ranking is exhausted; Master lacks everyday loanwords (it has 99 katakana headwords) and some basic kanji words whose newspaper rank is low (目, 泊まる, 匂い); 15 band-49 skips are loanwords with old kanji headwords (型録 for カタログ), which a kana-headword rule for "usually kana" entries would recover.
+- **Report:** `docs/development/v210-selection-yield-study.md` recommends, for the next vocabulary release (owner decision), an ichi1-first ordering that includes band 49 and a kana-headword rule; no new source snapshot. Nothing from the study is learner-facing.
+- **Tests:** `tests/v210-selection-study.test.js` (registered; 378 commands).
+
+## v2.10 — owner sheets returned: usage notes and grammar selection imported (2026-12-07)
+
+- **Housekeeping:** the owner's `*:Zone.Identifier` files in `docs/reviews/owner-sheets/` were deleted (not committed).
+- **Usage sheets 001–006:** all 235 rows ACCEPT, each with a note; imported with `scripts/v210-usage-notes.js import`. Dispositions in `web/data/v210-usage-note-revisions.js`:
+  - 23 TEXT_REVISED with the owner's replacement Chinese and English text, applied verbatim. Sentences addressed to the drafter ("Prefer this precise crossing example…", "Prefer 商品を値下げする…", "Compare nouns with nouns…", "Keep distinct readings…") and the "Retain source identity check…" line are left out. Every Japanese term in the new English appears in the Chinese, except that the owner's 何より text writes 何よりも in English and 何より（も） in Chinese (same meaning; kept verbatim).
+  - 9 notes ask for a change without giving the wording (流行: add はやる; 真実: do not imply the truth is always hidden; 点検: 檢查／檢點 rather than 檢修; 役者: film and TV too; 幼稚園: add 幼兒園; 休憩 and 間隔: 10分 rather than 十分; 品質: services too; 青春: need not be nostalgic). Claude completed the wording; under the working agreement these go on `docs/reviews/owner-sheets/V210-USAGE-CONFIRM-SHEET-001.csv` (9 rows; `web/data/v210-usage-confirm.js`, `scripts/v210-usage-confirm.js`) and stay hidden from learners until confirmed. The shared usage-note pipeline gained an optional `held()` hook for this (default none, so v1.80/v2.00 output is unchanged).
+  - 203 NO_CHANGE, the note summarised. Notes phrased as optional ("上達した is also common", "Japanese apricot or ume also useful") leave the text as it is.
+  - Result: 226 v2.10 usage notes are learner-facing (word pages and Help search; 579 in all), 9 wait for confirmation.
+- **Grammar selection sheet 001:** every row was answered ACCEPT, with a note that names the decision ("Owner: Accept SELECT…" / "Owner: Accept NOT NOW…"), always matching Claude's recommendation. The importer now resolves ACCEPT to the recommendation only when the note names that same decision, and refuses it otherwise; the stored decision is the resolved one, with `ownerAnswer: "ACCEPT"`. Result: 12 SELECT, 20 NOT NOW (kept as deferred candidates, not rejected). GP IDs in rank order: GP000037 ～ために, GP000038 Nに＋受身, GP000039 ～ことがある, GP000040 ～てしまう, GP000041 ～によって／による (detection-only), GP000042 ～てある (detection-only), GP000043 ～間（に） (detection-only), GP000044 ～ておく, GP000045 ～ようにする, GP000046 ～ことになる, GP000047 ～そうだ (appearance), GP000048 ～ようになる.
+- **Binding grammar notes for F21-002/003:** corrected pattern forms and meanings (によって: by means of / depending on / due to / by (agent), 藉由～／依～而異／由於～／由～（動作者）; 間（に）: Vている／Vる／Nの＋間／間に, 在～期間持續……／在～期間內發生……; ておく zh 事先～／先～好／讓～維持原狀; てしまう zh ～完了／徹底～了／不小心或遺憾地～了（依語境）; ことになる zh 決定將～／結果就會～; そうだ: Vます語幹／い形容詞のいを除いた形／な形容詞語幹＋そうだ（様態）, with よさそう, なさそう and negatives as separate rules; ようになる: Vる／Vない（可能形を含む）＋ようになる). Generation limits: passive and ようにする must not be generated for semantically incompatible verbs; てある, によって and 間（に） stay detection-only; そうだ needs adjective stems as well as CF002.
+
+## v2.10 — F21-002: N3 (provisional) patterns in the registry and Grammar Engine; verb-limits sheet (2026-12-07)
+
+- **Registry:** `web/grammar-patterns.js` appends GP000037–GP000048 in the owner's rank order, `jlpt:'N3'`, `curriculumLevel:'N3-provisional'`, each with `generation` (generative | detection-only). Forms and meanings follow the binding notes on V210-GRAMMAR-SELECTION-SHEET-001 (によって, 間（に）, てしまう, ておく, ことになる, そうだ, ようになる). GP000001–036 are unchanged; five N4 tests that pinned the registry at exactly 36 now check the N5/N4 prefix (36, contiguous, ending at GP000036).
+- **Grammar Engine:** `V210_IDS` (9 generative) and `V210_DETECTION_ONLY` (GP000041 によって, GP000042 てある, GP000043 間（に）, which refuse generation). Every input comes from controlled output: CF001 dictionary, CF003 ない, CF009 て, CF010 potential, CF011 passive, CF002 ます-stem, and the adjective engine's adverbial form for the そうだ stems (高そう, 静かそう; いい／よい → よさそう, so かっこいい → かっこよさそう). Options: `polite`, plus `variant` (`negative` for ことがある, ようにする, ことになる, ようになる; `potential` for ようになる). そうだ is not generated for かわいい (かわいそう is a different word) or colour adjectives; this goes to the owner on the grammar review sheet. `applyAll` adds v2.10 patterns only with `includeV210`, so Practice is unchanged until F21-004.
+- **Verb limits (owner decision 2026-12-07: reviewed exclusion list):** Master has no volitionality field. Following the owner's notes (ために: a goal the person controls; ようにする: deliberate effort or habit; passive: no incompatible argument structures, 雨に降られた allowed), Claude drafted `web/data/v210-verb-limits.js`: 145 of 660 verbs (NONVOL 116, HONORIFIC 13, RELATIONAL 15), each with ALLOW/EXCLUDE for ために, ようにする, ないようにする and the passive. Examples: 分かる, 見える, 聞こえる, 間に合う, できる allow 〜ようにする ("make it so that"); 疲れる, 太る, 落ちる … allow only the negative; 降る and 倒れる allow the adverse passive. Unlisted verbs are allowed. **Until every row is ACCEPTed on `docs/reviews/owner-sheets/V210-VERB-LIMITS-SHEET-001.csv` (145 rows), GP000037, GP000038 and GP000045 are not generated for any verb.** Script: `scripts/v210-verb-limits.js status | sheet | import`.
+- **Tests:** `tests/v210-grammar-engine.test.js` (registry vs owner selection, generation spot checks, closed-until-confirmed gating, limit rows honoured, sheet currency, synthetic import).
+- **Remaining in F21-002:** sentence detection rules for the 12 patterns in `web/sentence-engine.js` (needed for AC-F21-003-03).
+
+## v2.10 — confirmation sheet and verb-limits sheet returned (2026-12-07)
+
+- `*:Zone.Identifier` files deleted.
+- **V210-USAGE-CONFIRM-SHEET-001:** all 9 ACCEPT. The 真実 note gave exact wording for the 事実 half ("實際存在或發生的事實" / "something that actually exists or happened"). It is applied verbatim through `AMENDMENTS` in `web/data/v210-usage-note-revisions.js`, layered on the confirmed text, so the recorded confirmation snapshots stay valid. The other notes confirm the drafts. **All 235 v2.10 usage notes are now learner-facing (588 usage notes in all).**
+- **V210-VERB-LIMITS-SHEET-001:** all 145 ACCEPT. 76 rows are "Accept with correction", each setting one or more flags to ALLOW under the condition "ALLOW is for context-validated examples/templates only; if unsupported, retain EXCLUDE for automatic generation". These are recorded as a third value, **CONTEXT**, in `OWNER_CONTEXT` (`web/data/v210-verb-limits.js`), layered on the reviewed draft. CONTEXT means usable in owner-reviewed example sentences and never generated automatically; the Grammar Engine generates only on ALLOW. The test checks `OWNER_CONTEXT` against the flags named in the stored notes. Other notes confirm the limits as conservative register or generation controls, not grammatical prohibitions (honorific and humble verbs; 失う: 命が失われる is normal, but fixed Nに agent templates are awkward). Effective table: 35 ALLOW, 102 CONTEXT, 443 EXCLUDE flags across the 145 listed verbs. Unlisted verbs are allowed. ために, ようにする and the passive are now open in the engine (`options.limits = effective()`); Practice wiring is F21-004.
+
+## v2.10 — F21-002 complete: detection rules for GP000037–048 (2026-12-07)
+
+- **Detection** (`web/sentence-engine.js`, `V210_RULES`): one rule per pattern, kept apart from the N5/N4 rules and used only with `detectGrammarPatterns(j,{includeV210:true})`. So GP000001–036 results cannot change, and N3 detections reach learners only once wired in after owner review (F21-003/004). AC-F21-002-05: a hash of GP000001–036 detection over all 3,750 Core Examples, taken before the rules were added (`31006bff…`), is pinned. The 12 existing generators stay pinned by `tests/v180-grammar-patterns.test.js`.
+- **Boundaries:**
+  - ために: excludes cause readings (ている／いる／ある／できる＋ために, cause nouns such as 雨の／事故の).
+  - Passive:
+    - Matches a passive after any に phrase. This is mostly the agent, but also time or place (三時に変更された); the owner reviews the linked Core Examples on the grammar sheets.
+    - ら＋れ is passive only in past／て forms, since the non-past and negative are usually the potential (耐えられます, 出られません).
+    - Excludes 生まれる, 含まれる, 恵まれる, もたれる and standalone ばれる.
+  - ことがある: excludes Vた (experience).
+  - によって: excludes によると／によれば.
+  - てある: excludes copula である.
+  - 間（に）: excludes 間に合う, この間, いつの間にか and AとBの間.
+  - そうだ: stems only, so plain form＋そうだ (hearsay), ごちそう and かわいそう are excluded. Stems ending in い (買いそう) are not matched, since 高いそうだ is hearsay.
+- **Core Examples detected** (every hit read by hand): ために 24, passive 32, ことがある 14, てしまう 12, によって 5, てある 4, 間（に） 6, ておく 6, ようにする 5, ことになる 5, そうだ 4, ようになる 3 (120 detections).
+- **AC-F21-002-03:** every applicable Master word generates each generative pattern, in every variant, with a kana reading. The only refusals are owner-confirmed verb limits, the そうだ adjective exclusions, and potentials the Conjugation Engine marks not applicable (ある, 関する …) or restricted (5 verbs, refused for ようになる to stay conservative).
+- **Labels:** the passive and ようになる English labels are restored to the selection-sheet text exactly. The てしまう and 間（に） English labels were reworded by Claude from the owner's notes and go on the first grammar review sheet for confirmation.
+- Tests: `tests/v210-grammar-detection.test.js`.
+
+## v2.10 — F21-003 drafts: explanations, SG examples, grammar sheets 001–002 (2026-12-07)
+
+- **Drafts** (`web/data/v210-grammar-drafts.js`, AI-drafted by Claude, claude-opus-5-5):
+  - One bilingual explanation per pattern. It becomes Help topic HT000072–HT000083 and the pattern's Rule Explanation, and covers formation, meaning and the confusions named in the owner's selection notes.
+  - Three example sentences per pattern, SG000001–SG000036 (Japanese, spaced kana line, English, Traditional Chinese).
+  - Two detected Core Examples linked per Help topic.
+  - Every example word is in Master. Examples were reworded around basic words Master lacks (日本, 前, 中, なる, 日曜日, メモ, ビール, スマホ; cf. the selection-yield study). Ambiguous headwords are linked explicitly (開ける V000125, バス V000471, 空 V000164, 子供 V000111).
+- **Checks** (all pass):
+  - Each example is detected as its own pattern and no other N3 pattern.
+  - Each kana line passes the v1.90 kana-run check.
+  - Each linked Core Example is detected as the pattern.
+  - Every Japanese form in an English explanation also appears in the Chinese.
+  - ために and passive examples use only verbs the confirmed limits ALLOW.
+  - Detection-only patterns say so in their explanation.
+- **Review** (`web/data/v210-grammar-review.js`, `scripts/v210-grammar-review.js`):
+  - 51 items: 12 explanations, 36 examples, 2 LABEL rows (the てしまう and 間（に） English labels Claude reworded from the owner's notes) and 1 GENERATION row (そうだ not generated for かわいい or colour adjectives).
+  - Sheets: `V210-GRAMMAR-SHEET-001` (GP000037–042, 25 rows) and `-002` (GP000043–048, 26 rows).
+  - Decisions are ACCEPT, REVISE or REJECT. REVISE and REJECT need a note. An ACCEPT with a note becomes learner-facing only once it has a disposition in `web/data/v210-grammar-revisions.js`.
+- **Help wiring:** `web/data/v210-grammar-browser.js` is generated with accepted content only. It loads before `help-topics.js`, which appends its topics. It is empty now, so Help still has 71 topics. `tests/help-ui.test.js` now pins `help-topics.js?v=2101` and the load order.
+- Tests: `tests/v210-grammar-review.test.js`.
+
+## v2.10 — grammar sheets 001–002 returned: 51 ACCEPT, 16 owner corrections applied (2026-12-08)
+
+- **Imported** `V210-GRAMMAR-SHEET-001` (25) and `-002` (26) with `--date 2026-12-08`: all 51 ACCEPT, every row with a note. 16 notes are "Accept with correction"; the other 35 confirm the draft.
+- **Dispositions** (`web/data/v210-grammar-revisions.js`, all 51; generated from the drafts by exact-substring replacement, each phrase checked to occur once):
+  - 16 TEXT_REVISED, applied with the owner's wording:
+    - 9 explanations: HT000072, HT000073, HT000074, HT000077, HT000078, HT000080, HT000081, HT000082, HT000083.
+    - 5 examples: SG000012 (会議に遅れる instead of バスに遅れる; word links refreshed to 寝坊 V001008, 会議 V000706, 遅れる V000677), SG000014 (zh 損害), SG000017 (お茶は冷蔵庫で冷やしてあります), SG000025, SG000035 (translations).
+    - The GP000043 English label.
+    - The GP000047 そうだ generation reason. The exclusion list is unchanged: かわいい and six colour adjectives, now described as conservative generation exclusions, not grammatical prohibitions.
+  - 35 NO_CHANGE.
+  - **Claude's wording, for the owner to check:** two notes gave the English only, and Claude wrote the Chinese. HT000081: ことにする 著重做出決定這個動作，並不表示決定者不同. HT000083: the ようになる／ようにする contrast, reusing the owner's HT000080 Chinese 著重有意識的努力或安排. HT000078's examples are kept inside the owner's new English sentences, as the note asked.
+- **Labels:** `LABELS` in `v210-grammar-drafts.js` now stores the `proposed` text that went on the sheet, so its review snapshot stays fixed. The registry (`web/grammar-patterns.js`) carries the effective label: GP000043 labelEn is now the owner's text. The test checks that registry = accepted effective label.
+- **Browser data:** revised examples carry `words`; `browserData` uses them for `vocabularyIds`.
+- **Learner-facing:** 51/51 items. Help now has 83 topics: 71 + HT000072–HT000083 (N3, AI-drafted, owner-reviewed). Cache-bust: `grammar-patterns.js?v=2102`, `v210-grammar-browser.js?v=2102`.
+- **Tests:**
+  - `tests/v210-grammar-review.test.js` now checks the owner-revised content with the same checks as the drafts:
+    - kana line;
+    - detected as its own pattern only;
+    - word links are Master entries whose stems appear in the sentence;
+    - every English Japanese form also appears in the Chinese;
+    - the detection-only wording.
+  - The Help count and contiguity pins moved from 71 to 83 (`help-topics`, `source005-lexical-help`, `source005-semantic-help`).
+  - Full `npm test` passes.
+- **Next:** F21-004 (Practice and Planned Sessions for the N3 patterns).
+
+## v2.10 — F21-004: N3 grammar in Practice and Planned Sessions (2026-12-08)
+
+- **Verb limits in the page:** `scripts/v210-verb-limits.js browser` writes `web/data/v210-verb-limits-browser.js`, the owner-confirmed effective table (`import` now also rewrites it). It loads after `grammar-engine.js` and before Rule Explanation and Planned Session. The Grammar Engine still refuses ために, ようにする and the passive when no limits are passed.
+- **Variants:** `JapaneseGrammarEngine.V210_VARIANTS` lists the practised variants of each pattern:
+  - ことがある, ようにする, ことになる: dictionary form, negative.
+  - ようになる: potential first, then dictionary form, negative.
+  - The other patterns have one form.
+- **AC-F21-004-01, manual Practice:**
+  - The pattern menu offers 21 patterns: the earlier 12 plus the 9 generative N3 ones. The detection-only three are not offered.
+  - An N3 exercise draws the next word the pattern applies to under the limits: verbs, plus い/な-adjectives for ～そうだ. The variant rotates with the question number.
+  - The prompt names the input form when a pattern has several (辭書形 / ない形 / 可能形).
+  - `createGrammarRecall` takes an optional `options` argument and records `grammarVariant`. Earlier patterns build identical exercises.
+  - Rule Explanation (`web/rule-explanation.js`) regenerates the answer with the same limits and variant. It cites the pattern's owner-accepted Help topic (HT000072+), or reports unavailable if the answer or variant does not match.
+- **AC-F21-004-02, Planned Sessions:**
+  - The Session start panel has a checkbox "包含 N3 文法（暫定）/ Include N3 grammar (provisional)". It is off by default and remembered under `japanese-engine-n3-grammar-v1`.
+  - With the option on (`create(..., {n3Grammar:true})`), verb items rotate across the original six plus every N3 pattern the word takes, and adjective items across the v1.80 five plus ～そうだ. Noun items are unchanged.
+  - Unseen N3 patterns win the unseen tie-break, so an N3 learner meets them first.
+  - Each N3 item stores a `grammarVariant`. The variant rotates with practice and allocation counts and skips variants the word does not take.
+  - The session saves `n3Grammar: true`. Restore keeps or validates the saved pattern and variant, falling back per word class.
+  - **With the option off, sessions are byte-identical to v2.00:**
+    - checked against the previous `planned-session.js` on 300 random plans and histories, some with N3 attempts, and on restore;
+    - the fingerprint `f10622a9…` is pinned.
+- **AC-F21-004-03:** Progress records an N3 answer as a `grammar-recall` attempt with its pattern ID and input form. Earlier attempts and engines are unchanged.
+- **AC-F21-004-04:**
+  - Detection-only patterns are never generated.
+  - `analyze()` now reports N3 detections, all 12 patterns, in a separate `n3GrammarPatternIds`. The word page lists them with the example's other patterns.
+  - `grammarPatternIds` and traceability stay N5/N4, so sentence learning evidence is unchanged.
+- **Cache-bust:** grammar-engine, practice-engine, rule-explanation, planned-session, sentence-engine `?v=2102`; `app.js?v=2103`. The new app code sits inside `practiceExercise`, `renderPractice`, `makeSessionExercise` and `renderSession`, because tests extract those functions.
+- **Tests:**
+  - New `tests/v210-practice-sessions.test.js`:
+    - 9,028 word/variant exercises, each answer equal to the engine output and explained by the right Help topic;
+    - the limits hold;
+    - the default-session fingerprint;
+    - N3 session allocation and restore;
+    - progress;
+    - detection-only behaviour;
+    - in-page checks of Practice (all 9 patterns answered and recorded) and of an N3 session.
+  - Full `npm test` passes in 3 min 21 s.
+- **Design choice (Claude):** the N3 option is a learner opt-in on the session start, per AC-F21-004-02's "N3 filter or goal". The owner can ask for a different trigger, such as an N3 vocabulary filter or goal.
+- **Next:** R21-002 documentation alignment, then the owner's approval for version 2.10.0 (R21-003) and the release steps (R21-004).
+
+## v2.10 — grammar confirmation sheet, OD-5 usage-note link, R21-002 documentation (2026-12-08)
+
+- **Correction to the sheets 001–002 entry above:**
+  - The owner working agreement in `PROJECT_MEMORY.md` says wording Claude completes or interprets from a note goes on a confirmation sheet first. Three explanations were made learner-facing without one:
+    - HT000078: the owner's English restructured around the kept examples;
+    - HT000081: the ことにする contrast in both languages, and the Chinese;
+    - HT000083: the Chinese contrast, and the English sentence about gradual change fitted into the text.
+  - They are now held:
+    - `web/data/v210-grammar-confirm.js` lists them, with `CONFIRM` in `v210-grammar-revisions.js` describing exactly what Claude wrote.
+    - `accepted()` leaves out held items, and `status()` reports `awaitingConfirmation`.
+    - `scripts/v210-grammar-confirm.js sheet | import` handles the sheet, with the same import rules as the usage confirmation sheet: ACCEPT or REVISE with a reply; ambiguous answers and stale rows are refused.
+  - Exported `docs/reviews/owner-sheets/V210-GRAMMAR-CONFIRM-SHEET-001.csv` (3 rows). Until it returns:
+    - 48/51 items are learner-facing and Help has 80 topics.
+    - The Rule Explanation for ことになる (GP000046) and ようになる (GP000048) reports "unavailable". Their exercises still work.
+    - HT000078 (間（に）, detection-only) is not in Help.
+  - The Help tests now derive the v2.10 count from the generated browser file and require HT000001–071 contiguous, with v2.10 topics in order within HT000072–083. The F21-004 test allows held topics.
+- **AC-F21-005-05 (OD-5), previously not implemented:**
+  - The six teaching notes that name a grammar construction are ～てある (倉庫), ～てもらう (修理), ～と共に (共に), 二度と～ない (二度), 徐々に～なる (徐々に) and 延期になる (延期). Only ～てある was selected.
+  - 倉庫's usage note UN000494 now carries `grammarRefs: ['GP000042']`. The word page shows the HT000077 Help button beside the note, using the delegated `data-help-id` handler.
+  - The shared pipeline writes `grammarRefs` only when present, so the v1.80 and v2.00 browser files are byte-identical.
+  - The other five stay usage notes only.
+- **R21-002:**
+  - README status: v2.10 in development, draft PR #92.
+  - Roadmap: new v2.10 section.
+  - Requirements status table: F21-001/002/005/007 implemented; F21-003 notes the confirmation sheet; R21-002 implemented.
+  - Draft `docs/releases/v2.10.0.md`: patterns, usage-note counts, the study's result, owner decisions, and verification still to come.
+- Cache-bust: `v210-usage-notes-browser.js?v=2102`, `app.js?v=2104`. Full `npm test` passes.
+- **Next:**
+  - the owner returns `V210-GRAMMAR-CONFIRM-SHEET-001`;
+  - then version 2.10.0 (R21-003, owner approval);
+  - release acceptance (R21-004);
+  - merge, tag and release, each with owner approval.
+
+## v2.10 — grammar confirmation sheet returned (2026-12-08)
+
+- `V210-GRAMMAR-CONFIRM-SHEET-001`: HT000078, HT000081 and HT000083 all ACCEPT. The notes confirm the proposed text without changes. Imported with `node scripts/v210-grammar-confirm.js import … --date 2026-12-08`, which rewrote `web/data/v210-grammar-browser.js` (`?v=2103`).
+- All 51 grammar items are learner-facing, and Help has 83 topics (HT000072–HT000083 live). The ことになる and ようになる Rule Explanations are available again.
+- All v2.10 owner review is complete: usage sheets 001–006, the usage confirmation sheet, the grammar selection sheet, the verb-limits sheet, grammar sheets 001–002 and the grammar confirmation sheet.
+- Next: the owner's approval for version 2.10.0 (R21-003), then release acceptance (R21-004) and merge, tag and release, each with owner approval.
+
+## v2.10 — R21-003 version identity 2.10.0 (2026-12-08)
+
+- Owner approval: "Yes" to "Shall I set the version to 2.10.0 on the feature/v2.10-n3-grammar branch?"
+- `package.json` version is `2.10.0`. The three browser labels in `web/index.html` (title, header, footer) read `v2.10.0`.
+- `tests/v210-version-identity.test.js` replaces `tests/v200-version-identity.test.js` in `npm test`. The v2.00 test is listed as retired in `docs/development/retired-tests.md`; it pins 2.00.0, so it now fails by design.
+- Next: R21-004 release acceptance (npm test, the 15-stage local verifier, GitHub CI on PR #92). Merge, tag and release each need the owner's approval.
+
+## v2.10 — R21-004 release acceptance on 7cced7f (2026-12-08)
+
+- **`npm test`:** passes.
+- **Local verifier:** `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages.
+  - Output: "PASS: local verification at 7cced7fefe7978eb7c2bd20f7898e744ee8b97ed".
+  - Node v24.16.0, 304 s, results in `/tmp/v170-local-verification-j0tLSZ/`.
+  - The verifier refuses a detached HEAD, so it ran on a temporary branch `feature/v2.10-verify-7cced7f` in a clean worktree; both were removed afterwards.
+- **GitHub CI:** "Full regression (Node 22)" run 48016934103 on PR #92 head `7cced7f` passed.
+- **Release notes:** the verification section is filled in. This record is a documentation-only commit after `7cced7f`; CI reruns on it.
+- **Next:** the owner's approval to merge PR #92 into `main`, tag `v2.10.0` and publish the GitHub Release.

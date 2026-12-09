@@ -5,7 +5,8 @@ const gp=require('../web/grammar-patterns.js');
 const sp=require('../web/sentence-patterns.js');
 const ep=require('../web/expression-patterns.js');
 
-assert.strictEqual(help.topics.length,71,'38 prior Help topics, twenty-five append-only v1.70 topics, two v1.80 adjective topics and six v1.80 grammar topics');
+const v210Topics=require('../web/data/v210-grammar-browser.js').topics.length;
+assert.strictEqual(help.topics.length,71+v210Topics,'38 prior Help topics, twenty-five append-only v1.70 topics, two v1.80 adjective topics, six v1.80 grammar topics and the owner-accepted (and, where needed, confirmed) v2.10 N3 grammar topics HT000072–HT000083');
 const af=require('../web/adjective-forms.js');
 assert.deepStrictEqual(help.topics.slice(0,29).map(t=>t.id),Array.from({length:29},(_,i)=>`HT${String(i+1).padStart(6,'0')}`),'released Help IDs retain their order');
 assert.deepStrictEqual(help.topics.slice(0,30).map(t=>t.id),Array.from({length:30},(_,i)=>`HT${String(i+1).padStart(6,'0')}`),'v0.8.1 Help IDs retain their order');
@@ -47,4 +48,5 @@ for(const id of ['EP000001','EP000002','EP000003','EP000004','EP000005','EP00000
 console.log('PASS: 38 controlled Help topics; released IDs stable; GP000022/GP000023 linked to bilingual ～ば／～たら Help');
 
 assert.deepStrictEqual(help.topics.slice(38,63).map(t=>t.id),Array.from({length:25},(_,i)=>'HT'+String(i+39).padStart(6,'0')),'v1.70 Help topics are append-only and sequential');
-assert.deepStrictEqual(help.topics.slice(63).map(t=>t.key),['adjectiveConjugation','adjectiveTeConditional','teDeConnective','nodeReason','niNaruKuNaru','naideKudasai','gaContrast','tokiWhen'],'v1.80 Help topics are appended after v1.70');
+assert.deepStrictEqual(help.topics.slice(63,71).map(t=>t.key),['adjectiveConjugation','adjectiveTeConditional','teDeConnective','nodeReason','niNaruKuNaru','naideKudasai','gaContrast','tokiWhen'],'v1.80 Help topics are appended after v1.70');
+assert(help.topics.slice(71).every((t,i,a)=>/^HT0000(7[2-9]|8[0-3])$/.test(t.id)&&(!i||a[i-1].id<t.id)),'v2.10 N3 grammar topics (HT000072–083, in order) are appended after v1.80');

@@ -3,11 +3,12 @@
     typeof module==='object'&&module.exports?require('./conjugation-forms.js'):root.JapaneseConjugationForms,
     typeof module==='object'&&module.exports?require('./morphology-engine.js'):root.JapaneseMorphologyEngine,
     typeof module==='object'&&module.exports?require('./help-engine.js'):root.JapaneseHelpEngine,
-    typeof module==='object'&&module.exports?require('./grammar-engine.js'):root.JapaneseGrammarEngine
+    typeof module==='object'&&module.exports?require('./grammar-engine.js'):root.JapaneseGrammarEngine,
+    typeof module==='object'&&module.exports?require('./data/v210-verb-limits-browser.js'):root.JapaneseV210VerbLimits
   );
   if(typeof module==='object'&&module.exports)module.exports=api;
   else root.JapaneseRuleExplanation=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(forms,morphology,help,grammar){
+})(typeof globalThis!=='undefined'?globalThis:this,function(forms,morphology,help,grammar,v210Limits){
   const EMPTY=Object.freeze([]);
   function unavailable(){
     return Object.freeze({status:'unavailable',references:Object.freeze({cfIds:EMPTY,gpIds:EMPTY,spIds:EMPTY,epIds:EMPTY,htIds:EMPTY}),explanation:Object.freeze({zhTW:'',en:''})});
@@ -31,6 +32,26 @@
         status:'applicable',
         references:Object.freeze({cfIds:Object.freeze(input&&/^CF/.test(input)?[input]:[]),gpIds:Object.freeze([id]),spIds:EMPTY,epIds:EMPTY,htIds:Object.freeze(topics.map(t=>t.id))}),
         explanation:Object.freeze({zhTW:topics.map(x=>x.summaryZhTW).join(' '),en:topics.map(x=>x.summaryEn).join(' ')})
+      });
+    }
+    // v2.10 F21-004: generative N3 patterns. The answer must equal the Grammar Engine's output for the exercise's variant
+    // under the owner-confirmed verb limits; the explanation is the pattern's owner-accepted Help topic (HT000072+).
+    if(grammar.V210_IDS&&grammar.V210_IDS.includes(exercise.grammarPatternId)){
+      const id=exercise.grammarPatternId;
+      if(!vocabulary||!vocabulary.id||exercise.vocabularyId!==vocabulary.id||typeof exercise.answer!=='string'||!v210Limits||!v210Limits.limits)return unavailable();
+      const variant=exercise.grammarVariant||null;
+      if(!(grammar.V210_VARIANTS[id]||[]).includes(variant))return unavailable();
+      let generated;
+      try{generated=grammar.apply(vocabulary,id,{limits:v210Limits.limits,variant});}catch(_){return unavailable();}
+      if(!generated||generated.grammarPatternId!==id||generated.sourceVocabularyId!==vocabulary.id||
+         generated.surface!==exercise.answer||(exercise.inputFormId||null)!==(generated.inputFormId||null))return unavailable();
+      const topics=help.getTopicsForGrammar(id);
+      if(topics.length!==1)return unavailable();
+      const input=generated.inputFormId;
+      return Object.freeze({
+        status:'applicable',
+        references:Object.freeze({cfIds:Object.freeze(input&&/^CF/.test(input)?[input]:[]),gpIds:Object.freeze([id]),spIds:EMPTY,epIds:EMPTY,htIds:Object.freeze(topics.map(t=>t.id))}),
+        explanation:Object.freeze({zhTW:topics[0].summaryZhTW,en:topics[0].summaryEn})
       });
     }
     if(exercise.grammarPatternId==='GP000006'){

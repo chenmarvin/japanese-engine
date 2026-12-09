@@ -217,3 +217,19 @@ Requirements baseline: `docs/requirements/v2.00-requirements.md`. Owner decision
 - [x] R20-004 — Release acceptance: npm test, 15-stage local verifier and GitHub CI run 47500597282 passed on `d36a91f`; merged as `930af67` (PR #88, tree identical); tag `v2.00.0`; GitHub release published (2026-12-05).
 
 Promotion, merge, version change, tag and release each require explicit owner authorization.
+
+## v2.10 — N3 grammar (provisional) and usage notes (in development)
+
+Requirements baseline: `docs/requirements/v2.10-requirements.md` (approved 2026-12-07; the owner accepted every recommendation, OD-1 to OD-8). The scope is 12 N3 grammar patterns chosen by the owner from a ranked inventory and labelled "N3 (provisional)"; three grammar example sentences per pattern; usage notes from the 245 v2.00 teaching notes; and a selection-yield study instead of new words (Master stays 3,750). Work branch: `feature/v2.10-n3-grammar`, draft PR #92.
+
+- [x] R21-001 — Requirements baseline approved (2026-12-07).
+- [x] R21-002 — Documentation alignment: README, roadmap, project memory and requirements describe v2.00.0 as released and v2.10 as current; draft release notes `docs/releases/v2.10.0.md` (2026-12-08).
+- [x] F21-007 — Tooling: verifier on `feature/v2.10-*`, CI through PR #92; shared usage-note pipeline and sheet import rules (v1.90/v2.00 outputs unchanged); suite 3 min 21 s (2026-12-08).
+- [x] F21-005 — Usage notes: all 245 teaching notes accounted for, 235 drafted (UN000354–UN000588) and 10 recorded with reasons; six usage sheets and one confirmation sheet decided; all 235 learner-facing (588 usage notes in all) (2026-12-07).
+- [x] F21-006 — Selection-yield study: newspaper-rank ordering exhausted (5.3% selected); band 49 (83.0%) and ichi1 ordering (55.3%) reach words Master lacks; the recommendation is for the owner to decide in the next vocabulary release (2026-12-07).
+- [x] F21-001 — Grammar inventory of 32 ranked candidates; owner selection sheet: 12 SELECT (GP000037–GP000048), 20 NOT NOW (2026-12-07).
+- [x] F21-002 — The 12 patterns in the registry and Grammar Engine (9 generative, 3 detection-only); owner-confirmed verb limits for ために, ようにする and the passive (145 verbs); detection rules, existing GP000001–036 detection unchanged (hash-checked) (2026-12-07).
+- [x] F21-003 — 12 explanations (HT000072–HT000083) and 36 grammar examples (SG000001–SG000036), AI-drafted by Claude Opus 5.5; grammar sheets 001–002 all ACCEPT, 16 owner corrections applied (2026-12-08). `V210-GRAMMAR-CONFIRM-SHEET-001`: the 3 explanations whose wording Claude completed from notes, all ACCEPT (2026-12-08). All owner review for v2.10 is complete.
+- [x] F21-004 — Practice offers the 9 generative patterns; Planned Sessions add them with the learner's "Include N3 grammar" option (default sessions unchanged); detection-only patterns in sentence analysis and Help (2026-12-08).
+- [x] R21-003 — Version identity 2.10.0 (owner approval 2026-12-08).
+- [ ] R21-004 — Release acceptance: npm test, 15-stage local verifier and GitHub CI run 48016934103 pass on `7cced7f` (2026-12-08); merge, tag and release await owner approval.

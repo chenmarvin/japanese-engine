@@ -12,9 +12,9 @@ const cases=[
  ['S001395','HT000036','実際の結果は私たちの予想から大きくかけ離れていました。']
 ];
 
-assert.strictEqual(help.topics.length,71); // v1.80 adds HT000064–HT000071 (adjective conjugation, grammar)
+assert.strictEqual(help.topics.length,71+require('../web/data/v210-grammar-browser.js').topics.length); // v1.80 adds HT000064–HT000071; v2.10 adds accepted HT000072–HT000083
 assert.deepStrictEqual(
- help.topics.map(t=>t.id),
+ help.topics.slice(0,71).map(t=>t.id),
  Array.from({length:71},(_,i)=>'HT'+String(i+1).padStart(6,'0'))
 );
 

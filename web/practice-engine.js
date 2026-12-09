@@ -13,11 +13,16 @@ function createMorphologyRecall(vocabulary,morphology,form,locale='zh-TW'){
   const formId=target.id||target.key,label=locale==='en'?(target.labelEn||target.key):(target.labelZhTW||target.key);
   return Object.freeze({type:'morphology-recall',vocabularyId:vocabulary.id,morphologyType:generated.type,formId,prompt:`${vocabulary.japanese} → ${label}`,answer:target.surface,acceptedAnswers:Object.freeze([...new Set([target.surface,target.reading].filter(Boolean))])});
 }
-function createGrammarRecall(vocabulary,grammar,patterns,patternId,locale='zh-TW'){
+// v2.10 F21-004: options are passed to the Grammar Engine (N3 patterns need options.limits, the owner-confirmed verb
+// limits; options.variant picks negative / potential). When a pattern has several variants the prompt names the input form.
+const VARIANT_LABELS=Object.freeze({default:{zh:'辭書形',en:'dictionary form'},negative:{zh:'ない形',en:'ない form'},potential:{zh:'可能形',en:'potential form'}});
+function createGrammarRecall(vocabulary,grammar,patterns,patternId,locale='zh-TW',options=null){
   if(!vocabulary||!grammar||!patterns||!patternId)throw new Error('vocabulary, grammar, patterns, and patternId are required');
   const pattern=patterns.getById(patternId);if(!pattern)throw new Error('unknown grammar pattern');
-  const generated=grammar.apply(vocabulary,patternId),label=locale==='en'?pattern.labelEn:pattern.labelZhTW;
-  return Object.freeze({type:'grammar-recall',vocabularyId:vocabulary.id,grammarPatternId:pattern.id,inputFormId:generated.inputFormId||null,prompt:`${vocabulary.japanese} → ${pattern.patternJa} · ${label}`,answer:generated.surface,acceptedAnswers:Object.freeze([...new Set([generated.surface,generated.reading].filter(Boolean))])});
+  const generated=options?grammar.apply(vocabulary,patternId,options):grammar.apply(vocabulary,patternId),label=locale==='en'?pattern.labelEn:pattern.labelZhTW;
+  const variants=grammar.V210_VARIANTS&&grammar.V210_VARIANTS[patternId],variant=options&&options.variant||null;
+  const hint=variants&&variants.length>1?' · '+VARIANT_LABELS[variant||'default'][locale==='en'?'en':'zh']:'';
+  return Object.freeze({type:'grammar-recall',vocabularyId:vocabulary.id,grammarPatternId:pattern.id,inputFormId:generated.inputFormId||null,...(variants?{grammarVariant:variant}:{}),prompt:`${vocabulary.japanese} → ${pattern.patternJa} · ${label}${hint}`,answer:generated.surface,acceptedAnswers:Object.freeze([...new Set([generated.surface,generated.reading].filter(Boolean))])});
 }
 function check(exercise,response){if(!exercise||!Array.isArray(exercise.acceptedAnswers))throw new Error('invalid exercise');const actual=normalize(response);return Object.freeze({correct:exercise.acceptedAnswers.some(x=>normalize(x)===actual),expected:exercise.answer,response:String(response??'')});}
 return Object.freeze({normalize,createVocabularyRecall,createMorphologyRecall,createGrammarRecall,check});
