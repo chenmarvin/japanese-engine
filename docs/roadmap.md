@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v2.00.0 is the latest release (section below).
+Current status: v2.10.0 is the latest release (section below).
 
 ### v1.50 integrated learning
 
@@ -218,9 +218,9 @@ Requirements baseline: `docs/requirements/v2.00-requirements.md`. Owner decision
 
 Promotion, merge, version change, tag and release each require explicit owner authorization.
 
-## v2.10 — N3 grammar (provisional) and usage notes (in development)
+## v2.10 — N3 grammar (provisional) and usage notes (released 2026-12-09)
 
-Requirements baseline: `docs/requirements/v2.10-requirements.md` (approved 2026-12-07; the owner accepted every recommendation, OD-1 to OD-8). The scope is 12 N3 grammar patterns chosen by the owner from a ranked inventory and labelled "N3 (provisional)"; three grammar example sentences per pattern; usage notes from the 245 v2.00 teaching notes; and a selection-yield study instead of new words (Master stays 3,750). Work branch: `feature/v2.10-n3-grammar`, draft PR #92.
+Requirements baseline: `docs/requirements/v2.10-requirements.md` (approved 2026-12-07; the owner accepted every recommendation, OD-1 to OD-8). The scope is 12 N3 grammar patterns chosen by the owner from a ranked inventory and labelled "N3 (provisional)"; three grammar example sentences per pattern; usage notes from the 245 v2.00 teaching notes; and a selection-yield study instead of new words (Master stays 3,750). Merged from `feature/v2.10-n3-grammar` through PR #92.
 
 - [x] R21-001 — Requirements baseline approved (2026-12-07).
 - [x] R21-002 — Documentation alignment: README, roadmap, project memory and requirements describe v2.00.0 as released and v2.10 as current; draft release notes `docs/releases/v2.10.0.md` (2026-12-08).
@@ -232,4 +232,4 @@ Requirements baseline: `docs/requirements/v2.10-requirements.md` (approved 2026-
 - [x] F21-003 — 12 explanations (HT000072–HT000083) and 36 grammar examples (SG000001–SG000036), AI-drafted by Claude Opus 5.5; grammar sheets 001–002 all ACCEPT, 16 owner corrections applied (2026-12-08). `V210-GRAMMAR-CONFIRM-SHEET-001`: the 3 explanations whose wording Claude completed from notes, all ACCEPT (2026-12-08). All owner review for v2.10 is complete.
 - [x] F21-004 — Practice offers the 9 generative patterns; Planned Sessions add them with the learner's "Include N3 grammar" option (default sessions unchanged); detection-only patterns in sentence analysis and Help (2026-12-08).
 - [x] R21-003 — Version identity 2.10.0 (owner approval 2026-12-08).
-- [ ] R21-004 — Release acceptance: npm test, 15-stage local verifier and GitHub CI run 48016934103 pass on `7cced7f` (2026-12-08); merge, tag and release await owner approval.
+- [x] R21-004 — Release acceptance: npm test, 15-stage local verifier and GitHub CI run 48016934103 passed on `7cced7f`; merged as `a8fd415` (PR #92, tree identical to `05580f6`); tag `v2.10.0`; GitHub Release published (2026-12-09).
