@@ -22,7 +22,9 @@ function createGrammarRecall(vocabulary,grammar,patterns,patternId,locale='zh-TW
   const generated=options?grammar.apply(vocabulary,patternId,options):grammar.apply(vocabulary,patternId),label=locale==='en'?pattern.labelEn:pattern.labelZhTW;
   // v2.20 F22-006: the generative N5/N4 patterns carry variants the same way.
   const variants=(grammar.V210_VARIANTS&&grammar.V210_VARIANTS[patternId])||(grammar.V220_VARIANTS&&grammar.V220_VARIANTS[patternId]),variant=options&&options.variant||null;
-  const hint=variants&&variants.length>1?' · '+VARIANT_LABELS[variant||'default'][locale==='en'?'en':'zh']:'';
+  let hint=variants&&variants.length>1?' · '+VARIANT_LABELS[variant||'default'][locale==='en'?'en':'zh']:'';
+  // v2.20 owner correction (GP000016-answerForms): ～てくれる／～てくれます names the form asked for.
+  if(patternId==='GP000017')hint=' · '+(options&&options.polite?(locale==='en'?'polite form (～てくれます)':'丁寧形（～てくれます）'):(locale==='en'?'plain form (～てくれる)':'普通形（～てくれる）'));
   return Object.freeze({type:'grammar-recall',vocabularyId:vocabulary.id,grammarPatternId:pattern.id,inputFormId:generated.inputFormId||null,...(variants?{grammarVariant:variant}:{}),prompt:`${vocabulary.japanese} → ${pattern.patternJa} · ${label}${hint}`,answer:generated.surface,acceptedAnswers:Object.freeze([...new Set([generated.surface,generated.reading].filter(Boolean))])});
 }
 function check(exercise,response){if(!exercise||!Array.isArray(exercise.acceptedAnswers))throw new Error('invalid exercise');const actual=normalize(response);return Object.freeze({correct:exercise.acceptedAnswers.some(x=>normalize(x)===actual),expected:exercise.answer,response:String(response??'')});}

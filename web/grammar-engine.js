@@ -117,12 +117,27 @@
   // (V210-VERB-LIMITS-SHEET-001; ようにしない for the negative variants). Claude's decision, put to the owner as a
   // generation decision on a V220 grammar sheet.
   const V220_VOLITIONAL={GP000015:true,GP000016:true,GP000029:true};
+  // Owner correction (V220-GRAMMAR-SHEET-002, GP000015-volitionalLimits): the ようにする limits are only a first, conservative
+  // filter. Intention, decision and trial also need a controllable action: verbs below are not generated for them (the
+  // list is Claude's, put to the owner on V220-GRAMMAR-CONFIRM-SHEET-002). A negative variant needs both the ようにする and
+  // the ようにしない limit to allow the verb. Exclusions are generation safeguards, not grammatical prohibitions.
+  const NONCONTROL=new Set(['分かる','できる','いる','思う','知る','死ぬ','始まる','終わる','忘れる','止まる','遅れる','変わる','聞こえる','見える',
+   '心配する','承知する','滑る','ぬれる','びっくりする','負ける','間違える','間に合う','喜ぶ','ぶつかる','落とす','なくす','憧れる','安らぐ','悔やむ',
+   '懐かしむ','恐れる','群れる','経る','しくじる','哀れむ','感じる','察する','落ち着く','広がる','捕まる','悲しむ','嫌う','通じる','含む','苦しむ','焦る',
+   '勝る','合う','望む','嫌がる','愛する','怒る','泣く','構う','傷める','汚す','意気込む','ひっくり返る','めぐり合う','引き起こす','はみ出す','行き過ぎる','詰まらせる']);
+  // Harmful acts are not put in intention, decision or trial items (殺すつもりです).
+  const HARMFUL=new Set(['殺す','盗む','殴る','襲う','奪う','虐げる','いじめる','裏切る']);
+  // ～てみる also needs an action one can try out and see.
+  const TRIAL_SKIP=new Set(['退院する','諦める','遠慮する','別れる']);
   // Generation decisions (also put to the owner): stative verbs, where the pattern makes an unnatural practice item
   // (あってから, あった後で, あってくれる, あり始める), are not generated for Vた後で, ～てくれる, ～てから or ～始める;
   // ～ば, ～たら and ～ても stay open (あれば, あったら, あっても). Honorific and humble verbs are not generated for
   // ～てくれる, whose respectful form is ～てくださる.
+  // Owner correction (GP000030-stativeSkip): pattern-specific default exclusions where a context-free item would be
+  // unnatural, not a claim that the verbs are incompatible (理由が分かってから, 意味が分かり始める are natural in context);
+  // a combination is whitelisted only with a validated, sense-appropriate template, which v2.20 does not have.
   const STATIVE_SKIP=new Set(['ある','いる','要る','できる','分かる','違う','異なる','関する','対する','属する','反する']);
-  const STATIVE_PATTERNS=new Set(['GP000011','GP000017','GP000026','GP000030']);
+  const STATIVE_SKIP_BY_PATTERN=Object.freeze({GP000011:STATIVE_SKIP,GP000017:STATIVE_SKIP,GP000026:STATIVE_SKIP,GP000030:STATIVE_SKIP});
   const KEIGO_SKIP=new Set(['いただく','いらっしゃる','伺う','おいでになる','おっしゃる','くださる','差し上げる','参る','召し上がる','申し上げる','申す','致す','拝見する']);
   function applyV220(v,p,options){
     const variant=(options&&options.variant)||null,neg=variant==='negative';
@@ -138,8 +153,13 @@
      if(p.id==='GP000022'&&isI){const f=adjForm(v,'conditional');if(!f.surface.endsWith('ければ'))throw new Error('Unexpected conditional form '+f.surface);return out(f.formDefinitionId,f.surface,f.reading,f.surface,f.reading,'i-adjective');}
      throw new Error(p.id+' requires a verb');
     }
-    if(V220_VOLITIONAL[p.id])v210Limit(v,p,neg?'youNiSuruNegative':'youNiSuru',options);
-    if(STATIVE_PATTERNS.has(p.id)&&STATIVE_SKIP.has(v.japanese))throw new Error(p.id+' is not generated for the stative verb '+v.japanese);
+    if(V220_VOLITIONAL[p.id]){
+     v210Limit(v,p,'youNiSuru',options);if(neg)v210Limit(v,p,'youNiSuruNegative',options);
+     if(NONCONTROL.has(v.japanese))throw new Error(p.id+' needs a controllable action; not generated for '+v.japanese);
+     if(HARMFUL.has(v.japanese))throw new Error(p.id+' is not generated for the harmful act '+v.japanese);
+     if(p.id==='GP000016'&&TRIAL_SKIP.has(v.japanese))throw new Error('～てみる needs an action one can try; not generated for '+v.japanese);
+    }
+    if(STATIVE_SKIP_BY_PATTERN[p.id]&&STATIVE_SKIP_BY_PATTERN[p.id].has(v.japanese))throw new Error(p.id+' is not generated for the stative verb '+v.japanese);
     if(p.id==='GP000017'&&KEIGO_SKIP.has(v.japanese))throw new Error('～てくれる is not generated for the honorific or humble verb '+v.japanese);
     const dict=()=>formById(v,'CF001'),nai=()=>{const f=formById(v,'CF003');if(!f.surface.endsWith('ない'))throw new Error('CF003 must end in ない');return f;};
     switch(p.id){
@@ -189,5 +209,5 @@
     const ids=new Set([...GENERATIVE_IDS,...(options&&options.includeV180?V180_IDS:[]),...(options&&options.includeV210?V210_IDS:[]),...(options&&options.includeV220?V220_IDS:[])]);
     return patternRegistry.patterns.filter(p=>ids.has(p.id)).map(p=>{try{return apply(v,p.id,options);}catch(e){if(V180_IDS.has(p.id)||V210_IDS.has(p.id)||V220_IDS.has(p.id))return null;throw e;}}).filter(Boolean);
   }
-  return Object.freeze({apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS,V220_IDS:Object.freeze([...V220_IDS]),V220_VARIANTS,V220_STATIVE_SKIP:Object.freeze([...STATIVE_SKIP]),V220_KEIGO_SKIP:Object.freeze([...KEIGO_SKIP])});
+  return Object.freeze({apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS,V220_IDS:Object.freeze([...V220_IDS]),V220_VARIANTS,V220_STATIVE_SKIP:Object.freeze([...STATIVE_SKIP]),V220_NONCONTROL:Object.freeze([...NONCONTROL]),V220_HARMFUL:Object.freeze([...HARMFUL]),V220_TRIAL_SKIP:Object.freeze([...TRIAL_SKIP]),V220_KEIGO_SKIP:Object.freeze([...KEIGO_SKIP])});
 });

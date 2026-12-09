@@ -17,17 +17,21 @@ function create({release,drafts,revisions,reviewStore,storeData,schema}){
  const SHEET=new RegExp('^'+release+'-GRAMMAR-CONFIRM-SHEET-\\d{3}$');
  function items(){
   const byHelp=new Map(drafts.prepare().patterns.map(p=>[p.helpId,p]));
+  // v2.20 F22-006: generation decisions (English text, revisions {text}) can be confirmed too.
+  const byGen=new Map((drafts.prepare().generation||[]).map(g=>[g.id,g]));
   const table=new Map(revisions.REVISIONS.map(r=>[r[0],r])),notes=new Map(reviewStore.decisions.map(e=>[e.itemId,e.ownerNote]));
   const gp=require('../grammar-patterns.js');
   return Object.entries(revisions.CONFIRM).map(([id,what])=>{
-   const d=byHelp.get(id),r=table.get(id);
+   const g=byGen.get(id),r=table.get(id);
+   if(g&&r&&r[1]==='TEXT_REVISED')return {itemId:id,gpId:g.gpId,patternJa:gp.getById(g.gpId).patternJa,ownerNote:notes.get(id)||'',draftZh:'',draftEn:g.text,zhTW:'',en:r[3].text,what};
+   const d=byHelp.get(id);
    if(!d||!r||r[1]!=='TEXT_REVISED')throw new Error('Confirmation item without a draft explanation or TEXT_REVISED row: '+id);
    return {itemId:id,gpId:d.gpId,patternJa:gp.getById(d.gpId).patternJa,ownerNote:notes.get(id)||'',draftZh:d.summaryZhTW,draftEn:d.summaryEn,
     zhTW:r[3].summaryZhTW,en:r[3].summaryEn,what};
   });
  }
  function validateEntry(e){
-  if(!e||!SHEET.test(e.sheetId||'')||!Number.isInteger(e.sheetRow)||!/^HT\d{6}$/.test(e.itemId||'')||!DECISIONS.includes(e.decision)||
+  if(!e||!SHEET.test(e.sheetId||'')||!Number.isInteger(e.sheetRow)||!/^(HT\d{6}|GP\d{6}-[A-Za-z]+)$/.test(e.itemId||'')||!DECISIONS.includes(e.decision)||
    e.reviewerType!=='OWNER'||e.reviewerId!=='PROJECT_OWNER'||!/^\d{4}-\d{2}-\d{2}$/.test(e.reviewDate||'')||!/^[a-f0-9]{64}$/.test(e.snapshot||'')||
    typeof e.ownerNote!=='string')throw new Error('Invalid owner grammar confirmation');
   return e;

@@ -451,6 +451,61 @@
       "reviewDate": "2026-12-09",
       "snapshot": "3b4494896064c1327d48c8fc077f89b33fb2001eab0068b5fd8c7acc856c5a9f",
       "ownerNote": "Owner: Accept; Natural near-miss example; both translations and kana match. The wallet was not forgotten."
+    },
+    {
+      "sheetId": "V220-GRAMMAR-SHEET-002",
+      "sheetRow": 1,
+      "itemId": "GP000015-volitionalLimits",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-09",
+      "snapshot": "9da81362757cccbcf707525d73a266602c2bbd9ca89448e343236ef233e239d1",
+      "ownerNote": "Owner: Accept with correction; use the final accepted V210 verb-limits decisions (including owner-note overrides) as an initial conservative filter, not as a sufficient or equivalent eligibility test. ようにする／ようにしない can describe arranging a result or preventing an event even when the embedded verb is non-volitional (分かるようにする), whereas the intention/decision/trial senses require a contextually controllable or adoptable action or state. Apply separate positive/negative eligibility checks for つもり and ことにする, and a trial-action check for てみる; a negative ようにしない ALLOW alone does not license a negative intention/decision. Keep 降る・分かる・ある・できる excluded from context-free generation by default. Context-supported exceptions may be explicitly whitelisted (明日は家にいるつもりです、しばらくここにいてみます、今日は家にいることにする). Exclusions are generation safeguards, not absolute grammatical prohibitions. Do not expand the automatic pool without a natural, sense-appropriate template."
+    },
+    {
+      "sheetId": "V220-GRAMMAR-SHEET-002",
+      "sheetRow": 2,
+      "itemId": "GP000016-answerForms",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-09",
+      "snapshot": "663fd102e0ffd6707da367872d020f79f2ecf8f55d3c6ef1359439a1972e13ea",
+      "ownerNote": "Owner: Accept with correction; retain the stated target forms for this practice mode. For GP000017, although the heading includes both ～てくれる and ～てくれます, explicitly identify ～てくれる as the target when testing that plain form; if the prompt asks for the polite form, accept ～てくれます instead. For Vた後で, ～てから, ～ば, ～たら and ～ても, the target is the appropriate connective/conditional form, not necessarily the register of the whole sentence. Accept correct kanji/kana equivalents of the intended answer, including conventional orthographic variants only when the reading, morphology and target meaning match; do not automatically accept different inflections, homophones or register mismatches. Keep ～てみます and ～つもりです polite and ～ことにする／～始める plain for these explicitly specified targets."
+    },
+    {
+      "sheetId": "V220-GRAMMAR-SHEET-002",
+      "sheetRow": 3,
+      "itemId": "GP000017-keigoSkip",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-09",
+      "snapshot": "cb6029a43cfdc537a277a7519862199bcb22244c646d403f4d937f5e1af0e8de",
+      "ownerNote": "Owner: Accept; retain the listed honorific and humble verbs as a conservative exclusion for context-free ～てくれる generation. ～てくださる is its respectful counterpart when honoring the benefactor. Honorific choice depends on the subject, beneficiary and social relationship; this filter is not a claim that every listed verb is grammatically incompatible with てくれる or that てくださる can replace it in every context. Curated examples may be separately validated."
+    },
+    {
+      "sheetId": "V220-GRAMMAR-SHEET-002",
+      "sheetRow": 4,
+      "itemId": "GP000022-adjectives",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-09",
+      "snapshot": "fb1df5e91ccdf1a666d75d86b6f6217dc2a31ffcc672761b8ea4d7c31c1e83ab",
+      "ownerNote": "Owner: Accept with correction; retain the current generation scope (～ば: い-adjectives only; ～たら／～ても: both adjective classes; no noun generation in these ten patterns). Align the rationale with the accepted GP000022 explanation: な-adjectives and nouns can form conditions with なら（ば） or the more formal であれば (静かならば／静かであれば、学生ならば／学生であれば); なら is also a related construction with its own uses. Excluding these forms is a deliberate practice-scope choice, not a grammatical prohibition. Nouns can also take だったら and でも (学生だったら、学生でも); their exclusion is likewise scope-only. Keep the い-adjective and な-adjective examples as written."
+    },
+    {
+      "sheetId": "V220-GRAMMAR-SHEET-002",
+      "sheetRow": 5,
+      "itemId": "GP000030-stativeSkip",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-09",
+      "snapshot": "7eacf3e2eb8ecb2a7b8c6be80fa276a190e686fd400bcd3ad67c0afa6f14b9b3",
+      "ownerNote": "Owner: Accept with correction; replace the blanket stative-verb rationale with pattern-specific conservative generation rules. Some listed verbs form natural temporal or inchoative expressions with suitable context: 理由が分かってから判断する、事情が分かった後で説明する、意味が分かり始める、先生が私の気持ちを分かってくれた. Thus 分かる must not be described as intrinsically incompatible with any of these four patterns. Retain default exclusion where a context-free template would be unnatural (あり始める etc.); whitelist natural combinations only with sense-appropriate validated templates, not a blanket group-level ALLOW. Conditional practice ～ば／～たら／～ても remains available with context-valid subjects and predicates. These are pedagogical generation limits, not general grammatical rules."
     }
   ]
 }

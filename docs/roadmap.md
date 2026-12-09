@@ -242,7 +242,7 @@ Requirements baseline: `docs/requirements/v2.20-requirements.md` (approved 2026-
 - [x] R22-002 — Documentation alignment: README, roadmap, project memory and requirements describe v2.10.0 as released and v2.20 as current; draft release notes `docs/releases/v2.20.0.md` (2026-12-09).
 - [ ] F22-007 — Tooling: verifier on `feature/v2.20-*` (done 2026-12-09), CI through the v2.20 PR; shared pipelines with earlier outputs unchanged.
 - [ ] F22-005 — Explanations, examples and Help topics for the 24 N5/N4 patterns: drafts done; `V220-GRAMMAR-SHEET-001` returned (41 ACCEPT, 19 owner corrections applied); `V220-GRAMMAR-CONFIRM-SHEET-001` all ACCEPT; all 41 items learner-facing, Help 107 topics (2026-12-09).
-- [ ] F22-006 — Generators and Practice for the 10 generative N5/N4 patterns; default Planned Sessions: implemented, 8,052 word/variant items, earlier generators / CF / AF / detection hash-unchanged; five generation decisions on `V220-GRAMMAR-SHEET-002` (2026-12-09).
+- [ ] F22-006 — Generators and Practice for the 10 generative N5/N4 patterns; default Planned Sessions: implemented, 7,647 word/variant items, earlier generators / CF / AF / detection hash-unchanged; `V220-GRAMMAR-SHEET-002` returned (5 ACCEPT with corrections, applied); revised decisions on `V220-GRAMMAR-CONFIRM-SHEET-002` (2026-12-09).
 - [ ] F22-001 — Candidate ordering (ichi1 first, then band 49).
 - [ ] F22-002 — Selection and complete-entry drafts (750 words).
 - [ ] F22-003 — Owner review sheets, overlays and confirmation sheet.

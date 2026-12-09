@@ -54,7 +54,9 @@ for(const [id,n] of [['V220-GRAMMAR-SHEET-001',41],['V220-GRAMMAR-SHEET-002',5]]
 // AC-F22-005-07: only ACCEPT is learner-facing; the browser file carries accepted content only.
 // Owner notes (V220-GRAMMAR-SHEET-001, 2026-12-09): every item has a disposition; revised content passes the draft checks.
 const revs=require('../web/data/v220-grammar-revisions.js'),M2=new Map(require('../web/data/master-vocabulary.js').entries.map(e=>[e.id,e]));
-assert.deepStrictEqual(revs.REVISIONS.map(r=>r[0]).sort(),items.filter(i=>i.kind!=='GENERATION').map(i=>i.id).sort());
+assert.deepStrictEqual(revs.REVISIONS.map(r=>r[0]).sort(),items.map(i=>i.id).sort());
+// V220-GRAMMAR-SHEET-002 (2026-12-09): all five generation decisions ACCEPT with corrections; revised texts await confirmation.
+for(const i of items.filter(i=>i.kind==='GENERATION')){const r=revs.REVISIONS.find(x=>x[0]===i.id);assert.strictEqual(r[1],'TEXT_REVISED');assert(r[3].text&&i.id in revs.CONFIRM,i.id);}
 const accNow=new Map(review.accepted(undefined,new Set()).map(i=>[i.id,i]));
 for(const r of revs.REVISIONS){
  assert(['TEXT_REVISED','NO_CHANGE'].includes(r[1]));if(r[1]==='NO_CHANGE'){assert.deepStrictEqual(r[3],{});continue;}
@@ -70,16 +72,16 @@ assert.strictEqual(accNow.get('HT000107').content.titleJa,gp.getById('GP000034')
 // Wording Claude completed from a note waits for V220-GRAMMAR-CONFIRM-SHEET.
 const confirm=require('../web/data/v220-grammar-confirm.js');
 assert.deepStrictEqual(confirm.items().map(i=>i.itemId),Object.keys(revs.CONFIRM));
-for(const i of confirm.items()){const r=revs.REVISIONS.find(x=>x[0]===i.itemId);assert.strictEqual(r[1],'TEXT_REVISED');assert.strictEqual(i.en,r[3].summaryEn);assert(i.ownerNote);}
+for(const i of confirm.items()){const r=revs.REVISIONS.find(x=>x[0]===i.itemId);assert.strictEqual(r[1],'TEXT_REVISED');assert.strictEqual(i.en,r[3].summaryEn||r[3].text);assert(i.ownerNote);}
 const held=confirm.held();for(const id of held)assert(!review.accepted().some(i=>i.id===id),id+' held');
-assert.strictEqual(review.accepted().length,41-held.size);
+assert.strictEqual(review.accepted().length,46-held.size);
 const cEmpty={schema:confirm.SCHEMA,decisions:[]},cTab=ratification.parseCsv(ratification.toCsv(confirm.prepareSheet({number:99,source:cEmpty}),confirm.COLUMNS));
 const cFill=f=>{const t=cTab.map(r=>[...r]);f(t);return ratification.toCsv({rows:t.slice(1).map(r=>Object.fromEntries(confirm.COLUMNS.map((c,i)=>[c,r[i]])))},confirm.COLUMNS);},cc=c=>confirm.COLUMNS.indexOf(c);
 const cAll=confirm.importSheet(cFill(t=>{for(const r of t.slice(1))r[cc('owner_decision')]='ACCEPT';t[1][cc('owner_decision')]='REVISE';t[1][cc('owner_note_reply')]='Owner: change X.';}),{reviewDate:'2026-12-09',source:cEmpty});
 assert.deepStrictEqual([...confirm.held({schema:confirm.SCHEMA,decisions:cAll.entries})],[cTab[1][2]]);
 assert.throws(()=>confirm.importSheet(cFill(t=>{t[1][cc('owner_decision')]='OK';}),{reviewDate:'2026-12-09',source:cEmpty}),/ambiguous/);
 for(const id of [...held].filter(id=>!new Set(confirm.history().map(e=>e.itemId)).has(id))){
- const t=ratification.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V220-GRAMMAR-CONFIRM-SHEET-001.csv'),'utf8'));
+ const t=ratification.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V220-GRAMMAR-CONFIRM-SHEET-002.csv'),'utf8'));
  assert(t.slice(1).some(r=>r[2]===id),id+' on the open confirmation sheet');}
 // Owner text from confirmation-sheet replies is applied over the confirmed wording only after confirmation, and passes
 // the same checks; the confirmation snapshot stays bound to the confirmed wording.
@@ -107,7 +109,7 @@ const acc={schema:review.SCHEMA,decisions:all.entries},bd=review.browserData(acc
 // stays; explanations held for confirmation drop out of the browser data until confirmed.
 assert.strictEqual(review.accepted(acc,new Set()).length,41-1);
 assert.strictEqual(review.status(acc).notesAwaitingDisposition,0);
-assert.strictEqual(bd.topics.length,24-require('../web/data/v220-grammar-confirm.js').held().size);
+assert.strictEqual(bd.topics.length,24-[...require('../web/data/v220-grammar-confirm.js').held()].filter(id=>/^HT/.test(id)).length);
 assert(bd.topics.every(t=>['N5','N4'].includes(t.jlpt)&&t.jlpt===gp.getById(t.gpRefs[0]).jlpt&&!('curriculumLevel' in t)&&t.aiDrafted));
 assert.strictEqual(bd.topics.find(t=>t.id==='HT000086').examples.length,0);
 assert.deepStrictEqual(bd.topics.find(t=>t.id==='HT000086').sentenceRefs,['S000082','S002811']);

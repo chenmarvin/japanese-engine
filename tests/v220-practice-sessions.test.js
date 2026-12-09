@@ -36,6 +36,13 @@ assert.throws(()=>ap('静か','GP000022'),/requires a verb/);assert.throws(()=>a
 // AC-F22-006-02: applicability from Master data and owner-confirmed limits. Deliberate-action patterns use the ようにする
 // limits; stative verbs are not generated for Vた後で, てくれる, てから or 始める; keigo verbs not for てくれる.
 assert.throws(()=>ap('降る','GP000015'),/verb limit/);assert.throws(()=>ap('ある','GP000016',{},['V1']),/verb limit/);
+// Owner correction (V220-GRAMMAR-SHEET-002): the limits are only a first filter. Non-controllable verbs (分かる, できる …),
+// harmful acts and, for ～てみる, untriable actions are not generated; a negative needs both ようにする and ようにしない ALLOW.
+for(const id of ['GP000015','GP000016','GP000029'])for(const x of ['分かる','できる','いる','見える','間に合う'])assert.throws(()=>ap(x,id),/controllable/,x+' '+id);
+assert.throws(()=>ap('殺す','GP000015'),/harmful/);assert.throws(()=>ap('諦める','GP000016'),/try/);assert(ap('諦める','GP000029').surface==='諦めることにする');
+const lim=require('../web/data/v210-verb-limits.js');
+for(const v of M.filter(v=>['V1','V2','V3'].includes(v.pos)))for(const id of ['GP000015','GP000029']){let ok=true;try{g.apply(v,id,{limits,variant:'negative'});}catch(_){ok=false;}
+ if(ok)assert(limits[v.id]?(limits[v.id].youNiSuru==='ALLOW'&&limits[v.id].youNiSuruNegative==='ALLOW'):true,v.japanese+' negative needs both limits');}
 assert.throws(()=>g.apply(w('食べる'),'GP000029',{}),/closed until the owner confirms/);
 for(const id of ['GP000011','GP000017','GP000026','GP000030'])assert.throws(()=>ap('ある',id,{},['V1']),/stative/);
 for(const id of ['GP000022','GP000023','GP000031'])assert(ap('ある',id,{},['V1']).surface.startsWith('あ'));
@@ -48,7 +55,7 @@ for(const v of M)for(const id of V220)for(const vr of g.V220_VARIANTS[id]){let r
  const src=/^CF/.test(r.inputFormId)?forms.generate(v).find(f=>f.id===r.inputFormId):adj.generate(v).find(f=>f.formDefinitionId===r.inputFormId);
  assert(src,v.id+' '+id+' input form');
  if(id!=='GP000030')assert.strictEqual(r.inputSurface,src.surface,v.id+' '+id);assert(r.surface.startsWith(r.inputSurface),v.id+' '+id);}
-for(const id of V220)assert(count[id]>500,id+' applies to '+count[id]);
+for(const id of V220)assert(count[id]>400,id+' applies to '+count[id]);
 // AC-F22-006-04: Practice builds each pattern; the Rule Explanation is the pattern's v2.20 Help topic, earlier overview after.
 for(const id of V220)for(const vr of g.V220_VARIANTS[id]){
  const v=w('急ぐ'),q=pe.createGrammarRecall(v,g,gp,id,'en',{limits,variant:vr});
@@ -56,6 +63,9 @@ for(const id of V220)for(const vr of g.V220_VARIANTS[id]){
  if(g.V220_VARIANTS[id].length>1)assert(/ · (dictionary form|ない form)$/.test(q.prompt),q.prompt);
  const r=re.resolve(q,v);assert.strictEqual(r.status,'applicable',id);assert(r.references.htIds[0]>='HT000084',id);}
 assert.deepStrictEqual(re.resolve(pe.createGrammarRecall(w('急ぐ'),g,gp,'GP000022','en',{limits}),w('急ぐ')).references.htIds,['HT000097','HT000032']);
+// ～てくれる names the target form (owner correction, GP000016-answerForms); answers are the form and its reading only.
+const kq=pe.createGrammarRecall(w('急ぐ'),g,gp,'GP000017','en',{limits});assert(/plain form \(～てくれる\)$/.test(kq.prompt),kq.prompt);assert.deepStrictEqual(kq.acceptedAnswers,['急いでくれる','いそいでくれる']);
+assert(/丁寧形（～てくれます）$/.test(pe.createGrammarRecall(w('急ぐ'),g,gp,'GP000017','zh-TW',{limits,polite:true}).prompt));
 // AC-F22-006-05 (OD-5): default Planned Sessions include the patterns for verbs and adjectives, with a variant the word
 // takes; nouns keep their rotation; sessions restore to the same items.
 const sample=M.filter(v=>['V1','V2','V3','A-i','A-na','N'].includes(v.pos)).filter((_,i)=>i%5===0).slice(0,80).map(v=>v.id);

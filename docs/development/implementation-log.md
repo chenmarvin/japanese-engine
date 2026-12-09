@@ -1835,3 +1835,14 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - **Changed on purpose (OD-5):** the default Planned Session fingerprint (now d15b3a66…, was f10622a9…) and rotation expectations in `tests/v160-session-grammar-{selection,coverage,weakness}.test.js`, `tests/v160-grammar-weakness-integration.test.js` and `tests/v180-grammar-patterns.test.js`. Weakness scenarios keep their meaning by giving the v2.20 patterns practised history; the unseen-first case is asserted separately.
 - **Cache versions:** grammar-engine, practice-engine, rule-explanation, planned-session and app scripts at `?v=2201`.
 - Next: owner sheet V220-GRAMMAR-SHEET-002; F22-001 candidate ordering.
+
+## v2.20 — V220-GRAMMAR-SHEET-002 returned; generation corrections; V220-GRAMMAR-CONFIRM-SHEET-002 (2026-12-09)
+
+- **Returned:** the owner filled the sheet in the repository. All 5 rows ACCEPT, each "with correction" (owner notes are binding). Imported with `node scripts/v220-grammar-review.js import … --date 2026-12-09`.
+- **GP000015-volitionalLimits:** the ～ようにする limits are only a first filter (～ようにする can mean arranging a result: 分かるようにする). `applyV220` now also excludes non-controllable verbs (`V220_NONCONTROL`, 63 verbs including 分かる, できる, いる, 見える, 間に合う) and harmful acts (`V220_HARMFUL`, Claude's addition) from つもり, ことにする and ～てみる, plus `V220_TRIAL_SKIP` (退院する, 諦める, 遠慮する, 別れる) from ～てみる. Negative variants need both `youNiSuru` and `youNiSuruNegative` ALLOW. No context whitelists are added (no validated templates).
+- **GP000016-answerForms:** the ～てくれる prompt names its target form (普通形（～てくれる） / plain form (～てくれる); polite when asked). Accepted answers stay the generated form and its reading.
+- **GP000017-keigoSkip, GP000022-adjectives:** generation unchanged; the rationale is rewritten from the notes (conservative exclusion / practice-scope choice, not a grammatical prohibition).
+- **GP000030-stativeSkip:** exclusions are now per pattern (`STATIVE_SKIP_BY_PATTERN`, same verbs for the four patterns); the rationale no longer calls 分かる incompatible and cites the owner's natural examples.
+- **Result:** 7,647 word/variant items (was 8,052); つもり 449 (+449 negative), ～てみます 445, ことにする 449 (+449 negative).
+- **Confirmation:** the five revised texts (`web/data/v220-grammar-revisions.js`, TEXT_REVISED + CONFIRM) are on `docs/reviews/owner-sheets/V220-GRAMMAR-CONFIRM-SHEET-002.csv`. `grammar-confirm-pipeline.js` now accepts GENERATION rows (English `text`); v2.10 confirmation output is still hash-equal.
+- Next: V220-GRAMMAR-CONFIRM-SHEET-002; F22-001 candidate ordering.
