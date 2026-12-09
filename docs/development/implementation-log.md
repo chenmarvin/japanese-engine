@@ -1776,3 +1776,10 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - **Tag:** annotated `v2.10.0` on `a8fd415`.
 - **GitHub Release:** "Japanese Engine v2.10.0 — N3 grammar and usage notes", marked latest, body from `docs/releases/v2.10.0.md`.
 - **Records:** release notes marked published; README, roadmap, v2.10 requirements and `PROJECT_MEMORY.md` describe v2.10.0 as the latest release. All v2.10 authorizations are used up.
+
+## v2.20 — R22-001 requirements draft (2026-12-09)
+
+- Owner choice: "Yes, draft v2.20 requirements with A + C": vocabulary expansion by the v2.10 study method (A) and explanations for the 24 N5/N4 grammar patterns that have none (C). More N3 grammar (B) is proposed for v2.30; the guidance on v2.10 sheets (D) stays recorded for later.
+- Draft: `docs/requirements/v2.20-requirements.md` (F22-001 to F22-007, R22-001 to R22-004, open decisions OD-1 to OD-9 with recommendations). Branch `feature/v2.20-requirements`.
+- Baseline figures measured on `ea41212`: Core Example occurrences of the 24 patterns (9 have fewer than 3); 2,684 Source006 pairs carry JMdict `uk`; 99 katakana headwords in Master; 382 registered test commands.
+- Next: the owner's decisions on OD-1 to OD-9. Implementation starts only after approval.
