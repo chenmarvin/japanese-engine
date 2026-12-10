@@ -4,7 +4,8 @@ const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require(
 const g=require('../web/grammar-engine.js'),gp=require('../web/grammar-patterns.js'),pe=require('../web/practice-engine.js');
 const re=require('../web/rule-explanation.js'),help=require('../web/help-topics.js'),ps=require('../web/planned-session.js');
 const se=require('../web/sentence-engine.js'),progress=require('../web/progress-engine.js');
-const M=require('../web/data/master-vocabulary.js').entries,byId=new Map(M.map(v=>[v.id,v]));
+// Sessions are pinned on Master as at v2.10 (V000001–V003750); v2.20 words are covered by tests/v220-promotion.test.js.
+const M=require('../web/data/master-vocabulary.js').entries.filter(e=>e.id<='V003750'),byId=new Map(M.map(v=>[v.id,v]));
 const limitsData=require('../web/data/v210-verb-limits-browser.js'),limits=limitsData.limits;
 const GEN=['GP000037','GP000038','GP000039','GP000040','GP000044','GP000045','GP000046','GP000047','GP000048'],DET=['GP000041','GP000042','GP000043'];
 

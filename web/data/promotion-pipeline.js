@@ -5,7 +5,8 @@
 // Levels: expansion words get jlpt "N3" + curriculumLevel "N3-provisional"; basic words missing from Master keep
 // their real level with curriculumLevel "N5-gap-provisional" / "N4-gap-provisional".
 const vid=n=>'V'+String(n).padStart(6,'0'),sid=n=>'S'+String(n).padStart(6,'0');
-function create({schema:SCHEMA,firstV:FIRST_V,firstS:FIRST_S,count:COUNT,effective,selection,baseline,reviewRef,tags,entrySource,sentenceSource,candidatePrefix}){
+// extraEntry(e): optional extra entry fields from the effective entry (v2.20: displayed and search-only spellings).
+function create({schema:SCHEMA,firstV:FIRST_V,firstS:FIRST_S,count:COUNT,effective,selection,baseline,reviewRef,tags,entrySource,sentenceSource,candidatePrefix,extraEntry=()=>({})}){
  let cache=null;
  function prepare(){
   if(cache)return cache;
@@ -31,7 +32,8 @@ function create({schema:SCHEMA,firstV:FIRST_V,firstS:FIRST_S,count:COUNT,effecti
     curriculumLevel,
     ...(e.alsoWritten&&e.alsoWritten.length?{alsoWritten:[...e.alsoWritten]}:{}),
     ...(e.alsoRead&&e.alsoRead.length?{alsoRead:[...e.alsoRead]}:{}),
-    ...(s&&s.replacementId?{v170ReplacementRef:s.replacementId}:{})};
+    ...(s&&s.replacementId?{v170ReplacementRef:s.replacementId}:{}),
+    ...extraEntry(e)};
    const sentence={id:sid(FIRST_S+i),jlpt:level,japanese:e.example.japanese,kana:e.example.kana,
     translations:{'zh-TW':e.example['zh-TW'],en:e.example.en},tags:[level.toLowerCase(),'contextual',...tags.slice(0,2)],status:'Reviewed',
     source:sentenceSource+' ('+e.ownerDecision+').',confidence:'High',grammarLinks:[]};

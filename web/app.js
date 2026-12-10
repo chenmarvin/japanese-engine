@@ -69,7 +69,8 @@ function renderList(){
       v.romaji,
       v.meanings['zh-TW'],
       v.meanings.en,
-      ...alternateSpellings(v).map(a=>a.spelling)
+      ...alternateSpellings(v).map(a=>a.spelling),
+      ...(v.searchSpellings||[])
     ].some(x=>normalizeSearchText(x).includes(q))
   );
 
@@ -128,7 +129,7 @@ function renderList(){
 
 // v1.70 owner-accepted alternate spellings for approved words (provisional until release).
 function alternateSpellings(v){const d=globalThis.JapaneseV170AlternateSpellings;const linked=(d&&d.byMaster&&d.byMaster[v.id])||[];const own=(v.alsoWritten||[]).map(s=>{const m=/^(.+?) \((.+)\)$/.exec(s);return m?{spelling:m[1],note:m[2]}:{spelling:s,note:''};});return [...own,...linked]}
-function alternateSpellingPanel(v){const alts=alternateSpellings(v);if(!alts.length)return '';const head=locale==='en'?'Also written':locale==='bi'?'其他寫法 / Also written':'其他寫法';const tag=locale==='en'?'v1.70 provisional':locale==='bi'?'v1.70 暫定 / provisional':'v1.70 暫定';return `<p class="alternate-spellings" data-alternate-spellings="${v.id}">${head}: ${alts.map(a=>`<span class="jp-alt">${a.spelling}</span>${a.note?` <small class="muted">(${a.note})</small>`:''}`).join('、')} <small class="muted">· ${tag}</small></p>`}
+function alternateSpellingPanel(v){const alts=alternateSpellings(v);if(!alts.length)return '';const head=locale==='en'?'Also written':locale==='bi'?'其他寫法 / Also written':'其他寫法';const rt=(v.tags||[]).find(t=>/^v\d{3}$/.test(t)),rel=rt?'v'+rt[1]+'.'+rt.slice(2):'v1.70';const tag=locale==='en'?rel+' provisional':locale==='bi'?rel+' 暫定 / provisional':rel+' 暫定';return `<p class="alternate-spellings" data-alternate-spellings="${v.id}">${head}: ${alts.map(a=>`<span class="jp-alt">${a.spelling}</span>${a.note?` <small class="muted">(${a.note})</small>`:''}`).join('、')} <small class="muted">· ${tag}</small></p>`}
 // v1.90 F9-005: level chips. Provisional levels (there is no official JLPT list) are always marked: v1.70 N3-tier words keep
 // their N4 chip plus "N3 (provisional)"; v1.90 N3 words show only "N3 (provisional)"; basic words added in v1.90 to fill
 // N5/N4 gaps show their level marked provisional.

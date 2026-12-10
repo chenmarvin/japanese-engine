@@ -41,7 +41,7 @@ function masterIndex(){
 }
 // JMdict entry IDs an owner decided before v2.20, with the outcome.
 function priorDecisions(){
- const out=new Map(),master=require('./master-vocabulary.js').entries;
+ const out=new Map();
  const set=(entryId,release,decision)=>{if(!out.has(entryId))out.set(entryId,{release,decision});};
  for(const d of require('./v170-owner-editorial-decisions.json').decisions){const m=/^Source005:(\d+)$/.exec(d.sourceRef||'');if(m)set(m[1],'v1.70',d.decision);}
  for(const d of require('./v170-owner-replacement-decisions.json').decisions){const m=/^Source005:(\d+)$/.exec(d.sourceRef||'');if(m)set(m[1],'v1.70',d.decision);}

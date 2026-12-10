@@ -3,7 +3,8 @@
 // sessions count and schedule the 750 new words; N5/N4 results are unchanged for the same history.
 const assert=require('assert');
 const C=require('./helpers/current-corpus.js');
-const all=require('../web/data/master-vocabulary.js').entries;
+// Master as at v2.00 (V000001–V003750); the v2.20 words are covered by tests/v220-promotion.test.js.
+const all=require('../web/data/master-vocabulary.js').entries.filter(e=>e.id<='V003750');
 const mastery=require('../web/mastery-engine.js'),goals=require('../web/learning-goals.js');
 const recommendations=require('../web/learning-recommendations.js'),adaptive=require('../web/adaptive-study-plan.js');
 const planned=require('../web/planned-session.js');

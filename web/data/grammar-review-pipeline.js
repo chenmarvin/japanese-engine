@@ -12,10 +12,12 @@ const COLUMNS=Object.freeze(['sheet_id','row','item_id','kind','gp_id','pattern_
  'snapshot','owner_decision','owner_note']);
 const KIND_ORDER=['EXPLANATION','LABEL','EXAMPLE','GENERATION'];
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
-function coreSentences(){
+// Core Examples the v2.10 and v2.20 grammar reviews were drafted and owner-reviewed against (S000001–S003750): later
+// promotions add Core Examples but must not change reviewed grammar items.
+function coreSentences(last='S003750'){
  const fs=require('fs'),path=require('path'),web=path.join(__dirname,'..'),html=fs.readFileSync(path.join(web,'index.html'),'utf8'),out=new Map();
  for(const m of html.matchAll(/src="(data\/[^"?]*(?:examples|core-examples-coverage)[^"?]*\.js)/g))
-  for(const s of require(path.join(web,m[1])).sentences||[])if(/^S\d{6}$/.test(s.id))out.set(s.id,s.japanese);
+  for(const s of require(path.join(web,m[1])).sentences||[])if(/^S\d{6}$/.test(s.id)&&s.id<=last)out.set(s.id,s.japanese);
  return out;
 }
 const snapshot=i=>crypto.createHash('sha256').update(JSON.stringify([i.id,i.kind,i.gpId,i.content])).digest('hex');

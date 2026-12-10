@@ -59,7 +59,7 @@ function coreSentences(){
  const web=path.join(__dirname,'..'),html=fs.readFileSync(path.join(web,'index.html'),'utf8');
  const files=[...html.matchAll(/src="(data\/[^"?]*(?:examples|core-examples-coverage)[^"?]*\.js)/g)].map(m=>m[1]);
  const out=new Map();
- for(const f of files)for(const s of require(path.join(web,f)).sentences||[])if(/^S\d{6}$/.test(s.id))out.set(s.id,s.japanese);
+ for(const f of files)for(const s of require(path.join(web,f)).sentences||[])if(/^S\d{6}$/.test(s.id)&&s.id<='S003750')out.set(s.id,s.japanese); // Core Examples as at v2.10 (S000001–S003750)
  return out;
 }
 function usageTexts(){

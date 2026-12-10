@@ -248,7 +248,8 @@ const OWNER_CONTEXT=Object.freeze([
  ["限る",["tameNi","youNiSuru","youNiSuruNegative"]],
 ].map(Object.freeze));
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
-function masterVerbs(){return require('./master-vocabulary.js').entries.filter(e=>['V1','V2','V3'].includes(e.pos));}
+// Bound to Master as released at v2.10 (V000001–V003750); later promotions must not change v2.10 results.
+function masterVerbs(){return require('./master-vocabulary.js').entries.filter(e=>e.id<='V003750'&&['V1','V2','V3'].includes(e.pos));}
 function rows(){
  const by=new Map(masterVerbs().map(e=>[e.japanese,e]));
  return LIMITS.map(([verb,group,tameNi,youNiSuru,youNiSuruNegative,passive])=>{const e=by.get(verb);if(!e)throw new Error('Not a Master verb: '+verb);

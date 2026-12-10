@@ -3,7 +3,9 @@
 const assert=require('assert'),crypto=require('crypto');
 const g=require('../web/grammar-engine.js'),pe=require('../web/practice-engine.js'),gp=require('../web/grammar-patterns.js');
 const re=require('../web/rule-explanation.js'),ps=require('../web/planned-session.js');
-const M=require('../web/data/master-vocabulary.js').entries,limits=require('../web/data/v210-verb-limits.js').effective();
+// The unchanged-output hashes cover Master as at v2.10 (V000001–V003750); promoted v2.20 words are checked in
+// tests/v220-promotion.test.js.
+const M=require('../web/data/master-vocabulary.js').entries.filter(e=>e.id<='V003750'),limits=require('../web/data/v210-verb-limits.js').effective();
 const byId=new Map(M.map(v=>[v.id,v])),w=(j,pos)=>M.find(v=>v.japanese===j&&(!pos||pos.includes(v.pos)));
 const V220=['GP000011','GP000015','GP000016','GP000017','GP000022','GP000023','GP000026','GP000029','GP000030','GP000031'];
 assert.deepStrictEqual([...g.V220_IDS],V220);

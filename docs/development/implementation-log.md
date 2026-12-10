@@ -1930,3 +1930,41 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - `V220-CONFIRM-SHEET-004` imported 2026-12-10 (owner ACCEPT). 小指 passes by its entry-specific TRANSLATION_INVALID waiver only.
   - All 750 entries are now accepted and effective: 0 blocked, 0 pending, 0 awaiting confirmation.
   - Promotion (F22-004) awaits explicit owner authorization.
+
+## v2.20 — F22-004 promotion of 750 words (2026-12-10)
+
+Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted words as V003751–V004500 on the feature branch.
+
+- **Package:** `web/data/v220-promotion.js` configures the shared `promotion-pipeline.js` (schema V220-PROMOTION-1).
+  - Gates: owner ACCEPT on a V220-REVIEW-SHEET, no pending confirmation, no blocking check, no duplicate of Master V000001–V003750. 750/750 ready.
+  - Tags: `v220`, `expansion008`, `source006`.
+  - The pipeline gained an optional `extraEntry` hook, so v1.90/v2.00 output is unchanged. It maps:
+    - alternateSpelling → `alsoWritten` (10 words, shown);
+    - searchSpelling → `searchSpellings` (12 words, search only);
+    - the owner-reviewed headword note → `spellingNote`.
+- **Promotion:** `scripts/v220-promote.js` uses the layout and gates of `scripts/v200-promote.js`. It refuses without `--authorized` or `--rehearse DIR`.
+  - It wrote `web/data/n3-batch008-v220.js` (N3-BATCH-008-V220) and `web/data/n3-batch008-v220-examples.js`, and wired them into `master-vocabulary.js` and `web/index.html`.
+  - Corpus `JE-MASTER-VOCABULARY-N3-4500`; developmentExpansion v2.20.0 (750, target 4,500); previousExpansion v2.00.0.
+  - Levels: N3 665, N4 72, N5 13.
+  - The run was rehearsed first on a copy, where every registered test file passed.
+- **App:**
+  - Vocabulary search reads `searchSpellings` (AC-F22-004-08: 型録 finds カタログ); the word page does not show them.
+  - The alternate-spelling label names the release from the entry's tag. v2.20 words show "v2.20 provisional"; before this change every alternate was labelled "v1.70 provisional", which was also wrong for the 6 v1.90/v2.00 words with an alternate.
+- **Baseline binding (AC-F22-004-05):** the frozen v2.10 results stay as recorded, so these read Master V000001–V003750 / Core Examples S000001–S003750 instead of the live corpus:
+  - `v210-grammar-inventory.js`, `v210-verb-limits.js`, `v210-selection-study.js`, `v210-grammar-drafts.js`;
+  - `grammar-review-pipeline.js` `coreSentences()` (default last ID S003750, so reviewed v2.10/v2.20 grammar items cannot change);
+  - the v2.10/v2.20 hash pins in `v210-practice-sessions`, `v210-grammar-detection`, `v220-practice-sessions` and `v200-learning-integration`.
+  - No separate baseline file was needed.
+- **Tests:**
+  - `tests/helpers/current-corpus.js` has `promotedV220` (4,500).
+  - `master-vocabulary` previousExpansion is 750; the `v190-n3-level-app` N3 filter is 2,380.
+  - New `tests/v220-promotion.test.js` covers:
+    - the package gates, IDs, levels and spellings;
+    - batch and examples files byte-identical to the builder output;
+    - corpus invariants and index wiring;
+    - conjugation and v2.20 grammar items for the new words (520 items);
+    - progress, goals, plans and sessions at 4,500 with earlier words unchanged.
+  - Full `npm test` passes.
+- **Still owed:**
+  - The real-browser CI stages on the pushed commit.
+  - Version 2.20.0, merge, tag and release, each needing explicit owner approval.

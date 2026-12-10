@@ -925,7 +925,7 @@ function prepare(){
  if(cached)return cached;
  const source=require('./v190-source-snapshot-006.js'),cand=require('./v200-candidates.js').prepare();
  // Exclude every word now in Master (V000001–V003750), by headword or by headword and kana of any spelling.
- const master=require('./master-vocabulary.js').entries,surf=new Set();
+ const master=require('./master-vocabulary.js').entries.filter(e=>e.id<='V003750'),surf=new Set(); // v2.10 baseline
  for(const e of master){surf.add(e.japanese+'|'+e.kana);surf.add(e.japanese);}
  const inMaster=r=>surf.has(r.japanese+'|'+r.kana)||surf.has(r.japanese)||(r.otherSpellings||[]).some(s=>{const m=/^(.+)【(.+)】$/.exec(s);return m&&surf.has(m[1]+'|'+m[2]);});
  const unjudged=cand.ranked.filter(r=>r.index>=FIRST_POSITION),pool=unjudged.filter(r=>!inMaster(r));
