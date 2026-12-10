@@ -90,7 +90,42 @@ const REVIEW=Object.freeze({
  [R(345)]:{"zh":"粗暴的；粗魯的；莽撞的","exZh":"請不要粗暴地使用或搬弄物品。"},
  [R(347)]:{"zh":"（比賽的）計時成績；時間；暫停","exZh":"我測量了百公尺跑的時間。"},
  [R(352)]:{"exZh":"洗完澡後我用毛巾擦乾身體。"},
- [R(359)]:{"en":"end of the East Asian early-summer rainy season (tsuyu)","zh":"梅雨季結束；出梅"}
+ [R(359)]:{"en":"end of the East Asian early-summer rainy season (tsuyu)","zh":"梅雨季結束；出梅"},
+ [R(368)]:{"en":"somehow; for some reason; vaguely"},
+ [R(369)]:{"exEn":"I came down with a cold and took time off work."},
+ [R(371)]:{"exJa":"次の快速に乗れば、10分早く着きます。"},
+ [R(378)]:{"exJa":"このカフェは全国チェーンです。","exKana":"この カフェは ぜんこく チェーンです。","exEn":"This café is part of a nationwide chain.","exZh":"這家咖啡廳是全國性的連鎖店之一。"},
+ [R(380)]:{"exJa":"試合の途中でメンバーをチェンジしました。","exKana":"しあいの とちゅうで メンバーを チェンジ しました。","exEn":"We changed team members partway through the game.","exZh":"我們在比賽中途更換了隊員。"},
+ [R(385)]:{"exJa":"水は凍ると固体になります。","exKana":"みずは こおると こたいに なります。","exEn":"Water becomes a solid when it freezes.","exZh":"水結冰時會變成固體。"},
+ [R(391)]:{"exJa":"二本の線の長さは同じですが、片方が長く見えるのは錯覚です。","exKana":"にほんの せんの ながさは おなじですが、かたほうが ながく みえるのは さっかくです。","exEn":"The two lines are the same length, but one appears longer because of an optical illusion.","exZh":"兩條線的長度相同，但其中一條看起來較長，這是錯覺。"},
+ [R(393)]:{"exZh":"一到春天，院子裡的鬱金香就會開花。"},
+ [R(394)]:{"en":"outside the city; outside city limits"},
+ [R(401)]:{"exEn":"Everyone congratulated the couple on their marriage."},
+ [R(402)]:{"en":"tissue; facial tissue","zh":"面紙；紙巾"},
+ [R(403)]:{"en":"setting exam questions; posing a question"},
+ [R(406)]:{"en":"disinfection; disinfecting","exEn":"I disinfected the injured area."},
+ [R(407)]:{"exZh":"我們在河流附近搭了帳篷。"},
+ [R(408)]:{"zh":"正在……進行中；正當……之際","exZh":"正在開會時，電話響了。"},
+ [R(415)]:{"en":"poor-quality; shabby; careless or wasteful in treatment","zh":"粗糙的；簡陋的；（粗末にする）不珍惜、糟蹋"},
+ [R(424)]:{"exEn":"We don't use much seasoning in this dish.","exZh":"做這道菜時不太用調味料。"},
+ [R(427)]:{"zh":"定期票；通勤或通學定期票（如月票）"},
+ [R(435)]:{"exZh":"浴室的排水口堆積了頭髮。"},
+ [R(436)]:{"en":"doctor (physician); holder of a doctoral degree","zh":"醫師；博士","exJa":"チームのドクターが選手のけがを診ました。"},
+ [R(437)]:{"en":"dry; unsentimental; businesslike; dry (not sweet)","zh":"乾燥的；冷淡的；不感情用事的；（酒）不甜的","exZh":"他在工作上很務實，不太感情用事。"},
+ [R(443)]:{"note":"弗 is a historical or rare currency notation for ドル; keep it for search only, not learner display.","zh":"美元；（如澳幣、加幣等）元"},
+ [R(447)]:{"exEn":"Please don't leave bicycles unattended in front of the station.","exZh":"請不要將腳踏車任意放置在車站前。"},
+ [R(448)]:{"zh":"理想的；合宜的；值得期待的"},
+ [R(453)]:{"exZh":"這個方案可以無限量使用上網流量。"},
+ [R(455)]:{"zh":"麻糬；日式糯米年糕","exZh":"過年時，我們烤了日式麻糬來吃。"},
+ [R(458)]:{"en":"inside out; reverse side; turning over","zh":"裡外翻轉；反面朝外；反面"},
+ [R(459)]:{"exZh":"我在銀行把一張一萬日圓鈔票換成了千日圓鈔票。"},
+ [R(466)]:{"en":"to be; to be present (humble or polite reference to oneself or one’s own side)","zh":"在；身處（謙讓或鄭重用法，用於自己或己方）"},
+ [R(467)]:{"exJa":"古本を安く買いました。","exKana":"ふるほんを やすく かいました。","exEn":"I bought a used book at a low price.","exZh":"我以便宜的價格買了一本二手書。"},
+ [R(469)]:{"exJa":"この花には別名があります。","exKana":"この はなには べつめいが あります。","exEn":"This flower has another name.","exZh":"這種花還有另一個名稱。"},
+ [R(473)]:{"en":"accompaniment; accompanying person; attendant","zh":"陪同；陪同者"},
+ [R(474)]:{"zh":"非虛構作品；紀實作品"},
+ [R(475)]:{"exEn":"We won the game and all raised our arms in celebration.","exZh":"比賽贏了，大家一起舉手慶祝。"},
+ [R(477)]:{"en":"hard; demanding; (noun) hardware","zh":"辛苦的；艱難的；（名詞）硬體"}
 });
 // One row per review row (the confirmation sheet is keyed by review-sheet reference).
 const SEARCH='; the kanji spelling is not shown to learners, but stays a search-only spelling so that searching it still finds the word (AC-F22-004-08)';
@@ -118,7 +153,14 @@ const CONFIRM=Object.freeze([
   apply:{note:'Dictionary headword 歳暮（せいぼ）; for the year-end gift, the ordinary expression is お歳暮（おせいぼ）, as in the example.'}},
  {ref:R(343),kind:'NOTE',change:'欲しい headword note → "欲しい is an い-adjective: Nが欲しい (to want a thing) is written in kanji; Vてほしい (wanting someone to do something) is conventionally written ほしい."',
   why:'Your note: 欲しい is an い-adjective, not a main verb; correct the headword note. Claude wrote the wording from your note.',
-  apply:{note:'欲しい is an い-adjective: Nが欲しい (to want a thing) is written in kanji; Vてほしい (wanting someone to do something) is conventionally written ほしい.'}}
+  apply:{note:'欲しい is an い-adjective: Nが欲しい (to want a thing) is written in kanji; Vてほしい (wanting someone to do something) is conventionally written ほしい.'}},
+ {ref:R(415),kind:'CHECK',change:'粗末: meaning zh-TW 粗糙的；簡陋的；（粗末にする）不珍惜、糟蹋 (your wording), with the TRANSLATION_INVALID check (Japanese kana in the Chinese gloss) waived for this entry only',
+  why:'Your note quotes 粗末にする in the Chinese meaning on purpose; the check otherwise keeps the entry from promotion.',
+  apply:{zh:'粗糙的；簡陋的；（粗末にする）不珍惜、糟蹋'},waive:['TRANSLATION_INVALID']}
 ]);
 const GUIDANCE_PATTERN=/\b(Teach|teach|Distinguish|distinguish|Link|Recognize|Explain|Contrast|contrast|compare)\b/;
-module.exports=Object.freeze({SCHEMA,REVIEW,CONFIRM,GUIDANCE_PATTERN});
+// Owner corrections given with ACCEPT on a confirmation sheet: binding, applied over the confirmed wording.
+const CONFIRM_REPLY=Object.freeze({
+ [R(343)]:{note:'欲しい is an い-adjective: Nが欲しい (to want a thing) is commonly written 欲しい, which is the preferred primary spelling for this entry; Vてほしい (wanting someone to do something) is conventionally written ほしい.'}
+});
+module.exports=Object.freeze({SCHEMA,REVIEW,CONFIRM,CONFIRM_REPLY,GUIDANCE_PATTERN});

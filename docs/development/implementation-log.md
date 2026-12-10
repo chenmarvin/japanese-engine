@@ -1894,3 +1894,14 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - 頁's generated note no longer calls it ateji.
 - Drafts 361–480 written and sheets `V220-REVIEW-SHEET-010`–`012` issued (none blocked). The lessons from 007–009 are recorded in project memory.
 - Next: drafts 481–750 (sheets 013–019).
+
+### 2026-12-10 — V220-CONFIRM-SHEET-002 and V220-REVIEW-SHEET-010–012 imported; drafts 481–600
+
+- `V220-CONFIRM-SHEET-002`: owner ACCEPT on all 3 rows.
+  - 欲しい was accepted with a correction. The owner's wording overrides Claude's through the new `CONFIRM_REPLY` in `v220-owner-note-revisions.js`, applied by `effective-entries-pipeline.js` after a confirmed CONFIRM row.
+- Sheets 010–012: 120 ACCEPT.
+  - 35 owner notes applied verbatim (116 in total), including the corrected headword note for ドル.
+  - Homophone and reading notes (見当, デモ, 粘土, 茶道 ちゃどう, 日向 ひゅうが) are recorded as guidance.
+- 粗末: the owner's zh gloss quotes 粗末にする, so the entry is blocked until `V220-CONFIRM-SHEET-003` (1 row, an entry-specific TRANSLATION_INVALID waiver) is accepted.
+- Drafts 481–600 written and sheets `V220-REVIEW-SHEET-013`–`015` issued (none blocked).
+- Next: drafts 601–750 (sheets 016–019).

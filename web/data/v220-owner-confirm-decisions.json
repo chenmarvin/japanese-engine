@@ -66,6 +66,39 @@
    "reviewerType": "OWNER",
    "reviewerId": "PROJECT_OWNER",
    "reviewDate": "2026-12-10"
+  },
+  {
+   "sheetId": "V220-CONFIRM-SHEET-002",
+   "sheetRow": 1,
+   "sourceRef": "V220-REVIEW-SHEET-007#12",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; The proposed note correctly distinguishes Ｇパン/Gパン as conventional mixed-script spellings rather than ateji. Keep ジーパン as primary and the alternate for search only.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-10"
+  },
+  {
+   "sheetId": "V220-CONFIRM-SHEET-002",
+   "sheetRow": 2,
+   "sourceRef": "V220-REVIEW-SHEET-008#10",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; The proposed note appropriately distinguishes 歳暮（せいぼ） from the ordinary year-end gift expression お歳暮（おせいぼ）.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-10"
+  },
+  {
+   "sheetId": "V220-CONFIRM-SHEET-002",
+   "sheetRow": 3,
+   "sourceRef": "V220-REVIEW-SHEET-009#23",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept with correction; headword_note: 欲しい is an い-adjective: Nが欲しい (to want a thing) is commonly written 欲しい, which is the preferred primary spelling for this entry; Vてほしい (wanting someone to do something) is conventionally written ほしい. This avoids suggesting that kana spelling of the main adjective is impossible.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-10"
   }
  ]
 }
