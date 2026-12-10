@@ -1877,3 +1877,20 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - **Tests:** `tests/v220-owner-review.test.js` added to `npm test`.
 - **Drafts 241–360** and sheets `V220-REVIEW-SHEET-007`–`009` issued (none blocked), drafted against the owner's correction patterns from sheets 001–006. Rare ateji of later loanwords (Ｇパン, 弗, 馬穴, 頁, 釦, 燐寸, 米) are search-only from the start (`ATEJI_HIDDEN` in `v220-selection.js`, following the owner's notes on 型録, 混凝土, 護謨); the headword note on the sheet says so.
 - Next: drafts 361–750 (sheets 010–019); V220-CONFIRM-SHEET-001 and sheets 007–009 with the owner.
+
+### 2026-12-10 — V220-CONFIRM-SHEET-001 and V220-REVIEW-SHEET-007–009 imported; drafts 361–480
+
+- `V220-CONFIRM-SHEET-001`: owner ACCEPT on all 6 rows.
+  - 通す and ただ pass by their entry-specific TRANSLATION_INVALID waiver only; nothing is relaxed globally.
+  - 型録, 只, 略, 混凝土 and 護謨 are search-only spellings.
+- Sheets 007–009: 120 ACCEPT.
+  - 27 owner notes applied verbatim in `v220-owner-note-revisions.js` (81 in total).
+  - Teach/distinguish notes are recorded as guidance (年月 ねんげつ, くり/栗, さらに/更に, homophones of 建つ, 上京 and 銭湯).
+- `V220-CONFIRM-SHEET-002` has 3 rows. They are headword notes worded by Claude from the owner's notes:
+  - ジーパン: Ｇパン is a conventional spelling, not ateji.
+  - 歳暮: mentions the common お歳暮.
+  - 欲しい: it is an い-adjective; Vてほしい is written in kana.
+  - The effective pipeline gained a `note` field (headwordNote). These rows apply only once accepted.
+- 頁's generated note no longer calls it ateji.
+- Drafts 361–480 written and sheets `V220-REVIEW-SHEET-010`–`012` issued (none blocked). The lessons from 007–009 are recorded in project memory.
+- Next: drafts 481–750 (sheets 013–019).

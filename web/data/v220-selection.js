@@ -23,7 +23,9 @@ const KANJI_KEPT=Object.freeze({
  '1386690':'雪崩: usually written in kanji in news and signs'});
 // Rare ateji spellings of loanwords: per the owner's notes on V220-REVIEW-SHEET-003/005 (型録, 混凝土, 護謨: "omit from
 // learner-facing display"), the same rule is applied ahead to the later loanwords below. The kanji is kept only as a
-// search spelling, not shown as an alternate spelling.
+// search spelling, not shown as an alternate spelling. (The owner noted on V220-REVIEW-SHEET-007 that Ｇパン is a
+// conventional mixed-script spelling, not ateji; its note is corrected in v220-owner-note-revisions.js. 頁 is a kanji
+// spelling, not ateji, and its note says so.)
 const ATEJI_HIDDEN=Object.freeze(['Ｇパン','弗','馬穴','頁','釦','燐寸','米']);
 // Headwords that Source006 cannot give: Source006 holds only a rare spelling of the entry (霓, marked rK) or a
 // full-width Latin spelling (ＯＵＴ). The headword is JMdict's main spelling or the kana; the pair still matches
@@ -1464,7 +1466,8 @@ function prepare(){
    alternateSpelling:rule==='KANA_HEADWORD_OD3'&&!ATEJI_HIDDEN.includes(c.japanese)?c.japanese:null,
    searchSpelling:rule==='KANA_HEADWORD_OD3'&&ATEJI_HIDDEN.includes(c.japanese)?c.japanese:null,headwordRule:rule,
    headwordNote:over?over.reason:rule==='KANJI_KEPT'?KANJI_KEPT[c.entryId]:ATEJI_HIDDEN.includes(c.japanese)&&rule==='KANA_HEADWORD_OD3'?
-    c.japanese+' is a rare ateji spelling: not shown to learners, kept for search only (rule from your notes on 型録, 混凝土, 護謨)':null,
+    (c.japanese==='頁'?'頁 is a kanji spelling now rare in ordinary text (not ateji): not shown to learners, kept for search only (rule from your notes on 型録, 混凝土, 護謨)':
+     c.japanese+' is a rare ateji spelling: not shown to learners, kept for search only (rule from your notes on 型録, 混凝土, 護謨)'):null,
    proposedLevel:level,levelReason:LEVEL_TEXT[level]+'; '+kind+'; markers '+markers+'; Claude judgement',
    studyCode:c.study?c.study.code:null,changedFromStudy:!!(c.study&&c.study.code!==j.code),
    rank:c.position,band:c.band,pos:c.pos,sameKanaMaster:c.sameKanaMaster,aiJudgement:true});

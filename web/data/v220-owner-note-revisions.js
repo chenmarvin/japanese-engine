@@ -63,7 +63,34 @@ const REVIEW=Object.freeze({
  [R(218)]:{"en":"salaried company employee (traditionally especially men); office worker","zh":"受薪上班族；公司職員（傳統上多指男性）"},
  [R(226)]:{"zh":"座位；片狀材料（紙、塑膠等）；墊子"},
  [R(231)]:{"zh":"劇本；腳本；情境、事態發展方案","exEn":"He is writing a film script."},
- [R(236)]:{"exZh":"祖父的興趣是畫油畫。"}
+ [R(236)]:{"exZh":"祖父的興趣是畫油畫。"},
+ [R(241)]:{"exEn":"Even when I get angry, I try to stay rational."},
+ [R(242)]:{"exJa":"このシリーズには映画が三作あります。","exKana":"この シリーズには えいがが さんさく あります。","exEn":"There are three films in this series.","exZh":"這個電影系列共有三部作品。"},
+ [R(243)]:{"zh":"大碗；丼飯（蓋飯）","exZh":"午餐吃了牛肉丼飯。"},
+ [R(255)]:{"zh":"一次性；拋棄式；用完即丟","exZh":"我盡量不使用一次性杯子。"},
+ [R(258)]:{"exZh":"我向三家公司索取搬家服務的報價。"},
+ [R(271)]:{"en":"Kampo medicine; traditional Japanese herbal medicine derived from Chinese medicine","zh":"漢方藥（源於中醫、在日本發展的傳統藥物）","exEn":"My grandmother takes Kampo medicine every day.","exZh":"祖母每天都服用漢方藥。"},
+ [R(279)]:{"exJa":"冬になると、スケートリンクでスケートができます。","exKana":"ふゆに なると、スケートリンクで スケートが できます。","exEn":"In winter you can skate at the skating rink.","exZh":"到了冬天，可以在溜冰場溜冰。"},
+ [R(282)]:{"zh":"行程；時程；時間表"},
+ [R(284)]:{"en":"star (a celebrity); star-shaped mark or symbol, depending on context","zh":"明星；星形符號（依語境）"},
+ [R(290)]:{"zh":"歲末；年終贈禮"},
+ [R(292)]:{"en":"first train or bus of the day; service departing from the starting station","zh":"首班車；由起點站發車的班次"},
+ [R(296)]:{"en":"small bird; little bird","zh":"小鳥"},
+ [R(297)]:{"zh":"前往東京；搬到東京（常帶有赴東京求學、工作等語感）"},
+ [R(308)]:{"exEn":"I bundled up the old newspapers and put them out.","exZh":"我把舊報紙整理成一捆，拿了出去。"},
+ [R(311)]:{"exEn":"I sprayed my hair with hairspray.","exZh":"我在頭髮上噴了定型噴霧。"},
+ [R(315)]:{"exEn":"Vegetable prices have dropped, making them more affordable.","exZh":"蔬菜降價了，比較買得起了。"},
+ [R(321)]:{"exZh":"週末我去泡溫泉，當天就來回了。"},
+ [R(323)]:{"exEn":"Please deposit/transfer the payment by the end of this month.","exZh":"請在本月底前將款項匯入帳戶。"},
+ [R(332)]:{"exEn":"At this restaurant, you help yourself to water.","exZh":"這家店的飲水請自行取用。"},
+ [R(333)]:{"zh":"品味；感覺；（某領域的）天分","exZh":"他很有音樂天分。"},
+ [R(334)]:{"exJa":"パン生地が大きく膨らみました。","exKana":"パンきじが おおきく ふくらみました。","exEn":"The bread dough rose considerably.","exZh":"麵包麵糰膨脹了許多。"},
+ [R(338)]:{"zh":"不成熟；不熟練；尚未成熟（如水果）"},
+ [R(340)]:{"zh":"醬汁；伍斯特式醬汁；（資訊等）來源；原始碼"},
+ [R(345)]:{"zh":"粗暴的；粗魯的；莽撞的","exZh":"請不要粗暴地使用或搬弄物品。"},
+ [R(347)]:{"zh":"（比賽的）計時成績；時間；暫停","exZh":"我測量了百公尺跑的時間。"},
+ [R(352)]:{"exZh":"洗完澡後我用毛巾擦乾身體。"},
+ [R(359)]:{"en":"end of the East Asian early-summer rainy season (tsuyu)","zh":"梅雨季結束；出梅"}
 });
 // One row per review row (the confirmation sheet is keyed by review-sheet reference).
 const SEARCH='; the kanji spelling is not shown to learners, but stays a search-only spelling so that searching it still finds the word (AC-F22-004-08)';
@@ -82,7 +109,16 @@ const CONFIRM=Object.freeze([
  {ref:R(188),kind:'DISPLAY',change:'コンクリート: 混凝土 removed from the learner display (your note)'+SEARCH,
   why:'Your note: omit 混凝土 from learner-facing Japanese display.',apply:{altSearch:'混凝土'}},
  {ref:R(200),kind:'DISPLAY',change:'ゴム: 護謨 removed from the learner display (your note)'+SEARCH,
-  why:'Your note: omit 護謨 from learner-facing Japanese alternatives.',apply:{altSearch:'護謨'}}
+  why:'Your note: omit 護謨 from learner-facing Japanese alternatives.',apply:{altSearch:'護謨'}},
+ {ref:R(252),kind:'NOTE',change:'ジーパン headword note → "Ｇパン (also Gパン) is a conventional mixed-script spelling, not ateji and not wrong; under the current learner-display policy it is kept for search only."',
+  why:'Your note: Ｇパン is not ateji and not necessarily rare; correct the headword note. Claude wrote the wording.',
+  apply:{note:'Ｇパン (also Gパン) is a conventional mixed-script spelling, not ateji and not wrong; under the current learner-display policy it is kept for search only.'}},
+ {ref:R(290),kind:'NOTE',change:'歳暮 headword note → "Dictionary headword 歳暮（せいぼ）; for the year-end gift, the ordinary expression is お歳暮（おせいぼ）, as in the example."',
+  why:'Your note: explicitly indicate the common お歳暮 in headword_note. Claude wrote the wording.',
+  apply:{note:'Dictionary headword 歳暮（せいぼ）; for the year-end gift, the ordinary expression is お歳暮（おせいぼ）, as in the example.'}},
+ {ref:R(343),kind:'NOTE',change:'欲しい headword note → "欲しい is an い-adjective: Nが欲しい (to want a thing) is written in kanji; Vてほしい (wanting someone to do something) is conventionally written ほしい."',
+  why:'Your note: 欲しい is an い-adjective, not a main verb; correct the headword note. Claude wrote the wording from your note.',
+  apply:{note:'欲しい is an い-adjective: Nが欲しい (to want a thing) is written in kanji; Vてほしい (wanting someone to do something) is conventionally written ほしい.'}}
 ]);
 const GUIDANCE_PATTERN=/\b(Teach|teach|Distinguish|distinguish|Link|Recognize|Explain|Contrast|contrast|compare)\b/;
 module.exports=Object.freeze({SCHEMA,REVIEW,CONFIRM,GUIDANCE_PATTERN});
