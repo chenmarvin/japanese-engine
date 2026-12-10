@@ -1,0 +1,126 @@
+{
+ "schema": "V220-OWNER-CONFIRM-DECISIONS-1",
+ "decisions": [
+  {
+   "sheetId": "V220-CONFIRM-SHEET-001",
+   "sheetRow": 1,
+   "sourceRef": "V220-REVIEW-SHEET-001#1",
+   "kind": "CHECK",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; 目を通す is an intentionally quoted Japanese collocation, not an erroneous Chinese translation. Permit only this explicitly reviewed field/value (or isolate the quoted phrase in a usage note if supported); do not relax TRANSLATION_INVALID globally or for unrelated kana. Retain the Chinese gloss and validated example.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-10"
+  },
+  {
+   "sheetId": "V220-CONFIRM-SHEET-001",
+   "sheetRow": 2,
+   "sourceRef": "V220-REVIEW-SHEET-003#11",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; カタログ is the primary learner spelling; 型録 may remain a search-only alias in accordance with AC-F22-004-08. It must not be shown as a standard spelling in headword/alternative display or automatically accepted as a production-answer variant.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-10"
+  },
+  {
+   "sheetId": "V220-CONFIRM-SHEET-001",
+   "sheetRow": 3,
+   "sourceRef": "V220-REVIEW-SHEET-003#15",
+   "kind": "CHECK",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; ただで is an intentionally quoted Japanese construction in the Traditional Chinese gloss. Apply only a narrowly scoped exception for this reviewed field/value, not a general waiver. Keep 只 search-only for the appropriate lexical sense, never a recommended spelling for ただで (free of charge); retain the ADV example and distinctions from the preceding owner review.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-10"
+  },
+  {
+   "sheetId": "V220-CONFIRM-SHEET-001",
+   "sheetRow": 4,
+   "sourceRef": "V220-REVIEW-SHEET-003#22",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; retain ほぼ as the learner spelling and 略 as a search-only alias, recognizing that 略 has other common readings and meanings. Do not present the rare ほぼ reading as standard or merge other senses.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-10"
+  },
+  {
+   "sheetId": "V220-CONFIRM-SHEET-001",
+   "sheetRow": 5,
+   "sourceRef": "V220-REVIEW-SHEET-005#28",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; retain コンクリート as primary, 混凝土 as search-only Japanese ateji, and 混凝土 as the legitimate Traditional Chinese meaning. Keep the alias out of learner-facing Japanese alternatives and production-answer targets.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-10"
+  },
+  {
+   "sheetId": "V220-CONFIRM-SHEET-001",
+   "sheetRow": 6,
+   "sourceRef": "V220-REVIEW-SHEET-005#40",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; retain ゴム as primary and archaic 護謨 as search-only, not a recommended learner spelling or production-answer target. This is consistent with previous owner policy.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-10"
+  },
+  {
+   "sheetId": "V220-CONFIRM-SHEET-002",
+   "sheetRow": 1,
+   "sourceRef": "V220-REVIEW-SHEET-007#12",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; The proposed note correctly distinguishes Ｇパン/Gパン as conventional mixed-script spellings rather than ateji. Keep ジーパン as primary and the alternate for search only.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-10"
+  },
+  {
+   "sheetId": "V220-CONFIRM-SHEET-002",
+   "sheetRow": 2,
+   "sourceRef": "V220-REVIEW-SHEET-008#10",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; The proposed note appropriately distinguishes 歳暮（せいぼ） from the ordinary year-end gift expression お歳暮（おせいぼ）.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-10"
+  },
+  {
+   "sheetId": "V220-CONFIRM-SHEET-002",
+   "sheetRow": 3,
+   "sourceRef": "V220-REVIEW-SHEET-009#23",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept with correction; headword_note: 欲しい is an い-adjective: Nが欲しい (to want a thing) is commonly written 欲しい, which is the preferred primary spelling for this entry; Vてほしい (wanting someone to do something) is conventionally written ほしい. This avoids suggesting that kana spelling of the main adjective is impossible.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-10"
+  },
+  {
+   "sheetId": "V220-CONFIRM-SHEET-003",
+   "sheetRow": 1,
+   "sourceRef": "V220-REVIEW-SHEET-011#15",
+   "kind": "CHECK",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; Approve the entry-specific TRANSLATION_INVALID waiver for 粗末 only. Preserve the deliberate Japanese expression 粗末にする in the Traditional Chinese gloss as a usage clarification; do not weaken or disable the validation rule for other entries.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-10"
+  },
+  {
+   "sheetId": "V220-CONFIRM-SHEET-004",
+   "sheetRow": 1,
+   "sourceRef": "V220-REVIEW-SHEET-019#24",
+   "kind": "CHECK",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; Approve the entry-specific TRANSLATION_INVALID waiver for 小指 only. Preserve the deliberate Japanese expression 足の小指 in the Traditional Chinese gloss to distinguish the little toe from the little finger. Do not weaken or disable the validation rule for other entries.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-10"
+  }
+ ]
+}

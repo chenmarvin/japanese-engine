@@ -21,12 +21,14 @@ const progress={attempts:vocab.flatMap(v=>[
 ])};
 const allGrammar=planned.create(vocab,grammarPlan,progress);
 assert(allGrammar.items.every(x=>x.mode==='grammar'));
-assert.deepStrictEqual(allGrammar.items.map(x=>x.grammarPatternId),[...ids,...ids.slice(0,4)]);
+// v2.20 F22-006 (OD-5): after the original six, the rotation continues with the generative N5/N4 patterns the verb takes.
+assert.deepStrictEqual(allGrammar.items.map(x=>x.grammarPatternId),[...ids,'GP000011','GP000015','GP000016','GP000017']);
 for(const item of allGrammar.items){
  const v=vocab.find(v=>v.id===item.vocabularyId);
- const q=practice.createGrammarRecall(v,grammar,patterns,item.grammarPatternId);
+ const o=grammar.V220_IDS.includes(item.grammarPatternId)?{limits:require('../web/data/v210-verb-limits.js').effective(),variant:item.grammarVariant}:null;
+ const q=o?practice.createGrammarRecall(v,grammar,patterns,item.grammarPatternId,'zh-TW',o):practice.createGrammarRecall(v,grammar,patterns,item.grammarPatternId);
  assert.strictEqual(q.grammarPatternId,item.grammarPatternId);
- assert.strictEqual(q.answer,grammar.apply(v,item.grammarPatternId).surface);
+ assert.strictEqual(q.answer,(o?grammar.apply(v,item.grammarPatternId,o):grammar.apply(v,item.grammarPatternId)).surface);
 }
 const saved=JSON.parse(JSON.stringify(allGrammar));
 const restored=planned.restore(vocab,saved);
@@ -54,4 +56,4 @@ assert(source.includes("item.grammarPatternId||'GP000001'"));
 assert(source.includes('Planned Session grammar generation failed'));
 assert(!source.includes('catch(_){}}'),'Grammar generation errors must not silently fall back');
 assert(app.includes("JapanesePracticeRuleExplanationUI.render(document.querySelector('#sessionRuleExplanation')"));
-console.log('PASS: F6-003-B deterministic six-pattern Planned Session allocation, generation, persistence, legacy/invalid restore and existing evidence wiring');
+console.log('PASS: F6-003-B deterministic Planned Session grammar allocation (six patterns, then v2.20), generation, persistence, legacy/invalid restore and existing evidence wiring');

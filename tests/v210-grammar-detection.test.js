@@ -6,7 +6,7 @@ const M=require('../web/data/master-vocabulary.js').entries,limits=require('../w
 const web=path.join(__dirname,'..','web'),html=fs.readFileSync(path.join(web,'index.html'),'utf8');
 const core=new Map();
 for(const m of html.matchAll(/src="(data\/[^"?]*(?:examples|core-examples-coverage)[^"?]*\.js)/g))
- for(const s of require(path.join(web,m[1])).sentences||[])if(/^S\d{6}$/.test(s.id))core.set(s.id,s.japanese);
+ for(const s of require(path.join(web,m[1])).sentences||[])if(/^S\d{6}$/.test(s.id)&&s.id<='S003750')core.set(s.id,s.japanese); // Core Examples as at v2.10
 assert.strictEqual(core.size,3750);
 const n3=j=>se.detectGrammarPatterns(j,{includeV210:true}).map(p=>p.id).filter(id=>+id.slice(2)>=37);
 // AC-F21-002-05: GP000001–036 detection over all Core Examples is unchanged (hash taken before v2.10 rules were added).

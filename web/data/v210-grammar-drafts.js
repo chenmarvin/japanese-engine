@@ -115,7 +115,7 @@ let cache=null;
 // IDs, Master links and the registry text for each item; fails if a word is not in Master.
 function prepare(){
  if(cache)return cache;
- const M=require('./master-vocabulary.js').entries,byHead=new Map();for(const e of M){if(!byHead.has(e.japanese))byHead.set(e.japanese,[]);byHead.get(e.japanese).push(e.id);}
+ const M=require('./master-vocabulary.js').entries.filter(e=>e.id<='V003750'),byHead=new Map();for(const e of M){if(!byHead.has(e.japanese))byHead.set(e.japanese,[]);byHead.get(e.japanese).push(e.id);}
  const gp=require('../grammar-patterns.js');let n=0;
  const patterns=PATTERNS.map(p=>({...p,examples:p.examples.map(x=>({...x,id:'SG'+String(++n).padStart(6,'0'),gpId:p.gpId,
   words:x.words.map(([w,id])=>{const ids=byHead.get(w)||[];if(id?!ids.includes(id):ids.length!==1)throw new Error('Master link for '+w+': '+ids.join(','));return [w,id||ids[0]];})}))}));

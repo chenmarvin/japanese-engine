@@ -25,8 +25,15 @@ function flagText(r){
 }
 // version: 'V190'; label: 'v1.90'; drafts(): drafts with order 1..target; checks(): draft-check results;
 // target: number of selected words; storeFile: absolute path of the decision store.
-function create({version,label,drafts,checks,target,storeFile,sheetSize=40}){
+// extraColumns (v2.20): optional [{name, cell: draft => text}] shown after example_zh_tw. They are draft columns: the
+// snapshot covers them and import refuses edits. Without them the columns and snapshots are v1.90/v2.00's, unchanged.
+function create({version,label,drafts,checks,target,storeFile,sheetSize=40,extraColumns=[]}){
  const SCHEMA=version+'-OWNER-REVIEW-DECISIONS-1',MAX=Math.ceil(target/sheetSize),SHEET=new RegExp('^'+version+'-REVIEW-SHEET-\\d{3}$');
+ const extraNames=extraColumns.map(c=>c.name),at=COLUMNS.indexOf('check_flags');
+ const COLS=extraNames.length?Object.freeze([...COLUMNS.slice(0,at),...extraNames,...COLUMNS.slice(at)]):COLUMNS;
+ const DCOLS=extraNames.length?Object.freeze([...DRAFT_COLUMNS,...extraNames]):DRAFT_COLUMNS;
+ const cellsOf=d=>{const c=draftCells(d);for(const x of extraColumns)c[x.name]=String(x.cell(d)??'');return c;};
+ const snap=extraNames.length?d=>crypto.createHash('sha256').update(JSON.stringify(DCOLS.map(c=>cellsOf(d)[c]))).digest('hex').slice(0,16):snapshot;
  const sheetId=n=>version+'-REVIEW-SHEET-'+String(n).padStart(3,'0');
  // Sheet n holds orders (n-1)*size+1 … n*size (the last sheet holds the remainder). Every row must be drafted and
  // pass the blocking checks.
@@ -37,31 +44,31 @@ function create({version,label,drafts,checks,target,storeFile,sheetSize=40}){
   if(rows.length!==size)throw new Error(sheetId(n)+': '+rows.length+'/'+size+' drafted');
   const blocked=rows.filter(d=>byOrder.get(d.order).blocked);
   if(blocked.length)throw new Error(sheetId(n)+': blocked drafts '+blocked.map(d=>d.order+' '+d.headword).join(', '));
-  return Object.freeze({sheetId:sheetId(n),rows:rows.map((d,i)=>({sheet_id:sheetId(n),row:String(i+1),order:String(d.order),...draftCells(d),
-   check_flags:flagText(byOrder.get(d.order)),draft_source:d.draftSource,snapshot:snapshot(d),owner_decision:'',owner_note:''}))});
+  return Object.freeze({sheetId:sheetId(n),rows:rows.map((d,i)=>({sheet_id:sheetId(n),row:String(i+1),order:String(d.order),...cellsOf(d),
+   check_flags:flagText(byOrder.get(d.order)),draft_source:d.draftSource,snapshot:snap(d),owner_decision:'',owner_note:''}))});
  }
- function toCsv(sheet){return require('./v170-owner-ratification.js').toCsv(sheet,COLUMNS);}
+ function toCsv(sheet){return require('./v170-owner-ratification.js').toCsv(sheet,COLS);}
  const storePath=()=>storeFile;
  function readStore(){const fs=require('fs');return fs.existsSync(storeFile)?JSON.parse(fs.readFileSync(storeFile,'utf8')):{schema:SCHEMA,decisions:[]};}
  function importSheet(csvText,{reviewDate,store=readStore()}={}){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(reviewDate||''))throw new Error('Review date YYYY-MM-DD required');
   if(store.schema!==SCHEMA)throw new Error('Unsupported review decision store');
   const table=require('./v170-owner-ratification.js').parseCsv(csvText);
-  if(!table.length||table[0].join(',')!==COLUMNS.join(','))throw new Error('Sheet header changed; re-export the sheet');
+  if(!table.length||table[0].join(',')!==COLS.join(','))throw new Error('Sheet header changed; re-export the sheet');
   const byOrder=new Map(drafts().map(d=>[String(d.order),d]));
   const entries=[],seen=new Set();let id=null;
   table.slice(1).forEach((cells,i)=>{
    const line=i+2;
-   if(cells.length!==COLUMNS.length)throw new Error('Sheet line '+line+': wrong column count');
-   const r=Object.fromEntries(COLUMNS.map((c,j)=>[c,cells[j].trim()]));
+   if(cells.length!==COLS.length)throw new Error('Sheet line '+line+': wrong column count');
+   const r=Object.fromEntries(COLS.map((c,j)=>[c,cells[j].trim()]));
    if(id===null){id=r.sheet_id;if(!SHEET.test(id))throw new Error('Not a '+label+' review sheet');if(store.decisions.some(e=>e.sheetId===id))throw new Error(id+' was already imported');}
    if(r.sheet_id!==id)throw new Error('Sheet line '+line+': mixed sheet IDs');
    if(seen.has(r.order))throw new Error('Sheet line '+line+': duplicate row');seen.add(r.order);
    const d=byOrder.get(r.order);
    if(!d||d.headword!==r.headword||d.kana!==r.kana)throw new Error('Sheet line '+line+': word changed since export');
-   if(snapshot(d)!==r.snapshot)throw new Error('Sheet line '+line+': draft changed since export; re-export the sheet');
-   const cells0=draftCells(d);
-   for(const c of DRAFT_COLUMNS)if(String(cells0[c]).trim()!==r[c])throw new Error('Sheet line '+line+': column '+c+' was edited; put changes in owner_note');
+   if(snap(d)!==r.snapshot)throw new Error('Sheet line '+line+': draft changed since export; re-export the sheet');
+   const cells0=cellsOf(d);
+   for(const c of DCOLS)if(String(cells0[c]).trim()!==r[c])throw new Error('Sheet line '+line+': column '+c+' was edited; put changes in owner_note');
    const dec=r.owner_decision.toUpperCase();
    if(!dec)return;
    if(AMBIGUOUS.includes(dec))throw new Error('Sheet line '+line+': "'+r.owner_decision+'" is ambiguous; write ACCEPT, REVISE, REJECT or DEFER');
@@ -74,6 +81,6 @@ function create({version,label,drafts,checks,target,storeFile,sheetSize=40}){
   const counts=entries.reduce((m,e)=>(m[e.decision]=(m[e.decision]||0)+1,m),{});
   return Object.freeze({sheetId:id,rows:seen.size,entries:Object.freeze(entries),pending:seen.size-entries.length,counts});
  }
- return Object.freeze({SCHEMA,SHEET_SIZE:sheetSize,MAX_SHEETS:MAX,COLUMNS,DRAFT_COLUMNS,DECISIONS,sheetId,snapshot,buildSheet,toCsv,readStore,storePath,importSheet});
+ return Object.freeze({SCHEMA,SHEET_SIZE:sheetSize,MAX_SHEETS:MAX,COLUMNS:COLS,DRAFT_COLUMNS:DCOLS,DECISIONS,sheetId,snapshot:snap,buildSheet,toCsv,readStore,storePath,importSheet});
 }
 module.exports=Object.freeze({DECISIONS,AMBIGUOUS,COLUMNS,DRAFT_COLUMNS,draftCells,snapshot,flagText,create});

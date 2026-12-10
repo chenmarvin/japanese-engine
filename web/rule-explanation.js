@@ -54,6 +54,28 @@
         explanation:Object.freeze({zhTW:topics[0].summaryZhTW,en:topics[0].summaryEn})
       });
     }
+    // v2.20 F22-006: generative N5/N4 patterns. The answer must equal the Grammar Engine's output for the exercise's variant
+    // (owner-confirmed verb limits where the pattern needs a deliberate action); the explanation is the pattern's v2.20
+    // Help topic (HT000084+), its main topic. An earlier short overview topic on the same pattern is listed after it.
+    if(grammar.V220_IDS&&grammar.V220_IDS.includes(exercise.grammarPatternId)){
+      const id=exercise.grammarPatternId;
+      if(!vocabulary||!vocabulary.id||exercise.vocabularyId!==vocabulary.id||typeof exercise.answer!=='string')return unavailable();
+      const variant=exercise.grammarVariant||null;
+      if(!(grammar.V220_VARIANTS[id]||[]).includes(variant))return unavailable();
+      let generated;
+      try{generated=grammar.apply(vocabulary,id,{limits:v210Limits&&v210Limits.limits,variant});}catch(_){return unavailable();}
+      if(!generated||generated.grammarPatternId!==id||generated.sourceVocabularyId!==vocabulary.id||
+         generated.surface!==exercise.answer||(exercise.inputFormId||null)!==(generated.inputFormId||null))return unavailable();
+      const all=help.getTopicsForGrammar(id),main=all.filter(t=>t.id>='HT000084');
+      if(main.length!==1)return unavailable();
+      const topics=[main[0],...all.filter(t=>t!==main[0])];
+      const input=generated.inputFormId;
+      return Object.freeze({
+        status:'applicable',
+        references:Object.freeze({cfIds:Object.freeze(input&&/^CF/.test(input)?[input]:[]),gpIds:Object.freeze([id]),spIds:EMPTY,epIds:EMPTY,htIds:Object.freeze(topics.map(t=>t.id))}),
+        explanation:Object.freeze({zhTW:main[0].summaryZhTW,en:main[0].summaryEn})
+      });
+    }
     if(exercise.grammarPatternId==='GP000006'){
       if(!vocabulary||!vocabulary.id||exercise.vocabularyId!==vocabulary.id||
          !['V1','V2','V3'].includes(vocabulary.pos)||

@@ -4,7 +4,7 @@
 // words are effective; the checks run again on the revised text. Changes Claude derived from a note (CONFIRM) take
 // effect only after the owner ACCEPTs them on a confirmation sheet.
 const path=require('path'),fs=require('fs');
-const FIELD={alsoRead:()=>['alsoRead'],also:()=>['alsoWritten'],head:()=>['headword'],pos:()=>['pos'],romaji:()=>['romaji'],en:()=>['meanings','en'],
+const FIELD={note:()=>['headwordNote'],alt:()=>['alternateSpelling'],altSearch:()=>['searchSpelling'],alsoRead:()=>['alsoRead'],also:()=>['alsoWritten'],head:()=>['headword'],pos:()=>['pos'],romaji:()=>['romaji'],en:()=>['meanings','en'],
  zh:()=>['meanings','zh-TW'],exJa:()=>['example','japanese'],exKana:()=>['example','kana'],exEn:()=>['example','en'],exZh:()=>['example','zh-TW']};
 function setField(e,k,v){const p=FIELD[k](e);let o=e;for(const x of p.slice(0,-1))o=o[x];o[p[p.length-1]]=v;}
 const CONFIRM_COLUMNS=Object.freeze(['sheet_id','row','source_ref','kind','change','why','owner_decision','owner_note']);
@@ -59,6 +59,8 @@ function createEffectiveEntries({schema,drafts,reviewStore,notes:loadNotes,confi
    for(const [k,v] of Object.entries(change||{}))setField(e,k,v);
    // Wording Claude proposed on a confirmation sheet (CONFIRM.apply) takes effect only once the owner confirms it.
    for(const c of notes.CONFIRM.filter(c=>c.ref===ref&&c.apply))if(confirmed.has(c.ref)){for(const [k,v] of Object.entries(c.apply))setField(e,k,v);if(c.waive)waived.set(order,c.waive);}
+   // The owner's own correction on a confirmation row (ACCEPT with correction) is binding and applies over CONFIRM.apply.
+   for(const [k,v] of Object.entries((notes.CONFIRM_REPLY||{})[ref]||{}))if(confirmed.has(ref))setField(e,k,v);
    // Level changes take effect only once the owner confirms them on a confirmation sheet.
    for(const c of notes.CONFIRM.filter(c=>c.ref===ref&&c.kind==='LEVEL'))if(confirmed.has(c.ref)){if(e.proposedLevel!==c.from)throw new Error('Level change '+c.ref+' expects '+c.from);e.proposedLevel=c.to;}
    e.ownerDecision=ref;e.revisedByNote=!!change;

@@ -1776,3 +1776,213 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - **Tag:** annotated `v2.10.0` on `a8fd415`.
 - **GitHub Release:** "Japanese Engine v2.10.0 — N3 grammar and usage notes", marked latest, body from `docs/releases/v2.10.0.md`.
 - **Records:** release notes marked published; README, roadmap, v2.10 requirements and `PROJECT_MEMORY.md` describe v2.10.0 as the latest release. All v2.10 authorizations are used up.
+
+## v2.20 — R22-001 requirements draft (2026-12-09)
+
+- Owner choice: "Yes, draft v2.20 requirements with A + C": vocabulary expansion by the v2.10 study method (A) and explanations for the 24 N5/N4 grammar patterns that have none (C). More N3 grammar (B) is proposed for v2.30; the guidance on v2.10 sheets (D) stays recorded for later.
+- Draft: `docs/requirements/v2.20-requirements.md` (F22-001 to F22-007, R22-001 to R22-004, open decisions OD-1 to OD-9 with recommendations). Branch `feature/v2.20-requirements`.
+- Baseline figures measured on `ea41212`: Core Example occurrences of the 24 patterns (9 have fewer than 3); 2,684 Source006 pairs carry JMdict `uk`; 99 katakana headwords in Master; 382 registered test commands.
+- Next: the owner's decisions on OD-1 to OD-9. Implementation starts only after approval.
+
+## v2.20 — R22-001 requirements approved (2026-12-09)
+
+- Owner approval: "accept all recommendations" (OD-1 to OD-9). Document status APPROVED.
+- Implementing the approved scope is authorized. Promotion into Master, merges, version change, tag and release each need explicit owner approval.
+- Next: work branch `feature/v2.20-everyday-vocabulary`; R22-002 documentation alignment and F22-007 tooling, then F22-005/006 (grammar sheet first, OD-7).
+
+## v2.20 — R22-002 documentation alignment, F22-007 verifier branch rule (2026-12-09)
+
+- Work branch `feature/v2.20-everyday-vocabulary` (from the approved requirements branch).
+- `scripts/v170-verify-local.js` accepts `feature/v2.20-*` branches.
+- README, roadmap (new v2.20 section) and `PROJECT_MEMORY.md` describe v2.10.0 as released and v2.20 as current; draft release notes `docs/releases/v2.20.0.md`.
+- Next: F22-005 grammar drafts for the 24 N5/N4 patterns and the grammar sheet (OD-7: grammar first).
+
+## v2.20 — F22-005 grammar drafts and V220-GRAMMAR-SHEET-001; shared grammar review code (2026-12-09)
+
+- **Drafts** (`web/data/v220-grammar-drafts.js`, AI-drafted by Claude Opus 5.5): 24 bilingual explanations (HT000084–HT000107) for GP000007–013, 015–020, 022, 023 and 026–034. Each pattern has three examples (OD-6): 55 owner-ratified Core Examples that the existing rule detects, and 17 new grammar examples (SG000037–SG000053) for the 9 patterns with fewer than three.
+- **Core Example choice:** made by hand among the rule's matches. Some matches are false and were left out, without changing the rules (AC-F22-005-03): だらし無い and 見当たらない (～たら), 落として (～として), もう一度 and もう少し (もう～ました), あまりに (あまり～ません). The そんなに～ない rule finds only a sentence-final ない or ありません (not ～くないです), so SG000045 uses the plain form. These rule gaps are recorded for a later release.
+- **Earlier topics:** 7 of the 24 patterns already had a short Help topic (HT000017, 018, 019, 028, 032). They stay unchanged as overviews (RG-02); the requirements carry a correction note, and each of the seven sheet rows names its earlier topic.
+- **Checks:** every new example is detected as its pattern, its kana line matches, all its words are in Master; every Japanese term in the English text is in the Chinese text.
+- **Shared code (F22-007, AC-F22-007-02):** the v2.10 review logic moved to `web/data/grammar-review-pipeline.js` and `scripts/grammar-review-cli.js`; `web/data/v210-grammar-review.js` and `scripts/v210-grammar-review.js` are now thin configurations. The v2.10 items, snapshots, accepted items, browser data and browser file are unchanged (`tests/grammar-review-pipeline.test.js`, hashes taken before the move).
+- **Owner sheet:** `docs/reviews/owner-sheets/V220-GRAMMAR-SHEET-001.csv`, 41 rows (24 explanations, each listing its Core Examples, and 17 examples). Import: `node scripts/v220-grammar-review.js import <csv> --date YYYY-MM-DD`.
+- **Tests:** `tests/v220-grammar-review.test.js` and `tests/grammar-review-pipeline.test.js` added to `npm test`.
+- Next: F22-006 generators for the 10 generative patterns (independent of the sheet), then F22-001 candidate ordering.
+
+## v2.20 — V220-GRAMMAR-SHEET-001 returned; confirmation sheet; v2.20 topics in Help (2026-12-09)
+
+- **Returned:** the owner filled `V220-GRAMMAR-SHEET-001` in the repository (over the exported copy). All 41 rows ACCEPT, every row with a note. Imported with `node scripts/v220-grammar-review.js import … --date 2026-12-09`.
+- **Dispositions** (`web/data/v220-grammar-revisions.js`): 19 TEXT_REVISED with the owner's wording (HT000084, 086, 087, 089, 091, 093, 094, 095, 097, 098, 100, 101, 102, 104, 106, 107; SG000041, 051, 052), 22 NO_CHANGE. SG000052 now reads もう少しで会議に遅れるところでした (会議 V000706, as the owner asked). HT000102: ～ added to the owner's two Chinese quotes so they match the English (formatting only).
+- **Registry:** the HT000107 note renames GP000034 to もう少しで／あと少しで～ところ (`web/grammar-patterns.js`); the pinned expectation in `tests/n4-source005-remaining-coverage-consolidation.test.js` is updated with a comment. This is a ratified correction (RG-02).
+- **Confirmation:** 6 explanations where Claude wrote wording from an instruction (HT000084, 089, 091, 097, 098, 101) stay hidden until confirmed on `V220-GRAMMAR-CONFIRM-SHEET-001` (`web/data/v220-grammar-confirm.js`; import `node scripts/v220-grammar-confirm.js import <csv> --date YYYY-MM-DD`).
+- **Shared code:** the v2.10 confirmation module and script moved to `web/data/grammar-confirm-pipeline.js` and `scripts/grammar-confirm-cli.js`; v2.10 confirmation output hash-pinned in `tests/grammar-review-pipeline.test.js`.
+- **Help:** `web/help-topics.js` appends the accepted v2.20 topics after the v2.10 ones (`web/data/v220-grammar-browser.js`, loaded in `web/index.html`). 35 of 41 items learner-facing: 18 topics and 17 examples; Help has 101 topics.
+- Next: the owner's confirmation sheet; F22-006 generators; F22-001 candidate ordering.
+
+## v2.20 — V220-GRAMMAR-CONFIRM-SHEET-001 returned; F22-005 complete (2026-12-09)
+
+- **Returned:** the owner filled the sheet in the repository. All 6 rows ACCEPT (HT000084, 089, 091, 097, 098, 101). Imported with `node scripts/v220-grammar-confirm.js import … --date 2026-12-09`.
+- **HT000089:** the reply is "Accept with correction", adding counter guidance in both languages ("When specifying a quantity, use a counter appropriate to the item (e.g. りんごを一つ, 水を一杯)." / 「使用數量詞時，應依物品選用合適的助數詞（例如りんごを一つ、水を一杯）。」) after the quantity sentence. It is applied as written through `AFTER_CONFIRM` in `web/data/v220-grammar-revisions.js`, over the confirmed wording, so the confirmation stays bound to what the owner confirmed. The shared review pipeline gained an optional `afterConfirm` setting (v2.10 output unchanged).
+- **Result:** all 41 items learner-facing: 24 Help topics (HT000084–HT000107; Help has 107 topics) and 17 grammar examples. Owner review for F22-005 is complete.
+- Next: F22-006 generators and Practice for the 10 generative patterns; F22-001 candidate ordering.
+
+## v2.20 — F22-006 generators, Practice and Planned Sessions for 10 N5/N4 patterns; V220-GRAMMAR-SHEET-002 (2026-12-09)
+
+- **Generators** (`web/grammar-engine.js` `applyV220`, `V220_IDS`, `V220_VARIANTS`): GP000011 CF005+後で; GP000015 CF001/CF003+つもりです; GP000016 CF009+みます (plain みる on `polite:false`); GP000017 CF009+くれる (くれます on `polite:true`); GP000022 CF016, or AF012 for い-adjectives; GP000023 CF005/AF005+ら; GP000026 CF009+から; GP000029 CF001/CF003+ことにする; GP000030 masu stem+始める; GP000031 CF009/adjective te-form+も. Only controlled forms are used; every output has a reading. 8,052 word/variant items over Master.
+- **Applicability:** つもり, ～てみる and ～ことにする use the owner-confirmed ～ようにする limits (`youNiSuru`, `youNiSuruNegative` for the negative variants). Stative verbs are skipped for Vた後で, ～てくれる, ～てから and ～始める; honorific/humble verbs for ～てくれる; な-adjectives for ～ば; nouns for all ten.
+- **Generation decisions for the owner:** five GENERATION rows on `docs/reviews/owner-sheets/V220-GRAMMAR-SHEET-002.csv` (volitional limits, answer forms, keigo skip, adjectives, stative skip). The shared pipeline's `sheetOf` now also receives the item (v2.10 unchanged); v2.20 routes GENERATION rows to sheet 2.
+- **Practice / Rule Explanations / sessions:** manual Practice offers the ten patterns (31 grammar choices); `practice-engine.js` labels the variants; `rule-explanation.js` cites the v2.20 topic (HT000084+) first and any earlier overview after; `planned-session.js` adds the patterns the word takes to the default rotation (OD-5), with variants, and restores them. `restore` now drops a rebuilt item's variant field before merging, so items without variants restore exactly.
+- **Unchanged (hash, equal at the v2.10.0 tag):** the 21 earlier generators and v2.10 variants, CF/AF outputs for every Master word, detection over the 3,750 Core Examples (`tests/v220-practice-sessions.test.js`).
+- **Changed on purpose (OD-5):** the default Planned Session fingerprint (now d15b3a66…, was f10622a9…) and rotation expectations in `tests/v160-session-grammar-{selection,coverage,weakness}.test.js`, `tests/v160-grammar-weakness-integration.test.js` and `tests/v180-grammar-patterns.test.js`. Weakness scenarios keep their meaning by giving the v2.20 patterns practised history; the unseen-first case is asserted separately.
+- **Cache versions:** grammar-engine, practice-engine, rule-explanation, planned-session and app scripts at `?v=2201`.
+- Next: owner sheet V220-GRAMMAR-SHEET-002; F22-001 candidate ordering.
+
+## v2.20 — V220-GRAMMAR-SHEET-002 returned; generation corrections; V220-GRAMMAR-CONFIRM-SHEET-002 (2026-12-09)
+
+- **Returned:** the owner filled the sheet in the repository. All 5 rows ACCEPT, each "with correction" (owner notes are binding). Imported with `node scripts/v220-grammar-review.js import … --date 2026-12-09`.
+- **GP000015-volitionalLimits:** the ～ようにする limits are only a first filter (～ようにする can mean arranging a result: 分かるようにする). `applyV220` now also excludes non-controllable verbs (`V220_NONCONTROL`, 63 verbs including 分かる, できる, いる, 見える, 間に合う) and harmful acts (`V220_HARMFUL`, Claude's addition) from つもり, ことにする and ～てみる, plus `V220_TRIAL_SKIP` (退院する, 諦める, 遠慮する, 別れる) from ～てみる. Negative variants need both `youNiSuru` and `youNiSuruNegative` ALLOW. No context whitelists are added (no validated templates).
+- **GP000016-answerForms:** the ～てくれる prompt names its target form (普通形（～てくれる） / plain form (～てくれる); polite when asked). Accepted answers stay the generated form and its reading.
+- **GP000017-keigoSkip, GP000022-adjectives:** generation unchanged; the rationale is rewritten from the notes (conservative exclusion / practice-scope choice, not a grammatical prohibition).
+- **GP000030-stativeSkip:** exclusions are now per pattern (`STATIVE_SKIP_BY_PATTERN`, same verbs for the four patterns); the rationale no longer calls 分かる incompatible and cites the owner's natural examples.
+- **Result:** 7,647 word/variant items (was 8,052); つもり 449 (+449 negative), ～てみます 445, ことにする 449 (+449 negative).
+- **Confirmation:** the five revised texts (`web/data/v220-grammar-revisions.js`, TEXT_REVISED + CONFIRM) are on `docs/reviews/owner-sheets/V220-GRAMMAR-CONFIRM-SHEET-002.csv`. `grammar-confirm-pipeline.js` now accepts GENERATION rows (English `text`); v2.10 confirmation output is still hash-equal.
+- Next: V220-GRAMMAR-CONFIRM-SHEET-002; F22-001 candidate ordering.
+
+## v2.20 — F22-001 candidate ordering; OD-2 amended (2026-12-09)
+
+- **Module:** `web/data/v220-candidates.js` (schema `V220-CANDIDATES-1`) over the frozen v1.90 ranking (`v190-n3-candidates.js`); Source006 hash checked (AC-F22-001-01).
+- **Pool (AC-F22-001-02):** 14,160 ranked candidates from position 6,110. No Master headword, alternate spelling or same-entry spelling remained (v2.00 had already removed them). Excluded: 55 Master words written in kana — 51 by JMdict's `uk` marker (下さる → くださる, 綺麗 → きれい …) and 4 checked by hand without it (素晴らしい, 真面目, 褒める, 濡れる; `SAME_WORD_IN_KANA`, AI judgement); 3 v1.70 words the owner replaced by note (稿 → 初稿, 幸 → 幸運, 侯 → 侯爵). No v1.70/v1.90/v2.00 REJECT or DEFER fell in the range. A kana match without `uk` is a homophone (射る / いる): 7 stay in the pool, flagged `sameKanaMaster` for F22-002.
+- **Order (AC-F22-001-03):** all 1,885 band-49 candidates are also ichi1 and rank after the 2,406 ranked ichi1 words. At the study's rates (55% / 83%) literal OD-2 (a) would fill 750 words before band 49. Owner decision (2026-12-09): interleave two ranked ichi1, then one band-49 candidate. 9,811 candidates without ichi1 are not used.
+- **Study judgements (AC-F22-001-04):** 598 candidates carry their v2.10 study code as an AI draft (read from the study module's source, which stays unchanged); 577 candidates are `uk`.
+- **Tests:** `tests/v220-candidates.test.js` added to `npm test`; v1.90/v2.00 selection and v2.10 study tests unchanged (AC-F22-001-05).
+- Next: F22-002 selection and complete-entry drafts in this order.
+
+## v2.20 — F22-001 fix; F22-002 selection and first 240 drafts; V220-REVIEW-SHEET-001–006; V220-GRAMMAR-CONFIRM-SHEET-002 returned (2026-12-10)
+
+- **F22-001 fix:** Master writes some katakana readings in hiragana (ナイフ / ないふ), so the pair check missed ナイフ (V000311) and パン (V000142). `v220-candidates.js` compares readings as hiragana; pool 4,289 (band 49: 1,883); same-kana flags 10 (デモ, バレル, 暮らす added; homophones). Test updated.
+- **Selection** (`web/data/v220-selection.js`, AI judgements by Claude Opus 5.5): candidates 1–1,400 judged with the v1.90 codes; 750 selected (last selected candidate 1,191), 110 overflow. Levels 665 N3 / 72 N4 gap / 13 N5 gap; 410 ranked ichi1, 340 band 49. Master really lacks basic words such as 毎晩, ラジオ, レストラン, 欲しい, 目 (now N5/N4 gap picks). Study codes reused for 598, 21 changed (17 X resolved by the headword rule, 4 verb-derived nouns). Master screen: masu-stem nouns of Master verbs are C, variants of Master words M (柔らか, ごちそうさま = ごちそうさまでした V000099).
+- **Headwords (OD-3):** 22 kana headwords, kanji kept as alternate spelling (カタログ ← 型録, バケツ ← 馬穴, ドル ← 弗 …); 4 `uk` words keep kanji with a reason (目, 始め, 欲しい, 雪崩: Source006 merges `uk` across senses); 2 replace a Source006 spelling (霓 → 虹, ＯＵＴ → アウト), matched to Source006 by entry ID and reading.
+- **Drafts** (`web/data/v220-drafts.js`, `v220-entry-drafts.js`): 240 of 750, none blocked by the shared v1.90 checks (run with `foldKana`, so same-reading Master words are found across hiragana/katakana). Romaji handles small katakana as Master does (ファ → fa, ティ → ti, ウェ → we); equal to v2.00's function for all v2.00 drafts. Noted, not changed: Master V001054 ファックス has romaji `fuぁkkusu` (an existing data error, for a later ratified correction).
+- **Shared code:** `entry-review-pipeline.js` takes optional `extraColumns` (draft columns, covered by the snapshot); `v190-draft-checks.js` takes optional `foldKana`. Without them, v1.90 and v2.00 columns and snapshots are unchanged (test compares with the issued sheets).
+- **Sheets:** `V220-REVIEW-SHEET-001` to `006` (240 rows) in `docs/reviews/owner-sheets/`, with `alternate_spelling`, `headword_note` and `level_reason`. Import: `node scripts/v220-review-sheets.js import <csv> --date YYYY-MM-DD`.
+- **Grammar confirmation:** `V220-GRAMMAR-CONFIRM-SHEET-002` returned: 5 ACCEPT; imported with `--date 2026-12-10`. GP000015 and GP000016 are "accept with correction": the owner's wording is applied through `AFTER_CONFIRM` (exclusion list renamed "default context-free exclusions"; contextually controllable or adoptable action; joint ALLOW gate is a stricter v2.20 filter, not grammar; harmful acts are content policy; trial exclusions are template scope; accepted answers are implementation scope, validated orthographic variants may be added later, no homophone matching). Generation unchanged. The engine comment and error text use the owner's label. All owner grammar review for v2.20 is complete.
+- **Tests:** `tests/v220-selection-drafts.test.js` added to `npm test`; full `npm test` passes.
+- Next: drafts 241–750 and sheets 007–019; import returned review sheets.
+
+## v2.20 — V220-REVIEW-SHEET-001–006 returned; owner-note overlay; V220-CONFIRM-SHEET-001 (2026-12-10)
+
+- **Returned:** the owner filled sheets 001–006 in the repository: 240 ACCEPT, every row with a note. Imported with `node scripts/v220-review-sheets.js import … --date 2026-12-10`.
+- **Overlay** (`web/data/v220-owner-note-revisions.js`, shared `effective-entries-pipeline.js`): 54 rows revised with the owner's wording as given (meanings, examples, three new Japanese examples: 目的地 with 10分, 山脈 雪に覆われた, 実況, 上半身, 始め, ただ). Five rare ateji spellings (型録, 只, 略, 混凝土, 護謨) are removed from learner display (`alt: null`; the shared pipeline gained `alt` and `altSearch` fields, unused by v1.90/v2.00). `web/data/v220-effective-entries.js`: 240 accepted, 2 blocked until confirmation (通す and ただ: the owner's Chinese meanings quote 目を通す and ただで).
+- **Confirmation:** `docs/reviews/owner-sheets/V220-CONFIRM-SHEET-001.csv`, 6 rows (2 check waivers; 5 rare spellings kept as search-only spellings so AC-F22-004-08 search still works, Claude's proposal). Import: `node scripts/v220-review-sheets.js confirm-import <csv> --date YYYY-MM-DD`.
+- **Guidance** (teach/distinguish notes: アイロン, イヤリング, 鉢, ただ, 半月, 写る, 始め, 不快) recorded for a later release (OD-8).
+- **Tests:** `tests/v220-owner-review.test.js` added to `npm test`.
+- **Drafts 241–360** and sheets `V220-REVIEW-SHEET-007`–`009` issued (none blocked), drafted against the owner's correction patterns from sheets 001–006. Rare ateji of later loanwords (Ｇパン, 弗, 馬穴, 頁, 釦, 燐寸, 米) are search-only from the start (`ATEJI_HIDDEN` in `v220-selection.js`, following the owner's notes on 型録, 混凝土, 護謨); the headword note on the sheet says so.
+- Next: drafts 361–750 (sheets 010–019); V220-CONFIRM-SHEET-001 and sheets 007–009 with the owner.
+
+### 2026-12-10 — V220-CONFIRM-SHEET-001 and V220-REVIEW-SHEET-007–009 imported; drafts 361–480
+
+- `V220-CONFIRM-SHEET-001`: owner ACCEPT on all 6 rows.
+  - 通す and ただ pass by their entry-specific TRANSLATION_INVALID waiver only; nothing is relaxed globally.
+  - 型録, 只, 略, 混凝土 and 護謨 are search-only spellings.
+- Sheets 007–009: 120 ACCEPT.
+  - 27 owner notes applied verbatim in `v220-owner-note-revisions.js` (81 in total).
+  - Teach/distinguish notes are recorded as guidance (年月 ねんげつ, くり/栗, さらに/更に, homophones of 建つ, 上京 and 銭湯).
+- `V220-CONFIRM-SHEET-002` has 3 rows. They are headword notes worded by Claude from the owner's notes:
+  - ジーパン: Ｇパン is a conventional spelling, not ateji.
+  - 歳暮: mentions the common お歳暮.
+  - 欲しい: it is an い-adjective; Vてほしい is written in kana.
+  - The effective pipeline gained a `note` field (headwordNote). These rows apply only once accepted.
+- 頁's generated note no longer calls it ateji.
+- Drafts 361–480 written and sheets `V220-REVIEW-SHEET-010`–`012` issued (none blocked). The lessons from 007–009 are recorded in project memory.
+- Next: drafts 481–750 (sheets 013–019).
+
+### 2026-12-10 — V220-CONFIRM-SHEET-002 and V220-REVIEW-SHEET-010–012 imported; drafts 481–600
+
+- `V220-CONFIRM-SHEET-002`: owner ACCEPT on all 3 rows.
+  - 欲しい was accepted with a correction. The owner's wording overrides Claude's through the new `CONFIRM_REPLY` in `v220-owner-note-revisions.js`, applied by `effective-entries-pipeline.js` after a confirmed CONFIRM row.
+- Sheets 010–012: 120 ACCEPT.
+  - 35 owner notes applied verbatim (116 in total), including the corrected headword note for ドル.
+  - Homophone and reading notes (見当, デモ, 粘土, 茶道 ちゃどう, 日向 ひゅうが) are recorded as guidance.
+- 粗末: the owner's zh gloss quotes 粗末にする, so the entry is blocked until `V220-CONFIRM-SHEET-003` (1 row, an entry-specific TRANSLATION_INVALID waiver) is accepted.
+- Drafts 481–600 written and sheets `V220-REVIEW-SHEET-013`–`015` issued (none blocked).
+- Next: drafts 601–750 (sheets 016–019).
+
+### 2026-12-10 — V220-CONFIRM-SHEET-003 and V220-REVIEW-SHEET-013–015 imported; drafts 601–750 (all 750 drafted)
+
+- `V220-CONFIRM-SHEET-003`: owner ACCEPT. 粗末 passes by its entry-specific TRANSLATION_INVALID waiver only.
+  - No confirmations are outstanding, and none of the 600 reviewed entries is blocked.
+- Sheets 013–015: 120 ACCEPT.
+  - 27 owner notes applied verbatim (143 in total).
+  - Homophone, spelling and register notes are recorded as guidance (縁起, ハラハラ/はらはら, 減る, 尻/お尻, 刃, 雪崩, 炒める).
+- Drafts 601–750 written. All 750 v2.20 entries are drafted, and sheets `V220-REVIEW-SHEET-016`–`019` are issued (019 has 30 rows; none blocked).
+  - 申し訳's zh gloss was reworded so it no longer quotes kana.
+- Next: import sheets 016–019. After that, v2.20 vocabulary review is complete. Promotion (F22-004), version identity and release each need explicit owner authorization.
+
+### 2026-12-10 — V220-REVIEW-SHEET-016–019 imported; vocabulary review complete
+
+- Sheets 016–019: 150 ACCEPT.
+  - 36 owner notes applied verbatim, including the corrected headword note for メートル (米). That makes 179 of the 750 entries revised by note.
+  - Notes on spelling and homophones are recorded as guidance (18 in total): 鳩, つばめ, 坊さん/お坊さん, 陽気, マフラー, マンション.
+- All 750 v2.20 entries have an owner ACCEPT (V220-REVIEW-SHEET-001–019).
+- One entry is blocked: 小指. The owner's zh gloss quotes 足の小指, so it waits on `V220-CONFIRM-SHEET-004` (1 row, an entry-specific TRANSLATION_INVALID waiver).
+- Next:
+  - Import V220-CONFIRM-SHEET-004.
+  - Promotion (F22-004: V003751–V004500, S003751–S004500) needs explicit owner authorization. So do the version identity, merge, tag and release.
+- `V220-CONFIRM-SHEET-004` imported 2026-12-10 (owner ACCEPT). 小指 passes by its entry-specific TRANSLATION_INVALID waiver only.
+  - All 750 entries are now accepted and effective: 0 blocked, 0 pending, 0 awaiting confirmation.
+  - Promotion (F22-004) awaits explicit owner authorization.
+
+## v2.20 — F22-004 promotion of 750 words (2026-12-10)
+
+Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted words as V003751–V004500 on the feature branch.
+
+- **Package:** `web/data/v220-promotion.js` configures the shared `promotion-pipeline.js` (schema V220-PROMOTION-1).
+  - Gates: owner ACCEPT on a V220-REVIEW-SHEET, no pending confirmation, no blocking check, no duplicate of Master V000001–V003750. 750/750 ready.
+  - Tags: `v220`, `expansion008`, `source006`.
+  - The pipeline gained an optional `extraEntry` hook, so v1.90/v2.00 output is unchanged. It maps:
+    - alternateSpelling → `alsoWritten` (10 words, shown);
+    - searchSpelling → `searchSpellings` (12 words, search only);
+    - the owner-reviewed headword note → `spellingNote`.
+- **Promotion:** `scripts/v220-promote.js` uses the layout and gates of `scripts/v200-promote.js`. It refuses without `--authorized` or `--rehearse DIR`.
+  - It wrote `web/data/n3-batch008-v220.js` (N3-BATCH-008-V220) and `web/data/n3-batch008-v220-examples.js`, and wired them into `master-vocabulary.js` and `web/index.html`.
+  - Corpus `JE-MASTER-VOCABULARY-N3-4500`; developmentExpansion v2.20.0 (750, target 4,500); previousExpansion v2.00.0.
+  - Levels: N3 665, N4 72, N5 13.
+  - The run was rehearsed first on a copy, where every registered test file passed.
+- **App:**
+  - Vocabulary search reads `searchSpellings` (AC-F22-004-08: 型録 finds カタログ); the word page does not show them.
+  - The alternate-spelling label names the release from the entry's tag. v2.20 words show "v2.20 provisional"; before this change every alternate was labelled "v1.70 provisional", which was also wrong for the 6 v1.90/v2.00 words with an alternate.
+- **Baseline binding (AC-F22-004-05):** the frozen v2.10 results stay as recorded, so these read Master V000001–V003750 / Core Examples S000001–S003750 instead of the live corpus:
+  - `v210-grammar-inventory.js`, `v210-verb-limits.js`, `v210-selection-study.js`, `v210-grammar-drafts.js`;
+  - `grammar-review-pipeline.js` `coreSentences()` (default last ID S003750, so reviewed v2.10/v2.20 grammar items cannot change);
+  - the v2.10/v2.20 hash pins in `v210-practice-sessions`, `v210-grammar-detection`, `v220-practice-sessions` and `v200-learning-integration`.
+  - No separate baseline file was needed.
+- **Tests:**
+  - `tests/helpers/current-corpus.js` has `promotedV220` (4,500).
+  - `master-vocabulary` previousExpansion is 750; the `v190-n3-level-app` N3 filter is 2,380.
+  - New `tests/v220-promotion.test.js` covers:
+    - the package gates, IDs, levels and spellings;
+    - batch and examples files byte-identical to the builder output;
+    - corpus invariants and index wiring;
+    - conjugation and v2.20 grammar items for the new words (520 items);
+    - progress, goals, plans and sessions at 4,500 with earlier words unchanged.
+  - Full `npm test` passes.
+- **Still owed:**
+  - The real-browser CI stages on the pushed commit.
+  - Version 2.20.0, merge, tag and release, each needing explicit owner approval.
+
+## v2.20 — R22-003 version identity 2.20.0 (2026-12-10)
+
+- Owner approval: "Go ahead" to "Should I change the version to 2.20.0 on the feature branch?"
+- `package.json` version is `2.20.0`. The three browser labels in `web/index.html` (title, header, footer) read `v2.20.0`.
+- `tests/v220-version-identity.test.js` replaces `tests/v210-version-identity.test.js` in `npm test`. The v2.10 test is listed as retired in `docs/development/retired-tests.md`; it pins 2.10.0, so it now fails by design.
+
+## v2.20 — R22-004 release acceptance on 2673b8e (2026-12-10)
+
+- **`npm test`:** passes.
+- **Local verifier:** `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at 2673b8e97fed62d7d5aee4eb12e25aa5a9465e79").
+  - It ran in a clean worktree on the temporary branch `feature/v2.20-verify-2673b8e`; both were removed afterwards.
+- **GitHub CI:** "Japanese Engine CI" run 48518454099 on PR #95 head `2673b8e` passed.
+- **Release notes:** the grammar and verification sections of `docs/releases/v2.20.0.md` are filled in. This record is a documentation-only commit after `2673b8e`; CI reruns on it.
+- **Next:** the owner's approval to:
+  - take PR #95 out of draft and merge it into `main`;
+  - tag `v2.20.0`;
+  - publish the GitHub Release.

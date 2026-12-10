@@ -257,7 +257,7 @@ console.log(
  * GP000033 ～のか
  *   explanatory / uncertain inference subordinate clause
  *
- * GP000034 もう少し／あと少しで～ところ
+ * GP000034 もう少しで／あと少しで～ところ (v2.20 owner correction)
  *   near-event / narrowly avoided event
  *
  * GP000035 ～が
@@ -284,7 +284,8 @@ const expectedNewPatterns=[
   {
     id:'GP000034',
     key:'nearEventTokoro',
-    patternJa:'もう少し／あと少しで～ところ',
+    // v2.20: owner correction on V220-GRAMMAR-SHEET-001 (HT000107 note) shows で for both variants.
+    patternJa:'もう少しで／あと少しで～ところ',
     labelZhTW:'差一點就～',
     labelEn:'almost ~ / nearly ~',
     category:'near-event'
