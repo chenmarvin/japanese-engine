@@ -66,6 +66,61 @@
       "reviewDate": "2026-12-09",
       "snapshot": "72691eeefb2b8cfe71462a52d69d8cbaad3527e88809b98b2105f05ab73cdd72",
       "ownerNote": "Owner: Accept; both proposed explanations correctly limit だ to the affirmative nonpast plain form of nouns and な-adjectives, retain appropriate negative and past forms, and explain the contextual distinction between third-person と思っている and と思う. The volitional construction and examples are appropriate."
+    },
+    {
+      "sheetId": "V220-GRAMMAR-CONFIRM-SHEET-002",
+      "sheetRow": 1,
+      "itemId": "GP000015-volitionalLimits",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-10",
+      "snapshot": "85cf03b84bd148003b37e4ce39f8f0012094b8d1ccfcab2ce6ad254f4027f151",
+      "ownerNote": "Owner: Accept with correction; approve all three proposed exclusion lists (63 default exclusions, 8 harmful-act exclusions, and 4 additional trial-pattern exclusions) for the conservative v2.20 context-free generation scope only; no new whitelist is required in this release. Do not label all 63 verbs 'non-controllable verbs': several are controllable or adoptable in particular senses and contexts (いる, 承知する, 落とす, なくす, 汚す, 引き起こす, 詰まらせる, etc.). Replace that label with 'default context-free exclusions (non-volitional, context-sensitive or otherwise unsuitable for the available templates)'. Replace 'need a controllable action' with 'require a contextually controllable or adoptable action or state for the intended sense'. The joint positive/negative ALLOW gate may be retained as a deliberately stricter v2.20 filter, but it is not a grammatical requirement and does not replace the separate negative-intention/decision suitability checks (e.g. controllability of the avoidance). A positive exclusion does not in itself prove the corresponding negative impossible. Harmful-act exclusions are a learner-content policy rather than a linguistic restriction. The four trial-specific exclusions are template-scope decisions: e.g. 一度諦めてみる and 少し遠慮してみる are possible in appropriate contexts; no generation expansion is requested. Keep 降る／ある excluded and retain the existing policy of specific, validated future templates only; use the final owner-approved V210 flags including overrides."
+    },
+    {
+      "sheetId": "V220-GRAMMAR-CONFIRM-SHEET-002",
+      "sheetRow": 2,
+      "itemId": "GP000016-answerForms",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-10",
+      "snapshot": "11d93a7405b30b8d26c7d2fd93d138a7dfe04be17564ad4b0ff9ba4d207eeffd",
+      "ownerNote": "Owner: Accept with correction; the explicit plain/polite targets, connective-form distinction and prompt label are correct. For v2.20, the generated spelling and its correct kana reading may be the initial accepted-answer set. However, 'only' should describe this implementation scope, not a claim that other conventional spellings are wrong: allow separately validated orthographic variants of the same target form when supported (e.g. 気付いてみます／気づいてみます if the corresponding verb is in the approved pool). Different morphology, register or unrelated kanji homophones must not be accepted merely by matching their reading; identical kana spellings are inherently indistinguishable, so the prompt must disambiguate the intended word. Do not broaden the answer set by unrestricted homophone matching. Retain all other proposed rules."
+    },
+    {
+      "sheetId": "V220-GRAMMAR-CONFIRM-SHEET-002",
+      "sheetRow": 3,
+      "itemId": "GP000017-keigoSkip",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-10",
+      "snapshot": "c87cc7ed65d57de7f6ae3feebf1b1278975c693ef6e6a091a133f642ac5f004d",
+      "ownerNote": "Owner: Accept; all 13 honorific/humble verbs are retained as conservative context-free exclusions. The respectful benefactive counterpart, contextual honorific choice and caveat about curated examples faithfully implement the previous decision. No new generation expansion is requested."
+    },
+    {
+      "sheetId": "V220-GRAMMAR-CONFIRM-SHEET-002",
+      "sheetRow": 4,
+      "itemId": "GP000022-adjectives",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-10",
+      "snapshot": "b33f7afb132ea313d8c86e38ce60615b6f8388aa38e00ece7e5b8897552af940",
+      "ownerNote": "Owner: Accept; the proposed explanation accurately separates current adjective/noun generation scope from grammatical availability, including なら（ば）／であれば and noun だったら／でも. All examples are natural and consistent with the approved GP000022 explanation."
+    },
+    {
+      "sheetId": "V220-GRAMMAR-CONFIRM-SHEET-002",
+      "sheetRow": 5,
+      "itemId": "GP000030-stativeSkip",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-10",
+      "snapshot": "d5dde40e89ef276ec82f493b796813ce75e7b7bac86bc775fce6420b155a3913",
+      "ownerNote": "Owner: Accept; the four natural context-supported examples correctly demonstrate why 分かる is not intrinsically incompatible with these patterns. The identical default exclusion lists are acceptable for v2.20 provided each is treated as a pattern-specific conservative filter, not a permanent lexical prohibition. あってから can be natural with context (事故があってから); the cited bare items refer only to the current template limitations. Keep the no-new-whitelist rule and context-valid conditional generation. No blanket ALLOW expansion is requested."
     }
   ]
 }

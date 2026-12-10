@@ -15,7 +15,10 @@
 const SCHEMA='V220-CANDIDATES-1',FIRST_POSITION=6110,LAST_MASTER='V003750';
 const SOURCE006_RECORDS_SHA256='ca60f1074294f91dd90cfebba7b799af3db4fbd825a0ee245f6fa0c5036473ea';
 const norm=s=>String(s).normalize('NFKC').trim();
-const key=(j,k)=>norm(j)+'|'+norm(k);
+// Master writes the reading of a katakana word in hiragana (ナイフ / ないふ), Source006 in katakana: readings are
+// compared as hiragana, so a loanword already in Master is excluded (fix 2026-12-10).
+const hira=s=>norm(s).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const key=(j,k)=>norm(j)+'|'+hira(k);
 const KANA=/^[ぁ-ゟ゠-ヿー]+$/;
 // Same word as a kana-written Master headword, without JMdict's uk marker: checked by hand among the candidates whose
 // kana equals such a headword (Claude Opus 5.5, 2026-12-09; AI judgement, shown to the owner with the F22-002 sheets).
@@ -32,7 +35,7 @@ function masterIndex(){
   for(const s of e.alsoWritten||[])add(typeof s==='string'?s:s.spelling,e.kana,e.id);
   for(const s of alternates[e.id]||[])add(s.spelling,e.kana,e.id);
   if(e.pos==='V3'&&/する$/.test(e.japanese)&&/する$/.test(e.kana)&&e.japanese.length>2)add(e.japanese.slice(0,-2),e.kana.slice(0,-2),e.id);
-  if(KANA.test(norm(e.japanese))&&norm(e.japanese)===norm(e.kana)&&!kanaWritten.has(norm(e.kana)))kanaWritten.set(norm(e.kana),e.id);
+  if(KANA.test(norm(e.japanese))&&hira(e.japanese)===hira(e.kana)&&!kanaWritten.has(hira(e.kana)))kanaWritten.set(hira(e.kana),e.id);
  }
  return {pairs,kanaWritten};
 }
@@ -71,14 +74,14 @@ function prepare(){
   // kana-written headword (素晴らしい → すばらしい V000889). Without uk, a kana match is a homophone (射る / いる) and stays
   // in the pool, flagged for the same-kana check in F22-002 (AC-F22-002-06).
   const uk=(entryPairs.get(r.entryId)||[]).some(p=>(p.misc||[]).includes('uk'))||(r.misc||[]).includes('uk');
-  const kw=(uk&&kanaWritten.get(norm(r.kana)))||(SAME_WORD_IN_KANA[r.entryId]===kanaWritten.get(norm(r.kana))&&SAME_WORD_IN_KANA[r.entryId]);
+  const kw=(uk&&kanaWritten.get(hira(r.kana)))||(SAME_WORD_IN_KANA[r.entryId]===kanaWritten.get(hira(r.kana))&&SAME_WORD_IN_KANA[r.entryId]);
   if(kw){counts.masterKanaWritten++;masterRefs.push({position,entryId:r.entryId,japanese:r.japanese,kana:r.kana,masterId:kw,rule:'KANA_WRITTEN'});return;}
   const p=prior.get(r.entryId);
   if(p){const k=p.decision==='REJECT'?'priorRejected':p.decision==='DEFER'?'priorDeferred':'priorAcceptedNotInMaster';counts[k]++;
    priorRefs.push({position,entryId:r.entryId,japanese:r.japanese,kana:r.kana,release:p.release,decision:p.decision});return;}
   const isIchi1=r.priority.includes('ichi1'),isBand49=r.band===49;
   if(!isIchi1){counts.notInOrdering++;return;}
-  const j=study.get(r.entryId),sameKana=kanaWritten.get(norm(r.kana))||null;
+  const j=study.get(r.entryId),sameKana=kanaWritten.get(hira(r.kana))||null;
   const c={position,entryId:r.entryId,japanese:r.japanese,kana:r.kana,pos:r.pos,band:r.band,priority:[...new Set(r.priority)],usuallyKana:uk,sameKanaMaster:sameKana,
    otherSpellings:r.otherSpellings||[],group:isBand49?'BAND49':'ICHI1_RANKED',
    study:j&&j.headword===r.japanese&&j.kana===r.kana?{code:j.code,by:'AI',model:'claude-opus-5-5',date:'2026-12-07'}:null};

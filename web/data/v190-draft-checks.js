@@ -34,7 +34,9 @@ function prepare(){
 }
 // Run the checks over any list of entries shaped like drafts (drafts, or owner-revised effective entries).
 // v2.00 (AC-F20-007-02) reuses this code by passing its own Master baseline and selection; the defaults are v1.90's.
-function check(drafts,{master:masterOpt,selection:selectionOpt}={}){
+// foldKana (v2.20): compare readings as hiragana, since Master writes some katakana readings in hiragana (ナイフ /
+// ないふ) and some in katakana (クラス); off by default, so v1.90 and v2.00 results are unchanged.
+function check(drafts,{master:masterOpt,selection:selectionOpt,foldKana=false}={}){
  const morph=require('../morphology-engine.js');
  const src=require('./v190-source-snapshot-006.js').records();
  // A word matches Source006 by its spelling and reading, or by its JMdict entry and reading (kana-written words
@@ -42,9 +44,9 @@ function check(drafts,{master:masterOpt,selection:selectionOpt}={}){
  const source=new Set([...src.map(r=>norm(r.japanese)+'|'+norm(r.kana)),...src.map(r=>r.entryId+'#'+norm(r.kana))]);
  // Compared with Master as released at v1.80 (V000001–V002000): promoting v1.90 must not flag every word as its own duplicate.
  const master=masterOpt||require('./v180-master-baseline.js').entries;
- const byKana=new Map(),byHead=new Map();
- for(const e of master){for(const [m,k] of [[byKana,norm(e.kana)],[byHead,norm(e.japanese)]]){if(!m.has(k))m.set(k,[]);m.get(k).push(e.id);}}
- const kanaNew=new Map();for(const x of drafts){const k=norm(x.kana);if(!kanaNew.has(k))kanaNew.set(k,[]);kanaNew.get(k).push(x.headword);}
+ const byKana=new Map(),byHead=new Map(),kn=foldKana?k=>norm(k).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)):norm;
+ for(const e of master){for(const [m,k] of [[byKana,kn(e.kana)],[byHead,norm(e.japanese)]]){if(!m.has(k))m.set(k,[]);m.get(k).push(e.id);}}
+ const kanaNew=new Map();for(const x of drafts){const k=kn(x.kana);if(!kanaNew.has(k))kanaNew.set(k,[]);kanaNew.get(k).push(x.headword);}
  const seen=new Map(),selPos=new Map((selectionOpt||require('./v190-selection.js').prepare()).selected.map(x=>[x.entryId,x.pos||[]]));
  const results=drafts.map(d=>{
   const flags=[],info={};
@@ -66,10 +68,10 @@ function check(drafts,{master:masterOpt,selection:selectionOpt}={}){
   if(texts.some(t=>!t||!String(t).trim()||/待審|TODO|TBD/i.test(t))||KANA.test(d.meanings['zh-TW'])||KANA.test(d.example['zh-TW'])||KANA.test(d.meanings.en)||KANA.test(d.example.en))flags.push('TRANSLATION_INVALID');
   const key=norm(d.headword)+'|'+norm(d.kana);
   if(seen.has(key))flags.push('DUPLICATE_DRAFT');seen.set(key,d.order);
-  if(byKana.has(norm(d.kana))){flags.push('SAME_KANA_MASTER');info.sameKanaMaster=byKana.get(norm(d.kana));}
+  if(byKana.has(kn(d.kana))){flags.push('SAME_KANA_MASTER');info.sameKanaMaster=byKana.get(kn(d.kana));}
   if(byHead.has(norm(d.headword))){flags.push('SAME_HEADWORD_MASTER');info.sameHeadwordMaster=byHead.get(norm(d.headword));}
   // Another new v1.90 word with the same reading (e.g. 私立 / 市立), shown so the owner can tell them apart.
-  const twins=(kanaNew.get(norm(d.kana))||[]).filter(h=>h!==d.headword);
+  const twins=(kanaNew.get(kn(d.kana))||[]).filter(h=>h!==d.headword);
   if(twins.length){flags.push('SAME_KANA_NEW');info.sameKanaNew=twins;}
   if(d.proposedLevel!=='N3')flags.push('BASIC_LEVEL_GAP');
   return Object.freeze({order:d.order,entryId:d.entryId,headword:d.headword,flags:Object.freeze(flags),info:Object.freeze(info),

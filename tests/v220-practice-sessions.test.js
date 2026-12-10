@@ -36,9 +36,9 @@ assert.throws(()=>ap('静か','GP000022'),/requires a verb/);assert.throws(()=>a
 // AC-F22-006-02: applicability from Master data and owner-confirmed limits. Deliberate-action patterns use the ようにする
 // limits; stative verbs are not generated for Vた後で, てくれる, てから or 始める; keigo verbs not for てくれる.
 assert.throws(()=>ap('降る','GP000015'),/verb limit/);assert.throws(()=>ap('ある','GP000016',{},['V1']),/verb limit/);
-// Owner correction (V220-GRAMMAR-SHEET-002): the limits are only a first filter. Non-controllable verbs (分かる, できる …),
+// Owner correction (V220-GRAMMAR-SHEET-002): the limits are only a first filter. Default context-free exclusions (分かる, できる …; owner label, V220-GRAMMAR-CONFIRM-SHEET-002),
 // harmful acts and, for ～てみる, untriable actions are not generated; a negative needs both ようにする and ようにしない ALLOW.
-for(const id of ['GP000015','GP000016','GP000029'])for(const x of ['分かる','できる','いる','見える','間に合う'])assert.throws(()=>ap(x,id),/controllable/,x+' '+id);
+for(const id of ['GP000015','GP000016','GP000029'])for(const x of ['分かる','できる','いる','見える','間に合う'])assert.throws(()=>ap(x,id),/default context-free exclusion/,x+' '+id);
 assert.throws(()=>ap('殺す','GP000015'),/harmful/);assert.throws(()=>ap('諦める','GP000016'),/try/);assert(ap('諦める','GP000029').surface==='諦めることにする');
 const lim=require('../web/data/v210-verb-limits.js');
 for(const v of M.filter(v=>['V1','V2','V3'].includes(v.pos)))for(const id of ['GP000015','GP000029']){let ok=true;try{g.apply(v,id,{limits,variant:'negative'});}catch(_){ok=false;}

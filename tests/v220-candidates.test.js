@@ -10,19 +10,22 @@ assert.strictEqual(c.sourceRecordsSha256,source.recordsSha256);
 const k=c.counts;
 assert.deepStrictEqual([k.ranked,k.fromFirstPosition],[20270,14160]);
 assert.strictEqual(k.masterSameSpelling+k.masterSameEntry+k.masterKanaWritten+k.priorRejected+k.priorDeferred+k.priorAcceptedNotInMaster+k.notInOrdering+k.pool,k.fromFirstPosition);
-assert.deepStrictEqual([k.masterKanaWritten,k.priorAcceptedNotInMaster,k.pool],[55,3,4291]);
-assert.deepStrictEqual(c.candidates.filter(x=>x.sameKanaMaster).map(x=>x.japanese),['同','擦る','賭ける','総','添う','入る','亡くす']);
+assert.deepStrictEqual([k.masterSameSpelling,k.masterKanaWritten,k.priorAcceptedNotInMaster,k.pool],[2,55,3,4289]);
+assert.deepStrictEqual(c.candidates.filter(x=>x.sameKanaMaster).map(x=>x.japanese),['デモ','バレル','同','擦る','暮らす','賭ける','総','添う','入る','亡くす']);
 assert(c.excludedMaster.some(x=>x.japanese==='素晴らしい'&&x.masterId==='V000889'),'素晴らしい = すばらしい V000889');
 // Homophones are not excluded by the kana rule (射る / いる), only flagged.
-const M=require('../web/data/master-vocabulary.js').entries,mk=new Set(M.map(e=>e.japanese+'|'+e.kana));
-for(const x of c.candidates){assert(!mk.has(x.japanese+'|'+x.kana),x.japanese);assert(x.position>=6110);}
+// Master writes katakana readings in hiragana (ナイフ / ないふ): readings are compared as hiragana (fix 2026-12-10).
+const hira=s=>s.replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
+const M=require('../web/data/master-vocabulary.js').entries,mk=new Set(M.map(e=>e.japanese+'|'+hira(e.kana)));
+for(const x of c.candidates){assert(!mk.has(x.japanese+'|'+hira(x.kana)),x.japanese);assert(x.position>=6110);}
+assert.deepStrictEqual(c.excludedMaster.filter(x=>x.rule==='SAME_SPELLING').map(x=>x.japanese+' '+x.masterId),['ナイフ V000311','パン V000142']);
 assert(!c.excludedMaster.some(x=>x.japanese==='射る'));
 for(const x of c.excludedMaster.filter(x=>x.rule==='KANA_WRITTEN'))assert.strictEqual(M.find(e=>e.id===x.masterId).kana,x.kana);
 assert.deepStrictEqual(c.excludedPrior.map(x=>x.japanese).sort(),['侯','幸','稿'].sort());
 // AC-03: OD-2 (a) as amended by the owner (2026-12-09): two ranked ichi1 candidates, then one band-49 candidate
 // (all band-49 candidates are ichi1 too), each group in rank order; deterministic.
 assert(c.candidates.every(x=>x.priority.includes('ichi1')));
-assert.deepStrictEqual([k.ichi1Ranked,k.band49],[2406,1885]);
+assert.deepStrictEqual([k.ichi1Ranked,k.band49],[2406,1883]);
 const groups=c.candidates.map(x=>x.group);
 for(let i=0;i<3*900;i++)assert.strictEqual(groups[i],i%3===2?'BAND49':'ICHI1_RANKED',i);
 assert(groups.slice(3*1203).every(g=>g==='BAND49'),'band 49 continues after ranked ichi1 runs out');

@@ -88,6 +88,7 @@ for(const id of [...held].filter(id=>!new Set(confirm.history().map(e=>e.itemId)
 for(const [id,f] of Object.entries(revs.AFTER_CONFIRM||{})){
  assert(id in revs.CONFIRM,id);const conf=confirm.items().find(i=>i.itemId===id);
  const live=review.accepted().find(i=>i.id===id);if(!live){assert(held.has(id));continue;}
+ if('text' in f){assert.strictEqual(live.content.text,f.text);assert.notStrictEqual(f.text,conf.en,id);continue;} // GENERATION rows: English text
  assert.strictEqual(live.content.summaryEn,f.summaryEn);assert(f.summaryEn.length>conf.en.length&&f.summaryZhTW.length>conf.zhTW.length,id);
  for(const t of pl.japaneseTerms(f.summaryEn))assert(f.summaryZhTW.includes(t),id+' '+t);
 }

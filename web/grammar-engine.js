@@ -118,9 +118,11 @@
   // generation decision on a V220 grammar sheet.
   const V220_VOLITIONAL={GP000015:true,GP000016:true,GP000029:true};
   // Owner correction (V220-GRAMMAR-SHEET-002, GP000015-volitionalLimits): the ようにする limits are only a first, conservative
-  // filter. Intention, decision and trial also need a controllable action: verbs below are not generated for them (the
-  // list is Claude's, put to the owner on V220-GRAMMAR-CONFIRM-SHEET-002). A negative variant needs both the ようにする and
-  // the ようにしない limit to allow the verb. Exclusions are generation safeguards, not grammatical prohibitions.
+  // filter. Intention, decision and trial require a contextually controllable or adoptable action or state for the intended
+  // sense. NONCONTROL holds the default context-free exclusions (non-volitional, context-sensitive or otherwise unsuitable
+  // for the available templates; several are controllable in some senses), approved on V220-GRAMMAR-CONFIRM-SHEET-002
+  // (2026-12-10). A negative variant needs both the ようにする and the ようにしない limit to allow the verb: a deliberately
+  // stricter v2.20 filter, not a grammatical requirement. Exclusions are generation safeguards, not grammatical prohibitions.
   const NONCONTROL=new Set(['分かる','できる','いる','思う','知る','死ぬ','始まる','終わる','忘れる','止まる','遅れる','変わる','聞こえる','見える',
    '心配する','承知する','滑る','ぬれる','びっくりする','負ける','間違える','間に合う','喜ぶ','ぶつかる','落とす','なくす','憧れる','安らぐ','悔やむ',
    '懐かしむ','恐れる','群れる','経る','しくじる','哀れむ','感じる','察する','落ち着く','広がる','捕まる','悲しむ','嫌う','通じる','含む','苦しむ','焦る',
@@ -155,7 +157,7 @@
     }
     if(V220_VOLITIONAL[p.id]){
      v210Limit(v,p,'youNiSuru',options);if(neg)v210Limit(v,p,'youNiSuruNegative',options);
-     if(NONCONTROL.has(v.japanese))throw new Error(p.id+' needs a controllable action; not generated for '+v.japanese);
+     if(NONCONTROL.has(v.japanese))throw new Error(p.id+': default context-free exclusion; not generated for '+v.japanese);
      if(HARMFUL.has(v.japanese))throw new Error(p.id+' is not generated for the harmful act '+v.japanese);
      if(p.id==='GP000016'&&TRIAL_SKIP.has(v.japanese))throw new Error('～てみる needs an action one can try; not generated for '+v.japanese);
     }
