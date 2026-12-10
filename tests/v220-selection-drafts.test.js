@@ -32,11 +32,14 @@ assert.strictEqual(sel.studyReused,598);assert.strictEqual(sel.studyChanged,21);
 // with a reason; the headword–kana pair matches Source006 directly or by JMdict entry and reading.
 assert.deepStrictEqual(sel.headwordRules,{SOURCE006:722,KANA_HEADWORD_OD3:22,KANJI_KEPT:4,SOURCE_SPELLING_REPLACED:2});
 const by=h=>sel.selected.find(s=>s.headword===h);
-assert.deepStrictEqual([by('カタログ').alternateSpelling,by('バケツ').alternateSpelling,by('ドル').alternateSpelling],['型録','馬穴','弗']);
+assert.deepStrictEqual([by('カタログ').alternateSpelling,by('くり').alternateSpelling],['型録','栗']);
+// Rare ateji after the issued sheets are search-only, by the owner's rule on 型録/混凝土/護謨.
+assert.deepStrictEqual(['ジーパン','ドル','バケツ','ページ','ボタン','マッチ','メートル'].map(h=>[by(h).alternateSpelling,by(h).searchSpelling]),
+ [[null,'Ｇパン'],[null,'弗'],[null,'馬穴'],[null,'頁'],[null,'釦'],[null,'燐寸'],[null,'米']]);
 assert.strictEqual(by('目').headwordRule,'KANJI_KEPT');assert(by('目').headwordNote);
 assert.deepStrictEqual([by('虹').sourceSpelling,by('アウト').sourceSpelling],['霓','ＯＵＴ']);
 for(const s of sel.selected){
- if(s.headwordRule==='KANA_HEADWORD_OD3'){assert.strictEqual(s.headword,s.kana);assert(s.alternateSpelling);}
+ if(s.headwordRule==='KANA_HEADWORD_OD3'){assert.strictEqual(s.headword,s.kana);assert(!!s.alternateSpelling!==!!s.searchSpelling);}
  else assert.strictEqual(s.alternateSpelling,null);
 }
 

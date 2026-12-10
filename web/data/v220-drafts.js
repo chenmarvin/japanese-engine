@@ -46,7 +46,7 @@ function prepare(){
   if(!r)continue; // not drafted yet
   drafts.push(Object.freeze({order:s.order,entryId:s.entryId,headword:s.headword,kana:s.kana,romaji:romaji(s.kana),pos:r[1],proposedLevel:s.proposedLevel,
    meanings:Object.freeze({en:r[2],'zh-TW':r[3]}),example:Object.freeze({japanese:r[4],kana:r[5],en:r[6],'zh-TW':r[7]}),
-   alternateSpelling:s.alternateSpelling,headwordRule:s.headwordRule,headwordNote:s.headwordNote,levelReason:s.levelReason,
+   alternateSpelling:s.alternateSpelling,searchSpelling:s.searchSpelling,headwordRule:s.headwordRule,headwordNote:s.headwordNote,levelReason:s.levelReason,
    origin:s.origin,draftSource:'V220_CLAUDE_DRAFT',drafter,aiDrafted:true}));
  }
  cached=Object.freeze({schema:SCHEMA,draftedCount:drafts.length,target:sel.target,drafts:Object.freeze(drafts),learnerFacing:false});

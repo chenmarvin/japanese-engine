@@ -1875,3 +1875,5 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - **Confirmation:** `docs/reviews/owner-sheets/V220-CONFIRM-SHEET-001.csv`, 6 rows (2 check waivers; 5 rare spellings kept as search-only spellings so AC-F22-004-08 search still works, Claude's proposal). Import: `node scripts/v220-review-sheets.js confirm-import <csv> --date YYYY-MM-DD`.
 - **Guidance** (teach/distinguish notes: アイロン, イヤリング, 鉢, ただ, 半月, 写る, 始め, 不快) recorded for a later release (OD-8).
 - **Tests:** `tests/v220-owner-review.test.js` added to `npm test`.
+- **Drafts 241–360** and sheets `V220-REVIEW-SHEET-007`–`009` issued (none blocked), drafted against the owner's correction patterns from sheets 001–006. Rare ateji of later loanwords (Ｇパン, 弗, 馬穴, 頁, 釦, 燐寸, 米) are search-only from the start (`ATEJI_HIDDEN` in `v220-selection.js`, following the owner's notes on 型録, 混凝土, 護謨); the headword note on the sheet says so.
+- Next: drafts 361–750 (sheets 010–019); V220-CONFIRM-SHEET-001 and sheets 007–009 with the owner.

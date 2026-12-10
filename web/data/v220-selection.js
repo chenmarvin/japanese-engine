@@ -21,6 +21,10 @@ const KANJI_KEPT=Object.freeze({
  '1342540':'始め: written 始め/初め in ordinary text; uk applies to the auxiliary sense (～始め)',
  '1547330':'欲しい: the main verb sense "to want" is written 欲しい; uk applies to auxiliary ～てほしい',
  '1386690':'雪崩: usually written in kanji in news and signs'});
+// Rare ateji spellings of loanwords: per the owner's notes on V220-REVIEW-SHEET-003/005 (型録, 混凝土, 護謨: "omit from
+// learner-facing display"), the same rule is applied ahead to the later loanwords below. The kanji is kept only as a
+// search spelling, not shown as an alternate spelling.
+const ATEJI_HIDDEN=Object.freeze(['Ｇパン','弗','馬穴','頁','釦','燐寸','米']);
 // Headwords that Source006 cannot give: Source006 holds only a rare spelling of the entry (霓, marked rK) or a
 // full-width Latin spelling (ＯＵＴ). The headword is JMdict's main spelling or the kana; the pair still matches
 // Source006 by entry ID and reading (AC-F22-002-02).
@@ -1457,8 +1461,10 @@ function prepare(){
   const markers=c.priority.join(', ');
   const kind=c.group==='BAND49'?'everyday word (JMdict ichi1, no newspaper rank)':'basic word (JMdict ichi1, newspaper band '+c.band+')';
   return Object.freeze({order:i+1,origin:c.group,candidateOrder:c.order,entryId:c.entryId,headword,kana:c.kana,sourceSpelling:c.japanese,
-   alternateSpelling:headword!==c.japanese&&rule==='KANA_HEADWORD_OD3'?c.japanese:null,headwordRule:rule,
-   headwordNote:over?over.reason:rule==='KANJI_KEPT'?KANJI_KEPT[c.entryId]:null,
+   alternateSpelling:rule==='KANA_HEADWORD_OD3'&&!ATEJI_HIDDEN.includes(c.japanese)?c.japanese:null,
+   searchSpelling:rule==='KANA_HEADWORD_OD3'&&ATEJI_HIDDEN.includes(c.japanese)?c.japanese:null,headwordRule:rule,
+   headwordNote:over?over.reason:rule==='KANJI_KEPT'?KANJI_KEPT[c.entryId]:ATEJI_HIDDEN.includes(c.japanese)&&rule==='KANA_HEADWORD_OD3'?
+    c.japanese+' is a rare ateji spelling: not shown to learners, kept for search only (rule from your notes on 型録, 混凝土, 護謨)':null,
    proposedLevel:level,levelReason:LEVEL_TEXT[level]+'; '+kind+'; markers '+markers+'; Claude judgement',
    studyCode:c.study?c.study.code:null,changedFromStudy:!!(c.study&&c.study.code!==j.code),
    rank:c.position,band:c.band,pos:c.pos,sameKanaMaster:c.sameKanaMaster,aiJudgement:true});
@@ -1476,4 +1482,4 @@ function prepare(){
   skipCounts:Object.freeze(count(skipped,s=>s.code)),reviewPerformed:false,promotionAllowed:false,learnerFacing:false});
  return cached;
 }
-module.exports=Object.freeze({SCHEMA,TARGET,REASONS,KANJI_KEPT,HEADWORD,prepare});
+module.exports=Object.freeze({SCHEMA,TARGET,REASONS,KANJI_KEPT,HEADWORD,ATEJI_HIDDEN,prepare});
