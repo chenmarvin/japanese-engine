@@ -1905,3 +1905,14 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - 粗末: the owner's zh gloss quotes 粗末にする, so the entry is blocked until `V220-CONFIRM-SHEET-003` (1 row, an entry-specific TRANSLATION_INVALID waiver) is accepted.
 - Drafts 481–600 written and sheets `V220-REVIEW-SHEET-013`–`015` issued (none blocked).
 - Next: drafts 601–750 (sheets 016–019).
+
+### 2026-12-10 — V220-CONFIRM-SHEET-003 and V220-REVIEW-SHEET-013–015 imported; drafts 601–750 (all 750 drafted)
+
+- `V220-CONFIRM-SHEET-003`: owner ACCEPT. 粗末 passes by its entry-specific TRANSLATION_INVALID waiver only.
+  - No confirmations are outstanding, and none of the 600 reviewed entries is blocked.
+- Sheets 013–015: 120 ACCEPT.
+  - 27 owner notes applied verbatim (143 in total).
+  - Homophone, spelling and register notes are recorded as guidance (縁起, ハラハラ/はらはら, 減る, 尻/お尻, 刃, 雪崩, 炒める).
+- Drafts 601–750 written. All 750 v2.20 entries are drafted, and sheets `V220-REVIEW-SHEET-016`–`019` are issued (019 has 30 rows; none blocked).
+  - 申し訳's zh gloss was reworded so it no longer quotes kana.
+- Next: import sheets 016–019. After that, v2.20 vocabulary review is complete. Promotion (F22-004), version identity and release each need explicit owner authorization.

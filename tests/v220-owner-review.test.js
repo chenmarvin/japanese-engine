@@ -4,15 +4,15 @@ const assert=require('assert'),fs=require('fs'),path=require('path');
 const sheets=require('../web/data/v220-review-sheets.js'),store=sheets.readStore();
 const eff=require('../web/data/v220-effective-entries.js').prepare(),notes=require('../web/data/v220-owner-note-revisions.js');
 const confirm=require('../web/data/v220-confirm-sheets.js');
-// Decisions: twelve sheets, 480 rows, all ACCEPT, every one with a note, recorded with the review date.
-assert.deepStrictEqual([...new Set(store.decisions.map(d=>d.sheetId))],[1,2,3,4,5,6,7,8,9,10,11,12].map(sheets.sheetId));
-assert.strictEqual(store.decisions.length,480);
+// Decisions: fifteen sheets, 600 rows, all ACCEPT, every one with a note, recorded with the review date.
+assert.deepStrictEqual([...new Set(store.decisions.map(d=>d.sheetId))],[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(sheets.sheetId));
+assert.strictEqual(store.decisions.length,600);
 assert(store.decisions.every(d=>d.decision==='ACCEPT'&&d.ownerNote&&d.reviewDate==='2026-12-10'&&d.reviewerType==='OWNER'));
 assert.throws(()=>sheets.importSheet(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V220-REVIEW-SHEET-001.csv'),'utf8'),{reviewDate:'2026-12-10',store}),/already imported/);
 // Every REVIEW change belongs to an ACCEPT row whose note says "with correction" or asks to omit a spelling.
 const byRef=new Map(store.decisions.map(d=>[d.sheetId+'#'+d.sheetRow,d]));
 for(const ref of Object.keys(notes.REVIEW)){const d=byRef.get(ref);assert(d,ref);assert(/correction/i.test(d.ownerNote),ref);}
-assert.strictEqual(Object.keys(notes.REVIEW).length,116);
+assert.strictEqual(Object.keys(notes.REVIEW).length,143);
 // Owner wording is applied verbatim.
 const e=h=>eff.entries.find(x=>x.headword===h);
 assert.strictEqual(e('一人前').example.en,'He too has become a fully fledged cook.');
@@ -24,7 +24,7 @@ for(const h of ['カタログ','ただ','ほぼ','コンクリート','ゴム'])
 const drafts=require('../web/data/v220-drafts.js').prepare().drafts;
 for(const x of eff.entries.filter(x=>!x.revisedByNote)){const d=drafts.find(y=>y.order===x.order);assert.deepStrictEqual([x.meanings,x.example],[d.meanings,d.example]);}
 // Revised text passes the checks; the two quoted-kana glosses pass only by their confirmed, entry-specific waiver.
-assert.strictEqual(eff.accepted,480);assert.strictEqual(eff.revisedByNote,116);
+assert.strictEqual(eff.accepted,600);assert.strictEqual(eff.revisedByNote,143);
 // Confirmation sheets: 001 (6 rows, all ACCEPT 2026-12-10) and 002 (3 headword notes); a change applies only once accepted.
 const cstore=confirm.readStore(),accepted=new Set(cstore.decisions.filter(d=>d.decision==='ACCEPT').map(d=>d.sourceRef));
 const somatsu=accepted.has(notes.CONFIRM.at(-1).ref);
