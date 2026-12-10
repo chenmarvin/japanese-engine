@@ -1968,3 +1968,21 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Still owed:**
   - The real-browser CI stages on the pushed commit.
   - Version 2.20.0, merge, tag and release, each needing explicit owner approval.
+
+## v2.20 — R22-003 version identity 2.20.0 (2026-12-10)
+
+- Owner approval: "Go ahead" to "Should I change the version to 2.20.0 on the feature branch?"
+- `package.json` version is `2.20.0`. The three browser labels in `web/index.html` (title, header, footer) read `v2.20.0`.
+- `tests/v220-version-identity.test.js` replaces `tests/v210-version-identity.test.js` in `npm test`. The v2.10 test is listed as retired in `docs/development/retired-tests.md`; it pins 2.10.0, so it now fails by design.
+
+## v2.20 — R22-004 release acceptance on 2673b8e (2026-12-10)
+
+- **`npm test`:** passes.
+- **Local verifier:** `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at 2673b8e97fed62d7d5aee4eb12e25aa5a9465e79").
+  - It ran in a clean worktree on the temporary branch `feature/v2.20-verify-2673b8e`; both were removed afterwards.
+- **GitHub CI:** "Japanese Engine CI" run 48518454099 on PR #95 head `2673b8e` passed.
+- **Release notes:** the grammar and verification sections of `docs/releases/v2.20.0.md` are filled in. This record is a documentation-only commit after `2673b8e`; CI reruns on it.
+- **Next:** the owner's approval to:
+  - take PR #95 out of draft and merge it into `main`;
+  - tag `v2.20.0`;
+  - publish the GitHub Release.
