@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v2.10.0 is the latest release (section below).
+Current status: v2.20.0 is the latest release (section below).
 
 ### v1.50 integrated learning
 
@@ -234,18 +234,18 @@ Requirements baseline: `docs/requirements/v2.10-requirements.md` (approved 2026-
 - [x] R21-003 — Version identity 2.10.0 (owner approval 2026-12-08).
 - [x] R21-004 — Release acceptance: npm test, 15-stage local verifier and GitHub CI run 48016934103 passed on `7cced7f`; merged as `a8fd415` (PR #92, tree identical to `05580f6`); tag `v2.10.0`; GitHub Release published (2026-12-09).
 
-## v2.20 — everyday vocabulary and N5/N4 grammar explanations (in development)
+## v2.20 — everyday vocabulary and N5/N4 grammar explanations (released 2026-12-10)
 
 Requirements baseline: `docs/requirements/v2.20-requirements.md` (approved 2026-12-09; the owner accepted every recommendation, OD-1 to OD-9). The scope is 750 new words (V003751–V004500) chosen from Source006 by the v2.10 study ordering (ichi1 first, then band 49), with kana headwords for "usually kana" entries; and bilingual explanations, Help topics and examples for the 24 N5/N4 grammar patterns that have none, with generators for the 10 that can be built from controlled forms. Work branch: `feature/v2.20-everyday-vocabulary`.
 
 - [x] R22-001 — Requirements baseline approved (2026-12-09).
 - [x] R22-002 — Documentation alignment: README, roadmap, project memory and requirements describe v2.10.0 as released and v2.20 as current; draft release notes `docs/releases/v2.20.0.md` (2026-12-09).
-- [ ] F22-007 — Tooling: verifier on `feature/v2.20-*` (done 2026-12-09), CI through the v2.20 PR; shared pipelines with earlier outputs unchanged.
-- [ ] F22-005 — Explanations, examples and Help topics for the 24 N5/N4 patterns: drafts done; `V220-GRAMMAR-SHEET-001` returned (41 ACCEPT, 19 owner corrections applied); `V220-GRAMMAR-CONFIRM-SHEET-001` all ACCEPT; all 41 items learner-facing, Help 107 topics (2026-12-09).
-- [ ] F22-006 — Generators and Practice for the 10 generative N5/N4 patterns; default Planned Sessions: implemented, 7,647 word/variant items, earlier generators / CF / AF / detection hash-unchanged; `V220-GRAMMAR-SHEET-002` returned (5 ACCEPT with corrections, applied); revised decisions on `V220-GRAMMAR-CONFIRM-SHEET-002` (2026-12-09).
+- [x] F22-007 — Tooling: verifier on `feature/v2.20-*`, CI through PR #95; shared pipelines with earlier outputs unchanged (hash-pinned).
+- [x] F22-005 — Explanations, examples and Help topics for the 24 N5/N4 patterns: drafts done; `V220-GRAMMAR-SHEET-001` returned (41 ACCEPT, 19 owner corrections applied); `V220-GRAMMAR-CONFIRM-SHEET-001` all ACCEPT; all 41 items learner-facing, Help 107 topics (2026-12-09).
+- [x] F22-006 — Generators and Practice for the 10 generative N5/N4 patterns; default Planned Sessions: implemented, 7,647 word/variant items, earlier generators / CF / AF / detection hash-unchanged; `V220-GRAMMAR-SHEET-002` returned (5 ACCEPT with corrections, applied); revised decisions on `V220-GRAMMAR-CONFIRM-SHEET-002` (2026-12-09).
 - [x] F22-001 — Candidate ordering: 4,291 candidates, two ranked ichi1 then one band-49 (OD-2 amended by the owner, 2026-12-09).
-- [ ] F22-002 — Selection and complete-entry drafts (750 words).
-- [ ] F22-003 — Owner review sheets, overlays and confirmation sheet.
-- [ ] F22-004 — Promotion into Master (needs owner authorization) and learning in the app.
-- [ ] R22-003 — Version identity 2.20.0 (needs owner approval).
-- [ ] R22-004 — Release acceptance.
+- [x] F22-002 — Selection and complete-entry drafts (750 words, 2026-12-10).
+- [x] F22-003 — Owner review: V220-REVIEW-SHEET-001–019 (750 ACCEPT, 179 revised by the owner's notes) and V220-CONFIRM-SHEET-001–004.
+- [x] F22-004 — Promotion into Master (owner authorization 2026-12-10): V003751–V004500, corpus 4,500; learning in the app.
+- [x] R22-003 — Version identity 2.20.0 (owner approval 2026-12-10).
+- [x] R22-004 — Release acceptance: npm test, 15-stage local verifier and GitHub CI run 48518454099 passed on `2673b8e`; merged as `de81749` (PR #95, tree identical to `0c03ea9`, CI run 48519650464); tag `v2.20.0`; GitHub Release published 2026-12-10.
