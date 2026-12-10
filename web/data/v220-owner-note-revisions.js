@@ -152,7 +152,43 @@ const REVIEW=Object.freeze({
  [R(582)]:{"en":"businessman; businessperson; business professional; office worker (traditionally male)","zh":"商務人士；男性上班族（傳統用法）"},
  [R(585)]:{"en":"biscuit; cookie (typically a baked sweet biscuit)"},
  [R(587)]:{"exJa":"果物にはビタミンがたくさん含まれています。","exKana":"くだものには ビタミンが たくさん ふくまれて います。"},
- [R(598)]:{"en":"origami (paper folding); origami paper","zh":"摺紙（藝術）；摺紙用紙","exZh":"我用摺紙用紙摺了一隻紙鶴。"}
+ [R(598)]:{"en":"origami (paper folding); origami paper","zh":"摺紙（藝術）；摺紙用紙","exZh":"我用摺紙用紙摺了一隻紙鶴。"},
+ [R(603)]:{"en":"aunt (a younger sister of either parent, or the wife of a younger brother of either parent)","zh":"叔母；姑姑、阿姨（父母的妹妹）；嬸嬸、舅媽（父母弟弟的妻子）"},
+ [R(605)]:{"en":"to show that one wants something; to want (as inferred from another person’s behaviour)","zh":"表現出想要；（描述他人）想要"},
+ [R(612)]:{"zh":"虛構；虛構作品"},
+ [R(615)]:{"exJa":"期末になると、学生は忙しくなります。","exKana":"きまつに なると、がくせいは いそがしく なります。","exEn":"Students get busy at the end of the term.","exZh":"到了期末，學生就會忙起來。"},
+ [R(617)]:{"exZh":"那個說法是否屬實，令人懷疑。"},
+ [R(622)]:{"exJa":"白いブラウスを着て、黒いスカートをはきました。","exKana":"しろい ブラウスを きて、くろい スカートを はきました。","exEn":"I wore a white blouse and a black skirt.","exZh":"我穿了白色襯衫和黑色裙子。"},
+ [R(624)]:{"zh":"背向的；朝後的；消極的","exZh":"別再抱持那種消極的想法了。"},
+ [R(627)]:{"zh":"日式榻榻米房間；日式接待室","exZh":"我們在餐館的榻榻米座席區用餐。"},
+ [R(630)]:{"exJa":"このコップはプラスチックでできているので、軽いです。","exKana":"この コップは プラスチックで できて いるので、かるいです。","exEn":"This cup is made of plastic, so it is light.","exZh":"這個杯子是塑膠製的，所以很輕。"},
+ [R(631)]:{"exEn":"The train pulled up to the platform.","exZh":"電車駛抵月台。"},
+ [R(632)]:{"en":"master’s degree; person holding a master’s degree","zh":"碩士學位；碩士"},
+ [R(637)]:{"zh":"專業人士；職業選手"},
+ [R(638)]:{"en":"excuse; justification; apology (in fixed expressions)","zh":"辯解；理由；（固定道歉用語）歉意"},
+ [R(640)]:{"zh":"在別人面前；在眾人面前"},
+ [R(649)]:{"exEn":"She is very experienced in this line of work.","exZh":"她是這行的資深老手。"},
+ [R(651)]:{"en":"belt; strap","zh":"皮帶；腰帶；帶子"},
+ [R(652)]:{"exZh":"晚餐吃了燉白蘿蔔。"},
+ [R(668)]:{"exEn":"We went for a boat ride on the park pond.","exZh":"我們在公園的池塘乘小船遊玩。"},
+ [R(670)]:{"zh":"獎金；額外獎金"},
+ [R(673)]:{"en":"unfortunate; unlucky; bad luck; misfortune","zh":"倒楣的；不幸的；運氣不好的；厄運"},
+ [R(684)]:{"exJa":"この時計は防水かどうか、説明書で確認してください。","exKana":"この とけいは ぼうすいか どうか、せつめいしょで かくにん して ください。","exEn":"Please check the manual to see whether this watch is waterproof.","exZh":"請查看說明書，確認這支手錶是否防水。"},
+ [R(686)]:{"en":"without days off; open without holidays","zh":"無休；不休息；不休業"},
+ [R(695)]:{"zh":"大眾媒體；傳播媒體"},
+ [R(698)]:{"exJa":"電車の中では、マナーを守りましょう。","exKana":"でんしゃの なかでは、マナーを まもりましょう。","exEn":"Let’s observe proper etiquette on the train.","exZh":"在電車裡，請遵守禮儀。"},
+ [R(701)]:{"zh":"芯；核心；筆芯；燈芯"},
+ [R(713)]:{"en":"manhole; manhole cover (in everyday usage)","zh":"人孔；人孔蓋（口語）","exJa":"雨の日はマンホールのふたが滑りやすいです。","exKana":"あめの ひは マンホールの ふたが すべりやすいです。","exEn":"On rainy days, manhole covers are slippery.","exZh":"下雨天時，人孔蓋很容易打滑。"},
+ [R(717)]:{"exZh":"烏鴉弄破了垃圾袋。"},
+ [R(721)]:{"en":"clear, sunny weather; almost cloudless sky","zh":"晴朗；幾乎無雲的晴天"},
+ [R(725)]:{"en":"mini; miniature; small-sized (commonly a prefix)","zh":"迷你；小型（常用作前綴）"},
+ [R(729)]:{"zh":"毫米；公釐；（前綴）千分之一"},
+ [R(731)]:{"zh":"牛奶；嬰兒配方奶"},
+ [R(734)]:{"exEn":"I’ll send this parcel by air.","exZh":"這個包裹要用空運寄送。"},
+ [R(736)]:{"exEn":"The fare on the taxi meter suddenly went up.","exZh":"計程車的計費表金額突然增加了。"},
+ [R(737)]:{"note":"米 is a historical kanji notation or abbreviation for the metre unit. Keep it for search only, not as standard learner display; use メートル and the symbol m in contemporary measurements."},
+ [R(741)]:{"exEn":"You shouldn’t take information from the media at face value."},
+ [R(744)]:{"zh":"小指；小拇指；（足の小指）小腳趾"}
 });
 // One row per review row (the confirmation sheet is keyed by review-sheet reference).
 const SEARCH='; the kanji spelling is not shown to learners, but stays a search-only spelling so that searching it still finds the word (AC-F22-004-08)';
@@ -183,7 +219,10 @@ const CONFIRM=Object.freeze([
   apply:{note:'欲しい is an い-adjective: Nが欲しい (to want a thing) is written in kanji; Vてほしい (wanting someone to do something) is conventionally written ほしい.'}},
  {ref:R(415),kind:'CHECK',change:'粗末: meaning zh-TW 粗糙的；簡陋的；（粗末にする）不珍惜、糟蹋 (your wording), with the TRANSLATION_INVALID check (Japanese kana in the Chinese gloss) waived for this entry only',
   why:'Your note quotes 粗末にする in the Chinese meaning on purpose; the check otherwise keeps the entry from promotion.',
-  apply:{zh:'粗糙的；簡陋的；（粗末にする）不珍惜、糟蹋'},waive:['TRANSLATION_INVALID']}
+  apply:{zh:'粗糙的；簡陋的；（粗末にする）不珍惜、糟蹋'},waive:['TRANSLATION_INVALID']},
+ {ref:R(744),kind:'CHECK',change:'小指: meaning zh-TW 小指；小拇指；（足の小指）小腳趾 (your wording), with the TRANSLATION_INVALID check (Japanese kana in the Chinese gloss) waived for this entry only',
+  why:'Your note quotes 足の小指 in the Chinese meaning on purpose; the check otherwise keeps the entry from promotion.',
+  apply:{zh:'小指；小拇指；（足の小指）小腳趾'},waive:['TRANSLATION_INVALID']}
 ]);
 const GUIDANCE_PATTERN=/\b(Teach|teach|Distinguish|distinguish|Link|Recognize|Explain|Contrast|contrast|compare)\b/;
 // Owner corrections given with ACCEPT on a confirmation sheet: binding, applied over the confirmed wording.

@@ -1916,3 +1916,14 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - Drafts 601–750 written. All 750 v2.20 entries are drafted, and sheets `V220-REVIEW-SHEET-016`–`019` are issued (019 has 30 rows; none blocked).
   - 申し訳's zh gloss was reworded so it no longer quotes kana.
 - Next: import sheets 016–019. After that, v2.20 vocabulary review is complete. Promotion (F22-004), version identity and release each need explicit owner authorization.
+
+### 2026-12-10 — V220-REVIEW-SHEET-016–019 imported; vocabulary review complete
+
+- Sheets 016–019: 150 ACCEPT.
+  - 36 owner notes applied verbatim, including the corrected headword note for メートル (米). That makes 179 of the 750 entries revised by note.
+  - Notes on spelling and homophones are recorded as guidance (18 in total): 鳩, つばめ, 坊さん/お坊さん, 陽気, マフラー, マンション.
+- All 750 v2.20 entries have an owner ACCEPT (V220-REVIEW-SHEET-001–019).
+- One entry is blocked: 小指. The owner's zh gloss quotes 足の小指, so it waits on `V220-CONFIRM-SHEET-004` (1 row, an entry-specific TRANSLATION_INVALID waiver).
+- Next:
+  - Import V220-CONFIRM-SHEET-004.
+  - Promotion (F22-004: V003751–V004500, S003751–S004500) needs explicit owner authorization. So do the version identity, merge, tag and release.
