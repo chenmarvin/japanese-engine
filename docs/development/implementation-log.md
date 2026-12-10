@@ -1986,3 +1986,13 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - take PR #95 out of draft and merge it into `main`;
   - tag `v2.20.0`;
   - publish the GitHub Release.
+
+## v2.20 — release record (2026-12-10)
+
+- **Owner approval:** "Yes" to merging PR #95 into `main`, tagging the merge commit `v2.20.0` and publishing the GitHub Release.
+- **Merge:** PR #95 was taken out of draft and merged into `main` as `de8174980a7ee5acdcb9e386f25c19dea2e76fc5`.
+  - It is a merge commit with parents `ea41212` and `0c03ea9`.
+  - Its tree `89730e8` is identical to `0c03ea9`, which differs from the verified `2673b8e` only in documentation; CI run 48519650464 passed on `0c03ea9`.
+- **Tag:** annotated `v2.20.0` on `de81749`.
+- **GitHub Release:** "Japanese Engine v2.20.0 — everyday vocabulary and N5/N4 grammar explanations", marked latest, body from `docs/releases/v2.20.0.md`.
+- **Records:** release notes marked released. README, roadmap, v2.20 requirements and `PROJECT_MEMORY.md` describe v2.20.0 as the latest release. All v2.20 authorizations are used up.
