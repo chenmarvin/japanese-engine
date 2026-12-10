@@ -1927,3 +1927,6 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - Next:
   - Import V220-CONFIRM-SHEET-004.
   - Promotion (F22-004: V003751–V004500, S003751–S004500) needs explicit owner authorization. So do the version identity, merge, tag and release.
+- `V220-CONFIRM-SHEET-004` imported 2026-12-10 (owner ACCEPT). 小指 passes by its entry-specific TRANSLATION_INVALID waiver only.
+  - All 750 entries are now accepted and effective: 0 blocked, 0 pending, 0 awaiting confirmation.
+  - Promotion (F22-004) awaits explicit owner authorization.

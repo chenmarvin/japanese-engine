@@ -110,6 +110,17 @@
    "reviewerType": "OWNER",
    "reviewerId": "PROJECT_OWNER",
    "reviewDate": "2026-12-10"
+  },
+  {
+   "sheetId": "V220-CONFIRM-SHEET-004",
+   "sheetRow": 1,
+   "sourceRef": "V220-REVIEW-SHEET-019#24",
+   "kind": "CHECK",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; Approve the entry-specific TRANSLATION_INVALID waiver for 小指 only. Preserve the deliberate Japanese expression 足の小指 in the Traditional Chinese gloss to distinguish the little toe from the little finger. Do not weaken or disable the validation rule for other entries.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-10"
   }
  ]
 }
