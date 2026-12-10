@@ -48,6 +48,8 @@
 
 - `tests/v200-version-identity.test.js` pins package version 2.00.0. It was replaced by `tests/v210-version-identity.test.js` at v2.10.0 (2026-12-08, owner approval of the version change).
 
+- `tests/v210-version-identity.test.js` pins package version 2.10.0. It was replaced by `tests/v220-version-identity.test.js` at v2.20.0 (2026-12-10, owner approval of the version change).
+
 ## Unregistered but passing (historical, runnable by hand)
 
 - `tests/adaptive-review-timing.test.js`
