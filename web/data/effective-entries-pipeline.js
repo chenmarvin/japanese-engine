@@ -4,7 +4,7 @@
 // words are effective; the checks run again on the revised text. Changes Claude derived from a note (CONFIRM) take
 // effect only after the owner ACCEPTs them on a confirmation sheet.
 const path=require('path'),fs=require('fs');
-const FIELD={alsoRead:()=>['alsoRead'],also:()=>['alsoWritten'],head:()=>['headword'],pos:()=>['pos'],romaji:()=>['romaji'],en:()=>['meanings','en'],
+const FIELD={alt:()=>['alternateSpelling'],altSearch:()=>['searchSpelling'],alsoRead:()=>['alsoRead'],also:()=>['alsoWritten'],head:()=>['headword'],pos:()=>['pos'],romaji:()=>['romaji'],en:()=>['meanings','en'],
  zh:()=>['meanings','zh-TW'],exJa:()=>['example','japanese'],exKana:()=>['example','kana'],exEn:()=>['example','en'],exZh:()=>['example','zh-TW']};
 function setField(e,k,v){const p=FIELD[k](e);let o=e;for(const x of p.slice(0,-1))o=o[x];o[p[p.length-1]]=v;}
 const CONFIRM_COLUMNS=Object.freeze(['sheet_id','row','source_ref','kind','change','why','owner_decision','owner_note']);

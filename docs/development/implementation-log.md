@@ -1867,3 +1867,11 @@ Work is on `feature/v2.10-n3-grammar` (from the approved requirements branch).
 - **Grammar confirmation:** `V220-GRAMMAR-CONFIRM-SHEET-002` returned: 5 ACCEPT; imported with `--date 2026-12-10`. GP000015 and GP000016 are "accept with correction": the owner's wording is applied through `AFTER_CONFIRM` (exclusion list renamed "default context-free exclusions"; contextually controllable or adoptable action; joint ALLOW gate is a stricter v2.20 filter, not grammar; harmful acts are content policy; trial exclusions are template scope; accepted answers are implementation scope, validated orthographic variants may be added later, no homophone matching). Generation unchanged. The engine comment and error text use the owner's label. All owner grammar review for v2.20 is complete.
 - **Tests:** `tests/v220-selection-drafts.test.js` added to `npm test`; full `npm test` passes.
 - Next: drafts 241–750 and sheets 007–019; import returned review sheets.
+
+## v2.20 — V220-REVIEW-SHEET-001–006 returned; owner-note overlay; V220-CONFIRM-SHEET-001 (2026-12-10)
+
+- **Returned:** the owner filled sheets 001–006 in the repository: 240 ACCEPT, every row with a note. Imported with `node scripts/v220-review-sheets.js import … --date 2026-12-10`.
+- **Overlay** (`web/data/v220-owner-note-revisions.js`, shared `effective-entries-pipeline.js`): 54 rows revised with the owner's wording as given (meanings, examples, three new Japanese examples: 目的地 with 10分, 山脈 雪に覆われた, 実況, 上半身, 始め, ただ). Five rare ateji spellings (型録, 只, 略, 混凝土, 護謨) are removed from learner display (`alt: null`; the shared pipeline gained `alt` and `altSearch` fields, unused by v1.90/v2.00). `web/data/v220-effective-entries.js`: 240 accepted, 2 blocked until confirmation (通す and ただ: the owner's Chinese meanings quote 目を通す and ただで).
+- **Confirmation:** `docs/reviews/owner-sheets/V220-CONFIRM-SHEET-001.csv`, 6 rows (2 check waivers; 5 rare spellings kept as search-only spellings so AC-F22-004-08 search still works, Claude's proposal). Import: `node scripts/v220-review-sheets.js confirm-import <csv> --date YYYY-MM-DD`.
+- **Guidance** (teach/distinguish notes: アイロン, イヤリング, 鉢, ただ, 半月, 写る, 始め, 不快) recorded for a later release (OD-8).
+- **Tests:** `tests/v220-owner-review.test.js` added to `npm test`.
