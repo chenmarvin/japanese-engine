@@ -125,7 +125,7 @@ const b=loadBrowser();
 b.node('#practiceGrammar').onclick();
 const options=[...b.node('#practice').innerHTML.matchAll(/<option value="(GP\d{6})"/g)].map(m=>m[1]);
 for(const id of GEN)assert(options.includes(id),'Practice offers '+id);for(const id of DET)assert(!options.includes(id),'Practice does not offer '+id);
-assert.strictEqual(options.length,12+9+10,'v2.20 adds the ten generative N5/N4 patterns');
+assert.strictEqual(options.length,12+9+10+5,'v2.20 adds ten generative N5/N4 patterns; v2.30 adds five N3 patterns');
 for(const id of [...GEN,...g.V220_IDS]){
  b.node('#practiceGrammarPattern').value=id;b.node('#practiceGrammarPattern').onchange();
  const h=b.node('#practice').innerHTML;assert(h.includes('<span class="chip">'+id+'</span>'),id);
