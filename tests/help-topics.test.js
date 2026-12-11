@@ -50,4 +50,5 @@ console.log('PASS: 38 controlled Help topics; released IDs stable; GP000022/GP00
 assert.deepStrictEqual(help.topics.slice(38,63).map(t=>t.id),Array.from({length:25},(_,i)=>'HT'+String(i+39).padStart(6,'0')),'v1.70 Help topics are append-only and sequential');
 assert.deepStrictEqual(help.topics.slice(63,71).map(t=>t.key),['adjectiveConjugation','adjectiveTeConditional','teDeConnective','nodeReason','niNaruKuNaru','naideKudasai','gaContrast','tokiWhen'],'v1.80 Help topics are appended after v1.70');
 assert(help.topics.slice(71,71+v210Topics).every((t,i,a)=>/^HT0000(7[2-9]|8[0-3])$/.test(t.id)&&(!i||a[i-1].id<t.id)),'v2.10 N3 grammar topics (HT000072–083, in order) are appended after v1.80');
-assert(help.topics.slice(71+v210Topics).every((t,i,a)=>/^HT0000(8[4-9]|9\d)$|^HT00010[0-7]$/.test(t.id)&&(!i||a[i-1].id<t.id)),'v2.20 N5/N4 grammar topics (HT000084–107, in order) follow the v2.10 topics');
+assert(help.topics.slice(71+v210Topics,71+v210Topics+v220Topics).every((t,i,a)=>/^HT0000(8[4-9]|9\d)$|^HT00010[0-7]$/.test(t.id)&&(!i||a[i-1].id<t.id)),'v2.20 N5/N4 grammar topics (HT000084–107, in order) follow the v2.10 topics');
+assert(help.topics.slice(71+v210Topics+v220Topics).every((t,i,a)=>/^HT0001(0[89]|1\d|2[0-7])$/.test(t.id)&&(!i||a[i-1].id<t.id)),'v2.30 N3 grammar topics (HT000108–127, in order) follow the v2.20 topics');

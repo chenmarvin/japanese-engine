@@ -58,9 +58,11 @@ const DRAFTS=[
 ['V004475','COMPOUND',[],'「ミニ」常當前綴，放在名詞前面表示小型、迷你：「ミニバー」「ミニスカート」。','ミニ is commonly a prefix before a noun, meaning small or mini: ミニバー, ミニスカート.',[R(19,5)]],
 ['V004479','COMPOUND',['ミリメートル'],'表示長度時，「ミリ」常是「ミリメートル」（毫米）的簡稱：「五ミリ」。當前綴時也表示千分之一（ミリグラム）。','In measurements, ミリ is usually short for ミリメートル (millimetre): 五ミリ. As a prefix it also means one thousandth (ミリグラム).',[R(19,9)]],
 ['V001126','PATTERN',[],'「痩せる」表示變瘦，是一種狀態的變化，但仍然可以用在表示目的的「～ために」句中：「痩せるために毎日歩いています」。','痩せる describes a change of state (getting thinner), but it can still be used in a purpose clause with ～ために: 痩せるために毎日歩いています.',['V210-VERB-LIMITS-SHEET-001#34']],
+// Owner request on V230-TEACHING-SCAN-SHEET-001 (2026-12-11): cross-link the 欲しい note to ～てほしい (GP000063, HT000122).
+['V004093','PATTERN',[],'「欲しい」是い形容詞，「Nが欲しい」表示想要某樣東西：「新しい靴が欲しい」。希望別人做某件事時用「Vてほしい」，這時一般寫成假名「ほしい」：「手伝ってほしい」。「～てほしい」的用法請看相關的文法說明。','欲しい is an i-adjective: Nが欲しい means wanting a thing: 新しい靴が欲しい. To want someone to do something, use Vてほしい, which is conventionally written in kana as ほしい: 手伝ってほしい. See the grammar topic on ～てほしい.',['V220-REVIEW-SHEET-009#23']],
 ];
 // Owner notes on a drafted word that are not part of its usage note (none so far).
 const NOT_DRAFTED=Object.freeze({});
 // Grammar patterns whose Help topic a note points to (v2.10 OD-5 convention).
-const GRAMMAR_REFS=Object.freeze({V001126:['GP000037']});
+const GRAMMAR_REFS=Object.freeze({V001126:['GP000037'],V004093:['GP000063']});
 module.exports=Object.freeze({drafter,DRAFTS,NOT_DRAFTED,GRAMMAR_REFS});

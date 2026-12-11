@@ -3,19 +3,23 @@
 const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm');
 const scan=require('../web/data/v230-teaching-notes.js').prepare(),usage=require('../web/data/v230-usage-notes.js'),pl=require('../web/data/usage-note-pipeline.js');
 const ratification=require('../web/data/v170-owner-ratification.js'),sr=require('../web/data/v230-teaching-scan-review.js');
-// AC-01 (OD-6): every owner note on the v2.10 and v2.20 sheets is classified; 52 are teaching notes.
+// AC-01 (OD-6): every owner note on the v2.10 and v2.20 sheets is classified; 53 are teaching notes. Owner reclassifications on
+// V230-TEACHING-SCAN-SHEET-001 (2026-12-11): くり → SPELLING_DECISION, パーセント → CONFIRMS_DRAFT, 欲しい → TEACHING.
 assert.strictEqual(scan.notes.length,1261);
-assert.deepStrictEqual(scan.counts,{TEACHING:52,CONFIRMS_DRAFT:464,APPLIED_CORRECTION:210,SPELLING_DECISION:26,APPLIED_REVISION:365,GENERATION_DECISION:144});
+assert.deepStrictEqual(scan.counts,{TEACHING:53,CONFIRMS_DRAFT:465,APPLIED_CORRECTION:208,SPELLING_DECISION:26,APPLIED_REVISION:365,GENERATION_DECISION:144});
 assert.strictEqual(new Set(scan.notes.map(n=>n.ref)).size,1261);
 // Notes named in the requirements are teaching notes: 建つ／立つ, お坊さん, 叔母／伯母, 申し訳ありません.
 const T=new Set(scan.notes.filter(n=>n.class==='TEACHING').map(n=>n.word.split(' ')[0]));
 for(const w of ['建つ','坊さん','叔母','申し訳','通す','V001126'])assert(T.has(w),w);
 // The broad scan's other flagged vocabulary notes go on the classification sheet.
+// The scan list is the sheet as exported (classes before the owner's reclassification), so its snapshots still match.
 assert.strictEqual(scan.scanList.length,98);assert(scan.scanList.every(n=>n.kind==='vocabulary'&&n.class!=='TEACHING'));
+assert.strictEqual(sr.history().length,98);assert(sr.history().every(e=>e.decision==='ACCEPT'));
+assert.strictEqual(scan.notes.find(n=>n.ref==='V220-REVIEW-SHEET-009#23').class,'TEACHING');
 // AC-02/03: one draft per teaching note's word, UN000589 onward, four types, aligned text, Master links.
 const p=usage.prepare();
-assert.strictEqual(p.records.length,51);assert.strictEqual(p.undrafted,0);assert.strictEqual(p.accounted,52);
-assert.deepStrictEqual(p.records.map(r=>r.usageId),Array.from({length:51},(_,i)=>'UN'+String(589+i).padStart(6,'0')));
+assert.strictEqual(p.records.length,52);assert.strictEqual(p.undrafted,0);assert.strictEqual(p.accounted,53);
+assert.deepStrictEqual(p.records.map(r=>r.usageId),Array.from({length:52},(_,i)=>'UN'+String(589+i).padStart(6,'0')));
 const M=new Map(require('../web/data/master-vocabulary.js').entries.map(e=>[e.id,e]));
 for(const r of p.records){
  assert(['CONTRAST','REGISTER','PATTERN','COMPOUND'].includes(r.type),r.usageId);
@@ -33,7 +37,10 @@ assert.deepStrictEqual(p.unresolvedPartners.map(u=>u.split(':')[1].replace(/\(0\
 // closing sentence addressed to the drafter; 36 notes confirm the draft.
 const st=usage.status();assert.strictEqual(st.learnerFacing,51);assert.strictEqual(st.stale,0);
 const revs=require('../web/data/v230-usage-note-revisions.js').REVISIONS;
-assert.deepStrictEqual(revs.map(r=>r[0]),p.records.map(r=>r.usageId));
+assert.deepStrictEqual(revs.map(r=>r[0]),p.records.slice(0,51).map(r=>r.usageId));
+// UN000640 (欲しい, cross-linked to GP000063 at the owner's request) waits for V230-USAGE-SHEET-003.
+const un640=p.records.find(r=>r.usageId==='UN000640');assert.strictEqual(un640.masterId,'V004093');assert.deepStrictEqual(un640.grammarRefs,['GP000063']);
+assert.strictEqual(st.pending,1);
 assert.strictEqual(revs.filter(r=>r[1]==='TEXT_REVISED').length,15);
 const acc=new Map(usage.accepted().map(r=>[r.usageId,r]));
 for(const r of revs.filter(r=>r[1]==='TEXT_REVISED')){const a=acc.get(r[0]);assert.strictEqual(a.zhTW,r[3]);assert.strictEqual(a.en,r[4]);
@@ -71,5 +78,5 @@ if(!sr.history().length){const t=ratification.parseCsv(fs.readFileSync(scanFile,
  const r2=sr.importSheet(ratification.toCsv({rows:c2.slice(1).map(r=>Object.fromEntries(sr.COLUMNS.map((c,i)=>[c,r[i]])))},sr.COLUMNS),{reviewDate:'2026-12-11',source:{schema:sr.SCHEMA,decisions:[]}});
  assert.strictEqual(r2.entries.length,1);assert.deepStrictEqual(sr.draftRequests({schema:sr.SCHEMA,decisions:r2.entries}),[t[1][2]]);
  c2[1][sr.COLUMNS.indexOf('owner_decision')]='YES';
- assert.throws(()=>sr.importSheet(ratification.toCsv({rows:c2.slice(1).map(r=>Object.fromEntries(sr.COLUMNS.map((c,i)=>[c,r[i]])))},sr.COLUMNS),{reviewDate:'2026-12-11',source:{schema:sr.SCHEMA,decisions:[]}}),/blank, KEEP or DRAFT/);}
-console.log('v2.30 usage notes: 1,261 owner notes classified, 52 teaching notes → 51 drafts (UN000589–UN000639); '+st.learnerFacing+' learner-facing (V230-USAGE-SHEET-001/002 imported)');
+ assert.throws(()=>sr.importSheet(ratification.toCsv({rows:c2.slice(1).map(r=>Object.fromEntries(sr.COLUMNS.map((c,i)=>[c,r[i]])))},sr.COLUMNS),{reviewDate:'2026-12-11',source:{schema:sr.SCHEMA,decisions:[]}}),/blank, ACCEPT, KEEP or DRAFT/);}
+console.log('v2.30 usage notes: 1,261 owner notes classified, 53 teaching notes → 52 drafts (UN000589–UN000640); '+st.learnerFacing+' learner-facing (V230-USAGE-SHEET-001/002 imported; 003 open)');

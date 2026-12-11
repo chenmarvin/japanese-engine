@@ -63,11 +63,16 @@
   const SOU_SKIP=new Set(['かわいい','可愛い','赤い','青い','白い','黒い','黄色い','茶色い']);
   const POLITE_END=[['しまう','しまいます'],['おく','おきます'],['ある','あります'],['する','します'],['なる','なります'],['そうだ','そうです']];
   function politeOf(x){if(x==null)return null;for(const [a,b] of POLITE_END)if(x.endsWith(a))return x.slice(0,-a.length)+b;throw new Error('No polite ending for '+x);}
+  const V210_LIMITS_LAST='V003750',laterVerb=v=>/^V\d{6}$/.test(v.id||'')&&v.id>V210_LIMITS_LAST;
   function v210Limit(v,p,key,options){
     const t=options&&options.limits;
     if(!t)throw new Error(p.id+' is closed until the owner confirms the verb limits (V210-VERB-LIMITS-SHEET)');
     // Only ALLOW generates; EXCLUDE and CONTEXT (owner-reviewed examples only) do not.
-    const row=t[v.id];if(row&&row[key]!=='ALLOW')throw new Error(p.id+' is not generated for '+v.japanese+' (owner-confirmed verb limit)');
+    const row=t[v.id];
+    // Owner instruction (V230-GRAMMAR-SHEET-003, 2026-12-11): verbs added after the v2.10 review (V003751+) are not assumed
+    // eligible; they need a row from the v2.30 targeted review (V230-VERB-LIMITS-SHEET, merged into the limits table).
+    if(!row&&laterVerb(v))throw new Error(p.id+' is not generated for '+v.japanese+' (no owner verb-limit review yet)');
+    if(row&&row[key]!=='ALLOW')throw new Error(p.id+' is not generated for '+v.japanese+' (owner-confirmed verb limit)');
   }
   function applyV210(v,p,options){
     const polite=!!(options&&options.polite),variant=(options&&options.variant)||null;
@@ -157,6 +162,7 @@
     }
     if(V220_VOLITIONAL[p.id]){
      v210Limit(v,p,'youNiSuru',options);if(neg)v210Limit(v,p,'youNiSuruNegative',options);
+     if(laterVerb(v))v210Limit(v,p,'deliberate',options);
      if(NONCONTROL.has(v.japanese))throw new Error(p.id+': default context-free exclusion; not generated for '+v.japanese);
      if(HARMFUL.has(v.japanese))throw new Error(p.id+' is not generated for the harmful act '+v.japanese);
      if(p.id==='GP000016'&&TRIAL_SKIP.has(v.japanese))throw new Error('～てみる needs an action one can try; not generated for '+v.japanese);
@@ -190,9 +196,6 @@
   const V230_INSTANT=new Set(['着く','届く','到着する','出発する','死ぬ','結婚する','離婚する','卒業する','入学する','入院する','退院する','入る','出る',
    '決める','決まる','見つける','見つかる','落ちる','消える','始まる','終わる','止まる','忘れる','知る','気付く','やめる','止める','乗る','降りる',
    '行く','来る','帰る','戻る','出かける','着る','座る','立つ']);
-  // The owner's verb limits (V210-VERB-LIMITS-SHEET-001) reviewed the verbs in Master up to V003750; verbs added later
-  // (v2.20, V003751+) have no limit review yet, so the deliberate-action patterns do not generate them.
-  const V230_LIMITS_LAST='V003750';
   function applyV230(v,p,options){
     const variant=(options&&options.variant)||null,polite=!(options&&options.polite===false);
     if(variant&&!(V230_VARIANTS[p.id]||[]).includes(variant))throw new Error('Unsupported variant '+variant+' for '+p.id);
@@ -202,7 +205,8 @@
     const da=polite?'です':'',cop=polite?'です':'だ';
     // A request for permission and a stage of a deliberate action use the owner-confirmed ようにする limits as a first
     // filter, then the v2.20 default context-free exclusions (owner rule, V220-GRAMMAR-SHEET-002).
-    const deliberate=()=>{if(!v.id||v.id>V230_LIMITS_LAST)throw new Error(p.id+' is not generated for '+v.japanese+' (no owner verb-limit review yet)');v210Limit(v,p,'youNiSuru',options);
+    // Verbs added in v2.20 need their v2.30 review row (deliberate flag) as well.
+    const deliberate=()=>{v210Limit(v,p,'youNiSuru',options);if(v.id>V210_LIMITS_LAST)v210Limit(v,p,'deliberate',options);
      if(NONCONTROL.has(v.japanese))throw new Error(p.id+': default context-free exclusion; not generated for '+v.japanese);};
     // Harmful acts are not put in request, wish or stage items; ～ずに (殺さずに "without killing") is not such an item.
     if(p.id!=='GP000052'&&HARMFUL.has(v.japanese))throw new Error(p.id+' is not generated for the harmful act '+v.japanese);

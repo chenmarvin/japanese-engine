@@ -57,8 +57,10 @@ for(const v of added){
 }
 assert(verbs>=30&&adjs>=30,'verbs '+verbs+', adjectives '+adjs);assert(gen>200,'v2.20 pattern items for new words: '+gen);
 const pe=require('../web/practice-engine.js'),gp=require('../web/grammar-patterns.js');
-const v=all.find(e=>e.japanese==='悩む'),q=pe.createGrammarRecall(v,g,gp,'GP000016','en',{limits});
-assert.strictEqual(q.answer,'悩んでみます');
+// Owner instruction (V230-GRAMMAR-SHEET-003, 2026-12-11): v2.20 verbs wait for the v2.30 verb-limit review before the
+// つもり／てみる／ことにする pools use them; other v2.20 patterns still take them (悩んでから).
+const v=all.find(e=>e.japanese==='悩む');assert.throws(()=>g.apply(v,'GP000016',{limits}),/no owner verb-limit review yet/);
+const q=pe.createGrammarRecall(v,g,gp,'GP000026','en',{limits});assert.strictEqual(q.answer,'悩んでから');
 // Vocabulary practice uses each word's primary Core Example.
 const s=ex.sentences[0],l=ex.links[0],vr=pe.createVocabularyRecall(added[0],s,l,'en');assert(vr&&vr.answer!==undefined);
 // AC-06: progress, goals, plans and sessions count and schedule the new words; earlier words are unchanged.

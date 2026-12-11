@@ -2176,3 +2176,27 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Result:** 51 usage notes (UN000589–UN000639) are learner-facing on the word page and in Help search. `web/data/v230-usage-notes-browser.js` has been regenerated. UN000001–UN000588 are unchanged.
 - **Still open:** V230-GRAMMAR-SHEET-001–003, V230-CORRECTION-SHEET-001 and V230-TEACHING-SCAN-SHEET-001. The repository and Downloads hold only the blank exports.
 - **Tests:** `npm test` passes.
+
+## v2.30 — first-batch owner sheets imported (2026-12-11)
+
+- **V230-CORRECTION-SHEET-001:** ACCEPT. V001054 ファックス romaji is now `fakkusu`; no other Master field changed. The corrections registry now holds 196 entries, including 1 romaji.
+- **V230-GRAMMAR-SHEET-001/002:** 58 ACCEPT, every row with a note. Dispositions are in `web/data/v230-grammar-revisions.js`.
+  - SG000085 and SG000090 use the owner's English verbatim.
+  - Eleven explanation notes asked for changes without giving full wording: HT000108, 110, 111, 116, 118, 119, 120, 121, 122, 124 and 125. Claude completed the Chinese and English wording, and the notes' Japanese examples are included. These go on V230-GRAMMAR-CONFIRM-SHEET-001 and stay hidden until confirmed. New CLI: `scripts/v230-grammar-confirm.js`.
+  - The other notes confirm the draft. Learner-facing now: 54 items, 9 Help topics.
+- **V230-GRAMMAR-SHEET-003:** all 7 generation decisions ACCEPT. The owner keeps them as conservative defaults, not grammatical bans (～ところだ with non-volitional events and ～ているところ for 出発する and similar verbs are possible in context).
+  - The ～ずに note matches the generator: する→せずに, and 来る→来ずに（こずに） by rule.
+  - Reported counts were re-verified against the engine: 447 / 695 / 677 / 675 / 675 / 449 / 430 / 449.
+- **Owner instruction on GP000049-deliberateLimits:**
+  - `v210Limit` no longer treats a verb outside the v2.10 review as allowed. Verbs V003751+ need a v2.30 review row. Until then they are not generated for ために, Nに＋受身, ようにする, つもり, てみる, ことにする, 使役Vてください or ところだ.
+  - The targeted review is `web/data/v230-verb-limits.js`: 36 rows, the v2.10 columns plus `deliberate`. It comes with the store, `scripts/v230-verb-limits.js`, a browser file carrying `limits: null` until acceptance, and V230-VERB-LIMITS-SHEET-001.
+  - An ACCEPT with a note holds a row until its disposition is recorded.
+  - The earlier-generator hash was re-pinned (27827198… → b94ebf86…). Checked against the previous engine: replacing only the 648 affected results (v2.20 verbs × those six patterns) reproduces the new hash.
+  - `tests/v220-promotion.test.js` now checks that 悩む is excluded from てみる and that 悩んでから is still generated.
+- **V230-TEACHING-SCAN-SHEET-001:** 98 ACCEPT. The importer accepts ACCEPT as agreement. The owner made three binding reclassifications (`OWNER_RECLASSIFIED` in `v230-teaching-notes.js`):
+  - くり → SPELLING_DECISION.
+  - パーセント → CONFIRMS_DRAFT.
+  - 欲しい → TEACHING. This is drafted as UN000640 (V004093, grammarRefs GP000063) on V230-USAGE-SHEET-003.
+  - The scan list keeps the exported classes, so the sheet's snapshots still match.
+  - Notes on ただ and 歳暮 need no change: the entries already avoid an absolute rule and keep お歳暮.
+- **Tests:** `tests/v230-verb-limits.test.js` is new; help-topics, grammar-review, usage-notes, master-corrections and engine tests are updated. `npm test` passes.

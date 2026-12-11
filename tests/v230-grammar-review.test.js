@@ -70,12 +70,25 @@ const all=review.importSheet(fill(t=>{for(const r of t.slice(1))r[col('owner_dec
  t[row('SG000054')][col('owner_decision')]='REJECT';t[row('SG000054')][col('owner_note')]='Owner: no.';
  t[row('HT000109')][col('owner_note')]='Owner: accept, but change X.';}),{reviewDate:'2026-12-11',source:empty});
 const acc={schema:review.SCHEMA,decisions:all.entries},bd=review.browserData(acc);
-assert.strictEqual(review.accepted(acc,new Set()).length,27-2);
-assert.strictEqual(review.status(acc).notesAwaitingDisposition,1);
-assert.strictEqual(bd.topics.length,11);
+// Every item now has a disposition from the real sheets (2026-12-11), so the synthetic HT000109 note counts as disposed
+// (NO_CHANGE); the eleven explanations whose wording Claude completed stay held until V230-GRAMMAR-CONFIRM-SHEET-001.
+assert.strictEqual(review.accepted(acc,new Set()).length,27-1);
+assert.strictEqual(review.status(acc).notesAwaitingDisposition,0);
+const held1=['HT000108','HT000110','HT000111','HT000116','HT000118','HT000119'];
+assert(held1.every(id=>!bd.topics.some(t=>t.id===id)));
+assert.strictEqual(bd.topics.length,12-held1.length);
 assert(bd.topics.every(t=>t.jlpt==='N3'&&t.curriculumLevel==='N3-provisional'&&t.aiDrafted&&t.gpRefs.length===1));
-const t49=bd.topics.find(t=>t.id==='HT000108');assert.deepStrictEqual(t49.sentenceRefs,['S002636','S003014']);assert.strictEqual(t49.examples.length,0);
-assert.deepStrictEqual(bd.topics.find(t=>t.id==='HT000110').sentenceRefs,['S000810','S001295','S002117']);
+// Held topics are checked through the drafts: HT000108 links two Core sentences (its SG000054 was rejected above); HT000110 links three.
+const dp=id=>require('../web/data/v230-grammar-drafts.js').prepare().patterns.find(p=>p.helpId===id);
+assert.deepStrictEqual(dp('HT000108').coreRefs,['S002636','S003014']);assert(!bd.examples.some(x=>x.id==='SG000054'));
+assert.deepStrictEqual(dp('HT000110').coreRefs,['S000810','S001295','S002117']);
+const t112=bd.topics.find(t=>t.id==='HT000112');assert(t112&&t112.sentenceRefs.length>0);
 assert.throws(()=>review.importSheet(fill(t=>{t[1][col('owner_decision')]='OK';}),{reviewDate:'2026-12-11',source:empty}),/ambiguous/);
 assert.throws(()=>review.importSheet(fill(t=>{for(const r of t.slice(1))r[0]='V220-GRAMMAR-SHEET-001';}),{reviewDate:'2026-12-11',source:empty}),/Not a V230 grammar sheet/);
+// Real sheets 001–003 (2026-12-11): all 65 ACCEPT with notes; 11 explanations await confirmation of Claude's wording.
+assert.deepStrictEqual({decided:st.decided,stale:st.stale,waiting:st.notesAwaitingDisposition,learnerFacing:st.learnerFacing},{decided:65,stale:0,waiting:0,learnerFacing:54});
+assert.deepStrictEqual(st.awaitingConfirmation,Object.keys(require('../web/data/v230-grammar-revisions.js').CONFIRM));
+const live2=review.accepted();assert.strictEqual(live2.find(i=>i.id==='SG000085').content.en,'It was my fault that everyone was inconvenienced.');
+assert.strictEqual(live2.find(i=>i.id==='SG000090').content.en,'The power went out right in the middle of cooking.');
+assert.strictEqual(browser.topics.length,9);
 console.log('v2.30 grammar review: 20 explanations (HT000108–127), 38 SG examples (SG000054–091); '+st.decided+' decided, '+st.learnerFacing+' learner-facing');

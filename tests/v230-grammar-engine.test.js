@@ -51,7 +51,12 @@ assert.strictEqual(verbs.length,696);
 const h=crypto.createHash('sha256'),ids=[...g.GENERATIVE_IDS,...g.V180_IDS,...g.V210_IDS,...g.V220_IDS];assert.strictEqual(ids.length,31);
 for(const v of M)for(const id of ids)for(const vr of (g.V210_VARIANTS[id]||g.V220_VARIANTS[id]||[null]))for(const polite of [true,false]){
  let r;try{r=JSON.stringify(g.apply(v,id,{limits:table,variant:vr,polite}));}catch(e){r='X:'+e.message;}h.update(v.id+'|'+id+'|'+vr+'|'+polite+'|'+r+'\n');}
-assert.strictEqual(h.digest('hex'),'27827198396e695007a32b36a4d1e3348e3dfe143e1f805002d51664c5957472');
+// Re-pinned 2026-12-11 after the owner's instruction on V230-GRAMMAR-SHEET-003 (GP000049-deliberateLimits): the 36 v2.20
+// verbs (V003751+) are no longer assumed eligible for ために, Nに＋受身, ようにする, つもり, てみる and ことにする until
+// V230-VERB-LIMITS-SHEET-001 is accepted. Verified against the previous engine: with only those 648 results (v2.20 verbs ×
+// those six patterns) replaced, the old hash 27827198… reproduces this one, so no other output changed.
+assert.strictEqual(h.digest('hex'),'b94ebf86d76f4a3f248a5db58d6bfc95781489785773a6db7508d4674d2c148a');
+for(const id of ['GP000015','GP000016','GP000029','GP000037','GP000045'])assert.throws(()=>g.apply(w('悩む'),id,{limits:table}),/no owner verb-limit review yet/);
 // applyAll adds v2.30 output only with includeV230.
 assert(!g.applyAll(w('食べる'),{limits:table}).some(r=>g.V230_IDS.includes(r.grammarPatternId)));
 assert.strictEqual(g.applyAll(w('食べる'),{limits:table,includeV230:true}).filter(r=>g.V230_IDS.includes(r.grammarPatternId)).length,5);
