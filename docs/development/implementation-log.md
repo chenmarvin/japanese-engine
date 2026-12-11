@@ -2245,3 +2245,11 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - Release acceptance on `ab1528e`: full suite, local verifier (all stages) and CI run 48748230779 pass.
 - Draft release notes: Verification section filled in.
 - Next: merge PR #98, then tag `v2.30.0` and publish the GitHub Release. Each needs explicit owner approval.
+
+## v2.30 — release record (2026-12-11)
+
+- **Owner approvals:** "Yes" to the version change, "Yes" to merging PR #98, and "Yes" to the tag and GitHub Release.
+- **Merge:** PR #98 was taken out of draft and merged into `main` as `d2367f9ced301e157020324d3f45e8c68e1394e9`, a merge commit. Its branch head `14c3f54` differs from the verified `ab1528e` only in documentation. CI passed on `14c3f54` (run 48749266018) and on `main` after the merge (run 48750031396).
+- **Tag:** annotated `v2.30.0` on `d2367f9`.
+- **GitHub Release:** "Japanese Engine v2.30.0 — N3 grammar completion and teaching notes", marked latest, body from `docs/releases/v2.30.0.md`.
+- **Records:** release notes are marked released. README, roadmap, the v2.30 requirements and `PROJECT_MEMORY.md` now describe v2.30.0 as the latest release. All v2.30 authorizations are used up.

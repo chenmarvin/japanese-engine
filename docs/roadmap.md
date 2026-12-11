@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v2.20.0 is the latest release; v2.30 is in development (sections below).
+Current status: v2.30.0 is the latest release (section below).
 
 ### v1.50 integrated learning
 
@@ -250,17 +250,17 @@ Requirements baseline: `docs/requirements/v2.20-requirements.md` (approved 2026-
 - [x] R22-003 — Version identity 2.20.0 (owner approval 2026-12-10).
 - [x] R22-004 — Release acceptance: npm test, 15-stage local verifier and GitHub CI run 48518454099 passed on `2673b8e`; merged as `de81749` (PR #95, tree identical to `0c03ea9`, CI run 48519650464); tag `v2.20.0`; GitHub Release published 2026-12-10.
 
-## v2.30 — N3 grammar completion and the owner's teaching notes (in development)
+## v2.30 — N3 grammar completion and the owner's teaching notes (released 2026-12-11)
 
 Requirements baseline: `docs/requirements/v2.30-requirements.md` (approved 2026-12-11; the owner accepted every recommendation, OD-1 to OD-8). The scope is the 20 N3 patterns deferred in v2.10 (GP000049 onward) and usage notes from the owner's recorded teaching notes; no vocabulary expansion.
 
 - [x] R23-001 — Requirements baseline approved (2026-12-11).
 - [x] R23-002 — Documentation alignment: README, roadmap, project memory and requirements describe v2.20.0 as released and v2.30 as current; draft release notes `docs/releases/v2.30.0.md` (2026-12-11).
-- [ ] F23-006 — Tooling: verifier on `feature/v2.30-*` (done 2026-12-11), CI through the v2.30 PR; shared pipelines with earlier outputs unchanged.
+- [x] F23-006 — Tooling: verifier on `feature/v2.30-*`, CI through PR #98; shared pipelines with earlier outputs unchanged (hash-pinned).
 - [x] F23-001 — The 20 patterns in the registry with detection rules and near-miss tests (2026-12-11).
-- [ ] F23-002 — Explanations, examples and Help topics (owner grammar sheets). Drafted; V230-GRAMMAR-SHEET-001/002 with the owner (2026-12-11).
-- [ ] F23-003 — Generators and Practice for the CF-buildable patterns (generation sheet); N3 session option only. Generators done; V230-GRAMMAR-SHEET-003 with the owner (2026-12-11).
-- [ ] F23-004 — Usage notes from the re-scanned teaching notes (owner usage sheets). Drafted; V230-USAGE-SHEET-001/002 and V230-TEACHING-SCAN-SHEET-001 with the owner (2026-12-11).
-- [ ] F23-005 — ファックス romaji correction (confirmation sheet). V230-CORRECTION-SHEET-001 with the owner (2026-12-11).
-- [ ] R23-003 — Version identity 2.30.0 (needs owner approval).
-- [ ] R23-004 — Release acceptance.
+- [x] F23-002 — Explanations, examples and Help topics: HT000108–127, SG000054–091; grammar sheets 001–003 and confirm sheets 001–002 accepted; all 65 items learner-facing (2026-12-11).
+- [x] F23-003 — Five generators (GP000049, 052, 061, 063, 064) in Practice, Rule Explanations and the N3 session option only; generation decisions and v2.20-verb limits accepted (2026-12-11).
+- [x] F23-004 — Usage notes UN000589–640 (52) from the teaching notes; usage sheets 001–003, confirm sheet 001 and the teaching-scan sheet accepted (2026-12-11).
+- [x] F23-005 — ファックス romaji corrected to fakkusu (V230-CORRECTION-SHEET-001 accepted, 2026-12-11).
+- [x] R23-003 — Version identity 2.30.0 (owner approval 2026-12-11).
+- [x] R23-004 — Release acceptance on `ab1528e`; merged `d2367f9` (PR #98), tag `v2.30.0`, GitHub Release 2026-12-11.
