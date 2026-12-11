@@ -26,7 +26,7 @@ assert.strictEqual(sel.firstJudged,1401);assert.strictEqual(sel.lastJudged,2880)
 assert.strictEqual(sel.selectedCount,750);assert.strictEqual(sel.remaining,0);
 assert.deepStrictEqual(sel.levels,{N3:698,N4:31,N5:21});
 assert.deepStrictEqual(sel.origins,{ICHI1_RANKED:445,BAND49:305});
-assert.strictEqual(sel.lastSelectedCandidate,2690);assert.strictEqual(sel.overflow.length,85,'ranked overflow list for replacements');
+assert.strictEqual(sel.lastSelectedCandidate,2691);assert.strictEqual(sel.overflow.length,84,'ranked overflow list for replacements');
 assert(sel.selected.every((s,i)=>s.order===i+1));
 const ordersOf=xs=>xs.map(s=>s.candidateOrder);
 for(const xs of [sel.selected,sel.overflow])assert.deepStrictEqual(ordersOf(xs),[...ordersOf(xs)].sort((a,b)=>a-b));
@@ -40,7 +40,7 @@ assert.deepStrictEqual(require('../web/data/v240-selection.js').prepare().select
 // Screen decisions recorded in the module: Master variants (M), irregular verbs the engine does not handle (X).
 const code=h=>sel.skipped.find(s=>s.headword===h).code;
 assert.deepStrictEqual(['風','兄さん','怪我','喧嘩','スーパーマーケット'].map(code),['M','M','M','M','M']);
-assert.deepStrictEqual(['連れて行く','連れてくる','やって来る','為さる','恋する','らしい','何故ならば'].map(code),['X','X','X','X','X','X','X']);
+assert.deepStrictEqual(["連れて行く","連れてくる","やって来る","為さる","恋する","夏バテ","らしい","何故ならば"].map(code),["X","X","X","X","X","X","X","X"]);
 
 // AC-F24-002-02 / 03 (OD-3): uk entries take the kana headword; exceptions are listed with a reason; rare or misleading
 // kanji spellings are search-only (the owner's rule on 型録, 混凝土, 護謨), carried picks included.
@@ -74,4 +74,11 @@ assert.strictEqual(drafts.learnerFacing,false);assert.strictEqual(sel.learnerFac
 const sheets=require('../web/data/v240-review-sheets.js');
 assert.strictEqual(sheets.MAX_SHEETS,19);
 assert.deepStrictEqual(sheets.COLUMNS.slice(14,17),['alternate_spelling','headword_note','level_reason']);
-console.log('v2.40 selection and drafts: '+sel.selectedCount+' selected ('+JSON.stringify(sel.levels)+'), '+sel.overflow.length+' overflow; '+drafts.draftedCount+' drafted, '+checks.blocked+' blocked; selection '+sha(sel.selected.map(s=>s.entryId)).slice(0,8));
+// Issued v2.40 sheets are never rewritten: each still matches the current drafts.
+const fs=require('fs'),path=require('path'),parse=require('../web/data/v170-owner-ratification.js').parseCsv;
+const dir=path.join(__dirname,'..','docs','reviews','owner-sheets');let issued=0;
+for(const f of fs.readdirSync(dir).filter(f=>/^V240-REVIEW-SHEET-\d{3}\.csv$/.test(f))){
+ const n=Number(f.slice(-7,-4)),t=parse(fs.readFileSync(path.join(dir,f),'utf8')),col=t[0].indexOf('snapshot');
+ assert.deepStrictEqual(sheets.buildSheet(n).rows.map(x=>x.snapshot),t.slice(1).filter(x=>x.length>1).map(x=>x[col]),f);issued++;
+}
+console.log('v2.40 selection and drafts: '+sel.selectedCount+' selected ('+JSON.stringify(sel.levels)+'), '+sel.overflow.length+' overflow; '+drafts.draftedCount+' drafted, '+checks.blocked+' blocked; '+issued+' sheets issued; selection '+sha(sel.selected.map(s=>s.entryId)).slice(0,8));

@@ -96,6 +96,8 @@ const SEARCH_ONLY=Object.freeze({
 // (vs-i) are X: the conjugation engine does not handle these irregular classes (it gives 連れて行いた, なさります), and
 // new conjugation handling is out of v2.40's scope; they are recorded for a later release. 怪我 and 喧嘩 are M: Master
 // has them as けがする (V000782) and けんかする (V000788).
+// 夏バテ is X: its Source006 reading is all hiragana (なつばて) while the headword has katakana, so no example kana line
+// can pass both shared checks (kana runs and reading).
 // Judging stopped at candidate 2,880, past the 750th pick, so the overflow list can replace REJECT or DEFER answers.
 const JUDGEMENTS=[
 ["1499730","風","ふう","M"],
@@ -164,7 +166,7 @@ const JUDGEMENTS=[
 ["1610820","シャンソン","シャンソン","D"],
 ["1348560","小豆","あずき","S3"],
 ["1351310","笑い声","わらいごえ","C"],
-["1610990","夏バテ","なつばて","S3"],
+["1610990","夏バテ","なつばて","X"],
 ["1354860","乗り気","のりき","H"],
 ["1365650","身近","みぢか","S3"],
 ["1611450","ブラシ","ブラシ","S3"],
