@@ -80,13 +80,29 @@ function history(source=storeData){
 function latest(source=storeData){const m=new Map();for(const e of history(source))m.set(e.masterId,e);return m;}
 // An ACCEPT with a note is binding: the row counts as confirmed only once NOTE_DISPOSITIONS records that the note confirms
 // it ('SHEET-ID:masterId'); a note asking for a change is applied by redrafting the row, which changes its snapshot.
-const NOTE_DISPOSITIONS=Object.freeze(new Set([]));
+// V230-VERB-LIMITS-SHEET-001 (2026-12-11): all 36 rows ACCEPT with notes. 31 notes confirm the row as drafted (several add
+// prompt guidance: sense-appropriate objects, explicit passive cues; the 受身 prompt names the passive form, which is the
+// cue that keeps 乗り越えられる, 助けられる, 告げられる and 炒められる apart from the potential). Five notes change the result,
+// applied in OWNER_CONTEXT below rather than by redrafting the row, so the confirmed snapshot stays on the sheet's values.
+const NOTE_DISPOSITIONS=Object.freeze(new Set(LIMITS.map(r=>r[0]).map(v=>'V230-VERB-LIMITS-SHEET-001:'+{通す:'V003751',呼びかける:'V003752',深まる:'V003795',積む:'V003802',燃える:'V003815',保つ:'V003829',
+ 問い合わせる:'V003840',余る:'V003849',追いつく:'V003863',写る:'V003913',乗り越える:'V003927',建つ:'V004004',詰まる:'V004025',悩む:'V004074',膨らむ:'V004084',乱れる:'V004094',
+ 励ます:'V004098',壊す:'V004120',おる:'V004216',引っ張る:'V004226',吸い込む:'V004246',減らす:'V004253',減る:'V004254',告げる:'V004261',削る:'V004268',受け継ぐ:'V004276',
+ 助ける:'V004283',抜け出す:'V004316',炒める:'V004343',欲しがる:'V004355',間に合わせる:'V004356',壊れる:'V004363',脅す:'V004373',生み出す:'V004391',眺める:'V004406',蒸す:'V004495'}[v])));
+// Owner corrections (binding): ALLOW only with a context-validated template, otherwise EXCLUDE for context-free generation.
+// No such template exists, so they are CONTEXT (owner-reviewed examples only; not generated), as in v2.10.
+// 深まる, 燃える, 膨らむ: ようにする / ないようにする (理解が深まるようにする, 紙が燃えないようにする, 袋が膨らまないようにする).
+// 吸い込む: passive (掃除機にほこりが吸い込まれた). 間に合わせる: 使役Vてください only with natural target-specific prompts
+// (causativeRequest; the other deliberate pools keep ALLOW).
+const OWNER_CONTEXT=Object.freeze([['深まる',['youNiSuru','youNiSuruNegative']],['燃える',['youNiSuru','youNiSuruNegative']],['膨らむ',['youNiSuru','youNiSuruNegative']],
+ ['吸い込む',['passive']],['間に合わせる',['causativeRequest']]].map(Object.freeze));
 const confirmed=(r,d)=>{const e=d.get(r.masterId);return !!e&&e.decision==='ACCEPT'&&e.snapshot===snapshot(r)&&(!e.ownerNote||NOTE_DISPOSITIONS.has(e.sheetId+':'+e.masterId));};
 function status(source=storeData){const d=latest(source),all=rows(),ok=all.filter(r=>confirmed(r,d)).length;return {listed:all.length,confirmed:ok,pending:all.length-ok,open:ok!==all.length};}
 // Rows for the engine's limits table (merged with the v2.10 table); null while any row is unconfirmed.
 function effective(source=storeData){
  if(status(source).open)return null;const out={};
- for(const r of rows())out[r.masterId]={tameNi:r.tameNi,youNiSuru:r.youNiSuru,youNiSuruNegative:r.youNiSuruNegative,passive:r.passive,deliberate:r.deliberate};
+ const ctx=new Map(OWNER_CONTEXT);
+ for(const r of rows()){const x={tameNi:r.tameNi,youNiSuru:r.youNiSuru,youNiSuruNegative:r.youNiSuruNegative,passive:r.passive,deliberate:r.deliberate,
+  causativeRequest:r.deliberate};for(const f of ctx.get(r.verb)||[])x[f]='CONTEXT';out[r.masterId]=x;}
  return freeze(out);
 }
 function prepareSheet({number=1,source=storeData}={}){
@@ -118,4 +134,4 @@ function importSheet(csvText,{reviewDate,source=storeData}={}){
  if(id===null)throw new Error('Sheet has no rows');
  return freeze({sheetId:id,rows:seen.size,entries,pending:seen.size-entries.length,approvalImplied:false});
 }
-module.exports=Object.freeze({SCHEMA,COLUMNS,FIRST,LIMITS,rows,snapshot,history,latest,status,effective,prepareSheet,importSheet});
+module.exports=Object.freeze({SCHEMA,COLUMNS,FIRST,LIMITS,OWNER_CONTEXT,rows,snapshot,history,latest,status,effective,prepareSheet,importSheet});

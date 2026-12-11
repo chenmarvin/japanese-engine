@@ -37,13 +37,15 @@ assert.deepStrictEqual(p.unresolvedPartners.map(u=>u.split(':')[1].replace(/\(0\
 // closing sentence addressed to the drafter; 36 notes confirm the draft.
 const st=usage.status();assert.strictEqual(st.learnerFacing,51);assert.strictEqual(st.stale,0);
 const revs=require('../web/data/v230-usage-note-revisions.js').REVISIONS;
-assert.deepStrictEqual(revs.map(r=>r[0]),p.records.slice(0,51).map(r=>r.usageId));
-// UN000640 (欲しい, cross-linked to GP000063 at the owner's request) waits for V230-USAGE-SHEET-003.
+assert.deepStrictEqual(revs.map(r=>r[0]),p.records.map(r=>r.usageId));
+// UN000640 (欲しい, cross-linked to GP000063 at the owner's request): V230-USAGE-SHEET-003 ACCEPT with clarification;
+// Claude added the event/state wish (早く春になってほしい), so it waits for V230-USAGE-CONFIRM-SHEET-001.
 const un640=p.records.find(r=>r.usageId==='UN000640');assert.strictEqual(un640.masterId,'V004093');assert.deepStrictEqual(un640.grammarRefs,['GP000063']);
-assert.strictEqual(st.pending,1);
-assert.strictEqual(revs.filter(r=>r[1]==='TEXT_REVISED').length,15);
-const acc=new Map(usage.accepted().map(r=>[r.usageId,r]));
-for(const r of revs.filter(r=>r[1]==='TEXT_REVISED')){const a=acc.get(r[0]);assert.strictEqual(a.zhTW,r[3]);assert.strictEqual(a.en,r[4]);
+assert.strictEqual(st.pending,0);assert.strictEqual(st.decided,52);
+assert.deepStrictEqual([...require('../web/data/v230-usage-confirm.js').held()],['UN000640']);
+assert.strictEqual(revs.filter(r=>r[1]==='TEXT_REVISED').length,16);
+const acc=new Map(usage.accepted().map(r=>[r.usageId,r]));assert(!acc.has('UN000640'));
+for(const r of revs.filter(r=>r[1]==='TEXT_REVISED'&&r[0]!=='UN000640')){const a=acc.get(r[0]);assert.strictEqual(a.zhTW,r[3]);assert.strictEqual(a.en,r[4]);
  assert(!/\b(Avoid|Include|Restrict|Correct the claim|Do not imply|Do not equate|Express a|Keep the terminology|Limit the register|Distinguish medicines|The noun does not|The clothing sense)\b/.test(a.en),r[0]);
  for(const t of pl.japaneseTerms(a.en))assert(a.zhTW.includes(t),r[0]+' '+t);}
 assert(/不一定正確/.test(acc.get('UN000604').zhTW)&&/整件式衣服/.test(acc.get('UN000631').zhTW));
@@ -79,4 +81,4 @@ if(!sr.history().length){const t=ratification.parseCsv(fs.readFileSync(scanFile,
  assert.strictEqual(r2.entries.length,1);assert.deepStrictEqual(sr.draftRequests({schema:sr.SCHEMA,decisions:r2.entries}),[t[1][2]]);
  c2[1][sr.COLUMNS.indexOf('owner_decision')]='YES';
  assert.throws(()=>sr.importSheet(ratification.toCsv({rows:c2.slice(1).map(r=>Object.fromEntries(sr.COLUMNS.map((c,i)=>[c,r[i]])))},sr.COLUMNS),{reviewDate:'2026-12-11',source:{schema:sr.SCHEMA,decisions:[]}}),/blank, ACCEPT, KEEP or DRAFT/);}
-console.log('v2.30 usage notes: 1,261 owner notes classified, 53 teaching notes → 52 drafts (UN000589–UN000640); '+st.learnerFacing+' learner-facing (V230-USAGE-SHEET-001/002 imported; 003 open)');
+console.log('v2.30 usage notes: 1,261 owner notes classified, 53 teaching notes → 52 drafts (UN000589–UN000640); '+st.learnerFacing+' learner-facing (V230-USAGE-SHEET-001–003 imported; UN000640 awaits V230-USAGE-CONFIRM-SHEET-001)');

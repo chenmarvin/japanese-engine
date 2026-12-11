@@ -37,5 +37,7 @@ function prepare(){
   undrafted:teaching.length-covered.size-notDrafted,undraftedRefs:teaching.filter(n=>!covered.has(n.ref)).map(n=>n.ref),records,unresolvedPartners});
  return cache;
 }
-const api=pipeline.create({version:'V230',prepare,store:storeData,revisionTable:require('./v230-usage-note-revisions.js').EFFECTIVE,masterEntries});
+const api=pipeline.create({version:'V230',prepare,store:storeData,revisionTable:require('./v230-usage-note-revisions.js').EFFECTIVE,masterEntries,
+ // Notes whose wording Claude completed from an owner note stay hidden until confirmed (v230-usage-confirm.js).
+ held:()=>require('./v230-usage-confirm.js').held()});
 module.exports=Object.freeze({...api,TYPES:pipeline.TYPES,DECISIONS:pipeline.DECISIONS,COLUMNS:pipeline.COLUMNS,snapshot:pipeline.snapshot,FIRST_ID,prepare});

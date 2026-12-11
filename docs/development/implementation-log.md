@@ -2200,3 +2200,25 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - The scan list keeps the exported classes, so the sheet's snapshots still match.
   - Notes on ただ and 歳暮 need no change: the entries already avoid an absolute rule and keep お歳暮.
 - **Tests:** `tests/v230-verb-limits.test.js` is new; help-topics, grammar-review, usage-notes, master-corrections and engine tests are updated. `npm test` passes.
+
+## v2.30 — confirmation, usage-003 and verb-limit sheets imported (2026-12-11)
+
+- **V230-GRAMMAR-CONFIRM-SHEET-001:** 11 ACCEPT.
+  - Eight replies confirm the wording.
+  - HT000122: the owner gave exact phrasing (主語常用「が」 / "its subject is often marked with が"), applied verbatim through `AFTER_CONFIRM`.
+  - HT000110, HT000111 and HT000119: the replies asked for clarifications that Claude worded. Their `REVISIONS` rows changed, so they are held again and listed on V230-GRAMMAR-CONFIRM-SHEET-002 (3 rows):
+    - HT000110: だ appears only in the affirmative non-past (雨だったそうです, 元気ではないそうです).
+    - HT000111: する is the only exception under the standard modern rule; あらずに is literary.
+    - HT000119: past and negative plain forms + のに対して.
+  - Learner-facing now: 62 items, 17 Help topics.
+- **V230-USAGE-SHEET-003:** UN000640 欲しい, ACCEPT with clarification.
+  - Claude added that Vてほしい also wishes for an event or state (早く春になってほしい); the link to GP000063 is already in grammarRefs.
+  - Because Claude wrote the wording, it waits on V230-USAGE-CONFIRM-SHEET-001. The tooling is new: `web/data/v230-usage-confirm.js`, `scripts/v230-usage-confirm.js` and its store, adapted from v2.10. `v230-usage-notes.js` now passes `held`.
+- **V230-VERB-LIMITS-SHEET-001:** 36 ACCEPT, every row with a note; all notes are recorded in `NOTE_DISPOSITIONS`.
+  - 31 notes confirm the row as drafted. Their prompt guidance is already met: the 受身 prompt names the passive, which keeps 乗り越えられる, 助けられる and similar forms apart from the potential.
+  - Five owner corrections ("ALLOW only with context-validated templates; otherwise EXCLUDE for context-free generation") become CONTEXT through `OWNER_CONTEXT`, as in v2.10:
+    - 深まる, 燃える and 膨らむ: ようにする and ないようにする.
+    - 吸い込む: the passive.
+    - 間に合わせる: 使役Vてください, through the new `causativeRequest` key checked by GP000049 for v2.20 verbs.
+- **App wiring:** `scripts/v230-verb-limits.js browser` writes the merged table (v2.10 rows plus v2.30 rows, 181 verbs) as `JapaneseVerbLimits`. `index.html` loads it after the v2.10 file, and `planned-session.js`, `rule-explanation.js` and `app.js` prefer it. Reviewed v2.20 verbs return to the limited pools by their flags.
+- **Tests:** `npm test` passes.

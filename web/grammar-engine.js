@@ -211,7 +211,7 @@
     // Harmful acts are not put in request, wish or stage items; ～ずに (殺さずに "without killing") is not such an item.
     if(p.id!=='GP000052'&&HARMFUL.has(v.japanese))throw new Error(p.id+' is not generated for the harmful act '+v.japanese);
     switch(p.id){
-      case 'GP000049':{deliberate();if(KEIGO_SKIP.has(v.japanese))throw new Error('使役Vてください is not generated for the honorific or humble verb '+v.japanese);
+      case 'GP000049':{deliberate();if(laterVerb(v))v210Limit(v,p,'causativeRequest',options);if(KEIGO_SKIP.has(v.japanese))throw new Error('使役Vてください is not generated for the honorific or humble verb '+v.japanese);
         const f=formById(v,'CF012');if(f.applicability==='restricted')throw new Error('Causative form is restricted for '+v.japanese);
         if(!f.surface.endsWith('せる')||(f.reading!=null&&!f.reading.endsWith('せる')))throw new Error('CF012 must end in せる');
         // ～合う → ～合わせる is also a lexical verb (付き合わせる, 話し合わせる), so the item would be ambiguous.

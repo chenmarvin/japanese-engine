@@ -57,7 +57,10 @@ const REVISIONS=Object.freeze([
  ["UN000636","NO_CHANGE","Owner confirmed: Correct false-friend warning for マンション."],
  ["UN000637","NO_CHANGE","Owner confirmed: Correct compound/prefix usage; both examples are natural."],
  ["UN000638","TEXT_REVISED","Owner replacement text applied verbatim (drafter instruction left out: \"Restrict the abbreviation claim to length measurements.\")","表示長度時，「ミリ」常是「ミリメートル」（毫米、公釐）的簡稱：「五ミリ」。當作單位前綴時表示千分之一，如「ミリグラム」。","In length measurements, ミリ is commonly short for ミリメートル (millimetre): 五ミリ. As a unit prefix it means one thousandth, as in ミリグラム."],
- ["UN000639","NO_CHANGE","Owner confirmed: Correct grammatical observation: 痩せるために is possible as a purpose clause. Retain source restriction to context-validated examples/templates only; do not relax other generation flags. The example is language instruction, not health or weight-loss advice."]
+ ["UN000639","NO_CHANGE","Owner confirmed: Correct grammatical observation: 痩せるために is possible as a purpose clause. Retain source restriction to context-validated examples/templates only; do not relax other generation flags. The example is language instruction, not health or weight-loss advice."],
+ // V230-USAGE-SHEET-003 (2026-12-11): ACCEPT with clarification; Claude completed the wording (CONFIRM).
+ ["UN000640", "TEXT_REVISED", "Claude completed the wording from the owner note; applies after V230-USAGE-CONFIRM-SHEET-001: Vてほしい also wishes for an event or state (早く春になってほしい); link to GP000063 / HT000122 (already in grammarRefs).", "「欲しい」是い形容詞，「Nが欲しい」表示想要某樣東西：「新しい靴が欲しい」。希望別人做某件事，或希望某種狀態、事情發生時，用「Vてほしい」，這時一般寫成假名「ほしい」：「手伝ってほしい」「早く春になってほしい」。「～てほしい」的用法請看相關的文法說明。", "欲しい is an i-adjective: Nが欲しい means wanting a thing: 新しい靴が欲しい. To wish that someone does something, or that an event or state comes about, use Vてほしい, which is conventionally written in kana as ほしい: 手伝ってほしい, 早く春になってほしい. See the grammar topic on ～てほしい."]
 ]);
+const CONFIRM=Object.freeze(['UN000640']);
 const EFFECTIVE=REVISIONS;
-module.exports=Object.freeze({REVISIONS,EFFECTIVE});
+module.exports=Object.freeze({REVISIONS,CONFIRM,EFFECTIVE});

@@ -5,7 +5,8 @@ const practiceIntensity=typeof module==='object'&&module.exports?require('./prac
 const practiceAmount=typeof module==='object'&&module.exports?require('./practice-amount.js'):root.JapanesePracticeAmount;
 const practiceScheduling=typeof module==='object'&&module.exports?require('./practice-scheduling.js'):root.JapanesePracticeScheduling;
 const grammarEngine=typeof module==='object'&&module.exports?require('./grammar-engine.js'):root.JapaneseGrammarEngine;
-const v210Limits=typeof module==='object'&&module.exports?require('./data/v210-verb-limits-browser.js'):root.JapaneseV210VerbLimits;
+// The merged verb-limit table (v2.10 rows plus the v2.30 rows for v2.20 verbs).
+const v210Limits=typeof module==='object'&&module.exports?require('./data/v230-verb-limits-browser.js'):(root.JapaneseVerbLimits||root.JapaneseV210VerbLimits);
 const api=factory(adaptivePractice,learningTrend,practiceIntensity,practiceAmount,practiceScheduling,grammarEngine,v210Limits);
 if(typeof module==='object'&&module.exports)module.exports=api;else root.JapanesePlannedSession=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(adaptivePractice,learningTrend,practiceIntensity,practiceAmount,practiceScheduling,grammarEngine,v210Limits){

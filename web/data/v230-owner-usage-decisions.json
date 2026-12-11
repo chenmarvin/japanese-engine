@@ -612,6 +612,18 @@
       "reviewDate": "2026-12-11",
       "snapshot": "7dc78fdb5d996d1c0849ed8dd6e5134e7c0e74419e8c68a73ceb9d11d1cdbefa",
       "ownerNote": "Owner: Accept; Correct grammatical observation: 痩せるために is possible as a purpose clause. Retain source restriction to context-validated examples/templates only; do not relax other generation flags. The example is language instruction, not health or weight-loss advice."
+    },
+    {
+      "sheetId": "V230-USAGE-SHEET-003",
+      "sheetRow": 1,
+      "usageId": "UN000640",
+      "masterId": "V004093",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "snapshot": "032a43109a627a0e2cc7159cc56afdac9fac627212f633b3e04056079f7cad6e",
+      "ownerNote": "Owner: Accept with clarification; Both languages accurately distinguish 欲しい (い-adjective, Nが欲しい) from auxiliary Vてほしい, conventionally written in kana. Link explicitly to GP000063 / HT000122. Add that Vてほしい can also express a wish for an event or state, not only someone else’s action (早く春になってほしい), in both zh_tw and en. Keep the existing headword, kana and examples."
     }
   ]
 }

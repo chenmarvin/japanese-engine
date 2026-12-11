@@ -4,7 +4,7 @@
     typeof module==='object'&&module.exports?require('./morphology-engine.js'):root.JapaneseMorphologyEngine,
     typeof module==='object'&&module.exports?require('./help-engine.js'):root.JapaneseHelpEngine,
     typeof module==='object'&&module.exports?require('./grammar-engine.js'):root.JapaneseGrammarEngine,
-    typeof module==='object'&&module.exports?require('./data/v210-verb-limits-browser.js'):root.JapaneseV210VerbLimits
+    typeof module==='object'&&module.exports?require('./data/v230-verb-limits-browser.js'):(root.JapaneseVerbLimits||root.JapaneseV210VerbLimits)
   );
   if(typeof module==='object'&&module.exports)module.exports=api;
   else root.JapaneseRuleExplanation=api;

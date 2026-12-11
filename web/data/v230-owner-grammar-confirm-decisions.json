@@ -1,4 +1,126 @@
 {
   "schema": "V230-OWNER-GRAMMAR-CONFIRM-DECISIONS-1",
-  "decisions": []
+  "decisions": [
+    {
+      "sheetId": "V230-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 1,
+      "itemId": "HT000108",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "snapshot": "f181b986a45b5235ff580e282e179cc59e300ce47c4bbba6fbc6bd2f90470d7a",
+      "ownerNote": "Owner: Accept; Both languages now correctly explain the godan う→わせる exception, 来させる（こさせる）, and the distinction between lexical 見せる／知らせる and productive causatives. Examples appropriate."
+    },
+    {
+      "sheetId": "V230-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 2,
+      "itemId": "HT000110",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "snapshot": "94cf31e6d529337affd244daf6849552c7bae942c2864e458a7630cdf1283cb3",
+      "ownerNote": "Owner: Accept with minor clarification; In both languages specify that だ is retained for affirmative nonpast noun/な-adjective predicates, not for all their tense/polarity forms (雨だったそうです、元気ではないそうです). The reported clause may be negative or past; the appearance/hearsay distinction is correct."
+    },
+    {
+      "sheetId": "V230-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 3,
+      "itemId": "HT000111",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "snapshot": "0aaf55b974b613bdb648018b428db27911e19c98f5ac7474e77c2aaf7d142256",
+      "ownerNote": "Owner: Accept with clarification; Correct 来ずに（こずに） and する→せずに. Qualify 「唯一的例外」/“the only exception” as the standard modern productive rule for ordinary verbs; ある is excluded from the ずに generator (あらずに is literary/archaic). Keep する-compound forms such as 勉強せずに."
+    },
+    {
+      "sheetId": "V230-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 4,
+      "itemId": "HT000116",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "snapshot": "cd87794979ce7db75f93762d7e7a7572c0a505f5da67276330396e18013059e2",
+      "ownerNote": "Owner: Accept; Correctly presents the hearsay/indirect evidence distinction and qualifies distance from ようだ as a tendency. Examples natural."
+    },
+    {
+      "sheetId": "V230-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 5,
+      "itemId": "HT000118",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "snapshot": "c135f17aaa1caeca08c7a85043a2f891ed6100f92276fc235f9f87a8f35eeae2",
+      "ownerNote": "Owner: Accept; The three senses, including simultaneous non-gradual events, are correctly explained in both languages; example is natural."
+    },
+    {
+      "sheetId": "V230-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 6,
+      "itemId": "HT000119",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "snapshot": "36bce728ce8582c6db95a5c7a08775d64c833f87d9f6eff2e2ab11d35f46fe42",
+      "ownerNote": "Owner: Accept with minor clarification; The new affirmative nonpast N／A-na forms are correct. Explicitly add that past/negative noun and な-adjective predicates also take their plain form＋のに対して (学生だったのに対して、静かではないのに対して). Retain examples and target/contrast distinction."
+    },
+    {
+      "sheetId": "V230-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 7,
+      "itemId": "HT000120",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "snapshot": "f1eb7c03804d699bc4b23ec445bd9a9dc0219244b30db8f48f9ec756018a768e",
+      "ownerNote": "Owner: Accept; Correctly explains subjective recency and the reference period in 来たばかりのころ. Distinction from たところ is clear."
+    },
+    {
+      "sheetId": "V230-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 8,
+      "itemId": "HT000121",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "snapshot": "93cd797f7c87d60d8a22fb310fa6a058b149339778b3bd4c36cd7260df8622a5",
+      "ownerNote": "Owner: Accept; Full repeated form is the practice target, and proportional ～ほど without the first conditional is correctly permitted. Verb, i-adjective and na-adjective examples appropriate."
+    },
+    {
+      "sheetId": "V230-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 9,
+      "itemId": "HT000122",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "snapshot": "78e1a6f315838f98f0dcd243c292178f3011c3b2b1f7ef06e1d8abed32668813",
+      "ownerNote": "Owner: Accept with minor clarification; Replace 主語用「が」 with 主語常用「が」 and “its subject takes が” with “its subject is often marked with が”; topic は and omitted subjects are also possible. Keep 雨が降ってほしい and examples. The rest is correct."
+    },
+    {
+      "sheetId": "V230-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 10,
+      "itemId": "HT000124",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "snapshot": "76af3489c61a25ea059e9609e6d4e6cb5d8f7432d533c6f0feae7dcdcb2255dd",
+      "ownerNote": "Owner: Accept; The noun and na-adjective connections, qualified denial and colloquial variation are accurately explained; Nの is appropriately qualified."
+    },
+    {
+      "sheetId": "V230-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 11,
+      "itemId": "HT000125",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "snapshot": "0c5a43018af7955a073f184240251a8a3b4bf513e51acd9c1392850442d67690",
+      "ownerNote": "Owner: Accept; Correct sentence-final forms for noun, verb and adjective predicates; positive/negative cause contrast and せいか explanation appropriate."
+    }
+  ]
 }
