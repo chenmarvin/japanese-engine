@@ -2275,3 +2275,17 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - F24-007 AC-01: `scripts/v170-verify-local.js` accepts `feature/v2.40-*` branches.
 - No test reads these documents; code changes are limited to the verifier's branch rule.
 - Next: F24-001 candidate continuation (overflow picks, then candidate 1,401 onward) and F24-002 drafts; F24-006 デモ correction sheet alongside.
+
+## v2.40 — F24-001 candidate continuation and selection (2026-12-11)
+
+- `web/data/v240-selection.js` (schema V240-SELECTION-1) reads the v2.20 order (`v220-candidates.js`, Source006 hash unchanged) and the v2.20 selection, which are not modified.
+- **Carried:** the 110 v2.20 overflow picks come first, in order. Re-screened against the live Master V000001–V004500 (headword, alternate and search spellings): none is in Master. The search-only rule now also covers three carried alternates (拉麺, 檸檬, 成る程); Ｙシャツ stays shown (the owner's v2.20 note on Ｇパン).
+- **Judged:** Claude (Opus 5.5) judged candidates 1,401–2,880 with the v2.20 codes, screened against the live Master. Selected 750 in all (last pick: candidate 2,690); overflow 85. Levels N3 698, N4 31, N5 21; origins ichi1 445, band 49 305. Skipped 755 (H 615, J 47, D 35, X 23, C 17, M 16, P 1, N 1).
+  - The live Master lacks many basic words (並ぶ, 見せる, ビール, さようなら, これから, どれ, なる), so N5/N4 gap picks are more frequent than the study rate suggested.
+  - M: 風, 角, 額, 間, 下手, 札, 市 (same spelling in Master); 兄さん, 姉さん, 父さん, 金 (かね), ごめん, 葉っぱ (plain forms of Master words); スーパーマーケット (Master スーパー); 怪我 and 喧嘩 (Master けがする, けんかする).
+  - X: the particle より; the suffixes らしい (GP000057), ～にくい, ～めく, ～向け, 者, 弱 and others; なぜならば (variant of the pick なぜなら); レクリェーション (nonstandard spelling); 男らしい (the GP000057 near miss, gendered).
+  - X, recorded for a later release: 連れて行く (v5k-s), 連れてくる and やってくる (vk), なさる (v5aru) and 恋する (vs-i). The shared draft checks block irregular classes the engine does not handle explicitly, and the engine gives 連れて行いた and なさります. New conjugation handling is out of v2.40's scope.
+- **Headwords (OD-3):** 106 kana headwords and 9 kanji kept by judgement (面倒くさい, 継ぐ, 挟む, 巡る, 袖, 炭酸, 鯛, 解く, 蛙, 撒く, each with a reason). Rare, ateji or misleading kanji spellings are search-only, each with a reason (お凸, 此れから, 何方 …).
+- `web/data/v240-drafts.js`, `web/data/v240-entry-drafts.js` (empty), `web/data/v240-review-sheets.js` and `scripts/v240-review-sheets.js` reuse the v2.20 romaji, the shared v1.90 draft checks (against Master V000001–V004500) and the shared entry-review pipeline.
+- **Tests:** `tests/v240-selection-drafts.test.js` is new and is in `npm test`. The v2.20 selection test is unchanged and passes.
+- Next: F24-002 drafts in batches of 40, then V240-REVIEW-SHEET-001 onward.
