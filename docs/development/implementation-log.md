@@ -2321,3 +2321,24 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - `tests/v220-promotion.test.js` compares the batch with the package plus ratified corrections.
   - `tests/v180-master-corrections.test.js` counts the デモ rewords once they are accepted.
 - **Rehearsal:** in a scratch worktree, an ACCEPT of both rows followed by `apply` changed only V004167's two meanings in `n3-batch008-v220.js` (the overlay file was byte-identical), and the full `npm test` passed. The working tree's `npm test` passes as well.
+
+## v2.40 — F24-003: review sheets 001–019 imported; V240-CONFIRM-SHEET-001 (2026-12-11)
+
+- **Returned:** the owner filled V240-REVIEW-SHEET-001 to 019 in place (750 rows, all ACCEPT, every row with a note). The `Zone.Identifier` files were deleted. `scripts/v240-review-sheets.js import` recorded the decisions (review date 2026-12-11) in `web/data/v240-owner-review-decisions.json`. V240-CORRECTION-SHEET-001 (デモ) did not come back and is still open.
+- **Notes (`web/data/v240-owner-note-revisions.js`, same rules as v2.20):** 117 notes say "Accept with correction"; the other 633 only confirm the draft (level, spelling, distinct headword).
+  - **REVIEW, applied verbatim:** 101 entries (meanings, examples, three `pos: EXP`, headword notes for だらけ, ご苦労様 and 元旦). A meaning's closing 。 is dropped. Reviewer commentary after a value is not text.
+  - **CONFIRM, V240-CONFIRM-SHEET-001 (18 rows):**
+    - CHECK: 7 entries quote kana in a translation on purpose (つい, 形容詞, 手洗い, 手数, 音読み, 動詞, 訓読み) and need an entry-specific TRANSLATION_INVALID waiver.
+    - DISPLAY: 畏まりました and 何故なら become search-only; ソファ is added as search-only; 名字 and ウイスキー are added as shown alternates; にも関わらず stays shown.
+    - NOTE: headword notes for 解く, ほどく, ほどける and 蛙, worded by Claude from the notes.
+    - WORDING: ごめんください, the closing 。 of the Chinese example.
+  - **No change, because the note's condition does not hold:**
+    - どんな stays Prenoun ("use Q if Prenoun is not supported");
+    - 安静 (the owner's wording equals the draft);
+    - 凹む (the kana へこむ already finds the word in search);
+    - かもしれない and かっこ (the alternate is already shown);
+    - 頬 ("do not add").
+  - **GUIDANCE:** 七夕, 手洗い, 寒波 and 手数 are recorded for a later release; their wording changes are applied.
+- **Effective entries (`web/data/v240-effective-entries.js`, `web/data/v240-confirm-sheets.js`):** 750 accepted, 101 revised. 7 are blocked until their waivers are confirmed. A simulated all-ACCEPT confirmation gives 0 blocked and 0 pending; the simulated store was removed afterwards.
+- **Tooling:** `scripts/v240-review-sheets.js` gains `confirm-export` and `confirm-import`, and its status shows the effective counts.
+- **Tests:** new `tests/v240-owner-review.test.js` passes both before and after a simulated confirmation.
