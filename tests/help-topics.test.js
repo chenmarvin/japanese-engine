@@ -6,7 +6,7 @@ const sp=require('../web/sentence-patterns.js');
 const ep=require('../web/expression-patterns.js');
 
 const v210Topics=require('../web/data/v210-grammar-browser.js').topics.length,v220Topics=require('../web/data/v220-grammar-browser.js').topics.length;
-assert.strictEqual(help.topics.length,71+v210Topics+v220Topics,'38 prior Help topics, twenty-five append-only v1.70 topics, two v1.80 adjective topics, six v1.80 grammar topics, the owner-accepted (and, where needed, confirmed) v2.10 N3 grammar topics HT000072–HT000083 and v2.20 N5/N4 grammar topics HT000084–HT000107')
+assert.strictEqual(help.topics.length,71+v210Topics+v220Topics+require('../web/data/v230-grammar-browser.js').topics.length,'38 prior Help topics, twenty-five append-only v1.70 topics, two v1.80 adjective topics, six v1.80 grammar topics, the owner-accepted (and, where needed, confirmed) v2.10 N3 grammar topics HT000072–HT000083 and v2.20 N5/N4 grammar topics HT000084–HT000107')
 const af=require('../web/adjective-forms.js');
 assert.deepStrictEqual(help.topics.slice(0,29).map(t=>t.id),Array.from({length:29},(_,i)=>`HT${String(i+1).padStart(6,'0')}`),'released Help IDs retain their order');
 assert.deepStrictEqual(help.topics.slice(0,30).map(t=>t.id),Array.from({length:30},(_,i)=>`HT${String(i+1).padStart(6,'0')}`),'v0.8.1 Help IDs retain their order');

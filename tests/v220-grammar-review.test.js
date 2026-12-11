@@ -95,7 +95,7 @@ for(const [id,f] of Object.entries(revs.AFTER_CONFIRM||{})){
 // Help: accepted v2.20 topics follow the v2.10 topics; earlier topics are unchanged.
 const st=review.status(),browser=require('../web/data/v220-grammar-browser.js');
 const allTopics=require('../web/help-topics.js').topics;
-assert.strictEqual(allTopics.length,71+require('../web/data/v210-grammar-browser.js').topics.length+browser.topics.length);
+assert.strictEqual(allTopics.length,71+require('../web/data/v210-grammar-browser.js').topics.length+browser.topics.length+require('../web/data/v230-grammar-browser.js').topics.length);
 assert.deepStrictEqual(browser.topics.map(t=>t.id),d.patterns.map(p=>p.helpId).filter(id=>review.accepted().some(i=>i.id===id)));
 assert.deepStrictEqual(browser,JSON.parse(JSON.stringify(review.browserData())));
 const empty={schema:review.SCHEMA,decisions:[]};

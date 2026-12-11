@@ -2057,3 +2057,25 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 
   `tests/grammar-patterns.test.js` now expects 68 patterns; `tests/v210-grammar-engine.test.js` checks GP000037–048 only. Full `npm test` passes.
 - **Next:** F23-002 drafts (explanations, Help topics HT000108 onward, examples SG000054 onward) and F23-003 generators with the generation sheet.
+
+## v2.30 — F23-002 drafts: explanations, examples, grammar sheets 001–002 (2026-12-11)
+
+- **Drafts** (`web/data/v230-grammar-drafts.js`, AI-drafted by Claude): one explanation per pattern for GP000049–068. Each becomes Help topic HT000108–HT000127 and the pattern's Rule Explanation.
+  - English and Traditional Chinese are aligned: every Japanese form quoted in the English is also in the Chinese (test).
+  - Each gives the formation from the owner-corrected registry entry.
+  - The contrasts the requirements name are taught: ようだ／らしい／hearsay そうだ, appearance vs hearsay そうだ, おかげで／せいで, ～たばかり／～たところだ, にとって／に対して, and はずだ vs obligation.
+- **Examples (OD-4):** three per pattern.
+  - 20 Core Examples (S000001–S004500) that the v2.30 rule detects are linked first.
+  - S000936 例えば京都のような is a ような of exemplification, so it is not used as a ようだ example.
+  - 38 new sentences, SG000054–SG000091, fill the rest. Each is detected as its pattern, has a matching kana line and links its words to Master.
+  - Where a first-choice word is not in Master (日曜日, レストラン, 寿司, 東京, 鳴る …), the sentence was rewritten with Master words rather than listing an outside word. Function words (なる, する, ところ, 最中, ころ) are not linked, as in v2.10/v2.20.
+- **Rule fix found while drafting:** the v2.30 ようだ, はずだ, うちに, ところだ and せいで rules accepted only る before the pattern, so 届くはずです and 行くところです were missed. The rules now accept any dictionary-form ending, and positive tests were added.
+  - This fixes a bug in the new rules; it is not a change to fit one example.
+  - Core Example hits are unchanged (29), and GP000001–048 detection is hash-unchanged.
+- **Review:** `web/data/v230-grammar-review.js` and `v230-grammar-confirm.js` use the shared pipelines.
+  - The pipeline gains an optional `coreLast` setting (v2.30: S004500). The default stays S003750, so v2.10 and v2.20 items and their snapshots do not change.
+  - `scripts/v230-grammar-review.js` provides status, sheet, import and browser.
+  - `web/data/v230-grammar-browser.js` (accepted content only; empty now) loads before `help-topics.js`, which appends v2.30 topics after v2.20's.
+  - Help-count tests now include the v2.30 topics.
+- **Sheets issued:** `docs/reviews/owner-sheets/V230-GRAMMAR-SHEET-001.csv` (GP000049–060: 12 explanations, 15 examples) and `-002.csv` (GP000061–068: 8 explanations, 23 examples). Generation decisions (F23-003) will go on sheet 003.
+- **Tests:** new `tests/v230-grammar-review.test.js`; `npm test` passes.
