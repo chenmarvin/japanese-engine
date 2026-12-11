@@ -1996,3 +1996,16 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Tag:** annotated `v2.20.0` on `de81749`.
 - **GitHub Release:** "Japanese Engine v2.20.0 — everyday vocabulary and N5/N4 grammar explanations", marked latest, body from `docs/releases/v2.20.0.md`.
 - **Records:** release notes marked released. README, roadmap, v2.20 requirements and `PROJECT_MEMORY.md` describe v2.20.0 as the latest release. All v2.20 authorizations are used up.
+
+## v2.30 — R23-001 requirements draft (2026-12-11)
+
+- Owner request: "Draft v2.30 requirements".
+- Draft: `docs/requirements/v2.30-requirements.md` on branch `feature/v2.30-requirements`. It contains F23-001 to F23-006, R23-001 to R23-004 and open decisions OD-1 to OD-8 with Claude's recommendations.
+- Proposed theme: the 20 N3 patterns the owner deferred on `V210-GRAMMAR-SELECTION-SHEET-001` (GP000049 onward), and usage notes drafted from the teaching notes recorded on v2.10 and v2.20 sheets. The ファックス romaji correction (V001054, the only Master romaji containing kana) is included. No vocabulary expansion is proposed (OD-1).
+- Baseline figures measured on `c09d216`:
+  - Core Example occurrences of the 20 patterns over S000001–S004500: 7 patterns have 3 or more, 6 have none.
+  - Recorded guidance: 18 v2.20 vocabulary notes by the guidance pattern, plus about 39 notes in other wording that need classification.
+  - Vocabulary still available: 110 overflow picks and about 2,889 unjudged candidates.
+  - 389 registered test commands.
+- Estimated owner workload: about 6–7 sheets.
+- Next: the owner's decisions on OD-1 to OD-8. Implementation starts only after approval.
