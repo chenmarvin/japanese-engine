@@ -24,6 +24,23 @@ if(open){
  for(const id of ['GP000015','GP000016','GP000029','GP000037','GP000045','GP000049','GP000064'])
   assert.throws(()=>g.apply(w('雇う'),id,{limits:app.limits}),/no owner verb-limit review yet|not generated/,id);
 }
+// V240-VERB-LIMITS-SHEET-001 returned 2026-12-12: 128 ACCEPT with notes, all disposed; 36 verbs have owner CONTEXT fields.
+if(!open){
+ assert.deepStrictEqual(st,{listed:128,confirmed:128,pending:0,open:false});
+ const e=vl.effective(),byVerb=j=>e[rows.find(r=>r.verb===j).masterId];
+ assert.strictEqual(vl.OWNER_CONTEXT.length,36);
+ for(const [j,fields] of vl.OWNER_CONTEXT)for(const f of fields)assert.strictEqual(byVerb(j)[f],'CONTEXT',j+' '+f);
+ assert.strictEqual(byVerb('閉じこもる').youNiSuru,'EXCLUDE');assert.strictEqual(byVerb('閉じこもる').youNiSuruNegative,'ALLOW');
+ assert(/both the regular passive-shaped form/.test(rows.find(r=>r.verb==='生む').reason));
+ assert.strictEqual(app.v240Confirmed,true);
+ assert.deepStrictEqual(Object.fromEntries(Object.entries(app.limits).filter(([k])=>k>=vl.FIRST)),JSON.parse(JSON.stringify(e)));
+ // The app's table drives the engine: ALLOW generates; EXCLUDE and CONTEXT do not.
+ assert.strictEqual(g.apply(w('雇う'),'GP000049',{limits:app.limits}).surface,'雇わせてください');
+ assert.throws(()=>g.apply(w('なる'),'GP000037',{limits:app.limits}),/not generated/);
+ assert.throws(()=>g.apply(w('替える'),'GP000038',{limits:app.limits}),/not generated/);
+ assert.throws(()=>g.apply(w('倒す'),'GP000045',{limits:app.limits}),/not generated/);
+ assert.strictEqual(g.apply(w('倒す'),'GP000045',{limits:app.limits,variant:'negative'}).surface.startsWith('倒さない'),true);
+}
 // AC-03: the v2.10 and v2.30 rows are unchanged (hash); accepted v2.40 rows only add keys.
 const base={...require('../web/data/v210-verb-limits.js').effective(),...require('../web/data/v230-verb-limits.js').effective()};
 const hash=o=>crypto.createHash('sha256').update(JSON.stringify(o)).digest('hex');

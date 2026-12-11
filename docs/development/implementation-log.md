@@ -2382,3 +2382,23 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - the unchanged v2.10/v2.30 hash;
   - the synthetic accepted table;
   - a note holding a row until its disposition is recorded.
+
+## v2.40 — F24-005: V240-VERB-LIMITS-SHEET-001 imported (2026-12-12)
+
+- **Returned:** filled in place (the `Zone.Identifier` file was deleted). 128 ACCEPT, every row with a note. Imported with review date 2026-12-12 into `web/data/v240-owner-verb-limit-decisions.json`.
+- **Notes (AC-F24-005-04, disposed as in v2.30):**
+  - **91 confirm the row as drafted.** Many add prompt guidance: benign, sense-appropriate contexts; neutral reporting for the harm-sensitive verbs; explicit passive cues; 診てもらう / 占ってもらう / 泊めてもらう as the idiomatic forms. Others say an EXCLUDE is a drill default, not a grammatical ban. Recorded; no change.
+  - **37 "Accept with correction".** 36 allow a pool "only" with a context-validated (sense-specific) template and keep EXCLUDE otherwise. No such template exists, so those fields are CONTEXT (`OWNER_CONTEXT`; owner-reviewed examples only, not generated), as v2.30 did:
+    - 21 passives;
+    - ために / ようにする / deliberate for 倒す, 突っ込む, 崩す, 逃がす and 生む;
+    - ようにする for くっつく, 整う, 盛り上がる, 解ける and 混じる;
+    - つながる and なる (also ないようにする);
+    - こだわる (ようにする and deliberate).
+  - **生む:** the note also corrects Claude's reason. 生まれる is both the regular passive-shaped form of 生む and an established verb; the reason now says so.
+  - **閉じこもる:** keeps NONVOL and its flags. Like こだわる, its note allows VOLITIONAL only for a separately specified intentional sense, which the table cannot hold.
+- **Browser table:** `scripts/v240-verb-limits.js import` regenerates `web/data/v230-verb-limits-browser.js`, which now includes the 128 v2.40 rows and `v240Confirmed: true`.
+  - Fix in the same step: `scripts/v230-verb-limits.js browser` reads the v2.40 decision store fresh. The cached module still held the pre-import store, so the first regeneration left the table unchanged.
+  - The v2.10 and v2.30 rows are unchanged: hash checked in `tests/v240-verb-limits.test.js`. `tests/v230-verb-limits.test.js` now compares only rows before V004501.
+  - The v2.40 verbs are not in Master yet. They are generated once promoted (F24-004).
+- **Tests:** `npm test` passes.
+- No owner sheets are open. Next: F24-004 promotion, which needs the owner's explicit authorization.

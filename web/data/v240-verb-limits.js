@@ -89,7 +89,7 @@ const LIMITS=Object.freeze([
  ['閉じこもる','NONVOL','E','E','A','E','E','閉じこもらないようにする is natural; as a purpose or plan it is not.'],
  ['離す','VOLITIONAL','A','A','A','E','A','手を離さないようにする is natural.'],
  ['凹む','NONVOL','E','E','A','E','E','凹まないようにする is natural.'],
- ['生む','NONVOL','E','E','E','E','E','Giving birth or producing a result is not drilled as an intended action; its passive is 生まれる, a separate verb.'],
+ ['生む','NONVOL','E','E','E','E','E','Giving birth or producing a result is not drilled as an intended action. 生まれる is both the regular passive-shaped form of 生む and an established intransitive verb (be born; arise) (owner correction, V240-VERB-LIMITS-SHEET-001 row 72).'],
  ['替わる','NONVOL','E','E','E','E','E','An event; the action is 替える.'],
  ['過ごす','VOLITIONAL','A','A','E','E','A',''],
  ['願う','NONVOL','E','E','E','E','E','A wish, not a controllable action in a drill.'],
@@ -180,11 +180,59 @@ function history(source=storeData){
 }
 function latest(source=storeData){const m=new Map();for(const e of history(source))m.set(e.masterId,e);return m;}
 // An ACCEPT with a note is binding: the row counts as confirmed only once NOTE_DISPOSITIONS records that the note confirms
-// it ('SHEET-ID:masterId'); a note asking for a change is applied by redrafting the row or through OWNER_CONTEXT (as v2.30).
-// Filled in when V240-VERB-LIMITS-SHEET-001 returns.
-const NOTE_DISPOSITIONS=Object.freeze(new Set());
-const OWNER_CONTEXT=Object.freeze([]);
-const confirmed=(r,d)=>{const e=d.get(r.masterId);return !!e&&e.decision==='ACCEPT'&&e.snapshot===snapshot(r)&&(!e.ownerNote||NOTE_DISPOSITIONS.has(e.sheetId+':'+e.masterId));};
+// it ('SHEET-ID:masterId'); a note asking for a change is applied through OWNER_CONTEXT (as v2.30), not by redrafting the row,
+// so the confirmed snapshot stays on the sheet's values.
+// V240-VERB-LIMITS-SHEET-001 (2026-12-12): all 128 rows ACCEPT with notes, all disposed here.
+//   - 91 notes confirm the row as drafted; many add prompt guidance (benign, sense-appropriate contexts; neutral reporting for
+//     the harm-sensitive verbs; explicit passive cues; 診てもらう / 占ってもらう / 泊めてもらう as the idiomatic forms) or say
+//     that an EXCLUDE is a conservative drill default, not a grammatical ban. Recorded; no change.
+//   - 37 "Accept with correction" notes. 36 ask for ALLOW "only" with a context-validated (sense-specific) template and
+//     EXCLUDE otherwise: no such template exists, so those fields are CONTEXT (owner-reviewed examples only; not generated),
+//     as v2.30 did. 生む (72) also corrects the reason (生まれる is both the passive-shaped form of 生む and a verb of its own):
+//     the reason above is corrected. こだわる (32) keeps NONVOL with its ようにする and deliberate pools CONTEXT; 閉じこもる (69)
+//     keeps NONVOL and its flags: both notes allow VOLITIONAL only for a separately specified intentional sense, which this
+//     table cannot hold.
+const NOTE_DISPOSITIONS=Object.freeze(new Set(LIMITS.map(r=>r[0])));
+const OWNER_CONTEXT=Object.freeze([
+ ['倒す',['tameNi','youNiSuru','deliberate']],
+ ['つながる',['youNiSuru','youNiSuruNegative']],
+ ['替える',['passive']],
+ ['盛り上げる',['passive']],
+ ['くっつく',['youNiSuru']],
+ ['くっつける',['passive']],
+ ['こだわる',['youNiSuru','deliberate']],
+ ['弱める',['passive']],
+ ['捉える',['passive']],
+ ['染める',['passive']],
+ ['鍛える',['passive']],
+ ['打ち上げる',['passive']],
+ ['転がす',['passive']],
+ ['整う',['youNiSuru']],
+ ['漏らす',['passive']],
+ ['果たす',['passive']],
+ ['盛り上がる',['youNiSuru']],
+ ['そらす',['passive']],
+ ['離す',['passive']],
+ ['生む',['tameNi','youNiSuru','deliberate']],
+ ['照らす',['passive']],
+ ['突っ込む',['tameNi','youNiSuru','deliberate']],
+ ['崩す',['tameNi','youNiSuru','deliberate']],
+ ['ほどく',['passive']],
+ ['解ける',['youNiSuru']],
+ ['詰める',['passive']],
+ ['作り上げる',['passive']],
+ ['煮込む',['passive']],
+ ['汲む',['passive']],
+ ['逃がす',['tameNi','youNiSuru','deliberate']],
+ ['練る',['passive']],
+ ['なる',['tameNi','youNiSuru','youNiSuruNegative']],
+ ['めくる',['passive']],
+ ['泊める',['passive']],
+ ['和らげる',['passive']],
+ ['混じる',['youNiSuru']]
+].map(Object.freeze));
+const DISPOSED_SHEET='V240-VERB-LIMITS-SHEET-001';
+const confirmed=(r,d)=>{const e=d.get(r.masterId);return !!e&&e.decision==='ACCEPT'&&e.snapshot===snapshot(r)&&(!e.ownerNote||(e.sheetId===DISPOSED_SHEET&&NOTE_DISPOSITIONS.has(r.verb)));};
 function status(source=storeData){const d=latest(source),all=rows(),ok=all.filter(r=>confirmed(r,d)).length;return {listed:all.length,confirmed:ok,pending:all.length-ok,open:ok!==all.length};}
 // Rows for the engine's limits table (merged with the v2.10 table); null while any row is unconfirmed.
 function effective(source=storeData){

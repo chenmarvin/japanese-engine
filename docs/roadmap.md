@@ -276,7 +276,7 @@ Requirements baseline: `docs/requirements/v2.40-requirements.md` (approved 2026-
 - [x] F24-002 — Selection and complete-entry drafts (750 words; V240-REVIEW-SHEET-001 to 019 issued 2026-12-11).
 - [x] F24-003 — Owner review: review sheets 001–019 (750 ACCEPT) and V240-CONFIRM-SHEET-001 (18 ACCEPT) imported (2026-12-12).
 - [ ] F24-004 — Promotion into Master (needs owner authorization) and app integration.
-- [ ] F24-005 — Verb limits for the new verbs (V240-VERB-LIMITS-SHEET-001, 128 verbs, issued 2026-12-12).
+- [x] F24-005 — Verb limits for the new verbs (V240-VERB-LIMITS-SHEET-001, 128 ACCEPT, imported 2026-12-12).
 - [x] F24-006 — デモ (V004167) meaning correction (V240-CORRECTION-SHEET-001 ACCEPT, applied 2026-12-12).
 - [ ] R24-003 — Version identity 2.40.0 (needs owner approval).
 - [ ] R24-004 — Release acceptance.
