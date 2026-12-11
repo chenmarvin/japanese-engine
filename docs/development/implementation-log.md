@@ -2016,3 +2016,44 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - R23-002: README, roadmap (new v2.30 section) and `PROJECT_MEMORY.md` describe v2.20.0 as released and v2.30 as current. Draft release notes `docs/releases/v2.30.0.md`.
 - F23-006 AC-01: `scripts/v170-verify-local.js` accepts `feature/v2.30-*` branches.
 - Work branch `feature/v2.30-n3-grammar-and-notes`, from the requirements branch.
+
+## v2.30 — F23-001: GP000049–GP000068 in the registry, with detection rules (2026-12-11)
+
+- **Registry:** `web/grammar-patterns.js` appends the 20 candidates the owner marked NOT NOW ("retain candidate") on `V210-GRAMMAR-SELECTION-SHEET-001`.
+  - They are in inventory rank order as GP000049–GP000068, `jlpt:'N3'`, `curriculumLevel:'N3-provisional'`.
+  - All are `generation:'detection-only'` until the owner's generation decisions (F23-003).
+  - Forms follow the owner's binding notes:
+    - ようだ／みたいだ attachment;
+    - hearsay そうだ after Nだ／A-naだ;
+    - ずに with せずに／来ずに;
+    - ～ば～ほど with 高ければ高いほど and 静かなら静かなほど;
+    - the expanded うちに attachments;
+    - はずだ as an expectation, not an obligation (理應～／按理說應該～);
+    - らしい distinguished from the suffix 男らしい;
+    - に対して and のに対して;
+    - ところだ kept separate from GP000034.
+  - Labels Claude completed from the notes, for example 托～的福 and "(often an interruption)", go on the first v2.30 grammar sheet for the owner.
+- **Detection:** `web/sentence-engine.js` has `V230_RULES`, used only with `detectGrammarPatterns(j,{includeV230:true})`.
+  - `analyze()` does not use them yet, so nothing reaches learners before owner review.
+  - Each rule records its limits. Excluded near misses:
+    - lexical せる verbs (見せて, 知らせて);
+    - この／そのような, Vてみたい, and the たい form of む-verbs (飲みたい, 進みたい);
+    - appearance そう, かわいそう, and particle＋いそう;
+    - おかげさま;
+    - はずかしい and はずれる;
+    - あたらしい and かわいらしい;
+    - そのうち and うち meaning home;
+    - てばかり;
+    - GP000034 and ところで;
+    - せんせい.
+  - Known limits: N＋らしい inference is not detected, because it cannot be told apart from the suffix; an unlisted む-verb in kanji before みたい can be misread.
+- **Over S000001–S004500:** 12 patterns have Core Example hits, 29 in total. Precision was checked by hand on every hit: two false hits (進みたい, 飲みたい) were found and excluded.
+- **Tests:** new `tests/v230-grammar-detection.test.js` covers:
+  - the registry against the owner's deferred list;
+  - the owner-corrected forms;
+  - GP000001–048 registry and detection hashes unchanged (detection over 4,500 Core Examples, pinned before the change);
+  - 87 positive and near-miss cases;
+  - the pinned Core Example hit counts.
+
+  `tests/grammar-patterns.test.js` now expects 68 patterns; `tests/v210-grammar-engine.test.js` checks GP000037–048 only. Full `npm test` passes.
+- **Next:** F23-002 drafts (explanations, Help topics HT000108 onward, examples SG000054 onward) and F23-003 generators with the generation sheet.

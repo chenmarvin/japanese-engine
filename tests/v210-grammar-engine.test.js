@@ -6,7 +6,7 @@ const limits=require('../web/data/v210-verb-limits.js'),ratification=require('..
 const M=require('../web/data/master-vocabulary.js').entries,w=(j,pos)=>M.find(e=>e.japanese===j&&(!pos||pos.includes(e.pos)));
 const V=['V1','V2','V3'];
 // Registry: the owner's selection, in rank order, N3 provisional, with the owner's corrected forms and meanings.
-const v210=gp.patterns.slice(36);
+const v210=gp.patterns.slice(36,48); // GP000049 onward are v2.30 (tests/v230-grammar-detection.test.js)
 assert.deepStrictEqual(v210.map(p=>[p.id,p.key]),sel.selected().map(s=>[s.gpId,s.key]));
 for(const p of v210){assert.strictEqual(p.curriculumLevel,'N3-provisional');assert(['generative','detection-only'].includes(p.generation));}
 assert.deepStrictEqual(v210.filter(p=>p.generation==='detection-only').map(p=>p.key),['niYotte','teAru','aidaNi']);

@@ -45,8 +45,52 @@ const V210_RULES=Object.freeze([
   ['GP000047',s=>/(?:[きぎしちにびみりえけげせてねべめれか]|[一-鿿]|よさ|なさ)そう(?:だ|です|な|に|でした|だった|じゃ|では|ね|[。！？!?、]|$)/.test(s.replace(/(?:ごちそう|ご馳走|かわいそう)/g,'＿'))],
   ['GP000048',s=>new RegExp(V210_DICT+'ように(?:なる|なります|なった|なりました|なって|なっている|なっています|なりたい)').test(s)],
 ]);
+// v2.30 F23-001: rules for GP000049–068, kept apart and used only with {includeV230:true}, so GP000001–048 results are
+// unchanged. Heuristic limits (owner OD-5: tested near misses; a weak rule is not used to link other sentences) are noted.
+const V230_RULES=Object.freeze([
+  // Causative て＋ください: あ-row＋せて or させて. Lexical せる verbs are not causatives (見せて, 知らせて, 合わせて, 済ませて, 任せて).
+  ['GP000049',s=>/(?:[かがさたなばまらわ]せ|させ)て(?:ください|下さい|くださいませんか|もらえませんか|いただけませんか)/.test(s.replace(/(?:知らせ|合わせ|済ませ|任せ|寄せ|見せ|乗せ|載せ)て/g,'＿'))],
+  // ようだ／みたいだ (resemblance or inference). Not ように (GP000045/048, purpose), この／その／あの／どのような, Vてみたい (try),
+  // or the たい form of a む-verb (飲みたい, 進みたい, 楽しみたい): those stems are listed, so an unlisted む-verb in kanji
+  // can still be misread (limit).
+  ['GP000050',s=>{const t=s.replace(/[こそあど]のよう/g,'＿').replace(/(?:て|で)(?:みたい|見たい)/g,'＿').replace(/[飲読住休進込頼悩盗包済産望盛踏積組恨挟拝営編沈噛揉睨蒸富染]みたい/g,'＿').replace(/(?:しみ|すみ|よみ|のみ)たい/g,'＿');
+    return /(?:る|た|い|な|の|ない|かった)よう(?:だ|です|でした|だった|な(?![らいく])|に見え)/.test(t)||/みたい(?:だ|です|な|に|でした|だった|[。、！？!?]|$)/.test(t);}],
+  // Hearsay そうだ after a plain predicate (る, た, だ, い, ない, かった). Not appearance そう (降りそう, 高そう: GP000047),
+  // かわいそう, ごちそう, or い after a particle (猫がいそうだ is appearance of いる).
+  ['GP000051',s=>{const t=s.replace(/(?:かわいそう|ごちそう|ご馳走)/g,'＿').replace(/[がはもにをへでと]いそう/g,'＿');
+    return /(?:[うくぐすつぬぶむる]|た|だ|い|ない|かった)そう(?:だ|です|でした)/.test(t);}],
+  // ずに (incl. せずに). Not はずに or 水に written in kana.
+  ['GP000052',s=>/ずに/.test(s.replace(/(?:はずに|みずに)/g,'＿'))],
+  ['GP000053',s=>/によ(?:ると|れば)/.test(s)],
+  ['GP000054',s=>/にとって/.test(s)],
+  // おかげで. Not the greeting おかげさまで.
+  ['GP000055',s=>/(?:おかげ|お陰)(?:で|だ|です|か)/.test(s.replace(/(?:おかげ|お陰)さま/g,'＿'))],
+  // はずだ. Not はずかしい, はずれ, はずす.
+  ['GP000056',s=>/(?:る|た|い|な|の|ない)はず(?:だ|です|が|は|では|じゃ|でした|だった|の|[。、！？!?]|$)/.test(s)],
+  // Inference／hearsay らしい after a verb or adjective form. Not words ending in らしい (あたらしい, かわいらしい); the
+  // characteristic suffix after a noun (男らしい) is not matched, so neither is N＋らしい inference (limit).
+  ['GP000057',s=>/(?:[うくぐすつぬぶむる]|た|い|ない|かった)らし(?:い|く|かった)/.test(s.replace(/(?:あたらし|かわいらし|きたならし)/g,'＿'))],
+  // うちに after a predicate (る, ている, ない, い, な), or Nのうちに. Not そのうち (eventually); after の, not うち meaning
+  // home (私のうちに来る／帰る／遊びに …).
+  ['GP000058',s=>{const t=s.replace(/そのうち/g,'＿');return /(?:る|ない|い|な)うちに/.test(t)||/のうちに(?!(?:帰|来|遊|泊|行|い(?:ます|る)))/.test(t);}],
+  ['GP000059',s=>/と(?:とも|共)に/.test(s)],
+  ['GP000060',s=>/に対(?:して|する|し[、て])/.test(s)],
+  // Vた＋ばかり. Vてばかり (nothing but) is not matched.
+  ['GP000061',s=>/(?:た|だ)ばかり/.test(s)],
+  // ～ば～ほど: the same word on both sides (高ければ高いほど, 読めば読むほど, 静かなら静かなほど).
+  ['GP000062',s=>/([一-鿿ぁ-んァ-ヶ])[ぁ-ん]{0,3}(?:ば|なら)\1[ぁ-んァ-ヶ]{0,4}ほど/.test(s)],
+  ['GP000063',s=>/(?:て|で)(?:ほし|欲し)(?:い|く|かった)/.test(s)],
+  // ところだ after る／ている／た. Not GP000034 (もう少しで／あと少しで～ところ) or ところで (by the way).
+  ['GP000064',s=>!/(?:もう|あと)少しで/.test(s)&&/(?:る|ている|でいる|た|だ)ところ(?:だ|です|でした|だった)/.test(s)],
+  ['GP000065',s=>/わけ(?:では|じゃ)(?:ない|ありません|なかった|なく)/.test(s)],
+  // せいで after る／た／い／な／の (not 先生 written in kana: せんせい).
+  ['GP000066',s=>/(?:る|た|い|な|の)せい(?:で|だ|です|か|に)/.test(s)],
+  ['GP000067',s=>/(?:[うくぐすつぬぶむる]|の)(?:たび|度)に/.test(s)],
+  ['GP000068',s=>/(?:ている|でいる|の)(?:最中|さいちゅう)(?:に|で|だ|です)/.test(s)],
+]);
+function detectV230GrammarPatternsUnit(j){const s=normalize(j);if(!s||!grammarRegistry)return[];return V230_RULES.filter(([,test])=>test(s)).map(([id])=>grammarRegistry.getById(id)).filter(Boolean);}
 function detectV210GrammarPatternsUnit(j){const s=normalize(j);if(!s||!grammarRegistry)return[];return V210_RULES.filter(([,test])=>test(s)).map(([id])=>grammarRegistry.getById(id)).filter(Boolean);}
-function detectGrammarPatterns(j,options){const v210=options&&options.includeV210===true,unit=x=>v210?[...detectGrammarPatternsUnit(x),...detectV210GrammarPatternsUnit(x)]:detectGrammarPatternsUnit(x);
+function detectGrammarPatterns(j,options){const v210=options&&options.includeV210===true,v230=options&&options.includeV230===true,unit=x=>[...detectGrammarPatternsUnit(x),...(v210?detectV210GrammarPatternsUnit(x):[]),...(v230?detectV230GrammarPatternsUnit(x):[])];
   const groups=[unit(j)];for(const part of splitContextSentences(j))groups.push(unit(part));return mergePatternResults(groups);}function extractParticles(j){if(typeof j!=='string')return[];return['は','が','を','に','へ','で','と','も','の','から','まで'].filter(p=>j.includes(p));}function detectExpressions(j){const groups=[expressionRegistry.detect(j)];for(const part of splitContextSentences(j))groups.push(expressionRegistry.detect(part));return mergePatternResults(groups);}// v2.10 F21-004 (AC-F21-004-04): N3 detections, detection-only patterns included, are reported separately in
 // n3GrammarPatternIds for display; grammarPatternIds and traceability stay N5/N4 only, so learning evidence is unchanged.
 function analyze(sentence,links=[]){if(!sentence||typeof sentence!=='object'||!sentence.id||!sentence.japanese)return null;const pattern=detectPattern(sentence.japanese),structuralPatterns=detectStructuralPatterns(sentence.japanese),detectedGrammarPatterns=detectGrammarPatterns(sentence.japanese),detectedExpressions=detectExpressions(sentence.japanese),particleEvidenceItems=particleEvidence.analyze(sentence.japanese),vocabularyLinks=Array.isArray(links)?links.filter(l=>l.sentenceId===sentence.id).map(l=>Object.freeze({vocabularyId:l.vocabularyId,role:l.role,surfaceForm:l.surfaceForm})):[],explicitGrammarLinks=Array.isArray(sentence.grammarLinks)?[...sentence.grammarLinks]:[],detectedGrammarPatternIds=detectedGrammarPatterns.map(x=>x.id),n3GrammarPatternIds=detectGrammarPatterns(sentence.japanese,{includeV210:true}).map(x=>x.id).filter(id=>Number(id.slice(2))>=37);return Object.freeze({sentenceId:sentence.id,japanese:sentence.japanese,kana:sentence.kana||null,sentencePatternId:pattern?pattern.id:null,sentencePatternKey:pattern?pattern.key:null,predicateType:pattern?pattern.predicateType:null,sentencePatternIds:Object.freeze(structuralPatterns.map(x=>x.id)),grammarPatternIds:Object.freeze(detectedGrammarPatternIds),n3GrammarPatternIds:Object.freeze(n3GrammarPatternIds),expressionPatternIds:Object.freeze(detectedExpressions.map(x=>x.id)),particleEvidence:particleEvidenceItems,particles:Object.freeze(extractParticles(sentence.japanese)),grammarLinks:Object.freeze(explicitGrammarLinks),vocabularyLinks:Object.freeze(vocabularyLinks),traceability:Object.freeze({sentenceId:sentence.id,sentencePatternId:pattern?pattern.id:null,sentencePatternIds:Object.freeze(structuralPatterns.map(x=>x.id)),grammarPatternIds:Object.freeze(detectedGrammarPatternIds),expressionPatternIds:Object.freeze(detectedExpressions.map(x=>x.id)),vocabularyIds:Object.freeze(vocabularyLinks.map(x=>x.vocabularyId))})});}return Object.freeze({detectPattern,detectStructuralPatterns,detectGrammarPatterns,detectExpressions,extractParticles,analyze});});

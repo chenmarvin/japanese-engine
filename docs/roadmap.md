@@ -257,7 +257,7 @@ Requirements baseline: `docs/requirements/v2.30-requirements.md` (approved 2026-
 - [x] R23-001 — Requirements baseline approved (2026-12-11).
 - [x] R23-002 — Documentation alignment: README, roadmap, project memory and requirements describe v2.20.0 as released and v2.30 as current; draft release notes `docs/releases/v2.30.0.md` (2026-12-11).
 - [ ] F23-006 — Tooling: verifier on `feature/v2.30-*` (done 2026-12-11), CI through the v2.30 PR; shared pipelines with earlier outputs unchanged.
-- [ ] F23-001 — The 20 patterns in the registry with detection rules and near-miss tests.
+- [x] F23-001 — The 20 patterns in the registry with detection rules and near-miss tests (2026-12-11).
 - [ ] F23-002 — Explanations, examples and Help topics (owner grammar sheets).
 - [ ] F23-003 — Generators and Practice for the CF-buildable patterns (generation sheet); N3 session option only.
 - [ ] F23-004 — Usage notes from the re-scanned teaching notes (owner usage sheets).
