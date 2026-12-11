@@ -277,6 +277,6 @@ Requirements baseline: `docs/requirements/v2.40-requirements.md` (approved 2026-
 - [ ] F24-003 — Owner review: review and confirmation sheets.
 - [ ] F24-004 — Promotion into Master (needs owner authorization) and app integration.
 - [ ] F24-005 — Verb limits for the new verbs (targeted sheet).
-- [ ] F24-006 — デモ (V004167) meaning correction (correction sheet).
+- [ ] F24-006 — デモ (V004167) meaning correction (correction sheet V240-CORRECTION-SHEET-001 issued 2026-12-11).
 - [ ] R24-003 — Version identity 2.40.0 (needs owner approval).
 - [ ] R24-004 — Release acceptance.

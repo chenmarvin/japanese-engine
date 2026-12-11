@@ -31,13 +31,12 @@ const master=require('../web/data/master-vocabulary.js'),all=master.entries;
 assert.strictEqual(all.length,4500);assert.strictEqual(master.corpusId,'JE-MASTER-VOCABULARY-N3-4500');
 assert.deepStrictEqual({...master.developmentExpansion},{version:'v2.20.0',level:'N3',firstId:'V003751',lastId:'V004500',count:750,targetCount:4500});
 assert.strictEqual(new Set(all.map(e=>e.id)).size,4500);assert.strictEqual(new Set(all.map(e=>e.japanese+'|'+e.kana)).size,4500);
-// AC-02/05: the batch is the builder's output, unchanged; existing IDs are untouched.
-const batch=require('../web/data/n3-batch008-v220.js'),ex=require('../web/data/n3-batch008-v220-examples.js');
-assert.deepStrictEqual(JSON.parse(JSON.stringify(batch.entries)),JSON.parse(JSON.stringify(p.records.map(r=>r.entry))));
+// AC-02/05: the batch is the builder's output, unchanged except owner-ratified corrections (v2.40 F24-006); existing IDs are untouched.
+const batch=require('../web/data/n3-batch008-v220.js'),ex=require('../web/data/n3-batch008-v220-examples.js'),promote=require('../scripts/v220-promote.js');
+assert.deepStrictEqual(JSON.parse(JSON.stringify(batch.entries)),JSON.parse(JSON.stringify(p.records.map(r=>promote.corrected(r.entry)))));
 assert.deepStrictEqual(JSON.parse(JSON.stringify(ex.sentences)),JSON.parse(JSON.stringify(p.records.map(r=>r.sentence))));
 assert.deepStrictEqual(JSON.parse(JSON.stringify(ex.links)),JSON.parse(JSON.stringify(p.records.map(r=>r.link))));
 assert.deepStrictEqual(all.slice(3750).map(e=>e.id),p.records.map(r=>r.entry.id));
-const promote=require('../scripts/v220-promote.js');
 assert.strictEqual(fs.readFileSync(path.join(__dirname,'..','web','data','n3-batch008-v220.js'),'utf8'),promote.batchFile(p.records),'batch file reproducible');
 assert.strictEqual(fs.readFileSync(path.join(__dirname,'..','web','data','n3-batch008-v220-examples.js'),'utf8'),promote.examplesFile(p.records),'examples file reproducible');
 const html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8');

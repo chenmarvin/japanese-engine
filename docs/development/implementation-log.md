@@ -2297,3 +2297,27 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - One draft (音読み) first failed TRANSLATION_INVALID because its Chinese example quoted katakana; it now writes the reading in romaji, as 訓読み does.
 - **Sheets:** V240-REVIEW-SHEET-001 to 018 (40 rows each) and 019 (30 rows) are issued in `docs/reviews/owner-sheets/`; the test checks that every issued sheet still matches its snapshot. No owner decisions yet.
 - Next: F24-006 デモ correction sheet and F24-005 verb-limits sheet; when sheets return, imports and confirmation sheets (F24-003).
+
+## v2.40 — F24-006: V004167 デモ meaning correction sheet (2026-12-11)
+
+- **Sheet:** `scripts/v240-demo-correction.js export 1` wrote `V240-CORRECTION-SHEET-001.csv`, in the generic correction layout. It has two rows, one per meaning, each citing the owner's UN000616 note and OD-5 (a):
+  - en: "demonstration (protest); demo" → "demonstration (protest); demo (of a product or software)";
+  - zh-TW: 「示威遊行；（產品）展示」 → 「示威遊行；（產品、軟體的）示範展示」.
+- **Registry (`web/data/v180-master-corrections.js`):**
+  - New fields `meaningEnReword` and `meaningZhTWReword` reword an existing meaning. Both values must be non-empty, with no kana and no placeholder.
+  - Accepts `V240-CORRECTION-SHEET-nnn`.
+  - Import now allows one row per record *and field*, and checks that the current meaning is unchanged since export.
+  - The v1.90 `meaningZhTW` field (placeholder replacement) is unchanged.
+- **Mechanism (AC-F24-006-02):** `scripts/v220-promote.js batchFile` applies ratified rewords to the generated v2.20 batch through `corrections.expected()`, which refuses a correction whose from-value no longer matches. The promotion package keeps the meanings as ratified at v2.20.
+  - `scripts/v180-master-corrections.js apply` regenerates `n3-batch008-v220.js` when a reword exists. The batch is not hand-edited.
+  - With no decision recorded, the batch file is byte-identical.
+- **Tests:**
+  - New `tests/v240-master-correction.test.js`:
+    - only the meanings change, and only after ACCEPT;
+    - the sheet matches Master;
+    - a synthetic ACCEPT round-trips through import and the registry;
+    - kana, placeholder and empty rewords are refused;
+    - UN000616 is unchanged and names the same two senses (AC-F24-006-03).
+  - `tests/v220-promotion.test.js` compares the batch with the package plus ratified corrections.
+  - `tests/v180-master-corrections.test.js` counts the デモ rewords once they are accepted.
+- **Rehearsal:** in a scratch worktree, an ACCEPT of both rows followed by `apply` changed only V004167's two meanings in `n3-batch008-v220.js` (the overlay file was byte-identical), and the full `npm test` passed. The working tree's `npm test` passes as well.

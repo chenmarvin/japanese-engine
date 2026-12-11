@@ -7,12 +7,16 @@ const ex=require('../web/data/n4-batch005-v170-examples.js');
 const reg=[...c.registry().values()];
 // 23 POS (V3 → N, sheet 001), 1 kana (交代, owner note on usage sheet 003), 1 example kana (私見, sheet 002),
 // 170 zh-TW meanings (v1.90 OD-7, V190-CORRECTION-SHEET-001–005).
-assert.deepStrictEqual(reg.reduce((m,x)=>(m[x.field]=(m[x.field]||0)+1,m),{}),{pos:23,kana:1,exampleKana:1,meaningZhTW:170,romaji:1});
+// v2.40 F24-006: the V004167 デモ meaning rewords count once V240-CORRECTION-SHEET-001 is accepted.
+const rewords=reg.filter(x=>c.REWORD[x.field]).map(x=>x.masterId+'|'+x.field);
+assert(rewords.every(k=>['V004167|meaningEnReword','V004167|meaningZhTWReword'].includes(k)),'only the デモ rewords');
+assert.deepStrictEqual(reg.filter(x=>!c.REWORD[x.field]).reduce((m,x)=>(m[x.field]=(m[x.field]||0)+1,m),{}),{pos:23,kana:1,exampleKana:1,meaningZhTW:170,romaji:1});
 for(const x of reg){
  if(x.field==='exampleKana'){
   const l=ex.links.find(k=>k.vocabularyId===x.masterId),s=ex.sentences.find(k=>k.id===l.sentenceId);
   assert.strictEqual(s.kana,x.to,x.masterId+' example kana applied');
- }else if(x.field==='meaningZhTW')assert.strictEqual(master.get(x.masterId).meanings['zh-TW'],x.to,x.masterId+' zh-TW applied');
+ }else if(c.REWORD[x.field])assert.strictEqual(master.get(x.masterId).meanings[c.REWORD[x.field]],x.to,x.masterId+' '+x.field+' applied');
+ else if(x.field==='meaningZhTW')assert.strictEqual(master.get(x.masterId).meanings['zh-TW'],x.to,x.masterId+' zh-TW applied');
  else assert.strictEqual(master.get(x.masterId)[x.field],x.to,x.masterId+' '+x.field+' applied');
 }
 // Sheet 002: punctuation-only; the Japanese sentence and every other field are untouched.
