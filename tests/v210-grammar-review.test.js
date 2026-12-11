@@ -66,7 +66,7 @@ for(const n of [1,2]){const id='V210-GRAMMAR-SHEET-'+String(n).padStart(3,'0');i
 // carry accepted content only.
 const st=review.status(),browser=require('../web/data/v210-grammar-browser.js');
 assert.deepStrictEqual(browser,JSON.parse(JSON.stringify(review.browserData())));
-assert.strictEqual(require('../web/help-topics.js').topics.length,71+browser.topics.length+require('../web/data/v220-grammar-browser.js').topics.length);
+assert.strictEqual(require('../web/help-topics.js').topics.length,71+browser.topics.length+require('../web/data/v220-grammar-browser.js').topics.length+require('../web/data/v230-grammar-browser.js').topics.length);
 const empty={schema:review.SCHEMA,decisions:[]};
 const csv=ratification.toCsv(review.prepareSheet({number:99,part:1,source:empty}),review.COLUMNS),tab=ratification.parseCsv(csv),col=c=>review.COLUMNS.indexOf(c);
 const fill=f=>{const t=tab.map(r=>[...r]);f(t);return ratification.toCsv({rows:t.slice(1).map(r=>Object.fromEntries(review.COLUMNS.map((c,i)=>[c,r[i]])))},review.COLUMNS);};

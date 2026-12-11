@@ -1996,3 +1996,252 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Tag:** annotated `v2.20.0` on `de81749`.
 - **GitHub Release:** "Japanese Engine v2.20.0 — everyday vocabulary and N5/N4 grammar explanations", marked latest, body from `docs/releases/v2.20.0.md`.
 - **Records:** release notes marked released. README, roadmap, v2.20 requirements and `PROJECT_MEMORY.md` describe v2.20.0 as the latest release. All v2.20 authorizations are used up.
+
+## v2.30 — R23-001 requirements draft (2026-12-11)
+
+- Owner request: "Draft v2.30 requirements".
+- Draft: `docs/requirements/v2.30-requirements.md` on branch `feature/v2.30-requirements`. It contains F23-001 to F23-006, R23-001 to R23-004 and open decisions OD-1 to OD-8 with Claude's recommendations.
+- Proposed theme: the 20 N3 patterns the owner deferred on `V210-GRAMMAR-SELECTION-SHEET-001` (GP000049 onward), and usage notes drafted from the teaching notes recorded on v2.10 and v2.20 sheets. The ファックス romaji correction (V001054, the only Master romaji containing kana) is included. No vocabulary expansion is proposed (OD-1).
+- Baseline figures measured on `c09d216`:
+  - Core Example occurrences of the 20 patterns over S000001–S004500: 7 patterns have 3 or more, 6 have none.
+  - Recorded guidance: 18 v2.20 vocabulary notes by the guidance pattern, plus about 39 notes in other wording that need classification.
+  - Vocabulary still available: 110 overflow picks and about 2,889 unjudged candidates.
+  - 389 registered test commands.
+- Estimated owner workload: about 6–7 sheets.
+- Next: the owner's decisions on OD-1 to OD-8. Implementation starts only after approval.
+
+## v2.30 — R23-001 requirements approved; R23-002 documentation; F23-006 verifier (2026-12-11)
+
+- Owner approval: "Accept all your recommendations" (OD-1 to OD-8). Document status APPROVED. Implementing the approved scope is authorized. Any merge, the version change, tag and release each need explicit owner approval.
+- R23-002: README, roadmap (new v2.30 section) and `PROJECT_MEMORY.md` describe v2.20.0 as released and v2.30 as current. Draft release notes `docs/releases/v2.30.0.md`.
+- F23-006 AC-01: `scripts/v170-verify-local.js` accepts `feature/v2.30-*` branches.
+- Work branch `feature/v2.30-n3-grammar-and-notes`, from the requirements branch.
+
+## v2.30 — F23-001: GP000049–GP000068 in the registry, with detection rules (2026-12-11)
+
+- **Registry:** `web/grammar-patterns.js` appends the 20 candidates the owner marked NOT NOW ("retain candidate") on `V210-GRAMMAR-SELECTION-SHEET-001`.
+  - They are in inventory rank order as GP000049–GP000068, `jlpt:'N3'`, `curriculumLevel:'N3-provisional'`.
+  - All are `generation:'detection-only'` until the owner's generation decisions (F23-003).
+  - Forms follow the owner's binding notes:
+    - ようだ／みたいだ attachment;
+    - hearsay そうだ after Nだ／A-naだ;
+    - ずに with せずに／来ずに;
+    - ～ば～ほど with 高ければ高いほど and 静かなら静かなほど;
+    - the expanded うちに attachments;
+    - はずだ as an expectation, not an obligation (理應～／按理說應該～);
+    - らしい distinguished from the suffix 男らしい;
+    - に対して and のに対して;
+    - ところだ kept separate from GP000034.
+  - Labels Claude completed from the notes, for example 托～的福 and "(often an interruption)", go on the first v2.30 grammar sheet for the owner.
+- **Detection:** `web/sentence-engine.js` has `V230_RULES`, used only with `detectGrammarPatterns(j,{includeV230:true})`.
+  - `analyze()` does not use them yet, so nothing reaches learners before owner review.
+  - Each rule records its limits. Excluded near misses:
+    - lexical せる verbs (見せて, 知らせて);
+    - この／そのような, Vてみたい, and the たい form of む-verbs (飲みたい, 進みたい);
+    - appearance そう, かわいそう, and particle＋いそう;
+    - おかげさま;
+    - はずかしい and はずれる;
+    - あたらしい and かわいらしい;
+    - そのうち and うち meaning home;
+    - てばかり;
+    - GP000034 and ところで;
+    - せんせい.
+  - Known limits: N＋らしい inference is not detected, because it cannot be told apart from the suffix; an unlisted む-verb in kanji before みたい can be misread.
+- **Over S000001–S004500:** 12 patterns have Core Example hits, 29 in total. Precision was checked by hand on every hit: two false hits (進みたい, 飲みたい) were found and excluded.
+- **Tests:** new `tests/v230-grammar-detection.test.js` covers:
+  - the registry against the owner's deferred list;
+  - the owner-corrected forms;
+  - GP000001–048 registry and detection hashes unchanged (detection over 4,500 Core Examples, pinned before the change);
+  - 87 positive and near-miss cases;
+  - the pinned Core Example hit counts.
+
+  `tests/grammar-patterns.test.js` now expects 68 patterns; `tests/v210-grammar-engine.test.js` checks GP000037–048 only. Full `npm test` passes.
+- **Next:** F23-002 drafts (explanations, Help topics HT000108 onward, examples SG000054 onward) and F23-003 generators with the generation sheet.
+
+## v2.30 — F23-002 drafts: explanations, examples, grammar sheets 001–002 (2026-12-11)
+
+- **Drafts** (`web/data/v230-grammar-drafts.js`, AI-drafted by Claude): one explanation per pattern for GP000049–068. Each becomes Help topic HT000108–HT000127 and the pattern's Rule Explanation.
+  - English and Traditional Chinese are aligned: every Japanese form quoted in the English is also in the Chinese (test).
+  - Each gives the formation from the owner-corrected registry entry.
+  - The contrasts the requirements name are taught: ようだ／らしい／hearsay そうだ, appearance vs hearsay そうだ, おかげで／せいで, ～たばかり／～たところだ, にとって／に対して, and はずだ vs obligation.
+- **Examples (OD-4):** three per pattern.
+  - 20 Core Examples (S000001–S004500) that the v2.30 rule detects are linked first.
+  - S000936 例えば京都のような is a ような of exemplification, so it is not used as a ようだ example.
+  - 38 new sentences, SG000054–SG000091, fill the rest. Each is detected as its pattern, has a matching kana line and links its words to Master.
+  - Where a first-choice word is not in Master (日曜日, レストラン, 寿司, 東京, 鳴る …), the sentence was rewritten with Master words rather than listing an outside word. Function words (なる, する, ところ, 最中, ころ) are not linked, as in v2.10/v2.20.
+- **Rule fix found while drafting:** the v2.30 ようだ, はずだ, うちに, ところだ and せいで rules accepted only る before the pattern, so 届くはずです and 行くところです were missed. The rules now accept any dictionary-form ending, and positive tests were added.
+  - This fixes a bug in the new rules; it is not a change to fit one example.
+  - Core Example hits are unchanged (29), and GP000001–048 detection is hash-unchanged.
+- **Review:** `web/data/v230-grammar-review.js` and `v230-grammar-confirm.js` use the shared pipelines.
+  - The pipeline gains an optional `coreLast` setting (v2.30: S004500). The default stays S003750, so v2.10 and v2.20 items and their snapshots do not change.
+  - `scripts/v230-grammar-review.js` provides status, sheet, import and browser.
+  - `web/data/v230-grammar-browser.js` (accepted content only; empty now) loads before `help-topics.js`, which appends v2.30 topics after v2.20's.
+  - Help-count tests now include the v2.30 topics.
+- **Sheets issued:** `docs/reviews/owner-sheets/V230-GRAMMAR-SHEET-001.csv` (GP000049–060: 12 explanations, 15 examples) and `-002.csv` (GP000061–068: 8 explanations, 23 examples). Generation decisions (F23-003) will go on sheet 003.
+- **Tests:** new `tests/v230-grammar-review.test.js`; `npm test` passes.
+
+## v2.30 — F23-003: generators for five patterns; generation sheet 003 (2026-12-11)
+
+- **Engine** (`web/grammar-engine.js`, `applyV230`, OD-3 b): `V230_IDS` = GP000049 使役Vてください, GP000052 ～ずに, GP000061 ～たばかり, GP000063 ～てほしい (variant `negative`: ～ないでほしい) and GP000064 ～ところだ (variants: default Vる, `progressive` Vている, `completed` Vた).
+  - Every output is a controlled CF form plus a fixed tail: CF012, CF003, CF005, CF009 and CF001.
+    - ずに: する → せずに; 来る → 来ずに (from こない).
+    - Default answers are polite, as in the examples; `polite:false` gives the plain form.
+  - These five are now `generative` in the registry. ～はずだ and ～ば～ほど stay detection-only (OD-3 note).
+  - `applyAll` adds them only with `includeV230`.
+- **Safeguards.** These are default context-free exclusions, put to the owner on V230-GRAMMAR-SHEET-003; they are not grammatical prohibitions.
+  - 使役Vてください and ～ところだ use the owner's ようにする verb limits, then the v2.20 NONCONTROL list, then the harmful-act list.
+  - The 36 v2.20 verbs (V003751+) have had no verb-limit review, so these two patterns do not generate them. This gap also applies to v2.20's volitional generators, which treat unreviewed verbs as allowed; it is put to the owner on the same sheet.
+  - Honorific and humble verbs are not generated for 使役Vてください or ～てほしい.
+  - Causatives ending in 合わせる (付き合わせる, 話し合わせる) are homographs of lexical verbs, so they are not generated.
+  - ～たばかり skips the v2.20 stative list.
+  - ～ているところだ skips 37 change-of-state and movement verbs, whose ～ている is resultative (着いている, 行っている).
+  - ～ずに skips only ある (あらずに is archaic).
+  - Results over 696 verbs: 447 / 695 / 677 / 675 (×2) / 449, 430, 449.
+- **Tests:** new `tests/v230-grammar-engine.test.js` covers:
+  - spot checks;
+  - closed-until-limits behaviour;
+  - every Master verb either generates the pattern with a kana reading, in a form the v2.30 rule detects in a frame, or is refused by a named safeguard;
+  - pinned counts;
+  - the 31 earlier generators and their variants hash-unchanged over 4,500 words × polite/plain (hash taken before v2.30);
+  - the `includeV230` gating.
+- **Sheet issued:** `V230-GRAMMAR-SHEET-003.csv` (7 generation decisions).
+- **Not yet done (AC-F23-003-04/05):** Practice and the N3 session option. They will be wired once the owner accepts sheet 003, so that only owner-accepted rules reach learners. `npm test` passes.
+
+## v2.30 — F23-005: V001054 romaji correction sheet (2026-12-11)
+
+- **Cause:** the N4 batch 003 records build romaji from kana at load time (`roma()` in `web/data/n4-batch003.js`), and it does not handle the small katakana ァ: ファックス → `fuぁkkusu`. No other Master romaji contains kana.
+- **Mechanism (AC-F23-005-03):** a recorded, reproducible change. The generator itself is not patched, because that could silently change other records.
+  - The v1.80 corrections registry (`web/data/v180-master-corrections.js`) accepts a new field, `romaji`: the from-value must contain kana and the to-value must be lowercase ASCII. It also accepts `V230-CORRECTION-SHEET-nnn`.
+  - `scripts/v180-master-corrections.js apply` writes ratified romaji corrections into the generated overlay `v190-zh-tw-corrections.js` as `romajiById`. The key is written only when one exists, so the file is unchanged today. `n4-batch003.js` reads that overlay.
+  - Latent bug fixed in the same script: a v1.90 IDENTITY confirmation without a Master ID (V190-REVIEW-SHEET-016#40) would have written an `"undefined"` identity entry on the next `apply`. Such rows are now skipped, and the regenerated overlay is byte-identical to the committed one.
+- **Sheet:** `scripts/v230-romaji-correction.js export 1` wrote `V230-CORRECTION-SHEET-001.csv`, one row: V001054 romaji `fuぁkkusu` → `fakkusu`.
+- **Test:** new `tests/v230-master-correction.test.js`:
+  - no Master romaji contains kana except V001054 while the correction is pending;
+  - headword, kana and meanings are unchanged;
+  - the synthetic ACCEPT round trip works;
+  - kana to-values are refused;
+  - the overlay key and its gating are checked.
+
+  `npm test` passes.
+
+## v2.30 — F23-004: usage notes from the re-scanned teaching notes (2026-12-11)
+
+- **Scan (OD-6, AC-F23-004-01):** `web/data/v230-teaching-notes.js` classifies all 1,261 owner notes, using explicit rules on top of Claude's hand selection.
+  - Sources: v2.10 usage, usage-confirmation, grammar, grammar-confirmation and verb-limit sheets; v2.20 vocabulary, confirmation, grammar and grammar-confirmation sheets.
+  - Classes:
+
+    | Class | Notes |
+    |---|---|
+    | TEACHING | 52 |
+    | CONFIRMS_DRAFT | 464 |
+    | APPLIED_CORRECTION | 210 |
+    | SPELLING_DECISION | 26 |
+    | APPLIED_REVISION | 365 (grammar, usage and confirmation items, applied through their revision tables) |
+    | GENERATION_DECISION | 144 (verb limits) |
+
+  - The broader keyword scan (it now also matches "Distinguish", "separate" and "vs") flags 98 further vocabulary notes that Claude judged to be corrections or spelling decisions. They go on `V230-TEACHING-SCAN-SHEET-001`, where blank means the owner agrees and DRAFT asks for a usage note (`web/data/v230-teaching-scan-review.js`).
+  - Teaching notes found outside the v2.20 guidance pattern include 建つ／立つ, お坊さん, 解答／回答, 学期／楽器, 欲しがる／欲しい, 目を通す (also the owner's V220-CONFIRM-SHEET-001#1 note, "isolate the quoted phrase in a usage note"), and 痩せるために (V210-VERB-LIMITS-SHEET-001#34, "teach this as a grammatical observation only").
+- **Drafts (AC-02/03):** `web/data/v230-usage-note-drafts.js` has 51 notes, UN000589–UN000639, one per Master word, covering the 52 teaching notes. 通す covers two notes.
+  - Types: 38 CONTRAST, 4 REGISTER, 6 PATTERN, 3 COMPOUND.
+  - Every Japanese form quoted in the English is also in the Chinese (test).
+  - The 痩せる note carries `grammarRefs: ['GP000037']`.
+  - 13 partner words outside Master stay text only and are listed, for example ピアス, 伯父 and 滅菌.
+- **Review (AC-04/05):**
+  - `web/data/v230-usage-notes.js` uses the shared `usage-note-pipeline.js` (version V230, bound to Master ≤V004500).
+  - `scripts/v230-usage-notes.js` provides status, sheet, import, browser, scan-sheet and scan-import.
+  - `web/data/v230-usage-notes-browser.js` (accepted notes only; empty now) loads after v2.10's and merges into `JapaneseUsageNotes`.
+  - A test shows a synthetic ACCEPT adds the notes while UN000001–UN000588 stay byte-identical.
+  - Sheets: `V230-USAGE-SHEET-001` (26 rows), `-002` (25 rows).
+- **Tests:** new `tests/v230-usage-notes.test.js`; `npm test` passes.
+
+## v2.30 — Owner decision on two usage-note additions (2026-12-11)
+
+- Claude asked whether two drafts should keep a point that goes beyond the owner's own note:
+  - UN000604 答案: Chinese 答案 means the correct answer, which in Japanese is 正解 or 答え.
+  - UN000631 ブラウス: 着る for upper-body clothes; はく for skirts, trousers and shoes.
+- The owner replied "I accept it." Both points stay in the drafts.
+- This settles what the drafts say. The notes still become learner-facing only after an ACCEPT on V230-USAGE-SHEET-001 or -002.
+
+## v2.30 — V230-USAGE-SHEET-001/002 imported (2026-12-11)
+
+- **Decisions:** all 51 drafts ACCEPT, each with a note (`web/data/v230-owner-usage-decisions.json`).
+- **Dispositions** (`web/data/v230-usage-note-revisions.js`):
+  - 15 notes are "Accept with correction" with replacement Chinese and English, applied verbatim: UN000591, 595, 597, 598, 604, 606, 608, 609, 615, 616, 620, 626, 630, 631 and 638.
+  - Each English replacement ends with a sentence addressed to the drafter ("Avoid an absolute prohibition…", "Include uncles by marriage…"). As in v2.10, that sentence is left out of the learner text; the summary column keeps it.
+  - The other 36 notes confirm the draft.
+- **Owner corrections to Claude's two added points:**
+  - UN000604: Chinese 答案 does not necessarily mean a correct answer.
+  - UN000631: 着る also covers full-body clothing.
+- **Guidance recorded for a later release (OD-8):** UN000616 "Include both common senses in the source vocabulary" asks for V004167 デモ's Master meaning to include the product or software demonstration sense. It is not applied in v2.30. The usage note already teaches both senses.
+- **Result:** 51 usage notes (UN000589–UN000639) are learner-facing on the word page and in Help search. `web/data/v230-usage-notes-browser.js` has been regenerated. UN000001–UN000588 are unchanged.
+- **Still open:** V230-GRAMMAR-SHEET-001–003, V230-CORRECTION-SHEET-001 and V230-TEACHING-SCAN-SHEET-001. The repository and Downloads hold only the blank exports.
+- **Tests:** `npm test` passes.
+
+## v2.30 — first-batch owner sheets imported (2026-12-11)
+
+- **V230-CORRECTION-SHEET-001:** ACCEPT. V001054 ファックス romaji is now `fakkusu`; no other Master field changed. The corrections registry now holds 196 entries, including 1 romaji.
+- **V230-GRAMMAR-SHEET-001/002:** 58 ACCEPT, every row with a note. Dispositions are in `web/data/v230-grammar-revisions.js`.
+  - SG000085 and SG000090 use the owner's English verbatim.
+  - Eleven explanation notes asked for changes without giving full wording: HT000108, 110, 111, 116, 118, 119, 120, 121, 122, 124 and 125. Claude completed the Chinese and English wording, and the notes' Japanese examples are included. These go on V230-GRAMMAR-CONFIRM-SHEET-001 and stay hidden until confirmed. New CLI: `scripts/v230-grammar-confirm.js`.
+  - The other notes confirm the draft. Learner-facing now: 54 items, 9 Help topics.
+- **V230-GRAMMAR-SHEET-003:** all 7 generation decisions ACCEPT. The owner keeps them as conservative defaults, not grammatical bans (～ところだ with non-volitional events and ～ているところ for 出発する and similar verbs are possible in context).
+  - The ～ずに note matches the generator: する→せずに, and 来る→来ずに（こずに） by rule.
+  - Reported counts were re-verified against the engine: 447 / 695 / 677 / 675 / 675 / 449 / 430 / 449.
+- **Owner instruction on GP000049-deliberateLimits:**
+  - `v210Limit` no longer treats a verb outside the v2.10 review as allowed. Verbs V003751+ need a v2.30 review row. Until then they are not generated for ために, Nに＋受身, ようにする, つもり, てみる, ことにする, 使役Vてください or ところだ.
+  - The targeted review is `web/data/v230-verb-limits.js`: 36 rows, the v2.10 columns plus `deliberate`. It comes with the store, `scripts/v230-verb-limits.js`, a browser file carrying `limits: null` until acceptance, and V230-VERB-LIMITS-SHEET-001.
+  - An ACCEPT with a note holds a row until its disposition is recorded.
+  - The earlier-generator hash was re-pinned (27827198… → b94ebf86…). Checked against the previous engine: replacing only the 648 affected results (v2.20 verbs × those six patterns) reproduces the new hash.
+  - `tests/v220-promotion.test.js` now checks that 悩む is excluded from てみる and that 悩んでから is still generated.
+- **V230-TEACHING-SCAN-SHEET-001:** 98 ACCEPT. The importer accepts ACCEPT as agreement. The owner made three binding reclassifications (`OWNER_RECLASSIFIED` in `v230-teaching-notes.js`):
+  - くり → SPELLING_DECISION.
+  - パーセント → CONFIRMS_DRAFT.
+  - 欲しい → TEACHING. This is drafted as UN000640 (V004093, grammarRefs GP000063) on V230-USAGE-SHEET-003.
+  - The scan list keeps the exported classes, so the sheet's snapshots still match.
+  - Notes on ただ and 歳暮 need no change: the entries already avoid an absolute rule and keep お歳暮.
+- **Tests:** `tests/v230-verb-limits.test.js` is new; help-topics, grammar-review, usage-notes, master-corrections and engine tests are updated. `npm test` passes.
+
+## v2.30 — confirmation, usage-003 and verb-limit sheets imported (2026-12-11)
+
+- **V230-GRAMMAR-CONFIRM-SHEET-001:** 11 ACCEPT.
+  - Eight replies confirm the wording.
+  - HT000122: the owner gave exact phrasing (主語常用「が」 / "its subject is often marked with が"), applied verbatim through `AFTER_CONFIRM`.
+  - HT000110, HT000111 and HT000119: the replies asked for clarifications that Claude worded. Their `REVISIONS` rows changed, so they are held again and listed on V230-GRAMMAR-CONFIRM-SHEET-002 (3 rows):
+    - HT000110: だ appears only in the affirmative non-past (雨だったそうです, 元気ではないそうです).
+    - HT000111: する is the only exception under the standard modern rule; あらずに is literary.
+    - HT000119: past and negative plain forms + のに対して.
+  - Learner-facing now: 62 items, 17 Help topics.
+- **V230-USAGE-SHEET-003:** UN000640 欲しい, ACCEPT with clarification.
+  - Claude added that Vてほしい also wishes for an event or state (早く春になってほしい); the link to GP000063 is already in grammarRefs.
+  - Because Claude wrote the wording, it waits on V230-USAGE-CONFIRM-SHEET-001. The tooling is new: `web/data/v230-usage-confirm.js`, `scripts/v230-usage-confirm.js` and its store, adapted from v2.10. `v230-usage-notes.js` now passes `held`.
+- **V230-VERB-LIMITS-SHEET-001:** 36 ACCEPT, every row with a note; all notes are recorded in `NOTE_DISPOSITIONS`.
+  - 31 notes confirm the row as drafted. Their prompt guidance is already met: the 受身 prompt names the passive, which keeps 乗り越えられる, 助けられる and similar forms apart from the potential.
+  - Five owner corrections ("ALLOW only with context-validated templates; otherwise EXCLUDE for context-free generation") become CONTEXT through `OWNER_CONTEXT`, as in v2.10:
+    - 深まる, 燃える and 膨らむ: ようにする and ないようにする.
+    - 吸い込む: the passive.
+    - 間に合わせる: 使役Vてください, through the new `causativeRequest` key checked by GP000049 for v2.20 verbs.
+- **App wiring:** `scripts/v230-verb-limits.js browser` writes the merged table (v2.10 rows plus v2.30 rows, 181 verbs) as `JapaneseVerbLimits`. `index.html` loads it after the v2.10 file, and `planned-session.js`, `rule-explanation.js` and `app.js` prefer it. Reviewed v2.20 verbs return to the limited pools by their flags.
+- **Tests:** `npm test` passes.
+
+## v2.30 — second confirmation sheets imported (2026-12-11)
+
+- **V230-GRAMMAR-CONFIRM-SHEET-002:** 3 ACCEPT with no further changes. HT000110 (hearsay そうだ forms), HT000111 (する as the only ずに exception; 来ずに follows the rule) and HT000119 (のに対して clause forms) now use the confirmed wording. The owner asked to keep the existing ある exclusion from ずに generation; it is unchanged.
+- **V230-USAGE-CONFIRM-SHEET-001:** UN000640 欲しい ACCEPT; the grammarRefs link to GP000063 is kept.
+- **Status:** all 65 v2.30 grammar items (20 Help topics, HT000108–127) and all 52 v2.30 usage notes (UN000589–640) are learner-facing. No owner sheets are open.
+- **Tests:** v230 grammar-review and usage-notes tests updated (confirmed wording checked); the full suite passes.
+
+## v2.30 — F23-003 wiring: Practice, Rule Explanations and the N3 session option (2026-12-11)
+
+- **Planned Sessions** (`planned-session.js`): the N3 pool is now the v2.10 and v2.30 generative N3 patterns (`V230_IDS` joins `V210_IDS`, `V230_VARIANTS` joins the variant lookup). They are offered only when the learner turns on **Include N3 grammar**. Default sessions are unchanged: the v2.20 fingerprint d15b3a66… still holds.
+- **Practice** (`app.js`, `practice-engine.js`): manual Practice offers 36 grammar patterns (was 31). Prompts for GP000061, GP000063 and GP000064 name the target shape and the polite form (for example "negative, polite (～ないでほしいです)", "in the middle of, polite (Vているところです)"), because the answers end in です.
+- **Rule Explanations** (`rule-explanation.js`): a v2.30 branch checks the answer against the engine output under the merged verb limits and cites the pattern's v2.30 Help topic (HT000108, 111, 120, 122 or 123).
+- `index.html` cache keys bumped to `v=2300` for the changed scripts.
+- **Tests:** `tests/v230-practice-sessions.test.js` is new and is in `npm test`. It covers 4,580 word/variant items, all explained; the limits and exclusions; the prompts; N3-on/off sessions and restore; and the page itself. The v2.10 Practice option count is now 36. The full suite passes, and so do the non-`npm test` tests that load these files (their results are unchanged).
+- **Docs:** requirements status for F23-002 to F23-005 brought up to date; draft release notes `docs/releases/v2.30.0.md` filled in, apart from Verification.
+
+## v2.30 — version 2.30.0 and release acceptance (2026-12-11)
+
+- Owner approved the version change ("Yes"). `package.json` and the three browser labels in `index.html` now read 2.30.0. `tests/v220-version-identity.test.js` was retired in favour of `tests/v230-version-identity.test.js` (`docs/development/retired-tests.md`).
+- Release acceptance on `ab1528e`: full suite, local verifier (all stages) and CI run 48748230779 pass.
+- Draft release notes: Verification section filled in.
+- Next: merge PR #98, then tag `v2.30.0` and publish the GitHub Release. Each needs explicit owner approval.

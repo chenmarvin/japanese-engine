@@ -63,11 +63,16 @@
   const SOU_SKIP=new Set(['かわいい','可愛い','赤い','青い','白い','黒い','黄色い','茶色い']);
   const POLITE_END=[['しまう','しまいます'],['おく','おきます'],['ある','あります'],['する','します'],['なる','なります'],['そうだ','そうです']];
   function politeOf(x){if(x==null)return null;for(const [a,b] of POLITE_END)if(x.endsWith(a))return x.slice(0,-a.length)+b;throw new Error('No polite ending for '+x);}
+  const V210_LIMITS_LAST='V003750',laterVerb=v=>/^V\d{6}$/.test(v.id||'')&&v.id>V210_LIMITS_LAST;
   function v210Limit(v,p,key,options){
     const t=options&&options.limits;
     if(!t)throw new Error(p.id+' is closed until the owner confirms the verb limits (V210-VERB-LIMITS-SHEET)');
     // Only ALLOW generates; EXCLUDE and CONTEXT (owner-reviewed examples only) do not.
-    const row=t[v.id];if(row&&row[key]!=='ALLOW')throw new Error(p.id+' is not generated for '+v.japanese+' (owner-confirmed verb limit)');
+    const row=t[v.id];
+    // Owner instruction (V230-GRAMMAR-SHEET-003, 2026-12-11): verbs added after the v2.10 review (V003751+) are not assumed
+    // eligible; they need a row from the v2.30 targeted review (V230-VERB-LIMITS-SHEET, merged into the limits table).
+    if(!row&&laterVerb(v))throw new Error(p.id+' is not generated for '+v.japanese+' (no owner verb-limit review yet)');
+    if(row&&row[key]!=='ALLOW')throw new Error(p.id+' is not generated for '+v.japanese+' (owner-confirmed verb limit)');
   }
   function applyV210(v,p,options){
     const polite=!!(options&&options.polite),variant=(options&&options.variant)||null;
@@ -157,6 +162,7 @@
     }
     if(V220_VOLITIONAL[p.id]){
      v210Limit(v,p,'youNiSuru',options);if(neg)v210Limit(v,p,'youNiSuruNegative',options);
+     if(laterVerb(v))v210Limit(v,p,'deliberate',options);
      if(NONCONTROL.has(v.japanese))throw new Error(p.id+': default context-free exclusion; not generated for '+v.japanese);
      if(HARMFUL.has(v.japanese))throw new Error(p.id+' is not generated for the harmful act '+v.japanese);
      if(p.id==='GP000016'&&TRIAL_SKIP.has(v.japanese))throw new Error('～てみる needs an action one can try; not generated for '+v.japanese);
@@ -178,6 +184,59 @@
     }
     throw new Error('Unsupported v2.20 pattern '+p.id);
   }
+  // v2.30 F23-003 (OD-3 b): five of the 20 v2.30 N3 patterns are generated from controlled conjugation forms; the other 15
+  // (and ～はずだ, ～ば～ほど, which need a meaning check Master cannot supply) stay detection-only. Nothing here reaches
+  // Practice or Planned Sessions until the owner accepts the generation decisions on V230-GRAMMAR-SHEET-003; they are
+  // generation safeguards (context-free defaults), not grammatical prohibitions.
+  const V230_IDS=new Set(['GP000049','GP000052','GP000061','GP000063','GP000064']);
+  const V230_VARIANTS=Object.freeze(Object.fromEntries(Object.entries({GP000049:[null],GP000052:[null],GP000061:[null],GP000063:[null,'negative'],
+   GP000064:[null,'progressive','completed']}).map(([k,v])=>[k,Object.freeze(v)])));
+  // ～ているところだ needs an action that takes time: with these change-of-state verbs ～ている means the resulting state
+  // (着いている "has arrived"), so ～ているところだ would be unnatural as a context-free item.
+  const V230_INSTANT=new Set(['着く','届く','到着する','出発する','死ぬ','結婚する','離婚する','卒業する','入学する','入院する','退院する','入る','出る',
+   '決める','決まる','見つける','見つかる','落ちる','消える','始まる','終わる','止まる','忘れる','知る','気付く','やめる','止める','乗る','降りる',
+   '行く','来る','帰る','戻る','出かける','着る','座る','立つ']);
+  function applyV230(v,p,options){
+    const variant=(options&&options.variant)||null,polite=!(options&&options.polite===false);
+    if(variant&&!(V230_VARIANTS[p.id]||[]).includes(variant))throw new Error('Unsupported variant '+variant+' for '+p.id);
+    if(!VERB_POS.has(v.pos))throw new Error(p.id+' requires a verb');
+    const out=(inputId,inS,inR,surf,read,vr)=>generated(v,p,inputId,inS,inR,surf,read,(vr||'default')+(p.id==='GP000052'||p.id==='GP000049'?'':polite?'-polite':'-plain'));
+    const tail=(f,id,suffix,vr)=>out(id,f.surface,f.reading,f.surface+suffix,f.reading==null?null:f.reading+suffix,vr);
+    const da=polite?'です':'',cop=polite?'です':'だ';
+    // A request for permission and a stage of a deliberate action use the owner-confirmed ようにする limits as a first
+    // filter, then the v2.20 default context-free exclusions (owner rule, V220-GRAMMAR-SHEET-002).
+    // Verbs added in v2.20 need their v2.30 review row (deliberate flag) as well.
+    const deliberate=()=>{v210Limit(v,p,'youNiSuru',options);if(v.id>V210_LIMITS_LAST)v210Limit(v,p,'deliberate',options);
+     if(NONCONTROL.has(v.japanese))throw new Error(p.id+': default context-free exclusion; not generated for '+v.japanese);};
+    // Harmful acts are not put in request, wish or stage items; ～ずに (殺さずに "without killing") is not such an item.
+    if(p.id!=='GP000052'&&HARMFUL.has(v.japanese))throw new Error(p.id+' is not generated for the harmful act '+v.japanese);
+    switch(p.id){
+      case 'GP000049':{deliberate();if(laterVerb(v))v210Limit(v,p,'causativeRequest',options);if(KEIGO_SKIP.has(v.japanese))throw new Error('使役Vてください is not generated for the honorific or humble verb '+v.japanese);
+        const f=formById(v,'CF012');if(f.applicability==='restricted')throw new Error('Causative form is restricted for '+v.japanese);
+        if(!f.surface.endsWith('せる')||(f.reading!=null&&!f.reading.endsWith('せる')))throw new Error('CF012 must end in せる');
+        // ～合う → ～合わせる is also a lexical verb (付き合わせる, 話し合わせる), so the item would be ambiguous.
+        if(f.surface.endsWith('合わせる'))throw new Error('使役Vてください is not generated for '+v.japanese+': the causative is homographic with a lexical verb');
+        const st=f.surface.slice(0,-1),rs=f.reading==null?null:f.reading.slice(0,-1);
+        return out('CF012',f.surface,f.reading,st+'てください',rs==null?null:rs+'てください','causative');}
+      case 'GP000052':{if(v.japanese==='ある')throw new Error('～ずに is not generated for ある (あらずに is archaic)');
+        const f=formById(v,'CF003');if(!f.surface.endsWith('ない')||(f.reading!=null&&!f.reading.endsWith('ない')))throw new Error('CF003 must end in ない');
+        // する → せずに (勉強する → 勉強せずに); 来る → 来ずに follows from こない.
+        const suru=formById(v,'CF001').surface.endsWith('する')&&f.surface.endsWith('しない');
+        const cut=x=>x==null?null:suru?x.slice(0,-3)+'せず':x.slice(0,-2)+'ず';
+        return out('CF003',f.surface,f.reading,cut(f.surface)+'に',f.reading==null?null:cut(f.reading)+'に',suru?'suru':'verb');}
+      case 'GP000061':if(STATIVE_SKIP.has(v.japanese))throw new Error('～たばかり needs a completed event; not generated for the stative verb '+v.japanese);
+        return tail(formById(v,'CF005'),'CF005','ばかり'+da);
+      case 'GP000063':if(KEIGO_SKIP.has(v.japanese))throw new Error('～てほしい is not generated for the honorific or humble verb '+v.japanese);
+        if(variant==='negative'){const f=formById(v,'CF003');if(!f.surface.endsWith('ない'))throw new Error('CF003 must end in ない');return tail(f,'CF003','でほしい'+da,'negative');}
+        return tail(formById(v,'CF009'),'CF009','ほしい'+da,'affirmative');
+      case 'GP000064':{deliberate();if(STATIVE_SKIP.has(v.japanese))throw new Error('～ところだ is not generated for the stative verb '+v.japanese);
+        if(variant==='progressive'){if(V230_INSTANT.has(v.japanese))throw new Error('～ているところだ needs an action that takes time; not generated for '+v.japanese);
+          const f=formById(v,'CF009');return out('CF009',f.surface,f.reading,f.surface+'いるところ'+cop,f.reading==null?null:f.reading+'いるところ'+cop,'progressive');}
+        if(variant==='completed')return tail(formById(v,'CF005'),'CF005','ところ'+cop,'completed');
+        return tail(formById(v,'CF001'),'CF001','ところ'+cop,'about-to');}
+    }
+    throw new Error('Unsupported v2.30 pattern '+p.id);
+  }
   function assertVerb(v){if(!v||!VERB_POS.has(v.pos)) throw new Error('Grammar pattern requires a supported verb');}
   function formsFor(v){assertVerb(v);return conjugationEngine.generate(v);}
   function formById(v,id){const f=formsFor(v).find(x=>x.id===id);if(!f) throw new Error('Required conjugation form unavailable: '+id);if(f.applicability==='not-applicable') throw new Error('Required conjugation form is not applicable: '+id);return f;}
@@ -190,6 +249,7 @@
     if(p0&&V210_DETECTION_ONLY.has(p0.id))throw new Error('Pattern is detection-only and cannot be generated: '+p0.id);
     if(p0&&V210_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');return applyV210(v,p0,options);}
     if(p0&&V220_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');return applyV220(v,p0,options);}
+    if(p0&&V230_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');return applyV230(v,p0,options);}
     if(p0&&V180_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');
       // 〜が (but) defaults to the polite form (食べますが, 高いですが), as in the Core Examples; others default to plain.
       const polite=p0.id==='GP000035'?!(options&&options.polite===false):!!(options&&options.polite);
@@ -208,8 +268,8 @@
     }
   }
   function applyAll(v,options){
-    const ids=new Set([...GENERATIVE_IDS,...(options&&options.includeV180?V180_IDS:[]),...(options&&options.includeV210?V210_IDS:[]),...(options&&options.includeV220?V220_IDS:[])]);
-    return patternRegistry.patterns.filter(p=>ids.has(p.id)).map(p=>{try{return apply(v,p.id,options);}catch(e){if(V180_IDS.has(p.id)||V210_IDS.has(p.id)||V220_IDS.has(p.id))return null;throw e;}}).filter(Boolean);
+    const ids=new Set([...GENERATIVE_IDS,...(options&&options.includeV180?V180_IDS:[]),...(options&&options.includeV210?V210_IDS:[]),...(options&&options.includeV220?V220_IDS:[]),...(options&&options.includeV230?V230_IDS:[])]);
+    return patternRegistry.patterns.filter(p=>ids.has(p.id)).map(p=>{try{return apply(v,p.id,options);}catch(e){if(V180_IDS.has(p.id)||V210_IDS.has(p.id)||V220_IDS.has(p.id)||V230_IDS.has(p.id))return null;throw e;}}).filter(Boolean);
   }
-  return Object.freeze({apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS,V220_IDS:Object.freeze([...V220_IDS]),V220_VARIANTS,V220_STATIVE_SKIP:Object.freeze([...STATIVE_SKIP]),V220_NONCONTROL:Object.freeze([...NONCONTROL]),V220_HARMFUL:Object.freeze([...HARMFUL]),V220_TRIAL_SKIP:Object.freeze([...TRIAL_SKIP]),V220_KEIGO_SKIP:Object.freeze([...KEIGO_SKIP])});
+  return Object.freeze({V230_IDS:Object.freeze([...V230_IDS]),V230_VARIANTS,V230_INSTANT:Object.freeze([...V230_INSTANT]),apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS,V220_IDS:Object.freeze([...V220_IDS]),V220_VARIANTS,V220_STATIVE_SKIP:Object.freeze([...STATIVE_SKIP]),V220_NONCONTROL:Object.freeze([...NONCONTROL]),V220_HARMFUL:Object.freeze([...HARMFUL]),V220_TRIAL_SKIP:Object.freeze([...TRIAL_SKIP]),V220_KEIGO_SKIP:Object.freeze([...KEIGO_SKIP])});
 });

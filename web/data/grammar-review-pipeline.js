@@ -25,7 +25,8 @@ const snapshot=i=>crypto.createHash('sha256').update(JSON.stringify([i.id,i.kind
 // detectOptions (for sentence-engine), relevant(id) → whether a detected pattern is reported on an example row,
 // coreLabel (explanation-row text before the Core Examples), held() → Set of item IDs waiting for confirmation,
 // topicLevel(pattern, registryEntry) → level fields of the Help topic, browserSchema, and optionally afterConfirm
-// ({itemId: fields}): owner text from a confirmation-sheet reply, applied over the confirmed wording.
+// ({itemId: fields}): owner text from a confirmation-sheet reply, applied over the confirmed wording, and optionally
+// coreLast: the last Core Example a release drafts against (v2.30: 'S004500'; default 'S003750').
 function create(config){
  const {release,drafts,revisions,storeData,schema,sheetOf,detectOptions,relevant,coreLabel,held,topicLevel,browserSchema}=config,afterConfirm=config.afterConfirm||{};
  const SHEET=new RegExp('^'+release+'-GRAMMAR-SHEET-\\d{3}$');
@@ -33,7 +34,7 @@ function create(config){
  function items(){
   if(itemCache)return itemCache;
   const d=drafts.prepare(),gp=require('../grammar-patterns.js'),se=require('../sentence-engine.js'),checks=require('./v190-draft-checks.js');
-  const core=coreSentences(),out=[];
+  const core=coreSentences(config.coreLast),out=[];
   for(const p of d.patterns){
    const pj=gp.getById(p.gpId).patternJa,detected=[...core].filter(([,j])=>se.detectGrammarPatterns(j,detectOptions).some(x=>x.id===p.gpId)).length;
    // Earlier Help topics on the same pattern stay unchanged; the row names them so the owner sees the overlap.

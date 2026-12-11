@@ -2535,6 +2535,19 @@
       "reviewerId": "PROJECT_OWNER",
       "reviewDate": "2026-12-04",
       "ownerNote": "Accept replacement of placeholder for 寄る（よる）. For supplied visit sense prefer 順道拜訪；順路去一趟; 靠近 is separate sense."
+    },
+    {
+      "sheetId": "V230-CORRECTION-SHEET-001",
+      "sheetRow": 1,
+      "masterId": "V001054",
+      "field": "romaji",
+      "from": "fuぁkkusu",
+      "to": "fakkusu",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "ownerNote": "Owner: Accept; proposed_value: fakkusu. Correct romaji for ファックス (ファ = fa, small ッ doubles k). Change romaji only; preserve all other Master fields."
     }
   ]
 }

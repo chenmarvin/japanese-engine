@@ -16,13 +16,20 @@ function createMorphologyRecall(vocabulary,morphology,form,locale='zh-TW'){
 // v2.10 F21-004: options are passed to the Grammar Engine (N3 patterns need options.limits, the owner-confirmed verb
 // limits; options.variant picks negative / potential). When a pattern has several variants the prompt names the input form.
 const VARIANT_LABELS=Object.freeze({default:{zh:'辭書形',en:'dictionary form'},negative:{zh:'ない形',en:'ない form'},potential:{zh:'可能形',en:'potential form'}});
+const V230_HINTS=Object.freeze({
+  GP000061:{default:{zh:'丁寧形（～たばかりです）',en:'polite form (～たばかりです)'}},
+  GP000063:{default:{zh:'肯定・丁寧形（～てほしいです）',en:'affirmative, polite (～てほしいです)'},negative:{zh:'否定・丁寧形（～ないでほしいです）',en:'negative, polite (～ないでほしいです)'}},
+  GP000064:{default:{zh:'正要做・丁寧形（Vるところです）',en:'about to, polite (Vるところです)'},progressive:{zh:'正在做・丁寧形（Vているところです）',en:'in the middle of, polite (Vているところです)'},
+   completed:{zh:'剛做完・丁寧形（Vたところです）',en:'just done, polite (Vたところです)'}}});
 function createGrammarRecall(vocabulary,grammar,patterns,patternId,locale='zh-TW',options=null){
   if(!vocabulary||!grammar||!patterns||!patternId)throw new Error('vocabulary, grammar, patterns, and patternId are required');
   const pattern=patterns.getById(patternId);if(!pattern)throw new Error('unknown grammar pattern');
   const generated=options?grammar.apply(vocabulary,patternId,options):grammar.apply(vocabulary,patternId),label=locale==='en'?pattern.labelEn:pattern.labelZhTW;
   // v2.20 F22-006: the generative N5/N4 patterns carry variants the same way.
-  const variants=(grammar.V210_VARIANTS&&grammar.V210_VARIANTS[patternId])||(grammar.V220_VARIANTS&&grammar.V220_VARIANTS[patternId]),variant=options&&options.variant||null;
-  let hint=variants&&variants.length>1?' · '+VARIANT_LABELS[variant||'default'][locale==='en'?'en':'zh']:'';
+  const variants=(grammar.V210_VARIANTS&&grammar.V210_VARIANTS[patternId])||(grammar.V220_VARIANTS&&grammar.V220_VARIANTS[patternId])||(grammar.V230_VARIANTS&&grammar.V230_VARIANTS[patternId]),variant=options&&options.variant||null;
+  let hint=variants&&variants.length>1&&!V230_HINTS[patternId]?' · '+VARIANT_LABELS[variant||'default'][locale==='en'?'en':'zh']:'';
+  // v2.30 F23-003: ～てほしい and ～ところだ name the target shape of each variant; their answers are polite (～です).
+  if(V230_HINTS[patternId]){const x=V230_HINTS[patternId][variant||'default'];if(!x)throw new Error('Unsupported variant '+variant+' for '+patternId);hint=' · '+x[locale==='en'?'en':'zh'];}
   // v2.20 owner correction (GP000016-answerForms): ～てくれる／～てくれます names the form asked for.
   if(patternId==='GP000017')hint=' · '+(options&&options.polite?(locale==='en'?'polite form (～てくれます)':'丁寧形（～てくれます）'):(locale==='en'?'plain form (～てくれる)':'普通形（～てくれる）'));
   return Object.freeze({type:'grammar-recall',vocabularyId:vocabulary.id,grammarPatternId:pattern.id,inputFormId:generated.inputFormId||null,...(variants?{grammarVariant:variant}:{}),prompt:`${vocabulary.japanese} → ${pattern.patternJa} · ${label}${hint}`,answer:generated.surface,acceptedAnswers:Object.freeze([...new Set([generated.surface,generated.reading].filter(Boolean))])});

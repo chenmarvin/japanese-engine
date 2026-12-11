@@ -11,17 +11,19 @@ const COLUMNS=Object.freeze(['sheet_id','row','master_id','headword','kana','mea
 // Generic layout (from sheet 002): one field per row with its current and proposed value.
 const GENERIC_COLUMNS=Object.freeze(['sheet_id','row','master_id','headword','kana','field','current_value','proposed_value','evidence','rationale','owner_decision','owner_note']);
 // meaningZhTW (v1.90, owner decision OD-7): replaces the 「待審：…」 placeholder of the generated N4 batch 003 records.
-const FIELDS=Object.freeze(['pos','kana','exampleKana','meaningZhTW']);
+// romaji (v2.30 F23-005): replaces a romaji the generator built with kana in it (V001054 fuぁkkusu).
+const FIELDS=Object.freeze(['pos','kana','exampleKana','meaningZhTW','romaji']);
 const KANA_CHAR=/[\u3041-\u3096\u30a1-\u30fa]/;
 const EXAMPLE_KANA=/^[\u3040-\u30ffー 、。？！「」]+$/;
 const KANA=/^[\u3040-\u30ffー]+$/;
 const POS=Object.freeze(['V1','V2','V3','A-i','A-na','N','ADV','CONJ','PRON','EXP','Q','DET','Expression','Prenoun']);
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
 function validateEntry(e){
- if(!e||!/^(V180-(CORRECTION|USAGE)|V190-CORRECTION)-SHEET-\d{3}$/.test(e.sheetId||'')||!Number.isInteger(e.sheetRow)||!/^V\d{6}$/.test(e.masterId||'')||
+ if(!e||!/^(V180-(CORRECTION|USAGE)|V190-CORRECTION|V230-CORRECTION)-SHEET-\d{3}$/.test(e.sheetId||'')||!Number.isInteger(e.sheetRow)||!/^V\d{6}$/.test(e.masterId||'')||
   !DECISIONS.includes(e.decision)||!FIELDS.includes(e.field)||e.from===e.to||
   (e.field==='exampleKana'&&(!EXAMPLE_KANA.test(e.from)||!EXAMPLE_KANA.test(e.to)))||
   (e.field==='meaningZhTW'&&(!/^待審：/.test(e.from)||!e.to.trim()||/待審/.test(e.to)||KANA_CHAR.test(e.to)))||
+  (e.field==='romaji'&&(!KANA_CHAR.test(e.from)||!/^[a-z]+$/.test(e.to)))||
   (e.field==='pos'&&(!POS.includes(e.from)||!POS.includes(e.to)))||(e.field==='kana'&&(!KANA.test(e.from)||!KANA.test(e.to)))||
   e.reviewerType!=='OWNER'||e.reviewerId!=='PROJECT_OWNER'||!/^\d{4}-\d{2}-\d{2}$/.test(e.reviewDate||'')||typeof e.ownerNote!=='string')
   throw new Error('Invalid owner correction decision');
@@ -64,7 +66,7 @@ function importSheet(csvText,{reviewDate,source=storeData}={}){
   if(cells.length!==cols.length)throw new Error('Sheet line '+line+': wrong column count');
   const r=Object.fromEntries(cols.map((c,j)=>[c,cells[j].trim()]));
   if(generic){r.current_pos=r.current_value;r.proposed_pos=r.proposed_value;}
-  if(id===null){id=r.sheet_id;if(!/^V1[89]0-CORRECTION-SHEET-\d{3}$/.test(id))throw new Error('Not a correction sheet');if(prior.some(e=>e.sheetId===id))throw new Error(id+' was already imported');}
+  if(id===null){id=r.sheet_id;if(!/^V(1[89]|23)0-CORRECTION-SHEET-\d{3}$/.test(id))throw new Error('Not a correction sheet');if(prior.some(e=>e.sheetId===id))throw new Error(id+' was already imported');}
   if(r.sheet_id!==id)throw new Error('Sheet line '+line+': mixed sheet IDs');
   if(seen.has(r.master_id))throw new Error('Sheet line '+line+': duplicate record');
   seen.add(r.master_id);
@@ -73,6 +75,7 @@ function importSheet(csvText,{reviewDate,source=storeData}={}){
   const field=generic?r.field:'pos';
   if(field==='pos'&&m.pos!==r.current_pos&&m.pos!==r.proposed_pos)throw new Error('Sheet line '+line+': current POS changed since export');
   if(field==='meaningZhTW'&&m.meanings['zh-TW']!==r.current_pos)throw new Error('Sheet line '+line+': current zh-TW meaning changed since export');
+  if(field==='romaji'&&m.romaji!==r.current_pos)throw new Error('Sheet line '+line+': current romaji changed since export');
   const d=r.owner_decision.toUpperCase();
   if(!d)return;
   if(AMBIGUOUS.includes(d))throw new Error('Sheet line '+line+': "'+r.owner_decision+'" is ambiguous; write ACCEPT, REJECT or DEFER');

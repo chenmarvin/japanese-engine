@@ -1,9 +1,9 @@
 const assert=require('assert');
 const grammar=require('../web/grammar-patterns.js');
-assert.strictEqual(grammar.patterns.length,48,'expected forty-eight controlled grammar patterns (36 + 12 v2.10 N3)');
-assert.deepStrictEqual(grammar.patterns.map(p=>p.id),Array.from({length:48},(_,i)=>`GP${String(i+1).padStart(6,'0')}`));
-assert.strictEqual(new Set(grammar.patterns.map(p=>p.id)).size,48,'grammar IDs must be unique');
-assert.strictEqual(new Set(grammar.patterns.map(p=>p.key)).size,48,'grammar keys must be unique');
+assert.strictEqual(grammar.patterns.length,68,'expected sixty-eight controlled grammar patterns (36 + 12 v2.10 N3 + 20 v2.30 N3)');
+assert.deepStrictEqual(grammar.patterns.map(p=>p.id),Array.from({length:68},(_,i)=>`GP${String(i+1).padStart(6,'0')}`));
+assert.strictEqual(new Set(grammar.patterns.map(p=>p.id)).size,68,'grammar IDs must be unique');
+assert.strictEqual(new Set(grammar.patterns.map(p=>p.key)).size,68,'grammar keys must be unique');
 for(const p of grammar.patterns){assert.ok(p.patternJa&&p.labelZhTW&&p.labelEn&&p.jlpt&&p.category&&p.inputType&&p.attachmentRule);}
 assert.strictEqual(grammar.getById('GP000001').inputFormId,'CF009');
 assert.strictEqual(grammar.getByKey('teIru').id,'GP000002');
@@ -73,4 +73,4 @@ assert.strictEqual(grammar.getById('GP000029').patternJa,'～ことにする');
 assert.strictEqual(grammar.getById('GP000029').category,'decision');
 assert.strictEqual(grammar.getById('GP000029').inputType,'clause-pattern');
 assert.strictEqual(grammar.getById('GP999999'),null);
-console.log('PASS: 48 controlled grammar patterns GP000001-GP000048; productive/context constructions remain in GP');
+console.log('PASS: 68 controlled grammar patterns GP000001-GP000068; productive/context constructions remain in GP');

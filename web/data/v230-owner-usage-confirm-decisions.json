@@ -1,0 +1,16 @@
+{
+  "schema": "V230-OWNER-USAGE-CONFIRM-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V230-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 1,
+      "usageId": "UN000640",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "snapshot": "1f8ae9ea94c0d36b6c5bee21b7705ac13ea7f9698f38bda0a1cca6560252bf0d",
+      "ownerNote": "Owner: Accept; Both revised explanations correctly identify 欲しい as an i-adjective, distinguish Nが欲しい from Vてほしい, and include a natural event/state wish (早く春になってほしい). Kana convention is correct. Retain the existing grammarRefs link to GP000063 / HT000122."
+    }
+  ]
+}
