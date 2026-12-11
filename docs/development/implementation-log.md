@@ -2161,3 +2161,18 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - UN000631 ブラウス: 着る for upper-body clothes; はく for skirts, trousers and shoes.
 - The owner replied "I accept it." Both points stay in the drafts.
 - This settles what the drafts say. The notes still become learner-facing only after an ACCEPT on V230-USAGE-SHEET-001 or -002.
+
+## v2.30 — V230-USAGE-SHEET-001/002 imported (2026-12-11)
+
+- **Decisions:** all 51 drafts ACCEPT, each with a note (`web/data/v230-owner-usage-decisions.json`).
+- **Dispositions** (`web/data/v230-usage-note-revisions.js`):
+  - 15 notes are "Accept with correction" with replacement Chinese and English, applied verbatim: UN000591, 595, 597, 598, 604, 606, 608, 609, 615, 616, 620, 626, 630, 631 and 638.
+  - Each English replacement ends with a sentence addressed to the drafter ("Avoid an absolute prohibition…", "Include uncles by marriage…"). As in v2.10, that sentence is left out of the learner text; the summary column keeps it.
+  - The other 36 notes confirm the draft.
+- **Owner corrections to Claude's two added points:**
+  - UN000604: Chinese 答案 does not necessarily mean a correct answer.
+  - UN000631: 着る also covers full-body clothing.
+- **Guidance recorded for a later release (OD-8):** UN000616 "Include both common senses in the source vocabulary" asks for V004167 デモ's Master meaning to include the product or software demonstration sense. It is not applied in v2.30. The usage note already teaches both senses.
+- **Result:** 51 usage notes (UN000589–UN000639) are learner-facing on the word page and in Help search. `web/data/v230-usage-notes-browser.js` has been regenerated. UN000001–UN000588 are unchanged.
+- **Still open:** V230-GRAMMAR-SHEET-001–003, V230-CORRECTION-SHEET-001 and V230-TEACHING-SCAN-SHEET-001. The repository and Downloads hold only the blank exports.
+- **Tests:** `npm test` passes.

@@ -29,7 +29,18 @@ assert.deepStrictEqual(p.records.find(r=>r.masterId==='V001126').grammarRefs,['G
 // Partners outside Master stay text only and are listed.
 assert.deepStrictEqual(p.unresolvedPartners.map(u=>u.split(':')[1].replace(/\(0\)$/,'')),['ピアス','蜂','伯父','初め','問題用紙','戦闘','トイレットペーパー','滅菌','フリーマーケット','クラッカー','痛める','伯母','ミリメートル']);
 // AC-05: nothing is learner-facing before the owner accepts it; sheets 001–002 carry all 51 drafts.
-const st=usage.status();assert.strictEqual(st.learnerFacing,0);
+// V230-USAGE-SHEET-001/002 returned 2026-12-11: all 51 ACCEPT with notes; 15 replacement texts applied verbatim without the
+// closing sentence addressed to the drafter; 36 notes confirm the draft.
+const st=usage.status();assert.strictEqual(st.learnerFacing,51);assert.strictEqual(st.stale,0);
+const revs=require('../web/data/v230-usage-note-revisions.js').REVISIONS;
+assert.deepStrictEqual(revs.map(r=>r[0]),p.records.map(r=>r.usageId));
+assert.strictEqual(revs.filter(r=>r[1]==='TEXT_REVISED').length,15);
+const acc=new Map(usage.accepted().map(r=>[r.usageId,r]));
+for(const r of revs.filter(r=>r[1]==='TEXT_REVISED')){const a=acc.get(r[0]);assert.strictEqual(a.zhTW,r[3]);assert.strictEqual(a.en,r[4]);
+ assert(!/\b(Avoid|Include|Restrict|Correct the claim|Do not imply|Do not equate|Express a|Keep the terminology|Limit the register|Distinguish medicines|The noun does not|The clothing sense)\b/.test(a.en),r[0]);
+ for(const t of pl.japaneseTerms(a.en))assert(a.zhTW.includes(t),r[0]+' '+t);}
+assert(/不一定正確/.test(acc.get('UN000604').zhTW)&&/整件式衣服/.test(acc.get('UN000631').zhTW));
+assert.strictEqual(require('../web/data/v230-usage-notes-browser.js').count,51);
 const done=new Set(usage.history().map(e=>e.sheetId)),sheetRows=[];
 for(const [id,n] of [['V230-USAGE-SHEET-001',26],['V230-USAGE-SHEET-002',25]]){if(done.has(id))continue;
  const t=ratification.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets',id+'.csv'),'utf8'));
@@ -46,10 +57,10 @@ const tab=ratification.parseCsv(ratification.toCsv(usage.prepareSheet({number:99
 const col=c=>usage.COLUMNS.indexOf(c);for(const r of tab.slice(1))r[col('owner_decision')]='ACCEPT';
 const csv=ratification.toCsv({rows:tab.slice(1).map(r=>Object.fromEntries(usage.COLUMNS.map((c,i)=>[c,r[i]])))},usage.COLUMNS);
 const imp=usage.importSheet(csv,{reviewDate:'2026-12-11',source:{schema:usage.SCHEMA,decisions:[]}});
-const acc={schema:usage.SCHEMA,decisions:imp.entries};assert.strictEqual(usage.accepted(acc).length,26);
+const acc2={schema:usage.SCHEMA,decisions:imp.entries};assert.strictEqual(usage.accepted(acc2).length,26);
 const ctx={};vm.createContext(ctx);ctx.globalThis=ctx;
 for(const f of ['v180-usage-notes-browser.js','v200-usage-notes-browser.js','v210-usage-notes-browser.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..','web','data',f),'utf8'),ctx);
-const before=JSON.stringify(ctx.JapaneseUsageNotes.notes);vm.runInContext(usage.renderBrowser(acc),ctx);
+const before=JSON.stringify(ctx.JapaneseUsageNotes.notes);vm.runInContext(usage.renderBrowser(acc2),ctx);
 const after=ctx.JapaneseUsageNotes;assert.strictEqual(Object.keys(after.notes).length,JSON.parse(before)&&Object.keys(JSON.parse(before)).length+26);
 for(const [k,v] of Object.entries(JSON.parse(before)))assert.deepStrictEqual(JSON.parse(JSON.stringify(after.notes[k])),v);
 assert(after.byMaster.V003761.includes('UN000590'));
@@ -61,4 +72,4 @@ if(!sr.history().length){const t=ratification.parseCsv(fs.readFileSync(scanFile,
  assert.strictEqual(r2.entries.length,1);assert.deepStrictEqual(sr.draftRequests({schema:sr.SCHEMA,decisions:r2.entries}),[t[1][2]]);
  c2[1][sr.COLUMNS.indexOf('owner_decision')]='YES';
  assert.throws(()=>sr.importSheet(ratification.toCsv({rows:c2.slice(1).map(r=>Object.fromEntries(sr.COLUMNS.map((c,i)=>[c,r[i]])))},sr.COLUMNS),{reviewDate:'2026-12-11',source:{schema:sr.SCHEMA,decisions:[]}}),/blank, KEEP or DRAFT/);}
-console.log('v2.30 usage notes: 1,261 owner notes classified, 52 teaching notes → 51 drafts (UN000589–UN000639); '+st.learnerFacing+' learner-facing');
+console.log('v2.30 usage notes: 1,261 owner notes classified, 52 teaching notes → 51 drafts (UN000589–UN000639); '+st.learnerFacing+' learner-facing (V230-USAGE-SHEET-001/002 imported)');
