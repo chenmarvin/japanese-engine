@@ -272,8 +272,8 @@ Requirements baseline: `docs/requirements/v2.40-requirements.md` (approved 2026-
 - [x] R24-001 — Requirements baseline approved (2026-12-11).
 - [x] R24-002 — Documentation alignment: README, roadmap, project memory and requirements describe v2.30.0 as released and v2.40 as current; draft release notes `docs/releases/v2.40.0.md` (2026-12-11).
 - [ ] F24-007 — Tooling: verifier on `feature/v2.40-*` (done 2026-12-11), CI through the v2.40 PR; shared pipelines with earlier outputs unchanged.
-- [ ] F24-001 — Candidate continuation: the 110 overflow picks, then candidate 1,401 onward.
-- [ ] F24-002 — Selection and complete-entry drafts (750 words).
+- [x] F24-001 — Candidate continuation: the 110 overflow picks, then candidate 1,401 onward (2026-12-11).
+- [x] F24-002 — Selection and complete-entry drafts (750 words; V240-REVIEW-SHEET-001 to 019 issued 2026-12-11).
 - [ ] F24-003 — Owner review: review and confirmation sheets.
 - [ ] F24-004 — Promotion into Master (needs owner authorization) and app integration.
 - [ ] F24-005 — Verb limits for the new verbs (targeted sheet).

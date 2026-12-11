@@ -2289,3 +2289,11 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - `web/data/v240-drafts.js`, `web/data/v240-entry-drafts.js` (empty), `web/data/v240-review-sheets.js` and `scripts/v240-review-sheets.js` reuse the v2.20 romaji, the shared v1.90 draft checks (against Master V000001–V004500) and the shared entry-review pipeline.
 - **Tests:** `tests/v240-selection-drafts.test.js` is new and is in `npm test`. The v2.20 selection test is unchanged and passes.
 - Next: F24-002 drafts in batches of 40, then V240-REVIEW-SHEET-001 onward.
+
+## v2.40 — F24-002 complete-entry drafts; V240-REVIEW-SHEET-001 to 019 (2026-12-11)
+
+- **Selection changes after F24-001:** 夏バテ is recoded X (its mixed-script headword fails EXAMPLE_READING_MISSING in the shared checks; recorded for a later release). The last pick is now candidate 2,691 and the overflow 84. 軈て (やがて) is made search-only before its sheet was issued. Selection hash e48adbb3.
+- **Drafts:** `web/data/v240-entry-drafts.js` holds 750 rows, drafted by Claude (Opus 5.5) in 19 batches in selection order, following the recorded drafting style. Every draft passes the shared v1.90 checks against Master V000001–V004500: 0 blocked. Information flags: BASIC_LEVEL_GAP 52, SAME_KANA_MASTER 31, SAME_KANA_NEW 4 (shown on the sheets).
+  - One draft (音読み) first failed TRANSLATION_INVALID because its Chinese example quoted katakana; it now writes the reading in romaji, as 訓読み does.
+- **Sheets:** V240-REVIEW-SHEET-001 to 018 (40 rows each) and 019 (30 rows) are issued in `docs/reviews/owner-sheets/`; the test checks that every issued sheet still matches its snapshot. No owner decisions yet.
+- Next: F24-006 デモ correction sheet and F24-005 verb-limits sheet; when sheets return, imports and confirmation sheets (F24-003).
