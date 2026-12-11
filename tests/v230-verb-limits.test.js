@@ -3,7 +3,7 @@
 const assert=require('assert'),fs=require('fs'),path=require('path');
 const vl=require('../web/data/v230-verb-limits.js'),ratification=require('../web/data/v170-owner-ratification.js');
 const g=require('../web/grammar-engine.js'),M=require('../web/data/master-vocabulary.js').entries;
-const later=M.filter(e=>e.id>='V003751'&&['V1','V2','V3'].includes(e.pos));
+const later=M.filter(e=>e.id>='V003751'&&e.id<='V004500'&&['V1','V2','V3'].includes(e.pos));
 const rows=vl.rows();assert.strictEqual(rows.length,36);assert.deepStrictEqual(rows.map(r=>r.masterId).sort(),later.map(e=>e.id).sort());
 for(const r of rows){for(const k of ['tameNi','youNiSuru','youNiSuruNegative','passive','deliberate'])assert(['ALLOW','EXCLUDE'].includes(r[k]),r.verb+' '+k);
  if(r.group!=='VOLITIONAL')assert(r.deliberate==='EXCLUDE'&&r.tameNi==='EXCLUDE'&&r.youNiSuru==='EXCLUDE',r.verb);}

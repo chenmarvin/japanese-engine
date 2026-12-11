@@ -2402,3 +2402,28 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - The v2.40 verbs are not in Master yet. They are generated once promoted (F24-004).
 - **Tests:** `npm test` passes.
 - No owner sheets are open. Next: F24-004 promotion, which needs the owner's explicit authorization.
+
+## v2.40 — F24-004: 750 words promoted into Master (2026-12-12)
+
+- **Authorization:** the owner authorized the promotion on 2026-12-12 ("Yes", in reply to the question naming V004501–V005250 on the feature branch).
+- **Package:** `web/data/v240-promotion.js` uses the shared `promotion-pipeline.js`, as v2.20 did:
+  - gates: owner ACCEPT, no pending confirmation, no blocking check, no duplicate of Master V000001–V004500;
+  - result: 750/750 ready; N3 698, N4 31, N5 21;
+  - entries keep `alsoWritten` (60), `searchSpellings` (49) and `spellingNote`.
+- **Script:** `scripts/v240-promote.js`, modeled on `scripts/v220-promote.js`. It refuses to write into the repository without `--authorized`.
+  - It writes `web/data/n3-batch009-v240.js` and `n3-batch009-v240-examples.js`.
+  - It wires them into `master-vocabulary.js` (corpus `JE-MASTER-VOCABULARY-N3-5250`; `developmentExpansion` v2.40.0, `previousExpansion` v2.20.0) and `index.html`.
+- **Rehearsal first:** the promotion ran in a scratch `git worktree` and the full `npm test` passed there before the real run. The worktree was then removed.
+- **Baseline binding (AC-F24-004-04):** frozen v2.20/v2.30 results read Master up to V004500:
+  - `v230-grammar-engine` (verb counts and hash) and `v230-verb-limits` (the 36 v2.20 verbs);
+  - `v220-promotion` (the v2.20 slice, N3 count, and `previousExpansion` after v2.40);
+  - `v180-grammar-patterns` excludes the v2.20/v2.40 example files from its v1.80 selection count.
+  - `tests/helpers/current-corpus.js` has `promotedV240` (5,250); `v190-n3-level-app` N3 filter is 3,078.
+- **New test:** `tests/v240-promotion.test.js` covers:
+  - the package before and after promotion, and that both batch files are reproducible;
+  - corpus identity, and the owner wording (音読み, 香る, ウィスキー/ウイスキー);
+  - that every new verb has its owner limits row and the table drives the engine;
+  - conjugation and grammar generation for the new words, and progress, goals, plans and sessions;
+  - **AC-F24-004-07:** a default Planned Session fingerprint over all 5,250 words (dc3c3a09…), with no N3 pattern by default and v2.40 words present. The v2.10/v2.20 pin in `v210-practice-sessions` stays on V000001–V003750.
+- **Tests:** `npm test` passes.
+- Next: R24-003 (version 2.40.0) and R24-004 (release acceptance), each needing owner approval.
