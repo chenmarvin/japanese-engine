@@ -2009,3 +2009,10 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - 389 registered test commands.
 - Estimated owner workload: about 6–7 sheets.
 - Next: the owner's decisions on OD-1 to OD-8. Implementation starts only after approval.
+
+## v2.30 — R23-001 requirements approved; R23-002 documentation; F23-006 verifier (2026-12-11)
+
+- Owner approval: "Accept all your recommendations" (OD-1 to OD-8). Document status APPROVED. Implementing the approved scope is authorized. Any merge, the version change, tag and release each need explicit owner approval.
+- R23-002: README, roadmap (new v2.30 section) and `PROJECT_MEMORY.md` describe v2.20.0 as released and v2.30 as current. Draft release notes `docs/releases/v2.30.0.md`.
+- F23-006 AC-01: `scripts/v170-verify-local.js` accepts `feature/v2.30-*` branches.
+- Work branch `feature/v2.30-n3-grammar-and-notes`, from the requirements branch.

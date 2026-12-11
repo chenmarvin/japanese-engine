@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v2.20.0 is the latest release (section below).
+Current status: v2.20.0 is the latest release; v2.30 is in development (sections below).
 
 ### v1.50 integrated learning
 
@@ -249,3 +249,18 @@ Requirements baseline: `docs/requirements/v2.20-requirements.md` (approved 2026-
 - [x] F22-004 — Promotion into Master (owner authorization 2026-12-10): V003751–V004500, corpus 4,500; learning in the app.
 - [x] R22-003 — Version identity 2.20.0 (owner approval 2026-12-10).
 - [x] R22-004 — Release acceptance: npm test, 15-stage local verifier and GitHub CI run 48518454099 passed on `2673b8e`; merged as `de81749` (PR #95, tree identical to `0c03ea9`, CI run 48519650464); tag `v2.20.0`; GitHub Release published 2026-12-10.
+
+## v2.30 — N3 grammar completion and the owner's teaching notes (in development)
+
+Requirements baseline: `docs/requirements/v2.30-requirements.md` (approved 2026-12-11; the owner accepted every recommendation, OD-1 to OD-8). The scope is the 20 N3 patterns deferred in v2.10 (GP000049 onward) and usage notes from the owner's recorded teaching notes; no vocabulary expansion.
+
+- [x] R23-001 — Requirements baseline approved (2026-12-11).
+- [x] R23-002 — Documentation alignment: README, roadmap, project memory and requirements describe v2.20.0 as released and v2.30 as current; draft release notes `docs/releases/v2.30.0.md` (2026-12-11).
+- [ ] F23-006 — Tooling: verifier on `feature/v2.30-*` (done 2026-12-11), CI through the v2.30 PR; shared pipelines with earlier outputs unchanged.
+- [ ] F23-001 — The 20 patterns in the registry with detection rules and near-miss tests.
+- [ ] F23-002 — Explanations, examples and Help topics (owner grammar sheets).
+- [ ] F23-003 — Generators and Practice for the CF-buildable patterns (generation sheet); N3 session option only.
+- [ ] F23-004 — Usage notes from the re-scanned teaching notes (owner usage sheets).
+- [ ] F23-005 — ファックス romaji correction (confirmation sheet).
+- [ ] R23-003 — Version identity 2.30.0 (needs owner approval).
+- [ ] R23-004 — Release acceptance.

@@ -89,7 +89,7 @@ function main() {
     summary.branch = run('git', ['branch', '--show-current']);
     // v1.70 development branch, or a v1.80 / v1.90 / v2.00 / v2.10 feature branch (F9-006 2026-12-04; v2.00 AC-F20-007-01,
     // 2026-12-05; v2.10 AC-F21-007-01, 2026-12-07).
-    if (!/^feature\/(v1\.(70-integrated-learning|[89]0-[a-z0-9-]+)|v2\.[012]0-[a-z0-9-]+)$/.test(summary.branch)) throw new Error('Expected feature/v1.70-integrated-learning or a feature/v1.80-* / v1.90-* / v2.00-* / v2.10-* / v2.20-* branch');
+    if (!/^feature\/(v1\.(70-integrated-learning|[89]0-[a-z0-9-]+)|v2\.[0123]0-[a-z0-9-]+)$/.test(summary.branch)) throw new Error('Expected feature/v1.70-integrated-learning or a feature/v1.80-* / v1.90-* / v2.00-* / v2.10-* / v2.20-* / v2.30-* branch');
     if (run('git', ['status', '--porcelain', '--untracked-files=all'])) throw new Error('Clean working tree required; commit or preserve existing work before running');
     env.V170_REVIEW_SOURCE_COMMIT = summary.sourceCommit;
     fs.mkdirSync(path.join(directory, 'review-output'));
