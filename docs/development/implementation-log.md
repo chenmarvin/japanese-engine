@@ -2229,3 +2229,12 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **V230-USAGE-CONFIRM-SHEET-001:** UN000640 欲しい ACCEPT; the grammarRefs link to GP000063 is kept.
 - **Status:** all 65 v2.30 grammar items (20 Help topics, HT000108–127) and all 52 v2.30 usage notes (UN000589–640) are learner-facing. No owner sheets are open.
 - **Tests:** v230 grammar-review and usage-notes tests updated (confirmed wording checked); the full suite passes.
+
+## v2.30 — F23-003 wiring: Practice, Rule Explanations and the N3 session option (2026-12-11)
+
+- **Planned Sessions** (`planned-session.js`): the N3 pool is now the v2.10 and v2.30 generative N3 patterns (`V230_IDS` joins `V210_IDS`, `V230_VARIANTS` joins the variant lookup). They are offered only when the learner turns on **Include N3 grammar**. Default sessions are unchanged: the v2.20 fingerprint d15b3a66… still holds.
+- **Practice** (`app.js`, `practice-engine.js`): manual Practice offers 36 grammar patterns (was 31). Prompts for GP000061, GP000063 and GP000064 name the target shape and the polite form (for example "negative, polite (～ないでほしいです)", "in the middle of, polite (Vているところです)"), because the answers end in です.
+- **Rule Explanations** (`rule-explanation.js`): a v2.30 branch checks the answer against the engine output under the merged verb limits and cites the pattern's v2.30 Help topic (HT000108, 111, 120, 122 or 123).
+- `index.html` cache keys bumped to `v=2300` for the changed scripts.
+- **Tests:** `tests/v230-practice-sessions.test.js` is new and is in `npm test`. It covers 4,580 word/variant items, all explained; the limits and exclusions; the prompts; N3-on/off sessions and restore; and the page itself. The v2.10 Practice option count is now 36. The full suite passes, and so do the non-`npm test` tests that load these files (their results are unchanged).
+- **Docs:** requirements status for F23-002 to F23-005 brought up to date; draft release notes `docs/releases/v2.30.0.md` filled in, apart from Verification.
