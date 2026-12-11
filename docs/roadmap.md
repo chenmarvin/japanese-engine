@@ -279,4 +279,4 @@ Requirements baseline: `docs/requirements/v2.40-requirements.md` (approved 2026-
 - [x] F24-005 — Verb limits for the new verbs (V240-VERB-LIMITS-SHEET-001, 128 ACCEPT, imported 2026-12-12).
 - [x] F24-006 — デモ (V004167) meaning correction (V240-CORRECTION-SHEET-001 ACCEPT, applied 2026-12-12).
 - [x] R24-003 — Version identity 2.40.0 (owner approval 2026-12-12).
-- [ ] R24-004 — Release acceptance.
+- [x] R24-004 — Release acceptance (on `a5daf43`, 2026-12-12: tests, local verifier, CI 48833280535).

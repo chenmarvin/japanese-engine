@@ -2435,3 +2435,13 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - `tests/v230-version-identity.test.js` was renamed to `tests/v240-version-identity.test.js` and now pins 2.40.0. The retirement is recorded in `docs/development/retired-tests.md`.
 - Same pattern as v2.30 (ab1528e). `npm test` passes.
 - Next: R24-004 release acceptance.
+
+## v2.40 — R24-004: release acceptance (2026-12-12)
+
+- Release acceptance on `a5daf43` (version 2.40.0), which is also the pushed branch head:
+  - AC-01: full `npm test` (401 commands) passes.
+  - AC-02: `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at a5daf43649485389dffa7996ff591475ea2dbe5d"). It ran in a clean worktree on a temporary branch `feature/v2.40-verify-a5daf43`; both were removed afterwards.
+  - AC-03: GitHub CI run 48833280535 passes on `a5daf43`.
+  - AC-04: release notes `docs/releases/v2.40.0.md` give the counts and owner decisions; the Verification section is now filled in.
+- Requirements, roadmap and `PROJECT_MEMORY.md` updated. The commits after `a5daf43` change documentation only.
+- Next: merge PR #101, then tag `v2.40.0` and publish the GitHub Release. Each needs explicit owner approval.
