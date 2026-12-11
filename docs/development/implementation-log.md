@@ -2427,3 +2427,11 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - **AC-F24-004-07:** a default Planned Session fingerprint over all 5,250 words (dc3c3a09…), with no N3 pattern by default and v2.40 words present. The v2.10/v2.20 pin in `v210-practice-sessions` stays on V000001–V003750.
 - **Tests:** `npm test` passes.
 - Next: R24-003 (version 2.40.0) and R24-004 (release acceptance), each needing owner approval.
+
+## v2.40 — R24-003: version identity 2.40.0 (2026-12-12)
+
+- Owner approval of the version change: 2026-12-12 ("Yes").
+- `package.json` reads 2.40.0, and so do the browser title, header and footer in `web/index.html`.
+- `tests/v230-version-identity.test.js` was renamed to `tests/v240-version-identity.test.js` and now pins 2.40.0. The retirement is recorded in `docs/development/retired-tests.md`.
+- Same pattern as v2.30 (ab1528e). `npm test` passes.
+- Next: R24-004 release acceptance.
