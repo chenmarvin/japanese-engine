@@ -259,7 +259,7 @@ Requirements baseline: `docs/requirements/v2.30-requirements.md` (approved 2026-
 - [ ] F23-006 — Tooling: verifier on `feature/v2.30-*` (done 2026-12-11), CI through the v2.30 PR; shared pipelines with earlier outputs unchanged.
 - [x] F23-001 — The 20 patterns in the registry with detection rules and near-miss tests (2026-12-11).
 - [ ] F23-002 — Explanations, examples and Help topics (owner grammar sheets). Drafted; V230-GRAMMAR-SHEET-001/002 with the owner (2026-12-11).
-- [ ] F23-003 — Generators and Practice for the CF-buildable patterns (generation sheet); N3 session option only.
+- [ ] F23-003 — Generators and Practice for the CF-buildable patterns (generation sheet); N3 session option only. Generators done; V230-GRAMMAR-SHEET-003 with the owner (2026-12-11).
 - [ ] F23-004 — Usage notes from the re-scanned teaching notes (owner usage sheets).
 - [ ] F23-005 — ファックス romaji correction (confirmation sheet).
 - [ ] R23-003 — Version identity 2.30.0 (needs owner approval).

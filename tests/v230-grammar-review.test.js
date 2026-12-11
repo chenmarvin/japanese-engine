@@ -43,15 +43,18 @@ assert(/not an obligation/.test(en('GP000056'))&&/理應/.test(zh('GP000056')));
 assert(/男らしい/.test(en('GP000057'))&&/静かなら静かなほど/.test(en('GP000062')));
 // Items and sheets: sheet 1 = GP000049–060 (27 rows), sheet 2 = GP000061–068 (31 rows).
 const items=review.items();
-assert.strictEqual(items.length,58);
+// Sheet 3: the seven F23-003 generation decisions.
+assert.strictEqual(items.length,65);
+assert.deepStrictEqual(items.filter(i=>i.kind==='GENERATION').map(i=>i.id),['GP000049-deliberateLimits','GP000049-scope','GP000052-zuNiForms','GP000061-taBakariStative','GP000063-teHoshiiScope','GP000064-answerForms','GP000064-progressiveInstant']);
+assert(items.every(i=>review.SHEET_OF(i.gpId,i)===(i.kind==='GENERATION'?3:+i.gpId.slice(2)<=60?1:2)));
 assert.strictEqual(items.filter(i=>i.kind==='EXPLANATION').length,20);
 for(const i of items.filter(i=>i.kind==='EXAMPLE'))assert(/kana line OK; detected as GP\d{6}/.test(i.checks),i.id);
 const done=new Set(review.history().map(e=>e.sheetId)),live=new Map(items.map(i=>[i.id,i]));
-for(const [id,n] of [['V230-GRAMMAR-SHEET-001',27],['V230-GRAMMAR-SHEET-002',31]]){if(done.has(id))continue;
+for(const [id,n] of [['V230-GRAMMAR-SHEET-001',27],['V230-GRAMMAR-SHEET-002',31],['V230-GRAMMAR-SHEET-003',7]]){if(done.has(id))continue;
  const t=ratification.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets',id+'.csv'),'utf8'));
  assert.deepStrictEqual(t[0],[...review.COLUMNS]);assert.strictEqual(t.length-1,n);
  for(const c of t.slice(1)){assert.strictEqual(c[review.COLUMNS.indexOf('snapshot')],'sha256:'+review.snapshot(live.get(c[2])),c[2]);
-  assert.strictEqual(review.SHEET_OF(c[4],live.get(c[2])),id.endsWith('001')?1:2);}}
+  assert.strictEqual(review.SHEET_OF(c[4],live.get(c[2])),+id.slice(-3));}}
 // Help: nothing is learner-facing before owner acceptance; the browser file carries accepted content only.
 const st=review.status(),browser=require('../web/data/v230-grammar-browser.js');
 assert.strictEqual(help.length,71+require('../web/data/v210-grammar-browser.js').topics.length+require('../web/data/v220-grammar-browser.js').topics.length+browser.topics.length);

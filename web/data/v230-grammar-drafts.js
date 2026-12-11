@@ -135,8 +135,17 @@ const PATTERNS=[
 ];
 // IDs continue after v2.20's SG000053 (OD-4).
 const FIRST_SG=54;
-// v2.30 F23-003: generation decisions for the generation sheet (filled when the generators are drafted).
-const GENERATION=[];
+// v2.30 F23-003: generation decisions Claude made (OD-3 b), for V230-GRAMMAR-SHEET-003. Counts are over the 696 Master
+// verbs (tests/v230-grammar-engine.test.js).
+const GENERATION=[
+ {gpId:'GP000049',key:'scope',text:'Generated (OD-3): 使役Vてください, ～ずに, ～たばかり, ～てほしい (with ～ないでほしい) and ～ところだ (Vる, Vている and Vた). Not generated: ～はずだ and ～ば～ほど, which need a meaning check Master cannot supply (an expectation based on evidence; a gradable outcome), and the other 13 patterns, which attach to nouns or whole clauses. Those 15 are taught with explanations and examples only.'},
+ {gpId:'GP000049',key:'deliberateLimits',text:'使役Vてください and ～ところだ need a deliberate action, so they are generated only for verbs your verb limits (V210-VERB-LIMITS-SHEET-001) allow with ～ようにする, minus the v2.20 default context-free exclusions (分かる, できる, 忘れる …, V220-GRAMMAR-CONFIRM-SHEET-002) and harmful acts. Honorific and humble verbs are not generated for 使役Vてください, nor are ～合う verbs, whose causative is also an ordinary verb (付き合わせる, 話し合わせる). The 36 verbs added in v2.20 (V003751 onward) have had no verb-limit review, so they are not generated for these two patterns until they are reviewed. Result: 447 of 696 verbs for 使役Vてください and 449 for ～ところだ. As in v2.20, these are default safeguards, not grammatical prohibitions.'},
+ {gpId:'GP000052',key:'zuNiForms',text:'～ずに is generated for every verb except ある (あらずに is archaic), from the controlled ない form: する verbs take せずに (勉強せずに) and 来る takes 来ずに. Harmful acts are kept, because ～ずに means not doing them (殴らずに). Result: 695 of 696 verbs.'},
+ {gpId:'GP000061',key:'taBakariStative',text:'～たばかり needs a completed event, so the stative verbs on the v2.20 default list (ある, いる, 要る, できる, 分かる, 違う, 異なる, 関する, 対する, 属する, 反する) and harmful acts are not generated. Result: 677 of 696 verbs.'},
+ {gpId:'GP000063',key:'teHoshiiScope',text:'～てほしい and ～ないでほしい are generated for every verb except honorific and humble verbs and harmful acts. Verbs for events and states are kept, because the pattern also wishes for events (雨が降ってほしい, 早く春になってほしい). Result: 675 of 696 verbs for each variant.'},
+ {gpId:'GP000064',key:'progressiveInstant',text:'～ているところだ needs an action that takes time. With change-of-state and movement verbs, ～ている means the resulting state (着いている, 行っている), so these are not generated for the Vている variant: 着く, 届く, 到着する, 出発する, 死ぬ, 結婚する, 離婚する, 卒業する, 入学する, 入院する, 退院する, 入る, 出る, 決める, 決まる, 見つける, 見つかる, 落ちる, 消える, 始まる, 終わる, 止まる, 忘れる, 知る, 気付く, やめる, 止める, 乗る, 降りる, 行く, 来る, 帰る, 戻る, 出かける, 着る, 座る and 立つ. They are still generated with Vる and Vた＋ところだ where the deliberate-action filter allows it. Result: 430 verbs for Vている.'},
+ {gpId:'GP000064',key:'answerForms',text:'Practice answers: 使役Vてください as a request; ～たばかり, ～てほしい and ～ところだ in the polite form (～たばかりです, ～てほしいです, ～ところです), as in the examples; ～ずに as the connecting form (食べずに). Both kanji and kana answers are accepted. The five patterns join the existing N3 Practice and session option; default sessions do not change.'},
+];
 let cache=null;
 // IDs, Master links and the registry text for each item; fails if a word is not in Master.
 function prepare(){

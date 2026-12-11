@@ -11,7 +11,7 @@ const v230=gp.patterns.slice(48);
 assert.deepStrictEqual(v230.map(p=>p.key),deferred.map(c=>c.key));
 assert.deepStrictEqual(v230.map(p=>p.id),Array.from({length:20},(_,i)=>'GP'+String(49+i).padStart(6,'0')));
 assert.strictEqual(gp.patterns.length,68);
-for(const p of v230){assert.strictEqual(p.jlpt,'N3');assert.strictEqual(p.curriculumLevel,'N3-provisional');assert.strictEqual(p.generation,'detection-only');assert(p.labelZhTW&&p.labelEn&&p.patternJa);}
+for(const p of v230){assert.strictEqual(p.jlpt,'N3');assert.strictEqual(p.curriculumLevel,'N3-provisional');assert.strictEqual(p.generation,['saseteKudasai','zuNi','taBakari','teHoshii','tokoroDa'].includes(p.key)?'generative':'detection-only');assert(p.labelZhTW&&p.labelEn&&p.patternJa);}
 assert.strictEqual(crypto.createHash('sha256').update(JSON.stringify(gp.patterns.slice(0,48))).digest('hex'),'322307fcf672ee87e2a4f4118f50c32fdc09233497e5857a6cc4e81d5fe7f3dc','GP000001–048 registry unchanged');
 // AC-02: owner-corrected forms (V210-GRAMMAR-SELECTION-SHEET-001).
 assert(gp.getByKey('zuNi').patternJa.includes('せずに')&&gp.getByKey('zuNi').patternJa.includes('来ずに'));

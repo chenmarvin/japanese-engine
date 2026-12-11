@@ -2079,3 +2079,30 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - Help-count tests now include the v2.30 topics.
 - **Sheets issued:** `docs/reviews/owner-sheets/V230-GRAMMAR-SHEET-001.csv` (GP000049–060: 12 explanations, 15 examples) and `-002.csv` (GP000061–068: 8 explanations, 23 examples). Generation decisions (F23-003) will go on sheet 003.
 - **Tests:** new `tests/v230-grammar-review.test.js`; `npm test` passes.
+
+## v2.30 — F23-003: generators for five patterns; generation sheet 003 (2026-12-11)
+
+- **Engine** (`web/grammar-engine.js`, `applyV230`, OD-3 b): `V230_IDS` = GP000049 使役Vてください, GP000052 ～ずに, GP000061 ～たばかり, GP000063 ～てほしい (variant `negative`: ～ないでほしい) and GP000064 ～ところだ (variants: default Vる, `progressive` Vている, `completed` Vた).
+  - Every output is a controlled CF form plus a fixed tail: CF012, CF003, CF005, CF009 and CF001.
+    - ずに: する → せずに; 来る → 来ずに (from こない).
+    - Default answers are polite, as in the examples; `polite:false` gives the plain form.
+  - These five are now `generative` in the registry. ～はずだ and ～ば～ほど stay detection-only (OD-3 note).
+  - `applyAll` adds them only with `includeV230`.
+- **Safeguards.** These are default context-free exclusions, put to the owner on V230-GRAMMAR-SHEET-003; they are not grammatical prohibitions.
+  - 使役Vてください and ～ところだ use the owner's ようにする verb limits, then the v2.20 NONCONTROL list, then the harmful-act list.
+  - The 36 v2.20 verbs (V003751+) have had no verb-limit review, so these two patterns do not generate them. This gap also applies to v2.20's volitional generators, which treat unreviewed verbs as allowed; it is put to the owner on the same sheet.
+  - Honorific and humble verbs are not generated for 使役Vてください or ～てほしい.
+  - Causatives ending in 合わせる (付き合わせる, 話し合わせる) are homographs of lexical verbs, so they are not generated.
+  - ～たばかり skips the v2.20 stative list.
+  - ～ているところだ skips 37 change-of-state and movement verbs, whose ～ている is resultative (着いている, 行っている).
+  - ～ずに skips only ある (あらずに is archaic).
+  - Results over 696 verbs: 447 / 695 / 677 / 675 (×2) / 449, 430, 449.
+- **Tests:** new `tests/v230-grammar-engine.test.js` covers:
+  - spot checks;
+  - closed-until-limits behaviour;
+  - every Master verb either generates the pattern with a kana reading, in a form the v2.30 rule detects in a frame, or is refused by a named safeguard;
+  - pinned counts;
+  - the 31 earlier generators and their variants hash-unchanged over 4,500 words × polite/plain (hash taken before v2.30);
+  - the `includeV230` gating.
+- **Sheet issued:** `V230-GRAMMAR-SHEET-003.csv` (7 generation decisions).
+- **Not yet done (AC-F23-003-04/05):** Practice and the N3 session option. They will be wired once the owner accepts sheet 003, so that only owner-accepted rules reach learners. `npm test` passes.
