@@ -32,4 +32,4 @@ assert.strictEqual(c.expected('V001784','exampleKana',shiken.from),shiken.to);
 // Import refuses re-import and ambiguous answers.
 const fs=require('fs'),path=require('path');
 assert.throws(()=>c.importSheet(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V180-CORRECTION-SHEET-002.csv'),'utf8'),{reviewDate:'2026-12-04'}),/already imported/);
-console.log('PASS: master corrections — 196 ratified corrections (23 POS, 1 kana, 1 example kana, 170 zh-TW, 1 romaji) applied and traceable');
+console.log('PASS: master corrections — '+reg.length+' ratified corrections (23 POS, 1 kana, 1 example kana, 170 zh-TW, 1 romaji'+(rewords.length?', '+rewords.length+' meaning rewords':'')+') applied and traceable');

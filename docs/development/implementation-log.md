@@ -2342,3 +2342,23 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Effective entries (`web/data/v240-effective-entries.js`, `web/data/v240-confirm-sheets.js`):** 750 accepted, 101 revised. 7 are blocked until their waivers are confirmed. A simulated all-ACCEPT confirmation gives 0 blocked and 0 pending; the simulated store was removed afterwards.
 - **Tooling:** `scripts/v240-review-sheets.js` gains `confirm-export` and `confirm-import`, and its status shows the effective counts.
 - **Tests:** new `tests/v240-owner-review.test.js` passes both before and after a simulated confirmation.
+
+## v2.40 — V240-CONFIRM-SHEET-001 and V240-CORRECTION-SHEET-001 imported (2026-12-12)
+
+- **Returned:** both sheets were filled in place (`Zone.Identifier` files deleted).
+  - V240-CONFIRM-SHEET-001: 18 ACCEPT.
+  - V240-CORRECTION-SHEET-001: 2 ACCEPT.
+  - Both imported with review date 2026-12-12.
+- **Narrow waivers (binding notes on rows 3, 6, 7, 10, 11, 15 and 17, "limit the exception to this exact entry/field and wording"):**
+  - The shared `effective-entries-pipeline.js` gains `waiveScope`. A scoped waiver removes the flag only while every translation that contains kana is a confirmed field with exactly the confirmed wording, and no translation is empty or a placeholder. Otherwise the flag stays.
+  - All seven v2.40 waivers are scoped. The v2.20 waivers (unscoped) behave as before, and `tests/v220-owner-review.test.js` passes.
+- **ウイスキー (row 8):** the note asks that the alternate be displayed as its own spelling and reading, not with the primary mora sequence, and search-only if the schema cannot represent that.
+  - The word page lists `alsoWritten` spellings as written, and search reads the spelling itself. A katakana alternate therefore shows its own reading (ウイスキー). The entry keeps kana ウィスキー and romaji wisukii.
+  - It stays a shown alternate. The test asserts these values.
+- **The other notes** confirm the proposed changes and need no further change: にも関わらず stays shown, 畏まりました and 何故なら are search-only, 名字 is shown, ソファ is search-only, plus the 解く / ほどく / ほどける / 蛙 notes and the ごめんください punctuation.
+- **Effective entries:** 750 accepted, 101 revised by note, 0 blocked, 0 awaiting confirmation; 7 entries pass by scoped waivers.
+- **F24-006 applied:** `scripts/v180-master-corrections.js apply` regenerated `web/data/n3-batch008-v220.js`.
+  - The only change is V004167 デモ: "demonstration (protest); demo (of a product or software)" / 「示威遊行；（產品、軟體的）示範展示」.
+  - The overlay and the v1.70 batches are unchanged.
+  - `tests/v240-master-correction.test.js` reports the meanings as reworded.
+- No owner sheets are open. Next: F24-005 verb-limits sheet; F24-004 promotion needs the owner's authorization.

@@ -119,7 +119,9 @@ const REVIEW=Object.freeze({
 });
 const SEARCH='; the spelling is not shown to learners, but stays a search-only spelling so that searching it still finds the word';
 const waiver=(word,what,quoted,apply)=>({kind:'CHECK',change:word+': '+what+' (your wording), with the TRANSLATION_INVALID check (Japanese kana in a translation) waived for this entry only',
- why:'Your wording quotes '+quoted+' on purpose; the check otherwise keeps the entry from promotion.',apply,waive:['TRANSLATION_INVALID']});
+ why:'Your wording quotes '+quoted+' on purpose; the check otherwise keeps the entry from promotion.',apply,waive:['TRANSLATION_INVALID'],waiveScope:true});
+// waiveScope (owner notes on V240-CONFIRM-SHEET-001: "limit the exception to this exact entry/field and wording"): the
+// waiver holds only while the kana is in the confirmed field(s) with the confirmed wording (effective-entries-pipeline.js).
 const CONFIRM=Object.freeze([
  {ref:R(151),kind:'DISPLAY',change:'にもかかわらず: にも関わらず stays shown to learners as an alternate spelling (no change)',
   why:'Your note calls にも関わらず widely encountered and leaves search-only "if desired"; under the v2.20 display policy a common spelling is shown. Reply DEFER or a note if you prefer search-only.'},

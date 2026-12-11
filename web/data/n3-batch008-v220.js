@@ -11286,8 +11286,8 @@
    "romaji": "demo",
    "pos": "N",
    "meanings": {
-    "zh-TW": "示威遊行；（產品）展示",
-    "en": "demonstration (protest); demo"
+    "zh-TW": "示威遊行；（產品、軟體的）示範展示",
+    "en": "demonstration (protest); demo (of a product or software)"
    },
    "baseForm": "デモ",
    "tags": [

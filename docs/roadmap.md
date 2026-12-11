@@ -274,9 +274,9 @@ Requirements baseline: `docs/requirements/v2.40-requirements.md` (approved 2026-
 - [ ] F24-007 — Tooling: verifier on `feature/v2.40-*` (done 2026-12-11), CI through the v2.40 PR; shared pipelines with earlier outputs unchanged.
 - [x] F24-001 — Candidate continuation: the 110 overflow picks, then candidate 1,401 onward (2026-12-11).
 - [x] F24-002 — Selection and complete-entry drafts (750 words; V240-REVIEW-SHEET-001 to 019 issued 2026-12-11).
-- [ ] F24-003 — Owner review: review sheets 001–019 imported (750 ACCEPT, 2026-12-11); confirmation sheet V240-CONFIRM-SHEET-001 issued.
+- [x] F24-003 — Owner review: review sheets 001–019 (750 ACCEPT) and V240-CONFIRM-SHEET-001 (18 ACCEPT) imported (2026-12-12).
 - [ ] F24-004 — Promotion into Master (needs owner authorization) and app integration.
 - [ ] F24-005 — Verb limits for the new verbs (targeted sheet).
-- [ ] F24-006 — デモ (V004167) meaning correction (correction sheet V240-CORRECTION-SHEET-001 issued 2026-12-11).
+- [x] F24-006 — デモ (V004167) meaning correction (V240-CORRECTION-SHEET-001 ACCEPT, applied 2026-12-12).
 - [ ] R24-003 — Version identity 2.40.0 (needs owner approval).
 - [ ] R24-004 — Release acceptance.

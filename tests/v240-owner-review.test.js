@@ -43,6 +43,19 @@ for(const c of notes.CONFIRM.filter(c=>c.apply&&c.kind!=='CHECK')){
  for(const [k,v] of Object.entries(c.apply)){const got=k==='exZh'?x.example['zh-TW']:x[field[k]],was=k==='exZh'?d.example['zh-TW']:d[field[k]];
   if(accepted.has(c.ref))assert.strictEqual(got,v,c.ref+' '+k);else if(!(k==='exZh'&&notes.REVIEW[c.ref]&&notes.REVIEW[c.ref].exZh))assert.strictEqual(got,was,c.ref+' '+k+' waits');}
 }
+// Owner notes on V240-CONFIRM-SHEET-001: each waiver holds only for the exact confirmed field and wording.
+const {scopeHolds}=require('../web/data/effective-entries-pipeline.js');
+for(const c of waivers){
+ const x=JSON.parse(JSON.stringify(eff.entries.find(x=>x.ownerDecision===c.ref)));
+ assert(c.waiveScope,c.ref);assert.strictEqual(scopeHolds(x,c.apply),true,c.ref);
+ const k=Object.keys(c.apply)[0],path={en:['meanings','en'],zh:['meanings','zh-TW'],exEn:['example','en'],exZh:['example','zh-TW']}[k];
+ const y=JSON.parse(JSON.stringify(x));y[path[0]][path[1]]+='（改）';assert.strictEqual(scopeHolds(y,c.apply),false,c.ref+' changed wording');
+ const other=k==='exEn'?['meanings','en']:['example','en'],z=JSON.parse(JSON.stringify(x));
+ if(!(Object.keys(c.apply).includes(other[0]==='meanings'?'en':'exEn'))){z[other[0]][other[1]]+=' (ほか)';assert.strictEqual(scopeHolds(z,c.apply),false,c.ref+' kana elsewhere');}
+}
+// ウイスキー is shown as its own katakana spelling; the primary kana and romaji stay ウィスキー / wisukii.
+if(accepted.has(notes.CONFIRM.find(c=>c.apply&&c.apply.alt==='ウイスキー').ref)){const w=e('ウィスキー');
+ assert.deepStrictEqual([w.kana,w.romaji,w.alternateSpelling,w.searchSpelling],['ウィスキー','wisukii','ウイスキー',null]);}
 // Guidance notes (teach / distinguish) are recorded for a later release; their wording changes are applied as given.
 assert.deepStrictEqual(eff.guidance.map(g=>g.headword),['七夕','手洗い','寒波','手数']);
 console.log('v2.40 owner review: '+store.decisions.length+' decisions, '+eff.revisedByNote+' revised by note, '+notes.CONFIRM.filter(c=>!accepted.has(c.ref)).length+' awaiting confirmation');
