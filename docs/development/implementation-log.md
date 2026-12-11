@@ -2267,3 +2267,11 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - Approved scope: 750 words (V004501–V005250) in the v2.20 candidate order (110 overflow picks, then candidate 1,401 onward), v2.20 headword and level policies, a targeted verb-limits sheet for the new verbs, the デモ (V004167) meaning rewording on a correction sheet; no new grammar or usage notes; owner guidance on v2.40 sheets recorded for a later release; no Master-wide "usually kana" review.
 - Implementing the approved scope is authorized. Promotion into Master, merges, the version change, tag and release each need explicit owner approval.
 - Next: work branch `feature/v2.40-everyday-vocabulary` from the requirements branch; R24-002 documentation alignment and F24-007 tooling, then F24-001 continuation and F24-002 drafts.
+
+## v2.40 — R24-002 documentation; F24-007 verifier (2026-12-11)
+
+- Work branch `feature/v2.40-everyday-vocabulary`, from the requirements branch.
+- R24-002: README, roadmap (new v2.40 section) and `PROJECT_MEMORY.md` describe v2.30.0 as released and v2.40 as current. Draft release notes `docs/releases/v2.40.0.md`.
+- F24-007 AC-01: `scripts/v170-verify-local.js` accepts `feature/v2.40-*` branches.
+- No test reads these documents; code changes are limited to the verifier's branch rule.
+- Next: F24-001 candidate continuation (overflow picks, then candidate 1,401 onward) and F24-002 drafts; F24-006 デモ correction sheet alongside.
