@@ -2153,3 +2153,11 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - A test shows a synthetic ACCEPT adds the notes while UN000001–UN000588 stay byte-identical.
   - Sheets: `V230-USAGE-SHEET-001` (26 rows), `-002` (25 rows).
 - **Tests:** new `tests/v230-usage-notes.test.js`; `npm test` passes.
+
+## v2.30 — Owner decision on two usage-note additions (2026-12-11)
+
+- Claude asked whether two drafts should keep a point that goes beyond the owner's own note:
+  - UN000604 答案: Chinese 答案 means the correct answer, which in Japanese is 正解 or 答え.
+  - UN000631 ブラウス: 着る for upper-body clothes; はく for skirts, trousers and shoes.
+- The owner replied "I accept it." Both points stay in the drafts.
+- This settles what the drafts say. The notes still become learner-facing only after an ACCEPT on V230-USAGE-SHEET-001 or -002.
