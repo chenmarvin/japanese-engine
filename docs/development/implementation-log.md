@@ -2362,3 +2362,23 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - The overlay and the v1.70 batches are unchanged.
   - `tests/v240-master-correction.test.js` reports the meanings as reworded.
 - No owner sheets are open. Next: F24-005 verb-limits sheet; F24-004 promotion needs the owner's authorization.
+
+## v2.40 — F24-005: V240-VERB-LIMITS-SHEET-001 (2026-12-12)
+
+- **Module `web/data/v240-verb-limits.js`:** v2.30's code, columns, groups and flags (`v230-verb-limits.js`), for the 128 v2.40 verbs.
+  - The verbs are not in Master yet, so they come from the effective entries with the IDs promotion assigns (V004500 + order). After promotion, the module checks those IDs against Master.
+  - Claude's rows: VOLITIONAL 77, NONVOL 44, HARMFUL 6 (怒鳴る, 飛び降りる, 傷つける, 見捨てる, 犯す, ごまかす), HONORIFIC 1 (存じる).
+  - Often-accidental verbs (倒す, 漏らす, 突っ込む, 崩す, 逃がす) are drilled only with ないようにする and, where natural, the passive.
+  - Ichidan passives that look the same as the potential form are EXCLUDE unless the passive is very natural (与える, 求める, 話しかける, 見せる).
+  - 犯す's passive is EXCLUDE because of its sexual-violence sense.
+  - NOTE_DISPOSITIONS and OWNER_CONTEXT are empty until the sheet returns.
+- **Sheet:** `scripts/v240-verb-limits.js sheet` wrote V240-VERB-LIMITS-SHEET-001.csv (128 rows), in V230-VERB-LIMITS-SHEET-001's column layout.
+- **Engine (AC-F24-005-02):** no change. The Grammar Engine already refuses verbs after V003750 that have no row, for ために, Nに＋受身, ようにする, つもり, てみる, ことにする, 使役Vてください and ところだ.
+- **Browser table (AC-F24-005-03):** `scripts/v230-verb-limits.js browser` merges the v2.40 rows only once every row is confirmed, and adds `v240Confirmed` only then. Until then `v230-verb-limits-browser.js` is byte-identical, and the test checks that the v2.10 and v2.30 rows keep their hash.
+- **Check:** with a synthetic all-ACCEPT import, every ALLOW flag generates without error for all eight patterns.
+- **Tests:** new `tests/v240-verb-limits.test.js` covers:
+  - the rows, sheet and snapshots;
+  - the refusal while the sheet is open;
+  - the unchanged v2.10/v2.30 hash;
+  - the synthetic accepted table;
+  - a note holding a row until its disposition is recorded.
