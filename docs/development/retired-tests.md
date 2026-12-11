@@ -121,3 +121,5 @@
 - `tests/v170-practice-keyboard-browser.test.js`
 
 To re-check, run `node <file>` for each file listed here. A file that changes category should be noted in `docs/development/implementation-log.md`.
+- `tests/v220-version-identity.test.js` pins package version 2.20.0. It was replaced by `tests/v230-version-identity.test.js` at v2.30.0 (2026-12-11, owner approval of the version change).
+
