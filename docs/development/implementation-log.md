@@ -2106,3 +2106,20 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - the `includeV230` gating.
 - **Sheet issued:** `V230-GRAMMAR-SHEET-003.csv` (7 generation decisions).
 - **Not yet done (AC-F23-003-04/05):** Practice and the N3 session option. They will be wired once the owner accepts sheet 003, so that only owner-accepted rules reach learners. `npm test` passes.
+
+## v2.30 — F23-005: V001054 romaji correction sheet (2026-12-11)
+
+- **Cause:** the N4 batch 003 records build romaji from kana at load time (`roma()` in `web/data/n4-batch003.js`), and it does not handle the small katakana ァ: ファックス → `fuぁkkusu`. No other Master romaji contains kana.
+- **Mechanism (AC-F23-005-03):** a recorded, reproducible change. The generator itself is not patched, because that could silently change other records.
+  - The v1.80 corrections registry (`web/data/v180-master-corrections.js`) accepts a new field, `romaji`: the from-value must contain kana and the to-value must be lowercase ASCII. It also accepts `V230-CORRECTION-SHEET-nnn`.
+  - `scripts/v180-master-corrections.js apply` writes ratified romaji corrections into the generated overlay `v190-zh-tw-corrections.js` as `romajiById`. The key is written only when one exists, so the file is unchanged today. `n4-batch003.js` reads that overlay.
+  - Latent bug fixed in the same script: a v1.90 IDENTITY confirmation without a Master ID (V190-REVIEW-SHEET-016#40) would have written an `"undefined"` identity entry on the next `apply`. Such rows are now skipped, and the regenerated overlay is byte-identical to the committed one.
+- **Sheet:** `scripts/v230-romaji-correction.js export 1` wrote `V230-CORRECTION-SHEET-001.csv`, one row: V001054 romaji `fuぁkkusu` → `fakkusu`.
+- **Test:** new `tests/v230-master-correction.test.js`:
+  - no Master romaji contains kana except V001054 while the correction is pending;
+  - headword, kana and meanings are unchanged;
+  - the synthetic ACCEPT round trip works;
+  - kana to-values are refused;
+  - the overlay key and its gating are checked.
+
+  `npm test` passes.
