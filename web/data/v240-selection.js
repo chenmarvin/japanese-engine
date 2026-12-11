@@ -62,6 +62,7 @@ const SEARCH_ONLY=Object.freeze({
  '1012510':'若しかしたら is a rare spelling',
  '1012530':'若しかすると is a rare spelling',
  '1012630':'持て成し is a rare spelling',
+ '1012730':'軈て is a rare kanji',
  '1137720':'拉麺 is a rare spelling (v2.20 overflow pick)',
  '1146020':'檸檬 is a rare spelling (v2.20 overflow pick)',
  '1375820':'成る程 is a rare spelling (v2.20 overflow pick)',
