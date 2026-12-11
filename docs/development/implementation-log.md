@@ -2222,3 +2222,10 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
     - 間に合わせる: 使役Vてください, through the new `causativeRequest` key checked by GP000049 for v2.20 verbs.
 - **App wiring:** `scripts/v230-verb-limits.js browser` writes the merged table (v2.10 rows plus v2.30 rows, 181 verbs) as `JapaneseVerbLimits`. `index.html` loads it after the v2.10 file, and `planned-session.js`, `rule-explanation.js` and `app.js` prefer it. Reviewed v2.20 verbs return to the limited pools by their flags.
 - **Tests:** `npm test` passes.
+
+## v2.30 — second confirmation sheets imported (2026-12-11)
+
+- **V230-GRAMMAR-CONFIRM-SHEET-002:** 3 ACCEPT with no further changes. HT000110 (hearsay そうだ forms), HT000111 (する as the only ずに exception; 来ずに follows the rule) and HT000119 (のに対して clause forms) now use the confirmed wording. The owner asked to keep the existing ある exclusion from ずに generation; it is unchanged.
+- **V230-USAGE-CONFIRM-SHEET-001:** UN000640 欲しい ACCEPT; the grammarRefs link to GP000063 is kept.
+- **Status:** all 65 v2.30 grammar items (20 Help topics, HT000108–127) and all 52 v2.30 usage notes (UN000589–640) are learner-facing. No owner sheets are open.
+- **Tests:** v230 grammar-review and usage-notes tests updated (confirmed wording checked); the full suite passes.

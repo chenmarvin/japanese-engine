@@ -121,6 +121,39 @@
       "reviewDate": "2026-12-11",
       "snapshot": "0c5a43018af7955a073f184240251a8a3b4bf513e51acd9c1392850442d67690",
       "ownerNote": "Owner: Accept; Correct sentence-final forms for noun, verb and adjective predicates; positive/negative cause contrast and せいか explanation appropriate."
+    },
+    {
+      "sheetId": "V230-GRAMMAR-CONFIRM-SHEET-002",
+      "sheetRow": 1,
+      "itemId": "HT000110",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "snapshot": "e38a3a8b109edc17c244121f6ba69ab4006407b46a4a87860d8f15e01c918897",
+      "ownerNote": "Owner: Accept; Both revised explanations now correctly distinguish affirmative nonpast noun/na-adjective predicates with だ from their past and negative plain forms. Hearsay そうだ versus appearance そうだ is accurately explained; all examples are appropriate."
+    },
+    {
+      "sheetId": "V230-GRAMMAR-CONFIRM-SHEET-002",
+      "sheetRow": 2,
+      "itemId": "HT000111",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "snapshot": "dc4c4855d1f9affca8d9119179b22fbcfbc3abe6d90b0e17e6d64ae74c7d31d1",
+      "ownerNote": "Owner: Accept; The revised modern productive rule correctly distinguishes する→せずに from 来る→来ずに（こずに）, includes 勉強せずに and notes the literary/archaic あらずに. The comparison with ～ないで is appropriate in the stated without-doing sense. Retain the existing ordinary-verb generation exclusion for ある."
+    },
+    {
+      "sheetId": "V230-GRAMMAR-CONFIRM-SHEET-002",
+      "sheetRow": 3,
+      "itemId": "HT000119",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-11",
+      "snapshot": "a3c87d8c8fb610290613c756aecea9e12e0cea2a2321637ac80205cdc95c01cc",
+      "ownerNote": "Owner: Accept; Both revised explanations now explicitly cover affirmative nonpast, past and negative forms of noun and na-adjective predicates in contrast clauses. Target and contrast uses, noun modifier に対する and differentiation from にとって are accurate. Retain the linked examples."
     }
   ]
 }

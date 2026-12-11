@@ -35,9 +35,7 @@
   - Usage 003: UN000640 ACCEPT with clarification. Claude completed the wording (the wish for an event or state), so it waits on V230-USAGE-CONFIRM-SHEET-001. New tooling: `web/data/v230-usage-confirm.js` and `scripts/v230-usage-confirm.js`.
   - Verb limits 001: 36 ACCEPT. The notes are disposed in `NOTE_DISPOSITIONS`; five owner corrections become CONTEXT (not generated): 深まる／燃える／膨らむ ようにする and ないようにする, the 吸い込む passive, and 間に合わせる for 使役Vてください (new `causativeRequest` key).
   - The app now passes the merged limits table `web/data/v230-verb-limits-browser.js` (`JapaneseVerbLimits`) to Practice, Rule Explanations and Planned Sessions.
-- Sheets out:
-  - V230-GRAMMAR-CONFIRM-SHEET-002 (3 rows): `node scripts/v230-grammar-confirm.js import FILE --date D`.
-  - V230-USAGE-CONFIRM-SHEET-001 (1 row): `node scripts/v230-usage-confirm.js import FILE --date D`.
+- Third batch returned 2026-12-11 and imported: V230-GRAMMAR-CONFIRM-SHEET-002 (3 ACCEPT: HT000110, 111, 119) and V230-USAGE-CONFIRM-SHEET-001 (UN000640 ACCEPT). All v2.30 grammar (65 items, 20 Help topics) and all 52 usage notes are learner-facing. No owner sheets are open.
 - Next: wire Practice and the N3 session option for the five v2.30 generators, then R23-003/004. Version, merge, tag and release each need owner approval.
 - Recorded for a later release (OD-8): add the product or software demo sense to V004167 デモ's Master meaning (owner note on UN000616).
 

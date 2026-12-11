@@ -74,10 +74,10 @@ const acc={schema:review.SCHEMA,decisions:all.entries},bd=review.browserData(acc
 // (NO_CHANGE); the eleven explanations whose wording Claude completed stay held until V230-GRAMMAR-CONFIRM-SHEET-001.
 assert.strictEqual(review.accepted(acc,new Set()).length,27-1);
 assert.strictEqual(review.status(acc).notesAwaitingDisposition,0);
-// V230-GRAMMAR-CONFIRM-SHEET-001 (2026-12-11) confirmed eight; HT000110, 111 and 119 were reworded from its replies (sheet 002).
-const held1=['HT000110','HT000111','HT000119'];
-assert(held1.every(id=>!bd.topics.some(t=>t.id===id)));
-assert.strictEqual(bd.topics.length,12-held1.length);
+// V230-GRAMMAR-CONFIRM-SHEET-001 (2026-12-11) confirmed eight; HT000110, 111 and 119 were reworded from its replies and
+// confirmed on V230-GRAMMAR-CONFIRM-SHEET-002 (2026-12-11), so none is held.
+assert(['HT000110','HT000111','HT000119'].every(id=>bd.topics.some(t=>t.id===id)));
+assert.strictEqual(bd.topics.length,12);
 
 assert(bd.topics.every(t=>t.jlpt==='N3'&&t.curriculumLevel==='N3-provisional'&&t.aiDrafted&&t.gpRefs.length===1));
 // Held topics are checked through the drafts: HT000108 links two Core sentences (its SG000054 was rejected above); HT000110 links three.
@@ -88,11 +88,16 @@ const t112=bd.topics.find(t=>t.id==='HT000112');assert(t112&&t112.sentenceRefs.l
 assert.throws(()=>review.importSheet(fill(t=>{t[1][col('owner_decision')]='OK';}),{reviewDate:'2026-12-11',source:empty}),/ambiguous/);
 assert.throws(()=>review.importSheet(fill(t=>{for(const r of t.slice(1))r[0]='V220-GRAMMAR-SHEET-001';}),{reviewDate:'2026-12-11',source:empty}),/Not a V230 grammar sheet/);
 // Real sheets 001–003 (2026-12-11): all 65 ACCEPT with notes; 11 explanations await confirmation of Claude's wording.
-assert.deepStrictEqual({decided:st.decided,stale:st.stale,waiting:st.notesAwaitingDisposition,learnerFacing:st.learnerFacing},{decided:65,stale:0,waiting:0,learnerFacing:62});
-assert.deepStrictEqual(st.awaitingConfirmation,['HT000110','HT000111','HT000119']);
+assert.deepStrictEqual({decided:st.decided,stale:st.stale,waiting:st.notesAwaitingDisposition,learnerFacing:st.learnerFacing},{decided:65,stale:0,waiting:0,learnerFacing:65});
+assert.deepStrictEqual(st.awaitingConfirmation,[]);
+// Sheet 002 wording is live: だ only in the affirmative non-past; する the only ずに exception; のに対して clause forms.
+const tb=id=>browser.topics.find(t=>t.id===id);
+assert(/雨だったそうです/.test(tb('HT000110').summaryZhTW)&&/reported clause before it can be negative or past/.test(tb('HT000110').summaryEn));
+assert(/来ない→来ずに（こずに）/.test(tb('HT000111').summaryZhTW)&&/the one exception is する/.test(tb('HT000111').summaryEn));
+assert(/であるのに対して/.test(tb('HT000119').summaryZhTW)&&/静かではないのに対して/.test(tb('HT000119').summaryEn));
 // HT000122: the owner's replacement phrases from the confirmation reply, applied verbatim over the confirmed wording.
 const t122=browser.topics.find(t=>t.id==='HT000122');assert(/主語常用「が」/.test(t122.summaryZhTW)&&/its subject is often marked with が/.test(t122.summaryEn));
 const live2=review.accepted();assert.strictEqual(live2.find(i=>i.id==='SG000085').content.en,'It was my fault that everyone was inconvenienced.');
 assert.strictEqual(live2.find(i=>i.id==='SG000090').content.en,'The power went out right in the middle of cooking.');
-assert.strictEqual(browser.topics.length,17);
+assert.strictEqual(browser.topics.length,20);
 console.log('v2.30 grammar review: 20 explanations (HT000108–127), 38 SG examples (SG000054–091); '+st.decided+' decided, '+st.learnerFacing+' learner-facing');
