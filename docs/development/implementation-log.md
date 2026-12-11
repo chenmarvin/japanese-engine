@@ -2238,3 +2238,10 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - `index.html` cache keys bumped to `v=2300` for the changed scripts.
 - **Tests:** `tests/v230-practice-sessions.test.js` is new and is in `npm test`. It covers 4,580 word/variant items, all explained; the limits and exclusions; the prompts; N3-on/off sessions and restore; and the page itself. The v2.10 Practice option count is now 36. The full suite passes, and so do the non-`npm test` tests that load these files (their results are unchanged).
 - **Docs:** requirements status for F23-002 to F23-005 brought up to date; draft release notes `docs/releases/v2.30.0.md` filled in, apart from Verification.
+
+## v2.30 — version 2.30.0 and release acceptance (2026-12-11)
+
+- Owner approved the version change ("Yes"). `package.json` and the three browser labels in `index.html` now read 2.30.0. `tests/v220-version-identity.test.js` was retired in favour of `tests/v230-version-identity.test.js` (`docs/development/retired-tests.md`).
+- Release acceptance on `ab1528e`: full suite, local verifier (all stages) and CI run 48748230779 pass.
+- Draft release notes: Verification section filled in.
+- Next: merge PR #98, then tag `v2.30.0` and publish the GitHub Release. Each needs explicit owner approval.
