@@ -2123,3 +2123,33 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - the overlay key and its gating are checked.
 
   `npm test` passes.
+
+## v2.30 — F23-004: usage notes from the re-scanned teaching notes (2026-12-11)
+
+- **Scan (OD-6, AC-F23-004-01):** `web/data/v230-teaching-notes.js` classifies all 1,261 owner notes, using explicit rules on top of Claude's hand selection.
+  - Sources: v2.10 usage, usage-confirmation, grammar, grammar-confirmation and verb-limit sheets; v2.20 vocabulary, confirmation, grammar and grammar-confirmation sheets.
+  - Classes:
+
+    | Class | Notes |
+    |---|---|
+    | TEACHING | 52 |
+    | CONFIRMS_DRAFT | 464 |
+    | APPLIED_CORRECTION | 210 |
+    | SPELLING_DECISION | 26 |
+    | APPLIED_REVISION | 365 (grammar, usage and confirmation items, applied through their revision tables) |
+    | GENERATION_DECISION | 144 (verb limits) |
+
+  - The broader keyword scan (it now also matches "Distinguish", "separate" and "vs") flags 98 further vocabulary notes that Claude judged to be corrections or spelling decisions. They go on `V230-TEACHING-SCAN-SHEET-001`, where blank means the owner agrees and DRAFT asks for a usage note (`web/data/v230-teaching-scan-review.js`).
+  - Teaching notes found outside the v2.20 guidance pattern include 建つ／立つ, お坊さん, 解答／回答, 学期／楽器, 欲しがる／欲しい, 目を通す (also the owner's V220-CONFIRM-SHEET-001#1 note, "isolate the quoted phrase in a usage note"), and 痩せるために (V210-VERB-LIMITS-SHEET-001#34, "teach this as a grammatical observation only").
+- **Drafts (AC-02/03):** `web/data/v230-usage-note-drafts.js` has 51 notes, UN000589–UN000639, one per Master word, covering the 52 teaching notes. 通す covers two notes.
+  - Types: 38 CONTRAST, 4 REGISTER, 6 PATTERN, 3 COMPOUND.
+  - Every Japanese form quoted in the English is also in the Chinese (test).
+  - The 痩せる note carries `grammarRefs: ['GP000037']`.
+  - 13 partner words outside Master stay text only and are listed, for example ピアス, 伯父 and 滅菌.
+- **Review (AC-04/05):**
+  - `web/data/v230-usage-notes.js` uses the shared `usage-note-pipeline.js` (version V230, bound to Master ≤V004500).
+  - `scripts/v230-usage-notes.js` provides status, sheet, import, browser, scan-sheet and scan-import.
+  - `web/data/v230-usage-notes-browser.js` (accepted notes only; empty now) loads after v2.10's and merges into `JapaneseUsageNotes`.
+  - A test shows a synthetic ACCEPT adds the notes while UN000001–UN000588 stay byte-identical.
+  - Sheets: `V230-USAGE-SHEET-001` (26 rows), `-002` (25 rows).
+- **Tests:** new `tests/v230-usage-notes.test.js`; `npm test` passes.

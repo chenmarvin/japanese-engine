@@ -1,0 +1,64 @@
+'use strict';
+// v2.30 F23-004: usage notes from the owner's teaching notes on the v2.10 and v2.20 sheets (AC-F23-004-01..06).
+const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm');
+const scan=require('../web/data/v230-teaching-notes.js').prepare(),usage=require('../web/data/v230-usage-notes.js'),pl=require('../web/data/usage-note-pipeline.js');
+const ratification=require('../web/data/v170-owner-ratification.js'),sr=require('../web/data/v230-teaching-scan-review.js');
+// AC-01 (OD-6): every owner note on the v2.10 and v2.20 sheets is classified; 52 are teaching notes.
+assert.strictEqual(scan.notes.length,1261);
+assert.deepStrictEqual(scan.counts,{TEACHING:52,CONFIRMS_DRAFT:464,APPLIED_CORRECTION:210,SPELLING_DECISION:26,APPLIED_REVISION:365,GENERATION_DECISION:144});
+assert.strictEqual(new Set(scan.notes.map(n=>n.ref)).size,1261);
+// Notes named in the requirements are teaching notes: 建つ／立つ, お坊さん, 叔母／伯母, 申し訳ありません.
+const T=new Set(scan.notes.filter(n=>n.class==='TEACHING').map(n=>n.word.split(' ')[0]));
+for(const w of ['建つ','坊さん','叔母','申し訳','通す','V001126'])assert(T.has(w),w);
+// The broad scan's other flagged vocabulary notes go on the classification sheet.
+assert.strictEqual(scan.scanList.length,98);assert(scan.scanList.every(n=>n.kind==='vocabulary'&&n.class!=='TEACHING'));
+// AC-02/03: one draft per teaching note's word, UN000589 onward, four types, aligned text, Master links.
+const p=usage.prepare();
+assert.strictEqual(p.records.length,51);assert.strictEqual(p.undrafted,0);assert.strictEqual(p.accounted,52);
+assert.deepStrictEqual(p.records.map(r=>r.usageId),Array.from({length:51},(_,i)=>'UN'+String(589+i).padStart(6,'0')));
+const M=new Map(require('../web/data/master-vocabulary.js').entries.map(e=>[e.id,e]));
+for(const r of p.records){
+ assert(['CONTRAST','REGISTER','PATTERN','COMPOUND'].includes(r.type),r.usageId);
+ assert.strictEqual(M.get(r.masterId).japanese,r.headword);
+ for(const t of pl.japaneseTerms(r.en))assert(r.zhTW.includes(t),r.usageId+' '+t);
+ assert(r.zhTW.includes(r.headword)&&r.en.includes(r.headword),r.usageId);
+ assert(r.sourceNotes.every(s=>/^\[Claude: TEACHING note, /.test(s)));
+ for(const id of r.linkedMasterIds)assert(M.has(id)&&id!==r.masterId);
+}
+assert.deepStrictEqual(p.records.find(r=>r.masterId==='V001126').grammarRefs,['GP000037']);
+// Partners outside Master stay text only and are listed.
+assert.deepStrictEqual(p.unresolvedPartners.map(u=>u.split(':')[1].replace(/\(0\)$/,'')),['ピアス','蜂','伯父','初め','問題用紙','戦闘','トイレットペーパー','滅菌','フリーマーケット','クラッカー','痛める','伯母','ミリメートル']);
+// AC-05: nothing is learner-facing before the owner accepts it; sheets 001–002 carry all 51 drafts.
+const st=usage.status();assert.strictEqual(st.learnerFacing,0);
+const done=new Set(usage.history().map(e=>e.sheetId)),sheetRows=[];
+for(const [id,n] of [['V230-USAGE-SHEET-001',26],['V230-USAGE-SHEET-002',25]]){if(done.has(id))continue;
+ const t=ratification.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets',id+'.csv'),'utf8'));
+ assert.deepStrictEqual(t[0],[...usage.COLUMNS]);assert.strictEqual(t.length-1,n);sheetRows.push(...t.slice(1).map(c=>c[2]));
+ for(const c of t.slice(1))assert.strictEqual(c[usage.COLUMNS.indexOf('snapshot')],'sha256:'+usage.snapshot(p.records.find(r=>r.usageId===c[2])));}
+if(!done.size)assert.deepStrictEqual(sheetRows,p.records.map(r=>r.usageId));
+// The browser file carries accepted notes only, and merges after the earlier releases' notes (word page, Help search).
+const file=path.join(__dirname,'..','web','data','v230-usage-notes-browser.js');
+assert.strictEqual(fs.readFileSync(file,'utf8'),usage.renderBrowser(undefined,'scripts/v230-usage-notes.js'));
+const html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8');
+assert(html.indexOf('data/v210-usage-notes-browser.js')<html.indexOf('data/v230-usage-notes-browser.js'));
+// Synthetic ACCEPT of sheet 001: the notes merge into JapaneseUsageNotes with UN000001–UN000588 unchanged.
+const tab=ratification.parseCsv(ratification.toCsv(usage.prepareSheet({number:99,size:26,source:{schema:usage.SCHEMA,decisions:[]}}),usage.COLUMNS));
+const col=c=>usage.COLUMNS.indexOf(c);for(const r of tab.slice(1))r[col('owner_decision')]='ACCEPT';
+const csv=ratification.toCsv({rows:tab.slice(1).map(r=>Object.fromEntries(usage.COLUMNS.map((c,i)=>[c,r[i]])))},usage.COLUMNS);
+const imp=usage.importSheet(csv,{reviewDate:'2026-12-11',source:{schema:usage.SCHEMA,decisions:[]}});
+const acc={schema:usage.SCHEMA,decisions:imp.entries};assert.strictEqual(usage.accepted(acc).length,26);
+const ctx={};vm.createContext(ctx);ctx.globalThis=ctx;
+for(const f of ['v180-usage-notes-browser.js','v200-usage-notes-browser.js','v210-usage-notes-browser.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..','web','data',f),'utf8'),ctx);
+const before=JSON.stringify(ctx.JapaneseUsageNotes.notes);vm.runInContext(usage.renderBrowser(acc),ctx);
+const after=ctx.JapaneseUsageNotes;assert.strictEqual(Object.keys(after.notes).length,JSON.parse(before)&&Object.keys(JSON.parse(before)).length+26);
+for(const [k,v] of Object.entries(JSON.parse(before)))assert.deepStrictEqual(JSON.parse(JSON.stringify(after.notes[k])),v);
+assert(after.byMaster.V003761.includes('UN000590'));
+// The classification sheet: 98 rows, blank = agree; DRAFT requests are recorded.
+const scanFile=path.join(__dirname,'..','docs','reviews','owner-sheets','V230-TEACHING-SCAN-SHEET-001.csv');
+if(!sr.history().length){const t=ratification.parseCsv(fs.readFileSync(scanFile,'utf8'));assert.deepStrictEqual(t[0],[...sr.COLUMNS]);assert.strictEqual(t.length-1,98);
+ const c2=t.map(r=>[...r]);c2[1][sr.COLUMNS.indexOf('owner_decision')]='DRAFT';
+ const r2=sr.importSheet(ratification.toCsv({rows:c2.slice(1).map(r=>Object.fromEntries(sr.COLUMNS.map((c,i)=>[c,r[i]])))},sr.COLUMNS),{reviewDate:'2026-12-11',source:{schema:sr.SCHEMA,decisions:[]}});
+ assert.strictEqual(r2.entries.length,1);assert.deepStrictEqual(sr.draftRequests({schema:sr.SCHEMA,decisions:r2.entries}),[t[1][2]]);
+ c2[1][sr.COLUMNS.indexOf('owner_decision')]='YES';
+ assert.throws(()=>sr.importSheet(ratification.toCsv({rows:c2.slice(1).map(r=>Object.fromEntries(sr.COLUMNS.map((c,i)=>[c,r[i]])))},sr.COLUMNS),{reviewDate:'2026-12-11',source:{schema:sr.SCHEMA,decisions:[]}}),/blank, KEEP or DRAFT/);}
+console.log('v2.30 usage notes: 1,261 owner notes classified, 52 teaching notes → 51 drafts (UN000589–UN000639); '+st.learnerFacing+' learner-facing');
