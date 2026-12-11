@@ -55,11 +55,9 @@ An item counts as implemented only after its acceptance criteria and applicable 
 
 ## Status
 
-**Latest release: v2.20.0 (2026-12-10).** Master Vocabulary: 4,500 controlled records (JLPT N5–N4 curriculum plus three expansions; 2,380 words carry the N3 (provisional) level), each with one primary Core Example in Japanese, Traditional Chinese and English. v2.20 adds 750 everyday words Master lacked (V003751–V004500: 665 N3 (provisional), 72 N4 and 13 N5 basic words; words usually written in kana take their kana headword, and rare kanji notation such as 型録 finds the word in search without being shown), and completes the teaching of the N5/N4 grammar: 24 patterns gain a bilingual explanation, a formation rule, examples and a Help topic (HT000084–HT000107), and 10 of them are generated from controlled conjugation forms for Practice and Planned Sessions. Every word and explanation was drafted by Claude and reviewed by the owner. Release notes: `docs/releases/v2.20.0.md`.
+**Latest release: v2.30.0 (2026-12-11).** Master Vocabulary: 4,500 controlled records (no new words in v2.30). v2.30 completes the N3 (provisional) grammar chosen in v2.10: 20 more patterns (GP000049–GP000068: ～ようだ／みたいだ, hearsay ～そうだ, ～らしい, ～はずだ, ～ずに, ～ば～ほど, ～ところだ and others), each with detection, a bilingual explanation, three examples and a Help topic (HT000108–HT000127). Five are generated from controlled conjugation forms for Practice and the N3 session option. It also adds 52 usage notes drawn from the owner's teaching notes and corrects the ファックス romaji. Every explanation and note was drafted by Claude and reviewed by the owner. Release notes: `docs/releases/v2.30.0.md`.
 
-**In development: v2.30** (branch `feature/v2.30-n3-grammar-and-notes`; requirements `docs/requirements/v2.30-requirements.md`, approved 2026-12-11). v2.30 teaches the 20 N3 (provisional) patterns the owner deferred in v2.10 (GP000049 onward: ～ようだ／みたいだ, hearsay ～そうだ, ～らしい, ～はずだ, ～ずに, ～ば～ほど, ～ところだ and others), with explanations, examples, Help topics and generators where controlled conjugation forms allow; drafts usage notes from the teaching notes the owner wrote on v2.10 and v2.20 sheets; and corrects the ファックス romaji. No new vocabulary. Draft release notes: `docs/releases/v2.30.0.md`. Merge, version 2.30.0, tag and release each need the owner's approval.
-
-**Previous release: v2.10.0 (2026-12-09)** — the first N3 grammar (12 owner-selected N3 (provisional) patterns) and usage notes; release notes `docs/releases/v2.10.0.md`.
+**Previous release: v2.20.0 (2026-12-10)** — 750 everyday words (Master 4,500) and explanations for 24 N5/N4 grammar patterns; release notes `docs/releases/v2.20.0.md`.
 
 The design baseline above (v0.1, established 2026-09-16) remains the architectural foundation.
 
