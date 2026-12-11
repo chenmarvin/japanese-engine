@@ -2253,3 +2253,17 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Tag:** annotated `v2.30.0` on `d2367f9`.
 - **GitHub Release:** "Japanese Engine v2.30.0 — N3 grammar completion and teaching notes", marked latest, body from `docs/releases/v2.30.0.md`.
 - **Records:** release notes are marked released. README, roadmap, the v2.30 requirements and `PROJECT_MEMORY.md` now describe v2.30.0 as the latest release. All v2.30 authorizations are used up.
+
+## v2.40 — R24-001 requirements draft (2026-12-11)
+
+- Owner request: "start the v2.40 requirements draft". Branch `feature/v2.40-requirements` from `main` @ `50dd9df`.
+- Draft `docs/requirements/v2.40-requirements.md`. Proposed theme: the next vocabulary expansion, 750 words (V004501–V005250), continuing v2.20's candidate order (the 110 overflow picks, then candidate 1,401 onward) with v2.20's headword and level policies. Also proposed: a targeted verb-limits sheet for the new verbs, and the recorded デモ (V004167) meaning rewording. No new grammar or usage notes.
+- Baseline facts measured from the repository: 2,889 unjudged candidates (ichi1 1,472, band 49 1,417); v2.20 selected 63% of candidates 1–1,191 and 53% of 1,192–1,400; 396 registered test commands; V004167 already reads "demonstration (protest); demo" / 「示威遊行；（產品）展示」.
+- Open owner decisions OD-1 to OD-8. Nothing is authorized until the owner approves the requirements.
+
+## v2.40 — R24-001 requirements approved (2026-12-11)
+
+- Owner approval: "Accept all your recommendations" (OD-1 to OD-8). Document status APPROVED.
+- Approved scope: 750 words (V004501–V005250) in the v2.20 candidate order (110 overflow picks, then candidate 1,401 onward), v2.20 headword and level policies, a targeted verb-limits sheet for the new verbs, the デモ (V004167) meaning rewording on a correction sheet; no new grammar or usage notes; owner guidance on v2.40 sheets recorded for a later release; no Master-wide "usually kana" review.
+- Implementing the approved scope is authorized. Promotion into Master, merges, the version change, tag and release each need explicit owner approval.
+- Next: work branch `feature/v2.40-everyday-vocabulary` from the requirements branch; R24-002 documentation alignment and F24-007 tooling, then F24-001 continuation and F24-002 drafts.
