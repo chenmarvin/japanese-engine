@@ -2745,3 +2745,10 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - **Headwords:** 111 of the 4,693 kanji headwords have a Source006 record marked "usually kana". The count is noisy, since the mark is per sense.
   - **Recorded:** 16 v2.50 guidance notes (7 vocabulary, 4 grammar explanation, 5 conjugation); the 手数 zh-TW sense gap; 損する, 得する, 夏バテ and 豚カツ.
 - Nothing is implemented. The draft needs the owner's decisions.
+
+## v2.60 — R26-001 approved; R26-002 documentation; F26-007 verifier (2026-12-12)
+
+- Owner approval: "I approve all of them." (OD-1 to OD-8). The requirements document is marked APPROVED on `feature/v2.60-requirements` (PR #106, kept open as #103 was for v2.50). Work branch `feature/v2.60-correctness` from it.
+- R26-002: README, roadmap and `PROJECT_MEMORY.md` describe v2.50.0 as released and v2.60 as in development. The draft release notes are `docs/releases/v2.60.0.md`.
+- F26-007: `scripts/v170-verify-local.js` accepts `feature/v2.60-*` branches.
+- Next: V260-KEIGO-SHEET-001 (F26-001), then the usage sheet (F26-003) and the Help sheet (F26-004).

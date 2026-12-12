@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v2.50.0 is the latest release (section below).
+Current status: v2.50.0 is the latest release; v2.60 is in development (sections below).
 
 ### v1.50 integrated learning
 
@@ -296,3 +296,19 @@ Requirements baseline: `docs/requirements/v2.50-requirements.md` (approved 2026-
 - [x] F25-006 — Verb limits for the new verbs: V250-VERB-LIMITS-SHEET-001 accepted and merged (2026-12-12).
 - [x] R25-003 — Version identity 2.50.0 (owner approval 2026-12-12).
 - [x] R25-004 — Release acceptance on `bd5f07b`; merged `6dae907` (PR #104, after requirements PR #103), tag `v2.50.0`, GitHub Release 2026-12-12.
+
+## v2.60 — correctness and consolidation (in development)
+
+Requirements baseline: `docs/requirements/v2.60-requirements.md` (approved 2026-12-12; the owner approved every recommendation, OD-1 to OD-8). Scope: honorific and humble verbs in generated drills, the "usually kana" headword review of existing words (display field, canonical records unchanged), usage notes and Help revisions from the v2.50 guidance, the 手数 correction and 4 recorded words, and a vocabulary source study with no promotion. No new vocabulary batch.
+
+- [x] R26-001 — Requirements baseline approved (2026-12-12).
+- [x] R26-002 — Documentation alignment: README, roadmap, project memory describe v2.50.0 as released and v2.60 as current; draft release notes `docs/releases/v2.60.0.md` (2026-12-12).
+- [ ] F26-007 — Tooling: verifier on `feature/v2.60-*` (done 2026-12-12), CI through the v2.60 PR; shared pipelines with earlier outputs unchanged.
+- [ ] F26-001 — Honorific and humble verbs in generated patterns (V260-KEIGO-SHEET-001).
+- [ ] F26-002 — "Usually kana" headword review (V260-HEADWORD-SHEET-001 onward).
+- [ ] F26-003 — Usage notes from the v2.50 guidance (V260-USAGE-SHEET-001).
+- [ ] F26-004 — Help revisions for HT000117, HT000121, HT000126, HT000127 (V260-HELP-SHEET-001).
+- [ ] F26-005 — 手数 correction; 損する, 得する, 夏バテ, 豚カツ.
+- [ ] F26-006 — Vocabulary source study (about 980 words judged; report only).
+- [ ] R26-003 — Version identity 2.60.0 (needs owner approval).
+- [ ] R26-004 — Release acceptance.
