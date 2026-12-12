@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v2.40.0 is the latest release (section below).
+Current status: v2.40.0 is the latest release; v2.50 is in development (sections below).
 
 ### v1.50 integrated learning
 
@@ -280,3 +280,19 @@ Requirements baseline: `docs/requirements/v2.40-requirements.md` (approved 2026-
 - [x] F24-006 — デモ (V004167) meaning correction (V240-CORRECTION-SHEET-001 ACCEPT, applied 2026-12-12).
 - [x] R24-003 — Version identity 2.40.0 (owner approval 2026-12-12).
 - [x] R24-004 — Release acceptance on `a5daf43`; merged `94de426` (PR #101), tag `v2.40.0`, GitHub Release 2026-12-12.
+
+## v2.50 — conjugation correctness and depth (in development)
+
+Requirements baseline: `docs/requirements/v2.50-requirements.md` (approved 2026-12-12; the owner approved every recommendation, OD-1 to OD-9). Scope: correct the honorific verbs' ます forms and imperative, engine support for 行く／くる compounds and なさる, a generation sheet for four N3 patterns, usage notes from the four v2.40 guidance notes, and 500 words (V005251–V005750).
+
+- [x] R25-001 — Requirements baseline approved (2026-12-12).
+- [x] R25-002 — Documentation alignment: README, roadmap, project memory describe v2.40.0 as released and v2.50 as current; draft release notes `docs/releases/v2.50.0.md` (2026-12-12).
+- [ ] F25-007 — Tooling: verifier on `feature/v2.50-*` (done 2026-12-12), CI through the v2.50 PR; shared pipelines with earlier outputs unchanged.
+- [ ] F25-001 — Honorific verb forms (いらっしゃる, おっしゃる, くださる; conjugation sheet).
+- [ ] F25-002 — Engine support for 行く／くる compounds, なさる, and 恋する check.
+- [ ] F25-003 — Generators for たびに, 最中に, うちに, ば～ほど (generation sheet).
+- [ ] F25-004 — Usage notes from the four v2.40 guidance notes (usage sheet).
+- [ ] F25-005 — 500 words: continuation, drafts, owner review, promotion.
+- [ ] F25-006 — Verb limits for the new verbs.
+- [ ] R25-003 — Version identity 2.50.0 (needs owner approval).
+- [ ] R25-004 — Release acceptance.

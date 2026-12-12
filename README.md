@@ -57,6 +57,8 @@ An item counts as implemented only after its acceptance criteria and applicable 
 
 **Latest release: v2.40.0 (2026-12-12).** Master Vocabulary: 5,250 controlled records (`JE-MASTER-VOCABULARY-N3-5250`), each with one primary Core Example in Japanese, Traditional Chinese and English. v2.40 adds 750 more everyday words (V004501–V005250: 698 N3 (provisional), 31 N4 and 21 N5 basic words Master lacked), chosen in the v2.20 candidate order and reviewed by the owner; extends the owner-confirmed verb limits to the 128 new verbs; and clarifies the product-demonstration sense of デモ. No new grammar. Release notes: `docs/releases/v2.40.0.md`.
 
+**In development: v2.50** (branch `feature/v2.50-conjugation-depth`; requirements `docs/requirements/v2.50-requirements.md`, approved 2026-12-12). v2.50 corrects the polite and imperative forms of the honorific verbs いらっしゃる, おっしゃる and くださる, teaches the engine 行く and くる compounds and なさる, proposes generators for four more N3 patterns, turns four recorded owner notes into usage notes, and adds about 500 words. Not yet released.
+
 **Previous release: v2.30.0 (2026-12-11)** — 20 more N3 (provisional) grammar patterns with explanations and Help topics, and 52 usage notes from the owner's teaching notes; release notes `docs/releases/v2.30.0.md`.
 
 The design baseline above (v0.1, established 2026-09-16) remains the architectural foundation.

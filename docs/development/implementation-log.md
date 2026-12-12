@@ -2465,3 +2465,10 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 ## v2.50 — R25-001 requirements approved (2026-12-12)
 
 - The owner approved every recommendation, OD-1 to OD-9 ("I approve all of them."): 500 words; fix the honorific forms; engine support for the 5 recorded verbs, which are then offered first; a generation sheet for 4 N3 patterns; usage notes for the 4 guidance notes; v2.20 headword and level policies; later guidance recorded; no Master-wide kana review; other honorific forms listed as questions on the conjugation sheet.
+
+## v2.50 — R25-002 documentation; F25-007 verifier (2026-12-12)
+
+- Work branch `feature/v2.50-conjugation-depth`, from the requirements branch.
+- R25-002: README and roadmap (new v2.50 section) describe v2.40.0 as released and v2.50 as current. Draft release notes `docs/releases/v2.50.0.md`.
+- F25-007 AC-01: `scripts/v170-verify-local.js` accepts `feature/v2.50-*` branches; `tests/v170-local-verification-runner.test.js` passes.
+- Next: F25-001/F25-002 engine work and the conjugation sheet; F25-004 usage sheet alongside.
