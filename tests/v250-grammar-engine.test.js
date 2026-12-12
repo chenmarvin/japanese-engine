@@ -29,7 +29,9 @@ assert.throws(()=>g.apply(w('読む'),'GP000067'),/verb limits/);
 assert.throws(()=>g.apply({...w('読む'),pos:'A-i'},'GP000067',{limits}),/verb/);
 // A verb after V005250 (a v2.50 word) is not generated until it has a verb-limit row (F25-006).
 assert.throws(()=>g.apply({...w('読む'),id:'V005251'},'GP000067',{limits}),/verb-limit review/);
-assert.strictEqual(g.apply({...w('読む'),id:'V005251'},'GP000067',{limits:{...limits,V005251:{}}}).surface,'読むたびに');
+assert.strictEqual(g.apply({...w('読む'),id:'V005251'},'GP000067',{limits:{...limits,V005251:{tabiNi:'ALLOW'}}}).surface,'読むたびに');
+assert.throws(()=>g.apply({...w('読む'),id:'V005251'},'GP000067',{limits:{...limits,V005251:{tabiNi:'EXCLUDE'}}}),/owner verb limit/);
+assert.throws(()=>g.apply({...w('読む'),id:'V005251'},'GP000068',{limits:{...limits,V005251:{tabiNi:'ALLOW'}}}),/owner verb limit/);
 // applyAll adds v2.50 output only with includeV250; plain apply of a default pattern is unchanged.
 assert(!g.applyAll(w('食べる'),{limits}).some(r=>V250.includes(r.grammarPatternId)));
 assert.strictEqual(g.applyAll(w('食べる'),{limits,includeV250:true}).filter(r=>V250.includes(r.grammarPatternId)).length,4);

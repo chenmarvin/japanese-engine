@@ -245,6 +245,7 @@
   const V250_IDS=new Set(['GP000058','GP000062','GP000067','GP000068']);
   const V250_VARIANTS=Object.freeze(Object.fromEntries([...V250_IDS].map(id=>[id,Object.freeze([null])])));
   const V250_LIMITS_LAST='V005250';
+  const V250_COLUMN=Object.freeze({GP000067:'tabiNi',GP000068:'saichuuNi',GP000058:'uchiNi'});
   const V250_ONCE=new Set(['死ぬ','生まれる']);
   const V250_BA_HODO=new Set(['読む','食べる','飲む','話す','聞く','考える','勉強する','知る','使う','見る','書く','歩く','働く','習う',
    '調べる','覚える','会う','歌う','走る','続ける','待つ','遊ぶ','泳ぐ','学ぶ','育てる','作る','話し合う','眺める','比べる','探す']);
@@ -254,7 +255,10 @@
     if(!VERB_POS.has(v.pos))throw new Error(p.id+' requires a verb');
     const t=options&&options.limits;
     if(!t)throw new Error(p.id+' needs the owner-confirmed verb limits');
-    if(/^V\d{6}$/.test(v.id||'')&&v.id>V250_LIMITS_LAST&&!t[v.id])throw new Error(p.id+' is not generated for '+v.japanese+' (no owner verb-limit review yet)');
+    // F25-006: a verb after V005250 needs its accepted V250-VERB-LIMITS-SHEET row, whose column for the pattern must allow it.
+    if(/^V\d{6}$/.test(v.id||'')&&v.id>V250_LIMITS_LAST){const row=t[v.id],col=V250_COLUMN[p.id];
+      if(!row)throw new Error(p.id+' is not generated for '+v.japanese+' (no owner verb-limit review yet)');
+      if(col&&row[col]!=='ALLOW')throw new Error(p.id+' is not generated for '+v.japanese+' (owner verb limit)');}
     const w=v.japanese;
     if(STATIVE_SKIP.has(w))throw new Error(p.id+' is not generated for the stative verb '+w);
     if(HARMFUL.has(w))throw new Error(p.id+' is not generated for the harmful act '+w);

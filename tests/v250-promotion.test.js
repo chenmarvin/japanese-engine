@@ -55,9 +55,9 @@ assert.strictEqual(cj.generate(w('連れて行く')).find(f=>f.id==='CF005').sur
 assert.strictEqual(cj.generate(w('なさる')).find(f=>f.id==='CF002').surface,'なさいます');
 // AC-F25-006-02: until F25-006 accepts their rows, the new verbs are not generated for the verb-limited patterns
 // (v2.10/v2.30 N3 patterns and the v2.50 generators); none has a row yet.
-for(const e of addedVerbs)assert(!limits[e.id],e.id+' has no limits row yet');
-assert.throws(()=>g.apply(w('連れて行く'),'GP000049',{limits}));
-for(const id of g.V250_IDS)for(const e of addedVerbs)assert.throws(()=>g.apply(e,id,{limits}),/verb-limit review|30 listed/,e.japanese+' '+id);
+if(require('../web/data/v250-verb-limits.js').status().open){for(const e of addedVerbs)assert(!limits[e.id],e.id+' has no limits row yet');
+ assert.throws(()=>g.apply(w('連れて行く'),'GP000049',{limits}));
+ for(const id of g.V250_IDS)for(const e of addedVerbs)assert.throws(()=>g.apply(e,id,{limits}),/verb-limit review|30 listed/,e.japanese+' '+id);}
 // Progress, goals, plans and sessions count and schedule the new words; earlier words are unchanged.
 const mastery=require('../web/mastery-engine.js'),goals=require('../web/learning-goals.js');
 const recommendations=require('../web/learning-recommendations.js'),adaptive=require('../web/adaptive-study-plan.js'),planned=require('../web/planned-session.js');

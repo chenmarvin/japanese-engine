@@ -2654,3 +2654,24 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - the new default Planned Session fingerprint over 5,740 words: `92f5991c…87de`.
   Full suite: 409 commands, all pass.
 - Next: F25-006, V250-VERB-LIMITS-SHEET-001 for the 177 new verbs.
+
+## v2.50 — F25-006: V250-VERB-LIMITS-SHEET-001 issued (2026-12-12)
+
+- `web/data/v250-verb-limits.js` (from v2.40) holds one row for each of the 177 new verbs (Master V005251–V005740), checked against the v2.50 effective entries. Rows are by Claude (Opus 5.5).
+- Columns: the v2.40 ones, plus one for each v2.50 generator under the verb-limit rule (AC-F25-006-01):
+  - `tabi_ni` (Vるたびに);
+  - `saichuu_ni` (Vている最中に);
+  - `uchi_ni` (Vているうちに).
+  ば～ほど is a closed list of 30 verbs and takes no new verb, so it has no column.
+- Groups: VOLITIONAL 102, NONVOL 71, HONORIFIC 2 (なさる, 承る), HARMFUL 2 (からかう, 騙す).
+- ALLOW counts: ために 81, ようにする 89, ないようにする 51, passive 74, deliberate 99, たびに 102, 最中に 33, ているうちに 25.
+- The flags are conservative defaults for context-free drills. For example, 暮らしているうちに is allowed but 暮らしている最中に is not, and 亡くなる is never generated with たびに.
+- `web/grammar-engine.js`: for a verb after V005250, the v2.50 generators now need an accepted row whose column (`tabiNi`, `saichuuNi`, `uchiNi`) is ALLOW. Earlier verbs are unchanged.
+- `scripts/v230-verb-limits.js browser` merges the v2.50 rows once the sheet is accepted (`v250Confirmed`). Until then the browser file is unchanged (AC-F25-006-03).
+- `scripts/v250-verb-limits.js`: `status | sheet | import FILE --date D`.
+- Issued `docs/reviews/owner-sheets/V250-VERB-LIMITS-SHEET-001.csv` (177 rows).
+- Tests:
+  - new: `tests/v250-verb-limits.test.js`, covering the rows, the sheet snapshots, refusal while the sheet is open, unchanged earlier rows, and a synthetic all-ACCEPT table that the engine follows column by column (たびに 102, 最中に 33, ているうちに 25, ば～ほど 0);
+  - updated: `v250-promotion` now checks the no-rows state only while the sheet is open.
+  Full suite: 410 commands, all pass.
+- Next: owner review of V250-VERB-LIMITS-SHEET-001, then import and note dispositions.
