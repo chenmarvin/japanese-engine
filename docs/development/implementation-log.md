@@ -2579,3 +2579,15 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - 13 sheets, matched to their files; no accepted entries yet.
   Full suite: 406 commands, all pass.
 - Next: the owner reviews the 13 sheets. Then come imports, owner-note dispositions and confirmation sheets. Promotion to `n3-batch010-v250.js` needs the owner's explicit authorization.
+
+## v2.50 — F25-003: generation proposals; V250-GRAMMAR-SHEET-001 issued (2026-12-12)
+
+- `web/data/v250-grammar-drafts.js` holds 5 GENERATION rows by Claude (Opus 5.5) on the shared grammar pipeline (`v250-grammar-review.js`, `v250-grammar-revisions.js`, `v250-owner-grammar-decisions.json`, `scripts/v250-grammar-review.js`), in the V230-GRAMMAR-SHEET-003 column layout. On each row, ACCEPT adopts the proposal, REVISE changes it with a note, and REJECT keeps the pattern detection-only (AC-F25-003-01: GENERATE / LIMIT / KEEP-DETECTION-ONLY).
+- Proposals (counts over the 824 Master verbs V000001–V005250; every one has had its verb-limit review):
+  - たびに: GENERATE Vるたびに from CF001 for 803 verbs. Not generated: statives, 死ぬ／生まれる, harmful acts. The ようにする verb limits are not applied, because the pattern also takes non-deliberate events.
+  - 最中に: GENERATE Vている最中に from CF009 for 708 verbs. Not generated: the 37 v2.30 change-of-state verbs, the v2.20 non-controllable verbs, statives, honorific and humble verbs, harmful acts.
+  - うちに: LIMIT to Vているうちに, with the 最中に filter (708 verbs). Vないうちに and the adjective and noun uses stay detection-only.
+  - ば～ほど: LIMIT to 30 listed verbs, VばVるほど from CF016 + CF001, where a する verb repeats only する (勉強すればするほど). A filter on Master data alone left 523 verbs, including unnatural items such as 開ければ開けるほど.
+  - Scope row: Practice, Rule Explanations and the N3 option only; answers are connecting fragments; verbs promoted in v2.50 wait for the F25-006 verb-limit review.
+- No generator is implemented yet; the engine is unchanged.
+- `tests/v250-grammar-generation.test.js` (registered after v250-drafts) recomputes every count and quoted example from Master, the engine's default lists and CF output. It also checks that none of the four patterns is generated yet. Full suite: 407 commands, all pass.
