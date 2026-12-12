@@ -293,6 +293,6 @@ Requirements baseline: `docs/requirements/v2.50-requirements.md` (approved 2026-
 - [x] F25-003 — Generators for たびに, 最中に, うちに, ば～ほど; V250-GRAMMAR-SHEET-001 accepted, implemented (2026-12-12).
 - [x] F25-004 — Usage notes UN000641–644 accepted on V250-USAGE-SHEET-001 (2026-12-12).
 - [x] F25-005 — 490 words (pool exhausted, shortfall 10): drafts, owner review, confirmation; promotion authorized and done 2026-12-12 (Master 5,740).
-- [ ] F25-006 — Verb limits for the new verbs: V250-VERB-LIMITS-SHEET-001 issued 2026-12-12 (177 rows).
+- [x] F25-006 — Verb limits for the new verbs: V250-VERB-LIMITS-SHEET-001 accepted and merged (2026-12-12).
 - [ ] R25-003 — Version identity 2.50.0 (needs owner approval).
 - [ ] R25-004 — Release acceptance.

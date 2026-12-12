@@ -55,6 +55,8 @@ assert.strictEqual(cj.generate(w('連れて行く')).find(f=>f.id==='CF005').sur
 assert.strictEqual(cj.generate(w('なさる')).find(f=>f.id==='CF002').surface,'なさいます');
 // AC-F25-006-02: until F25-006 accepts their rows, the new verbs are not generated for the verb-limited patterns
 // (v2.10/v2.30 N3 patterns and the v2.50 generators); none has a row yet.
+// Once accepted, every new verb has its row in the app's table.
+if(!require('../web/data/v250-verb-limits.js').status().open)for(const e of addedVerbs)assert(limits[e.id],e.id+' has a limits row');
 if(require('../web/data/v250-verb-limits.js').status().open){for(const e of addedVerbs)assert(!limits[e.id],e.id+' has no limits row yet');
  assert.throws(()=>g.apply(w('連れて行く'),'GP000049',{limits}));
  for(const id of g.V250_IDS)for(const e of addedVerbs)assert.throws(()=>g.apply(e,id,{limits}),/verb-limit review|30 listed/,e.japanese+' '+id);}
@@ -88,4 +90,4 @@ assert(fromV250>0,'default sessions include v2.50 words');
 const digest=fp.digest('hex');if(process.env.PRINT_FP)console.log(digest);
 assert.strictEqual(digest,'92f5991c849fe7b0033f98806779d28ff0a5e9f1d0e682c36851dc13a38d87de','default Planned Sessions (v2.50, 5,740 words)');
 assert.strictEqual(added.filter(e=>e.curriculumLevel==='N3-provisional').length,436);
-console.log('PASS: v2.50 promotion — 490 words V005251–V005740 (N3 436, N4 48, N5 6); 5,740-word corpus; '+addedVerbs.length+' verbs awaiting F25-006 limits; '+adjs+' adjectives; sessions schedule new words');
+console.log('PASS: v2.50 promotion — 490 words V005251–V005740 (N3 436, N4 48, N5 6); 5,740-word corpus; '+addedVerbs.length+' verbs'+(require('../web/data/v250-verb-limits.js').status().open?' awaiting F25-006 limits':' with owner limits')+'; '+adjs+' adjectives; sessions schedule new words');

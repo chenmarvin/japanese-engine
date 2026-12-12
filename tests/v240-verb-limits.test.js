@@ -33,7 +33,7 @@ if(!open){
  assert.strictEqual(byVerb('閉じこもる').youNiSuru,'EXCLUDE');assert.strictEqual(byVerb('閉じこもる').youNiSuruNegative,'ALLOW');
  assert(/both the regular passive-shaped form/.test(rows.find(r=>r.verb==='生む').reason));
  assert.strictEqual(app.v240Confirmed,true);
- assert.deepStrictEqual(Object.fromEntries(Object.entries(app.limits).filter(([k])=>k>=vl.FIRST)),JSON.parse(JSON.stringify(e)));
+ assert.deepStrictEqual(Object.fromEntries(Object.entries(app.limits).filter(([k])=>k>=vl.FIRST&&k<='V005250')),JSON.parse(JSON.stringify(e)));
  // The app's table drives the engine: ALLOW generates; EXCLUDE and CONTEXT do not.
  assert.strictEqual(g.apply(w('雇う'),'GP000049',{limits:app.limits}).surface,'雇わせてください');
  assert.throws(()=>g.apply(w('なる'),'GP000037',{limits:app.limits}),/not generated/);

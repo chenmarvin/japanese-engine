@@ -29,6 +29,27 @@ if(open){
  for(const id of ['GP000015','GP000016','GP000029','GP000037','GP000045','GP000049','GP000064','GP000058','GP000067','GP000068'])
   assert.throws(()=>g.apply(w('彫る'),id,{limits:app.limits}),/no owner verb-limit review yet|not generated/,id);
 }
+// V250-VERB-LIMITS-SHEET-001 returned 2026-12-12: 177 ACCEPT with notes, all disposed; 18 owner revisions, 2 group changes.
+if(!open){
+ assert.deepStrictEqual(st,{listed:177,confirmed:177,pending:0,open:false});
+ const e=vl.effective(),byVerb=j=>e[rows.find(r=>r.verb===j).masterId];
+ assert.strictEqual(vl.OWNER_REVISIONS.length,18);assert.strictEqual(vl.OWNER_CONTEXT.length,0);
+ for(const [j,f] of vl.OWNER_REVISIONS)for(const [k,x] of Object.entries(f))assert.strictEqual(byVerb(j)[k],x,j+' '+k);
+ assert.strictEqual(byVerb('割り込む').causativeRequest,'EXCLUDE');assert.strictEqual(byVerb('見守る').saichuuNi,'EXCLUDE');
+ assert.strictEqual(byVerb('取り扱う').saichuuNi,'EXCLUDE');assert.strictEqual(byVerb('慣れる').tameNi,'ALLOW');
+ assert.deepStrictEqual([...vl.OWNER_GROUP],[['慣れる','NONVOL'],['怠ける','VOLITIONAL']]);
+ assert(/make a practice of accepting/.test(rows.find(r=>r.verb==='受け付ける').reason));
+ assert.strictEqual(app.v250Confirmed,true);
+ assert.deepStrictEqual(Object.fromEntries(Object.entries(app.limits).filter(([k])=>k>=vl.FIRST)),JSON.parse(JSON.stringify(e)));
+ // The app's table drives the engine, column by column.
+ const gen=id=>verbs.filter(v=>{try{g.apply(v,id,{limits:app.limits});return true;}catch(_){return false;}}).length;
+ assert.deepStrictEqual([gen('GP000067'),gen('GP000068'),gen('GP000058'),gen('GP000062')],[105,33,37,0]);
+ assert.strictEqual(g.apply(w('はがす'),'GP000058',{limits:app.limits}).surface,'はがしているうちに');
+ assert.strictEqual(g.apply(w('なくなる'),'GP000067',{limits:app.limits}).surface,'なくなるたびに');
+ assert.throws(()=>g.apply(w('からかう'),'GP000067',{limits:app.limits}),/owner verb limit/);
+ assert.throws(()=>g.apply(w('割り込む'),'GP000016',{limits:app.limits}),/not generated/);
+ assert.strictEqual(g.apply(w('彫る'),'GP000049',{limits:app.limits}).surface,'彫らせてください');
+}
 // AC-03: the earlier rows are unchanged (hash); accepted v2.50 rows only add keys.
 const base={...require('../web/data/v210-verb-limits.js').effective(),...require('../web/data/v230-verb-limits.js').effective(),...require('../web/data/v240-verb-limits.js').effective()};
 const hash=o=>crypto.createHash('sha256').update(JSON.stringify(o)).digest('hex');
@@ -47,9 +68,10 @@ assert.throws(()=>g.apply(w('積もる'),'GP000015',{limits:merged}),/not genera
 assert.strictEqual(g.apply(w('積もる'),'GP000045',{limits:merged,variant:'negative'}).surface.startsWith('積もらない'),true);
 assert.throws(()=>g.apply(w('騙す'),'GP000049',{limits:merged}),/not generated/);
 assert.throws(()=>g.apply(w('なさる'),'GP000037',{limits:merged}),/not generated/);
-// Generated counts per column match the sheet (the engine's default lists exclude none of these verbs).
+// Generated counts per column match the sheet with the owner revisions (which apply by verb) and the engine's default
+// lists, which exclude none of these verbs: たびに 102 + 4 − 1, ているうちに 25 + 12.
 const gen=id=>verbs.filter(v=>{try{g.apply(v,id,{limits:merged});return true;}catch(_){return false;}}).length;
-assert.deepStrictEqual([gen('GP000067'),gen('GP000068'),gen('GP000058'),gen('GP000062')],[102,33,25,0]);
+assert.deepStrictEqual([gen('GP000067'),gen('GP000068'),gen('GP000058'),gen('GP000062')],[105,33,37,0]);
 // An ACCEPT with a note holds the row until its disposition is recorded (sheet 099 has none).
 const noted=vl.importSheet(ratification.toCsv({rows:t.slice(1).map(r=>({...Object.fromEntries(vl.COLUMNS.map((c,i)=>[c,r[i]])),sheet_id:'V250-VERB-LIMITS-SHEET-099',owner_decision:'ACCEPT',owner_note:'Owner: Accept.'}))},vl.COLUMNS),
  {reviewDate:'2026-12-12',source:{schema:vl.SCHEMA,decisions:[]}});

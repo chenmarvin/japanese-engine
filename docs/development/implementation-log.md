@@ -2675,3 +2675,25 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - updated: `v250-promotion` now checks the no-rows state only while the sheet is open.
   Full suite: 410 commands, all pass.
 - Next: owner review of V250-VERB-LIMITS-SHEET-001, then import and note dispositions.
+
+## v2.50 — V250-VERB-LIMITS-SHEET-001 imported; F25-006 done (2026-12-12)
+
+- The owner returned the sheet filled in place: 177 ACCEPT, each with a note. A stray `:Zone.Identifier` file was deleted. Imported with review date 2026-12-12.
+- Dispositions, in `web/data/v250-verb-limits.js`:
+  - 157 notes confirm the row. Many add prompt guidance, or say that an EXCLUDE is a drill default rather than a grammar rule.
+  - Conditional notes ("keep EXCLUDE if the generator cannot ensure such a sense") are decided by the fact that the generators make context-free fragments. So 割り込む deliberate becomes EXCLUDE, and 燃やす, 吐く and ぶつける keep their drafted flags.
+  - The 20 "Accept with correction" notes are applied as written through `OWNER_REVISIONS`, 18 entries in all (including 割り込む). Examples: tabi_ni ALLOW for 取り扱う, 受け付ける, 微笑む and なくなる, and EXCLUDE for からかう; uchi_ni ALLOW for 12 verbs. Two exceptions:
+    - 見守る saichuu_ni stays EXCLUDE, by the note's own condition;
+    - 取り扱う keeps its ongoing patterns EXCLUDE.
+  - `OWNER_GROUP`: 慣れる becomes NONVOL and 怠ける VOLITIONAL, with their flags unchanged. The reason text for 受け付ける is corrected.
+  - The confirmed snapshots stay on the sheet's values, as in v2.30 and v2.40.
+  - The v2.40 `OWNER_CONTEXT` entries copied with the template were removed. They were inert, since no v2.50 verb matched them.
+- `scripts/v230-verb-limits.js browser` (run by the import) merged the 177 rows into `web/data/v230-verb-limits-browser.js` (`v250Confirmed: true`). Earlier rows are unchanged (hash).
+- Generators now cover: たびに 908 verbs (803 + 105), 最中に 741 (708 + 33), ているうちに 745 (708 + 37), ば～ほど 30. The default Planned Session fingerprint over 5,740 words is unchanged.
+- Tests:
+  - `v250-verb-limits`: the accepted state, every revision, and the app table driving the engine;
+  - `v250-grammar-engine`: counts with the v2.50 verbs, and an unused ID (V005999) for the no-row check;
+  - `v250-promotion`: every new verb has its row;
+  - `v240-verb-limits`: compares only V004501–V005250.
+  Full suite: 410 commands, all pass.
+- Next: R25-003 version identity 2.50.0 and R25-004 release acceptance (owner approval each), and the PR #103 merge.

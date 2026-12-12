@@ -27,11 +27,11 @@ assert.throws(()=>out('おっしゃる','GP000068'),/honorific/);assert.throws((
 assert.throws(()=>g.apply(w('読む'),'GP000067',{limits,variant:'negative'}),/Unsupported variant/);
 assert.throws(()=>g.apply(w('読む'),'GP000067'),/verb limits/);
 assert.throws(()=>g.apply({...w('読む'),pos:'A-i'},'GP000067',{limits}),/verb/);
-// A verb after V005250 (a v2.50 word) is not generated until it has a verb-limit row (F25-006).
-assert.throws(()=>g.apply({...w('読む'),id:'V005251'},'GP000067',{limits}),/verb-limit review/);
-assert.strictEqual(g.apply({...w('読む'),id:'V005251'},'GP000067',{limits:{...limits,V005251:{tabiNi:'ALLOW'}}}).surface,'読むたびに');
-assert.throws(()=>g.apply({...w('読む'),id:'V005251'},'GP000067',{limits:{...limits,V005251:{tabiNi:'EXCLUDE'}}}),/owner verb limit/);
-assert.throws(()=>g.apply({...w('読む'),id:'V005251'},'GP000068',{limits:{...limits,V005251:{tabiNi:'ALLOW'}}}),/owner verb limit/);
+// A verb after V005250 is not generated until it has a verb-limit row (F25-006); V005999 is an unused ID.
+assert.throws(()=>g.apply({...w('読む'),id:'V005999'},'GP000067',{limits}),/verb-limit review/);
+assert.strictEqual(g.apply({...w('読む'),id:'V005999'},'GP000067',{limits:{...limits,V005999:{tabiNi:'ALLOW'}}}).surface,'読むたびに');
+assert.throws(()=>g.apply({...w('読む'),id:'V005999'},'GP000067',{limits:{...limits,V005999:{tabiNi:'EXCLUDE'}}}),/owner verb limit/);
+assert.throws(()=>g.apply({...w('読む'),id:'V005999'},'GP000068',{limits:{...limits,V005999:{tabiNi:'ALLOW'}}}),/owner verb limit/);
 // applyAll adds v2.50 output only with includeV250; plain apply of a default pattern is unchanged.
 assert(!g.applyAll(w('食べる'),{limits}).some(r=>V250.includes(r.grammarPatternId)));
 assert.strictEqual(g.applyAll(w('食べる'),{limits,includeV250:true}).filter(r=>V250.includes(r.grammarPatternId)).length,4);
@@ -46,7 +46,9 @@ for(const v of M)for(const id of V250){let r;try{r=g.apply(v,id,{limits});}catch
  const x=re.resolve(q,v);assert.strictEqual(x.status,'applicable',v.id+' '+id);assert.deepStrictEqual([...x.references.htIds],[HT[id]]);
  assert.deepStrictEqual([...x.references.cfIds],[r.inputFormId]);
  count[id]=(count[id]||0)+1;}
-assert.deepStrictEqual(count,{GP000058:708,GP000062:30,GP000067:803,GP000068:708});
+// V000001–V005250 as on V250-GRAMMAR-SHEET-001, plus the v2.50 verbs their accepted V250-VERB-LIMITS-SHEET-001 columns allow.
+const v250Open=require('../web/data/v250-verb-limits.js').status().open;
+assert.deepStrictEqual(count,v250Open?{GP000058:708,GP000062:30,GP000067:803,GP000068:708}:{GP000058:708+37,GP000062:30,GP000067:803+105,GP000068:708+33});
 assert(/ · Vているうちに$/.test(pe.createGrammarRecall(w('読む'),g,gp,'GP000058','en',{limits}).prompt));
 assert(/ · VばVるほど$/.test(pe.createGrammarRecall(w('読む'),g,gp,'GP000062','zh-TW',{limits}).prompt));
 const q67=pe.createGrammarRecall(w('読む'),g,gp,'GP000067','en',{limits});

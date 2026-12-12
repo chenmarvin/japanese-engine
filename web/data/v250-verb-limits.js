@@ -35,7 +35,7 @@ const LIMITS=Object.freeze([
  ['立ち直る','NONVOL','E','E','E','E','E','E','E','E','A result, not a step-by-step action; 立ち直るために needs context.'],
  ['砕く','VOLITIONAL','A','A','E','A','A','A','A','A',''],
  ['砕ける','NONVOL','E','E','E','E','E','A','E','E','波が砕けるたびに is natural.'],
- ['受け付ける','VOLITIONAL','E','A','E','A','A','E','E','E','An institution\'s action; 受け付けるようにする (make it accepted) and 受け付けられる are natural.'],
+ ['受け付ける','VOLITIONAL','E','A','E','A','A','E','E','E','An institution\'s action; 受け付けるようにする (make a practice of accepting) and 受け付けられる are natural.'],
  ['助かる','NONVOL','E','E','E','E','E','E','E','E','A result (命が助かる), not an action.'],
  ['染まる','NONVOL','E','E','A','E','E','E','E','E','染まらないようにする is natural.'],
  ['錆びる','NONVOL','E','E','A','E','E','E','E','E','錆びないようにする is natural.'],
@@ -232,55 +232,41 @@ function latest(source=storeData){const m=new Map();for(const e of history(sourc
 // An ACCEPT with a note is binding: the row counts as confirmed only once NOTE_DISPOSITIONS records that the note confirms
 // it ('SHEET-ID:masterId'); a note asking for a change is applied through OWNER_CONTEXT (as v2.30), not by redrafting the row,
 // so the confirmed snapshot stays on the sheet's values.
-// V250-VERB-LIMITS-SHEET-001: not yet returned; dispositions are added when it is.
-const NOTE_DISPOSITIONS=Object.freeze(new Set([]));
-const OWNER_CONTEXT=Object.freeze([
- ['倒す',['tameNi','youNiSuru','deliberate']],
- ['つながる',['youNiSuru','youNiSuruNegative']],
- ['替える',['passive']],
- ['盛り上げる',['passive']],
- ['くっつく',['youNiSuru']],
- ['くっつける',['passive']],
- ['こだわる',['youNiSuru','deliberate']],
- ['弱める',['passive']],
- ['捉える',['passive']],
- ['染める',['passive']],
- ['鍛える',['passive']],
- ['打ち上げる',['passive']],
- ['転がす',['passive']],
- ['整う',['youNiSuru']],
- ['漏らす',['passive']],
- ['果たす',['passive']],
- ['盛り上がる',['youNiSuru']],
- ['そらす',['passive']],
- ['離す',['passive']],
- ['生む',['tameNi','youNiSuru','deliberate']],
- ['照らす',['passive']],
- ['突っ込む',['tameNi','youNiSuru','deliberate']],
- ['崩す',['tameNi','youNiSuru','deliberate']],
- ['ほどく',['passive']],
- ['解ける',['youNiSuru']],
- ['詰める',['passive']],
- ['作り上げる',['passive']],
- ['煮込む',['passive']],
- ['汲む',['passive']],
- ['逃がす',['tameNi','youNiSuru','deliberate']],
- ['練る',['passive']],
- ['なる',['tameNi','youNiSuru','youNiSuruNegative']],
- ['めくる',['passive']],
- ['泊める',['passive']],
- ['和らげる',['passive']],
- ['混じる',['youNiSuru']]
-].map(Object.freeze));
+// V250-VERB-LIMITS-SHEET-001 (2026-12-12): all 177 rows ACCEPT with notes, all disposed here.
+//   - 157 notes confirm the row as drafted. Many add prompt guidance (neutral sports contexts for 蹴る, licking food for
+//     なめる, shoulder-carrying for 担ぐ, turning on a light for つける; never encourage hitting, blaming or deceiving), or
+//     say that an EXCLUDE is a conservative drill default, not a grammatical ban (立ち直るために, 認めるために, 受かるために).
+//     Recorded; no change. Conditional notes ("keep EXCLUDE if the generator cannot ensure such a sense") are decided by the
+//     fact that the generators make context-free fragments and cannot ensure a sense: 燃やす uchi_ni, 吐く and ぶつける keep
+//     the drafted EXCLUDE; 割り込む (64) deliberate becomes EXCLUDE (OWNER_REVISIONS).
+//   - 20 "Accept with correction" notes give the corrected flag, applied as written through OWNER_REVISIONS (the confirmed
+//     snapshot stays on the sheet's values, as in v2.30 and v2.40). Two exceptions:
+//       見守る (55): saichuu_ni ALLOW only "for a bounded watching activity … if bounded contexts cannot be ensured, keep
+//       saichuu_ni EXCLUDE": they cannot, so it stays EXCLUDE.
+//       取り扱う (6): the ongoing patterns stay EXCLUDE as the note says; "specific handling contexts may permit them" is
+//       information.
+//     慣れる (80) becomes NONVOL and 怠ける (89) VOLITIONAL, with their flags unchanged (OWNER_GROUP). 受け付ける (16)
+//     corrects the reason, which is updated above.
+const NOTE_DISPOSITIONS=Object.freeze(new Set(LIMITS.map(r=>r[0])));
+const OWNER_CONTEXT=Object.freeze([]);
+const OWNER_REVISIONS=Object.freeze([
+ ['取り扱う',{tabiNi:'ALLOW'}],['受け付ける',{tabiNi:'ALLOW'}],['取り除く',{uchiNi:'ALLOW'}],['整える',{uchiNi:'ALLOW'}],
+ ['仕上げる',{uchiNi:'ALLOW'}],['組み合わせる',{uchiNi:'ALLOW'}],['揃える',{uchiNi:'ALLOW'}],['投げる',{uchiNi:'ALLOW'}],
+ ['叩く',{uchiNi:'ALLOW'}],['述べる',{uchiNi:'ALLOW'}],['潰す',{uchiNi:'ALLOW'}],['微笑む',{tabiNi:'ALLOW'}],
+ ['敷く',{uchiNi:'ALLOW'}],['なくなる',{tabiNi:'ALLOW'}],['からかう',{tabiNi:'EXCLUDE'}],['剃る',{uchiNi:'ALLOW'}],
+ ['はがす',{uchiNi:'ALLOW'}],['割り込む',{deliberate:'EXCLUDE'}]
+].map(([v,f])=>Object.freeze([v,Object.freeze(f)])));
+const OWNER_GROUP=Object.freeze(new Map([['慣れる','NONVOL'],['怠ける','VOLITIONAL']]));
 const DISPOSED_SHEET='V250-VERB-LIMITS-SHEET-001';
 const confirmed=(r,d)=>{const e=d.get(r.masterId);return !!e&&e.decision==='ACCEPT'&&e.snapshot===snapshot(r)&&(!e.ownerNote||(e.sheetId===DISPOSED_SHEET&&NOTE_DISPOSITIONS.has(r.verb)));};
 function status(source=storeData){const d=latest(source),all=rows(),ok=all.filter(r=>confirmed(r,d)).length;return {listed:all.length,confirmed:ok,pending:all.length-ok,open:ok!==all.length};}
 // Rows for the engine's limits table (merged with the v2.10 table); null while any row is unconfirmed.
 function effective(source=storeData){
  if(status(source).open)return null;const out={};
- const ctx=new Map(OWNER_CONTEXT);
+ const ctx=new Map(OWNER_CONTEXT),revisions=new Map(OWNER_REVISIONS);
  for(const r of rows()){const x={tameNi:r.tameNi,youNiSuru:r.youNiSuru,youNiSuruNegative:r.youNiSuruNegative,passive:r.passive,deliberate:r.deliberate,
-  causativeRequest:r.deliberate,tabiNi:r.tabiNi,saichuuNi:r.saichuuNi,uchiNi:r.uchiNi};for(const f of ctx.get(r.verb)||[])x[f]='CONTEXT';out[r.masterId]=x;}
+  causativeRequest:r.deliberate,tabiNi:r.tabiNi,saichuuNi:r.saichuuNi,uchiNi:r.uchiNi};for(const f of ctx.get(r.verb)||[])x[f]='CONTEXT';
+  const rev=revisions.get(r.verb)||{};Object.assign(x,rev);if('deliberate' in rev)x.causativeRequest=rev.deliberate;out[r.masterId]=x;}
  return freeze(out);
 }
 function prepareSheet({number=1,source=storeData}={}){
@@ -312,4 +298,4 @@ function importSheet(csvText,{reviewDate,source=storeData}={}){
  if(id===null)throw new Error('Sheet has no rows');
  return freeze({sheetId:id,rows:seen.size,entries,pending:seen.size-entries.length,approvalImplied:false});
 }
-module.exports=Object.freeze({SCHEMA,COLUMNS,FIRST,STORE,LIMITS,OWNER_CONTEXT,rows,snapshot,history,latest,status,effective,prepareSheet,importSheet});
+module.exports=Object.freeze({SCHEMA,COLUMNS,FIRST,STORE,LIMITS,OWNER_CONTEXT,OWNER_REVISIONS,OWNER_GROUP,rows,snapshot,history,latest,status,effective,prepareSheet,importSheet});
