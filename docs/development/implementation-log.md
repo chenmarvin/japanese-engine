@@ -2472,3 +2472,35 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - R25-002: README and roadmap (new v2.50 section) describe v2.40.0 as released and v2.50 as current. Draft release notes `docs/releases/v2.50.0.md`.
 - F25-007 AC-01: `scripts/v170-verify-local.js` accepts `feature/v2.50-*` branches; `tests/v170-local-verification-runner.test.js` passes.
 - Next: F25-001/F25-002 engine work and the conjugation sheet; F25-004 usage sheet alongside.
+
+## v2.50 — F25-001 and F25-002: engine work; V250-CONJUGATION-SHEET-001 (2026-12-12)
+
+- **Engine (`web/conjugation-engine.js`):**
+  - F25-001: a closed list `HONORIFIC_ARU` (いらっしゃる, おっしゃる, くださる, なさる and their kanji spellings 仰る, 下さる, 為さる; V1 only; reading surfaces carry the flag) uses `masuStem` (…い) for the ます forms and …い for the imperative. `politeStem` is unchanged (…り). New export `isHonorificAru`.
+  - F25-002: `isKuru` also matches ～て来る／～てくる (V3 only reaches it), and `kuru()` keeps the prefix. A new `isIku` matches ～て行く／～ていく for the て／た forms.
+- **Grammar Engine:** `masuStem` and `masuStemReading` turn the final い back into り for honorific verbs, so ～たい／～ながら outputs are unchanged (いらっしゃりたい).
+- **Output check:** a before/after snapshot of every CF form and every generator result, with all variants, politeness settings and limits, over all 824 Master verbs. Only these changed:
+  - 15 CF forms: CF002/004/006/008/015 of V000644, V000685 and V000769;
+  - 12 grammar results: the polite ので (GP000024) and が (GP000035) of the same verbs, with and without limits.
+- **Re-pinned hashes:**
+  - `v180-adjective-conjugation` (CF over V000001–V002000): 7d814b48 → 64b4ff89;
+  - `v230-grammar-engine` (31 earlier generators): b94ebf86 → 5aec537a;
+  - `v220-practice-sessions`: earlier generators 4cec610c → 857ff3bb, CF/AF 607e99c0 → acf7d8c2.
+  - Each was verified: the old engine reproduces the old hash, and with the three verbs left out the old and new engines give the same hash (recorded in each test's comment).
+- **New test `tests/v250-conjugation.test.js`:**
+  - the corrected forms and readings;
+  - the unchanged forms, `politeStem`, and たい／ので／が;
+  - that the class list is closed;
+  - a CF hash over the other 821 Master verbs, the same on both engines (4589015e…);
+  - full paradigms for 連れて行く, 連れてくる (and 連れて来る), やってくる, なさる and 恋する.
+- `index.html` cache keys for both engines bumped to `v=2500`. The 9 unregistered tests that load these engines give the same results as before.
+- **Sheet:** `web/data/v250-conjugation-review.js`, `scripts/v250-conjugation-sheet.js` (status | sheet | import) and an empty store `v250-owner-conjugation-decisions.json`. V250-CONJUGATION-SHEET-001 has 34 rows:
+  - A (4): the corrected forms of いらっしゃる, おっしゃる, くださる and なさる;
+  - B (4): full paradigms of 連れて行く, 連れてくる, やってくる and 恋する;
+  - C (26, OD-9): Claude's proposed restricted / not-applicable states, with ja / zh-TW / en notes, for the potential, passive, causative, causative-passive, volitional, prohibition and (おっしゃい) imperative of the four honorific verbs, and 恋する's potential (恋せられる → restricted).
+  - Decisions are ACCEPT or REVISE (REVISE needs a note). Rows are snapshot-checked, and notes hold a row until disposed. Accepted C rows are applied to `conjugation-applicability.js` in a later, tested step. `tests/v250-conjugation-review.test.js` is new.
+- The corrected forms are on the branch only. RG-01 keeps them from release until the sheet is accepted.
+- **Seen, not changed** (pre-existing, outside v2.50's scope):
+  - the `ある` overrides in `conjugation-applicability.js` use the Japanese note as the zh-TW note;
+  - `index.html` has a stray `?v=1801` text node after the adjective-applicability script tag.
+- **Tests:** all 403 registered tests pass (each run separately).

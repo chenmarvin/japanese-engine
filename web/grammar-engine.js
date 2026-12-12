@@ -241,8 +241,10 @@
   function formsFor(v){assertVerb(v);return conjugationEngine.generate(v);}
   function formById(v,id){const f=formsFor(v).find(x=>x.id===id);if(!f) throw new Error('Required conjugation form unavailable: '+id);if(f.applicability==='not-applicable') throw new Error('Required conjugation form is not applicable: '+id);return f;}
   function stripMasu(value){if(value==null)return null;if(!value.endsWith('ます')) throw new Error('Cannot derive ます-stem');return value.slice(0,-2);}
-  function masuStem(v){return stripMasu(formById(v,'CF002').surface);}
-  function masuStemReading(v){return stripMasu(formById(v,'CF002').reading);}
+  // v2.50 F25-001: honorific v5aru verbs take い only before ます (いらっしゃいます); their ～たい／～ながら stem stays り.
+  const honorificStem=(v,x)=>x!=null&&conjugationEngine.isHonorificAru&&conjugationEngine.isHonorificAru(v)&&x.endsWith('い')?x.slice(0,-1)+'り':x;
+  function masuStem(v){return honorificStem(v,stripMasu(formById(v,'CF002').surface));}
+  function masuStemReading(v){return honorificStem(v,stripMasu(formById(v,'CF002').reading));}
   function generated(v,p,inputFormId,inputSurface,inputReading,surface,reading,variant){return Object.freeze({grammarPatternId:p.id,sourceVocabularyId:v.id||null,inputFormId:inputFormId||null,inputSurface:inputSurface||null,inputReading:inputReading||null,surface,reading:reading||null,patternKey:p.key,variant:variant||'default',applicability:'applicable',meaningZhTW:p.labelZhTW,meaningEn:p.labelEn});}
   function apply(v,patternId,options){
     const p0=patternRegistry.getById(patternId);
