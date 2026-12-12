@@ -2545,3 +2545,18 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Usage sheet:** 4 ACCEPT. UN000641 (七夕) and UN000644 (手数) take the owner's replacement text (`REVISIONS`, TEXT_REVISED, closing drafter sentences and links left out). UN000642 and UN000643 are NO_CHANGE. All 4 are learner-facing (`v250-usage-notes-browser.js` regenerated).
 - **Still flagged:** V005017 手数 Master zh-TW 「麻煩；費事」 does not cover the English third sense. The owner has not decided.
 - **Tests:** `tests/v250-conjugation.test.js` (恋できる, the OD-9 states and notes) and `tests/v250-conjugation-review.test.js` (store, dispositions, applied block) were updated. All 404 registered tests pass, and the 9 unregistered engine tests give the same results as before.
+
+## v2.50 — F25-005: candidate continuation; the pool is exhausted at 489 (2026-12-12)
+
+- `web/data/v250-selection.js` (schema V250-SELECTION-1): the 5 verbs v2.40 recorded as X (連れて行く, 連れてくる, やってくる, なさる, 恋する; OD-3 (a), now handled by F25-002), then the 84 v2.40 overflow picks re-screened against Master V000001–V005250 (none had entered Master), then candidates 2,881–4,289 judged by Claude (Opus 5.5) with the v2.20 codes. Same structure and headword rules as v2.40 (OD-6): uk picks take the kana headword with the kanji shown, 10 picks keep kanji (KANJI_KEPT, e.g. 蜘蛛／雲, 海苔／糊, 剥く／向く, 点く／着く), and 66 rare or ateji spellings are search-only.
+- Result: 400 fresh picks (H 887, M 45, X 50, N 8, J 7, C 6, D 4, P 2), 489 words in all (N3 435, N4 48, N5 6). The pool has no candidates left, so the selection is 11 short of OD-1's 500. AC-F25-005-06: the shortfall is reported instead of lowering the bar. There is no overflow list.
+- Screen notes recorded in the module:
+  - M (already in Master) covers 辞める (Master 止める "stop; quit"), the short greetings ありがとう, お休み, お早う and お帰り (Master has the full forms), and お医者さん.
+  - X (skipped):
+    - words a grammar pattern teaches: 最中 (GP000068), 度 たび (GP000067), 所為 (GP000066);
+    - 違いない, affixes, and variants of other picks;
+    - 豚カツ, because its reading mixes hiragana and katakana;
+    - 損する and 得する, one-kanji する verbs whose potential needs the same review as 恋する (recorded for later).
+- `web/data/v190-draft-checks.js`: `IRREGULAR_HANDLED` now lists 連れて行く (v5k-s), 連れてくる／やってくる (vk), the four honorific v5aru verbs and 恋する (vs-i), so their drafts are not blocked; other verbs in those classes are still flagged.
+- `tests/v250-selection.test.js` (registered after v250-usage-notes): order, Master screen, contiguous judgements, skip counts, shortfall, headword rules, a hash of the selection, and the draft-check classes. Full suite: 406 commands, all pass.
+- Next: complete-entry drafts and V250-REVIEW-SHEET-001 onward (about 13 sheets of 40 rows).
