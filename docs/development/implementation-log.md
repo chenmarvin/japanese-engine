@@ -2465,3 +2465,254 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 ## v2.50 — R25-001 requirements approved (2026-12-12)
 
 - The owner approved every recommendation, OD-1 to OD-9 ("I approve all of them."): 500 words; fix the honorific forms; engine support for the 5 recorded verbs, which are then offered first; a generation sheet for 4 N3 patterns; usage notes for the 4 guidance notes; v2.20 headword and level policies; later guidance recorded; no Master-wide kana review; other honorific forms listed as questions on the conjugation sheet.
+
+## v2.50 — R25-002 documentation; F25-007 verifier (2026-12-12)
+
+- Work branch `feature/v2.50-conjugation-depth`, from the requirements branch.
+- R25-002: README and roadmap (new v2.50 section) describe v2.40.0 as released and v2.50 as current. Draft release notes `docs/releases/v2.50.0.md`.
+- F25-007 AC-01: `scripts/v170-verify-local.js` accepts `feature/v2.50-*` branches; `tests/v170-local-verification-runner.test.js` passes.
+- Next: F25-001/F25-002 engine work and the conjugation sheet; F25-004 usage sheet alongside.
+
+## v2.50 — F25-001 and F25-002: engine work; V250-CONJUGATION-SHEET-001 (2026-12-12)
+
+- **Engine (`web/conjugation-engine.js`):**
+  - F25-001: a closed list `HONORIFIC_ARU` (いらっしゃる, おっしゃる, くださる, なさる and their kanji spellings 仰る, 下さる, 為さる; V1 only; reading surfaces carry the flag) uses `masuStem` (…い) for the ます forms and …い for the imperative. `politeStem` is unchanged (…り). New export `isHonorificAru`.
+  - F25-002: `isKuru` also matches ～て来る／～てくる (V3 only reaches it), and `kuru()` keeps the prefix. A new `isIku` matches ～て行く／～ていく for the て／た forms.
+- **Grammar Engine:** `masuStem` and `masuStemReading` turn the final い back into り for honorific verbs, so ～たい／～ながら outputs are unchanged (いらっしゃりたい).
+- **Output check:** a before/after snapshot of every CF form and every generator result, with all variants, politeness settings and limits, over all 824 Master verbs. Only these changed:
+  - 15 CF forms: CF002/004/006/008/015 of V000644, V000685 and V000769;
+  - 12 grammar results: the polite ので (GP000024) and が (GP000035) of the same verbs, with and without limits.
+- **Re-pinned hashes:**
+  - `v180-adjective-conjugation` (CF over V000001–V002000): 7d814b48 → 64b4ff89;
+  - `v230-grammar-engine` (31 earlier generators): b94ebf86 → 5aec537a;
+  - `v220-practice-sessions`: earlier generators 4cec610c → 857ff3bb, CF/AF 607e99c0 → acf7d8c2.
+  - Each was verified: the old engine reproduces the old hash, and with the three verbs left out the old and new engines give the same hash (recorded in each test's comment).
+- **New test `tests/v250-conjugation.test.js`:**
+  - the corrected forms and readings;
+  - the unchanged forms, `politeStem`, and たい／ので／が;
+  - that the class list is closed;
+  - a CF hash over the other 821 Master verbs, the same on both engines (4589015e…);
+  - full paradigms for 連れて行く, 連れてくる (and 連れて来る), やってくる, なさる and 恋する.
+- `index.html` cache keys for both engines bumped to `v=2500`. The 9 unregistered tests that load these engines give the same results as before.
+- **Sheet:** `web/data/v250-conjugation-review.js`, `scripts/v250-conjugation-sheet.js` (status | sheet | import) and an empty store `v250-owner-conjugation-decisions.json`. V250-CONJUGATION-SHEET-001 has 34 rows:
+  - A (4): the corrected forms of いらっしゃる, おっしゃる, くださる and なさる;
+  - B (4): full paradigms of 連れて行く, 連れてくる, やってくる and 恋する;
+  - C (26, OD-9): Claude's proposed restricted / not-applicable states, with ja / zh-TW / en notes, for the potential, passive, causative, causative-passive, volitional, prohibition and (おっしゃい) imperative of the four honorific verbs, and 恋する's potential (恋せられる → restricted).
+  - Decisions are ACCEPT or REVISE (REVISE needs a note). Rows are snapshot-checked, and notes hold a row until disposed. Accepted C rows are applied to `conjugation-applicability.js` in a later, tested step. `tests/v250-conjugation-review.test.js` is new.
+- The corrected forms are on the branch only. RG-01 keeps them from release until the sheet is accepted.
+- **Seen, not changed** (pre-existing, outside v2.50's scope):
+  - the `ある` overrides in `conjugation-applicability.js` use the Japanese note as the zh-TW note;
+  - `index.html` has a stray `?v=1801` text node after the adjective-applicability script tag.
+- **Tests:** all 403 registered tests pass (each run separately).
+
+## v2.50 — F25-004: usage notes drafted; V250-USAGE-SHEET-001 (2026-12-12)
+
+- `web/data/v250-usage-note-drafts.js`: 4 bilingual drafts (AI, claude-opus-5-5), one per v2.40 guidance note (`v240-effective-entries.js` `prepare().guidance`):
+  - UN000641 七夕 (PATTERN): 短冊 and 笹, and the August date in some regions such as Sendai, as the owner's note asks;
+  - UN000642 手洗い (CONTRAST, linked to お手洗い V000375 and トイレ V000504);
+  - UN000643 寒波 (CONTRAST with 寒流, which is not a Master word and is listed as unresolved). It also points out that Taiwanese 寒流來襲 is 寒波 in Japanese;
+  - UN000644 手数 (PATTERN, linked to 手数料 V003042): てすう in お手数, てかず for moves, per the note "do not teach all senses with only one reading".
+- `web/data/v250-usage-notes.js` uses the shared `usage-note-pipeline.js` (version V250, IDs from UN000641, bound to Master V000001–V005250). `scripts/v250-usage-notes.js` (status | sheet | import | browser) is the v2.30 script without the teaching-scan commands. The store is empty.
+- `web/data/v250-usage-notes-browser.js` (no notes until accepted) loads after the v2.30 file in `index.html`.
+- **Sheet:** V250-USAGE-SHEET-001 (4 rows).
+- **Test:** new `tests/v250-usage-notes.test.js` covers:
+  - coverage, IDs, the AI label, en/zh term alignment and partners;
+  - that nothing is learner-facing before ACCEPT;
+  - that the sheet matches the drafts and the browser file is reproducible;
+  - with a synthetic ACCEPT, 644 notes with UN000001–UN000640 unchanged.
+- **Flagged for the owner (not changed):** V005017 手数 reads en "trouble; effort; number of moves/steps (てすう／てかず …)" but zh-TW only 「麻煩；費事」. The v2.40 note gave English only, so the two languages no longer match. It could be corrected on a V250 correction sheet if the owner wants.
+- All 404 registered tests pass.
+
+## v2.50 — V250-CONJUGATION-SHEET-001 and V250-USAGE-SHEET-001 imported (2026-12-12)
+
+- **Returned:** both sheets were filled in place, and the `Zone.Identifier` files were deleted. Review date 2026-12-12.
+- **Conjugation sheet:** 34 ACCEPT, every row with a note. All are disposed in `NOTE_DISPOSITIONS` (`web/data/v250-conjugation-review.js`):
+  - **CONFIRMED (18):** rows 1–7, the remaining notes on the honorific forms, and the guidance below.
+  - **TEXT_REVISED (14):** the owner's replacement ja / zh-TW / en notes for いらっしゃる CF010/011/014, おっしゃる CF010/011/014/015, くださる CF014 and なさる CF011/014. They are applied verbatim. Closing English sentences addressed to the drafter, and reference links, are left out, as in v2.30. おっしゃる CF011 keeps "Distinguish this from actual passive use", because the Japanese and Chinese replacements say the same.
+  - **FORM_CORRECTED (2, rows 8 and 34):** 恋する's potential is 恋できる（こいできる）, applicable, with the owner's note. 恋する is an ordinary サ変 verb on the native noun 恋, so the engine now lists it in `NATIVE_NOUN_SURU` and leaves it out of the one-kanji サ変 rule. Other one-kanji verbs are unchanged (決せられる). A FORM_CORRECTED row counts as confirmed only while the engine shows exactly the corrected output.
+- **Applied:** `scripts/v250-conjugation-sheet.js apply` writes the confirmed section C states into a generated `V250 OWNER OVERRIDES` block in `web/conjugation-applicability.js`. That is 26 forms over 5 verbs, with real zh-TW notes and source `owner-v250`. The ある overrides are unchanged.
+- **Effect:**
+  - The 3 Master verbs' CF010–CF017 applicability and notes change.
+  - GP000048's potential variant (～られるようになる) is now refused for the 3 verbs, because their potential is restricted or not applicable. That is 6 results.
+  - A full old/new diff of every CF and generator result over all Master verbs shows nothing else changed.
+  - Re-pinned: `v180-adjective-conjugation` (64b4ff89 → 332a03cb), `v230-grammar-engine` (5aec537a → 0c3edce5), and `v220-practice-sessions` (857ff3bb → 0fdf5ddd and acf7d8c2 → e44f54b1). With the 3 verbs left out, the hashes still equal the v2.40 engine's.
+- **Guidance recorded for later (no change now):**
+  - Morphological ～たい／～ながら forms of honorific verbs do not by themselves license arbitrary exercises. Today, GP000003 たい and similar patterns still generate for them, apart from the 3 patterns in `KEIGO_SKIP`.
+  - Distinguish ください (a request) and ～なさい (directive force) from blunt imperative practice.
+  - Distinguish the potential and passive こられる of the くる compounds with contextual examples.
+  - 連れて行かされる and 恋せよ are noted as valid variants; they are not added.
+  - なさる: prefer おできになる for ability.
+- **Usage sheet:** 4 ACCEPT. UN000641 (七夕) and UN000644 (手数) take the owner's replacement text (`REVISIONS`, TEXT_REVISED, closing drafter sentences and links left out). UN000642 and UN000643 are NO_CHANGE. All 4 are learner-facing (`v250-usage-notes-browser.js` regenerated).
+- **Still flagged:** V005017 手数 Master zh-TW 「麻煩；費事」 does not cover the English third sense. The owner has not decided.
+- **Tests:** `tests/v250-conjugation.test.js` (恋できる, the OD-9 states and notes) and `tests/v250-conjugation-review.test.js` (store, dispositions, applied block) were updated. All 404 registered tests pass, and the 9 unregistered engine tests give the same results as before.
+
+## v2.50 — F25-005: candidate continuation; the pool is exhausted at 490 (2026-12-12)
+
+- `web/data/v250-selection.js` (schema V250-SELECTION-1): the 5 verbs v2.40 recorded as X (連れて行く, 連れてくる, やってくる, なさる, 恋する; OD-3 (a), now handled by F25-002), then the 84 v2.40 overflow picks re-screened against Master V000001–V005250 (none had entered Master), then candidates 2,881–4,289 judged by Claude (Opus 5.5) with the v2.20 codes. Same structure and headword rules as v2.40 (OD-6): uk picks take the kana headword with the kanji shown, 10 picks keep kanji (KANJI_KEPT, e.g. 蜘蛛／雲, 海苔／糊, 剥く／向く, 点く／着く), and 66 rare or ateji spellings are search-only. 落し物 takes the standard spelling 落とし物 (v2.20 HEADWORD rule, as 霓 → 虹), with 落し物 kept for search.
+- Result: 401 fresh picks (H 887, M 45, X 49, N 8, J 7, C 6, D 4, P 2), 490 words in all (N3 436, N4 48, N5 6). The pool has no candidates left, so the selection is 10 short of OD-1's 500. AC-F25-005-06: the shortfall is reported instead of lowering the bar. There is no overflow list.
+- Screen notes recorded in the module:
+  - M (already in Master) covers 辞める (Master 止める "stop; quit"), the short greetings ありがとう, お休み, お早う and お帰り (Master has the full forms), and お医者さん.
+  - X (skipped):
+    - words a grammar pattern teaches: 最中 (GP000068), 度 たび (GP000067), 所為 (GP000066);
+    - 違いない, affixes, and variants of other picks;
+    - 豚カツ, because its reading mixes hiragana and katakana;
+    - 損する and 得する, one-kanji する verbs whose potential needs the same review as 恋する (recorded for later).
+- `web/data/v190-draft-checks.js`: `IRREGULAR_HANDLED` now lists 連れて行く (v5k-s), 連れてくる／やってくる (vk), the four honorific v5aru verbs and 恋する (vs-i), so their drafts are not blocked; other verbs in those classes are still flagged.
+- `tests/v250-selection.test.js` (registered after v250-usage-notes): order, Master screen, contiguous judgements, skip counts, shortfall, headword rules, a hash of the selection, and the draft-check classes. Full suite: 405 commands, all pass.
+- Next: complete-entry drafts and V250-REVIEW-SHEET-001 onward (about 13 sheets of 40 rows).
+
+## v2.50 — F25-005: 490 complete-entry drafts; V250-REVIEW-SHEET-001–013 issued (2026-12-12)
+
+- `web/data/v250-entry-drafts.js`: 490 complete entries written by Claude (Opus 5.5) in 13 batches. Each has POS, English and Traditional Chinese meanings, and an example sentence with a spaced kana line and English and Traditional Chinese translations. The new verb classes take the F25-002 POS: 連れて行く and なさる V1, 連れてくる, やってくる and 恋する V3. `web/data/v250-drafts.js` (V250-DRAFTS-1) runs the shared v1.90 checks against Master V000001–V005250: 0 blocked; information flags BASIC_LEVEL_GAP 54, SAME_KANA_MASTER 39 and SAME_KANA_NEW 4 (亡くなる／なくなる and 吐く／掃く share readings). During drafting, the check caught kana in two translations (しまう zh-TW, 除く English); both were reworded.
+- Owner style rules applied:
+  - English pronouns appear only where the Japanese names a gendered relative (姉, 兄, 姪, 娘, 弟, 母親), and 彼／彼女 are not used.
+  - 大晦日 is "New Year's Eve (December 31)" / 「跨年夜；12月31日」, not 除夕, which in Taiwan means the lunar New Year's Eve.
+  - 持てる is "popular (romantically)", with no assumption about anyone's gender.
+- Sheet wiring, the same shared pipelines as v2.40:
+  - `web/data/v250-review-sheets.js`, `v250-owner-note-revisions.js` (empty until a sheet returns), `v250-confirm-sheets.js` and `v250-effective-entries.js`;
+  - `scripts/v250-review-sheets.js` with `export N | import FILE --date D | status | confirm-export N | confirm-import FILE --date D`.
+- Issued `docs/reviews/owner-sheets/V250-REVIEW-SHEET-001.csv` to `-013.csv`: 12 sheets of 40 rows and 1 of 10. The overwrite guard refused a second export of sheet 001, and every issued sheet still matches its snapshots.
+- `tests/v250-drafts.test.js` (registered after v250-selection) checks:
+  - completeness and order; 0 blocked; the flag counts;
+  - romaji, the Master screen and として;
+  - AI labelling; the POS of the 5 recorded verbs; 84 carried picks;
+  - 13 sheets, matched to their files; no accepted entries yet.
+  Full suite: 406 commands, all pass.
+- Next: the owner reviews the 13 sheets. Then come imports, owner-note dispositions and confirmation sheets. Promotion to `n3-batch010-v250.js` needs the owner's explicit authorization.
+
+## v2.50 — F25-003: generation proposals; V250-GRAMMAR-SHEET-001 issued (2026-12-12)
+
+- `web/data/v250-grammar-drafts.js` holds 5 GENERATION rows by Claude (Opus 5.5) on the shared grammar pipeline (`v250-grammar-review.js`, `v250-grammar-revisions.js`, `v250-owner-grammar-decisions.json`, `scripts/v250-grammar-review.js`), in the V230-GRAMMAR-SHEET-003 column layout. On each row, ACCEPT adopts the proposal, REVISE changes it with a note, and REJECT keeps the pattern detection-only (AC-F25-003-01: GENERATE / LIMIT / KEEP-DETECTION-ONLY).
+- Proposals (counts over the 824 Master verbs V000001–V005250; every one has had its verb-limit review):
+  - たびに: GENERATE Vるたびに from CF001 for 803 verbs. Not generated: statives, 死ぬ／生まれる, harmful acts. The ようにする verb limits are not applied, because the pattern also takes non-deliberate events.
+  - 最中に: GENERATE Vている最中に from CF009 for 708 verbs. Not generated: the 37 v2.30 change-of-state verbs, the v2.20 non-controllable verbs, statives, honorific and humble verbs, harmful acts.
+  - うちに: LIMIT to Vているうちに, with the 最中に filter (708 verbs). Vないうちに and the adjective and noun uses stay detection-only.
+  - ば～ほど: LIMIT to 30 listed verbs, VばVるほど from CF016 + CF001, where a する verb repeats only する (勉強すればするほど). A filter on Master data alone left 523 verbs, including unnatural items such as 開ければ開けるほど.
+  - Scope row: Practice, Rule Explanations and the N3 option only; answers are connecting fragments; verbs promoted in v2.50 wait for the F25-006 verb-limit review.
+- No generator is implemented yet; the engine is unchanged.
+- `tests/v250-grammar-generation.test.js` (registered after v250-drafts) recomputes every count and quoted example from Master, the engine's default lists and CF output. It also checks that none of the four patterns is generated yet. Full suite: 407 commands, all pass.
+
+## v2.50 — F25-005 review sheets imported; F25-003 generators implemented (2026-12-12)
+
+- The owner returned V250-REVIEW-SHEET-001–013 and V250-GRAMMAR-SHEET-001 filled in place. The 14 `*:Zone.Identifier` files that came with them were deleted, not committed.
+- Review sheets, imported with review date 2026-12-12: 490 ACCEPT, every row with a note. Dispositions are in `web/data/v250-owner-note-revisions.js`:
+  - REVIEW, 47 entries: wording the owner gave, applied as given. Examples: 失恋, いい加減, 煮える and 夕立 meanings; new examples for 仕方がない, 揃える, 味噌汁 and 漏れる.
+  - CONFIRM, 18 rows on `docs/reviews/owner-sheets/V250-CONFIRM-SHEET-001.csv`, each taking effect only after an owner ACCEPT:
+    - kana headwords もてる, ためる and におう, with their kanji as alternate spellings (Claude wrote the headword notes);
+    - POS changes: 一人一人 N, すべて ADV, あちこち ADV. The schema holds one POS, so Claude chose the one the example uses;
+    - headword notes for 撒く, 蜘蛛, 海苔, 蟻, いとこ, しみる and いろんな; reading-specific search-only notes for ほくろ (黒子) and ごみ (塵);
+    - りんご: 林檎 made search-only;
+    - rewordings: 番地 (not a Taiwanese door number) and 弱虫 (teasing or insulting);
+    - 仕方がない: a waiver of the two example checks for the owner's polite example 仕方がありません. The checks do not recognise the polite form, and the entry stays blocked until the waiver is confirmed.
+  - GUIDANCE, 7 notes, recorded for later: いい加減, 持てる, しみる, ちょうだい, 抱っこ, ただいま and だって. `GUIDANCE_PATTERN` leaves out "teaching" and lowercase "distinguish". The first appears in every level note ("provisional teaching level"); the second appears only in notes explaining a kanji headword.
+  - 425 notes only confirm the draft. 大声 needs no change either, because the owner's wording equals the draft.
+- A simulated all-ACCEPT confirmation gives 0 blocked entries.
+- Grammar sheet: 5 ACCEPT with notes. `web/data/v250-grammar-revisions.js` gives each note NO_CHANGE (the proposal is adopted as written) and records its explanation guidance in `GUIDANCE`. The browser file `web/data/v250-grammar-browser.js` was written on import.
+- `web/grammar-engine.js` `V250_IDS` adds four generators, which consume controlled CF output:
+  - GP000067: CF001 + たびに;
+  - GP000068: CF009 + いる最中に (reading さいちゅう);
+  - GP000058: CF009 + いるうちに;
+  - GP000062: CF016 + CF001 + ほど for the closed 30-verb list (`V250_BA_HODO`), where a する verb repeats only する.
+  - Filters are the ones on the sheet: 803 / 708 / 708 / 30 verbs. Verbs after V005250 are refused until they have a verb-limit row (F25-006). `applyAll` adds them only with `includeV250`.
+  - `grammar-patterns.js` marks the four patterns generative; their noun, ない and adjective shapes stay detection-only, and detection is unchanged.
+- Wiring:
+  - Practice: `practice-engine.js` prompts name the generated shape (Vるたびに …).
+  - `app.js`: manual Practice and the session exercise builder.
+  - `planned-session.js`: the N3 option only.
+  - `rule-explanation.js`: the v2.30 path, with Help topics HT000117, HT000121, HT000126 and HT000127.
+  - `index.html` cache versions bumped to 2501 for the six changed scripts.
+- Tests:
+  - new: `tests/v250-grammar-engine.test.js`, covering output, safeguards, every Practice item and its explanation, the N3 option on and off, restore, unchanged detection and the page;
+  - updated: `v250-grammar-generation.test.js` (the engine sets equal the sheet filters), `v250-drafts.test.js` (import counts), and the generative sets and Practice option counts in `v230-grammar-engine`, `v230-grammar-detection`, `v210-practice-sessions` and `v230-practice-sessions`.
+  - The default-session fingerprint and earlier generator hashes are unchanged. Full suite: 408 commands, all pass.
+- Next: the owner reviews V250-CONFIRM-SHEET-001, then comes promotion (needs explicit authorization) and the F25-006 verb-limits sheet for the new verbs.
+
+## v2.50 — V250-CONFIRM-SHEET-001 imported (2026-12-12)
+
+- The owner returned V250-CONFIRM-SHEET-001 filled in place: 18 ACCEPT, each note confirming the proposed wording (a stray `:Zone.Identifier` file was deleted). Imported with `confirm-import`, review date 2026-12-12.
+- Result: 490 effective entries, 0 blocked, none awaiting confirmation. もてる, ためる and におう are kana headwords; 一人一人 N, すべて and あちこち ADV; 林檎 search-only.
+- Row 17 note ("narrowly scoped … do not broaden the exception"): `effective-entries-pipeline.js` gains `waiveExact`. With it, a waiver holds only while every confirmed field still equals its confirmed value. 仕方がない uses it, so its two example-check waivers drop if the example changes, and every other check still runs. No earlier release uses the option.
+- `tests/v250-drafts.test.js` checks the confirmed changes, 0 blocked, and that a changed example brings the flags back. Full suite: 408 commands, all pass.
+- Next: promotion to `n3-batch010-v250.js` (V005251 onward), which needs the owner's explicit authorization. Then the F25-006 verb-limits sheet for the new verbs.
+
+## v2.50 — F25-005 promotion: 490 words into Master, V005251–V005740 (2026-12-12)
+
+- Owner authorization 2026-12-12: "I authorize the promotion."
+- `web/data/v250-promotion.js` is the shared promotion pipeline: 490 of 490 ready, no blockers, duplicates checked against Master V000001–V005250. Levels: N3 436, N4 48, N5 6. Two-spelling alternates (ためる, におう) are flattened into `alsoWritten`.
+- `scripts/v250-promote.js` (from v2.40) writes `web/data/n3-batch010-v250.js` and `-examples.js` and wires them into `master-vocabulary.js` (corpus `JE-MASTER-VOCABULARY-N3-5740`, development expansion v2.50.0 V005251–V005740) and `index.html`.
+- Rehearsed first in a scratch worktree, where the full suite ran green after the test updates. Then run with `--authorized`.
+- Tests:
+  - `tests/helpers/current-corpus.js` knows the v2.50 batch.
+  - Pins that read the live corpus are bound to V005250 or extended (AC-F25-005-05): `v240-promotion` (its default fingerprint keeps V000001–V005250), `v220-promotion`, `v250-conjugation`, `master-vocabulary`, `v180-grammar-patterns`, `v190-n3-level-app` and `browser-current-corpus` (the last page now has 40 cards).
+  - `v250-conjugation` also checks the promoted なさる, the 行く／くる compounds and 恋できる.
+  - `conjugation-sino-single-suru` exempts 恋する, the owner-confirmed 恋できる.
+- New `tests/v250-promotion.test.js`:
+  - the package, the batch files reproducible from the builder, and the page wiring;
+  - forms for every new word;
+  - the 177 new verbs have no limit rows and are refused by the limit-bound patterns and the v2.50 generators (AC-F25-006-02);
+  - progress, goals, plans and sessions;
+  - the new default Planned Session fingerprint over 5,740 words: `92f5991c…87de`.
+  Full suite: 409 commands, all pass.
+- Next: F25-006, V250-VERB-LIMITS-SHEET-001 for the 177 new verbs.
+
+## v2.50 — F25-006: V250-VERB-LIMITS-SHEET-001 issued (2026-12-12)
+
+- `web/data/v250-verb-limits.js` (from v2.40) holds one row for each of the 177 new verbs (Master V005251–V005740), checked against the v2.50 effective entries. Rows are by Claude (Opus 5.5).
+- Columns: the v2.40 ones, plus one for each v2.50 generator under the verb-limit rule (AC-F25-006-01):
+  - `tabi_ni` (Vるたびに);
+  - `saichuu_ni` (Vている最中に);
+  - `uchi_ni` (Vているうちに).
+  ば～ほど is a closed list of 30 verbs and takes no new verb, so it has no column.
+- Groups: VOLITIONAL 102, NONVOL 71, HONORIFIC 2 (なさる, 承る), HARMFUL 2 (からかう, 騙す).
+- ALLOW counts: ために 81, ようにする 89, ないようにする 51, passive 74, deliberate 99, たびに 102, 最中に 33, ているうちに 25.
+- The flags are conservative defaults for context-free drills. For example, 暮らしているうちに is allowed but 暮らしている最中に is not, and 亡くなる is never generated with たびに.
+- `web/grammar-engine.js`: for a verb after V005250, the v2.50 generators now need an accepted row whose column (`tabiNi`, `saichuuNi`, `uchiNi`) is ALLOW. Earlier verbs are unchanged.
+- `scripts/v230-verb-limits.js browser` merges the v2.50 rows once the sheet is accepted (`v250Confirmed`). Until then the browser file is unchanged (AC-F25-006-03).
+- `scripts/v250-verb-limits.js`: `status | sheet | import FILE --date D`.
+- Issued `docs/reviews/owner-sheets/V250-VERB-LIMITS-SHEET-001.csv` (177 rows).
+- Tests:
+  - new: `tests/v250-verb-limits.test.js`, covering the rows, the sheet snapshots, refusal while the sheet is open, unchanged earlier rows, and a synthetic all-ACCEPT table that the engine follows column by column (たびに 102, 最中に 33, ているうちに 25, ば～ほど 0);
+  - updated: `v250-promotion` now checks the no-rows state only while the sheet is open.
+  Full suite: 410 commands, all pass.
+- Next: owner review of V250-VERB-LIMITS-SHEET-001, then import and note dispositions.
+
+## v2.50 — V250-VERB-LIMITS-SHEET-001 imported; F25-006 done (2026-12-12)
+
+- The owner returned the sheet filled in place: 177 ACCEPT, each with a note. A stray `:Zone.Identifier` file was deleted. Imported with review date 2026-12-12.
+- Dispositions, in `web/data/v250-verb-limits.js`:
+  - 157 notes confirm the row. Many add prompt guidance, or say that an EXCLUDE is a drill default rather than a grammar rule.
+  - Conditional notes ("keep EXCLUDE if the generator cannot ensure such a sense") are decided by the fact that the generators make context-free fragments. So 割り込む deliberate becomes EXCLUDE, and 燃やす, 吐く and ぶつける keep their drafted flags.
+  - The 20 "Accept with correction" notes are applied as written through `OWNER_REVISIONS`, 18 entries in all (including 割り込む). Examples: tabi_ni ALLOW for 取り扱う, 受け付ける, 微笑む and なくなる, and EXCLUDE for からかう; uchi_ni ALLOW for 12 verbs. Two exceptions:
+    - 見守る saichuu_ni stays EXCLUDE, by the note's own condition;
+    - 取り扱う keeps its ongoing patterns EXCLUDE.
+  - `OWNER_GROUP`: 慣れる becomes NONVOL and 怠ける VOLITIONAL, with their flags unchanged. The reason text for 受け付ける is corrected.
+  - The confirmed snapshots stay on the sheet's values, as in v2.30 and v2.40.
+  - The v2.40 `OWNER_CONTEXT` entries copied with the template were removed. They were inert, since no v2.50 verb matched them.
+- `scripts/v230-verb-limits.js browser` (run by the import) merged the 177 rows into `web/data/v230-verb-limits-browser.js` (`v250Confirmed: true`). Earlier rows are unchanged (hash).
+- Generators now cover: たびに 908 verbs (803 + 105), 最中に 741 (708 + 33), ているうちに 745 (708 + 37), ば～ほど 30. The default Planned Session fingerprint over 5,740 words is unchanged.
+- Tests:
+  - `v250-verb-limits`: the accepted state, every revision, and the app table driving the engine;
+  - `v250-grammar-engine`: counts with the v2.50 verbs, and an unused ID (V005999) for the no-row check;
+  - `v250-promotion`: every new verb has its row;
+  - `v240-verb-limits`: compares only V004501–V005250.
+  Full suite: 410 commands, all pass.
+- Next: R25-003 version identity 2.50.0 and R25-004 release acceptance (owner approval each), and the PR #103 merge.
+
+## v2.50 — R25-003: version identity 2.50.0 (2026-12-12)
+
+- Owner approval of the version change: 2026-12-12 ("Approve.").
+- `package.json` reads 2.50.0, and so do the browser title, header and footer in `web/index.html` (AC-R25-003-01).
+- `tests/v240-version-identity.test.js` was renamed to `tests/v250-version-identity.test.js` and now pins 2.50.0. The retirement is recorded in `docs/development/retired-tests.md` (AC-R25-003-02).
+- Same pattern as v2.40 (a5daf43). Full suite: 410 commands, all pass.
+- Next: R25-004 release acceptance.
+
+## v2.50 — R25-004: release acceptance (2026-12-12)
+
+- Release acceptance on `bd5f07b` (version 2.50.0), the pushed branch head at the time:
+  - AC-01: full `npm test` (410 commands) passes.
+  - AC-02: `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at bd5f07b7a46e82507106b6b928a630d5c33cf2e4"). It ran in a clean worktree on a temporary branch, `feature/v2.50-verify-rc`, because the main checkout has the owner's untracked `runapp.sh`. Both the worktree and the branch were removed afterwards.
+  - AC-03: GitHub CI run 48935766116 passes on `bd5f07b`.
+  - AC-04: the release notes `docs/releases/v2.50.0.md` give the counts, corrections and owner decisions. Their Verification and Owner decisions sections are now filled in.
+- F25-007 is also done: the verifier accepts the branch, CI passes on the PR, and the shared pipelines keep earlier outputs pinned.
+- The commits after `bd5f07b` change documentation only.
+- Next: merge PR #103 and PR #104 (out of draft), then tag `v2.50.0` and publish the GitHub Release. Each needs explicit owner approval.

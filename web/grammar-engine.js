@@ -237,12 +237,60 @@
     }
     throw new Error('Unsupported v2.30 pattern '+p.id);
   }
+  // v2.50 F25-003: four more verb-attached N3 patterns, generated as V250-GRAMMAR-SHEET-001 decided (owner ACCEPT,
+  // 2026-12-12): ～たびに (Vるたびに), ～最中に (Vている最中に), ～うちに (Vているうちに only) and ～ば～ほど (VばVるほど for a
+  // closed list of 30 verbs). They consume controlled CF001, CF009 and CF016 output and are offered only in Practice, Rule
+  // Explanations and the learner's N3 grammar option. The exclusions are default safeguards for standalone practice, not
+  // grammatical prohibitions (owner notes). Verbs added after V005250 wait for their F25-006 verb-limit review.
+  const V250_IDS=new Set(['GP000058','GP000062','GP000067','GP000068']);
+  const V250_VARIANTS=Object.freeze(Object.fromEntries([...V250_IDS].map(id=>[id,Object.freeze([null])])));
+  const V250_LIMITS_LAST='V005250';
+  const V250_COLUMN=Object.freeze({GP000067:'tabiNi',GP000068:'saichuuNi',GP000058:'uchiNi'});
+  const V250_ONCE=new Set(['死ぬ','生まれる']);
+  const V250_BA_HODO=new Set(['読む','食べる','飲む','話す','聞く','考える','勉強する','知る','使う','見る','書く','歩く','働く','習う',
+   '調べる','覚える','会う','歌う','走る','続ける','待つ','遊ぶ','泳ぐ','学ぶ','育てる','作る','話し合う','眺める','比べる','探す']);
+  function applyV250(v,p,options){
+    const variant=(options&&options.variant)||null;
+    if(variant!==null)throw new Error('Unsupported variant '+variant+' for '+p.id);
+    if(!VERB_POS.has(v.pos))throw new Error(p.id+' requires a verb');
+    const t=options&&options.limits;
+    if(!t)throw new Error(p.id+' needs the owner-confirmed verb limits');
+    // F25-006: a verb after V005250 needs its accepted V250-VERB-LIMITS-SHEET row, whose column for the pattern must allow it.
+    if(/^V\d{6}$/.test(v.id||'')&&v.id>V250_LIMITS_LAST){const row=t[v.id],col=V250_COLUMN[p.id];
+      if(!row)throw new Error(p.id+' is not generated for '+v.japanese+' (no owner verb-limit review yet)');
+      if(col&&row[col]!=='ALLOW')throw new Error(p.id+' is not generated for '+v.japanese+' (owner verb limit)');}
+    const w=v.japanese;
+    if(STATIVE_SKIP.has(w))throw new Error(p.id+' is not generated for the stative verb '+w);
+    if(HARMFUL.has(w))throw new Error(p.id+' is not generated for the harmful act '+w);
+    const out=(f,id,surf,read)=>generated(v,p,id,f.surface,f.reading,surf,read,'default');
+    const add=(f,id,suffix)=>out(f,id,f.surface+suffix,f.reading==null?null:f.reading+suffix);
+    // Vている最中に and Vているうちに need an action or process that is going on (the v2.30 ～ているところだ filter).
+    const ongoing=()=>{if(V230_INSTANT.has(w))throw new Error(p.id+' needs an ongoing action; not generated for '+w);
+      if(NONCONTROL.has(w))throw new Error(p.id+': default context-free exclusion; not generated for '+w);
+      if(KEIGO_SKIP.has(w))throw new Error(p.id+' is not generated for the honorific or humble verb '+w);};
+    switch(p.id){
+      case 'GP000067':if(V250_ONCE.has(w))throw new Error('～たびに needs a repeatable event; not generated for '+w);
+        return add(formById(v,'CF001'),'CF001','たびに');
+      case 'GP000068':{ongoing();const f=formById(v,'CF009');return out(f,'CF009',f.surface+'いる最中に',f.reading==null?null:f.reading+'いるさいちゅうに');}
+      case 'GP000058':ongoing();return add(formById(v,'CF009'),'CF009','いるうちに');
+      case 'GP000062':{if(!V250_BA_HODO.has(w))throw new Error('～ば～ほど is generated only for the 30 listed verbs; not for '+w);
+        const b=formById(v,'CF016'),d=formById(v,'CF001');
+        if(!b.surface.endsWith('ば')||(b.reading!=null&&!b.reading.endsWith('ば')))throw new Error('CF016 must end in ば');
+        // A する verb repeats only する (勉強すればするほど).
+        const suru=d.surface.endsWith('する')&&b.surface.endsWith('すれば');
+        const second=x=>suru?'する':x;
+        return out(b,'CF016',b.surface+second(d.surface)+'ほど',b.reading==null?null:b.reading+second(d.reading==null?d.surface:d.reading)+'ほど');}
+    }
+    throw new Error('Unsupported v2.50 pattern '+p.id);
+  }
   function assertVerb(v){if(!v||!VERB_POS.has(v.pos)) throw new Error('Grammar pattern requires a supported verb');}
   function formsFor(v){assertVerb(v);return conjugationEngine.generate(v);}
   function formById(v,id){const f=formsFor(v).find(x=>x.id===id);if(!f) throw new Error('Required conjugation form unavailable: '+id);if(f.applicability==='not-applicable') throw new Error('Required conjugation form is not applicable: '+id);return f;}
   function stripMasu(value){if(value==null)return null;if(!value.endsWith('ます')) throw new Error('Cannot derive ます-stem');return value.slice(0,-2);}
-  function masuStem(v){return stripMasu(formById(v,'CF002').surface);}
-  function masuStemReading(v){return stripMasu(formById(v,'CF002').reading);}
+  // v2.50 F25-001: honorific v5aru verbs take い only before ます (いらっしゃいます); their ～たい／～ながら stem stays り.
+  const honorificStem=(v,x)=>x!=null&&conjugationEngine.isHonorificAru&&conjugationEngine.isHonorificAru(v)&&x.endsWith('い')?x.slice(0,-1)+'り':x;
+  function masuStem(v){return honorificStem(v,stripMasu(formById(v,'CF002').surface));}
+  function masuStemReading(v){return honorificStem(v,stripMasu(formById(v,'CF002').reading));}
   function generated(v,p,inputFormId,inputSurface,inputReading,surface,reading,variant){return Object.freeze({grammarPatternId:p.id,sourceVocabularyId:v.id||null,inputFormId:inputFormId||null,inputSurface:inputSurface||null,inputReading:inputReading||null,surface,reading:reading||null,patternKey:p.key,variant:variant||'default',applicability:'applicable',meaningZhTW:p.labelZhTW,meaningEn:p.labelEn});}
   function apply(v,patternId,options){
     const p0=patternRegistry.getById(patternId);
@@ -250,6 +298,7 @@
     if(p0&&V210_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');return applyV210(v,p0,options);}
     if(p0&&V220_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');return applyV220(v,p0,options);}
     if(p0&&V230_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');return applyV230(v,p0,options);}
+    if(p0&&V250_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');return applyV250(v,p0,options);}
     if(p0&&V180_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');
       // 〜が (but) defaults to the polite form (食べますが, 高いですが), as in the Core Examples; others default to plain.
       const polite=p0.id==='GP000035'?!(options&&options.polite===false):!!(options&&options.polite);
@@ -268,8 +317,8 @@
     }
   }
   function applyAll(v,options){
-    const ids=new Set([...GENERATIVE_IDS,...(options&&options.includeV180?V180_IDS:[]),...(options&&options.includeV210?V210_IDS:[]),...(options&&options.includeV220?V220_IDS:[]),...(options&&options.includeV230?V230_IDS:[])]);
-    return patternRegistry.patterns.filter(p=>ids.has(p.id)).map(p=>{try{return apply(v,p.id,options);}catch(e){if(V180_IDS.has(p.id)||V210_IDS.has(p.id)||V220_IDS.has(p.id)||V230_IDS.has(p.id))return null;throw e;}}).filter(Boolean);
+    const ids=new Set([...GENERATIVE_IDS,...(options&&options.includeV180?V180_IDS:[]),...(options&&options.includeV210?V210_IDS:[]),...(options&&options.includeV220?V220_IDS:[]),...(options&&options.includeV230?V230_IDS:[]),...(options&&options.includeV250?V250_IDS:[])]);
+    return patternRegistry.patterns.filter(p=>ids.has(p.id)).map(p=>{try{return apply(v,p.id,options);}catch(e){if(V180_IDS.has(p.id)||V210_IDS.has(p.id)||V220_IDS.has(p.id)||V230_IDS.has(p.id)||V250_IDS.has(p.id))return null;throw e;}}).filter(Boolean);
   }
-  return Object.freeze({V230_IDS:Object.freeze([...V230_IDS]),V230_VARIANTS,V230_INSTANT:Object.freeze([...V230_INSTANT]),apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS,V220_IDS:Object.freeze([...V220_IDS]),V220_VARIANTS,V220_STATIVE_SKIP:Object.freeze([...STATIVE_SKIP]),V220_NONCONTROL:Object.freeze([...NONCONTROL]),V220_HARMFUL:Object.freeze([...HARMFUL]),V220_TRIAL_SKIP:Object.freeze([...TRIAL_SKIP]),V220_KEIGO_SKIP:Object.freeze([...KEIGO_SKIP])});
+  return Object.freeze({V250_IDS:Object.freeze([...V250_IDS]),V250_VARIANTS,V250_BA_HODO:Object.freeze([...V250_BA_HODO]),V230_IDS:Object.freeze([...V230_IDS]),V230_VARIANTS,V230_INSTANT:Object.freeze([...V230_INSTANT]),apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS,V220_IDS:Object.freeze([...V220_IDS]),V220_VARIANTS,V220_STATIVE_SKIP:Object.freeze([...STATIVE_SKIP]),V220_NONCONTROL:Object.freeze([...NONCONTROL]),V220_HARMFUL:Object.freeze([...HARMFUL]),V220_TRIAL_SKIP:Object.freeze([...TRIAL_SKIP]),V220_KEIGO_SKIP:Object.freeze([...KEIGO_SKIP])});
 });

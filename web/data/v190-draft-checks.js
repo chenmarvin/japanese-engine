@@ -5,8 +5,10 @@ const SCHEMA='V190-DRAFT-CHECKS-1';
 const POS=Object.freeze(['V1','V2','V3','A-i','A-na','N','ADV','CONJ','PRON','EXP','Q','DET','Expression','Prenoun']);
 const BLOCK=Object.freeze(['POS_INVALID','ROMAJI_INVALID','SOURCE_PAIR_MISSING','CONJUGATION_FAILED','EXAMPLE_KANA_MISMATCH',
  'EXAMPLE_MISSING_WORD','EXAMPLE_READING_MISSING','TRANSLATION_INVALID','DUPLICATE_DRAFT','IRREGULAR_VERB_UNHANDLED']);
-// JMdict irregular verb classes and the headwords the engines handle explicitly for each (v1.90: v5u-s added).
-const IRREGULAR_HANDLED=Object.freeze({'v5u-s':['問う','乞う','請う'],'v5k-s':['行く','いく'],'v5r-i':['ある']});
+// JMdict irregular verb classes and the headwords the engines handle explicitly for each (v1.90: v5u-s added; v2.50
+// F25-002: the 行く compound, the くる compounds, the honorific v5aru verbs and 恋する, accepted on V250-CONJUGATION-SHEET-001).
+const IRREGULAR_HANDLED=Object.freeze({'v5u-s':['問う','乞う','請う'],'v5k-s':['行く','いく','連れて行く'],'v5r-i':['ある'],
+ 'vk':['連れてくる','やってくる'],'v5aru':['いらっしゃる','おっしゃる','くださる','なさる'],'vs-i':['恋する']});
 const INFO=Object.freeze(['SAME_KANA_MASTER','SAME_HEADWORD_MASTER','SAME_KANA_NEW','BASIC_LEVEL_GAP']);
 const KANA=/[ぁ-ゖァ-ヺー]/;
 const PUNCT=/[、。？！「」・…]/g;

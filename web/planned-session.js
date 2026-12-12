@@ -24,12 +24,13 @@ const isVerbPos=v=>!v||!v.pos||['V1','V2','V3'].includes(v.pos);
 // N3 grammar on (options.n3Grammar). Verb items may then get any N3 pattern the word takes under the owner-confirmed verb
 // limits, adjective items ～そうだ (GP000047); noun items are unchanged. Without the option, sessions are built exactly as before.
 // v2.30 F23-003 (OD-3 b): the five generative v2.30 N3 patterns join the same N3 option; default sessions are unchanged.
-const V210_IDS=Object.freeze([...(grammarEngine&&grammarEngine.V210_IDS?grammarEngine.V210_IDS:[]),...(grammarEngine&&grammarEngine.V230_IDS?grammarEngine.V230_IDS:[])]);
+// v2.50 F25-003: so do the four accepted on V250-GRAMMAR-SHEET-001 (GP000058, GP000062, GP000067, GP000068).
+const V210_IDS=Object.freeze([...(grammarEngine&&grammarEngine.V210_IDS?grammarEngine.V210_IDS:[]),...(grammarEngine&&grammarEngine.V230_IDS?grammarEngine.V230_IDS:[]),...(grammarEngine&&grammarEngine.V250_IDS?grammarEngine.V250_IDS:[])]);
 // v2.20 F22-006 (OD-5): the ten generative N5/N4 patterns join the default rotation for every learner: verb items may get
 // any of them the word takes (verb limits where the pattern needs a deliberate action), adjective items ～たら, ～ても and
 // (い-adjectives) ～ば. Default plans therefore change from v2.10 for the same history; recorded progress does not.
 const V220_IDS=Object.freeze(grammarEngine&&grammarEngine.V220_IDS?[...grammarEngine.V220_IDS]:[]);
-const v210Variants=id=>(grammarEngine&&grammarEngine.V210_VARIANTS&&grammarEngine.V210_VARIANTS[id])||(grammarEngine&&grammarEngine.V220_VARIANTS&&grammarEngine.V220_VARIANTS[id])||(grammarEngine&&grammarEngine.V230_VARIANTS&&grammarEngine.V230_VARIANTS[id])||[null];
+const v210Variants=id=>(grammarEngine&&grammarEngine.V210_VARIANTS&&grammarEngine.V210_VARIANTS[id])||(grammarEngine&&grammarEngine.V220_VARIANTS&&grammarEngine.V220_VARIANTS[id])||(grammarEngine&&grammarEngine.V230_VARIANTS&&grammarEngine.V230_VARIANTS[id])||(grammarEngine&&grammarEngine.V250_VARIANTS&&grammarEngine.V250_VARIANTS[id])||[null];
 const hasVariant=(id,n3)=>V220_IDS.includes(id)||(n3&&V210_IDS.includes(id));
 function v210Applies(v,id,variant){if(!v||!grammarEngine||!v210Limits||!v210Limits.limits)return false;try{grammarEngine.apply(v,id,{limits:v210Limits.limits,variant});return true;}catch(_){return false;}}
 const v210Usable=(v,id)=>v210Variants(id).some(x=>v210Applies(v,id,x));

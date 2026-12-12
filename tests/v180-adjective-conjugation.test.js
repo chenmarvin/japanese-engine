@@ -49,7 +49,8 @@ for(const e of master.filter(e=>['V1','V2','V3'].includes(e.pos)&&Number(e.id.sl
  try{verbRows.push([e.id,verbs.generate(e).map(f=>[f.id,f.surface,f.reading,f.applicability])]);}catch(_){failing.push(e.id);}
 }
 assert.deepStrictEqual(failing,KNOWN_V3_NOUN_HEADWORDS,'only the documented V3 noun-headword records fail to conjugate');
-assert.strictEqual(crypto.createHash('sha256').update(JSON.stringify(verbRows)).digest('hex'),'7d814b48a1025a80f42ab8b6d55d96152cd9374abec4ab000f3359f067a97dc8','verb conjugation output changed');
+// Re-pinned for v2.50 F25-001 (2026-12-12): the ます forms (CF002/004/006/008) and imperative (CF015) of いらっしゃる, おっしゃる and くださる (V000644/V000685/V000769) were corrected. Verified: with those three verbs left out, the old and new engines give the same hash (cb30c093…), so nothing else changed. Previous hash 7d814b48…. Re-pinned again 2026-12-12 after V250-CONJUGATION-SHEET-001 (owner-confirmed applicability of the same three verbs' other forms; GP000048's potential variant is now refused for them); the same exclusion check holds.
+assert.strictEqual(crypto.createHash('sha256').update(JSON.stringify(verbRows)).digest('hex'),'332a03cbf8548da82e2fa981cc66250a78c49d045b6692f3816ef1b9c8f8f356','verb conjugation output changed');
 // AC-F8-001-04: restricted and not-applicable forms carry aligned ja / zh-TW / en notes.
 let restricted=0;
 for(const e of adjectives)for(const x of adj.generate(e))if(x.applicability!=='applicable'){restricted++;assert(x.noteJa&&x.noteZhTW&&x.noteEn,e.japanese+' '+x.key+' note');}

@@ -5,7 +5,8 @@ const assert=require('assert'),crypto=require('crypto');
 const g=require('../web/grammar-engine.js'),gp=require('../web/grammar-patterns.js'),M=require('../web/data/master-vocabulary.js').entries.filter(e=>e.id<='V004500');
 const eff=require('../web/data/v210-verb-limits.js').effective(),table=eff.limits||eff;
 assert.deepStrictEqual([...g.V230_IDS],['GP000049','GP000052','GP000061','GP000063','GP000064']);
-assert.deepStrictEqual(new Set(gp.patterns.slice(48).filter(p=>p.generation==='generative').map(p=>p.id)),new Set(g.V230_IDS));
+// v2.50 F25-003 adds the four patterns accepted on V250-GRAMMAR-SHEET-001 (g.V250_IDS).
+assert.deepStrictEqual(new Set(gp.patterns.slice(48).filter(p=>p.generation==='generative').map(p=>p.id)),new Set([...g.V230_IDS,...g.V250_IDS]));
 const verbs=M.filter(e=>/^V[123]$/.test(e.pos)),w=j=>verbs.find(e=>e.japanese===j);
 const s=(j,id,o={})=>{const r=g.apply(w(j),id,{limits:table,...o});return [r.surface,r.reading,r.inputFormId,r.variant];};
 // Spot checks: each output is a controlled form plus the pattern's fixed tail.
@@ -56,7 +57,8 @@ for(const v of M)for(const id of ids)for(const vr of (g.V210_VARIANTS[id]||g.V22
 // verbs (V003751+) are no longer assumed eligible for ために, Nに＋受身, ようにする, つもり, てみる and ことにする until
 // V230-VERB-LIMITS-SHEET-001 is accepted. Verified against the previous engine: with only those 648 results (v2.20 verbs ×
 // those six patterns) replaced, the old hash 27827198… reproduces this one, so no other output changed.
-assert.strictEqual(h.digest('hex'),'b94ebf86d76f4a3f248a5db58d6bfc95781489785773a6db7508d4674d2c148a');
+// Re-pinned for v2.50 F25-001 (2026-12-12): the ます forms (CF002/004/006/008) and imperative (CF015) of いらっしゃる, おっしゃる and くださる (V000644/V000685/V000769) were corrected. Verified: with those three verbs left out, the old and new engines give the same hash (ae556644…), so nothing else changed. Previous hash b94ebf86…. Re-pinned again 2026-12-12 after V250-CONJUGATION-SHEET-001 (owner-confirmed applicability of the same three verbs' other forms; GP000048's potential variant is now refused for them); the same exclusion check holds.
+assert.strictEqual(h.digest('hex'),'0c3edce533c793dce48faf8f35be1dee559227b7b12f6519d0ffb674008affbf');
 for(const id of ['GP000015','GP000016','GP000029','GP000037','GP000045'])assert.throws(()=>g.apply(w('悩む'),id,{limits:table}),/no owner verb-limit review yet/);
 // applyAll adds v2.30 output only with includeV230.
 assert(!g.applyAll(w('食べる'),{limits:table}).some(r=>g.V230_IDS.includes(r.grammarPatternId)));

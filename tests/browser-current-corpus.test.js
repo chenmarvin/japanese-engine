@@ -68,8 +68,8 @@ assert(
 );
 assert.strictEqual(
   document.querySelectorAll('.card').length,
-  50,
-  'last vocabulary page must contain 50 cards'
+  C.count%50||50,
+  'last vocabulary page must contain the remaining cards'
 );
 node('#vocabFirstTop').onclick();
 assert(

@@ -1,6 +1,6 @@
 'use strict';
 // Expected live corpus state: 1,500 approved words until the gated v1.70 promotion batch exists, then 2,000;
-// 3,000 once the gated v1.90 promotion batch exists; 3,750 once the gated v2.00 batch exists; 4,500 once the gated v2.20 batch exists; 5,250 once the gated v2.40 batch exists. Tests about the live app/corpus use this; tests about history
+// 3,000 once the gated v1.90 promotion batch exists; 3,750 once the gated v2.00 batch exists; 4,500 once the gated v2.20 batch exists; 5,250 once the gated v2.40 batch exists; 5,740 once the gated v2.50 batch exists. Tests about the live app/corpus use this; tests about history
 // or the v1.70 review chain use web/data/v170-master-baseline.js, and v1.90 review tests use the v1.80 baseline.
 const fs=require('fs'),path=require('path');
 const data=path.join(__dirname,'..','..','web','data');
@@ -9,8 +9,9 @@ const promotedV190=promoted&&fs.existsSync(path.join(data,'n3-batch006-v190.js')
 const promotedV200=promotedV190&&fs.existsSync(path.join(data,'n3-batch007-v200.js'));
 const promotedV220=promotedV200&&fs.existsSync(path.join(data,'n3-batch008-v220.js'));
 const promotedV240=promotedV220&&fs.existsSync(path.join(data,'n3-batch009-v240.js'));
-const count=promotedV240?5250:promotedV220?4500:promotedV200?3750:promotedV190?3000:promoted?2000:1500;
-module.exports=Object.freeze({promoted,promotedV190,promotedV200,promotedV220,promotedV240,count,lastId:'V'+String(count).padStart(6,'0'),lastSentenceId:'S'+String(count).padStart(6,'0'),
- corpusId:promotedV240?'JE-MASTER-VOCABULARY-N3-5250':promotedV220?'JE-MASTER-VOCABULARY-N3-4500':promotedV200?'JE-MASTER-VOCABULARY-N3-3750':promotedV190?'JE-MASTER-VOCABULARY-N3-3000':'JE-MASTER-VOCABULARY-N4-'+count,
- batchFiles:[...(promoted?['n4-batch005-v170.js']:[]),...(promotedV190?['n3-batch006-v190.js']:[]),...(promotedV200?['n3-batch007-v200.js']:[]),...(promotedV220?['n3-batch008-v220.js']:[]),...(promotedV240?['n3-batch009-v240.js']:[])],
- exampleFiles:[...(promoted?['n4-batch005-v170-examples.js']:[]),...(promotedV190?['n3-batch006-v190-examples.js']:[]),...(promotedV200?['n3-batch007-v200-examples.js']:[]),...(promotedV220?['n3-batch008-v220-examples.js']:[]),...(promotedV240?['n3-batch009-v240-examples.js']:[])]});
+const promotedV250=promotedV240&&fs.existsSync(path.join(data,'n3-batch010-v250.js'));
+const count=promotedV250?5740:promotedV240?5250:promotedV220?4500:promotedV200?3750:promotedV190?3000:promoted?2000:1500;
+module.exports=Object.freeze({promoted,promotedV190,promotedV200,promotedV220,promotedV240,promotedV250,count,lastId:'V'+String(count).padStart(6,'0'),lastSentenceId:'S'+String(count).padStart(6,'0'),
+ corpusId:promotedV250?'JE-MASTER-VOCABULARY-N3-5740':promotedV240?'JE-MASTER-VOCABULARY-N3-5250':promotedV220?'JE-MASTER-VOCABULARY-N3-4500':promotedV200?'JE-MASTER-VOCABULARY-N3-3750':promotedV190?'JE-MASTER-VOCABULARY-N3-3000':'JE-MASTER-VOCABULARY-N4-'+count,
+ batchFiles:[...(promoted?['n4-batch005-v170.js']:[]),...(promotedV190?['n3-batch006-v190.js']:[]),...(promotedV200?['n3-batch007-v200.js']:[]),...(promotedV220?['n3-batch008-v220.js']:[]),...(promotedV240?['n3-batch009-v240.js']:[]),...(promotedV250?['n3-batch010-v250.js']:[])],
+ exampleFiles:[...(promoted?['n4-batch005-v170-examples.js']:[]),...(promotedV190?['n3-batch006-v190-examples.js']:[]),...(promotedV200?['n3-batch007-v200-examples.js']:[]),...(promotedV220?['n3-batch008-v220-examples.js']:[]),...(promotedV240?['n3-batch009-v240-examples.js']:[]),...(promotedV250?['n3-batch010-v250-examples.js']:[])]});

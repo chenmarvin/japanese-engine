@@ -14,12 +14,14 @@ assert.deepStrictEqual([...g.V220_IDS],V220);
 const h=crypto.createHash('sha256');
 for(const v of M){let out;try{out=g.applyAll(v,{includeV180:true,includeV210:true,limits});}catch(e){out='ERR '+e.message;}h.update(v.id+JSON.stringify(out)+'\n');
  for(const id of g.V210_IDS)for(const vr of g.V210_VARIANTS[id]){let r;try{r=g.apply(v,id,{limits,variant:vr});}catch(e){r='ERR '+e.message;}h.update(JSON.stringify(r));}}
-assert.strictEqual(h.digest('hex'),'4cec610c41e6d490a3d4d000d490cd1991d52952993d1befccca6ba37c3862a0','earlier generators unchanged');
+// Re-pinned for v2.50 F25-001 (2026-12-12): the ます forms (CF002/004/006/008) and imperative (CF015) of いらっしゃる, おっしゃる and くださる (V000644/V000685/V000769) were corrected. Verified: with those three verbs left out, the old and new engines give the same hash (d8c23e59…), so nothing else changed. Previous hash 4cec610c…. Re-pinned again 2026-12-12 after V250-CONJUGATION-SHEET-001 (owner-confirmed applicability of the same three verbs' other forms; GP000048's potential variant is now refused for them); the same exclusion check holds.
+assert.strictEqual(h.digest('hex'),'0fdf5dddf73ff8981439974a2d755f467d5946a91e2418d972c4727dc226b620','earlier generators unchanged');
 // …and so are verb CF / adjective AF outputs for every Master word and pattern detection over the 3,750 Core Examples
 // (both hashes equal at the v2.10.0 tag).
 const cj=require('../web/conjugation-engine.js'),aj=require('../web/adjective-engine.js'),se=require('../web/sentence-engine.js');
 const h1=crypto.createHash('sha256');for(const v of M){let a,b;try{a=cj.generate(v);}catch(e){a='ERR';}try{b=aj.generate(v);}catch(e){b='ERR';}h1.update(v.id+JSON.stringify([a,b])+'\n');}
-assert.strictEqual(h1.digest('hex'),'607e99c081c934ce68893360d4d353a765e676a3f67d1ab7ecd04c2afac8b2cd','CF/AF outputs unchanged');
+// Re-pinned for v2.50 F25-001 (2026-12-12): the ます forms and imperative of いらっしゃる, おっしゃる and くださる were corrected. Verified: with those three verbs left out, the old and new engines give the same hash (cddbca6d…). Previous hash 607e99c0…. Re-pinned again 2026-12-12 after V250-CONJUGATION-SHEET-001 (owner-confirmed applicability of the same three verbs' other forms; GP000048's potential variant is now refused for them); the same exclusion check holds.
+assert.strictEqual(h1.digest('hex'),'e44f54b174ff737a1c00094bb28a7154341a2e78ce85ade3765060e0da732757','CF/AF outputs unchanged');
 const core=[...require('../web/data/grammar-review-pipeline.js').coreSentences()];assert.strictEqual(core.length,3750);
 const h2=crypto.createHash('sha256');for(const [id,ja] of core)h2.update(id+JSON.stringify(se.detectGrammarPatterns(ja).map(p=>p.id))+'\n');
 assert.strictEqual(h2.digest('hex'),'be4b36cbcc806f71ff8e46db9c95f74ccf752c0fcd8d2b9d1c32b25a3c5731cd','Core Example detection unchanged');
