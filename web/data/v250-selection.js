@@ -32,6 +32,10 @@ const KANJI_KEPT=Object.freeze({
  "1583470":"品 (しな): normally written in kanji"});
 // Kana headwords whose kanji spelling is rare, ateji or uncommon: the kanji is kept for search only (rule from the owner's
 // notes on 型録, 混凝土 and 護謨, V220-REVIEW-SHEET-003/005).
+// Source006 spellings replaced by the standard spelling (v2.20 HEADWORD rule, as 霓 → 虹); the source spelling stays
+// searchable.
+const HEADWORD=Object.freeze({
+ '1589250':{headword:'落とし物',reason:'Source006 spells it 落し物; the standard okurigana is 落とし物 (落し物 kept for search)'}});
 const SEARCH_ONLY=Object.freeze({
  "1157090":"為さる is uncommon in ordinary text",
  "1339630":"出鱈目 is ateji",
@@ -109,8 +113,8 @@ const SEARCH_ONLY=Object.freeze({
 // greetings), お医者さん (Master 医者) and same-spelling words with another reading (辛い つらい, 弾く はじく, 止まる とどまる …).
 // X: 最中 (GP000068 teaches 最中に), 度 たび (GP000067 たびに), 所為 せい (GP000066 せいで), 違いない (～に違いない), 儘 まま;
 // the affixes 諸, 状, 振り, 新, 真, 性, 製, 前 ぜん, 全, 総, 多, 超, 的, 達, 毎, 様, 率, 流, 料, 和, 費, 非, 直, 面, 品 ひん, 未;
-// variants of picks or of Master words: 込む (the pick 混む), 申し訳ありません (the pick 申し訳ない), さよなら (Master
-// さようなら), どうも有難う, 行けません; 落し物 (okurigana variant of 落とし物), 女らしい (as v2.40's 男らしい), 無い (CF003
+// variants of picks or of Master words: 込む (the pick 混む), 申し訳ありません (the pick 申し訳ない), さよなら (the pick
+// さようなら), どうも有難う, 行けません; 女らしい (as v2.40's 男らしい), 無い (CF003
 // of ある), 屯, and 豚カツ (mixed hiragana and katakana reading, which no example kana line can match, as v2.40's 夏バテ).
 // 損する and 得する are X: one-kanji する verbs whose potential needs the same review as 恋する; recorded for later.
 const JUDGEMENTS=[
@@ -315,7 +319,7 @@ const JUDGEMENTS=[
 ["1612560","見過ごす","みすごす","H"],
 ["1360610","心がける","こころがける","H"],
 ["1360190","寝息","ねいき","H"],
-["1589250","落し物","おとしもの","X"],
+["1589250","落し物","おとしもの","S3"],
 ["1596820","炊き出し","たきだし","H"],
 ["1360280","寝付く","ねつく","H"],
 ["1180420","押し問答","おしもんどう","H"],
@@ -1533,13 +1537,13 @@ function masterIndex(){
 }
 // One pick from a candidate and a select code, with the v2.20 headword rules.
 function pick(c,code,extra){
- const level='N'+code[1],kanaHead=c.usuallyKana&&!KANJI_KEPT[c.entryId];
- const rule=kanaHead?'KANA_HEADWORD_OD3':c.usuallyKana?'KANJI_KEPT':'SOURCE006';
+ const level='N'+code[1],over=HEADWORD[c.entryId],kanaHead=!over&&c.usuallyKana&&!KANJI_KEPT[c.entryId];
+ const rule=over?'SOURCE_SPELLING_REPLACED':kanaHead?'KANA_HEADWORD_OD3':c.usuallyKana?'KANJI_KEPT':'SOURCE006';
  const hidden=kanaHead&&SEARCH_ONLY[c.entryId];
  const kind=c.group==='BAND49'?'everyday word (JMdict ichi1, no newspaper rank)':'basic word (JMdict ichi1, newspaper band '+c.band+')';
- return Object.assign({origin:c.group,candidateOrder:c.order,entryId:c.entryId,headword:kanaHead?c.kana:c.japanese,kana:c.kana,sourceSpelling:c.japanese,
-  alternateSpelling:kanaHead&&!hidden?c.japanese:null,searchSpelling:hidden?c.japanese:null,headwordRule:rule,
-  headwordNote:rule==='KANJI_KEPT'?KANJI_KEPT[c.entryId]:hidden?SEARCH_ONLY[c.entryId]+': not shown to learners, kept for search only (rule from your notes on 型録, 混凝土, 護謨)':null,
+ return Object.assign({origin:c.group,candidateOrder:c.order,entryId:c.entryId,headword:over?over.headword:kanaHead?c.kana:c.japanese,kana:c.kana,sourceSpelling:c.japanese,
+  alternateSpelling:kanaHead&&!hidden?c.japanese:null,searchSpelling:hidden||over?c.japanese:null,headwordRule:rule,
+  headwordNote:over?over.reason:rule==='KANJI_KEPT'?KANJI_KEPT[c.entryId]:hidden?SEARCH_ONLY[c.entryId]+': not shown to learners, kept for search only (rule from your notes on 型録, 混凝土, 護謨)':null,
   proposedLevel:level,levelReason:LEVEL_TEXT[level]+'; '+kind+'; markers '+c.priority.join(', ')+'; Claude judgement',
   studyCode:c.study?c.study.code:null,changedFromStudy:!!(c.study&&c.study.code!==code),
   rank:c.position,band:c.band,pos:c.pos,sameKanaMaster:c.sameKanaMaster,aiJudgement:true,carriedFromV240:false,recordedFromV240:false},extra||{});
@@ -1553,7 +1557,7 @@ function prepare(){
   const c=byId.get(entryId);
   if(!c||c.japanese!==japanese||c.kana!==kana)throw new Error('Selection row no longer matches candidate: '+entryId+' '+japanese);
   if(!/^(S[345]|[HJPDCNMX])$/.test(code))throw new Error('Invalid code '+code+' for '+japanese);
-  if(/^S/.test(code)&&spell.has(c.japanese))throw new Error(japanese+' is Master '+spell.get(c.japanese)+'; it cannot be selected');
+  if(/^S/.test(code)&&(spell.has(c.japanese)||HEADWORD[entryId]&&spell.has(HEADWORD[entryId].headword)))throw new Error(japanese+' is Master '+spell.get(c.japanese)+'; it cannot be selected');
   return c;
  };
  // OD-3 (a): the recorded verbs first; each was a v2.40 X judgement.
@@ -1598,4 +1602,4 @@ function prepare(){
   skipped:Object.freeze(skipped),skipCounts:Object.freeze(count(skipped,s=>s.code)),reviewPerformed:false,promotionAllowed:false,learnerFacing:false});
  return cached;
 }
-module.exports=Object.freeze({SCHEMA,TARGET,FIRST_JUDGED,LAST_MASTER,REASONS,RECORDED,KANJI_KEPT,SEARCH_ONLY,prepare});
+module.exports=Object.freeze({SCHEMA,TARGET,FIRST_JUDGED,LAST_MASTER,REASONS,RECORDED,KANJI_KEPT,SEARCH_ONLY,HEADWORD,prepare});

@@ -23,17 +23,17 @@ for(const s of sel.selected)assert(!spellings.has(s.headword)&&!spellings.has(s.
 
 // Judgements: a contiguous run from candidate 2,881 to the end of the pool.
 assert.strictEqual(sel.firstJudged,2881);assert.strictEqual(sel.lastJudged,4289);assert.strictEqual(sel.judgedCount,1409);
-assert.strictEqual(sel.freshCount,400);
-assert.deepStrictEqual(sel.skipCounts,{H:887,J:7,M:45,X:50,N:8,C:6,D:4,P:2});
+assert.strictEqual(sel.freshCount,401);
+assert.deepStrictEqual(sel.skipCounts,{H:887,J:7,M:45,X:49,N:8,C:6,D:4,P:2});
 assert(sel.skipped.every(s=>selMod.REASONS[s.code]&&s.reason===selMod.REASONS[s.code]));
 // AC-F25-005-06: the pool cannot supply OD-1's 500; the shortfall is reported, the bar is not lowered.
-assert.strictEqual(sel.target,500);assert.strictEqual(sel.selectedCount,489);assert.strictEqual(sel.shortfall,11);
+assert.strictEqual(sel.target,500);assert.strictEqual(sel.selectedCount,490);assert.strictEqual(sel.shortfall,10);
 assert(sel.poolExhausted);assert.strictEqual(sel.overflow.length,0);
-assert.deepStrictEqual(sel.levels,{N4:48,N3:435,N5:6});
-assert.deepStrictEqual(sel.origins,{BAND49:303,ICHI1_RANKED:186});
+assert.deepStrictEqual(sel.levels,{N4:48,N3:436,N5:6});
+assert.deepStrictEqual(sel.origins,{BAND49:303,ICHI1_RANKED:187});
 assert(sel.selected.every((s,i)=>s.order===i+1));
 for(const s of sel.selected){assert(/^N[345]$/.test(s.proposedLevel));assert(/Claude judgement/.test(s.levelReason),s.headword);}
-assert.strictEqual(sha(sel.selected.map(x=>[x.entryId,x.headword,x.kana,x.proposedLevel])),'9cef722d2be26707cb617bf47f10b6668e6ae5047317c26c9dac04facf3ab67b');
+assert.strictEqual(sha(sel.selected.map(x=>[x.entryId,x.headword,x.kana,x.proposedLevel])),'852936f8961831b9fcfa7bd020ab5dbb980f32bd7bb1a1c361281cb950c37a00');
 delete require.cache[require.resolve('../web/data/v250-selection.js')];
 assert.deepStrictEqual(require('../web/data/v250-selection.js').prepare().selected.map(s=>s.entryId),sel.selected.map(s=>s.entryId),'reproducible');
 // Screen decisions recorded in the module.
@@ -42,8 +42,9 @@ assert.deepStrictEqual(['辞める','有難う','お休み','お医者さん','�
 assert.deepStrictEqual(['最中','度','所為','違いない','込む','豚カツ','損する','得する'].map(code),['X','X','X','X','X','X','X','X']);
 
 // AC-F25-005-03 (OD-6): uk picks take the kana headword; exceptions with a reason; rare kanji search-only.
-assert.deepStrictEqual(sel.headwordRules,{SOURCE006:349,KANA_HEADWORD_OD3:130,KANJI_KEPT:10});
 const by=h=>sel.selected.find(s=>s.headword===h);
+assert.deepStrictEqual(sel.headwordRules,{SOURCE006:349,KANA_HEADWORD_OD3:130,KANJI_KEPT:10,SOURCE_SPELLING_REPLACED:1});
+assert.deepStrictEqual([by('落とし物').headwordRule,by('落とし物').searchSpelling],['SOURCE_SPELLING_REPLACED','落し物']);
 for(const h of ['蜘蛛','海苔','剥く','点く','物','品'])assert.strictEqual(by(h).headwordRule,'KANJI_KEPT',h);
 assert.deepStrictEqual(['やってくる','もったいない'].map(h=>by(h).alternateSpelling),['やって来る','勿体ない']);
 assert.deepStrictEqual(['でたらめ','なさる','にきび','とにかく'].map(h=>[by(h).alternateSpelling,by(h).searchSpelling]),

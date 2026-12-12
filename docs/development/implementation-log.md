@@ -2546,10 +2546,10 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Still flagged:** V005017 手数 Master zh-TW 「麻煩；費事」 does not cover the English third sense. The owner has not decided.
 - **Tests:** `tests/v250-conjugation.test.js` (恋できる, the OD-9 states and notes) and `tests/v250-conjugation-review.test.js` (store, dispositions, applied block) were updated. All 404 registered tests pass, and the 9 unregistered engine tests give the same results as before.
 
-## v2.50 — F25-005: candidate continuation; the pool is exhausted at 489 (2026-12-12)
+## v2.50 — F25-005: candidate continuation; the pool is exhausted at 490 (2026-12-12)
 
-- `web/data/v250-selection.js` (schema V250-SELECTION-1): the 5 verbs v2.40 recorded as X (連れて行く, 連れてくる, やってくる, なさる, 恋する; OD-3 (a), now handled by F25-002), then the 84 v2.40 overflow picks re-screened against Master V000001–V005250 (none had entered Master), then candidates 2,881–4,289 judged by Claude (Opus 5.5) with the v2.20 codes. Same structure and headword rules as v2.40 (OD-6): uk picks take the kana headword with the kanji shown, 10 picks keep kanji (KANJI_KEPT, e.g. 蜘蛛／雲, 海苔／糊, 剥く／向く, 点く／着く), and 66 rare or ateji spellings are search-only.
-- Result: 400 fresh picks (H 887, M 45, X 50, N 8, J 7, C 6, D 4, P 2), 489 words in all (N3 435, N4 48, N5 6). The pool has no candidates left, so the selection is 11 short of OD-1's 500. AC-F25-005-06: the shortfall is reported instead of lowering the bar. There is no overflow list.
+- `web/data/v250-selection.js` (schema V250-SELECTION-1): the 5 verbs v2.40 recorded as X (連れて行く, 連れてくる, やってくる, なさる, 恋する; OD-3 (a), now handled by F25-002), then the 84 v2.40 overflow picks re-screened against Master V000001–V005250 (none had entered Master), then candidates 2,881–4,289 judged by Claude (Opus 5.5) with the v2.20 codes. Same structure and headword rules as v2.40 (OD-6): uk picks take the kana headword with the kanji shown, 10 picks keep kanji (KANJI_KEPT, e.g. 蜘蛛／雲, 海苔／糊, 剥く／向く, 点く／着く), and 66 rare or ateji spellings are search-only. 落し物 takes the standard spelling 落とし物 (v2.20 HEADWORD rule, as 霓 → 虹), with 落し物 kept for search.
+- Result: 401 fresh picks (H 887, M 45, X 49, N 8, J 7, C 6, D 4, P 2), 490 words in all (N3 436, N4 48, N5 6). The pool has no candidates left, so the selection is 10 short of OD-1's 500. AC-F25-005-06: the shortfall is reported instead of lowering the bar. There is no overflow list.
 - Screen notes recorded in the module:
   - M (already in Master) covers 辞める (Master 止める "stop; quit"), the short greetings ありがとう, お休み, お早う and お帰り (Master has the full forms), and お医者さん.
   - X (skipped):
