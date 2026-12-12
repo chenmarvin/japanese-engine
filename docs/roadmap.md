@@ -287,7 +287,7 @@ Requirements baseline: `docs/requirements/v2.50-requirements.md` (approved 2026-
 
 - [x] R25-001 — Requirements baseline approved (2026-12-12).
 - [x] R25-002 — Documentation alignment: README, roadmap, project memory describe v2.40.0 as released and v2.50 as current; draft release notes `docs/releases/v2.50.0.md` (2026-12-12).
-- [ ] F25-007 — Tooling: verifier on `feature/v2.50-*` (done 2026-12-12), CI through the v2.50 PR; shared pipelines with earlier outputs unchanged.
+- [x] F25-007 — Tooling: verifier on `feature/v2.50-*`, CI through the v2.50 PR (run 48935766116); shared pipelines with earlier outputs unchanged.
 - [x] F25-001 — Honorific verb forms; V250-CONJUGATION-SHEET-001 accepted, OD-9 applicability applied (2026-12-12).
 - [x] F25-002 — 行く／くる compounds and なさる; 恋する potential corrected to 恋できる by the owner (2026-12-12).
 - [x] F25-003 — Generators for たびに, 最中に, うちに, ば～ほど; V250-GRAMMAR-SHEET-001 accepted, implemented (2026-12-12).
@@ -295,4 +295,4 @@ Requirements baseline: `docs/requirements/v2.50-requirements.md` (approved 2026-
 - [x] F25-005 — 490 words (pool exhausted, shortfall 10): drafts, owner review, confirmation; promotion authorized and done 2026-12-12 (Master 5,740).
 - [x] F25-006 — Verb limits for the new verbs: V250-VERB-LIMITS-SHEET-001 accepted and merged (2026-12-12).
 - [x] R25-003 — Version identity 2.50.0 (owner approval 2026-12-12).
-- [ ] R25-004 — Release acceptance.
+- [x] R25-004 — Release acceptance on `bd5f07b` (2026-12-12).

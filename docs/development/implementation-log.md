@@ -2705,3 +2705,14 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - `tests/v240-version-identity.test.js` was renamed to `tests/v250-version-identity.test.js` and now pins 2.50.0. The retirement is recorded in `docs/development/retired-tests.md` (AC-R25-003-02).
 - Same pattern as v2.40 (a5daf43). Full suite: 410 commands, all pass.
 - Next: R25-004 release acceptance.
+
+## v2.50 — R25-004: release acceptance (2026-12-12)
+
+- Release acceptance on `bd5f07b` (version 2.50.0), the pushed branch head at the time:
+  - AC-01: full `npm test` (410 commands) passes.
+  - AC-02: `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at bd5f07b7a46e82507106b6b928a630d5c33cf2e4"). It ran in a clean worktree on a temporary branch, `feature/v2.50-verify-rc`, because the main checkout has the owner's untracked `runapp.sh`. Both the worktree and the branch were removed afterwards.
+  - AC-03: GitHub CI run 48935766116 passes on `bd5f07b`.
+  - AC-04: the release notes `docs/releases/v2.50.0.md` give the counts, corrections and owner decisions. Their Verification and Owner decisions sections are now filled in.
+- F25-007 is also done: the verifier accepts the branch, CI passes on the PR, and the shared pipelines keep earlier outputs pinned.
+- The commits after `bd5f07b` change documentation only.
+- Next: merge PR #103 and PR #104 (out of draft), then tag `v2.50.0` and publish the GitHub Release. Each needs explicit owner approval.
