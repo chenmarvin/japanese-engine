@@ -2716,3 +2716,21 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - F25-007 is also done: the verifier accepts the branch, CI passes on the PR, and the shared pipelines keep earlier outputs pinned.
 - The commits after `bd5f07b` change documentation only.
 - Next: merge PR #103 and PR #104 (out of draft), then tag `v2.50.0` and publish the GitHub Release. Each needs explicit owner approval.
+
+## v2.50 — release record (2026-12-12)
+
+- **Owner approvals:**
+  - "I approve all of them." for the requirements (OD-1 to OD-9);
+  - "I authorize the promotion.";
+  - "Approve." for the version change;
+  - "Yes" for merging PR #103 and PR #104, the tag and the GitHub Release.
+- **Merges:**
+  - PR #103 (requirements; head `38af6a4`, CI 48907367057) was taken out of draft and merged into `main` as `eb7203f634029630649fdb3cd0a3d0fb919fcbee`. Its commits were already in the v2.50 branch.
+  - PR #104 was taken out of draft and merged as `6dae907a0131fe8618223380bee5faa75ac668ba`, a merge commit. Its head `bf22806` differs from the verified `bd5f07b` only in documentation, and CI passed on it (run 48937406921).
+- **Tag:** annotated `v2.50.0` on `6dae907`.
+- **GitHub Release:** "Japanese Engine v2.50.0 — conjugation correctness and depth", marked latest. The body comes from `docs/releases/v2.50.0.md`, without the draft status line.
+- **Records:**
+  - The release notes are marked released.
+  - README, roadmap, the v2.50 requirements (R25-004) and `PROJECT_MEMORY.md` now describe v2.50.0 as the latest release.
+  - All v2.50 authorizations are used up.
+  - The v2.20 candidate pool is exhausted, so a further vocabulary batch needs a new source and new requirements.
