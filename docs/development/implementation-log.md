@@ -2504,3 +2504,21 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - the `ある` overrides in `conjugation-applicability.js` use the Japanese note as the zh-TW note;
   - `index.html` has a stray `?v=1801` text node after the adjective-applicability script tag.
 - **Tests:** all 403 registered tests pass (each run separately).
+
+## v2.50 — F25-004: usage notes drafted; V250-USAGE-SHEET-001 (2026-12-12)
+
+- `web/data/v250-usage-note-drafts.js`: 4 bilingual drafts (AI, claude-opus-5-5), one per v2.40 guidance note (`v240-effective-entries.js` `prepare().guidance`):
+  - UN000641 七夕 (PATTERN): 短冊 and 笹, and the August date in some regions such as Sendai, as the owner's note asks;
+  - UN000642 手洗い (CONTRAST, linked to お手洗い V000375 and トイレ V000504);
+  - UN000643 寒波 (CONTRAST with 寒流, which is not a Master word and is listed as unresolved). It also points out that Taiwanese 寒流來襲 is 寒波 in Japanese;
+  - UN000644 手数 (PATTERN, linked to 手数料 V003042): てすう in お手数, てかず for moves, per the note "do not teach all senses with only one reading".
+- `web/data/v250-usage-notes.js` uses the shared `usage-note-pipeline.js` (version V250, IDs from UN000641, bound to Master V000001–V005250). `scripts/v250-usage-notes.js` (status | sheet | import | browser) is the v2.30 script without the teaching-scan commands. The store is empty.
+- `web/data/v250-usage-notes-browser.js` (no notes until accepted) loads after the v2.30 file in `index.html`.
+- **Sheet:** V250-USAGE-SHEET-001 (4 rows).
+- **Test:** new `tests/v250-usage-notes.test.js` covers:
+  - coverage, IDs, the AI label, en/zh term alignment and partners;
+  - that nothing is learner-facing before ACCEPT;
+  - that the sheet matches the drafts and the browser file is reproducible;
+  - with a synthetic ACCEPT, 644 notes with UN000001–UN000640 unchanged.
+- **Flagged for the owner (not changed):** V005017 手数 reads en "trouble; effort; number of moves/steps (てすう／てかず …)" but zh-TW only 「麻煩；費事」. The v2.40 note gave English only, so the two languages no longer match. It could be corrected on a V250 correction sheet if the owner wants.
+- All 404 registered tests pass.
