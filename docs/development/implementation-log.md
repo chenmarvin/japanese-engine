@@ -2763,3 +2763,21 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - EXCLUDE means "not a default context-free drill", not "ungrammatical".
 - `effective()` is null until every row is decided. ACCEPT with a note, or REVISE, holds a row until `NOTE_DISPOSITIONS` records the outcome. After the import, the accepted table goes into the Grammar Engine as a listed constant, and the new default fingerprint is pinned (AC-F26-001-03/04).
 - **Tests:** `tests/v260-keigo.test.js`.
+
+## v2.60 — F26-003 usage sheet and F26-004 Help sheet issued (2026-12-12)
+
+- **F26-003** (`web/data/v260-usage-note-drafts.js`, `web/data/v260-usage-notes.js`, `scripts/v260-usage-notes.js`):
+  - **Sources:** 13 guidance notes. 7 come from the v2.50 vocabulary sheets. 6 are conjugation-sheet dispositions whose summary records "Guidance".
+  - **Drafts:** 11 AI drafts, UN000645–UN000655: いい加減, もてる, しみる, ちょうだい, 抱っこ, ただいま, だって, くださる, なさる (two notes), 連れてくる and やってくる.
+  - **Not drafted:** いらっしゃる's note on which exercises honorific forms license. It goes to F26-001.
+  - **Matching:** guidance headwords may match a Master alternate spelling (持てる → もてる).
+  - **Partners:** 持つ and ください link. 頂戴する, 抱擁 and ハグ are listed as unresolved.
+  - **Sheet:** V260-USAGE-SHEET-001 (11 rows). `web/data/v260-usage-notes-browser.js` is empty until accepted and loads after the v2.50 notes.
+- **F26-004** (`web/data/v260-help-revisions.js`, `scripts/v260-help-revisions.js`):
+  - **Drafts:** revised zh-TW and English summaries for HT000117, HT000121, HT000126 and HT000127. Each keeps the reviewed v2.30 text and adds the owner's point:
+    - HT000117: Vているうちに (a change during an activity) vs Vないうちに (before a change);
+    - HT000121: the second clause must express a corresponding change;
+    - every topic: practice exclusions are safeguards, not grammar rules.
+  - **Sheet:** V260-HELP-SHEET-001 (4 rows, before and after text in both languages; ACCEPT, REVISE or REJECT). The store is `web/data/v260-owner-help-decisions.json`.
+  - **Browser:** `web/data/v260-help-browser.js` carries accepted revisions only, and `web/help-topics.js` replaces the matching summaries (cache 2601). IDs, titles, examples and links are unchanged.
+- **Tests:** `tests/v260-usage-notes.test.js` and `tests/v260-help-revisions.test.js`. In both, a synthetic ACCEPT leaves every other note or topic unchanged. 413 commands pass.

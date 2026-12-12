@@ -304,10 +304,10 @@ Requirements baseline: `docs/requirements/v2.60-requirements.md` (approved 2026-
 - [x] R26-001 — Requirements baseline approved (2026-12-12).
 - [x] R26-002 — Documentation alignment: README, roadmap, project memory describe v2.50.0 as released and v2.60 as current; draft release notes `docs/releases/v2.60.0.md` (2026-12-12).
 - [ ] F26-007 — Tooling: verifier on `feature/v2.60-*` (done 2026-12-12), CI through the v2.60 PR; shared pipelines with earlier outputs unchanged.
-- [ ] F26-001 — Honorific and humble verbs in generated patterns (V260-KEIGO-SHEET-001).
+- [ ] F26-001 — Honorific and humble verbs in generated patterns: なさる/承る in `KEIGO_SKIP`; V260-KEIGO-SHEET-001 issued (56 rows).
 - [ ] F26-002 — "Usually kana" headword review (V260-HEADWORD-SHEET-001 onward).
-- [ ] F26-003 — Usage notes from the v2.50 guidance (V260-USAGE-SHEET-001).
-- [ ] F26-004 — Help revisions for HT000117, HT000121, HT000126, HT000127 (V260-HELP-SHEET-001).
+- [ ] F26-003 — Usage notes UN000645–UN000655 drafted; V260-USAGE-SHEET-001 issued (11 rows).
+- [ ] F26-004 — Help revisions for HT000117, HT000121, HT000126, HT000127: V260-HELP-SHEET-001 issued (4 rows).
 - [ ] F26-005 — 手数 correction; 損する, 得する, 夏バテ, 豚カツ.
 - [ ] F26-006 — Vocabulary source study (about 980 words judged; report only).
 - [ ] R26-003 — Version identity 2.60.0 (needs owner approval).

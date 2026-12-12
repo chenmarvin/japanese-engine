@@ -5,10 +5,12 @@
   const v220=typeof module==='object'&&module.exports?require('./data/v220-grammar-browser.js'):root.JapaneseV220Grammar;
   // v2.30 F23-002: owner-accepted N3 grammar topics (HT000108+) follow.
   const v230=typeof module==='object'&&module.exports?require('./data/v230-grammar-browser.js'):root.JapaneseV230Grammar;
-  const api=factory(v210&&Array.isArray(v210.topics)?v210.topics:[],v220&&Array.isArray(v220.topics)?v220.topics:[],v230&&Array.isArray(v230.topics)?v230.topics:[]);
+  // v2.60 F26-004: owner-accepted summary revisions of existing topics (IDs, titles, examples and links unchanged).
+  const v260=typeof module==='object'&&module.exports?require('./data/v260-help-browser.js'):root.JapaneseV260HelpRevisions;
+  const api=factory(v210&&Array.isArray(v210.topics)?v210.topics:[],v220&&Array.isArray(v220.topics)?v220.topics:[],v230&&Array.isArray(v230.topics)?v230.topics:[],v260&&Array.isArray(v260.revisions)?v260.revisions:[]);
   if(typeof module==='object'&&module.exports) module.exports=api;
   root.JapaneseHelpTopics=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(v210Topics,v220Topics,v230Topics){
+})(typeof globalThis!=='undefined'?globalThis:this,function(v210Topics,v220Topics,v230Topics,v260Revisions){
   const topics=Object.freeze([
     {id:'HT000001',key:'verbClasses',category:'verb-system',jlpt:'N5',titleJa:'動詞の種類',titleZhTW:'動詞分類：V1／V2／V3',titleEn:'Verb classes: V1 / V2 / V3',summaryZhTW:'日文動詞依變化規則分為 V1（五段）、V2（一段）與 V3（不規則）。字尾是「る」不代表一定是 V2，例如「帰る」是 V1。',summaryEn:'Japanese verbs are grouped by conjugation behavior into V1 (Godan), V2 (Ichidan), and V3 (irregular). A final る does not by itself make a verb V2; 帰る is V1.',cfRefs:[],gpRefs:[],examples:['書く（V1）','食べる（V2）','する／来る（V3）','帰る（V1）']},
     {id:'HT000002',key:'teForm',category:'conjugation',jlpt:'N5',titleJa:'て形',titleZhTW:'て形：形成規則與用途',titleEn:'Te-form: formation and use',summaryZhTW:'て形是許多文法的連接基礎。V1：う・つ・る→って；む・ぶ・ぬ→んで；く→いて；ぐ→いで；す→して。行く是重要例外：行って。V2 去掉「る」加「て」；する→して；来る→来て（きて）。',summaryEn:'The te-form is a major connective base for Japanese grammar. V1: う/つ/る→って; む/ぶ/ぬ→んで; く→いて; ぐ→いで; す→して. 行く is an important exception: 行って. V2 drops る and adds て; する→して; 来る→来て（きて）.',cfRefs:['CF009'],gpRefs:['GP000001','GP000002','GP000004','GP000005'],examples:['書く→書いて','泳ぐ→泳いで','行く→行って','食べる→食べて','来る→来て（きて）']},
@@ -81,7 +83,7 @@
     {id:'HT000069',key:"naideKudasai",category:'grammar',jlpt:'N4',titleJa:"～ないでください",titleZhTW:"～ないでください：請不要～",titleEn:"～ないでください: please don't",summaryZhTW:"「〜ないでください」用來請對方不要做某事：動詞ない形加「でください」（騒がないでください、触らないでください）。這是請求，比表示禁止的「〜てはいけません」客氣。",summaryEn:"〜ないでください politely asks someone not to do something: the verb's ない-form + でください (騒がないでください, 触らないでください). It is a request, softer than the prohibition 〜てはいけません.",cfRefs:['CF003'],gpRefs:['GP000014'],afRefs:[],sentenceRefs:['S000819','S000820'],examples:["図書館では騒がないでください。","この機械には触らないでください。"]},
     {id:'HT000070',key:"gaContrast",category:'grammar',jlpt:'N4',titleJa:"～が、～（逆接）",titleZhTW:"～が：但是（轉折）",titleEn:"～が: but (contrast)",summaryZhTW:"「〜が、〜」連接兩個子句表示轉折（但是），常接在禮貌形後：「小さいですが、便利です」「下手ですが、好きです」。也可用作開場的緩和說法，如「すみませんが」。",summaryEn:"〜が, 〜 joins two clauses with a contrast (\"but\") and usually follows a polite form: 小さいですが、便利です, 下手ですが、好きです. It also softens an opening, as in すみませんが.",cfRefs:['CF002'],gpRefs:['GP000035'],afRefs:['AF002'],sentenceRefs:['S000052','S000067'],examples:["このかばんは小さいですが、便利です。","祖母は八十歳ですが、とても元気です。"]},
     {id:'HT000071',key:"tokiWhen",category:'grammar',jlpt:'N4',titleJa:"～とき",titleZhTW:"～とき：～的時候",titleEn:"～とき: when",summaryZhTW:"「〜とき」表示「〜的時候」：動詞用普通形（行くとき、行ったとき），い形容詞直接接（寒いとき），な形容詞加「な」（暇なとき），名詞加「の」（子どものとき）。動詞用非過去或過去形，時間關係會不同。",summaryEn:"〜とき means \"when ~\": verbs take the plain form (行くとき, 行ったとき), i-adjectives attach directly (寒いとき), na-adjectives take な (暇なとき) and nouns take の (子どものとき). Non-past and past verb forms give different time relations.",cfRefs:['CF001','CF005'],gpRefs:['GP000025'],afRefs:['AF009'],sentenceRefs:['S000038','S000138'],examples:["近い所へ行くときは、自転車が便利です。","晩ご飯を作るとき、野菜を切ります。"]},
-    ...v210Topics,...v220Topics,...v230Topics].map(t=>Object.freeze(Object.assign({spRefs:[],epRefs:[],afRefs:[],sentenceRefs:[]},t))));
+    ...v210Topics,...v220Topics,...v230Topics].map(t=>{const r=v260Revisions.find(x=>x.id===t.id);return Object.freeze(Object.assign({spRefs:[],epRefs:[],afRefs:[],sentenceRefs:[]},t,r?{summaryZhTW:r.summaryZhTW,summaryEn:r.summaryEn}:{}));}));
   const byId=Object.freeze(Object.fromEntries(topics.map(t=>[t.id,t])));
   const byKey=Object.freeze(Object.fromEntries(topics.map(t=>[t.key,t])));
   function getById(id){return byId[id]||null;}
