@@ -2461,3 +2461,7 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Finding while drafting:** the conjugation engine treats いらっしゃる (V000644), おっしゃる (V000685) and くださる (V000769) as ordinary godan verbs. CF002/004/006/008 read いらっしゃります, いらっしゃりません …, and CF015 reads いらっしゃれ, おっしゃれ, くだされ, all marked applicable. Other forms and the `politeStem` used by the Grammar Engine (おっしゃりながら) are right. The draft proposes a closed-list fix confirmed on a sheet (F25-001, OD-2); nothing is changed yet.
 - Other facts in the draft: the pool left after v2.40 is 84 overflow picks plus 1,409 unjudged candidates (ichi1 486, band 49 923; v2.40's rate was 43%). 18 of the 32 N3 patterns are detection-only. The engine has no class for 行く or くる compounds, which is why v2.40 skipped 連れて行く, 連れてくる and やってくる.
 - No code or test changes.
+
+## v2.50 — R25-001 requirements approved (2026-12-12)
+
+- The owner approved every recommendation, OD-1 to OD-9 ("I approve all of them."): 500 words; fix the honorific forms; engine support for the 5 recorded verbs, which are then offered first; a generation sheet for 4 N3 patterns; usage notes for the 4 guidance notes; v2.20 headword and level policies; later guidance recorded; no Master-wide kana review; other honorific forms listed as questions on the conjugation sheet.
