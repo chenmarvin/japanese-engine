@@ -1,0 +1,203 @@
+{
+ "schema": "V240-OWNER-CONFIRM-DECISIONS-1",
+ "decisions": [
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 1,
+   "sourceRef": "V240-REVIEW-SHEET-004#31",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. Keep にもかかわらず as the primary learner spelling; にも関わらず may remain a displayed common alternate, not the preferred form.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 2,
+   "sourceRef": "V240-REVIEW-SHEET-005#30",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. Kana is the preferred service-dialogue spelling; retain 畏まりました for search only.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 3,
+   "sourceRef": "V240-REVIEW-SHEET-009#2",
+   "kind": "CHECK",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. The quoted Japanese expression intentionally illustrates the temporal sense. Limit the exception to this exact entry/field and wording; do not disable the general translation check.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 4,
+   "sourceRef": "V240-REVIEW-SHEET-009#6",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. 名字 and 苗字 are both common surname spellings with the identical reading みょうじ.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 5,
+   "sourceRef": "V240-REVIEW-SHEET-009#33",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. Keep なぜなら primary and 何故なら search-only.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 6,
+   "sourceRef": "V240-REVIEW-SHEET-010#34",
+   "kind": "CHECK",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. The quoted Japanese word is intentionally retained to teach the grammatical category; narrowly scope the validation exception.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 7,
+   "sourceRef": "V240-REVIEW-SHEET-011#7",
+   "kind": "CHECK",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. Keep the handwashing sense primary and distinguish the polite restroom expression お手洗い; narrowly scope the validation exception to the intentional quote.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 8,
+   "sourceRef": "V240-REVIEW-SHEET-012#25",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. Both ウィスキー and ウイスキー are valid common variants. Ensure the alternate is displayed as its own spelling/reading, not incorrectly assigned the primary mora sequence (ウィ versus ウイ); preserve the primary kana and romaji. If the display schema cannot represent differing readings, retain the alternate for search only pending support.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 9,
+   "sourceRef": "V240-REVIEW-SHEET-012#40",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. ソファ is a common valid variant with no final long vowel; keep searchable without implying it is incorrect.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 10,
+   "sourceRef": "V240-REVIEW-SHEET-013#37",
+   "kind": "CHECK",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. Preserve てすう for お手数 and distinguish てかず for the number-of-moves sense (reading depends on sense/context). Limit the exception to the intentional Japanese readings in the gloss.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 11,
+   "sourceRef": "V240-REVIEW-SHEET-014#37",
+   "kind": "CHECK",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. サン is the correct on reading of 山; limit the validation exception to the intentional quotation.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 12,
+   "sourceRef": "V240-REVIEW-SHEET-015#21",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. The kanji helps distinguish homophones but does not uniquely determine the reading; keep とく and ほどく separate.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 13,
+   "sourceRef": "V240-REVIEW-SHEET-015#23",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. Maintain the reading-specific linkage of 解く to ほどく without merging it with とく.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 14,
+   "sourceRef": "V240-REVIEW-SHEET-015#26",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. Maintain the reading-specific linkage of 解ける to ほどける without merging it with とける.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 15,
+   "sourceRef": "V240-REVIEW-SHEET-017#18",
+   "kind": "CHECK",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. The actual Japanese verb is intentionally quoted; limit the validation exception to the intended example field.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 16,
+   "sourceRef": "V240-REVIEW-SHEET-017#34",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. 蛙, かえる and カエル are valid; kanji helps distinguish homophones without implying kana is wrong.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 17,
+   "sourceRef": "V240-REVIEW-SHEET-018#6",
+   "kind": "CHECK",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. やま is the correct kun reading of 山; limit the validation exception to the intentional quotation.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V240-CONFIRM-SHEET-001",
+   "sheetRow": 18,
+   "sourceRef": "V240-REVIEW-SHEET-019#23",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept. Use the Chinese full stop as proposed, retaining the revised front-door visiting context and matching Japanese, kana and English examples from the accepted review note.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  }
+ ]
+}

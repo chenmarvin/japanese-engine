@@ -2548,6 +2548,32 @@
       "reviewerId": "PROJECT_OWNER",
       "reviewDate": "2026-12-11",
       "ownerNote": "Owner: Accept; proposed_value: fakkusu. Correct romaji for ファックス (ファ = fa, small ッ doubles k). Change romaji only; preserve all other Master fields."
+    },
+    {
+      "sheetId": "V240-CORRECTION-SHEET-001",
+      "sheetRow": 1,
+      "masterId": "V004167",
+      "field": "meaningEnReword",
+      "from": "demonstration (protest); demo",
+      "to": "demonstration (protest); demo (of a product or software)",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "ownerNote": "Owner: Accept. The expanded English gloss distinguishes the two common senses of デモ and aligns with the cited usage note; preserve all unrelated fields."
+    },
+    {
+      "sheetId": "V240-CORRECTION-SHEET-001",
+      "sheetRow": 2,
+      "masterId": "V004167",
+      "field": "meaningZhTWReword",
+      "from": "示威遊行；（產品）展示",
+      "to": "示威遊行；（產品、軟體的）示範展示",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "ownerNote": "Owner: Accept. The Taiwanese Traditional Chinese gloss distinguishes 示威遊行 from product/software demonstration and aligns with the English gloss and usage note; preserve all unrelated fields."
     }
   ]
 }

@@ -6,6 +6,15 @@
 const path=require('path'),fs=require('fs');
 const FIELD={note:()=>['headwordNote'],alt:()=>['alternateSpelling'],altSearch:()=>['searchSpelling'],alsoRead:()=>['alsoRead'],also:()=>['alsoWritten'],head:()=>['headword'],pos:()=>['pos'],romaji:()=>['romaji'],en:()=>['meanings','en'],
  zh:()=>['meanings','zh-TW'],exJa:()=>['example','japanese'],exKana:()=>['example','kana'],exEn:()=>['example','en'],exZh:()=>['example','zh-TW']};
+// v2.40 (owner note on V240-CONFIRM-SHEET-001): a waiver with waiveScope holds only for the exact confirmed wording in the
+// confirmed fields: every translation that contains kana must be one of those fields and still equal its confirmed value,
+// and no translation may be empty or a placeholder. Otherwise the flag stays.
+const TRANSLATION_KEYS=Object.freeze(['en','zh','exEn','exZh']),KANA_RE=/[ぁ-ゖァ-ヺー]/;
+function getField(e,k){return FIELD[k](e).reduce((o,x)=>o&&o[x],e);}
+function scopeHolds(e,scope){
+ return TRANSLATION_KEYS.every(k=>{const v=getField(e,k);if(typeof v!=='string'||!v.trim()||/待審|TODO|TBD/i.test(v))return false;
+  return k in scope?v===scope[k]:!KANA_RE.test(v);});
+}
 function setField(e,k,v){const p=FIELD[k](e);let o=e;for(const x of p.slice(0,-1))o=o[x];o[p[p.length-1]]=v;}
 const CONFIRM_COLUMNS=Object.freeze(['sheet_id','row','source_ref','kind','change','why','owner_decision','owner_note']);
 const DECISIONS=Object.freeze(['ACCEPT','REVISE','REJECT','DEFER']);
@@ -58,7 +67,7 @@ function createEffectiveEntries({schema,drafts,reviewStore,notes:loadNotes,confi
    const e=JSON.parse(JSON.stringify(d));
    for(const [k,v] of Object.entries(change||{}))setField(e,k,v);
    // Wording Claude proposed on a confirmation sheet (CONFIRM.apply) takes effect only once the owner confirms it.
-   for(const c of notes.CONFIRM.filter(c=>c.ref===ref&&c.apply))if(confirmed.has(c.ref)){for(const [k,v] of Object.entries(c.apply))setField(e,k,v);if(c.waive)waived.set(order,c.waive);}
+   for(const c of notes.CONFIRM.filter(c=>c.ref===ref&&c.apply))if(confirmed.has(c.ref)){for(const [k,v] of Object.entries(c.apply))setField(e,k,v);if(c.waive)waived.set(order,{flags:c.waive,scope:c.waiveScope?c.apply:null,entry:e});}
    // The owner's own correction on a confirmation row (ACCEPT with correction) is binding and applies over CONFIRM.apply.
    for(const [k,v] of Object.entries((notes.CONFIRM_REPLY||{})[ref]||{}))if(confirmed.has(ref))setField(e,k,v);
    // Level changes take effect only once the owner confirms them on a confirmation sheet.
@@ -69,8 +78,8 @@ function createEffectiveEntries({schema,drafts,reviewStore,notes:loadNotes,confi
   }
   let checks=check(entries);
   // A confirmed waiver removes the named check flags for that entry only.
-  if(waived.size){const results=checks.results.map(r=>{const w=waived.get(r.order);if(!w)return r;const BLOCK=require('./v190-draft-checks.js').BLOCK,flags=r.flags.filter(f=>!w.includes(f));
-   return Object.freeze({...r,flags:Object.freeze(flags),waived:Object.freeze([...w]),blocked:flags.some(f=>BLOCK.includes(f))});});
+  if(waived.size){const results=checks.results.map(r=>{const w=waived.get(r.order);if(!w||(w.scope&&!scopeHolds(w.entry,w.scope)))return r;const BLOCK=require('./v190-draft-checks.js').BLOCK,flags=r.flags.filter(f=>!w.flags.includes(f));
+   return Object.freeze({...r,flags:Object.freeze(flags),waived:Object.freeze([...w.flags]),blocked:flags.some(f=>BLOCK.includes(f))});});
    const counts={};results.forEach(r=>r.flags.forEach(f=>counts[f]=(counts[f]||0)+1));
    checks=Object.freeze({...checks,blocked:results.filter(r=>r.blocked).length,counts:Object.freeze(counts),results:Object.freeze(results)});}
   return Object.freeze({schema,accepted:entries.length,revisedByNote:entries.filter(e=>e.revisedByNote).length,
@@ -78,4 +87,4 @@ function createEffectiveEntries({schema,drafts,reviewStore,notes:loadNotes,confi
    checks,confirmPending:notes.CONFIRM.map(c=>c.ref)});
  };
 }
-module.exports=Object.freeze({FIELD,CONFIRM_COLUMNS,createConfirmSheets,createEffectiveEntries});
+module.exports=Object.freeze({FIELD,scopeHolds,CONFIRM_COLUMNS,createConfirmSheets,createEffectiveEntries});

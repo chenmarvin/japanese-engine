@@ -18,7 +18,7 @@ assert(app.includes("(j==='all'||v.jlpt===j||(j==='N3P'&&v.curriculumLevel==='N3
 const master=require('../web/data/master-vocabulary.js').entries;
 const filter=j=>master.filter(v=>j==='all'||v.jlpt===j||(j==='N3P'&&v.curriculumLevel==='N3-provisional'));
 if(C.promotedV190){
- assert.strictEqual(filter('N3P').length,79+923+(C.promotedV200?713:0)+(C.promotedV220?665:0),'v1.70 N3-tier words, v1.90, v2.00 and v2.20 N3 words');
+ assert.strictEqual(filter('N3P').length,79+923+(C.promotedV200?713:0)+(C.promotedV220?665:0)+(C.promotedV240?698:0),'v1.70 N3-tier words, v1.90, v2.00, v2.20 and v2.40 N3 words');
  assert(master.filter(e=>/gap-provisional/.test(e.curriculumLevel||'')).every(e=>filter(e.jlpt).includes(e)),'gap words appear under their N5/N4 filter');
  assert.strictEqual(filter('N5').length+filter('N4').length+master.filter(e=>e.jlpt==='N3').length,master.length);
 }else assert.strictEqual(filter('N3P').length,79);
@@ -27,4 +27,4 @@ for(const f of ['learning-goals.js','planned-session.js','practice-engine.js','a
  const p=path.join(__dirname,'..','web',f);if(!fs.existsSync(p))continue;
  assert(!/jlpt\s*===?\s*['"]N[45]['"]/.test(fs.readFileSync(p,'utf8')),f+' does not depend on N5/N4 only');
 }
-console.log('PASS: v1.90 N3 level in the app — provisional level chips, N3 (provisional) filter'+(C.promotedV220?' (2,380 N3 words)':C.promotedV200?' (1,715 N3 words)':C.promotedV190?' (1,002 N3 words)':' (79 before promotion)')+', level-agnostic learning features');
+console.log('PASS: v1.90 N3 level in the app — provisional level chips, N3 (provisional) filter'+(C.promotedV240?' (3,078 N3 words)':C.promotedV220?' (2,380 N3 words)':C.promotedV200?' (1,715 N3 words)':C.promotedV190?' (1,002 N3 words)':' (79 before promotion)')+', level-agnostic learning features');

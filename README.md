@@ -57,6 +57,8 @@ An item counts as implemented only after its acceptance criteria and applicable 
 
 **Latest release: v2.30.0 (2026-12-11).** Master Vocabulary: 4,500 controlled records (no new words in v2.30). v2.30 completes the N3 (provisional) grammar chosen in v2.10: 20 more patterns (GP000049–GP000068: ～ようだ／みたいだ, hearsay ～そうだ, ～らしい, ～はずだ, ～ずに, ～ば～ほど, ～ところだ and others), each with detection, a bilingual explanation, three examples and a Help topic (HT000108–HT000127). Five are generated from controlled conjugation forms for Practice and the N3 session option. It also adds 52 usage notes drawn from the owner's teaching notes and corrects the ファックス romaji. Every explanation and note was drafted by Claude and reviewed by the owner. Release notes: `docs/releases/v2.30.0.md`.
 
+**In development: v2.40** (branch `feature/v2.40-everyday-vocabulary`; requirements `docs/requirements/v2.40-requirements.md`, approved 2026-12-11). v2.40 adds 750 more everyday words (V004501 onward) chosen in the v2.20 candidate order and reviewed by the owner, extends the owner-confirmed verb limits to the new verbs, and clarifies the product-demonstration sense of デモ. No new grammar. Status: the 750 words are in Master on the branch (V004501–V005250; Master 5,250), with owner-confirmed verb limits for the 128 new verbs; not yet released.
+
 **Previous release: v2.20.0 (2026-12-10)** — 750 everyday words (Master 4,500) and explanations for 24 N5/N4 grammar patterns; release notes `docs/releases/v2.20.0.md`.
 
 The design baseline above (v0.1, established 2026-09-16) remains the architectural foundation.

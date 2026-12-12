@@ -3,7 +3,7 @@
 const assert=require('assert'),fs=require('fs'),path=require('path');
 const vl=require('../web/data/v230-verb-limits.js'),ratification=require('../web/data/v170-owner-ratification.js');
 const g=require('../web/grammar-engine.js'),M=require('../web/data/master-vocabulary.js').entries;
-const later=M.filter(e=>e.id>='V003751'&&['V1','V2','V3'].includes(e.pos));
+const later=M.filter(e=>e.id>='V003751'&&e.id<='V004500'&&['V1','V2','V3'].includes(e.pos));
 const rows=vl.rows();assert.strictEqual(rows.length,36);assert.deepStrictEqual(rows.map(r=>r.masterId).sort(),later.map(e=>e.id).sort());
 for(const r of rows){for(const k of ['tameNi','youNiSuru','youNiSuruNegative','passive','deliberate'])assert(['ALLOW','EXCLUDE'].includes(r[k]),r.verb+' '+k);
  if(r.group!=='VOLITIONAL')assert(r.deliberate==='EXCLUDE'&&r.tameNi==='EXCLUDE'&&r.youNiSuru==='EXCLUDE',r.verb);}
@@ -15,7 +15,8 @@ for(const j of ['深まる','燃える','膨らむ'])assert(byVerb(j).youNiSuru=
 assert.strictEqual(byVerb('吸い込む').passive,'CONTEXT');assert.strictEqual(byVerb('間に合わせる').causativeRequest,'CONTEXT');assert.strictEqual(byVerb('間に合わせる').deliberate,'ALLOW');
 // The app's table merges the v2.10 rows with these.
 const browser=require('../web/data/v230-verb-limits-browser.js');assert.strictEqual(browser.v230Confirmed,true);
-assert.deepStrictEqual(browser.limits,JSON.parse(JSON.stringify({...require('../web/data/v210-verb-limits.js').effective(),...eff})));
+// v2.40 F24-005 adds rows for V004501 onward once accepted (AC-F24-005-03); the v2.10 and v2.30 rows are unchanged.
+assert.deepStrictEqual(Object.fromEntries(Object.entries(browser.limits).filter(([k])=>k<'V004501')),JSON.parse(JSON.stringify({...require('../web/data/v210-verb-limits.js').effective(),...eff})));
 const html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8');assert(html.indexOf('data/v230-verb-limits-browser.js')>html.indexOf('data/v210-verb-limits-browser.js'));
 const app=browser.limits;
 assert.strictEqual(g.apply(M.find(e=>e.japanese==='悩む'),'GP000045',{limits:app,variant:'negative'}).surface.startsWith('悩まない'),true);

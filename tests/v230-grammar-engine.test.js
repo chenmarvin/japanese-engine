@@ -1,7 +1,8 @@
 'use strict';
 // v2.30 F23-003: generators for five v2.30 N3 patterns (OD-3 b), built only from controlled conjugation forms.
 const assert=require('assert'),crypto=require('crypto');
-const g=require('../web/grammar-engine.js'),gp=require('../web/grammar-patterns.js'),M=require('../web/data/master-vocabulary.js').entries;
+// Pinned on Master as at v2.30 (V000001–V004500); v2.40 words are covered by tests/v240-promotion.test.js.
+const g=require('../web/grammar-engine.js'),gp=require('../web/grammar-patterns.js'),M=require('../web/data/master-vocabulary.js').entries.filter(e=>e.id<='V004500');
 const eff=require('../web/data/v210-verb-limits.js').effective(),table=eff.limits||eff;
 assert.deepStrictEqual([...g.V230_IDS],['GP000049','GP000052','GP000061','GP000063','GP000064']);
 assert.deepStrictEqual(new Set(gp.patterns.slice(48).filter(p=>p.generation==='generative').map(p=>p.id)),new Set(g.V230_IDS));

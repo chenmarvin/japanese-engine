@@ -2267,3 +2267,181 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - Approved scope: 750 words (V004501–V005250) in the v2.20 candidate order (110 overflow picks, then candidate 1,401 onward), v2.20 headword and level policies, a targeted verb-limits sheet for the new verbs, the デモ (V004167) meaning rewording on a correction sheet; no new grammar or usage notes; owner guidance on v2.40 sheets recorded for a later release; no Master-wide "usually kana" review.
 - Implementing the approved scope is authorized. Promotion into Master, merges, the version change, tag and release each need explicit owner approval.
 - Next: work branch `feature/v2.40-everyday-vocabulary` from the requirements branch; R24-002 documentation alignment and F24-007 tooling, then F24-001 continuation and F24-002 drafts.
+
+## v2.40 — R24-002 documentation; F24-007 verifier (2026-12-11)
+
+- Work branch `feature/v2.40-everyday-vocabulary`, from the requirements branch.
+- R24-002: README, roadmap (new v2.40 section) and `PROJECT_MEMORY.md` describe v2.30.0 as released and v2.40 as current. Draft release notes `docs/releases/v2.40.0.md`.
+- F24-007 AC-01: `scripts/v170-verify-local.js` accepts `feature/v2.40-*` branches.
+- No test reads these documents; code changes are limited to the verifier's branch rule.
+- Next: F24-001 candidate continuation (overflow picks, then candidate 1,401 onward) and F24-002 drafts; F24-006 デモ correction sheet alongside.
+
+## v2.40 — F24-001 candidate continuation and selection (2026-12-11)
+
+- `web/data/v240-selection.js` (schema V240-SELECTION-1) reads the v2.20 order (`v220-candidates.js`, Source006 hash unchanged) and the v2.20 selection, which are not modified.
+- **Carried:** the 110 v2.20 overflow picks come first, in order. Re-screened against the live Master V000001–V004500 (headword, alternate and search spellings): none is in Master. The search-only rule now also covers three carried alternates (拉麺, 檸檬, 成る程); Ｙシャツ stays shown (the owner's v2.20 note on Ｇパン).
+- **Judged:** Claude (Opus 5.5) judged candidates 1,401–2,880 with the v2.20 codes, screened against the live Master. Selected 750 in all (last pick: candidate 2,690); overflow 85. Levels N3 698, N4 31, N5 21; origins ichi1 445, band 49 305. Skipped 755 (H 615, J 47, D 35, X 23, C 17, M 16, P 1, N 1).
+  - The live Master lacks many basic words (並ぶ, 見せる, ビール, さようなら, これから, どれ, なる), so N5/N4 gap picks are more frequent than the study rate suggested.
+  - M: 風, 角, 額, 間, 下手, 札, 市 (same spelling in Master); 兄さん, 姉さん, 父さん, 金 (かね), ごめん, 葉っぱ (plain forms of Master words); スーパーマーケット (Master スーパー); 怪我 and 喧嘩 (Master けがする, けんかする).
+  - X: the particle より; the suffixes らしい (GP000057), ～にくい, ～めく, ～向け, 者, 弱 and others; なぜならば (variant of the pick なぜなら); レクリェーション (nonstandard spelling); 男らしい (the GP000057 near miss, gendered).
+  - X, recorded for a later release: 連れて行く (v5k-s), 連れてくる and やってくる (vk), なさる (v5aru) and 恋する (vs-i). The shared draft checks block irregular classes the engine does not handle explicitly, and the engine gives 連れて行いた and なさります. New conjugation handling is out of v2.40's scope.
+- **Headwords (OD-3):** 106 kana headwords and 9 kanji kept by judgement (面倒くさい, 継ぐ, 挟む, 巡る, 袖, 炭酸, 鯛, 解く, 蛙, 撒く, each with a reason). Rare, ateji or misleading kanji spellings are search-only, each with a reason (お凸, 此れから, 何方 …).
+- `web/data/v240-drafts.js`, `web/data/v240-entry-drafts.js` (empty), `web/data/v240-review-sheets.js` and `scripts/v240-review-sheets.js` reuse the v2.20 romaji, the shared v1.90 draft checks (against Master V000001–V004500) and the shared entry-review pipeline.
+- **Tests:** `tests/v240-selection-drafts.test.js` is new and is in `npm test`. The v2.20 selection test is unchanged and passes.
+- Next: F24-002 drafts in batches of 40, then V240-REVIEW-SHEET-001 onward.
+
+## v2.40 — F24-002 complete-entry drafts; V240-REVIEW-SHEET-001 to 019 (2026-12-11)
+
+- **Selection changes after F24-001:** 夏バテ is recoded X (its mixed-script headword fails EXAMPLE_READING_MISSING in the shared checks; recorded for a later release). The last pick is now candidate 2,691 and the overflow 84. 軈て (やがて) is made search-only before its sheet was issued. Selection hash e48adbb3.
+- **Drafts:** `web/data/v240-entry-drafts.js` holds 750 rows, drafted by Claude (Opus 5.5) in 19 batches in selection order, following the recorded drafting style. Every draft passes the shared v1.90 checks against Master V000001–V004500: 0 blocked. Information flags: BASIC_LEVEL_GAP 52, SAME_KANA_MASTER 31, SAME_KANA_NEW 4 (shown on the sheets).
+  - One draft (音読み) first failed TRANSLATION_INVALID because its Chinese example quoted katakana; it now writes the reading in romaji, as 訓読み does.
+- **Sheets:** V240-REVIEW-SHEET-001 to 018 (40 rows each) and 019 (30 rows) are issued in `docs/reviews/owner-sheets/`; the test checks that every issued sheet still matches its snapshot. No owner decisions yet.
+- Next: F24-006 デモ correction sheet and F24-005 verb-limits sheet; when sheets return, imports and confirmation sheets (F24-003).
+
+## v2.40 — F24-006: V004167 デモ meaning correction sheet (2026-12-11)
+
+- **Sheet:** `scripts/v240-demo-correction.js export 1` wrote `V240-CORRECTION-SHEET-001.csv`, in the generic correction layout. It has two rows, one per meaning, each citing the owner's UN000616 note and OD-5 (a):
+  - en: "demonstration (protest); demo" → "demonstration (protest); demo (of a product or software)";
+  - zh-TW: 「示威遊行；（產品）展示」 → 「示威遊行；（產品、軟體的）示範展示」.
+- **Registry (`web/data/v180-master-corrections.js`):**
+  - New fields `meaningEnReword` and `meaningZhTWReword` reword an existing meaning. Both values must be non-empty, with no kana and no placeholder.
+  - Accepts `V240-CORRECTION-SHEET-nnn`.
+  - Import now allows one row per record *and field*, and checks that the current meaning is unchanged since export.
+  - The v1.90 `meaningZhTW` field (placeholder replacement) is unchanged.
+- **Mechanism (AC-F24-006-02):** `scripts/v220-promote.js batchFile` applies ratified rewords to the generated v2.20 batch through `corrections.expected()`, which refuses a correction whose from-value no longer matches. The promotion package keeps the meanings as ratified at v2.20.
+  - `scripts/v180-master-corrections.js apply` regenerates `n3-batch008-v220.js` when a reword exists. The batch is not hand-edited.
+  - With no decision recorded, the batch file is byte-identical.
+- **Tests:**
+  - New `tests/v240-master-correction.test.js`:
+    - only the meanings change, and only after ACCEPT;
+    - the sheet matches Master;
+    - a synthetic ACCEPT round-trips through import and the registry;
+    - kana, placeholder and empty rewords are refused;
+    - UN000616 is unchanged and names the same two senses (AC-F24-006-03).
+  - `tests/v220-promotion.test.js` compares the batch with the package plus ratified corrections.
+  - `tests/v180-master-corrections.test.js` counts the デモ rewords once they are accepted.
+- **Rehearsal:** in a scratch worktree, an ACCEPT of both rows followed by `apply` changed only V004167's two meanings in `n3-batch008-v220.js` (the overlay file was byte-identical), and the full `npm test` passed. The working tree's `npm test` passes as well.
+
+## v2.40 — F24-003: review sheets 001–019 imported; V240-CONFIRM-SHEET-001 (2026-12-11)
+
+- **Returned:** the owner filled V240-REVIEW-SHEET-001 to 019 in place (750 rows, all ACCEPT, every row with a note). The `Zone.Identifier` files were deleted. `scripts/v240-review-sheets.js import` recorded the decisions (review date 2026-12-11) in `web/data/v240-owner-review-decisions.json`. V240-CORRECTION-SHEET-001 (デモ) did not come back and is still open.
+- **Notes (`web/data/v240-owner-note-revisions.js`, same rules as v2.20):** 117 notes say "Accept with correction"; the other 633 only confirm the draft (level, spelling, distinct headword).
+  - **REVIEW, applied verbatim:** 101 entries (meanings, examples, three `pos: EXP`, headword notes for だらけ, ご苦労様 and 元旦). A meaning's closing 。 is dropped. Reviewer commentary after a value is not text.
+  - **CONFIRM, V240-CONFIRM-SHEET-001 (18 rows):**
+    - CHECK: 7 entries quote kana in a translation on purpose (つい, 形容詞, 手洗い, 手数, 音読み, 動詞, 訓読み) and need an entry-specific TRANSLATION_INVALID waiver.
+    - DISPLAY: 畏まりました and 何故なら become search-only; ソファ is added as search-only; 名字 and ウイスキー are added as shown alternates; にも関わらず stays shown.
+    - NOTE: headword notes for 解く, ほどく, ほどける and 蛙, worded by Claude from the notes.
+    - WORDING: ごめんください, the closing 。 of the Chinese example.
+  - **No change, because the note's condition does not hold:**
+    - どんな stays Prenoun ("use Q if Prenoun is not supported");
+    - 安静 (the owner's wording equals the draft);
+    - 凹む (the kana へこむ already finds the word in search);
+    - かもしれない and かっこ (the alternate is already shown);
+    - 頬 ("do not add").
+  - **GUIDANCE:** 七夕, 手洗い, 寒波 and 手数 are recorded for a later release; their wording changes are applied.
+- **Effective entries (`web/data/v240-effective-entries.js`, `web/data/v240-confirm-sheets.js`):** 750 accepted, 101 revised. 7 are blocked until their waivers are confirmed. A simulated all-ACCEPT confirmation gives 0 blocked and 0 pending; the simulated store was removed afterwards.
+- **Tooling:** `scripts/v240-review-sheets.js` gains `confirm-export` and `confirm-import`, and its status shows the effective counts.
+- **Tests:** new `tests/v240-owner-review.test.js` passes both before and after a simulated confirmation.
+
+## v2.40 — V240-CONFIRM-SHEET-001 and V240-CORRECTION-SHEET-001 imported (2026-12-12)
+
+- **Returned:** both sheets were filled in place (`Zone.Identifier` files deleted).
+  - V240-CONFIRM-SHEET-001: 18 ACCEPT.
+  - V240-CORRECTION-SHEET-001: 2 ACCEPT.
+  - Both imported with review date 2026-12-12.
+- **Narrow waivers (binding notes on rows 3, 6, 7, 10, 11, 15 and 17, "limit the exception to this exact entry/field and wording"):**
+  - The shared `effective-entries-pipeline.js` gains `waiveScope`. A scoped waiver removes the flag only while every translation that contains kana is a confirmed field with exactly the confirmed wording, and no translation is empty or a placeholder. Otherwise the flag stays.
+  - All seven v2.40 waivers are scoped. The v2.20 waivers (unscoped) behave as before, and `tests/v220-owner-review.test.js` passes.
+- **ウイスキー (row 8):** the note asks that the alternate be displayed as its own spelling and reading, not with the primary mora sequence, and search-only if the schema cannot represent that.
+  - The word page lists `alsoWritten` spellings as written, and search reads the spelling itself. A katakana alternate therefore shows its own reading (ウイスキー). The entry keeps kana ウィスキー and romaji wisukii.
+  - It stays a shown alternate. The test asserts these values.
+- **The other notes** confirm the proposed changes and need no further change: にも関わらず stays shown, 畏まりました and 何故なら are search-only, 名字 is shown, ソファ is search-only, plus the 解く / ほどく / ほどける / 蛙 notes and the ごめんください punctuation.
+- **Effective entries:** 750 accepted, 101 revised by note, 0 blocked, 0 awaiting confirmation; 7 entries pass by scoped waivers.
+- **F24-006 applied:** `scripts/v180-master-corrections.js apply` regenerated `web/data/n3-batch008-v220.js`.
+  - The only change is V004167 デモ: "demonstration (protest); demo (of a product or software)" / 「示威遊行；（產品、軟體的）示範展示」.
+  - The overlay and the v1.70 batches are unchanged.
+  - `tests/v240-master-correction.test.js` reports the meanings as reworded.
+- No owner sheets are open. Next: F24-005 verb-limits sheet; F24-004 promotion needs the owner's authorization.
+
+## v2.40 — F24-005: V240-VERB-LIMITS-SHEET-001 (2026-12-12)
+
+- **Module `web/data/v240-verb-limits.js`:** v2.30's code, columns, groups and flags (`v230-verb-limits.js`), for the 128 v2.40 verbs.
+  - The verbs are not in Master yet, so they come from the effective entries with the IDs promotion assigns (V004500 + order). After promotion, the module checks those IDs against Master.
+  - Claude's rows: VOLITIONAL 77, NONVOL 44, HARMFUL 6 (怒鳴る, 飛び降りる, 傷つける, 見捨てる, 犯す, ごまかす), HONORIFIC 1 (存じる).
+  - Often-accidental verbs (倒す, 漏らす, 突っ込む, 崩す, 逃がす) are drilled only with ないようにする and, where natural, the passive.
+  - Ichidan passives that look the same as the potential form are EXCLUDE unless the passive is very natural (与える, 求める, 話しかける, 見せる).
+  - 犯す's passive is EXCLUDE because of its sexual-violence sense.
+  - NOTE_DISPOSITIONS and OWNER_CONTEXT are empty until the sheet returns.
+- **Sheet:** `scripts/v240-verb-limits.js sheet` wrote V240-VERB-LIMITS-SHEET-001.csv (128 rows), in V230-VERB-LIMITS-SHEET-001's column layout.
+- **Engine (AC-F24-005-02):** no change. The Grammar Engine already refuses verbs after V003750 that have no row, for ために, Nに＋受身, ようにする, つもり, てみる, ことにする, 使役Vてください and ところだ.
+- **Browser table (AC-F24-005-03):** `scripts/v230-verb-limits.js browser` merges the v2.40 rows only once every row is confirmed, and adds `v240Confirmed` only then. Until then `v230-verb-limits-browser.js` is byte-identical, and the test checks that the v2.10 and v2.30 rows keep their hash.
+- **Check:** with a synthetic all-ACCEPT import, every ALLOW flag generates without error for all eight patterns.
+- **Tests:** new `tests/v240-verb-limits.test.js` covers:
+  - the rows, sheet and snapshots;
+  - the refusal while the sheet is open;
+  - the unchanged v2.10/v2.30 hash;
+  - the synthetic accepted table;
+  - a note holding a row until its disposition is recorded.
+
+## v2.40 — F24-005: V240-VERB-LIMITS-SHEET-001 imported (2026-12-12)
+
+- **Returned:** filled in place (the `Zone.Identifier` file was deleted). 128 ACCEPT, every row with a note. Imported with review date 2026-12-12 into `web/data/v240-owner-verb-limit-decisions.json`.
+- **Notes (AC-F24-005-04, disposed as in v2.30):**
+  - **91 confirm the row as drafted.** Many add prompt guidance: benign, sense-appropriate contexts; neutral reporting for the harm-sensitive verbs; explicit passive cues; 診てもらう / 占ってもらう / 泊めてもらう as the idiomatic forms. Others say an EXCLUDE is a drill default, not a grammatical ban. Recorded; no change.
+  - **37 "Accept with correction".** 36 allow a pool "only" with a context-validated (sense-specific) template and keep EXCLUDE otherwise. No such template exists, so those fields are CONTEXT (`OWNER_CONTEXT`; owner-reviewed examples only, not generated), as v2.30 did:
+    - 21 passives;
+    - ために / ようにする / deliberate for 倒す, 突っ込む, 崩す, 逃がす and 生む;
+    - ようにする for くっつく, 整う, 盛り上がる, 解ける and 混じる;
+    - つながる and なる (also ないようにする);
+    - こだわる (ようにする and deliberate).
+  - **生む:** the note also corrects Claude's reason. 生まれる is both the regular passive-shaped form of 生む and an established verb; the reason now says so.
+  - **閉じこもる:** keeps NONVOL and its flags. Like こだわる, its note allows VOLITIONAL only for a separately specified intentional sense, which the table cannot hold.
+- **Browser table:** `scripts/v240-verb-limits.js import` regenerates `web/data/v230-verb-limits-browser.js`, which now includes the 128 v2.40 rows and `v240Confirmed: true`.
+  - Fix in the same step: `scripts/v230-verb-limits.js browser` reads the v2.40 decision store fresh. The cached module still held the pre-import store, so the first regeneration left the table unchanged.
+  - The v2.10 and v2.30 rows are unchanged: hash checked in `tests/v240-verb-limits.test.js`. `tests/v230-verb-limits.test.js` now compares only rows before V004501.
+  - The v2.40 verbs are not in Master yet. They are generated once promoted (F24-004).
+- **Tests:** `npm test` passes.
+- No owner sheets are open. Next: F24-004 promotion, which needs the owner's explicit authorization.
+
+## v2.40 — F24-004: 750 words promoted into Master (2026-12-12)
+
+- **Authorization:** the owner authorized the promotion on 2026-12-12 ("Yes", in reply to the question naming V004501–V005250 on the feature branch).
+- **Package:** `web/data/v240-promotion.js` uses the shared `promotion-pipeline.js`, as v2.20 did:
+  - gates: owner ACCEPT, no pending confirmation, no blocking check, no duplicate of Master V000001–V004500;
+  - result: 750/750 ready; N3 698, N4 31, N5 21;
+  - entries keep `alsoWritten` (60), `searchSpellings` (49) and `spellingNote`.
+- **Script:** `scripts/v240-promote.js`, modeled on `scripts/v220-promote.js`. It refuses to write into the repository without `--authorized`.
+  - It writes `web/data/n3-batch009-v240.js` and `n3-batch009-v240-examples.js`.
+  - It wires them into `master-vocabulary.js` (corpus `JE-MASTER-VOCABULARY-N3-5250`; `developmentExpansion` v2.40.0, `previousExpansion` v2.20.0) and `index.html`.
+- **Rehearsal first:** the promotion ran in a scratch `git worktree` and the full `npm test` passed there before the real run. The worktree was then removed.
+- **Baseline binding (AC-F24-004-04):** frozen v2.20/v2.30 results read Master up to V004500:
+  - `v230-grammar-engine` (verb counts and hash) and `v230-verb-limits` (the 36 v2.20 verbs);
+  - `v220-promotion` (the v2.20 slice, N3 count, and `previousExpansion` after v2.40);
+  - `v180-grammar-patterns` excludes the v2.20/v2.40 example files from its v1.80 selection count.
+  - `tests/helpers/current-corpus.js` has `promotedV240` (5,250); `v190-n3-level-app` N3 filter is 3,078.
+- **New test:** `tests/v240-promotion.test.js` covers:
+  - the package before and after promotion, and that both batch files are reproducible;
+  - corpus identity, and the owner wording (音読み, 香る, ウィスキー/ウイスキー);
+  - that every new verb has its owner limits row and the table drives the engine;
+  - conjugation and grammar generation for the new words, and progress, goals, plans and sessions;
+  - **AC-F24-004-07:** a default Planned Session fingerprint over all 5,250 words (dc3c3a09…), with no N3 pattern by default and v2.40 words present. The v2.10/v2.20 pin in `v210-practice-sessions` stays on V000001–V003750.
+- **Tests:** `npm test` passes.
+- Next: R24-003 (version 2.40.0) and R24-004 (release acceptance), each needing owner approval.
+
+## v2.40 — R24-003: version identity 2.40.0 (2026-12-12)
+
+- Owner approval of the version change: 2026-12-12 ("Yes").
+- `package.json` reads 2.40.0, and so do the browser title, header and footer in `web/index.html`.
+- `tests/v230-version-identity.test.js` was renamed to `tests/v240-version-identity.test.js` and now pins 2.40.0. The retirement is recorded in `docs/development/retired-tests.md`.
+- Same pattern as v2.30 (ab1528e). `npm test` passes.
+- Next: R24-004 release acceptance.
+
+## v2.40 — R24-004: release acceptance (2026-12-12)
+
+- Release acceptance on `a5daf43` (version 2.40.0), which is also the pushed branch head:
+  - AC-01: full `npm test` (401 commands) passes.
+  - AC-02: `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at a5daf43649485389dffa7996ff591475ea2dbe5d"). It ran in a clean worktree on a temporary branch `feature/v2.40-verify-a5daf43`; both were removed afterwards.
+  - AC-03: GitHub CI run 48833280535 passes on `a5daf43`.
+  - AC-04: release notes `docs/releases/v2.40.0.md` give the counts and owner decisions; the Verification section is now filled in.
+- Requirements, roadmap and `PROJECT_MEMORY.md` updated. The commits after `a5daf43` change documentation only.
+- Next: merge PR #101, then tag `v2.40.0` and publish the GitHub Release. Each needs explicit owner approval.
