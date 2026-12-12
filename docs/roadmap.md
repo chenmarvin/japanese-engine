@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v2.40.0 is the latest release; v2.50 is in development (sections below).
+Current status: v2.50.0 is the latest release (section below).
 
 ### v1.50 integrated learning
 
@@ -281,7 +281,7 @@ Requirements baseline: `docs/requirements/v2.40-requirements.md` (approved 2026-
 - [x] R24-003 — Version identity 2.40.0 (owner approval 2026-12-12).
 - [x] R24-004 — Release acceptance on `a5daf43`; merged `94de426` (PR #101), tag `v2.40.0`, GitHub Release 2026-12-12.
 
-## v2.50 — conjugation correctness and depth (in development)
+## v2.50 — conjugation correctness and depth (released 2026-12-12)
 
 Requirements baseline: `docs/requirements/v2.50-requirements.md` (approved 2026-12-12; the owner approved every recommendation, OD-1 to OD-9). Scope: correct the honorific verbs' ます forms and imperative, engine support for 行く／くる compounds and なさる, a generation sheet for four N3 patterns, usage notes from the four v2.40 guidance notes, and 500 words (V005251–V005750).
 
@@ -295,4 +295,4 @@ Requirements baseline: `docs/requirements/v2.50-requirements.md` (approved 2026-
 - [x] F25-005 — 490 words (pool exhausted, shortfall 10): drafts, owner review, confirmation; promotion authorized and done 2026-12-12 (Master 5,740).
 - [x] F25-006 — Verb limits for the new verbs: V250-VERB-LIMITS-SHEET-001 accepted and merged (2026-12-12).
 - [x] R25-003 — Version identity 2.50.0 (owner approval 2026-12-12).
-- [x] R25-004 — Release acceptance on `bd5f07b` (2026-12-12).
+- [x] R25-004 — Release acceptance on `bd5f07b`; merged `6dae907` (PR #104, after requirements PR #103), tag `v2.50.0`, GitHub Release 2026-12-12.

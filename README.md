@@ -55,11 +55,9 @@ An item counts as implemented only after its acceptance criteria and applicable 
 
 ## Status
 
-**Latest release: v2.40.0 (2026-12-12).** Master Vocabulary: 5,250 controlled records (`JE-MASTER-VOCABULARY-N3-5250`), each with one primary Core Example in Japanese, Traditional Chinese and English. v2.40 adds 750 more everyday words (V004501–V005250: 698 N3 (provisional), 31 N4 and 21 N5 basic words Master lacked), chosen in the v2.20 candidate order and reviewed by the owner; extends the owner-confirmed verb limits to the 128 new verbs; and clarifies the product-demonstration sense of デモ. No new grammar. Release notes: `docs/releases/v2.40.0.md`.
+**Latest release: v2.50.0 (2026-12-12).** Master Vocabulary: 5,740 controlled records (`JE-MASTER-VOCABULARY-N3-5740`), each with one primary Core Example in Japanese, Traditional Chinese and English. v2.50 corrects the polite and imperative forms of the honorific verbs いらっしゃる, おっしゃる and くださる; teaches the engine 行く and くる compounds, なさる and 恋する; generates four more N3 patterns (～たびに, ～最中に, ～ているうちに, ～ば～ほど) in Practice and the N3 session option; adds four usage notes; and adds 490 words (V005251–V005740: 436 N3 (provisional), 48 N4 and 6 N5), the last of the candidate pool, with owner-reviewed verb limits for the 177 new verbs. Release notes: `docs/releases/v2.50.0.md`.
 
-**In development: v2.50** (branch `feature/v2.50-conjugation-depth`; requirements `docs/requirements/v2.50-requirements.md`, approved 2026-12-12). v2.50 corrects the polite and imperative forms of the honorific verbs いらっしゃる, おっしゃる and くださる, teaches the engine 行く and くる compounds and なさる, generates four more N3 patterns (～たびに, ～最中に, ～ているうちに, ～ば～ほど), turns four recorded owner notes into usage notes, and adds 490 words: Master on this branch holds 5,740 records (`JE-MASTER-VOCABULARY-N3-5740`, V005251–V005740 promoted 2026-12-12 with owner authorization). Not yet released.
-
-**Previous release: v2.30.0 (2026-12-11)** — 20 more N3 (provisional) grammar patterns with explanations and Help topics, and 52 usage notes from the owner's teaching notes; release notes `docs/releases/v2.30.0.md`.
+**Previous release: v2.40.0 (2026-12-12)** — 750 everyday words (Master 5,250) with owner-reviewed verb limits for the new verbs; release notes `docs/releases/v2.40.0.md`.
 
 The design baseline above (v0.1, established 2026-09-16) remains the architectural foundation.
 
