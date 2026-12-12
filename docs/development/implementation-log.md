@@ -2697,3 +2697,11 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - `v240-verb-limits`: compares only V004501–V005250.
   Full suite: 410 commands, all pass.
 - Next: R25-003 version identity 2.50.0 and R25-004 release acceptance (owner approval each), and the PR #103 merge.
+
+## v2.50 — R25-003: version identity 2.50.0 (2026-12-12)
+
+- Owner approval of the version change: 2026-12-12 ("Approve.").
+- `package.json` reads 2.50.0, and so do the browser title, header and footer in `web/index.html` (AC-R25-003-01).
+- `tests/v240-version-identity.test.js` was renamed to `tests/v250-version-identity.test.js` and now pins 2.50.0. The retirement is recorded in `docs/development/retired-tests.md` (AC-R25-003-02).
+- Same pattern as v2.40 (a5daf43). Full suite: 410 commands, all pass.
+- Next: R25-004 release acceptance.
