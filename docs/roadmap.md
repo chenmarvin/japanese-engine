@@ -290,9 +290,9 @@ Requirements baseline: `docs/requirements/v2.50-requirements.md` (approved 2026-
 - [ ] F25-007 — Tooling: verifier on `feature/v2.50-*` (done 2026-12-12), CI through the v2.50 PR; shared pipelines with earlier outputs unchanged.
 - [x] F25-001 — Honorific verb forms; V250-CONJUGATION-SHEET-001 accepted, OD-9 applicability applied (2026-12-12).
 - [x] F25-002 — 行く／くる compounds and なさる; 恋する potential corrected to 恋できる by the owner (2026-12-12).
-- [ ] F25-003 — Generators for たびに, 最中に, うちに, ば～ほど (generation sheet).
+- [x] F25-003 — Generators for たびに, 最中に, うちに, ば～ほど; V250-GRAMMAR-SHEET-001 accepted, implemented (2026-12-12).
 - [x] F25-004 — Usage notes UN000641–644 accepted on V250-USAGE-SHEET-001 (2026-12-12).
-- [ ] F25-005 — 500 words: continuation, drafts, owner review, promotion.
+- [x] F25-005 — 490 words (pool exhausted, shortfall 10): drafts, owner review, confirmation; promotion authorized and done 2026-12-12 (Master 5,740).
 - [ ] F25-006 — Verb limits for the new verbs.
 - [ ] R25-003 — Version identity 2.50.0 (needs owner approval).
 - [ ] R25-004 — Release acceptance.

@@ -2634,3 +2634,23 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - Row 17 note ("narrowly scoped … do not broaden the exception"): `effective-entries-pipeline.js` gains `waiveExact`. With it, a waiver holds only while every confirmed field still equals its confirmed value. 仕方がない uses it, so its two example-check waivers drop if the example changes, and every other check still runs. No earlier release uses the option.
 - `tests/v250-drafts.test.js` checks the confirmed changes, 0 blocked, and that a changed example brings the flags back. Full suite: 408 commands, all pass.
 - Next: promotion to `n3-batch010-v250.js` (V005251 onward), which needs the owner's explicit authorization. Then the F25-006 verb-limits sheet for the new verbs.
+
+## v2.50 — F25-005 promotion: 490 words into Master, V005251–V005740 (2026-12-12)
+
+- Owner authorization 2026-12-12: "I authorize the promotion."
+- `web/data/v250-promotion.js` is the shared promotion pipeline: 490 of 490 ready, no blockers, duplicates checked against Master V000001–V005250. Levels: N3 436, N4 48, N5 6. Two-spelling alternates (ためる, におう) are flattened into `alsoWritten`.
+- `scripts/v250-promote.js` (from v2.40) writes `web/data/n3-batch010-v250.js` and `-examples.js` and wires them into `master-vocabulary.js` (corpus `JE-MASTER-VOCABULARY-N3-5740`, development expansion v2.50.0 V005251–V005740) and `index.html`.
+- Rehearsed first in a scratch worktree, where the full suite ran green after the test updates. Then run with `--authorized`.
+- Tests:
+  - `tests/helpers/current-corpus.js` knows the v2.50 batch.
+  - Pins that read the live corpus are bound to V005250 or extended (AC-F25-005-05): `v240-promotion` (its default fingerprint keeps V000001–V005250), `v220-promotion`, `v250-conjugation`, `master-vocabulary`, `v180-grammar-patterns`, `v190-n3-level-app` and `browser-current-corpus` (the last page now has 40 cards).
+  - `v250-conjugation` also checks the promoted なさる, the 行く／くる compounds and 恋できる.
+  - `conjugation-sino-single-suru` exempts 恋する, the owner-confirmed 恋できる.
+- New `tests/v250-promotion.test.js`:
+  - the package, the batch files reproducible from the builder, and the page wiring;
+  - forms for every new word;
+  - the 177 new verbs have no limit rows and are refused by the limit-bound patterns and the v2.50 generators (AC-F25-006-02);
+  - progress, goals, plans and sessions;
+  - the new default Planned Session fingerprint over 5,740 words: `92f5991c…87de`.
+  Full suite: 409 commands, all pass.
+- Next: F25-006, V250-VERB-LIMITS-SHEET-001 for the 177 new verbs.

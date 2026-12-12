@@ -27,9 +27,14 @@ for(const [id,stem] of Object.entries(HONORIFIC)){
 }
 
 // AC-F25-001-04: the class is a closed list; no other Master verb is in it, or in the compound classes.
-const verbs=master.filter(e=>['V1','V2','V3'].includes(e.pos));
+// Bound to V000001–V005250 (AC-F25-005-05); the v2.50 words promoted from V005251 are checked below.
+const verbs=master.filter(e=>e.id<='V005250'&&['V1','V2','V3'].includes(e.pos));
 assert.deepStrictEqual(verbs.filter(e=>cj.isHonorificAru(e)).map(e=>e.id),['V000644','V000685','V000769']);
 assert.deepStrictEqual(verbs.filter(e=>/て(来る|くる|行く|いく)$/.test(e.japanese)).map(e=>e.id),[]);
+{const later=master.filter(e=>e.id>'V005250'&&['V1','V2','V3'].includes(e.pos));
+ if(later.length){assert.deepStrictEqual(later.filter(e=>cj.isHonorificAru(e)).map(e=>e.japanese),['なさる']);
+  assert.deepStrictEqual(later.filter(e=>/て(来る|くる|行く|いく)$/.test(e.japanese)).map(e=>e.japanese),['連れて行く','連れてくる','やってくる']);
+  const kv=later.find(e=>e.japanese==='恋する');assert.strictEqual(cj.generate(kv).find(f=>f.id==='CF010').surface,'恋できる');}}
 assert(!cj.isHonorificAru({id:'X',japanese:'めくる',kana:'めくる',pos:'V1'}),'ending ～る alone does not qualify');
 assert(!cj.isHonorificAru({id:'X',japanese:'なさる',kana:'なさる',pos:'V3'}),'only V1 records qualify');
 

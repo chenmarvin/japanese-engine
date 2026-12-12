@@ -29,10 +29,12 @@ for(const r of p.records)if(r.entry.searchSpellings)assert(!(r.entry.alsoWritten
 assert.strictEqual(p.records.filter(r=>r.entry.alsoWritten).length,eff.entries.filter(e=>e.alternateSpelling).length);
 if(!C.promotedV240){console.log('v2.40 promotion package: 750/750 ready (V004501–V005250); not yet promoted');process.exit(0);}
 // --- After promotion ---
-const master=require('../web/data/master-vocabulary.js'),all=master.entries;
+// Bound to V000001–V005250 once v2.50 is promoted (AC-F25-005-05); the v2.50 batch is checked in tests/v250-promotion.test.js.
+const master=require('../web/data/master-vocabulary.js'),all=master.entries.filter(e=>e.id<='V005250');
 // Corpus identity and invariants for 5,250 words.
-assert.strictEqual(all.length,5250);assert.strictEqual(master.corpusId,'JE-MASTER-VOCABULARY-N3-5250');
-assert.deepStrictEqual({...master.developmentExpansion},{version:'v2.40.0',level:'N3',firstId:'V004501',lastId:'V005250',count:750,targetCount:5250});
+assert.strictEqual(all.length,5250);
+if(!C.promotedV250)assert.strictEqual(master.corpusId,'JE-MASTER-VOCABULARY-N3-5250');
+assert.deepStrictEqual({...(C.promotedV250?master.previousExpansion:master.developmentExpansion)},{version:'v2.40.0',level:'N3',firstId:'V004501',lastId:'V005250',count:750,targetCount:5250});
 assert.strictEqual(new Set(all.map(e=>e.id)).size,5250);assert.strictEqual(new Set(all.map(e=>e.japanese+'|'+e.kana)).size,5250);
 // The batch is the builder's output; existing IDs are untouched.
 const batch=require('../web/data/n3-batch009-v240.js'),ex=require('../web/data/n3-batch009-v240-examples.js'),promote=require('../scripts/v240-promote.js');
