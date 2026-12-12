@@ -56,8 +56,8 @@ for(const v of M)for(const id of ids)for(const vr of (g.V210_VARIANTS[id]||g.V22
 // verbs (V003751+) are no longer assumed eligible for ために, Nに＋受身, ようにする, つもり, てみる and ことにする until
 // V230-VERB-LIMITS-SHEET-001 is accepted. Verified against the previous engine: with only those 648 results (v2.20 verbs ×
 // those six patterns) replaced, the old hash 27827198… reproduces this one, so no other output changed.
-// Re-pinned for v2.50 F25-001 (2026-12-12): the ます forms (CF002/004/006/008) and imperative (CF015) of いらっしゃる, おっしゃる and くださる (V000644/V000685/V000769) were corrected. Verified: with those three verbs left out, the old and new engines give the same hash (ae556644…), so nothing else changed. Previous hash b94ebf86….
-assert.strictEqual(h.digest('hex'),'5aec537a28708bf3525b4472d9c9c4481592f2acd2c74299c5b1c368fccdc3af');
+// Re-pinned for v2.50 F25-001 (2026-12-12): the ます forms (CF002/004/006/008) and imperative (CF015) of いらっしゃる, おっしゃる and くださる (V000644/V000685/V000769) were corrected. Verified: with those three verbs left out, the old and new engines give the same hash (ae556644…), so nothing else changed. Previous hash b94ebf86…. Re-pinned again 2026-12-12 after V250-CONJUGATION-SHEET-001 (owner-confirmed applicability of the same three verbs' other forms; GP000048's potential variant is now refused for them); the same exclusion check holds.
+assert.strictEqual(h.digest('hex'),'0c3edce533c793dce48faf8f35be1dee559227b7b12f6519d0ffb674008affbf');
 for(const id of ['GP000015','GP000016','GP000029','GP000037','GP000045'])assert.throws(()=>g.apply(w('悩む'),id,{limits:table}),/no owner verb-limit review yet/);
 // applyAll adds v2.30 output only with includeV230.
 assert(!g.applyAll(w('食べる'),{limits:table}).some(r=>g.V230_IDS.includes(r.grammarPatternId)));

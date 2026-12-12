@@ -2522,3 +2522,26 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - with a synthetic ACCEPT, 644 notes with UN000001–UN000640 unchanged.
 - **Flagged for the owner (not changed):** V005017 手数 reads en "trouble; effort; number of moves/steps (てすう／てかず …)" but zh-TW only 「麻煩；費事」. The v2.40 note gave English only, so the two languages no longer match. It could be corrected on a V250 correction sheet if the owner wants.
 - All 404 registered tests pass.
+
+## v2.50 — V250-CONJUGATION-SHEET-001 and V250-USAGE-SHEET-001 imported (2026-12-12)
+
+- **Returned:** both sheets were filled in place, and the `Zone.Identifier` files were deleted. Review date 2026-12-12.
+- **Conjugation sheet:** 34 ACCEPT, every row with a note. All are disposed in `NOTE_DISPOSITIONS` (`web/data/v250-conjugation-review.js`):
+  - **CONFIRMED (18):** rows 1–7, the remaining notes on the honorific forms, and the guidance below.
+  - **TEXT_REVISED (14):** the owner's replacement ja / zh-TW / en notes for いらっしゃる CF010/011/014, おっしゃる CF010/011/014/015, くださる CF014 and なさる CF011/014. They are applied verbatim. Closing English sentences addressed to the drafter, and reference links, are left out, as in v2.30. おっしゃる CF011 keeps "Distinguish this from actual passive use", because the Japanese and Chinese replacements say the same.
+  - **FORM_CORRECTED (2, rows 8 and 34):** 恋する's potential is 恋できる（こいできる）, applicable, with the owner's note. 恋する is an ordinary サ変 verb on the native noun 恋, so the engine now lists it in `NATIVE_NOUN_SURU` and leaves it out of the one-kanji サ変 rule. Other one-kanji verbs are unchanged (決せられる). A FORM_CORRECTED row counts as confirmed only while the engine shows exactly the corrected output.
+- **Applied:** `scripts/v250-conjugation-sheet.js apply` writes the confirmed section C states into a generated `V250 OWNER OVERRIDES` block in `web/conjugation-applicability.js`. That is 26 forms over 5 verbs, with real zh-TW notes and source `owner-v250`. The ある overrides are unchanged.
+- **Effect:**
+  - The 3 Master verbs' CF010–CF017 applicability and notes change.
+  - GP000048's potential variant (～られるようになる) is now refused for the 3 verbs, because their potential is restricted or not applicable. That is 6 results.
+  - A full old/new diff of every CF and generator result over all Master verbs shows nothing else changed.
+  - Re-pinned: `v180-adjective-conjugation` (64b4ff89 → 332a03cb), `v230-grammar-engine` (5aec537a → 0c3edce5), and `v220-practice-sessions` (857ff3bb → 0fdf5ddd and acf7d8c2 → e44f54b1). With the 3 verbs left out, the hashes still equal the v2.40 engine's.
+- **Guidance recorded for later (no change now):**
+  - Morphological ～たい／～ながら forms of honorific verbs do not by themselves license arbitrary exercises. Today, GP000003 たい and similar patterns still generate for them, apart from the 3 patterns in `KEIGO_SKIP`.
+  - Distinguish ください (a request) and ～なさい (directive force) from blunt imperative practice.
+  - Distinguish the potential and passive こられる of the くる compounds with contextual examples.
+  - 連れて行かされる and 恋せよ are noted as valid variants; they are not added.
+  - なさる: prefer おできになる for ability.
+- **Usage sheet:** 4 ACCEPT. UN000641 (七夕) and UN000644 (手数) take the owner's replacement text (`REVISIONS`, TEXT_REVISED, closing drafter sentences and links left out). UN000642 and UN000643 are NO_CHANGE. All 4 are learner-facing (`v250-usage-notes-browser.js` regenerated).
+- **Still flagged:** V005017 手数 Master zh-TW 「麻煩；費事」 does not cover the English third sense. The owner has not decided.
+- **Tests:** `tests/v250-conjugation.test.js` (恋できる, the OD-9 states and notes) and `tests/v250-conjugation-review.test.js` (store, dispositions, applied block) were updated. All 404 registered tests pass, and the 9 unregistered engine tests give the same results as before.

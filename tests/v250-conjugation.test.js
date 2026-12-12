@@ -15,7 +15,7 @@ for(const [id,stem] of Object.entries(HONORIFIC)){
  assert.strictEqual(v.japanese,stem+'る',id);
  assert(cj.isHonorificAru(v),id+' is in the honorific class');
  const expected={CF002:stem+'います',CF004:stem+'いません',CF006:stem+'いました',CF008:stem+'いませんでした',CF015:IMPERATIVE[id]};
- for(const [cf,s] of Object.entries(expected)){assert.strictEqual(f[cf].surface,s,id+' '+cf);assert.strictEqual(f[cf].reading,s,id+' '+cf+' reading');assert.strictEqual(f[cf].applicability,'applicable');}
+ for(const [cf,s] of Object.entries(expected)){assert.strictEqual(f[cf].surface,s,id+' '+cf);assert.strictEqual(f[cf].reading,s,id+' '+cf+' reading');if(cf!=='CF015')assert.strictEqual(f[cf].applicability,'applicable');}
  // AC-F25-001-03: every other form stays regular godan.
  assert.strictEqual(f.CF003.surface,stem+'らない');assert.strictEqual(f.CF005.surface,stem+'った');assert.strictEqual(f.CF009.surface,stem+'って');
  assert.strictEqual(f.CF016.surface,stem+'れば');assert.strictEqual(f.CF017.surface,stem+'るな');
@@ -53,10 +53,20 @@ const k=forms({id:'X6',japanese:'連れて来る',kana:'つれてくる',pos:'V3
 assert.strictEqual(k.CF003.surface,'連れて来ない');assert.strictEqual(k.CF003.reading,'つれてこない');assert.strictEqual(k.CF015.reading,'つれてこい');
 const n=forms({id:'X4',japanese:'なさる',kana:'なさる',pos:'V1'});
 assert.deepStrictEqual(['CF002','CF004','CF006','CF008','CF015','CF005','CF003'].map(id=>n[id].surface),['なさいます','なさいません','なさいました','なさいませんでした','なさい','なさった','なさらない']);
-// 恋する conjugates as a する verb. Its potential follows the one-kanji サ変 rule (恋せられる); whether to show it is on
-// V250-CONJUGATION-SHEET-001 (AC-F25-002-04).
+// 恋する conjugates as a する verb. Owner correction (V250-CONJUGATION-SHEET-001 rows 8/34): an ordinary サ変 verb on the
+// native noun 恋, so its potential is 恋できる, applicable, with the owner's note (AC-F25-002-04).
 const ko=forms({id:'X5',japanese:'恋する',kana:'こいする',pos:'V3'});
-assert.deepStrictEqual(['CF002','CF003','CF009','CF010','CF011'].map(id=>ko[id].surface),['恋します','恋しない','恋して','恋せられる','恋される']);
+assert.deepStrictEqual(['CF002','CF003','CF009','CF010','CF011'].map(id=>ko[id].surface),['恋します','恋しない','恋して','恋できる','恋される']);
+assert.strictEqual(ko.CF010.reading,'こいできる');assert.strictEqual(ko.CF010.applicability,'applicable');assert(/恋できる/.test(ko.CF010.noteZhTW));
+// Other one-kanji サ変 verbs keep their rule.
+assert.strictEqual(forms(master.find(e=>e.japanese==='決する')).CF010.surface,'決せられる');
+// OD-9 (owner-confirmed): applicability of the honorific verbs' other forms, with aligned ja / zh-TW / en notes.
+const STATES={V000644:{CF010:'restricted',CF011:'not-applicable',CF012:'not-applicable',CF013:'not-applicable',CF014:'restricted',CF015:'applicable',CF017:'not-applicable'},
+ V000685:{CF010:'restricted',CF011:'restricted',CF012:'not-applicable',CF013:'not-applicable',CF014:'restricted',CF015:'restricted',CF017:'not-applicable'},
+ V000769:{CF010:'not-applicable',CF011:'not-applicable',CF012:'not-applicable',CF013:'not-applicable',CF014:'restricted',CF015:'applicable',CF017:'not-applicable'}};
+for(const [id,m] of Object.entries(STATES)){const f=forms(byId(id));for(const [cf,st] of Object.entries(m)){assert.strictEqual(f[cf].applicability,st,id+' '+cf);
+ if(st!=='applicable'){assert(f[cf].noteJa&&f[cf].noteZhTW&&f[cf].noteEn,id+' '+cf+' notes');assert.notStrictEqual(f[cf].noteJa,f[cf].noteZhTW);assert.strictEqual(f[cf].applicabilitySource,'owner-v250');}}}
+const nf=forms({id:'X4',japanese:'なさる',kana:'なさる',pos:'V1'});assert.deepStrictEqual(['CF010','CF011','CF014','CF017'].map(c=>nf[c].applicability),['restricted','not-applicable','restricted','restricted']);
 // Bare 来る and 行く are unchanged.
 assert.strictEqual(forms(byId('V000019')).CF003.surface,'来ない');assert.strictEqual(forms(byId('V000016')).CF005.surface,'行った');
 

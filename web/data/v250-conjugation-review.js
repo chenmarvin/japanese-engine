@@ -84,11 +84,69 @@ function history(source){if(!source||source.schema!==SCHEMA||!Array.isArray(sour
 const storeData=fs.existsSync(STORE)?JSON.parse(fs.readFileSync(STORE,'utf8')):{schema:SCHEMA,decisions:[]};
 function latest(source=storeData){const m=new Map();for(const e of history(source))m.set(e.item,e);return m;}
 // Notes on REVISE (or on ACCEPT) are disposed here, keyed 'SHEET-ID:item', before a row counts as confirmed.
-const NOTE_DISPOSITIONS=freeze(new Map());
-const confirmed=(r,d)=>{const e=d.get(r.item);return !!e&&e.snapshot===snapshot(r)&&(e.decision==='ACCEPT'||NOTE_DISPOSITIONS.has(e.sheetId+':'+r.item))&&(!e.ownerNote||NOTE_DISPOSITIONS.has(e.sheetId+':'+r.item));};
+// kind: CONFIRMED (the note confirms the row; any guidance is recorded), TEXT_REVISED (owner replacement notes, applied
+// verbatim; closing sentences addressed to the drafter and reference links are left out, as in v2.30), FORM_CORRECTED
+// (the owner corrected the form itself; the engine was changed and `proposed` is the corrected output the row must show).
+// 2026-12-12: V250-CONJUGATION-SHEET-001 returned, 34 ACCEPT, every row with a note.
+const S1='V250-CONJUGATION-SHEET-001:';
+const NOTE_DISPOSITIONS=freeze(new Map([
+ [S1+'いらっしゃる:masu-imperative',{kind:'CONFIRMED',summary:'Approves the five forms; い only before ます and in the imperative; て／た／ない forms regular. Guidance: the morphological ～たい／～ながら forms do not by themselves license arbitrary exercises.'}],
+ [S1+'おっしゃる:masu-imperative',{kind:'CONFIRMED',summary:'Approves おっしゃいます … and おっしゃい; row 20 governs its restricted display. おっしゃりながら／おっしゃって stay regular.'}],
+ [S1+'くださる:masu-imperative',{kind:'CONFIRMED',summary:'Approves くださいます … and ください, including ～てください. Guidance: distinguish ください as a request from generic blunt imperative practice.'}],
+ [S1+'なさる:masu-imperative',{kind:'CONFIRMED',summary:'Approves なさいます … and なさい, applied once なさる is accepted into Master. Guidance: ～なさい has directive force and is not automatically a polite request to a superior.'}],
+ [S1+'連れて行く:paradigm',{kind:'CONFIRMED',summary:'All 17 surfaces and readings match. Notes the shorter causative-passive 連れて行かされる as a common variant "if supported" (optional; not added).'}],
+ [S1+'連れてくる:paradigm',{kind:'CONFIRMED',summary:'All 17 match. Guidance: potential and passive share 連れてこられる; distinguish them with contextual examples (友人にここへ連れてこられた).'}],
+ [S1+'やってくる:paradigm',{kind:'CONFIRMED',summary:'All 17 match. Guidance: distinguish potential やってこられる from the indirect passive (友人に急にやってこられて困った); avoid unnatural voice prompts.'}],
+ [S1+'恋する:paradigm',{kind:'FORM_CORRECTED',summary:'Accept with correction: CF010 is 恋できる（こいできる）. 恋する is an ordinary サ変 verb on the native noun 恋, not a one-kanji Sino-Japanese stem; the engine now lists it in NATIVE_NOUN_SURU. 恋せよ is noted as a valid literary imperative alongside 恋しろ (not added).',
+  proposed:'恋する（こいする） / 恋します（こいします） / 恋しない（こいしない） / 恋しません（こいしません） / 恋した（こいした） / 恋しました（こいしました） / 恋しなかった（こいしなかった） / 恋しませんでした（こいしませんでした） / 恋して（こいして） / 恋できる（こいできる） / 恋される（こいされる） / 恋させる（こいさせる） / 恋させられる（こいさせられる） / 恋しよう（こいしよう） / 恋しろ（こいしろ） / 恋すれば（こいすれば） / 恋するな（こいするな）'}],
+ [S1+'いらっしゃる:CF010',{kind:'TEXT_REVISED',summary:'Restricted for generic exercises, not a claim that the form is incorrect; owner notes.',
+  ja:'「いらっしゃれる」は可能を表す形ですが、場面や意味に応じて「お越しになれる」「おいでになれる」「来られる」なども使います。',zh:'「いらっしゃれる」是表示可能的形式，實際用法須視情境與原動詞的意思而定；也可使用「お越しになれる」「おいでになれる」「来られる」等。',en:'いらっしゃれる is a potential form; depending on context and the intended meaning (come, go, or be), alternatives include お越しになれる, おいでになれる, and 来られる.'}],
+ [S1+'いらっしゃる:CF011',{kind:'TEXT_REVISED',summary:'Not applicable for routine passive teaching; owner notes (honorific られる is distinguished from a true passive).',
+  ja:'「いらっしゃられる」は尊敬の意味で使うと二重敬語になるため、通常の受身形としては扱いません。',zh:'「いらっしゃられる」若用來表示尊敬，屬於雙重敬語；不列為一般被動形練習。',en:'When used to add honorific meaning, いらっしゃられる is a double honorific; it is not taught here as an ordinary passive.'}],
+ [S1+'いらっしゃる:CF012',{kind:'CONFIRMED',summary:'A learner-practice restriction: the causative is possible in form; causation is normally expressed with a plain verb in a respectful context.'}],
+ [S1+'いらっしゃる:CF013',{kind:'CONFIRMED',summary:'Not applicable for standard practice.'}],
+ [S1+'いらっしゃる:CF014',{kind:'TEXT_REVISED',summary:'Restricted; owner notes (conjectural and concessive uses; not every occurrence archaic).',
+  ja:'「いらっしゃろう」は推量や「どこにいらっしゃろうとも」のような文脈で使われます。日常の推量には「いらっしゃるでしょう」も使えます。',zh:'「いらっしゃろう」可用於推測或「どこにいらっしゃろうとも」等句型；日常表達推測時也可用「いらっしゃるでしょう」。',en:'いらっしゃろう occurs in conjectural or concessive contexts, for example どこにいらっしゃろうとも. いらっしゃるでしょう is an alternative for conjecture, not all volitional uses.'}],
+ [S1+'いらっしゃる:CF017',{kind:'CONFIRMED',summary:'Not applicable for routine prohibitive drills; pragmatically marked, not impossible. Prefer いらっしゃらないでください.'}],
+ [S1+'おっしゃる:CF010',{kind:'TEXT_REVISED',summary:'Restricted for generic drills only; a recognized potential (デジタル大辞泉, cited by the owner); owner notes.',
+  ja:'「おっしゃれる」は「おっしゃる」の可能形です。使用場面が限られるため、この教材では文脈のある例に限ります。',zh:'「おっしゃれる」是「おっしゃる」的可能形；因使用情境較有限，本教材只在有適當語境時練習。',en:'おっしゃれる is a recognized potential of おっしゃる; this course limits practice to suitable contextual examples.'}],
+ [S1+'おっしゃる:CF011',{kind:'TEXT_REVISED',summary:'Restricted; owner notes (basis cited by the owner: 国立国語研究所「ことば研究館」Q&A).',
+  ja:'「おっしゃられる」は尊敬の意味では二重敬語とされ、通常は「おっしゃる」で十分です。受身形としての用法とは区別します。',zh:'「おっしゃられる」若用來表示尊敬，多被視為雙重敬語，通常用「おっしゃる」即可；須和真正的被動用法區分。',en:'When used for additional honorific meaning, おっしゃられる is generally treated as a double honorific; おっしゃる suffices. Distinguish this from actual passive use.'}],
+ [S1+'おっしゃる:CF012',{kind:'CONFIRMED',summary:'Not applicable for ordinary practice.'}],
+ [S1+'おっしゃる:CF013',{kind:'CONFIRMED',summary:'Not applicable for generic practice; not a statement that the surface cannot be formed.'}],
+ [S1+'おっしゃる:CF014',{kind:'TEXT_REVISED',summary:'Restricted; owner notes.',
+  ja:'「おっしゃろう」は推量や「何をおっしゃろうと」などで用いられます。推量では「おっしゃるでしょう」も使えます。',zh:'「おっしゃろう」可用於推測或「何をおっしゃろうと」等句型；表達推測時也可使用「おっしゃるでしょう」。',en:'おっしゃろう is used in conjectural and concessive contexts such as 何をおっしゃろうと. おっしゃるでしょう is an alternative for conjecture only.'}],
+ [S1+'おっしゃる:CF015',{kind:'TEXT_REVISED',summary:'Restricted; owner notes (not restricted categorically to seniors addressing juniors).',
+  ja:'「おっしゃい」は正しい命令形ですが、話し相手との関係や口調を選びます。改まった依頼では「おっしゃってください」などを使います。',zh:'「おっしゃい」是正確的命令形，但使用時須考慮彼此關係及語氣；較正式的請求可用「おっしゃってください」等。',en:'おっしゃい is a valid imperative, but its appropriateness depends on the relationship and tone. For a more formal request, use おっしゃってください or a suitable alternative.'}],
+ [S1+'おっしゃる:CF017',{kind:'CONFIRMED',summary:'Not applicable for routine prohibition; use おっしゃらないでください.'}],
+ [S1+'くださる:CF010',{kind:'CONFIRMED',summary:'Not applicable. Rationale clarified by the owner: くだされる is also an independently attested older honorific verb (デジタル大辞泉), not a form to read mechanically as the potential of くださる.'}],
+ [S1+'くださる:CF011',{kind:'CONFIRMED',summary:'Not applicable. Rationale clarified: もらう／いただく express the recipient viewpoint but are not passive inflections of くださる.'}],
+ [S1+'くださる:CF012',{kind:'CONFIRMED',summary:'Not applicable for standard causative drills.'}],
+ [S1+'くださる:CF013',{kind:'CONFIRMED',summary:'Not applicable for standard drills; morphological possibility is distinct from ordinary use.'}],
+ [S1+'くださる:CF014',{kind:'TEXT_REVISED',summary:'Restricted; owner notes.',
+  ja:'「くださろう」は推量や「何をくださろうと」のような文脈で使われます。推量には「くださるでしょう」も使えます。',zh:'「くださろう」可用於推測或「何をくださろうと」等句型；推測時也可使用「くださるでしょう」。',en:'くださろう occurs in conjectural or concessive contexts such as 何をくださろうと. くださるでしょう is an alternative for conjecture only.'}],
+ [S1+'くださる:CF017',{kind:'CONFIRMED',summary:'Not applicable for ordinary prohibition practice; marked rather than impossible.'}],
+ [S1+'なさる:CF010',{kind:'CONFIRMED',summary:'Restricted. Guidance: prefer おできになる when the meaning is ability; distinguish from the passive of なす (実験がなされた).'}],
+ [S1+'なさる:CF011',{kind:'TEXT_REVISED',summary:'Not applicable for routine passive teaching; owner notes.',
+  ja:'「なさられる」は尊敬の意味で用いると二重敬語になるため、通常の受身形としては扱いません。',zh:'「なさられる」若用來表示尊敬，屬於雙重敬語；不列為一般被動形練習。',en:'When used to add honorific meaning, なさられる is a double honorific; it is not taught here as an ordinary passive.'}],
+ [S1+'なさる:CF012',{kind:'CONFIRMED',summary:'Not applicable for ordinary causative practice.'}],
+ [S1+'なさる:CF013',{kind:'CONFIRMED',summary:'Not applicable for generic practice, not an absolute prohibition.'}],
+ [S1+'なさる:CF014',{kind:'TEXT_REVISED',summary:'Restricted; owner notes.',
+  ja:'「なさろう」は推量や「何をなさろうと」などの文脈で使われます。推量では「なさるでしょう」も使えます。',zh:'「なさろう」可用於推測或「何をなさろうと」等句型；推測時也可使用「なさるでしょう」。',en:'なさろう occurs in conjectural or concessive contexts such as 何をなさろうと. なさるでしょう is an alternative for conjecture only.'}],
+ [S1+'なさる:CF017',{kind:'CONFIRMED',summary:'Restricted; 無理をなさるな／心配なさるな possible but marked; なさらないでください is more generally suitable.'}],
+ [S1+'恋する:CF010',{kind:'FORM_CORRECTED',summary:'Accept with correction: the potential is 恋できる（こいできる）, applicable for display (context-sensitive limits on automatic practice recorded as guidance); owner notes. 恋せられる is not presented.',
+  proposed:'恋できる（こいできる）',state:'applicable',
+  ja:'「恋する」の可能形は「恋できる」です。「恋することができる」「恋ができる」とも表現できます。',zh:'「恋する」的可能形是「恋できる」，也可以用「恋することができる」或「恋ができる」表達能夠談戀愛。',en:'The potential of 恋する is 恋できる; 恋することができる or 恋ができる are also natural ways to express being able to fall in love.'}]
+].map(([k,v])=>[k,freeze(v)])));
+const disposition=(e,r)=>e?NOTE_DISPOSITIONS.get(e.sheetId+':'+r.item):undefined;
+// A row is confirmed when the owner decided it, any note is disposed, and the row still shows what was issued, or, for a
+// FORM_CORRECTED row, exactly the corrected output.
+const confirmed=(r,d)=>{const e=d.get(r.item);if(!e)return false;const x=disposition(e,r);if(e.ownerNote&&!x)return false;if(e.decision!=='ACCEPT'&&!x)return false;
+ return x&&x.kind==='FORM_CORRECTED'?r.proposed===x.proposed:e.snapshot===snapshot(r);};
 function status(source=storeData){const d=latest(source),all=rows(),ok=all.filter(r=>confirmed(r,d)).length;return freeze({listed:all.length,confirmed:ok,pending:all.length-ok,open:ok!==all.length});}
-// Applicability overrides from accepted section C rows: {headword:{CFnnn:[state, ja, zh-TW, en]}}.
-function acceptedOverrides(source=storeData){const d=latest(source),out={};for(const r of rows())if(r.section==='C'&&confirmed(r,d))(out[r.verb]||(out[r.verb]={}))[r.item.split(':')[1]]=freeze([r.state,r.ja,r.zh,r.en]);return freeze(out);}
+// Applicability overrides from confirmed section C rows: {headword:{CFnnn:[state, ja, zh-TW, en]}}, owner text where revised.
+function acceptedOverrides(source=storeData){const d=latest(source),out={};for(const r of rows()){if(r.section!=='C'||!confirmed(r,d))continue;const x=disposition(d.get(r.item),r)||{};
+ (out[r.verb]||(out[r.verb]={}))[r.item.split(':')[1]]=freeze([x.state||r.state,x.ja||r.ja,x.zh||r.zh,x.en||r.en]);}return freeze(out);}
 function prepareSheet({number=1,source=storeData}={}){
  const id='V250-CONJUGATION-SHEET-'+String(number).padStart(3,'0'),d=latest(source);
  const list=rows().filter(r=>!confirmed(r,d)).map((r,n)=>freeze({sheet_id:id,row:String(n+1),section:r.section,item:r.item,verb:r.verb,kana:r.kana,forms:r.forms,v240_output:r.v240,

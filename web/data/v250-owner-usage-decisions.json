@@ -1,4 +1,53 @@
 {
   "schema": "V250-OWNER-USAGE-DECISIONS-1",
-  "decisions": []
+  "decisions": [
+    {
+      "sheetId": "V250-USAGE-SHEET-001",
+      "sheetRow": 1,
+      "usageId": "UN000641",
+      "masterId": "V004538",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "dd791733efb448e2835d073f45e71c35d3b08425656a4bd316e2e6a6ea9f5a4a",
+      "ownerNote": "Owner: Accept with correction; Replace usage_zh_tw: 「七夕」是日本的傳統節日之一。習俗是把願望寫在細長的紙條（短冊）上，再掛在竹枝（笹）上：「短冊に願い事を書く」。日本一般在7月7日慶祝，也有地方（例如仙台）在8月舉行。 usage_en: Tanabata (七夕) is a traditional festival in Japan. People write wishes on narrow paper strips (短冊) and hang them on bamboo branches (笹): 短冊に願い事を書く. It is commonly celebrated on July 7 in Japan, while some places, such as Sendai, celebrate in August. Avoid 紙籤 because it can suggest a fortune slip; Japanese Tanabata has roots in both Chinese and Japanese traditions. Verified Sendai dates: https://www.sendaitanabata.com/about/outline/"
+    },
+    {
+      "sheetId": "V250-USAGE-SHEET-001",
+      "sheetRow": 2,
+      "usageId": "UN000642",
+      "masterId": "V004907",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "62afe7997f19a7c88ec7fc039017c202240030dcf0dfe078fd41b167ae09a007",
+      "ownerNote": "Owner: Accept; Accept both languages and examples. Handwashing is the usual standalone meaning here; お手洗い is the common polite restroom expression and トイレ is everyday. 手洗い can also mean hand-washing items depending on context; the proposed note does not exclude that sense."
+    },
+    {
+      "sheetId": "V250-USAGE-SHEET-001",
+      "sheetRow": 3,
+      "usageId": "UN000643",
+      "masterId": "V005006",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "2fc583fd4a86787f0298ca5f4f1d607bc0a97827b9ed0ad9482dee0b6361c943",
+      "ownerNote": "Owner: Accept; Accept both translations and the contrast. Japanese 寒波 denotes a cold wave, while 寒流 refers to a cold ocean current; Taiwanese Chinese 寒流來襲 is a weather expression."
+    },
+    {
+      "sheetId": "V250-USAGE-SHEET-001",
+      "sheetRow": 4,
+      "usageId": "UN000644",
+      "masterId": "V005017",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "78ca02e5e4128dc3aedaf7f0ef3518936ab63a934485f322503d4190dc42ed7c",
+      "ownerNote": "Owner: Accept with correction; Replace usage_zh_tw: 「手数」表示麻煩、費事時常讀作「てすう」，例如禮貌用語「お手数をおかけしました」（給您添麻煩了）、「お手数ですが」（麻煩您）；「てかず」也可表示手續、費事。將棋、圍棋等的步數通常讀作「てかず」。「手数料」（手續費）讀作「てすうりょう」。 usage_en: 手数 meaning trouble or effort is commonly read てすう, especially in the polite expressions お手数をおかけしました (sorry for the trouble) and お手数ですが (sorry to trouble you, but). てかず can also mean the number of steps or effort involved. For the number of moves in shogi or go, use てかず. 手数料 (a fee) is read てすうりょう. Avoid claiming てすう as a game-move reading without supporting evidence. Reference: デジタル大辞泉 https://kotobank.jp/word/手数-176926"
+    }
+  ]
 }

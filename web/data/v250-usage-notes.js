@@ -33,7 +33,18 @@ function prepare(){
   undrafted:guidance.length-covered.size-notDrafted,undraftedRefs:guidance.filter(n=>!covered.has(n.ref)).map(n=>n.ref),records,unresolvedPartners});
  return cache;
 }
-// Dispositions of owner notes on V250-USAGE-SHEET-nnn: [usageId, 'TEXT_REVISED'|'NO_CHANGE', summary, zh-TW, en]. Empty until returned.
-const REVISIONS=Object.freeze([]);
+// Dispositions of owner notes on V250-USAGE-SHEET-nnn: [usageId, 'TEXT_REVISED'|'NO_CHANGE', summary, zh-TW, en].
+// 2026-12-12: V250-USAGE-SHEET-001 returned, 4 ACCEPT with notes. Two "Accept with correction" notes give replacement
+// Chinese and English, applied verbatim; the closing English sentences addressed to the drafter ("Avoid …") and the
+// reference links are left out of the learner text, as in v2.30. The other two notes confirm the draft.
+const REVISIONS=Object.freeze([
+ ['UN000641','TEXT_REVISED','Owner replacement text: 紙條 instead of 紙籤 (which can suggest a fortune slip); "a traditional festival in Japan"; July 7 in Japan generally, August in some places such as Sendai (owner verified the Sendai dates).',
+  '「七夕」是日本的傳統節日之一。習俗是把願望寫在細長的紙條（短冊）上，再掛在竹枝（笹）上：「短冊に願い事を書く」。日本一般在7月7日慶祝，也有地方（例如仙台）在8月舉行。',
+  'Tanabata (七夕) is a traditional festival in Japan. People write wishes on narrow paper strips (短冊) and hang them on bamboo branches (笹): 短冊に願い事を書く. It is commonly celebrated on July 7 in Japan, while some places, such as Sendai, celebrate in August.'],
+ ['UN000642','NO_CHANGE','Owner accepts both languages. Notes that 手洗い can also mean washing items by hand; the note does not exclude that sense.',null,null],
+ ['UN000643','NO_CHANGE','Owner accepts both translations and the contrast.',null,null],
+ ['UN000644','TEXT_REVISED','Owner replacement text: てかず can also mean the number of steps or effort; shogi/go moves are てかず (Claude\'s "some say てすう" removed for lack of evidence).',
+  '「手数」表示麻煩、費事時常讀作「てすう」，例如禮貌用語「お手数をおかけしました」（給您添麻煩了）、「お手数ですが」（麻煩您）；「てかず」也可表示手續、費事。將棋、圍棋等的步數通常讀作「てかず」。「手数料」（手續費）讀作「てすうりょう」。',
+  '手数 meaning trouble or effort is commonly read てすう, especially in the polite expressions お手数をおかけしました (sorry for the trouble) and お手数ですが (sorry to trouble you, but). てかず can also mean the number of steps or effort involved. For the number of moves in shogi or go, use てかず. 手数料 (a fee) is read てすうりょう.']]);
 const api=pipeline.create({version:'V250',prepare,store:storeData,revisionTable:REVISIONS,masterEntries});
 module.exports=Object.freeze({...api,TYPES:pipeline.TYPES,DECISIONS:pipeline.DECISIONS,COLUMNS:pipeline.COLUMNS,snapshot:pipeline.snapshot,FIRST_ID,REVISIONS,prepare});

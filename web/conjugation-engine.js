@@ -21,7 +21,10 @@
   function masuStem(v){return isHonorificAru(v)?v.japanese.slice(0,-1)+'い':politeStem(v);}
   // One-kanji サ変 verbs (愛する, 決する, 達する…) do not take 〜できる: potential is 〜せられる, and 愛する uses 愛せる.
   // Detected from the written headword; reading surfaces carry the flag because their japanese field is kana.
-  function isSinoSingle(v){return v.sinoSingle!==undefined?v.sinoSingle:/^\p{Script=Han}する$/u.test(v.japanese);}
+  // v2.50 (owner, V250-CONJUGATION-SHEET-001 rows 8/34): 恋する is an ordinary サ変 verb on the native noun 恋（こい）, not a
+  // one-kanji Sino-Japanese stem, so its potential is 恋できる. A closed list; no Master verb before v2.50 is in it.
+  const NATIVE_NOUN_SURU=Object.freeze(['恋する']);
+  function isSinoSingle(v){return v.sinoSingle!==undefined?v.sinoSingle:!NATIVE_NOUN_SURU.includes(v.japanese)&&/^\p{Script=Han}する$/u.test(v.japanese);}
   const SINO_POTENTIAL=Object.freeze({'愛する':'愛せる','あいする':'あいせる'});
   // v1.90: JMdict v5u-s verbs keep う before て/た (問うて, 問うた), unlike other う-verbs (買って). Detected from the
   // written headword; reading surfaces carry the flag because their japanese field is kana. No Master verb before

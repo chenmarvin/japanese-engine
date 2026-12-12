@@ -288,10 +288,10 @@ Requirements baseline: `docs/requirements/v2.50-requirements.md` (approved 2026-
 - [x] R25-001 — Requirements baseline approved (2026-12-12).
 - [x] R25-002 — Documentation alignment: README, roadmap, project memory describe v2.40.0 as released and v2.50 as current; draft release notes `docs/releases/v2.50.0.md` (2026-12-12).
 - [ ] F25-007 — Tooling: verifier on `feature/v2.50-*` (done 2026-12-12), CI through the v2.50 PR; shared pipelines with earlier outputs unchanged.
-- [ ] F25-001 — Honorific verb forms (いらっしゃる, おっしゃる, くださる; conjugation sheet). Implemented; V250-CONJUGATION-SHEET-001 with the owner (2026-12-12).
-- [ ] F25-002 — Engine support for 行く／くる compounds, なさる, and 恋する check. Implemented; on V250-CONJUGATION-SHEET-001 (2026-12-12).
+- [x] F25-001 — Honorific verb forms; V250-CONJUGATION-SHEET-001 accepted, OD-9 applicability applied (2026-12-12).
+- [x] F25-002 — 行く／くる compounds and なさる; 恋する potential corrected to 恋できる by the owner (2026-12-12).
 - [ ] F25-003 — Generators for たびに, 最中に, うちに, ば～ほど (generation sheet).
-- [ ] F25-004 — Usage notes from the four v2.40 guidance notes (usage sheet). Drafted UN000641–644; V250-USAGE-SHEET-001 with the owner (2026-12-12).
+- [x] F25-004 — Usage notes UN000641–644 accepted on V250-USAGE-SHEET-001 (2026-12-12).
 - [ ] F25-005 — 500 words: continuation, drafts, owner review, promotion.
 - [ ] F25-006 — Verb limits for the new verbs.
 - [ ] R25-003 — Version identity 2.50.0 (needs owner approval).
