@@ -39,7 +39,7 @@ const RULES=Object.freeze({
  GP000030:[E,'Starting to come or say is unusual with an honorific verb (いらっしゃり始める).',E,'Starting to visit or say is unusual with a humble verb (伺い始める).'],
  GP000031:[K,'Concessive (いらっしゃっても).',K,'Concessive (伺っても).'],
  GP000039:[K,'Occasional events of a respected person (先生もいらっしゃることがある).',K,'Occasional actions of the speaker (伺うことがある).'],
- GP000040:[E,'～てしまう (regret, completion) clashes in register with an honorific verb (いらっしゃってしまう).',E,'～てしまう clashes in register with a humble verb (伺ってしまう).'],
+ GP000040:[E,'A conservative default: ～てしまう with an honorific verb is grammatical but needs context (先生が先に帰ってしまわれた); owner clarification, V260-KEIGO-SHEET-001#37.',E,'A conservative default: humble ～てしまう is natural in context (先にいただいてしまいました, 申し上げてしまいました); owner clarification, V260-KEIGO-SHEET-001#38.'],
  GP000044:[E,'Doing in advance is the speaker\'s preparation, not usually said of a respected person (いらっしゃっておく).',K,'The speaker\'s preparation is natural (伺っておく, 申し上げておく).'],
  GP000046:[K,'An arrangement about a respected person (先生がいらっしゃることになる).',K,'An arrangement about the speaker (伺うことになる).'],
  GP000047:[K,'The speaker\'s impression of a respected person (いらっしゃりそうだ).',E,'Conjecture about the speaker\'s own humble action is unusual (伺いそうだ).'],
@@ -66,7 +66,7 @@ function verbs(){
 function patternIds(){const g=grammar();return [...g.GENERATIVE_IDS,...g.V180_IDS,...g.V220_IDS,...g.V210_IDS,...g.V230_IDS,...g.V250_IDS];}
 function variantsOf(id){const g=grammar();return g.V210_VARIANTS[id]||g.V220_VARIANTS[id]||g.V230_VARIANTS[id]||g.V250_VARIANTS[id]||[null];}
 // Current outputs of a verb for a pattern (every variant it takes), from the live engine with the merged limits.
-function outputs(v,id){const g=grammar(),out=[];for(const variant of variantsOf(id)){try{out.push(g.apply(v,id,{limits:limits(),variant}).surface);}catch(_){}}return out;}
+function outputs(v,id){const g=grammar(),out=[];for(const variant of variantsOf(id)){try{out.push(g.apply(v,id,{limits:limits(),variant,ignoreKeigoDrill:true}).surface);}catch(_){}}return out;}
 function rows(){
  const vs=verbs(),out=[];
  for(const id of patternIds()){
@@ -95,9 +95,18 @@ function validate(e){
 function history(source){const s=readStore(source);if(s.schema!==SCHEMA||!Array.isArray(s.decisions))throw new Error('Unsupported owner keigo store');return freeze(s.decisions.map(e=>validate(JSON.parse(JSON.stringify(e)))));}
 function latest(source){const m=new Map();for(const e of history(source))m.set(e.key,e);return m;}
 // An ACCEPT with a note, or a REVISE, holds the row until NOTE_DISPOSITIONS records its outcome ('SHEET#row' → final proposal).
-const NOTE_DISPOSITIONS=Object.freeze({});
+// 2026-12-12: V260-KEIGO-SHEET-001 returned, 56 ACCEPT, every row with a note. Every note confirms Claude's proposal and adds
+// that EXCLUDE is a drill safeguard, not a grammatical prohibition. Rows 37, 38 (～てしまう) and 43 (～そうだ) are "Accept with
+// clarification": ～てしまう does not clash in register (the reasons are corrected; proposals unchanged), and the honorific
+// そうだ must use the regular stem (いらっしゃりそう, おっしゃりそう, くださりそう, なさりそう), which the engine already gives.
+// Guidance in the notes (いらしてください／お越しください are often more idiomatic; teach 伺ってもよろしいですか separately;
+// おできになる for ability) is recorded for later. The proposals are bound row by row (K = KEEP, E = EXCLUDE), so a changed
+// row cannot inherit a disposition.
+const S1_PROPOSALS='KEKKEKEEEEEKKEKKKKKKKKKKKKKKKKEEKKKKEEEKKKKEEEKKKKKKEEEK';
+const NOTE_DISPOSITIONS=Object.freeze(Object.fromEntries([...S1_PROPOSALS].map((c,i)=>['V260-KEIGO-SHEET-001#'+(i+1),Object.freeze({proposal:c==='K'?'KEEP':'EXCLUDE'})])));
 function decided(r,d){const e=d.get(keyOf(r));if(!e||e.snapshot!==snapshot(r))return null;
- if(e.decision==='ACCEPT'&&!e.ownerNote)return r.proposal;const x=NOTE_DISPOSITIONS[e.sheetId+'#'+e.sheetRow];return x?x.proposal:null;}
+ if(e.decision==='ACCEPT'&&!e.ownerNote)return r.proposal;const x=NOTE_DISPOSITIONS[e.sheetId+'#'+e.sheetRow];if(!x)return null;
+ if(e.decision==='ACCEPT'&&x.proposal!==r.proposal)throw new Error('Disposition contradicts an ACCEPT: '+e.sheetId+'#'+e.sheetRow);return x.proposal;}
 function status(source){const d=latest(source),all=rows(),ok=all.filter(r=>decided(r,d)).length;return {rows:all.length,decided:ok,pending:all.length-ok,open:ok!==all.length};}
 // Verb → pattern IDs excluded as default drills; null while any row is open. An exception row overrides its class rule.
 function effective(source){

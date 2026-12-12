@@ -3,6 +3,8 @@
 const assert=require('assert'),fs=require('fs'),path=require('path');
 const k=require('../web/data/v260-keigo.js'),g=require('../web/grammar-engine.js'),ratification=require('../web/data/v170-owner-ratification.js');
 const M=require('../web/data/master-vocabulary.js').entries,limits=require('../web/data/v230-verb-limits-browser.js').limits;
+// Default generated outputs of the 15 honorific and humble verbs after V260-KEIGO-SHEET-001 (pinned 2026-12-12).
+const PIN='88bf08b4d31e9d295e6d50fd8d49c6cfe40ef4eedb35ed64a41a2c3233bf7f06';
 const verb=w=>M.find(e=>e.japanese===w&&/^V[123]$/.test(e.pos));
 // AC-F26-001-02: なさる and 承る joined KEIGO_SKIP, so the three guarded patterns no longer take them.
 for(const w of ['なさる','承る'])for(const id of ['GP000017','GP000063'])assert.throws(()=>g.apply(verb(w),id,{limits}),/honorific or humble/,w+' '+id);
@@ -23,6 +25,33 @@ for(const v of k.verbs())for(const id of [...g.GENERATIVE_IDS,...g.V180_IDS,...g
 const store=fs.existsSync(k.STORE)?JSON.parse(fs.readFileSync(k.STORE,'utf8')):{schema:k.SCHEMA,decisions:[]};
 const st=k.status(store);
 if(st.open)assert.strictEqual(k.effective(store),null);
+else{
+ // 2026-12-12: V260-KEIGO-SHEET-001, 56 ACCEPT (every note confirms the proposal). The engine's listed table equals effective().
+ assert.deepStrictEqual(st,{rows:56,decided:56,pending:0,open:false});
+ const eff=k.effective(store);assert.deepStrictEqual(JSON.parse(JSON.stringify(g.KEIGO_DRILL_EXCLUDE)),JSON.parse(JSON.stringify(eff)));
+ assert.strictEqual(Object.values(eff).reduce((n,x)=>n+x.length,0),122);
+ // AC-F26-001-03: refused as default drills, with the forms themselves unchanged.
+ assert.throws(()=>g.apply(verb('いらっしゃる'),'GP000003',{limits}),/not a default drill/);
+ assert.strictEqual(g.apply(verb('いらっしゃる'),'GP000003',{limits,ignoreKeigoDrill:true}).surface,'いらっしゃりたいです');
+ for(const [w,id] of [['伺う','GP000001'],['致す','GP000001'],['いただく','GP000014'],['おいでになる','GP000001'],['くださる','GP000001'],['申し上げる','GP000047']])assert.throws(()=>g.apply(verb(w),id,{limits}),/not a default drill/,w+id);
+ for(const [w,id,x] of [['おっしゃる','GP000001','おっしゃってください'],['伺う','GP000003','伺いたいです'],['召し上がる','GP000030','召し上がり始める'],['申し上げる','GP000044','申し上げておく'],['いらっしゃる','GP000047','いらっしゃりそうだ']])
+  assert.strictEqual(g.apply(verb(w),id,{limits}).surface,x);
+ // applyAll skips the excluded patterns instead of failing.
+ assert(!g.applyAll(verb('いらっしゃる')).some(r=>r.grammarPatternId==='GP000003'));
+ // AC-F26-001-04: no other verb's generated output changes.
+ const crypto=require('crypto'),ids=[...g.GENERATIVE_IDS,...g.V180_IDS,...g.V220_IDS,...g.V210_IDS,...g.V230_IDS,...g.V250_IDS];
+ const vars=id=>g.V210_VARIANTS[id]||g.V220_VARIANTS[id]||g.V230_VARIANTS[id]||g.V250_VARIANTS[id]||[null];
+ const hash=bypass=>{const h=crypto.createHash('sha256');for(const v of M){if(k.CLASS[v.japanese]&&/^V[123]$/.test(v.pos))continue;
+  for(const id of ids)for(const variant of vars(id)){let r;try{r=g.apply(v,id,{limits,variant,ignoreKeigoDrill:bypass}).surface;}catch(e){r='X';}h.update(v.id+id+variant+r+'\n');}}return h.digest('hex');};
+ assert.strictEqual(hash(false),hash(true));
+ // The new default outputs of the 15 verbs, pinned.
+ const h=crypto.createHash('sha256');for(const v of k.verbs())for(const id of ids)for(const variant of vars(id)){let r;try{r=g.apply(v,id,{limits,variant}).surface;}catch(e){r='X';}h.update(v.id+id+variant+r+'\n');}
+ assert.strictEqual(h.digest('hex'),PIN);
+ // AC-F26-001-05: progress keeps an attempt on an item that is no longer offered.
+ const pe=require('../web/progress-engine.js');
+ const s1=pe.record(pe.empty(),{type:'grammar',vocabularyId:verb('いらっしゃる').id,grammarPatternId:'GP000003'},{correct:true});
+ assert.strictEqual(pe.summary(s1).attempts,1);
+}
 // Simulated full ACCEPT (no notes): the table follows the proposals, with exceptions overriding the class rule.
 const sheet=k.prepareSheet({number:99,source:{schema:k.SCHEMA,decisions:[]}});
 assert.strictEqual(sheet.approvalImplied,false);
@@ -48,4 +77,4 @@ const issued=path.join(__dirname,'..','docs','reviews','owner-sheets','V260-KEIG
 const t=ratification.parseCsv(fs.readFileSync(issued,'utf8'));assert.strictEqual(t.length-1,56);
 const live=new Set(rows.map(r=>'sha256:'+k.snapshot(r)));for(const c of t.slice(1))assert(live.has(c[COLIDX()]),'issued row stale: '+c[1]);
 function COLIDX(){return k.COLUMNS.indexOf('snapshot');}
-console.log('v2.60 keigo sheet: 56 rows (52 rules, 4 exceptions); '+(st.open?'open, '+st.pending+' pending':'decided'));
+console.log('v2.60 keigo sheet: 56 rows (52 rules, 4 exceptions); '+(st.open?'open, '+st.pending+' pending':'accepted; engine table applied'));

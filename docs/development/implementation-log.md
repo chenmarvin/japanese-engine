@@ -2781,3 +2781,28 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - **Sheet:** V260-HELP-SHEET-001 (4 rows, before and after text in both languages; ACCEPT, REVISE or REJECT). The store is `web/data/v260-owner-help-decisions.json`.
   - **Browser:** `web/data/v260-help-browser.js` carries accepted revisions only, and `web/help-topics.js` replaces the matching summaries (cache 2601). IDs, titles, examples and links are unchanged.
 - **Tests:** `tests/v260-usage-notes.test.js` and `tests/v260-help-revisions.test.js`. In both, a synthetic ACCEPT leaves every other note or topic unchanged. 413 commands pass.
+
+## v2.60 — V260-KEIGO, -USAGE and -HELP sheets returned and applied (2026-12-12)
+
+- **Returned:** all three sheets were filled in the repository, every row ACCEPT with a note. The `:Zone.Identifier` files were deleted. Imported with `--date 2026-12-12`.
+- **Import:** the first usage import wrote its store and then stopped, because no dispositions existed yet. After the dispositions were written, the browser file was regenerated with `node scripts/v260-usage-notes.js browser`.
+- **F26-001, V260-KEIGO-SHEET-001 (56 ACCEPT):**
+  - Every note confirms the proposal and stresses that EXCLUDE is a drill safeguard, not a grammatical prohibition.
+  - `NOTE_DISPOSITIONS` binds each row's proposal (`S1_PROPOSALS`), and a disposition that contradicts an ACCEPT throws.
+  - Rows 37/38 clarify that ～てしまう does not clash in register; the stored reasons are corrected and the proposals are unchanged.
+  - Row 43 asks for the regular stem before honorific そうだ (いらっしゃりそう); the engine already gives that, and the test checks it.
+  - **Engine:** `KEIGO_DRILL_EXCLUDE` in `web/grammar-engine.js` lists 122 verb × pattern exclusions. It equals `v260-keigo.js effective()`, which the test checks. `apply()` refuses those pairs as default drills, and `applyAll()` skips them. `ignoreKeigoDrill:true` bypasses the table: `v260-keigo.js` uses it to build its rows from the earlier outputs, and so do the baseline tests that pin pre-v2.60 outputs (v180-grammar-patterns, v210-grammar-engine, v210-grammar-detection, v220-practice-sessions, v230-grammar-engine, v250-conjugation). No pinned hash was re-pinned.
+  - **Pinned:** the 15 verbs' new default outputs (`88bf08b4…`). Every other verb's output is checked to be identical with and without the table.
+  - **Progress:** it keeps attempts on items that are no longer offered (AC-F26-001-05). Practice, Planned Sessions and Rule Explanations already catch a refused combination and move to the next word.
+  - **Guidance recorded for later:** いらしてください or お越しください are often more idiomatic invitations; teach 伺ってもよろしいですか separately; prefer おできになる for ability; use 先生がいらっしゃいます for simple presence.
+- **F26-003, V260-USAGE-SHEET-001 (11 ACCEPT):**
+  - **Applied with the owner's wording:** UN000646 (持てる is a valid spelling of the popularity sense), UN000648 ("generally best avoided"; ～ていただけますか), UN000649 (new final sentence: pets, playful use between adults) and UN000652 (in-group recipient; ～てくださる).
+  - **Written by Claude to the owner's note:** UN000651 ("two common uses", owner wording; んだもん is "casual, often justifying or childlike", Claude's wording) and UN000653 (the imperative なさい vs V連用形＋なさい; お～ください or ～ていただけますか for superiors).
+  - **NO_CHANGE:** UN000645, 647, 650, 654 and 655.
+  - All 11 are learner-facing.
+- **F26-004, V260-HELP-SHEET-001 (4 ACCEPT):**
+  - **HT000117:** adds the time-window overlap of Vているうちに (日本に住んでいるうちに京都へ行きたい).
+  - **HT000121:** adds the owner's sentence on する compounds (練習すればするほど).
+  - **HT000126:** "the relationship recurs; the result need not be identical" (会うたびに印象が変わる) replaces "the same every time".
+  - **HT000127:** as drafted.
+- **Tests:** the three v2.60 tests check the accepted state. 413 commands pass.

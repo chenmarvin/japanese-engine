@@ -1,4 +1,6 @@
 'use strict';
+// v2.60 F26-001: this check covers the pre-v2.60 outputs; ignoreKeigoDrill bypasses the accepted honorific drill table
+// (tests/v260-keigo.test.js pins the exclusions).
 // v2.10 F21-002: detection of the N3 (provisional) patterns GP000037–GP000048 and the AC-F21-002-03/05 checks.
 const assert=require('assert'),fs=require('fs'),path=require('path'),crypto=require('crypto');
 const se=require('../web/sentence-engine.js'),g=require('../web/grammar-engine.js');
@@ -40,6 +42,6 @@ assert.deepStrictEqual(counts,{GP000037:24,GP000038:32,GP000039:14,GP000040:12,G
 const VARIANTS={GP000039:[null,'negative'],GP000045:[null,'negative'],GP000046:[null,'negative'],GP000048:[null,'negative','potential']};
 for(const id of g.V210_IDS){const pos=id==='GP000047'?['V1','V2','V3','A-i','A-na']:['V1','V2','V3'];
  for(const v of M.filter(e=>pos.includes(e.pos)))for(const variant of VARIANTS[id]||[null]){
-  let r;try{r=g.apply(v,id,{limits,variant});}catch(e){assert(/verb limit|not generated for|not applicable: CF010|restricted for/.test(e.message),id+' '+v.japanese+': '+e.message);continue;}
+  let r;try{r=g.apply(v,id,{limits,variant,ignoreKeigoDrill:true});}catch(e){assert(/verb limit|not generated for|not applicable: CF010|restricted for/.test(e.message),id+' '+v.japanese+': '+e.message);continue;}
   assert(r.reading&&r.surface&&r.inputFormId,id+' '+v.japanese);}}
 console.log('v2.10 grammar detection: 12 N3 rules opt-in; GP000001–036 detection unchanged over 3,750 Core Examples; '+Object.values(counts).reduce((a,b)=>a+b)+' N3 detections in Core Examples');

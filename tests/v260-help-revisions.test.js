@@ -23,6 +23,18 @@ if(!store.decisions.length){
  assert.deepStrictEqual(t[0],[...hr.COLUMNS]);assert.strictEqual(t.length,5);
  for(const c of t.slice(1))assert.strictEqual(c[hr.COLUMNS.indexOf('snapshot')],'sha256:'+hr.snapshot(rows.find(r=>r.topicId===c[2])));
 }
+if(store.decisions.length){
+ // 2026-12-12: V260-HELP-SHEET-001, 4 ACCEPT; rows 1–3 TEXT_REVISED, row 4 NO_CHANGE. help-topics.js shows the accepted text.
+ assert.deepStrictEqual(hr.status(),{rows:4,decided:4,pending:0,accepted:4,rejected:0});
+ const t=id=>help.getById(id);
+ assert(/日本に住んでいるうちに京都へ行きたい/.test(t('HT000117').summaryEn)&&/日本に住んでいるうちに京都へ行きたい/.test(t('HT000117').summaryZhTW));
+ assert(/With a noun \+ する verb, the second occurrence normally repeats just する, as in 練習すればするほど\./.test(t('HT000121').summaryEn));
+ assert(/する複合動詞通常第二次只重複「する」，例如「練習すればするほど」。/.test(t('HT000121').summaryZhTW));
+ assert(/会うたびに印象が変わる/.test(t('HT000126').summaryEn)&&!/the same every time/.test(t('HT000126').summaryEn));
+ assert.strictEqual(t('HT000127').summaryEn,rows[3].afterEn);
+ for(const id of ['HT000117','HT000121','HT000126']){const x=t(id);
+  for(const m of x.summaryEn.match(/[぀-ヿ一-鿿～]+[぀-ヿ一-鿿、。～]*/g))assert(x.summaryZhTW.includes(m.replace(/[、。]$/,'')),id+' '+m);}
+}
 // Synthetic ACCEPT: the browser overlay replaces only the four summaries (AC-F26-004-03).
 const empty={schema:hr.SCHEMA,decisions:[]};
 const sheet=hr.prepareSheet({number:99,source:empty});

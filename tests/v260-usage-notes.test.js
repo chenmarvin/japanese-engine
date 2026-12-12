@@ -23,6 +23,18 @@ if(!store.decisions.length){
  assert.deepStrictEqual(t[0],[...usage.COLUMNS]);assert.deepStrictEqual(t.slice(1).map(c=>c[2]),p.records.map(r=>r.usageId));
  for(const c of t.slice(1))assert.strictEqual(c[usage.COLUMNS.indexOf('snapshot')],'sha256:'+usage.snapshot(p.records.find(r=>r.usageId===c[2])));
 }
+if(store.decisions.length){
+ // 2026-12-12: V260-USAGE-SHEET-001, 11 ACCEPT; 6 TEXT_REVISED with the owner's wording, 5 NO_CHANGE.
+ const acc=usage.accepted();assert.strictEqual(acc.length,11);
+ const by=id=>acc.find(n=>n.usageId===id);
+ assert.deepStrictEqual(usage.REVISIONS.filter(r=>r[1]==='TEXT_REVISED').map(r=>r[0]),['UN000646','UN000648','UN000649','UN000651','UN000652','UN000653']);
+ assert(by('UN000646').en.endsWith('this course uses kana to distinguish it from the potential form.'));
+ assert(/generally best avoided with strangers or superiors/.test(by('UN000648').en)&&/一般不宜對陌生人、長輩或上司使用/.test(by('UN000648').zhTW));
+ assert(/can also refer to holding a pet or be used playfully between adults\.$/.test(by('UN000649').en));
+ assert(/has two common uses/.test(by('UN000651').en)&&/有兩種常見用法/.test(by('UN000651').zhTW)&&!/親暱/.test(by('UN000651').zhTW));
+ assert(/speaker's in-group/.test(by('UN000652').en));
+ for(const n of acc)for(const t of pl.japaneseTerms(n.en))assert(n.zhTW.includes(t),n.usageId+' '+t);
+}
 const file=path.join(__dirname,'..','web','data','v260-usage-notes-browser.js');
 assert.strictEqual(fs.readFileSync(file,'utf8'),usage.renderBrowser(undefined,'scripts/v260-usage-notes.js'),'run node scripts/v260-usage-notes.js browser');
 const html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8');
