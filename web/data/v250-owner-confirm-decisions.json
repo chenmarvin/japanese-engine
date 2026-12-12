@@ -1,0 +1,203 @@
+{
+ "schema": "V250-OWNER-CONFIRM-DECISIONS-1",
+ "decisions": [
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 1,
+   "sourceRef": "V250-REVIEW-SHEET-001#20",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; kana-first ほくろ and reading-specific search-only 黒子 are appropriate. Distinguish くろこ as a separate reading and lexeme.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 2,
+   "sourceRef": "V250-REVIEW-SHEET-001#39",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; retain ごみ as primary and treat 塵 as reading-specific search-only. ちり is a distinct reading and sense.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 3,
+   "sourceRef": "V250-REVIEW-SHEET-002#23",
+   "kind": "HEADWORD",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; もてる is the appropriate kana-first display for romantic popularity. The proposed alternate spelling, example, and distinction from the potential form of 持つ are appropriate.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 4,
+   "sourceRef": "V250-REVIEW-SHEET-002#26",
+   "kind": "POS",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; N is appropriate for 生徒一人一人に in the example and the single-POS schema. The word also has adverbial uses.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 5,
+   "sourceRef": "V250-REVIEW-SHEET-003#10",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; retain 蜘蛛 for homophone distinction; くも and クモ are valid spellings.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 6,
+   "sourceRef": "V250-REVIEW-SHEET-003#24",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; 海苔 distinguishes the word from 糊. のり is also common and correct.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 7,
+   "sourceRef": "V250-REVIEW-SHEET-003#27",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; 蟻 distinguishes the word from homophones. あり and アリ are also common and correct.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 8,
+   "sourceRef": "V250-REVIEW-SHEET-003#28",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; retain いとこ as the general, gender-neutral learner headword. The gender-specific kanji spellings are valid, but 従兄弟 can also be used generically; the proposed careful-writing qualification is appropriate.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 9,
+   "sourceRef": "V250-REVIEW-SHEET-004#6",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; retain りんご as the learner headword and 林檎 as search-only. リンゴ is also standard.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 10,
+   "sourceRef": "V250-REVIEW-SHEET-005#12",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; keep しみる kana-first and acknowledge the sense-dependent kanji spellings. The proposed note avoids teaching 染みる as universally applicable.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 11,
+   "sourceRef": "V250-REVIEW-SHEET-005#30",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; the revised meanings and translations distinguish Japanese address lot numbers from Taiwanese street door numbers.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 12,
+   "sourceRef": "V250-REVIEW-SHEET-008#20",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; both revised glosses correctly mark the informal, teasing or insulting register.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 13,
+   "sourceRef": "V250-REVIEW-SHEET-010#13",
+   "kind": "HEADWORD",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; ためる is suitable as the umbrella headword, with 貯める for saving money and 溜める for accumulation. The revised example and note are appropriate.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 14,
+   "sourceRef": "V250-REVIEW-SHEET-011#36",
+   "kind": "POS",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; ADV matches the example and the single-POS schema. Nominal uses of すべて remain valid.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 15,
+   "sourceRef": "V250-REVIEW-SHEET-012#5",
+   "kind": "HEADWORD",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; the kana-first headword and sense-specific alternate spellings are suitable. The refrigerator example is natural with におう in kana.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 16,
+   "sourceRef": "V250-REVIEW-SHEET-012#20",
+   "kind": "NOTE",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; いろんな is an everyday conversational variant of いろいろな. The proposed wording is suitable.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 17,
+   "sourceRef": "V250-REVIEW-SHEET-005#23",
+   "kind": "CHECK",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; 仕方がありません is the natural polite equivalent of 仕方がない. Approve the narrowly scoped waiver for the two stated checks on this entry only; preserve other checks and do not broaden the exception.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  },
+  {
+   "sheetId": "V250-CONFIRM-SHEET-001",
+   "sheetRow": 18,
+   "sourceRef": "V250-REVIEW-SHEET-012#35",
+   "kind": "POS",
+   "decision": "ACCEPT",
+   "ownerNote": "Owner: Accept; ADV matches the example under the single-POS schema. あちこち also has nominal or pronoun-like uses.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-12"
+  }
+ ]
+}

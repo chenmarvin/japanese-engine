@@ -2626,3 +2626,11 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - updated: `v250-grammar-generation.test.js` (the engine sets equal the sheet filters), `v250-drafts.test.js` (import counts), and the generative sets and Practice option counts in `v230-grammar-engine`, `v230-grammar-detection`, `v210-practice-sessions` and `v230-practice-sessions`.
   - The default-session fingerprint and earlier generator hashes are unchanged. Full suite: 408 commands, all pass.
 - Next: the owner reviews V250-CONFIRM-SHEET-001, then comes promotion (needs explicit authorization) and the F25-006 verb-limits sheet for the new verbs.
+
+## v2.50 — V250-CONFIRM-SHEET-001 imported (2026-12-12)
+
+- The owner returned V250-CONFIRM-SHEET-001 filled in place: 18 ACCEPT, each note confirming the proposed wording (a stray `:Zone.Identifier` file was deleted). Imported with `confirm-import`, review date 2026-12-12.
+- Result: 490 effective entries, 0 blocked, none awaiting confirmation. もてる, ためる and におう are kana headwords; 一人一人 N, すべて and あちこち ADV; 林檎 search-only.
+- Row 17 note ("narrowly scoped … do not broaden the exception"): `effective-entries-pipeline.js` gains `waiveExact`. With it, a waiver holds only while every confirmed field still equals its confirmed value. 仕方がない uses it, so its two example-check waivers drop if the example changes, and every other check still runs. No earlier release uses the option.
+- `tests/v250-drafts.test.js` checks the confirmed changes, 0 blocked, and that a changed example brings the flags back. Full suite: 408 commands, all pass.
+- Next: promotion to `n3-batch010-v250.js` (V005251 onward), which needs the owner's explicit authorization. Then the F25-006 verb-limits sheet for the new verbs.

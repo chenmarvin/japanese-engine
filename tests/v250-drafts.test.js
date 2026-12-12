@@ -47,8 +47,24 @@ assert.strictEqual(notes.CONFIRM.length,18);assert.strictEqual(new Set(notes.CON
 const confirmed=require('../web/data/v250-confirm-sheets.js').readStore().decisions.length;
 if(!confirmed){assert.deepStrictEqual(eff.checks.results.filter(r=>r.blocked).map(r=>r.headword),['仕方がない']);
  assert.strictEqual(eff.entries.find(e=>e.order===373).headword,'溜める');}
-// Every owner wording is applied as given.
 const R=o=>'V250-REVIEW-SHEET-'+String(Math.ceil(o/40)).padStart(3,'0')+'#'+((o-1)%40+1);
+// V250-CONFIRM-SHEET-001 imported 2026-12-12: 18 ACCEPT. Every confirmed change applies; nothing is blocked or pending.
+assert.strictEqual(confirmed,18);assert.strictEqual(eff.checks.blocked,0);assert(eff.entries.every(e=>!e.pendingConfirmation.length));
+const H=h=>eff.entries.find(e=>e.headword===h);
+assert.deepStrictEqual([H('もてる').alternateSpelling,H('ためる').alternateSpelling,H('におう').alternateSpelling],['持てる',['貯める','溜める'],['匂う','臭う']]);
+assert.deepStrictEqual(['一人一人','すべて','あちこち'].map(h=>H(h).pos),['N','ADV','ADV']);
+assert.deepStrictEqual([H('りんご').alternateSpelling,H('りんご').searchSpelling],[null,'林檎']);
+assert(!eff.entries.some(e=>['持てる','溜める','匂う'].includes(e.headword)));
+// The 仕方がない waiver is narrow (owner note, row 17): only the two named checks, and only for the confirmed example.
+const sk=eff.checks.results.find(r=>r.headword==='仕方がない');
+assert.deepStrictEqual([...sk.waived],['EXAMPLE_MISSING_WORD','EXAMPLE_READING_MISSING']);assert(sk.flags.includes('BASIC_LEVEL_GAP'));
+{const key=require.resolve('../web/data/v250-owner-note-revisions.js'),real=require.cache[key].exports;
+ require.cache[key].exports={...real,CONFIRM_REPLY:{[R(183)]:{exJa:'雨なので、仕方がありません。'}}};
+ const effKey=require.resolve('../web/data/v250-effective-entries.js');delete require.cache[effKey];
+ const r=require('../web/data/v250-effective-entries.js').prepare().checks.results.find(r=>r.headword==='仕方がない');
+ assert(r.blocked&&r.flags.includes('EXAMPLE_MISSING_WORD')&&!r.waived,'the waiver does not survive a changed example');
+ require.cache[key].exports=real;delete require.cache[effKey];}
+// Every owner wording is applied as given.
 assert.strictEqual(eff.entries.find(e=>e.order===7).meanings.en,notes.REVIEW[R(7)].en);
 assert.strictEqual(eff.entries.find(e=>e.order===239).example.japanese,'玄関で靴を脱いだら、きちんと揃えましょう。');
 console.log('v2.50 drafts: '+drafts.draftedCount+' drafted, '+checks.blocked+' blocked; '+issued+' sheets issued');

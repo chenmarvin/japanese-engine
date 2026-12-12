@@ -99,7 +99,7 @@ const CONFIRM=Object.freeze([
   apply:{head:'におう',alt:['匂う','臭う'],exJa:'冷蔵庫の中が少しにおいます。',note:'Written in kana as the general headword: 匂う is neutral or pleasant, and 臭う suggests an unpleasant smell.'}},
  note(460,'いろんな','いろんな is a conversational variant of いろいろな.','mark いろんな as a conversational variant of いろいろな (in the headword note, because a translation may not contain kana).'),
  {ref:R(183),kind:'CHECK',change:'仕方がない: your example 雨なら、試合が中止になっても仕方がありません。 uses the polite form 仕方がありません; the example checks (EXAMPLE_MISSING_WORD, EXAMPLE_READING_MISSING) are waived for this entry only',
-  why:'The checks look for 仕方がない itself and do not recognize its polite form, so they would keep the entry from promotion. Your wording is applied as given.',waive:['EXAMPLE_MISSING_WORD','EXAMPLE_READING_MISSING'],apply:{exJa:'雨なら、試合が中止になっても仕方がありません。'}},
+  why:'The checks look for 仕方がない itself and do not recognize its polite form, so they would keep the entry from promotion. Your wording is applied as given.',waive:['EXAMPLE_MISSING_WORD','EXAMPLE_READING_MISSING'],waiveExact:true,apply:{exJa:'雨なら、試合が中止になっても仕方がありません。'}},
  pos(475,'あちこち','PRON','ADV','allow ADV as well as pronoun/noun usage; in the example あちこち modifies 探しました adverbially.')
 ]);
 // v2.50: "teaching" is left out (every level note says "provisional teaching level"), and lowercase "distinguish", which
