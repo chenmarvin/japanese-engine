@@ -2453,3 +2453,11 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Tag:** annotated `v2.40.0` on `94de426`.
 - **GitHub Release:** "Japanese Engine v2.40.0 — everyday vocabulary continuation", marked latest, body from `docs/releases/v2.40.0.md`.
 - **Records:** release notes are marked released. README, roadmap, the v2.40 requirements (R24-004, F24-007) and `PROJECT_MEMORY.md` (header fields brought up from v2.20) now describe v2.40.0 as the latest release. All v2.40 authorizations are used up.
+
+## v2.50 — R25-001 requirements draft (2026-12-12)
+
+- Owner request: "Go ahead" (to the proposal to start a v2.50 requirements draft). Branch `feature/v2.50-requirements` from `main` @ `2e9f653`.
+- Draft `docs/requirements/v2.50-requirements.md`: F25-001 to F25-007, R25-001 to R25-004 and open decisions OD-1 to OD-9, each with Claude's recommendation. Proposed theme: conjugation correctness and depth, with a lighter vocabulary batch.
+- **Finding while drafting:** the conjugation engine treats いらっしゃる (V000644), おっしゃる (V000685) and くださる (V000769) as ordinary godan verbs. CF002/004/006/008 read いらっしゃります, いらっしゃりません …, and CF015 reads いらっしゃれ, おっしゃれ, くだされ, all marked applicable. Other forms and the `politeStem` used by the Grammar Engine (おっしゃりながら) are right. The draft proposes a closed-list fix confirmed on a sheet (F25-001, OD-2); nothing is changed yet.
+- Other facts in the draft: the pool left after v2.40 is 84 overflow picks plus 1,409 unjudged candidates (ichi1 486, band 49 923; v2.40's rate was 43%). 18 of the 32 N3 patterns are detection-only. The engine has no class for 行く or くる compounds, which is why v2.40 skipped 連れて行く, 連れてくる and やってくる.
+- No code or test changes.
