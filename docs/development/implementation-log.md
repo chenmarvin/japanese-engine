@@ -2445,3 +2445,11 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - AC-04: release notes `docs/releases/v2.40.0.md` give the counts and owner decisions; the Verification section is now filled in.
 - Requirements, roadmap and `PROJECT_MEMORY.md` updated. The commits after `a5daf43` change documentation only.
 - Next: merge PR #101, then tag `v2.40.0` and publish the GitHub Release. Each needs explicit owner approval.
+
+## v2.40 — release record (2026-12-12)
+
+- **Owner approvals:** "Yes" to the promotion, "Yes" to the version change, "Yes" to merging PR #101 once CI passed, and "Yes, please." to the tag and GitHub Release.
+- **Merge:** PR #101 was taken out of draft and merged into `main` as `94de426131703a113008cd89e8cf620c87453c9a`, a merge commit. Its branch head `c7b95e0` differs from the verified `a5daf43` only in documentation. CI passed on `c7b95e0` (run 48901873831) and on `main` after the merge (run 48902780885).
+- **Tag:** annotated `v2.40.0` on `94de426`.
+- **GitHub Release:** "Japanese Engine v2.40.0 — everyday vocabulary continuation", marked latest, body from `docs/releases/v2.40.0.md`.
+- **Records:** release notes are marked released. README, roadmap, the v2.40 requirements (R24-004, F24-007) and `PROJECT_MEMORY.md` (header fields brought up from v2.20) now describe v2.40.0 as the latest release. All v2.40 authorizations are used up.
