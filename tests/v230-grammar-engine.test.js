@@ -5,7 +5,8 @@ const assert=require('assert'),crypto=require('crypto');
 const g=require('../web/grammar-engine.js'),gp=require('../web/grammar-patterns.js'),M=require('../web/data/master-vocabulary.js').entries.filter(e=>e.id<='V004500');
 const eff=require('../web/data/v210-verb-limits.js').effective(),table=eff.limits||eff;
 assert.deepStrictEqual([...g.V230_IDS],['GP000049','GP000052','GP000061','GP000063','GP000064']);
-assert.deepStrictEqual(new Set(gp.patterns.slice(48).filter(p=>p.generation==='generative').map(p=>p.id)),new Set(g.V230_IDS));
+// v2.50 F25-003 adds the four patterns accepted on V250-GRAMMAR-SHEET-001 (g.V250_IDS).
+assert.deepStrictEqual(new Set(gp.patterns.slice(48).filter(p=>p.generation==='generative').map(p=>p.id)),new Set([...g.V230_IDS,...g.V250_IDS]));
 const verbs=M.filter(e=>/^V[123]$/.test(e.pos)),w=j=>verbs.find(e=>e.japanese===j);
 const s=(j,id,o={})=>{const r=g.apply(w(j),id,{limits:table,...o});return [r.surface,r.reading,r.inputFormId,r.variant];};
 // Spot checks: each output is a controlled form plus the pattern's fixed tail.

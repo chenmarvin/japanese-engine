@@ -1,4 +1,60 @@
 {
- "schema": "V250-OWNER-GRAMMAR-DECISIONS-1",
- "decisions": []
+  "schema": "V250-OWNER-GRAMMAR-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V250-GRAMMAR-SHEET-001",
+      "sheetRow": 1,
+      "itemId": "GP000058-uchiNiLimit",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "2914d5d2d1a237d5e2494ae046f3f42451f11718647f7fe6c14cf81daa7367c7",
+      "ownerNote": "Owner: Accept; limit automatic generation to Vているうちに using controlled CF009 and the proposed 708-verb context-free filter. Keep Vないうちに, other Vる uses, adjective and noun patterns detection-only. Explain that Vているうちに frequently describes a change during an ongoing activity and that Vないうちに concerns acting before a situation changes. Do not present these generator limits as grammatical restrictions."
+    },
+    {
+      "sheetId": "V250-GRAMMAR-SHEET-001",
+      "sheetRow": 2,
+      "itemId": "GP000062-baHodoLimit",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "357eb9629cb98659e03f1b06c1a6a4bc86b503524d230536666919f41e7af136",
+      "ownerNote": "Owner: Accept; use only the proposed closed list of 30 verbs and controlled CF016/CF001 output, with する repeated correctly for suru verbs. Examples 読めば読むほど, 知れば知るほど and 勉強すればするほど are natural. Keep adjective patterns detection-only for now. The second clause must express a corresponding change; do not infer unrestricted verb eligibility."
+    },
+    {
+      "sheetId": "V250-GRAMMAR-SHEET-001",
+      "sheetRow": 3,
+      "itemId": "GP000067-scope",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "61d375bbf553550684388768d7315cc46d499a293ab3e1be96a006d4a78a254d",
+      "ownerNote": "Owner: Accept; adopt the stated opt-in N3 practice scope, leave default Planned Sessions and earlier detection/generation unchanged, accept kanji and kana connecting fragments, consume controlled conjugation output without duplicating morphology, and withhold newly promoted verbs until their separate F25-006 limit review."
+    },
+    {
+      "sheetId": "V250-GRAMMAR-SHEET-001",
+      "sheetRow": 4,
+      "itemId": "GP000067-tabiniGenerate",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "c061397c43ca4da1afc7ab49521a02861b00f3c2118d3c0d65054b4dce910c9f",
+      "ownerNote": "Owner: Accept; generate Vるたびに using CF001 with the stated 21 context-free exclusions (803 of 824 as proposed). This describes repeatable events, including involuntary events such as 雨が降るたびに. Nのたびに remains detection-only. Exclusions are safeguards for standalone practice, not claims that these forms are always ungrammatical in context."
+    },
+    {
+      "sheetId": "V250-GRAMMAR-SHEET-001",
+      "sheetRow": 5,
+      "itemId": "GP000068-saichuuGenerate",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "f3611db0b8d31ca651c16ba3139f6173321a11802dd8ff5c80fe9d90fa2811dd",
+      "ownerNote": "Owner: Accept; generate Vている最中に using CF009 and the proposed filters (708 of 824 as proposed). Restrict standalone practice to natural ongoing processes. In contextual Japanese some excluded movement and involuntary verbs may occur naturally; do not present exclusions as categorical grammar rules. Nの最中に remains detection-only."
+    }
+  ]
 }

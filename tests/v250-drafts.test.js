@@ -38,7 +38,17 @@ for(const f of fs.readdirSync(dir).filter(f=>/^V250-REVIEW-SHEET-\d{3}\.csv$/.te
  assert.deepStrictEqual(sheets.buildSheet(n).rows.map(x=>x.snapshot),t.slice(1).filter(x=>x.length>1).map(x=>x[col]),f);issued++;
 }
 assert.strictEqual(issued,13);
-// Nothing is accepted yet: the effective entries are empty and promotion is not possible.
-const eff=require('../web/data/v250-effective-entries.js').prepare();
-assert.strictEqual(eff.accepted,0);
+// V250-REVIEW-SHEET-001–013 imported 2026-12-12: 490 ACCEPT, each with a note. 47 notes give wording applied as given,
+// 18 changes wait for V250-CONFIRM-SHEET-001, and 7 notes are guidance. Until that sheet returns, 仕方がない stays
+// blocked (its example check waiver is one of the 18).
+const eff=require('../web/data/v250-effective-entries.js').prepare(),notes=require('../web/data/v250-owner-note-revisions.js');
+assert.strictEqual(eff.accepted,490);assert.strictEqual(eff.revisedByNote,47);assert.strictEqual(eff.guidance.length,7);
+assert.strictEqual(notes.CONFIRM.length,18);assert.strictEqual(new Set(notes.CONFIRM.map(c=>c.ref)).size,18);
+const confirmed=require('../web/data/v250-confirm-sheets.js').readStore().decisions.length;
+if(!confirmed){assert.deepStrictEqual(eff.checks.results.filter(r=>r.blocked).map(r=>r.headword),['仕方がない']);
+ assert.strictEqual(eff.entries.find(e=>e.order===373).headword,'溜める');}
+// Every owner wording is applied as given.
+const R=o=>'V250-REVIEW-SHEET-'+String(Math.ceil(o/40)).padStart(3,'0')+'#'+((o-1)%40+1);
+assert.strictEqual(eff.entries.find(e=>e.order===7).meanings.en,notes.REVIEW[R(7)].en);
+assert.strictEqual(eff.entries.find(e=>e.order===239).example.japanese,'玄関で靴を脱いだら、きちんと揃えましょう。');
 console.log('v2.50 drafts: '+drafts.draftedCount+' drafted, '+checks.blocked+' blocked; '+issued+' sheets issued');

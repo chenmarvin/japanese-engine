@@ -32,7 +32,7 @@ assert.deepStrictEqual(['読む','勉強する','来る'].map(w=>F(w,'CF001').su
 assert.deepStrictEqual(['食べる','勉強する'].map(w=>F(w,'CF009').surface+'いる最中に'),['食べている最中に','勉強している最中に']);
 assert.deepStrictEqual(['読む','勉強する'].map(w=>F(w,'CF009').surface+'いるうちに'),['読んでいるうちに','勉強しているうちに']);
 assert.deepStrictEqual(['読む','食べる','勉強する'].map(baHodo),['読めば読むほど','食べれば食べるほど','勉強すればするほど']);
-// Sheet rows: one per pattern plus the scope row; nothing accepted, nothing generated yet.
+// Sheet rows: one per pattern plus the scope row; all five ACCEPTed with notes (2026-12-12), each note disposed of.
 const items=review.items();
 assert.deepStrictEqual(items.map(i=>i.id),['GP000058-uchiNiLimit','GP000062-baHodoLimit','GP000067-scope','GP000067-tabiniGenerate','GP000068-saichuuGenerate']);
 assert(items.every(i=>i.kind==='GENERATION'));
@@ -40,7 +40,16 @@ const text=Object.fromEntries(items.map(i=>[i.id,i.content.text]));
 assert(/803 of 824/.test(text['GP000067-tabiniGenerate'])&&/708 of 824/.test(text['GP000068-saichuuGenerate'])&&/708 of 824/.test(text['GP000058-uchiNiLimit']));
 assert(/523 verbs/.test(text['GP000062-baHodoLimit'])&&drafts.BA_HODO_VERBS.every(w=>text['GP000062-baHodoLimit'].includes(w)));
 assert(/37 change-of-state/.test(text['GP000068-saichuuGenerate']));
-assert.strictEqual(review.status().learnerFacing,0);
+const st=review.status();
+assert.deepStrictEqual(st.counts,{ACCEPT:5,REVISE:0,REJECT:0});assert.strictEqual(st.notesAwaitingDisposition,0);assert.strictEqual(st.learnerFacing,5);
+// The engine generates exactly the accepted sets (tests/v250-grammar-engine.test.js covers Practice and sessions).
 const g=require('../web/grammar-engine.js');
-for(const id of ['GP000058','GP000062','GP000067','GP000068'])assert(!g.GENERATIVE_IDS.includes(id)&&!g.V230_IDS.includes(id),id+' is not generated');
-console.log('v2.50 grammar generation proposals: 5 rows; tabini 803, saichuu/uchini 708, ba-hodo 30 (broad filter 523)');
+assert.deepStrictEqual([...g.V250_IDS].sort(),['GP000058','GP000062','GP000067','GP000068']);
+assert.deepStrictEqual([...g.V250_BA_HODO].sort(),[...drafts.BA_HODO_VERBS].sort());
+const takes=(v,id)=>{try{g.apply(v,id,{limits:L});return true;}catch(_){return false;}};
+assert.deepStrictEqual(verbs.filter(v=>takes(v,'GP000067')).map(v=>v.id),verbs.filter(tabini).map(v=>v.id));
+assert.deepStrictEqual(verbs.filter(v=>takes(v,'GP000068')).map(v=>v.id),verbs.filter(saichuu).map(v=>v.id));
+assert.deepStrictEqual(verbs.filter(v=>takes(v,'GP000058')).map(v=>v.id),verbs.filter(saichuu).map(v=>v.id));
+assert.strictEqual(verbs.filter(v=>takes(v,'GP000062')).length,30);
+for(const w of drafts.BA_HODO_VERBS)assert.strictEqual(g.apply(verbs.find(v=>v.japanese===w),'GP000062',{limits:L}).surface,baHodo(w));
+console.log('v2.50 grammar generation: 5 rows ACCEPTed; tabini 803, saichuu/uchini 708, ba-hodo 30');

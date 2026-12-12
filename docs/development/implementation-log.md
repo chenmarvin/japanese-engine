@@ -2591,3 +2591,38 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - Scope row: Practice, Rule Explanations and the N3 option only; answers are connecting fragments; verbs promoted in v2.50 wait for the F25-006 verb-limit review.
 - No generator is implemented yet; the engine is unchanged.
 - `tests/v250-grammar-generation.test.js` (registered after v250-drafts) recomputes every count and quoted example from Master, the engine's default lists and CF output. It also checks that none of the four patterns is generated yet. Full suite: 407 commands, all pass.
+
+## v2.50 — F25-005 review sheets imported; F25-003 generators implemented (2026-12-12)
+
+- The owner returned V250-REVIEW-SHEET-001–013 and V250-GRAMMAR-SHEET-001 filled in place. The 14 `*:Zone.Identifier` files that came with them were deleted, not committed.
+- Review sheets, imported with review date 2026-12-12: 490 ACCEPT, every row with a note. Dispositions are in `web/data/v250-owner-note-revisions.js`:
+  - REVIEW, 47 entries: wording the owner gave, applied as given. Examples: 失恋, いい加減, 煮える and 夕立 meanings; new examples for 仕方がない, 揃える, 味噌汁 and 漏れる.
+  - CONFIRM, 18 rows on `docs/reviews/owner-sheets/V250-CONFIRM-SHEET-001.csv`, each taking effect only after an owner ACCEPT:
+    - kana headwords もてる, ためる and におう, with their kanji as alternate spellings (Claude wrote the headword notes);
+    - POS changes: 一人一人 N, すべて ADV, あちこち ADV. The schema holds one POS, so Claude chose the one the example uses;
+    - headword notes for 撒く, 蜘蛛, 海苔, 蟻, いとこ, しみる and いろんな; reading-specific search-only notes for ほくろ (黒子) and ごみ (塵);
+    - りんご: 林檎 made search-only;
+    - rewordings: 番地 (not a Taiwanese door number) and 弱虫 (teasing or insulting);
+    - 仕方がない: a waiver of the two example checks for the owner's polite example 仕方がありません. The checks do not recognise the polite form, and the entry stays blocked until the waiver is confirmed.
+  - GUIDANCE, 7 notes, recorded for later: いい加減, 持てる, しみる, ちょうだい, 抱っこ, ただいま and だって. `GUIDANCE_PATTERN` leaves out "teaching" and lowercase "distinguish". The first appears in every level note ("provisional teaching level"); the second appears only in notes explaining a kanji headword.
+  - 425 notes only confirm the draft. 大声 needs no change either, because the owner's wording equals the draft.
+- A simulated all-ACCEPT confirmation gives 0 blocked entries.
+- Grammar sheet: 5 ACCEPT with notes. `web/data/v250-grammar-revisions.js` gives each note NO_CHANGE (the proposal is adopted as written) and records its explanation guidance in `GUIDANCE`. The browser file `web/data/v250-grammar-browser.js` was written on import.
+- `web/grammar-engine.js` `V250_IDS` adds four generators, which consume controlled CF output:
+  - GP000067: CF001 + たびに;
+  - GP000068: CF009 + いる最中に (reading さいちゅう);
+  - GP000058: CF009 + いるうちに;
+  - GP000062: CF016 + CF001 + ほど for the closed 30-verb list (`V250_BA_HODO`), where a する verb repeats only する.
+  - Filters are the ones on the sheet: 803 / 708 / 708 / 30 verbs. Verbs after V005250 are refused until they have a verb-limit row (F25-006). `applyAll` adds them only with `includeV250`.
+  - `grammar-patterns.js` marks the four patterns generative; their noun, ない and adjective shapes stay detection-only, and detection is unchanged.
+- Wiring:
+  - Practice: `practice-engine.js` prompts name the generated shape (Vるたびに …).
+  - `app.js`: manual Practice and the session exercise builder.
+  - `planned-session.js`: the N3 option only.
+  - `rule-explanation.js`: the v2.30 path, with Help topics HT000117, HT000121, HT000126 and HT000127.
+  - `index.html` cache versions bumped to 2501 for the six changed scripts.
+- Tests:
+  - new: `tests/v250-grammar-engine.test.js`, covering output, safeguards, every Practice item and its explanation, the N3 option on and off, restore, unchanged detection and the page;
+  - updated: `v250-grammar-generation.test.js` (the engine sets equal the sheet filters), `v250-drafts.test.js` (import counts), and the generative sets and Practice option counts in `v230-grammar-engine`, `v230-grammar-detection`, `v210-practice-sessions` and `v230-practice-sessions`.
+  - The default-session fingerprint and earlier generator hashes are unchanged. Full suite: 408 commands, all pass.
+- Next: the owner reviews V250-CONFIRM-SHEET-001, then comes promotion (needs explicit authorization) and the F25-006 verb-limits sheet for the new verbs.

@@ -78,11 +78,13 @@
     }
     // v2.30 F23-003 (AC-F23-003-04): generative v2.30 N3 patterns. The answer must equal the Grammar Engine's output for the
     // exercise's variant under the merged owner-confirmed verb limits; the explanation is the pattern's v2.30 Help topic (HT000108+).
-    if(grammar.V230_IDS&&grammar.V230_IDS.includes(exercise.grammarPatternId)){
+    // v2.50 F25-003: the four v2.50 generators use the same path; their Help topics are HT000117, HT000121, HT000126, HT000127.
+    const v250=grammar.V250_IDS&&grammar.V250_IDS.includes(exercise.grammarPatternId);
+    if(v250||(grammar.V230_IDS&&grammar.V230_IDS.includes(exercise.grammarPatternId))){
       const id=exercise.grammarPatternId;
       if(!vocabulary||!vocabulary.id||exercise.vocabularyId!==vocabulary.id||typeof exercise.answer!=='string'||!v210Limits||!v210Limits.limits)return unavailable();
       const variant=exercise.grammarVariant||null;
-      if(!(grammar.V230_VARIANTS[id]||[]).includes(variant))return unavailable();
+      if(!((v250?grammar.V250_VARIANTS:grammar.V230_VARIANTS)[id]||[]).includes(variant))return unavailable();
       let generated;
       try{generated=grammar.apply(vocabulary,id,{limits:v210Limits.limits,variant});}catch(_){return unavailable();}
       if(!generated||generated.grammarPatternId!==id||generated.sourceVocabularyId!==vocabulary.id||
