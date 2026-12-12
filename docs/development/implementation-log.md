@@ -2558,5 +2558,24 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
     - 豚カツ, because its reading mixes hiragana and katakana;
     - 損する and 得する, one-kanji する verbs whose potential needs the same review as 恋する (recorded for later).
 - `web/data/v190-draft-checks.js`: `IRREGULAR_HANDLED` now lists 連れて行く (v5k-s), 連れてくる／やってくる (vk), the four honorific v5aru verbs and 恋する (vs-i), so their drafts are not blocked; other verbs in those classes are still flagged.
-- `tests/v250-selection.test.js` (registered after v250-usage-notes): order, Master screen, contiguous judgements, skip counts, shortfall, headword rules, a hash of the selection, and the draft-check classes. Full suite: 406 commands, all pass.
+- `tests/v250-selection.test.js` (registered after v250-usage-notes): order, Master screen, contiguous judgements, skip counts, shortfall, headword rules, a hash of the selection, and the draft-check classes. Full suite: 405 commands, all pass.
 - Next: complete-entry drafts and V250-REVIEW-SHEET-001 onward (about 13 sheets of 40 rows).
+
+## v2.50 — F25-005: 490 complete-entry drafts; V250-REVIEW-SHEET-001–013 issued (2026-12-12)
+
+- `web/data/v250-entry-drafts.js`: 490 complete entries written by Claude (Opus 5.5) in 13 batches. Each has POS, English and Traditional Chinese meanings, and an example sentence with a spaced kana line and English and Traditional Chinese translations. The new verb classes take the F25-002 POS: 連れて行く and なさる V1, 連れてくる, やってくる and 恋する V3. `web/data/v250-drafts.js` (V250-DRAFTS-1) runs the shared v1.90 checks against Master V000001–V005250: 0 blocked; information flags BASIC_LEVEL_GAP 54, SAME_KANA_MASTER 39 and SAME_KANA_NEW 4 (亡くなる／なくなる and 吐く／掃く share readings). During drafting, the check caught kana in two translations (しまう zh-TW, 除く English); both were reworded.
+- Owner style rules applied:
+  - English pronouns appear only where the Japanese names a gendered relative (姉, 兄, 姪, 娘, 弟, 母親), and 彼／彼女 are not used.
+  - 大晦日 is "New Year's Eve (December 31)" / 「跨年夜；12月31日」, not 除夕, which in Taiwan means the lunar New Year's Eve.
+  - 持てる is "popular (romantically)", with no assumption about anyone's gender.
+- Sheet wiring, the same shared pipelines as v2.40:
+  - `web/data/v250-review-sheets.js`, `v250-owner-note-revisions.js` (empty until a sheet returns), `v250-confirm-sheets.js` and `v250-effective-entries.js`;
+  - `scripts/v250-review-sheets.js` with `export N | import FILE --date D | status | confirm-export N | confirm-import FILE --date D`.
+- Issued `docs/reviews/owner-sheets/V250-REVIEW-SHEET-001.csv` to `-013.csv`: 12 sheets of 40 rows and 1 of 10. The overwrite guard refused a second export of sheet 001, and every issued sheet still matches its snapshots.
+- `tests/v250-drafts.test.js` (registered after v250-selection) checks:
+  - completeness and order; 0 blocked; the flag counts;
+  - romaji, the Master screen and として;
+  - AI labelling; the POS of the 5 recorded verbs; 84 carried picks;
+  - 13 sheets, matched to their files; no accepted entries yet.
+  Full suite: 406 commands, all pass.
+- Next: the owner reviews the 13 sheets. Then come imports, owner-note dispositions and confirmation sheets. Promotion to `n3-batch010-v250.js` needs the owner's explicit authorization.
