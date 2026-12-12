@@ -2752,3 +2752,14 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - R26-002: README, roadmap and `PROJECT_MEMORY.md` describe v2.50.0 as released and v2.60 as in development. The draft release notes are `docs/releases/v2.60.0.md`.
 - F26-007: `scripts/v170-verify-local.js` accepts `feature/v2.60-*` branches.
 - Next: V260-KEIGO-SHEET-001 (F26-001), then the usage sheet (F26-003) and the Help sheet (F26-004).
+
+## v2.60 — F26-001 honorific and humble verbs: なさる/承る join KEIGO_SKIP; V260-KEIGO-SHEET-001 issued (2026-12-12)
+
+- **AC-F26-001-02 (approved in the requirements):** なさる and 承る join `KEIGO_SKIP` in `web/grammar-engine.js`. ～てくれる, 使役Vてください, ～てほしい and the ongoing-action check for ～ているうちに and ～ている最中に no longer take them. Before, なさってくれる, 承ってくれる, なさってほしいです and 承ってほしいです were generated. Cache version 2601. `tests/v220-practice-sessions.test.js` checks the two later words against the full Master; no pinned hash moved.
+- **Sheet:** `web/data/v260-keigo.js` and `scripts/v260-keigo.js` (`status | sheet | import FILE --date D`). The store is `web/data/v260-owner-keigo-decisions.json`. `docs/reviews/owner-sheets/V260-KEIGO-SHEET-001.csv` has 56 rows:
+  - 52 class rules, for 26 patterns × {HONORIFIC 6 verbs, HUMBLE 9 verbs}. Rows are built from the live engine, so they cover every pattern any of the 15 verbs takes today.
+  - 4 exceptions: くださってください, くださらないでください and おいでになってください are EXCLUDE; 召し上がり始める is KEEP.
+  - Claude's proposals: honorific EXCLUDE for ～たい, ～てもいいです, ～てはいけません, ～なければなりません, ～始める, ～てしまう, ～ておく and ～ようになる. Humble EXCLUDE for ～てください, ～てもいいです, ～てはいけません, ～ないでください, ～始める, ～てしまう, ～そうだ and ～ようになる.
+  - EXCLUDE means "not a default context-free drill", not "ungrammatical".
+- `effective()` is null until every row is decided. ACCEPT with a note, or REVISE, holds a row until `NOTE_DISPOSITIONS` records the outcome. After the import, the accepted table goes into the Grammar Engine as a listed constant, and the new default fingerprint is pinned (AC-F26-001-03/04).
+- **Tests:** `tests/v260-keigo.test.js`.

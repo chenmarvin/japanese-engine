@@ -51,7 +51,9 @@ assert.throws(()=>g.apply(w('食べる'),'GP000029',{}),/closed until the owner 
 for(const id of ['GP000011','GP000017','GP000026','GP000030'])assert.throws(()=>ap('ある',id,{},['V1']),/stative/);
 for(const id of ['GP000022','GP000023','GP000031'])assert(ap('ある',id,{},['V1']).surface.startsWith('あ'));
 assert.throws(()=>ap('いらっしゃる','GP000017'),/honorific or humble/);
-for(const x of [...g.V220_STATIVE_SKIP,...g.V220_KEIGO_SKIP])assert(M.some(v=>v.japanese===x),x+' in Master');
+// なさる and 承る (v2.50 words) joined the honorific list in v2.60 (F26-001); they are checked against the full Master.
+const ALL=require('../web/data/master-vocabulary.js').entries;
+for(const x of [...g.V220_STATIVE_SKIP,...g.V220_KEIGO_SKIP])assert((['なさる','承る'].includes(x)?ALL:M).some(v=>v.japanese===x),x+' in Master');
 const forms=require('../web/conjugation-engine.js'),adj=require('../web/adjective-engine.js');
 const count={};
 for(const v of M)for(const id of V220)for(const vr of g.V220_VARIANTS[id]){let r;try{r=g.apply(v,id,{limits,variant:vr});}catch(_){continue;}

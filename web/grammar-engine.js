@@ -145,7 +145,7 @@
   // a combination is whitelisted only with a validated, sense-appropriate template, which v2.20 does not have.
   const STATIVE_SKIP=new Set(['ある','いる','要る','できる','分かる','違う','異なる','関する','対する','属する','反する']);
   const STATIVE_SKIP_BY_PATTERN=Object.freeze({GP000011:STATIVE_SKIP,GP000017:STATIVE_SKIP,GP000026:STATIVE_SKIP,GP000030:STATIVE_SKIP});
-  const KEIGO_SKIP=new Set(['いただく','いらっしゃる','伺う','おいでになる','おっしゃる','くださる','差し上げる','参る','召し上がる','申し上げる','申す','致す','拝見する']);
+  const KEIGO_SKIP=new Set(['いただく','いらっしゃる','伺う','おいでになる','おっしゃる','くださる','差し上げる','参る','召し上がる','申し上げる','申す','致す','拝見する','なさる','承る']); // v2.60 F26-001 (AC-F26-001-02): なさる and 承る, added in v2.50, join the list.
   function applyV220(v,p,options){
     const variant=(options&&options.variant)||null,neg=variant==='negative';
     const isVerb=VERB_POS.has(v.pos),isI=v.pos==='A-i',isNa=v.pos==='A-na';
