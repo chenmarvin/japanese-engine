@@ -61,6 +61,7 @@ assert(html.indexOf('data/v260-master-corrections.js')>0&&html.indexOf('data/v26
 assert(/^\/\/ v2\.60[^\n]*\n[^\n]*\nconst vocab=\(c=>c\?globalThis\.JapaneseMasterVocabulary\.entries\.map\(c\.apply\)/.test(app),'app.js applies the corrections');
 assert(html.indexOf('data/v260-headword-display-browser.js')>0&&html.indexOf('data/v260-headword-display-browser.js')<html.indexOf('app.js?v='));
 assert(/matched\(headword\(v\)\)/.test(app)&&/headwordAlternatePanel\(v\)/.test(app)&&/v\.japanese,\n/.test(app),'list shows the display headword; search keeps v.japanese');
+assert(app.includes('v.baseForm===v.japanese?headword(v):v.baseForm'),'the base form line does not show a search-only kanji');
 // Synthetic decisions: ACCEPT takes Claude's proposal, an explicit choice overrides it, a note holds the row.
 const empty={schema:hw.SCHEMA,decisions:[]};
 const csv=(x,f)=>ratification.toCsv({rows:x.rows.map((r,k)=>({...r,...f(r,k)}))},hw.COLUMNS);

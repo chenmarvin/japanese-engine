@@ -2831,10 +2831,11 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - KANA-FIRST shows the kana in the list and on the word page, with "其他寫法 / Also written" giving the kanji. KANA-SEARCH shows the kana only.
   - Search still matches `v.japanese`, so the old headword always finds the word (AC-F26-002-04).
   - Master records are unchanged, so engine lists keyed by headword still match (AC-F26-002-03/05).
-  - Practice prompts keep the Master headword. Vocabulary recall already accepts the kana.
+  - Practice prompts keep the Master headword. Vocabulary recall already accepts the kana. The word page's 基本形 line follows the display, so a search-only kanji is not shown (app.js cache 2602).
 - **御 (V001730):** the note asks for a prefix part of speech "if available, otherwise keep the storage category … and display it as prefix". The POS list has no prefix, so the stored POS stays N and the chip shows 接頭語 / prefix (`posDisplay`).
 - **Meaning corrections:** 12 notes give replacement meanings: 置く, 付ける, お巡りさん, 渡る, 受ける, 怠い, 易しい, 詣る, 何とか, 共に, 豆, plus 御's prefix label. A 13th, on お絞り ("not exclusively a restaurant item"), gives no wording; Claude wrote "often provided at restaurants" / 「擦手巾（餐廳常提供）」.
   - The corrections are 16 field changes on 12 records, in `web/data/v260-master-corrections.js`. Each cites its sheet row and applies only over the recorded from-value. The precedent is v1.80 交代: an explicit owner note on another sheet authorizes a correction.
   - **Applied as an overlay in `web/app.js`,** not in the batch records. A first attempt that changed the records in `master-vocabulary.js` broke 115 of 414 commands: the immutable released-prefix checks (V000001–V001000) and the v1.70 AI-assessment snapshots. Released records therefore stay as released, as with the headword display.
 - **Guidance recorded, not applied:** examples for 詣る such as お墓に参る (the Core Example is unchanged); the separate senses of ～てみる, ～ていく, ～てくる, ～ておく and ～すぎる; わかる, かまう and なんとか also count as valid spellings. These go to later usage notes.
-- **Tests:** `tests/v260-headwords.test.js` checks the decided state, the overlay file, the 16 corrections over the unchanged records, and the script order in `index.html`. All 414 commands pass.
+- **Tests:** `tests/v260-headwords.test.js` checks the decided state, the overlay file, the 16 corrections over the unchanged records, and the script order in `index.html`. All 414 commands pass, and the 15-stage local verifier passed on `f101918`.
+- **Browser check** (headless Chrome over DevTools): searching 煙草 shows たばこ with 其他寫法: 煙草; 執拗い shows しつこい with no kanji; V001730 shows ご with prefix / 接頭語; 豆 shows 豆子；豆類.
