@@ -2839,3 +2839,38 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Guidance recorded, not applied:** examples for 詣る such as お墓に参る (the Core Example is unchanged); the separate senses of ～てみる, ～ていく, ～てくる, ～ておく and ～すぎる; わかる, かまう and なんとか also count as valid spellings. These go to later usage notes.
 - **Tests:** `tests/v260-headwords.test.js` checks the decided state, the overlay file, the 16 corrections over the unchanged records, and the script order in `index.html`. All 414 commands pass, and the 15-stage local verifier passed on `f101918`.
 - **Browser check** (headless Chrome over DevTools): searching 煙草 shows たばこ with 其他寫法: 煙草; 執拗い shows しつこい with no kanji; V001730 shows ご with prefix / 接頭語; 豆 shows 豆子；豆類.
+
+## v2.60 — F26-005 engine and check work; review, conjugation and correction sheets issued (2026-12-13)
+
+- **Owner request:** "Go ahead with F26-005, including the 安神 correction".
+- **AC-F26-005-02, engine:** 損する (JMdict vs-i) and 得する (vs-s) are one-kanji Sino-Japanese する verbs that behave as noun + する (損をする, 得をする). `web/conjugation-engine.js` lists them in a new closed list, `NOUN_SURU_SINO`, kept out of the one-kanji rule.
+  - **Potential:** 損できる／得できる instead of 損せられる／得せられる. 決する keeps 決せられる.
+  - **No existing output moves:** a hash of `generate()` (forms and applicability) over all 1,001 Master verbs is the same with the HEAD engine and the new one (55e86b5d…), so nothing was re-pinned.
+  - **Cache keys:** `conjugation-engine.js` 2600. `conjugation-applicability.js` 2600: it now has an empty generated `V260 OWNER OVERRIDES` block, read after the V250 block.
+- **AC-F26-005-03, checks:** `v190-draft-checks.js` has a `mixedScript` option, off by default. With it, the Source006 pair check and the reading-in-kana-line check compare readings as hiragana.
+  - 夏バテ (reading なつばて, example kana line なつバテ) and the kana headword とんかつ (JMdict reading とんカツ) then pass.
+  - `IRREGULAR_HANDLED` adds 損する (vs-i) and 得する (vs-s). Without these, the 4 drafts are flagged EXAMPLE_READING_MISSING, SOURCE_PAIR_MISSING and IRREGULAR_VERB_UNHANDLED.
+  - The check results of v1.90, v2.00, v2.20, v2.40 and v2.50 (drafts and effective entries) hash the same before and after.
+- **AC-F26-005-04, the 4 words,** built on the shared pipelines: `v260-selection.js`, `v260-entry-drafts.js` and `v260-drafts.js` (AI-drafted, 0 blocked), `v260-review-sheets.js`, `v260-owner-note-revisions.js` (empty), `v260-effective-entries.js`, `v260-confirm-sheets.js` and `v260-promotion.js` (V005741–V005744; package only). Script: `scripts/v260-review-sheets.js`.
+  - 夏バテ N (なつばて).
+  - **とんかつ N:** JMdict marks 豚カツ "usually kana", so by the v2.20 OD-3 policy the headword is kana. Claude proposes とんかつ, the usual menu spelling, with 豚カツ and トンカツ as alternates, instead of JMdict's mixed reading とんカツ.
+  - 損する V3 and 得する V3.
+  - All are proposed N3 (provisional).
+- **Sheets issued:**
+  - **V260-REVIEW-SHEET-001 (4 rows):** the complete entries.
+  - **V260-CONJUGATION-SHEET-001 (11 rows):** the two paradigms (section B) and 9 proposed limits with ja / zh-TW / en notes (section C), built by `web/data/v260-conjugation-review.js` and `scripts/v260-conjugation-sheet.js`, which follow the v2.50 code.
+    - restricted: 損できる, 得できる, 得させられる, 損しよう, 損しろ, 得しろ, 得するな;
+    - not applicable: 損される, 得される;
+    - 損させる, 得させる, 損させられる, 得しよう and 損するな stay applicable.
+  - **V260-CORRECTION-SHEET-001 (2 rows):** `web/data/v260-corrections.js` and `scripts/v260-corrections.js`.
+    - **Row 1, V005017 手数:** zh-TW 麻煩；費事 → 麻煩；費事；（將棋、圍棋等的）步數, matching the English.
+    - **Row 2, V001600 安神 (withdraw):** the headword is not a word; the meaning still reads "kanji and reading require verification"; the example 「安神」の読み方を確認します。 is a placeholder whose kana says あんじん; and V000622 安心 covers the word.
+    - **Withdrawal** means: hidden from the list, search, practice and sessions; the record, ID, S001600 and any history are kept.
+    - **Alternative:** correcting it in place would make Master's only headword-and-reading duplicate. REVISE lets the owner choose that instead.
+- **Applied after the sheets return:**
+  - an accepted correction joins `v260-master-corrections.js` (an app-level overlay; released records stay frozen);
+  - a withdrawal goes into the display overlay;
+  - confirmed conjugation limits go into the V260 block;
+  - promotion needs the owner's authorization;
+  - verb-limit rows for 損する and 得する follow promotion.
+- **Tests:** `tests/v260-recorded-words.test.js` (registered). `tests/v250-selection.test.js` asserted that 損する is still flagged as an unhandled class; it now uses 愛する (vs-s), which is still unhandled. All 415 commands pass.

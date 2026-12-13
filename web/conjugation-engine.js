@@ -24,7 +24,11 @@
   // v2.50 (owner, V250-CONJUGATION-SHEET-001 rows 8/34): 恋する is an ordinary サ変 verb on the native noun 恋（こい）, not a
   // one-kanji Sino-Japanese stem, so its potential is 恋できる. A closed list; no Master verb before v2.50 is in it.
   const NATIVE_NOUN_SURU=Object.freeze(['恋する']);
-  function isSinoSingle(v){return v.sinoSingle!==undefined?v.sinoSingle:!NATIVE_NOUN_SURU.includes(v.japanese)&&/^\p{Script=Han}する$/u.test(v.japanese);}
+  // v2.60 F26-005 (AC-F26-005-02): 損する and 得する are one-kanji Sino-Japanese する verbs, but in modern use they behave as
+  // noun + する (損をする, 得をする): the potential is 損できる／得できる, not 損せられる／得せられる. A closed list; neither is a
+  // Master word before v2.60, so no existing output changes. Their limits go on V260-CONJUGATION-SHEET-001.
+  const NOUN_SURU_SINO=Object.freeze(['損する','得する']);
+  function isSinoSingle(v){return v.sinoSingle!==undefined?v.sinoSingle:!NATIVE_NOUN_SURU.includes(v.japanese)&&!NOUN_SURU_SINO.includes(v.japanese)&&/^\p{Script=Han}する$/u.test(v.japanese);}
   const SINO_POTENTIAL=Object.freeze({'愛する':'愛せる','あいする':'あいせる'});
   // v1.90: JMdict v5u-s verbs keep う before て/た (問うて, 問うた), unlike other う-verbs (買って). Detected from the
   // written headword; reading surfaces carry the flag because their japanese field is kana. No Master verb before

@@ -6,9 +6,10 @@ const POS=Object.freeze(['V1','V2','V3','A-i','A-na','N','ADV','CONJ','PRON','EX
 const BLOCK=Object.freeze(['POS_INVALID','ROMAJI_INVALID','SOURCE_PAIR_MISSING','CONJUGATION_FAILED','EXAMPLE_KANA_MISMATCH',
  'EXAMPLE_MISSING_WORD','EXAMPLE_READING_MISSING','TRANSLATION_INVALID','DUPLICATE_DRAFT','IRREGULAR_VERB_UNHANDLED']);
 // JMdict irregular verb classes and the headwords the engines handle explicitly for each (v1.90: v5u-s added; v2.50
-// F25-002: the 行く compound, the くる compounds, the honorific v5aru verbs and 恋する, accepted on V250-CONJUGATION-SHEET-001).
+// F25-002: the 行く compound, the くる compounds, the honorific v5aru verbs and 恋する, accepted on V250-CONJUGATION-SHEET-001;
+// v2.60 F26-005: 損する (vs-i) and 得する (vs-s), whose potential is 損できる／得できる, on V260-CONJUGATION-SHEET-001).
 const IRREGULAR_HANDLED=Object.freeze({'v5u-s':['問う','乞う','請う'],'v5k-s':['行く','いく','連れて行く'],'v5r-i':['ある'],
- 'vk':['連れてくる','やってくる'],'v5aru':['いらっしゃる','おっしゃる','くださる','なさる'],'vs-i':['恋する']});
+ 'vk':['連れてくる','やってくる'],'v5aru':['いらっしゃる','おっしゃる','くださる','なさる'],'vs-i':['恋する','損する'],'vs-s':['得する']});
 const INFO=Object.freeze(['SAME_KANA_MASTER','SAME_HEADWORD_MASTER','SAME_KANA_NEW','BASIC_LEVEL_GAP']);
 const KANA=/[ぁ-ゖァ-ヺー]/;
 const PUNCT=/[、。？！「」・…]/g;
@@ -38,12 +39,17 @@ function prepare(){
 // v2.00 (AC-F20-007-02) reuses this code by passing its own Master baseline and selection; the defaults are v1.90's.
 // foldKana (v2.20): compare readings as hiragana, since Master writes some katakana readings in hiragana (ナイフ /
 // ないふ) and some in katakana (クラス); off by default, so v1.90 and v2.00 results are unchanged.
-function check(drafts,{master:masterOpt,selection:selectionOpt,foldKana=false}={}){
+// mixedScript (v2.60 F26-005, AC-F26-005-03): a headword that mixes kanji or hiragana with katakana (夏バテ) has an
+// all-hiragana reading (なつばて), while its example kana line keeps the katakana (なつバテ); and a kana headword may differ
+// from a mixed-script JMdict reading only by script (とんかつ / とんカツ). With the option, the Source006 pair and the
+// reading-in-kana-line checks compare as hiragana. Off by default, so earlier results are unchanged (hash-checked).
+function check(drafts,{master:masterOpt,selection:selectionOpt,foldKana=false,mixedScript=false}={}){
  const morph=require('../morphology-engine.js');
  const src=require('./v190-source-snapshot-006.js').records();
  // A word matches Source006 by its spelling and reading, or by its JMdict entry and reading (kana-written words
  // such as むしろ, whose JMdict pair is 寧ろ|むしろ).
- const source=new Set([...src.map(r=>norm(r.japanese)+'|'+norm(r.kana)),...src.map(r=>r.entryId+'#'+norm(r.kana))]);
+ const hira=k=>norm(k).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)),sk=mixedScript?hira:norm;
+ const source=new Set([...src.map(r=>norm(r.japanese)+'|'+sk(r.kana)),...src.map(r=>r.entryId+'#'+sk(r.kana))]);
  // Compared with Master as released at v1.80 (V000001–V002000): promoting v1.90 must not flag every word as its own duplicate.
  const master=masterOpt||require('./v180-master-baseline.js').entries;
  const byKana=new Map(),byHead=new Map(),kn=foldKana?k=>norm(k).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)):norm;
@@ -54,7 +60,7 @@ function check(drafts,{master:masterOpt,selection:selectionOpt,foldKana=false}={
   const flags=[],info={};
   if(!POS.includes(d.pos))flags.push('POS_INVALID');
   if(!/^[a-z' -]+$/.test(d.romaji||''))flags.push('ROMAJI_INVALID');
-  if(!source.has(norm(d.headword)+'|'+norm(d.kana))&&!source.has(d.entryId+'#'+norm(d.kana)))flags.push('SOURCE_PAIR_MISSING');
+  if(!source.has(norm(d.headword)+'|'+sk(d.kana))&&!source.has(d.entryId+'#'+sk(d.kana)))flags.push('SOURCE_PAIR_MISSING');
   let forms=[];
   try{const g=morph.generate({id:'V190-'+d.entryId,japanese:d.headword,kana:d.kana,baseForm:d.headword,pos:d.pos});forms=g.forms||[];
    if(/^(V[123]|A-i|A-na)$/.test(d.pos)&&!forms.length)flags.push('CONJUGATION_FAILED');}catch(_){if(/^(V[123]|A-i|A-na)$/.test(d.pos))flags.push('CONJUGATION_FAILED');}
@@ -64,8 +70,8 @@ function check(drafts,{master:masterOpt,selection:selectionOpt,foldKana=false}={
   if(jpos.some(p=>!(IRREGULAR_HANDLED[p]||[]).includes(d.headword)))flags.push('IRREGULAR_VERB_UNHANDLED');
   if(!usesWord(d,forms))flags.push('EXAMPLE_MISSING_WORD');
   // The word's own reading (or, for verbs and i-adjectives, its reading stem or a generated reading) is in the kana line.
-  const kanaLine=d.example.kana.replace(/ /g,''),stem=(/^V[123]$/.test(d.pos)||d.pos==='A-i')?d.kana.slice(0,-1):d.kana;
-  if(!kanaLine.includes(stem)&&!forms.some(f=>f.reading&&kanaLine.includes(f.reading)))flags.push('EXAMPLE_READING_MISSING');
+  const rk=mixedScript?hira:x=>x,kanaLine=rk(d.example.kana.replace(/ /g,'')),stem=rk((/^V[123]$/.test(d.pos)||d.pos==='A-i')?d.kana.slice(0,-1):d.kana);
+  if(!kanaLine.includes(stem)&&!forms.some(f=>f.reading&&kanaLine.includes(rk(f.reading))))flags.push('EXAMPLE_READING_MISSING');
   const texts=[d.meanings.en,d.meanings['zh-TW'],d.example.en,d.example['zh-TW']];
   if(texts.some(t=>!t||!String(t).trim()||/待審|TODO|TBD/i.test(t))||KANA.test(d.meanings['zh-TW'])||KANA.test(d.example['zh-TW'])||KANA.test(d.meanings.en)||KANA.test(d.example.en))flags.push('TRANSLATION_INVALID');
   const key=norm(d.headword)+'|'+norm(d.kana);
