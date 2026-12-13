@@ -65,13 +65,18 @@ const vl=require('../web/data/v260-verb-limits.js');
 assert.deepStrictEqual(vl.rows().map(r=>r.masterId+' '+r.verb),['V005743 損する','V005744 得する']);
 const vt=ratification.parseCsv(fs.readFileSync(path.join(sheets,'V260-VERB-LIMITS-SHEET-001.csv'),'utf8'));
 assert.strictEqual(vt.length,3);for(const c of vt.slice(1))assert.strictEqual(c[vl.COLUMNS.indexOf('snapshot')],'sha256:'+vl.snapshot(vl.rows().find(r=>r.masterId===c[2])));
-if(vl.status().open){
- assert.strictEqual(vl.effective(),null);
- const lim=require('../web/data/v230-verb-limits-browser.js');assert(!lim.v260Confirmed&&!lim.limits.V005743&&!lim.limits.V005744,'not merged before acceptance');
- const ge=require('../web/grammar-engine.js'),o={includeV180:true,includeV210:true,includeV220:true,includeV230:true,includeV250:true,limits:lim.limits};
- for(const v of added.slice(2)){const ids=ge.applyAll(v,o).map(x=>x.patternId||x.grammarPatternId||x.id);
-  for(const gp of ['GP000015','GP000016','GP000029','GP000037','GP000045','GP000049','GP000064','GP000067'])assert(!ids.includes(gp),v.japanese+' '+gp+' refused without a row');}
-}
+// 2026-12-13: both rows ACCEPT (notes confirm every flag); merged into the browser limits table.
+assert.deepStrictEqual(vl.status(),{listed:2,confirmed:2,pending:0,open:false});
+const lim=require('../web/data/v230-verb-limits-browser.js');assert.strictEqual(lim.v260Confirmed,true);
+assert.deepStrictEqual({...lim.limits.V005743},{...vl.effective().V005743});
+assert.deepStrictEqual([lim.limits.V005743.youNiSuruNegative,lim.limits.V005743.tabiNi,lim.limits.V005744.tameNi,lim.limits.V005744.tabiNi],['ALLOW','ALLOW','ALLOW','ALLOW']);
+assert(/v230-verb-limits-browser\.js\?v=2600/.test(fs.readFileSync(path.join(root,'web','index.html'),'utf8')));
+{const ge=require('../web/grammar-engine.js'),o={includeV180:true,includeV210:true,includeV220:true,includeV230:true,includeV250:true,limits:lim.limits};
+ const out=v=>ge.applyAll(v,o).map(x=>x.surface);
+ const son=out(added[2]),toku=out(added[3]);
+ assert(son.includes('損するたびに')&&!son.some(x=>/損するために|損するつもり|損してみ|損することにする|損させてください|損している最中|損しているうちに/.test(x)));
+ assert(toku.includes('得するために')&&toku.includes('得するたびに')&&!toku.some(x=>/得するつもり|得してみ|得することにする|得させてください|得している最中|得しているうちに|得するようにする/.test(x)));}
+
 // Conjugation sheet: 2 paradigms and 9 proposed limits; nothing applied until accepted.
 const cr=require('../web/data/v260-conjugation-review.js');
 assert.strictEqual(cr.rows().length,11);

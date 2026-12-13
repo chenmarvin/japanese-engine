@@ -2925,3 +2925,15 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - **Both:** passive EXCLUDE (in line with CF011 being not applicable).
 - **Merge:** `scripts/v230-verb-limits.js browser` merges the v2.60 rows once they are accepted (`v260Confirmed`). Until then `v230-verb-limits-browser.js` is byte-identical, and the Grammar Engine refuses both verbs for every limited pattern: it requires a row for verbs after V003750.
 - **Observation for the owner:** the unlimited base patterns still generate both verbs, as they do for every verb (e.g. 損してください, 損したいです). The verb-limit sheet does not cover them.
+
+## v2.60 — F26-005 verb-limit sheet returned and applied; F26-005 complete (2026-12-13)
+
+- **Owner:** "The sheet is done." V260-VERB-LIMITS-SHEET-001: both rows ACCEPT, with notes that confirm NONVOL and all eight flags as drafted. Recorded in `NOTE_DISPOSITIONS` with the owner's clarifications:
+  - intentional loss and 得するつもりで買った can be grammatical;
+  - the passive exclusion covers only the ordinary direct-passive drill;
+  - 損しないうちに is a distinct expression, not covered by the exclusion;
+  - prefer 得するように工夫する or 得するために工夫する;
+  - "These flags regulate pedagogy, not grammaticality."
+- **Applied:** `scripts/v230-verb-limits.js browser` merged the two rows (`v260Confirmed:true`); cache key `v230-verb-limits-browser.js?v=2600`. The Grammar Engine now generates 得するために, 損するたびに and 得するたびに, and still refuses every excluded pattern.
+- **Test pins:** `v250-verb-limits.test.js` compares only V005251–V005740. `v250-grammar-engine.test.js` counts たびに +2.
+- **F26-005 is complete:** AC-F26-005-01 to 04. Next: F26-006, the source study.

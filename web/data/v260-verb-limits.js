@@ -54,8 +54,16 @@ function history(source=storeData){
 function latest(source=storeData){const m=new Map();for(const e of history(source))m.set(e.masterId,e);return m;}
 // An ACCEPT with a note is binding: the row counts as confirmed only once NOTE_DISPOSITIONS records that the note confirms
 // it; a note asking for a change is applied through OWNER_REVISIONS / OWNER_CONTEXT / OWNER_GROUP, so the confirmed snapshot
-// stays on the sheet's values (as v2.50). Empty until V260-VERB-LIMITS-SHEET-001 returns.
-const NOTE_DISPOSITIONS=Object.freeze(new Set());
+// stays on the sheet's values (as v2.50).
+// V260-VERB-LIMITS-SHEET-001 (2026-12-13): both rows ACCEPT with notes that confirm NONVOL and all eight flags as drafted.
+//   損する: intentional loss is possible in a sacrifice or strategic context (not ungrammatical); the passive exclusion is the
+//     ordinary direct-passive drill only (as CF011); the 最中に/うちに exclusion does not extend to distinct expressions such
+//     as 損しないうちに. 損しないように値段をよく確かめる and 損するたびに後悔する are the owner's examples.
+//   得する: tame_ni and tabi_ni ALLOW override the NONVOL default (得するために価格を比較する; 得するたびにうれしくなる);
+//     少しでも得するようにする is meaningful with an explicit plan but less useful context-free (prefer 得するように工夫する or
+//     得するために工夫する); 得するつもりで買った may be grammatical. "These flags regulate pedagogy, not grammaticality."
+//   Recorded; no change to any flag.
+const NOTE_DISPOSITIONS=Object.freeze(new Set(['損する','得する']));
 const OWNER_CONTEXT=Object.freeze([]);
 const OWNER_REVISIONS=Object.freeze([]);
 const OWNER_GROUP=Object.freeze(new Map());

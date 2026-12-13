@@ -1,4 +1,27 @@
 {
   "schema": "V260-OWNER-VERB-LIMIT-DECISIONS-1",
-  "decisions": []
+  "decisions": [
+    {
+      "sheetId": "V260-VERB-LIMITS-SHEET-001",
+      "sheetRow": 1,
+      "masterId": "V005743",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-13",
+      "snapshot": "5c6a266afea1830d66e3fb0adbaaababd5f79992dc909a7577a371bc5d3f36e5",
+      "ownerNote": "Accept with clarification; retain NONVOL as the default outcome-oriented drill classification and all eight proposed flags. 損しないようにする and 損するたびに are natural (損しないように値段をよく確かめる; 損するたびに後悔する). EXCLUDE affirmative purpose/control and deliberate-action prompts as context-free defaults; intentional loss is possible in a sacrifice or strategic context, not inherently ungrammatical. Passive EXCLUDE applies to the ordinary direct-passive drill, consistent with CF011, not every contextual indirect passive or honorific use. 最中に and うちに with this result-oriented predicate are unsuitable for the default ongoing-action drills; do not extend the exclusion to distinct expressions such as 損しないうちに."
+    },
+    {
+      "sheetId": "V260-VERB-LIMITS-SHEET-001",
+      "sheetRow": 2,
+      "masterId": "V005744",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-13",
+      "snapshot": "e4adaf20605073c28d9fb05470756507351256c5877adf31f77f64af0f2e9b7b",
+      "ownerNote": "Accept with clarification; retain NONVOL as the default outcome-oriented classification, with explicit tame_ni=ALLOW and tabi_ni=ALLOW overriding the generic restriction. 得するために is a natural purpose construction (得するために価格を比較する), and 得するたびに is natural (得するたびにうれしくなる). Affirmative ようにする can be meaningful with an explicit plan (少しでも得するようにする), but it is less useful in a context-free drill; prefer 得するように工夫する or 得するために工夫する. Negative ようにする and the grouped deliberate patterns remain excluded as default drills; 得するつもりで買った and a deliberate benefit/sacrifice context may be grammatical. Ordinary direct passive is excluded consistently with CF011; indirect/passive or honorific contexts are not categorically impossible. The event/result-oriented predicate does not suit the default 最中に and うちに drills. These flags regulate pedagogy, not grammaticality in all contexts."
+    }
+  ]
 }
