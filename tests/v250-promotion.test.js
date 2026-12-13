@@ -28,10 +28,11 @@ assert.strictEqual(p.records.filter(r=>r.entry.alsoWritten).length,eff.entries.f
 assert.strictEqual(p.records.filter(r=>r.entry.spellingNote).length,eff.entries.filter(e=>e.headwordNote).length);
 if(!C.promotedV250){console.log('v2.50 promotion package: 490/490 ready (V005251–V005740); not yet promoted');process.exit(0);}
 // --- After promotion ---
-const master=require('../web/data/master-vocabulary.js'),all=master.entries;
-assert.strictEqual(all.length,5740);assert.strictEqual(master.corpusId,'JE-MASTER-VOCABULARY-N3-5740');
-assert.deepStrictEqual({...master.developmentExpansion},{version:'v2.50.0',level:'N3',firstId:'V005251',lastId:'V005740',count:490,targetCount:5740});
-assert.deepStrictEqual({...master.previousExpansion},{version:'v2.40.0',level:'N3',firstId:'V004501',lastId:'V005250',count:750,targetCount:5250});
+// Bound to V000001–V005740 once v2.60 is promoted; the v2.60 words are checked in tests/v260-recorded-words.test.js.
+const master=require('../web/data/master-vocabulary.js'),all=master.entries.filter(e=>e.id<='V005740');
+assert.strictEqual(all.length,5740);if(!C.promotedV260)assert.strictEqual(master.corpusId,'JE-MASTER-VOCABULARY-N3-5740');
+assert.deepStrictEqual({...(C.promotedV260?master.previousExpansion:master.developmentExpansion)},{version:'v2.50.0',level:'N3',firstId:'V005251',lastId:'V005740',count:490,targetCount:5740});
+if(!C.promotedV260)assert.deepStrictEqual({...master.previousExpansion},{version:'v2.40.0',level:'N3',firstId:'V004501',lastId:'V005250',count:750,targetCount:5250});
 assert.strictEqual(new Set(all.map(e=>e.id)).size,5740);assert.strictEqual(new Set(all.map(e=>e.japanese+'|'+e.kana)).size,5740);
 // The batch is the builder's output; existing IDs are untouched.
 const batch=require('../web/data/n3-batch010-v250.js'),ex=require('../web/data/n3-batch010-v250-examples.js'),promote=require('../scripts/v250-promote.js');

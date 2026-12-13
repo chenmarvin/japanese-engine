@@ -1,6 +1,7 @@
 'use strict';
 // v2.60 F26-005 (AC-F26-005-04): controlled promotion of the 4 owner-accepted recorded words into Master (owner
-// authorization required; not yet given).
+// authorization required; given 2026-12-13: "Do you authorize promoting 夏バテ, とんかつ, 損する and 得する into the Master
+// vocabulary as V005741–V005744?" — "Yes").
 //   node scripts/v260-promote.js --rehearse DIR   write the changes into a copy at DIR (never commit it)
 //   node scripts/v260-promote.js --authorized     write into this repository (only after explicit owner authorization)
 // Writes web/data/n3-batch011-v260.js and web/data/n3-batch011-v260-examples.js and wires them into

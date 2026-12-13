@@ -126,7 +126,9 @@ function sourceIndex(){
 }
 function screen(){
  if(cache)return cache;
- const master=require('./master-vocabulary.js').entries,find=sourceIndex(),byId=new Map(master.map(e=>[e.id,e]));
+ // The screen covers the corpus as reviewed on V260-HEADWORD-SHEET-001..003 (V000001–V005740); later words get their
+ // headword decided on their own review sheet (v2.60 F26-005: とんかつ is kana-first there).
+ const master=require('./master-vocabulary.js').entries.filter(e=>e.id<='V005740'),find=sourceIndex(),byId=new Map(master.map(e=>[e.id,e]));
  const kanji=master.filter(e=>KANJI.test(e.japanese)),marked=[],settled=[],unmatched=[];
  for(const e of kanji){const r=find(e);if(!r){unmatched.push(e.id);continue;}
   if(!(r.misc||[]).includes('uk'))continue;(e.spellingNote?settled:marked).push({e,r});}

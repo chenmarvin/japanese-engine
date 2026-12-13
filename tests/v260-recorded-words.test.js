@@ -43,7 +43,35 @@ assert.strictEqual(ex('得する').meanings['zh-TW'],'獲利；得到好處；�
 const pkg=require('../web/data/v260-promotion.js').prepare();
 assert.deepStrictEqual([pkg.planned,pkg.ready,pkg.allReady,pkg.firstId,pkg.lastId],[4,4,true,'V005741','V005744']);
 assert.deepStrictEqual(pkg.records.find(r=>r.entry.japanese==='とんかつ').entry.alsoWritten,['豚カツ','トンカツ']);
-assert(!master.some(e=>['夏バテ','とんかつ','損する','得する'].includes(e.japanese)),'not in Master before promotion');
+// Promoted 2026-12-13 on owner authorization ("Yes") by scripts/v260-promote.js: Master holds exactly the package.
+const C=require('./helpers/current-corpus.js');assert(C.promotedV260,'v2.60 batch promoted');
+const MV=require('../web/data/master-vocabulary.js'),added=master.filter(e=>e.id>'V005740');
+assert.strictEqual(master.length,5744);assert.strictEqual(MV.corpusId,'JE-MASTER-VOCABULARY-N3-5744');
+assert.deepStrictEqual({...MV.developmentExpansion},{version:'v2.60.0',level:'N3',firstId:'V005741',lastId:'V005744',count:4,targetCount:5744});
+assert.deepStrictEqual(added,pkg.records.map(r=>r.entry),'Master batch equals the gated package');
+assert.deepStrictEqual(added.map(e=>e.id+' '+e.japanese+' '+e.reviewRef),['V005741 夏バテ V260-REVIEW-SHEET-001#1','V005742 とんかつ V260-REVIEW-SHEET-001#2','V005743 損する V260-REVIEW-SHEET-001#3','V005744 得する V260-REVIEW-SHEET-001#4']);
+assert.strictEqual(new Set(master.map(e=>e.japanese+'|'+e.kana)).size,5744,'no headword-and-reading duplicate');
+const exs=require('../web/data/n3-batch011-v260-examples.js');
+assert.deepStrictEqual(exs.links.filter(l=>l.role==='primary').map(l=>l.vocabularyId+'>'+l.sentenceId),['V005741>S005741','V005742>S005742','V005743>S005743','V005744>S005744']);
+assert.strictEqual(exs.sentences[0].translations.en,'After several hot days in a row, I ended up feeling worn out by the summer heat.');
+assert.strictEqual(added[3].meanings['zh-TW'],'獲利；得到好處；買得划算');
+// Now in Master, the verbs take the owner's limits (V260 block) and the engine's ～できる potential.
+for(const v of added.slice(2)){const g=cj.generate(v),f=id=>g.find(x=>x.id===id);
+ assert(f('CF010').surface.endsWith('できる'));assert.strictEqual(f('CF010').applicability,'restricted');assert.strictEqual(f('CF011').applicability,'not-applicable');
+ assert.strictEqual(g.filter(x=>x.applicabilitySource==='owner-v260').length,v.japanese==='損する'?4:5);}
+assert.strictEqual(C.learnable,5743,'5,744 in Master; V001600 withdrawn');
+// Verb limits for the 2 promoted verbs (V260-VERB-LIMITS-SHEET-001): until accepted, the limited patterns refuse them.
+const vl=require('../web/data/v260-verb-limits.js');
+assert.deepStrictEqual(vl.rows().map(r=>r.masterId+' '+r.verb),['V005743 損する','V005744 得する']);
+const vt=ratification.parseCsv(fs.readFileSync(path.join(sheets,'V260-VERB-LIMITS-SHEET-001.csv'),'utf8'));
+assert.strictEqual(vt.length,3);for(const c of vt.slice(1))assert.strictEqual(c[vl.COLUMNS.indexOf('snapshot')],'sha256:'+vl.snapshot(vl.rows().find(r=>r.masterId===c[2])));
+if(vl.status().open){
+ assert.strictEqual(vl.effective(),null);
+ const lim=require('../web/data/v230-verb-limits-browser.js');assert(!lim.v260Confirmed&&!lim.limits.V005743&&!lim.limits.V005744,'not merged before acceptance');
+ const ge=require('../web/grammar-engine.js'),o={includeV180:true,includeV210:true,includeV220:true,includeV230:true,includeV250:true,limits:lim.limits};
+ for(const v of added.slice(2)){const ids=ge.applyAll(v,o).map(x=>x.patternId||x.grammarPatternId||x.id);
+  for(const gp of ['GP000015','GP000016','GP000029','GP000037','GP000045','GP000049','GP000064','GP000067'])assert(!ids.includes(gp),v.japanese+' '+gp+' refused without a row');}
+}
 // Conjugation sheet: 2 paradigms and 9 proposed limits; nothing applied until accepted.
 const cr=require('../web/data/v260-conjugation-review.js');
 assert.strictEqual(cr.rows().length,11);
@@ -78,4 +106,4 @@ const empty={schema:corr.SCHEMA,decisions:[]};
 const csv=ratification.toCsv({rows:corr.prepareSheet({number:9,source:empty}).rows.map((r,k)=>({...r,owner_decision:k?'REVISE':'ACCEPT',owner_note:k?'keep as 安心':''}))},corr.COLUMNS);
 const imp=corr.importSheet(csv,{reviewDate:'2026-12-13',source:empty});
 assert.deepStrictEqual(corr.status({schema:corr.SCHEMA,decisions:imp.entries}),{rows:2,decided:1,pending:1,accepted:1,rejected:0},'a REVISE note holds its row');
-console.log('PASS: v2.60 recorded words: 4 drafts pass the checks (mixed-script option; earlier results unchanged), 損できる／得できる, 3 sheets accepted and applied; promotion package 4/4 ready, not promoted');
+console.log('PASS: v2.60 recorded words: 4 drafts pass the checks (mixed-script option; earlier results unchanged), 損できる／得できる, 3 sheets accepted and applied; promoted V005741–V005744 (corpus 5,744; 5,743 learnable); verb-limit sheet '+(vl.status().open?'open':'accepted'));

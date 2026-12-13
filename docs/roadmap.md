@@ -305,10 +305,10 @@ Requirements baseline: `docs/requirements/v2.60-requirements.md` (approved 2026-
 - [x] R26-002 — Documentation alignment: README, roadmap, project memory describe v2.50.0 as released and v2.60 as current; draft release notes `docs/releases/v2.60.0.md` (2026-12-12).
 - [ ] F26-007 — Tooling: verifier on `feature/v2.60-*` (done 2026-12-12), CI through the v2.60 PR; shared pipelines with earlier outputs unchanged.
 - [x] F26-001 — Honorific and humble verbs in generated patterns: なさる/承る in `KEIGO_SKIP`; V260-KEIGO-SHEET-001 56 ACCEPT, 122 exclusions applied (2026-12-12).
-- [ ] F26-002 — "Usually kana" headword review (V260-HEADWORD-SHEET-001 onward).
+- [x] F26-002 — "Usually kana" headword review: V260-HEADWORD-SHEET-001 to 003, 91 ACCEPT, applied (2026-12-13).
 - [x] F26-003 — Usage notes UN000645–UN000655 accepted on V260-USAGE-SHEET-001 (2026-12-12).
 - [x] F26-004 — Help revisions for HT000117, HT000121, HT000126, HT000127 accepted on V260-HELP-SHEET-001 (2026-12-12).
-- [ ] F26-005 — 手数 correction; 損する, 得する, 夏バテ, 豚カツ.
+- [ ] F26-005 — 手数 corrected, V001600 安神 withdrawn, 損する/得する limits applied; 夏バテ, とんかつ, 損する, 得する promoted 2026-12-13 on owner authorization (Master 5,744). Remaining: V260-VERB-LIMITS-SHEET-001 (損する/得する), issued 2026-12-13.
 - [ ] F26-006 — Vocabulary source study (about 980 words judged; report only).
 - [ ] R26-003 — Version identity 2.60.0 (needs owner approval).
 - [ ] R26-004 — Release acceptance.

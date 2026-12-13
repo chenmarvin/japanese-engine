@@ -2900,3 +2900,28 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Corpus helper:** `tests/helpers/current-corpus.js` gains `withdrawn` and `learnable` (Master count minus owner-withdrawn records). `browser-current-corpus.test.js` checks what the app renders against `learnable` (5,739: list count, last page, Mastery new/due, workload, coverage and status lines) and the Master data against `count` (5,740).
 - **Browser check (CDP, headless):** `vocab` has 5,739 entries with no V001600. Searching 安神 or V001600 finds nothing, あんしん finds only V000622 安心, and 手数 shows the new zh-TW with the てかず guidance.
 - **Cache keys:** app.js 2603, v260-headword-display-browser.js 2601.
+
+## v2.60 — F26-005 promotion: V005741–V005744 (2026-12-13)
+
+- **Owner authorization:** asked "Do you authorize promoting 夏バテ, とんかつ, 損する and 得する into the Master vocabulary as V005741–V005744?"; the owner answered "Yes". Recorded in the header of `scripts/v260-promote.js`.
+- **Run:** `node scripts/v260-promote.js --authorized` wrote `web/data/n3-batch011-v260.js` and `n3-batch011-v260-examples.js`, and wired both into `master-vocabulary.js` and `index.html`. The result matches the rehearsal on a copy.
+  - Corpus `JE-MASTER-VOCABULARY-N3-5744`, developmentExpansion v2.60.0 (V005741–V005744, 4); previousExpansion v2.50.0.
+  - Master batch = the gated package. Core Examples S005741–S005744. No headword-and-reading duplicate.
+- **Verbs:** 損する and 得する now take the V260 owner limits (4 and 5 states, source `owner-v260`), with 損できる／得できる restricted.
+- **Test pins:**
+  - `current-corpus.js` adds `promotedV260` (count 5,744; learnable 5,743).
+  - `v250-promotion.test.js` is bound to V000001–V005740 and reads the v2.50 metadata as previousExpansion. `v240-promotion.test.js` skips its v2.40 metadata check after v2.60. `v220-promotion`, `v190-n3-level-app` (+4 N3) and `master-vocabulary` (development 4, previous 490) follow the new counts.
+  - `conjugation-sino-single-suru.test.js` lists 損する and 得する as ～できる exceptions.
+  - `v260-headwords.js` `screen()` is bound to V000001–V005740, the corpus the headword sheets reviewed; とんかつ's headword was decided on its own review sheet.
+  - `v260-recorded-words.test.js` checks the promoted state.
+- **Next:** a verb-limit sheet for 損する/得する (AC-F26-005-05); then F26-006.
+
+## v2.60 — F26-005 verb-limit sheet for 損する and 得する (2026-12-13)
+
+- **Modules:** `web/data/v260-verb-limits.js` and `scripts/v260-verb-limits.js` (status | sheet | import), ported from v2.50 (same columns, groups and snapshot); store `v260-owner-verb-limit-decisions.json`.
+- **Issued V260-VERB-LIMITS-SHEET-001 (2 rows, proposed by Claude):**
+  - **損する, NONVOL:** ないようにする and たびに ALLOW; everything else EXCLUDE.
+  - **得する, NONVOL:** ために (得するために is common) and たびに ALLOW; everything else EXCLUDE.
+  - **Both:** passive EXCLUDE (in line with CF011 being not applicable).
+- **Merge:** `scripts/v230-verb-limits.js browser` merges the v2.60 rows once they are accepted (`v260Confirmed`). Until then `v230-verb-limits-browser.js` is byte-identical, and the Grammar Engine refuses both verbs for every limited pattern: it requires a row for verbs after V003750.
+- **Observation for the owner:** the unlimited base patterns still generate both verbs, as they do for every verb (e.g. 損してください, 損したいです). The verb-limit sheet does not cover them.
