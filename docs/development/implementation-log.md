@@ -2806,3 +2806,20 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - **HT000126:** "the relationship recurs; the result need not be identical" (会うたびに印象が変わる) replaces "the same every time".
   - **HT000127:** as drafted.
 - **Tests:** the three v2.60 tests check the accepted state. 413 commands pass.
+
+## v2.60 — F26-002 headword screen; V260-HEADWORD-SHEET-001 to 003 issued (2026-12-13)
+
+- **Screen (AC-F26-002-01),** in `web/data/v260-headwords.js` `screen()`:
+  - Every Master headword containing kanji (4,693) is matched to its Source006 record, by pair and otherwise by surface. 34 have no match.
+  - **111** match a record whose entry carries JMdict's "uk" mark. The snapshot keeps `misc` per entry, not per sense, so Claude checked each mark against the Master meaning. 見る (～てみる), 犬, 所 (～ところ) and 桜 (サクラ "shill") are KEEP because the mark belongs to another sense.
+  - **23** of the 111 already carry an owner-ratified `spellingNote` from their v2.20–v2.50 review (目, 始め, 蛙, 海苔, 点く …). Those decisions stand, and the words are not put on a sheet again.
+  - **Judgement:** Claude screened the other kanji headwords by part of speech and added 3 words with no mark: だらし無い and とんでも無い (KANA-SEARCH) and 頷く (KANA-FIRST). Most words usually written in kana that Master has (たくさん, みかん, ねずみ …) already have kana headwords.
+  - **Result:** 91 candidates. Claude proposes KEEP for 67, KANA-FIRST for 19 and KANA-SEARCH for 5 (執拗い, 如何にも, 颯と, だらし無い, とんでも無い).
+  - **KANA-FIRST (19):** 葉書, 幾ら, 幾つ, 色々, 可愛い, お巡りさん, 側 (そば), 煙草, 詰まらない, 煩い, 止める (やめる), お絞り, お袋, 溢れる, 怠い, 易い (suffix), 家 (うち), 御 (ご), 頷く.
+- **Sheets (AC-F26-002-02):** `docs/reviews/owner-sheets/V260-HEADWORD-SHEET-001` to `003` (31 + 31 + 29 rows). Each row shows the Master meaning in both languages, the Source006 evidence, Claude's proposal, what the learner would see (`shown_as`) and the reason.
+  - **Owner decision:** ACCEPT (take Claude's proposal), or KEEP, KANA-FIRST or KANA-SEARCH to choose differently.
+  - **Holding rule:** a decision with a note holds the row until `NOTE_DISPOSITIONS` records the outcome. `effective()` is null until every row is decided.
+  - **Script:** `node scripts/v260-headwords.js status | issue | sheet | import FILE --date D`. The store is `web/data/v260-owner-headword-decisions.json`.
+- **Not yet applied:** nothing is learner-facing. After the sheets return, the accepted changes become a ratified display field (OD-4 a). Master `japanese`, IDs, readings, meanings and links stay unchanged, and search keeps the old headword (AC-F26-002-03/04).
+- **Found, outside F26-002:** V001600 is headed 安神, the wrong kanji. Its learner-facing gloss reads "source gloss: peace of mind (kanji and reading require verification)", and it duplicates V000622 安心. It came from v1.70 (V170-OWNER-SHEET-011#16). It needs an owner decision, for example a correction row with the F26-005 手数 sheet.
+- **Tests:** `tests/v260-headwords.test.js` (registered).
