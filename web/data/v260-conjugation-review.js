@@ -47,8 +47,25 @@ function history(source){if(!source||source.schema!==SCHEMA||!Array.isArray(sour
 const storeData=fs.existsSync(STORE)?JSON.parse(fs.readFileSync(STORE,'utf8')):{schema:SCHEMA,decisions:[]};
 function latest(source=storeData){const m=new Map();for(const e of history(source))m.set(e.item,e);return m;}
 // Notes on REVISE (or on ACCEPT) are disposed here, keyed 'SHEET-ID:item', before a row counts as confirmed (kinds as
-// v2.50: CONFIRMED, TEXT_REVISED, FORM_CORRECTED). Empty until V260-CONJUGATION-SHEET-001 returns.
-const NOTE_DISPOSITIONS=freeze(new Map([]));
+// v2.50: CONFIRMED, TEXT_REVISED, FORM_CORRECTED).
+// 2026-12-13: V260-CONJUGATION-SHEET-001 returned, 11 ACCEPT, every row with a note.
+const S1='V260-CONJUGATION-SHEET-001:';
+const NOTE_DISPOSITIONS=freeze(new Map([
+ [S1+'損する:paradigm',{kind:'CONFIRMED',summary:'The regular modern する pattern (cf. 損をする) is right. Base paradigm only: the individual states (rows 3, 5, 8, 9) govern practice; do not drill every form without context.'}],
+ [S1+'得する:paradigm',{kind:'CONFIRMED',summary:'Modern する pattern (得しない, 得すれば, 得できる) is right. Owner: do not label 得さない as an established older variant without evidence (the row reason said so; it is not learner-facing and is withdrawn here). Rows 4, 6, 7, 10, 11 govern practice.'}],
+ [S1+'損する:CF010',{kind:'CONFIRMED',summary:'Restricted. Guidance: for the possibility of loss prefer 損する可能性がある; 損をすることができる only when intentional loss is meant.'}],
+ [S1+'得する:CF010',{kind:'TEXT_REVISED',summary:'Restricted kept; the owner replaces the notes (no categorical spoken/written claim).',
+  ja:'「得できる」は可能形として作れますが、文脈に応じて「得をすることができる」や「得をする」などの表現も自然です。',
+  zh:'「得できる」在形式上可作為可能形，但依語境也可自然地使用「得をすることができる」或「得をする」等表達。',
+  en:'得できる can be formed as a potential; depending on the context, 得をすることができる or 得をする may be more natural.'}],
+ [S1+'損する:CF011',{kind:'CONFIRMED',summary:'Not applicable as an ordinary direct-passive drill; a pedagogical exclusion, not a ban on contextual indirect passives. 損をさせられる and 損させられる both convey being made to lose.'}],
+ [S1+'得する:CF011',{kind:'CONFIRMED',summary:'Not applicable as an ordinary direct-passive drill; indirect passives and honorific ～される can occur in specific contexts.'}],
+ [S1+'得する:CF013',{kind:'CONFIRMED',summary:'Restricted; kept for recognition; distinguish from the causative 得させる.'}],
+ [S1+'損する:CF014',{kind:'CONFIRMED',summary:'Restricted; valid in concessive (いくら損しようと) and deliberate-sacrifice contexts.'}],
+ [S1+'損する:CF015',{kind:'CONFIRMED',summary:'Restricted; grammatical but usually pragmatically odd.'}],
+ [S1+'得する:CF015',{kind:'CONFIRMED',summary:'Restricted. Guidance: an incentive may use 得をしよう or お得に買おう (not literal equivalents).'}],
+ [S1+'得する:CF017',{kind:'CONFIRMED',summary:'Restricted; 損するな is the more natural ordinary warning.'}]
+].map(([k,v])=>[k,freeze(v)])));
 const disposition=(e,r)=>e?NOTE_DISPOSITIONS.get(e.sheetId+':'+r.item):undefined;
 // A row is confirmed when the owner decided it, any note is disposed, and the row still shows what was issued, or, for a
 // FORM_CORRECTED row, exactly the corrected output.

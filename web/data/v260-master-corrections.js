@@ -23,7 +23,9 @@
   ['V002844','zh-TW','設法；總算；好不容易','設法；想辦法；好不容易（依語境）','V260-HEADWORD-SHEET-003#15'],
   ['V003164','zh-TW','一起；共同','一起；共同；兩者都（依語境）','V260-HEADWORD-SHEET-003#20'],
   ['V003631','en','bean; pea; soybean','bean; legume (including peas and soybeans)','V260-HEADWORD-SHEET-003#27'],
-  ['V003631','zh-TW','豆子','豆子；豆類','V260-HEADWORD-SHEET-003#27']
+  ['V003631','zh-TW','豆子','豆子；豆類','V260-HEADWORD-SHEET-003#27'],
+  // F26-005 (AC-F26-005-01): accepted on the correction sheet.
+  ['V005017','zh-TW','麻煩；費事','麻煩；費事；（將棋、圍棋等的）步數','V260-CORRECTION-SHEET-001#1']
  ];
  const rows=Object.freeze(ROWS.map(([masterId,lang,from,to,ref])=>Object.freeze({masterId,lang,from,to,ref})));
  const byId={};for(const r of rows)(byId[r.masterId]=byId[r.masterId]||[]).push(r);

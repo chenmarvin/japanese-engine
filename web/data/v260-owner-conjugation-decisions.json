@@ -1,4 +1,126 @@
 {
- "schema": "V260-OWNER-CONJUGATION-DECISIONS-1",
- "decisions": []
+  "schema": "V260-OWNER-CONJUGATION-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V260-CONJUGATION-SHEET-001",
+      "sheetRow": 1,
+      "item": "損する:paradigm",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-13",
+      "snapshot": "f0066f7d9d0914ab50ad9dfa831045a1ad93837af1eb00de3cb8092cde71a9a5",
+      "ownerNote": "Accept with clarification; the 17 generated spellings/readings are the appropriate regular modern する pattern for 損する (cf. 損をする), rather than blindly applying a single-kanji special conjugation rule. 損できる is a morphologically possible potential, not normal productive vocabulary. Treat this row as the base paradigm and apply rows 3, 5, 8 and 9 as higher-priority practice restrictions; applicable does not override the individual states. The passive is not an ordinary direct passive. Do not drill every displayed form without context."
+    },
+    {
+      "sheetId": "V260-CONJUGATION-SHEET-001",
+      "sheetRow": 2,
+      "item": "得する:paradigm",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-13",
+      "snapshot": "bdab286f58ad7ac45ad637158b02011f3654ea836c5b6eba6725668f10a7cbc7",
+      "ownerNote": "Accept with clarification; the 17 generated spellings/readings are appropriate as the modern する-pattern paradigm for 得する (cf. 得をする); 得しない, 得すれば and 得できる are the intended modern pattern. Do not label 得さない as an established older variant without evidence. Apply the individual states in rows 4, 6, 7, 10 and 11 rather than treating the entire paradigm as available for drills. No claim that all generated forms are frequent."
+    },
+    {
+      "sheetId": "V260-CONJUGATION-SHEET-001",
+      "sheetRow": 3,
+      "item": "損する:CF010",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-13",
+      "snapshot": "a69050e4ea61bc7d72ff87b2ebf54c91547e95e0941df9a1af665e85332303d9",
+      "ownerNote": "Accept; restricted is appropriate. 損できる is morphologically interpretable but rarely needed as a standalone potential; 損をすることができる is an explicit paraphrase when intentional loss is genuinely intended. For ordinary possibility of loss, prefer 損する可能性がある; this is not the same as ability. All three notes match; restricted does not mean impossible."
+    },
+    {
+      "sheetId": "V260-CONJUGATION-SHEET-001",
+      "sheetRow": 4,
+      "item": "得する:CF010",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-13",
+      "snapshot": "6ef6d6dd07ce8ff7c5cd9ec4402f8211d11de1e46c2634abc579e7d57ff610f2",
+      "ownerNote": "Accept with correction; keep restricted and the display 得できる（とくできる） as a structurally possible form. Avoid an unsupported categorical spoken-versus-written frequency distinction. Replace note_ja with 「『得できる』は可能形として作れますが、文脈に応じて『得をすることができる』や『得をする』などの表現も自然です。」, note_zh_tw with 「『得できる』在形式上可作為可能形，但依語境也可自然地使用『得をすることができる』或『得をする』等表達。」, and note_en with \"得できる can be formed as a potential; depending on the context, 得をすることができる or 得をする may be more natural.\" Do not treat the latter simple verb as an exact substitute for ability in every context."
+    },
+    {
+      "sheetId": "V260-CONJUGATION-SHEET-001",
+      "sheetRow": 5,
+      "item": "損する:CF011",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-13",
+      "snapshot": "7e82435689cbade313d13f5809bda2af51325b9db9fd2250f23b46d9b8511577",
+      "ownerNote": "Accept with clarification; not-applicable for the ordinary direct-passive drill because 損する is normally intransitive. This is a pedagogical exclusion, not a blanket ban on a contextual indirect/adversative passive or honorific construction. The natural causative-passive option 損をさせられる conveys being made to incur a loss; 損させられる is also possible. Preserve the bilingual wording about ordinary use."
+    },
+    {
+      "sheetId": "V260-CONJUGATION-SHEET-001",
+      "sheetRow": 6,
+      "item": "得する:CF011",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-13",
+      "snapshot": "373ee0f9272c0db9d749012878de2ce2e5b5f4ef43c2f23268e7a8b101c4b3a0",
+      "ownerNote": "Accept with clarification; not-applicable for the ordinary direct-passive drill. 得する is normally intransitive, but indirect/adversative passives and honorific ～される can occur in sufficiently specific contexts; do not teach that 得される is structurally impossible. The notes correctly qualify ordinary usage."
+    },
+    {
+      "sheetId": "V260-CONJUGATION-SHEET-001",
+      "sheetRow": 7,
+      "item": "得する:CF013",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-13",
+      "snapshot": "5f124b87fec6093c4893de444fdb1675854c8825dd7a2ea6dc196fe929ab9b89",
+      "ownerNote": "Accept; restricted is appropriate for 得させられる: being compelled to gain is semantically unusual, although a special context can license it. Keep the surface and kana for recognition; do not confuse it with 得させる (causative). The notes match."
+    },
+    {
+      "sheetId": "V260-CONJUGATION-SHEET-001",
+      "sheetRow": 8,
+      "item": "損する:CF014",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-13",
+      "snapshot": "e5e9174810333abe701e573e5c5b76c2a4ed191bb29fcfa68a4e2ab21503a312",
+      "ownerNote": "Accept with clarification; keep restricted for the isolated intentional volitional 損しよう. It is grammatically valid and can be natural in concessive constructions, e.g. いくら損しようと (no matter how much one loses), or deliberate sacrifice contexts. Notes in all languages already signal the key exception; no blanket prohibition."
+    },
+    {
+      "sheetId": "V260-CONJUGATION-SHEET-001",
+      "sheetRow": 9,
+      "item": "損する:CF015",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-13",
+      "snapshot": "e77a3cddf7413887ea04516d027a20c8365c71744ee6ac3864ea7969d17a19c0",
+      "ownerNote": "Accept; restricted is appropriate. 損しろ is a grammatical imperative but commanding someone to incur a loss is usually pragmatically odd; possible in special contexts. The Japanese, Traditional Chinese and English notes match."
+    },
+    {
+      "sheetId": "V260-CONJUGATION-SHEET-001",
+      "sheetRow": 10,
+      "item": "得する:CF015",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-13",
+      "snapshot": "95a7e42519500b3430f40150bc6722ccbc53b7477da58f78eb39ba9eededb8a8",
+      "ownerNote": "Accept; restricted is appropriate. 得しろ is grammatically possible but a blunt/unnatural ordinary instruction to benefit; an incentive-oriented instruction may instead use 得をしよう or お得に買おう depending on speaker intent (not literal imperative equivalents). The bilingual notes match."
+    },
+    {
+      "sheetId": "V260-CONJUGATION-SHEET-001",
+      "sheetRow": 11,
+      "item": "得する:CF017",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-13",
+      "snapshot": "e151fe05ac2be709a636eb1661314518ebc2b270eb2214cf685a44f0e50df7ac",
+      "ownerNote": "Accept; restricted is appropriate for 得するな. It is a valid negative command but ordinarily odd outside a specific context forbidding someone from gaining an unfair advantage. 損するな is a more natural ordinary warning. Keep the surface and reading, not a context-free drill."
+    }
+  ]
 }

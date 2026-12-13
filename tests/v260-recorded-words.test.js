@@ -33,11 +33,30 @@ assert.strictEqual(hx(require('../web/data/v250-effective-entries.js').prepare()
 const review=require('../web/data/v260-review-sheets.js');
 const t=ratification.parseCsv(fs.readFileSync(path.join(sheets,'V260-REVIEW-SHEET-001.csv'),'utf8'));
 assert.strictEqual(t.length,5);assert.strictEqual(t[2][3],'とんかつ');assert.strictEqual(t[2][t[0].indexOf('alternate_spelling')],'豚カツ、トンカツ');
-assert.strictEqual(review.readStore().decisions.length===0?require('../web/data/v260-promotion.js').prepare().planned:0,0);
+// 2026-12-13: V260-REVIEW-SHEET-001, 4 ACCEPT; 夏バテ and 得する take the owner's wording; the package is ready, not promoted.
+const eff=require('../web/data/v260-effective-entries.js').prepare();
+assert.strictEqual(eff.accepted,4);assert.strictEqual(eff.checks.blocked,0);
+const ex=h=>eff.entries.find(e=>e.headword===h);
+assert.strictEqual(ex('夏バテ').example.en,'After several hot days in a row, I ended up feeling worn out by the summer heat.');
+assert.strictEqual(ex('夏バテ').example['zh-TW'],'連日炎熱，我熱得沒精神了。');assert.deepStrictEqual(ex('夏バテ').alternateSpelling,['夏ばて']);
+assert.strictEqual(ex('得する').meanings['zh-TW'],'獲利；得到好處；買得划算');
+const pkg=require('../web/data/v260-promotion.js').prepare();
+assert.deepStrictEqual([pkg.planned,pkg.ready,pkg.allReady,pkg.firstId,pkg.lastId],[4,4,true,'V005741','V005744']);
+assert.deepStrictEqual(pkg.records.find(r=>r.entry.japanese==='とんかつ').entry.alsoWritten,['豚カツ','トンカツ']);
 assert(!master.some(e=>['夏バテ','とんかつ','損する','得する'].includes(e.japanese)),'not in Master before promotion');
 // Conjugation sheet: 2 paradigms and 9 proposed limits; nothing applied until accepted.
 const cr=require('../web/data/v260-conjugation-review.js');
-assert.strictEqual(cr.rows().length,11);assert.deepStrictEqual(cr.acceptedOverrides(),{});
+assert.strictEqual(cr.rows().length,11);
+// 2026-12-13: V260-CONJUGATION-SHEET-001, 11 ACCEPT; 9 states applied to the V260 block (得する CF010 with the owner's notes).
+assert.deepStrictEqual(cr.status(),{listed:11,confirmed:11,pending:0,open:false});
+const ov=cr.acceptedOverrides();assert.deepStrictEqual(Object.keys(ov).sort(),['得する','損する']);
+assert.strictEqual(Object.values(ov).reduce((n,x)=>n+Object.keys(x).length,0),9);
+assert.strictEqual(ov['得する'].CF010[3],'得できる can be formed as a potential; depending on the context, 得をすることができる or 得をする may be more natural.');
+const appl=fs.readFileSync(path.join(root,'web','conjugation-applicability.js'),'utf8');
+assert(appl.includes('const V260_OVERRIDES=Object.freeze('+JSON.stringify(ov)+');'),'run node scripts/v260-conjugation-sheet.js apply');
+const ap=require('../web/conjugation-applicability.js'),st=(j,k,f)=>ap.evaluate({japanese:j,kana:k,pos:'V3'},f);
+assert.deepStrictEqual([st('損する','そんする','CF010').state,st('損する','そんする','CF011').state,st('損する','そんする','CF017').state,st('得する','とくする','CF014').state],['restricted','not-applicable','applicable','applicable']);
+assert.strictEqual(st('得する','とくする','CF013').source,'owner-v260');
 const ct=ratification.parseCsv(fs.readFileSync(path.join(sheets,'V260-CONJUGATION-SHEET-001.csv'),'utf8'));
 assert.strictEqual(ct.length,12);for(const c of ct.slice(1))assert.strictEqual(c[cr.COLUMNS.indexOf('snapshot')],'sha256:'+cr.snapshot(cr.rows().find(r=>r.item===c[3])));
 assert(/損できる（そんできる）/.test(cr.rows()[0].proposed)&&!/[損得]せられる/.test(cr.rows()[0].proposed+cr.rows()[1].proposed));
@@ -47,9 +66,16 @@ assert.deepStrictEqual(corr.rows().map(r=>r.masterId+' '+r.change),['V005017 mea
 assert.strictEqual(corr.rows()[0].from,'麻煩；費事');assert(!/[ぁ-ヿ]/.test(corr.rows()[0].to));
 const rt=ratification.parseCsv(fs.readFileSync(path.join(sheets,'V260-CORRECTION-SHEET-001.csv'),'utf8'));
 assert.strictEqual(rt.length,3);for(const c of rt.slice(1))assert.strictEqual(c[corr.COLUMNS.indexOf('snapshot')],'sha256:'+corr.snapshot(corr.rows().find(r=>r.masterId===c[2])));
-if(!corr.history().length)assert.strictEqual(corr.accepted().length,0);
+// 2026-12-13: V260-CORRECTION-SHEET-001, 2 ACCEPT with notes (the 安神 rationale corrected by the owner; withdrawal as proposed).
+assert.deepStrictEqual(corr.status(),{rows:2,decided:2,pending:0,accepted:2,rejected:0});
+const mc=require('../web/data/v260-master-corrections.js'),te=master.find(e=>e.id==='V005017');
+assert.strictEqual(te.meanings['zh-TW'],'麻煩；費事','released record unchanged');assert.strictEqual(mc.apply(te).meanings['zh-TW'],'麻煩；費事；（將棋、圍棋等的）步數');
+assert.deepStrictEqual(require('../web/data/v260-headword-display-browser.js').byMaster.V001600,{withdrawn:true});
+assert(master.some(e=>e.id==='V001600'),'withdrawn, not deleted');
+assert(/\.filter\(v=>!\(\(\(globalThis\.JapaneseV260HeadwordDisplay/.test(fs.readFileSync(path.join(root,'web','app.js'),'utf8')),'app.js hides withdrawn records');
+assert(/安神（あんしん） is a rare, attested alternate spelling of 安心/.test(corr.NOTE_DISPOSITIONS['V260-CORRECTION-SHEET-001#2'].summary));
 const empty={schema:corr.SCHEMA,decisions:[]};
-const csv=ratification.toCsv({rows:corr.prepareSheet({source:empty}).rows.map((r,k)=>({...r,owner_decision:k?'REVISE':'ACCEPT',owner_note:k?'keep as 安心':''}))},corr.COLUMNS);
+const csv=ratification.toCsv({rows:corr.prepareSheet({number:9,source:empty}).rows.map((r,k)=>({...r,owner_decision:k?'REVISE':'ACCEPT',owner_note:k?'keep as 安心':''}))},corr.COLUMNS);
 const imp=corr.importSheet(csv,{reviewDate:'2026-12-13',source:empty});
 assert.deepStrictEqual(corr.status({schema:corr.SCHEMA,decisions:imp.entries}),{rows:2,decided:1,pending:1,accepted:1,rejected:0},'a REVISE note holds its row');
-console.log('PASS: v2.60 recorded words: 4 drafts pass the checks (mixed-script option; earlier results unchanged), 損できる／得できる, 3 sheets issued, nothing applied or promoted');
+console.log('PASS: v2.60 recorded words: 4 drafts pass the checks (mixed-script option; earlier results unchanged), 損できる／得できる, 3 sheets accepted and applied; promotion package 4/4 ready, not promoted');

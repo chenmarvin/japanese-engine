@@ -2874,3 +2874,29 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - promotion needs the owner's authorization;
   - verb-limit rows for 損する and 得する follow promotion.
 - **Tests:** `tests/v260-recorded-words.test.js` (registered). `tests/v250-selection.test.js` asserted that 損する is still flagged as an unhandled class; it now uses 愛する (vs-s), which is still unhandled. All 415 commands pass.
+
+## v2.60 — F26-005 sheets returned and applied (2026-12-13)
+
+- **Owner:** "The sheets are done." Imported with `--date 2026-12-13`; every row ACCEPT, every row with a note. No `Zone.Identifier` files committed.
+- **V260-CORRECTION-SHEET-001 (2):**
+  - **Row 1, 手数:** as proposed; joins `v260-master-corrections.js` (ref V260-CORRECTION-SHEET-001#1). V005017 in Master is unchanged.
+  - **Row 2, 安神:** withdrawal as proposed, with the rationale corrected by the owner. 安神（あんしん） is a rare, attested alternate spelling of 安心 and a Kampo / Chinese-medicine term, so the evidence's claim "not a Japanese word" is withdrawn in `NOTE_DISPOSITIONS`. The entry goes because of its placeholder example, mismatched kana and unverified gloss.
+  - **How the withdrawal works:** `v260-headwords.js` `effective()` marks it `withdrawn` in the display file, and `web/app.js` leaves withdrawn records out of `vocab`. Every list, search, practice, session and example lookup reads `vocab`, so S001600 disappears with it. Master, S001600 and stored practice history are untouched. No specialist entry is added.
+- **V260-REVIEW-SHEET-001 (4):** `v260-owner-note-revisions.js` REVIEW applies the owner's wording.
+  - 夏バテ: example en and zh-TW; 夏ばて kept as an alternate spelling ("retain … as a valid alternate").
+  - 得する: zh-TW 獲利；得到好處；買得划算.
+  - とんかつ and 損する: as drafted.
+  - Guidance for later: teach 損をする and 得をする.
+  - The effective entries pass the checks. The promotion package is 4/4 ready (V005741–V005744, S005741–S005744).
+- **V260-CONJUGATION-SHEET-001 (11):**
+  - Paradigms confirmed, with the guidance not to drill every form without context.
+  - The owner also says not to call 得さない an established older variant without evidence: that wording was only in the row reason (not learner-facing) and is recorded as withdrawn.
+  - 得する CF010 takes the owner's ja / zh-TW / en notes. The other 8 limits are as proposed.
+  - `node scripts/v260-conjugation-sheet.js apply` wrote 9 states (2 verbs) into the V260 block. They take effect once the verbs are in Master.
+- **Promotion:** `scripts/v260-promote.js`, ported from v2.50, wires `n3-batch011-v260.js` and its examples (corpus N3-5744). A `--rehearse` on a copy promoted all 4. In that copy, `evaluate()` gave the sheet's states with source `owner-v260`, including the owner note on 得できる. Not run on this repository: owner authorization pending.
+- **Tests:**
+  - `v260-recorded-words.test.js` now checks the decided state.
+  - `v260-headwords.test.js` counts 25 display entries (V001600 withdrawn) and limits its meaning-correction checks to the headword-sheet rows.
+- **Corpus helper:** `tests/helpers/current-corpus.js` gains `withdrawn` and `learnable` (Master count minus owner-withdrawn records). `browser-current-corpus.test.js` checks what the app renders against `learnable` (5,739: list count, last page, Mastery new/due, workload, coverage and status lines) and the Master data against `count` (5,740).
+- **Browser check (CDP, headless):** `vocab` has 5,739 entries with no V001600. Searching 安神 or V001600 finds nothing, あんしん finds only V000622 安心, and 手数 shows the new zh-TW with the てかず guidance.
+- **Cache keys:** app.js 2603, v260-headword-display-browser.js 2601.

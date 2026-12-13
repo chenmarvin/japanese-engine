@@ -11,7 +11,10 @@ const promotedV220=promotedV200&&fs.existsSync(path.join(data,'n3-batch008-v220.
 const promotedV240=promotedV220&&fs.existsSync(path.join(data,'n3-batch009-v240.js'));
 const promotedV250=promotedV240&&fs.existsSync(path.join(data,'n3-batch010-v250.js'));
 const count=promotedV250?5740:promotedV240?5250:promotedV220?4500:promotedV200?3750:promotedV190?3000:promoted?2000:1500;
-module.exports=Object.freeze({promoted,promotedV190,promotedV200,promotedV220,promotedV240,promotedV250,count,lastId:'V'+String(count).padStart(6,'0'),lastSentenceId:'S'+String(count).padStart(6,'0'),
+// v2.60 F26-005: records the owner withdrew stay in Master (count) but the app does not offer them (learnable).
+const withdrawn=Object.entries((require(path.join(data,'v260-headword-display-browser.js')).byMaster)||{}).filter(([,x])=>x.withdrawn).map(([id])=>id).sort();
+const learnable=count-withdrawn.filter(id=>id<='V'+String(count).padStart(6,'0')).length;
+module.exports=Object.freeze({withdrawn,learnable,promoted,promotedV190,promotedV200,promotedV220,promotedV240,promotedV250,count,lastId:'V'+String(count).padStart(6,'0'),lastSentenceId:'S'+String(count).padStart(6,'0'),
  corpusId:promotedV250?'JE-MASTER-VOCABULARY-N3-5740':promotedV240?'JE-MASTER-VOCABULARY-N3-5250':promotedV220?'JE-MASTER-VOCABULARY-N3-4500':promotedV200?'JE-MASTER-VOCABULARY-N3-3750':promotedV190?'JE-MASTER-VOCABULARY-N3-3000':'JE-MASTER-VOCABULARY-N4-'+count,
  batchFiles:[...(promoted?['n4-batch005-v170.js']:[]),...(promotedV190?['n3-batch006-v190.js']:[]),...(promotedV200?['n3-batch007-v200.js']:[]),...(promotedV220?['n3-batch008-v220.js']:[]),...(promotedV240?['n3-batch009-v240.js']:[]),...(promotedV250?['n3-batch010-v250.js']:[])],
  exampleFiles:[...(promoted?['n4-batch005-v170-examples.js']:[]),...(promotedV190?['n3-batch006-v190-examples.js']:[]),...(promotedV200?['n3-batch007-v200-examples.js']:[]),...(promotedV220?['n3-batch008-v220-examples.js']:[]),...(promotedV240?['n3-batch009-v240-examples.js']:[]),...(promotedV250?['n3-batch010-v250-examples.js']:[])]});

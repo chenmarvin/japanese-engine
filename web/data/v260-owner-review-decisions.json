@@ -1,4 +1,61 @@
 {
  "schema": "V260-OWNER-REVIEW-DECISIONS-1",
- "decisions": []
+ "decisions": [
+  {
+   "sheetId": "V260-REVIEW-SHEET-001",
+   "sheetRow": 1,
+   "order": 1,
+   "entryId": "1610990",
+   "headword": "夏バテ",
+   "kana": "なつばて",
+   "snapshot": "443734c9f4154c27",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept with correction; 夏バテ（なつばて）, natsubate, N with する use, and the N3 provisional placement are appropriate. The sense, Japanese sentence and kana are accurate. Refine example_en to \"After several hot days in a row, I ended up feeling worn out by the summer heat.\" Refine example_zh_tw to 「連日炎熱，我熱得沒精神了。」 Retain 夏バテ as the learner display and 夏ばて as a valid alternate; keep バテ in katakana in the example reading.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-13"
+  },
+  {
+   "sheetId": "V260-REVIEW-SHEET-001",
+   "sheetRow": 2,
+   "order": 2,
+   "entryId": "1457410",
+   "headword": "とんかつ",
+   "kana": "とんかつ",
+   "snapshot": "523d97af57ee3648",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; とんかつ, tonkatsu, N, provisional N3, and the kana-first display with 豚カツ/トンカツ as alternates are appropriate. The Japanese and its reading are natural, and both translations correctly describe the lunch set meal. All three spellings are commonly encountered.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-13"
+  },
+  {
+   "sheetId": "V260-REVIEW-SHEET-001",
+   "sheetRow": 3,
+   "order": 3,
+   "entryId": "1610150",
+   "headword": "損する",
+   "kana": "そんする",
+   "snapshot": "2af2f475660fa091",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept with clarification; 損する（そんする）, sonsuru, V3, the provisional N3 placement and both glosses are accurate. The example and its bilingual translations are natural; 損しました is the correct modern polite past. Teach also 損をする as an ordinary equivalent. The separate conjugation sheet's form restrictions govern practice.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-13"
+  },
+  {
+   "sheetId": "V260-REVIEW-SHEET-001",
+   "sheetRow": 4,
+   "order": 4,
+   "entryId": "1610510",
+   "headword": "得する",
+   "kana": "とくする",
+   "snapshot": "e60f8df63885f958",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept with correction; 得する（とくする）, tokusuru, V3, provisional N3 and the Japanese example are correct. The kana and both translations match. Refine meaning_zh_tw to 「獲利；得到好處；買得划算」 because 佔便宜 can suggest taking advantage of others, which is not inherent in the Japanese. Also teach 得をする as a natural equivalent.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-13"
+  }
+ ]
 }

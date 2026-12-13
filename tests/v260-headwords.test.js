@@ -42,13 +42,14 @@ if(store.decisions.length){
  assert.deepStrictEqual(disp.V000421,{display:'KANA-FIRST',kana:'たばこ',kanji:'煙草'});
  assert.deepStrictEqual(disp.V001572,{display:'KANA-SEARCH',kana:'しつこい',kanji:'執拗い'});
  assert.deepStrictEqual(disp.V001730,{display:'KANA-FIRST',kana:'ご',kanji:'御',posDisplay:'prefix'});
- assert.strictEqual(Object.keys(disp).length,24);
+ assert.strictEqual(Object.keys(disp).length,25);assert.deepStrictEqual(disp.V001600,{withdrawn:true},'F26-005 withdrawal');
 }
 // Owner-ratified meaning corrections from the notes (16 field changes on 12 records; おしぼり worded by Claude to the note), shown to learners through app.js; the
 // canonical records stay as released.
 const corr=require('../web/data/v260-master-corrections.js');
-assert.strictEqual(corr.rows.length,16);assert.strictEqual(new Set(corr.rows.map(r=>r.masterId)).size,12);
-for(const c of corr.rows){const e=byId.get(c.masterId);assert.strictEqual(e.meanings[c.lang],c.from,c.ref+': canonical record unchanged');
+const hwRows=corr.rows.filter(r=>/^V260-HEADWORD-SHEET-/.test(r.ref));
+assert.strictEqual(hwRows.length,16);assert.strictEqual(new Set(hwRows.map(r=>r.masterId)).size,12);
+for(const c of hwRows){const e=byId.get(c.masterId);assert.strictEqual(e.meanings[c.lang],c.from,c.ref+': canonical record unchanged');
  assert.strictEqual(corr.apply(e).meanings[c.lang],c.to);assert.strictEqual(corr.original(corr.apply(e)).meanings[c.lang],c.from);
  const note=hw.latest().get(c.masterId);assert(note&&(note.ownerNote.includes(c.to.split('；')[0])||c.lang==='en'||c.masterId==='V001534'),c.ref+' text comes from the owner note');
  assert.strictEqual(note.sheetId+'#'+note.sheetRow,c.ref);}
@@ -58,7 +59,7 @@ assert.throws(()=>corr.apply({id:'V003631',meanings:{en:'x','zh-TW':'豆子'}}),
 for(const r of s.rows){const e=byId.get(r.id);assert.strictEqual(e.japanese,r.headword);assert.strictEqual(e.kana,r.kana);}
 const html=fs.readFileSync(path.join(root,'web','index.html'),'utf8'),app=fs.readFileSync(path.join(root,'web','app.js'),'utf8');
 assert(html.indexOf('data/v260-master-corrections.js')>0&&html.indexOf('data/v260-master-corrections.js')<html.indexOf('app.js?v='));
-assert(/^\/\/ v2\.60[^\n]*\n[^\n]*\nconst vocab=\(c=>c\?globalThis\.JapaneseMasterVocabulary\.entries\.map\(c\.apply\)/.test(app),'app.js applies the corrections');
+assert(/\nconst vocab=\(c=>\(c\?globalThis\.JapaneseMasterVocabulary\.entries\.map\(c\.apply\)/.test('\n'+app),'app.js applies the corrections');
 assert(html.indexOf('data/v260-headword-display-browser.js')>0&&html.indexOf('data/v260-headword-display-browser.js')<html.indexOf('app.js?v='));
 assert(/matched\(headword\(v\)\)/.test(app)&&/headwordAlternatePanel\(v\)/.test(app)&&/v\.japanese,\n/.test(app),'list shows the display headword; search keeps v.japanese');
 assert(app.includes('v.baseForm===v.japanese?headword(v):v.baseForm'),'the base form line does not show a search-only kanji');

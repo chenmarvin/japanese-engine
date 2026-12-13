@@ -36,8 +36,15 @@ function validate(e){
 function history(source){const s=readStore(source);if(s.schema!==SCHEMA||!Array.isArray(s.decisions))throw new Error('Unsupported owner correction store');return freeze(s.decisions.map(e=>validate(JSON.parse(JSON.stringify(e)))));}
 function latest(source){const m=new Map();for(const e of history(source))m.set(e.masterId+'|'+e.change,e);return m;}
 // A note (or REVISE) holds the row until NOTE_DISPOSITIONS ('SHEET#row') records the outcome: {kind:'NO_CHANGE'} (as
-// proposed), {kind:'REVISED', to} (owner wording) or {kind:'REJECTED'}. Empty until the sheet returns.
-const NOTE_DISPOSITIONS=freeze({});
+// proposed), {kind:'REVISED', to} (owner wording) or {kind:'REJECTED'}.
+// 2026-12-13: V260-CORRECTION-SHEET-001 returned, 2 ACCEPT with notes.
+const NOTE_DISPOSITIONS=freeze({
+ 'V260-CORRECTION-SHEET-001#1':{kind:'NO_CHANGE',summary:'As proposed. Guidance: the board-game move count is usually read てかず; keep the sense-dependent reading guidance in the English meaning and UN000644.'},
+ 'V260-CORRECTION-SHEET-001#2':{kind:'NO_CHANGE',summary:'Withdrawal as proposed (ID, example, audit trail and practice history kept; nothing deleted or merged). '+
+  'Rationale corrected by the owner: 安神（あんしん） is a rare, attested alternate spelling of 安心, and 安神 is also a Kampo / Chinese-medicine term '+
+  '(あんしん or あんじん); the claim "not a Japanese word" in the row\'s evidence is withdrawn. The entry is withdrawn because of its placeholder '+
+  'example, mismatched kana and unverified gloss; ordinary peace of mind is taught by V000622 安心. A usage note on 安心な／安心する may follow; no specialist entry is added.'}
+});
 function outcome(r,d){const e=d.get(r.masterId+'|'+r.change);if(!e||e.snapshot!==snapshot(r))return null;
  if(e.decision==='REJECT')return {kind:'REJECTED'};
  if(e.decision==='ACCEPT'&&!e.ownerNote)return {kind:'ACCEPTED',to:r.to};
