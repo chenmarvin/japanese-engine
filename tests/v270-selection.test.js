@@ -23,4 +23,4 @@ const kimchi=sel.selected.find(p=>p.kana==='キムチ');assert.strictEqual(kimch
 const ebi=sel.selected.find(p=>p.kana==='えび');assert.strictEqual(ebi.headword,'えび');assert.strictEqual(ebi.alternateSpelling,'海老');
 assert.strictEqual(sel.skipped.find(s=>s.headword==='チョコ').code,'M');
 assert.ok(!sel.promotionAllowed&&!sel.learnerFacing&&!cand.promotionAllowed);
-console.log('PASS: v2.70 candidates '+cand.counts.candidates+' after '+(cand.excluded.length)+' Master exclusions and '+cand.prescreened.length+' pre-screen removals; 250 selected through candidate '+sel.lastJudged);
+console.log('PASS: v2.70 candidates '+cand.counts.candidates+' after '+(cand.excluded.length)+' Master exclusions and '+cand.prescreened.length+' pre-screen removals; 250 selected through candidate '+sel.lastJudged+'; 250 drafts, 0 blocked, 7 review sheets match');

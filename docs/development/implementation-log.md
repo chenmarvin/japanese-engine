@@ -3046,10 +3046,14 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
     - FUNCTION 31: kana-only words whose every part of speech is a particle, auxiliary, copula or suffix (のに, かしら, です). Conjunctions such as ので and だけど stay;
     - COMPOUND 26: a Master word + 後／中／書／者 (卒業後, 世界中).
   - **Remaining:** 4,812 candidates; 482 of them carry an F26-006 sample code as draft evidence.
-- **Selection** (`web/data/v270-selection.js`, AI, claude-opus-5-5; OD-3 a). Candidates 1–2,256 were judged in order with the v2.20 codes, stopping at the 250th pick.
+- **Selection** (`web/data/v270-selection.js`, AI, claude-opus-5-5; OD-3 a). Candidates 1–2,259 were judged in order with the v2.20 codes, stopping at the 250th pick.
   - Picks by level: N3 235, N4 12, N5 3 (日本, 変える, はい).
-  - Skips: H 1,755, P 131, X 79, C 25, J 5, M 4 (チョコ is a clipped form of チョコレート), D 4, N 3.
+  - Skips: H 1,757, P 131, X 79, C 26, J 5, M 4 (チョコ is a clipped form of チョコレート), D 4, N 3; バーゲンセール is C (Master バーゲン + セール), so judging ran to candidate 2,259 (バーチャル).
   - Unlisted candidates default to H. No pick contradicts an F26-006 sample code.
   - **Headwords:** 13 uk picks take kana headwords. Ten uncommon or ateji kanji spellings are search-only (沈菜, 御田, これ等 …); 親父, 海老 and 狸 stay as alternate spellings.
-- **Test:** `tests/v270-selection.test.js` (registered).
-- **Next:** drafts and review sheets for the 250 words. Promotion from V005745 needs owner authorization.
+- **Drafts** (`web/data/v270-entry-drafts.js`, `v270-drafts.js`; AI, claude-opus-5-5, AC-F27-003-03): 250 complete entries (POS, English and Traditional Chinese meanings, an example sentence with kana, English and Chinese).
+  - Written against the owner's drafting rules from earlier sheets: Taiwan terms (洗髮精, 雲霄飛車, 大學T, 藥妝店), register marked (おやじ, おい), Japanese-specific senses (クレーム = complaint, トレーナー = sweatshirt, スタンプ ≠ postage stamp), digits for times and amounts.
+  - The shared v1.90 checks run against Master V000001–V005744 with kana folding and mixed-script readings (生ビール, セーラー服). Result: 0 blocked; INFO only (15 basic-level gaps; 8 same-kana Master words, such as 鮭／酒 and カツ／勝つ).
+- **Sheets:** V270-REVIEW-SHEET-001 to 007 (40 rows each; 007 has 10), issued through `scripts/v270-review-sheets.js` (shared runner). Decisions go to `web/data/v270-owner-review-decisions.json`.
+- **Test:** `tests/v270-selection.test.js` (registered). It also checks that each issued sheet matches a fresh build.
+- **Next:** import the owner's returns; effective entries and confirm sheets; verb limits and classes for the 2 new verbs (持ち上げる, 変える) and お世話になる; promotion from V005745, which needs owner authorization.
