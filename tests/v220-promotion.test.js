@@ -29,7 +29,7 @@ if(!C.promotedV220){console.log('v2.20 promotion package: 750/750 ready (V003751
 const master=require('../web/data/master-vocabulary.js'),all=master.entries;
 // AC-04: corpus identity and invariants for 4,500 words (after v2.40, the v2.20 expansion is the previous one).
 const v220Meta={version:'v2.20.0',level:'N3',firstId:'V003751',lastId:'V004500',count:750,targetCount:4500};
-if(C.promotedV250){assert.strictEqual(all.length,5740);}
+if(C.promotedV250){assert.strictEqual(all.length,C.promotedV260?5744:5740);}
 else if(C.promotedV240){assert.strictEqual(all.length,5250);assert.deepStrictEqual({...master.previousExpansion},v220Meta);}
 else{assert.strictEqual(all.length,4500);assert.strictEqual(master.corpusId,'JE-MASTER-VOCABULARY-N3-4500');assert.deepStrictEqual({...master.developmentExpansion},v220Meta);}
 assert.strictEqual(new Set(all.map(e=>e.id)).size,all.length);assert.strictEqual(new Set(all.map(e=>e.japanese+'|'+e.kana)).size,all.length);

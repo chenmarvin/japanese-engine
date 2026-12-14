@@ -48,7 +48,8 @@ for(const v of M)for(const id of V250){let r;try{r=g.apply(v,id,{limits});}catch
  count[id]=(count[id]||0)+1;}
 // V000001–V005250 as on V250-GRAMMAR-SHEET-001, plus the v2.50 verbs their accepted V250-VERB-LIMITS-SHEET-001 columns allow.
 const v250Open=require('../web/data/v250-verb-limits.js').status().open;
-assert.deepStrictEqual(count,v250Open?{GP000058:708,GP000062:30,GP000067:803,GP000068:708}:{GP000058:708+37,GP000062:30,GP000067:803+105,GP000068:708+33});
+assert.deepStrictEqual(count,v250Open?{GP000058:708,GP000062:30,GP000067:803,GP000068:708}:{GP000058:708+37,GP000062:30,GP000067:803+105+(require('../web/data/v260-verb-limits.js').status().open?0:2),GP000068:708+33});
+// v2.60 F26-005: V260-VERB-LIMITS-SHEET-001 allows たびに for 損する and 得する (+2); their other v2.50 columns are EXCLUDE.
 assert(/ · Vているうちに$/.test(pe.createGrammarRecall(w('読む'),g,gp,'GP000058','en',{limits}).prompt));
 assert(/ · VばVるほど$/.test(pe.createGrammarRecall(w('読む'),g,gp,'GP000062','zh-TW',{limits}).prompt));
 const q67=pe.createGrammarRecall(w('読む'),g,gp,'GP000067','en',{limits});

@@ -40,7 +40,7 @@ if(!open){
  assert.deepStrictEqual([...vl.OWNER_GROUP],[['慣れる','NONVOL'],['怠ける','VOLITIONAL']]);
  assert(/make a practice of accepting/.test(rows.find(r=>r.verb==='受け付ける').reason));
  assert.strictEqual(app.v250Confirmed,true);
- assert.deepStrictEqual(Object.fromEntries(Object.entries(app.limits).filter(([k])=>k>=vl.FIRST)),JSON.parse(JSON.stringify(e)));
+ assert.deepStrictEqual(Object.fromEntries(Object.entries(app.limits).filter(([k])=>k>=vl.FIRST&&k<='V005740')),JSON.parse(JSON.stringify(e)));
  // The app's table drives the engine, column by column.
  const gen=id=>verbs.filter(v=>{try{g.apply(v,id,{limits:app.limits});return true;}catch(_){return false;}}).length;
  assert.deepStrictEqual([gen('GP000067'),gen('GP000068'),gen('GP000058'),gen('GP000062')],[105,33,37,0]);

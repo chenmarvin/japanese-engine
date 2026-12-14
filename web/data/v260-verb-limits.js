@@ -1,0 +1,111 @@
+'use strict';
+// v2.60 F26-005 (AC-F26-005-04): verb-limit rows for the 2 verbs promoted in v2.60, 損する (V005743) and 得する (V005744),
+// the same review v2.50 gave its verbs (V250-VERB-LIMITS-SHEET-001). Until both rows are ACCEPTed (and their snapshots still
+// match), effective() is null and the Grammar Engine generates neither verb for ために, ようにする, Nに＋受身, つもり, てみる,
+// ことにする, 使役Vてください, ところだ or the v2.50 generators (たびに, 最中に, ているうちに): it refuses verbs after V003750
+// without a row. Columns, groups and flags as v2.50. Flags are conservative generation defaults for context-free drills, not
+// grammatical prohibitions. Drafted by Claude (claude-opus-5-5), 2026-12-13.
+// Row: [verb, group, ために, ようにする, ないようにする, passive, deliberate, たびに, 最中に, ているうちに, reason]
+// A = ALLOW, E = EXCLUDE
+const crypto=require('crypto');
+const ratification=require('./v170-owner-ratification.js');
+const fs=require('fs'),path=require('path'),STORE=path.join(__dirname,'v260-owner-verb-limit-decisions.json');
+const SCHEMA='V260-OWNER-VERB-LIMIT-DECISIONS-1',SHEET=/^V260-VERB-LIMITS-SHEET-\d{3}$/,FIRST='V005741',LAST='V005744';
+const storeData=fs.existsSync(STORE)?require(STORE):{schema:SCHEMA,decisions:[]};
+const DECISIONS=Object.freeze(['ACCEPT','REVISE']),AMBIGUOUS=Object.freeze(['AGREE','Y','YES','OK','APPROVE']);
+const COLUMNS=Object.freeze(['sheet_id','row','master_id','verb','kana','group','tame_ni','you_ni_suru','nai_you_ni_suru','passive','deliberate','tabi_ni','saichuu_ni','uchi_ni',
+ 'claude_reason','snapshot','owner_decision','owner_note']);
+const GROUPS=Object.freeze({VOLITIONAL:'Controllable action.',NONVOL:'Not normally under the subject\'s control.',HONORIFIC:'Humble or honorific verb.',
+ HARMFUL:'Harmful act: kept out of intention, request and trial items.'});
+const LIMITS=Object.freeze([
+ ['損する','NONVOL','E','E','A','E','E','A','E','E','A loss is an outcome, not an aim. 損しないようにする and 損するたびに are natural. Passive excluded as on V260-CONJUGATION-SHEET-001 (CF011 not applicable); deliberate (つもり, てみる, ことにする, させてください) excluded, since intended loss needs a sacrifice context the drills cannot give.'],
+ ['得する','NONVOL','A','E','E','E','E','A','E','E','A gain is an outcome, but 得するために (to come out ahead: 得するために知っておきたいこと) is common, so ために is proposed ALLOW; 得するようにする and 得しないようにする are unusual. 得するたびに is natural. Passive excluded as on V260-CONJUGATION-SHEET-001; deliberate excluded (得するつもり, 得してみる are odd out of context).']
+].map(Object.freeze));
+const F={A:'ALLOW',E:'EXCLUDE'};
+const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
+const VERB=['V1','V2','V3'],vid=n=>'V'+String(n).padStart(6,'0');
+// The new verbs: Master V005741–V005744, which must agree with the v2.60 effective entries (all 4 accepted, contiguous).
+function masterVerbs(){
+ const master=require('./master-vocabulary.js').entries.filter(e=>e.id>=FIRST&&e.id<=LAST);
+ const eff=require('./v260-effective-entries.js').prepare().entries;
+ if(eff.length!==4||eff.some((e,i)=>e.order!==i+1))throw new Error('v2.60 effective entries are not complete');
+ const planned=eff.filter(e=>VERB.includes(e.pos)).map(e=>({id:vid(5740+e.order),japanese:e.headword,kana:e.kana,pos:e.pos}));
+ if(master.length){const m=new Map(master.map(e=>[e.id,e]));for(const p of planned){const x=m.get(p.id);if(!x||x.japanese!==p.japanese||x.kana!==p.kana)throw new Error('Master '+p.id+' does not match the planned verb '+p.japanese);}}
+ return planned;
+}
+function rows(){
+ const by=new Map(masterVerbs().map(e=>[e.japanese,e]));
+ const out=LIMITS.map(([verb,group,t,y,n,p,d,tb,sc,uc,reason])=>{const e=by.get(verb);if(!e)throw new Error('Not a v2.60 verb: '+verb);
+  return {masterId:e.id,verb,kana:e.kana,group,tameNi:F[t],youNiSuru:F[y],youNiSuruNegative:F[n],passive:F[p],deliberate:F[d],tabiNi:F[tb],saichuuNi:F[sc],uchiNi:F[uc],reason:(GROUPS[group]+' '+reason).trim()};});
+ if(out.length!==by.size||new Set(out.map(r=>r.masterId)).size!==out.length)throw new Error('Every v2.60 verb needs exactly one row');
+ return out;
+}
+const snapshot=r=>crypto.createHash('sha256').update(JSON.stringify([r.masterId,r.verb,r.group,r.tameNi,r.youNiSuru,r.youNiSuruNegative,r.passive,r.deliberate,r.tabiNi,r.saichuuNi,r.uchiNi])).digest('hex');
+function validateEntry(e){
+ if(!e||!SHEET.test(e.sheetId||'')||!Number.isInteger(e.sheetRow)||!/^V\d{6}$/.test(e.masterId||'')||!DECISIONS.includes(e.decision)||e.reviewerType!=='OWNER'||
+  e.reviewerId!=='PROJECT_OWNER'||!/^\d{4}-\d{2}-\d{2}$/.test(e.reviewDate||'')||!/^[a-f0-9]{64}$/.test(e.snapshot||'')||typeof e.ownerNote!=='string')
+  throw new Error('Invalid owner verb-limit decision');
+ return e;
+}
+function history(source=storeData){
+ if(!source||source.schema!==SCHEMA||!Array.isArray(source.decisions))throw new Error('Unsupported owner verb-limit store');
+ return freeze(source.decisions.map(e=>validateEntry(JSON.parse(JSON.stringify(e)))));
+}
+function latest(source=storeData){const m=new Map();for(const e of history(source))m.set(e.masterId,e);return m;}
+// An ACCEPT with a note is binding: the row counts as confirmed only once NOTE_DISPOSITIONS records that the note confirms
+// it; a note asking for a change is applied through OWNER_REVISIONS / OWNER_CONTEXT / OWNER_GROUP, so the confirmed snapshot
+// stays on the sheet's values (as v2.50).
+// V260-VERB-LIMITS-SHEET-001 (2026-12-13): both rows ACCEPT with notes that confirm NONVOL and all eight flags as drafted.
+//   損する: intentional loss is possible in a sacrifice or strategic context (not ungrammatical); the passive exclusion is the
+//     ordinary direct-passive drill only (as CF011); the 最中に/うちに exclusion does not extend to distinct expressions such
+//     as 損しないうちに. 損しないように値段をよく確かめる and 損するたびに後悔する are the owner's examples.
+//   得する: tame_ni and tabi_ni ALLOW override the NONVOL default (得するために価格を比較する; 得するたびにうれしくなる);
+//     少しでも得するようにする is meaningful with an explicit plan but less useful context-free (prefer 得するように工夫する or
+//     得するために工夫する); 得するつもりで買った may be grammatical. "These flags regulate pedagogy, not grammaticality."
+//   Recorded; no change to any flag.
+const NOTE_DISPOSITIONS=Object.freeze(new Set(['損する','得する']));
+const OWNER_CONTEXT=Object.freeze([]);
+const OWNER_REVISIONS=Object.freeze([]);
+const OWNER_GROUP=Object.freeze(new Map());
+const DISPOSED_SHEET='V260-VERB-LIMITS-SHEET-001';
+const confirmed=(r,d)=>{const e=d.get(r.masterId);return !!e&&e.decision==='ACCEPT'&&e.snapshot===snapshot(r)&&(!e.ownerNote||(e.sheetId===DISPOSED_SHEET&&NOTE_DISPOSITIONS.has(r.verb)));};
+function status(source=storeData){const d=latest(source),all=rows(),ok=all.filter(r=>confirmed(r,d)).length;return {listed:all.length,confirmed:ok,pending:all.length-ok,open:ok!==all.length};}
+// Rows for the engine's limits table (merged with the v2.10 table); null while any row is unconfirmed.
+function effective(source=storeData){
+ if(status(source).open)return null;const out={};
+ const ctx=new Map(OWNER_CONTEXT),revisions=new Map(OWNER_REVISIONS);
+ for(const r of rows()){const x={tameNi:r.tameNi,youNiSuru:r.youNiSuru,youNiSuruNegative:r.youNiSuruNegative,passive:r.passive,deliberate:r.deliberate,
+  causativeRequest:r.deliberate,tabiNi:r.tabiNi,saichuuNi:r.saichuuNi,uchiNi:r.uchiNi};for(const f of ctx.get(r.verb)||[])x[f]='CONTEXT';
+  const rev=revisions.get(r.verb)||{};Object.assign(x,rev);if('deliberate' in rev)x.causativeRequest=rev.deliberate;out[r.masterId]=x;}
+ return freeze(out);
+}
+function prepareSheet({number=1,source=storeData}={}){
+ const id='V260-VERB-LIMITS-SHEET-'+String(number).padStart(3,'0'),d=latest(source);
+ const list=rows().filter(r=>!confirmed(r,d)).map((r,n)=>freeze({sheet_id:id,row:String(n+1),master_id:r.masterId,verb:r.verb,kana:r.kana,group:r.group,
+  tame_ni:r.tameNi,you_ni_suru:r.youNiSuru,nai_you_ni_suru:r.youNiSuruNegative,passive:r.passive,deliberate:r.deliberate,tabi_ni:r.tabiNi,saichuu_ni:r.saichuuNi,uchi_ni:r.uchiNi,claude_reason:r.reason,
+  snapshot:'sha256:'+snapshot(r),owner_decision:'',owner_note:''}));
+ return freeze({sheetId:id,rows:list,approvalImplied:false});
+}
+function importSheet(csvText,{reviewDate,source=storeData}={}){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(reviewDate||''))throw new Error('Review date YYYY-MM-DD required');
+ const table=ratification.parseCsv(csvText);
+ if(!table.length||table[0].join(',')!==COLUMNS.join(','))throw new Error('Sheet header changed; re-export the sheet');
+ const live=new Map(rows().map(r=>[r.masterId,r])),prior=history(source),entries=[],seen=new Set();let id=null;
+ table.slice(1).forEach((cells,k)=>{
+  const line=k+2;if(cells.length!==COLUMNS.length)throw new Error('Sheet line '+line+': wrong column count');
+  const r=Object.fromEntries(COLUMNS.map((c,j)=>[c,cells[j].trim()]));
+  if(id===null){id=r.sheet_id;if(!SHEET.test(id))throw new Error('Not a V260 verb-limits sheet: '+id);if(prior.some(e=>e.sheetId===id))throw new Error(id+' was already imported');}
+  if(r.sheet_id!==id)throw new Error('Sheet line '+line+': mixed sheet IDs');
+  if(seen.has(r.master_id))throw new Error('Sheet line '+line+': duplicate row');seen.add(r.master_id);
+  const x=live.get(r.master_id);if(!x||'sha256:'+snapshot(x)!==r.snapshot)throw new Error('Sheet line '+line+' ('+r.verb+'): row changed since export; re-export');
+  const dec=r.owner_decision.toUpperCase();if(!dec)return;
+  if(AMBIGUOUS.includes(dec))throw new Error('Sheet line '+line+': "'+r.owner_decision+'" is ambiguous; write ACCEPT or REVISE');
+  if(!DECISIONS.includes(dec))throw new Error('Sheet line '+line+': owner_decision must be blank, ACCEPT or REVISE');
+  if(dec==='REVISE'&&!r.owner_note)throw new Error('Sheet line '+line+': REVISE needs owner_note');
+  entries.push(validateEntry({sheetId:id,sheetRow:Number(r.row),masterId:r.master_id,decision:dec,reviewerType:'OWNER',reviewerId:'PROJECT_OWNER',
+   reviewDate,snapshot:r.snapshot.slice(7),ownerNote:r.owner_note}));
+ });
+ if(id===null)throw new Error('Sheet has no rows');
+ return freeze({sheetId:id,rows:seen.size,entries,pending:seen.size-entries.length,approvalImplied:false});
+}
+module.exports=Object.freeze({SCHEMA,COLUMNS,FIRST,STORE,LIMITS,OWNER_CONTEXT,OWNER_REVISIONS,OWNER_GROUP,rows,snapshot,history,latest,status,effective,prepareSheet,importSheet});

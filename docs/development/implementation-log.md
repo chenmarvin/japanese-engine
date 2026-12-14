@@ -2745,3 +2745,223 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - **Headwords:** 111 of the 4,693 kanji headwords have a Source006 record marked "usually kana". The count is noisy, since the mark is per sense.
   - **Recorded:** 16 v2.50 guidance notes (7 vocabulary, 4 grammar explanation, 5 conjugation); the 手数 zh-TW sense gap; 損する, 得する, 夏バテ and 豚カツ.
 - Nothing is implemented. The draft needs the owner's decisions.
+
+## v2.60 — R26-001 approved; R26-002 documentation; F26-007 verifier (2026-12-12)
+
+- Owner approval: "I approve all of them." (OD-1 to OD-8). The requirements document is marked APPROVED on `feature/v2.60-requirements` (PR #106, kept open as #103 was for v2.50). Work branch `feature/v2.60-correctness` from it.
+- R26-002: README, roadmap and `PROJECT_MEMORY.md` describe v2.50.0 as released and v2.60 as in development. The draft release notes are `docs/releases/v2.60.0.md`.
+- F26-007: `scripts/v170-verify-local.js` accepts `feature/v2.60-*` branches.
+- Next: V260-KEIGO-SHEET-001 (F26-001), then the usage sheet (F26-003) and the Help sheet (F26-004).
+
+## v2.60 — F26-001 honorific and humble verbs: なさる/承る join KEIGO_SKIP; V260-KEIGO-SHEET-001 issued (2026-12-12)
+
+- **AC-F26-001-02 (approved in the requirements):** なさる and 承る join `KEIGO_SKIP` in `web/grammar-engine.js`. ～てくれる, 使役Vてください, ～てほしい and the ongoing-action check for ～ているうちに and ～ている最中に no longer take them. Before, なさってくれる, 承ってくれる, なさってほしいです and 承ってほしいです were generated. Cache version 2601. `tests/v220-practice-sessions.test.js` checks the two later words against the full Master; no pinned hash moved.
+- **Sheet:** `web/data/v260-keigo.js` and `scripts/v260-keigo.js` (`status | sheet | import FILE --date D`). The store is `web/data/v260-owner-keigo-decisions.json`. `docs/reviews/owner-sheets/V260-KEIGO-SHEET-001.csv` has 56 rows:
+  - 52 class rules, for 26 patterns × {HONORIFIC 6 verbs, HUMBLE 9 verbs}. Rows are built from the live engine, so they cover every pattern any of the 15 verbs takes today.
+  - 4 exceptions: くださってください, くださらないでください and おいでになってください are EXCLUDE; 召し上がり始める is KEEP.
+  - Claude's proposals: honorific EXCLUDE for ～たい, ～てもいいです, ～てはいけません, ～なければなりません, ～始める, ～てしまう, ～ておく and ～ようになる. Humble EXCLUDE for ～てください, ～てもいいです, ～てはいけません, ～ないでください, ～始める, ～てしまう, ～そうだ and ～ようになる.
+  - EXCLUDE means "not a default context-free drill", not "ungrammatical".
+- `effective()` is null until every row is decided. ACCEPT with a note, or REVISE, holds a row until `NOTE_DISPOSITIONS` records the outcome. After the import, the accepted table goes into the Grammar Engine as a listed constant, and the new default fingerprint is pinned (AC-F26-001-03/04).
+- **Tests:** `tests/v260-keigo.test.js`.
+
+## v2.60 — F26-003 usage sheet and F26-004 Help sheet issued (2026-12-12)
+
+- **F26-003** (`web/data/v260-usage-note-drafts.js`, `web/data/v260-usage-notes.js`, `scripts/v260-usage-notes.js`):
+  - **Sources:** 13 guidance notes. 7 come from the v2.50 vocabulary sheets. 6 are conjugation-sheet dispositions whose summary records "Guidance".
+  - **Drafts:** 11 AI drafts, UN000645–UN000655: いい加減, もてる, しみる, ちょうだい, 抱っこ, ただいま, だって, くださる, なさる (two notes), 連れてくる and やってくる.
+  - **Not drafted:** いらっしゃる's note on which exercises honorific forms license. It goes to F26-001.
+  - **Matching:** guidance headwords may match a Master alternate spelling (持てる → もてる).
+  - **Partners:** 持つ and ください link. 頂戴する, 抱擁 and ハグ are listed as unresolved.
+  - **Sheet:** V260-USAGE-SHEET-001 (11 rows). `web/data/v260-usage-notes-browser.js` is empty until accepted and loads after the v2.50 notes.
+- **F26-004** (`web/data/v260-help-revisions.js`, `scripts/v260-help-revisions.js`):
+  - **Drafts:** revised zh-TW and English summaries for HT000117, HT000121, HT000126 and HT000127. Each keeps the reviewed v2.30 text and adds the owner's point:
+    - HT000117: Vているうちに (a change during an activity) vs Vないうちに (before a change);
+    - HT000121: the second clause must express a corresponding change;
+    - every topic: practice exclusions are safeguards, not grammar rules.
+  - **Sheet:** V260-HELP-SHEET-001 (4 rows, before and after text in both languages; ACCEPT, REVISE or REJECT). The store is `web/data/v260-owner-help-decisions.json`.
+  - **Browser:** `web/data/v260-help-browser.js` carries accepted revisions only, and `web/help-topics.js` replaces the matching summaries (cache 2601). IDs, titles, examples and links are unchanged.
+- **Tests:** `tests/v260-usage-notes.test.js` and `tests/v260-help-revisions.test.js`. In both, a synthetic ACCEPT leaves every other note or topic unchanged. 413 commands pass.
+
+## v2.60 — V260-KEIGO, -USAGE and -HELP sheets returned and applied (2026-12-12)
+
+- **Returned:** all three sheets were filled in the repository, every row ACCEPT with a note. The `:Zone.Identifier` files were deleted. Imported with `--date 2026-12-12`.
+- **Import:** the first usage import wrote its store and then stopped, because no dispositions existed yet. After the dispositions were written, the browser file was regenerated with `node scripts/v260-usage-notes.js browser`.
+- **F26-001, V260-KEIGO-SHEET-001 (56 ACCEPT):**
+  - Every note confirms the proposal and stresses that EXCLUDE is a drill safeguard, not a grammatical prohibition.
+  - `NOTE_DISPOSITIONS` binds each row's proposal (`S1_PROPOSALS`), and a disposition that contradicts an ACCEPT throws.
+  - Rows 37/38 clarify that ～てしまう does not clash in register; the stored reasons are corrected and the proposals are unchanged.
+  - Row 43 asks for the regular stem before honorific そうだ (いらっしゃりそう); the engine already gives that, and the test checks it.
+  - **Engine:** `KEIGO_DRILL_EXCLUDE` in `web/grammar-engine.js` lists 122 verb × pattern exclusions. It equals `v260-keigo.js effective()`, which the test checks. `apply()` refuses those pairs as default drills, and `applyAll()` skips them. `ignoreKeigoDrill:true` bypasses the table: `v260-keigo.js` uses it to build its rows from the earlier outputs, and so do the baseline tests that pin pre-v2.60 outputs (v180-grammar-patterns, v210-grammar-engine, v210-grammar-detection, v220-practice-sessions, v230-grammar-engine, v250-conjugation). No pinned hash was re-pinned.
+  - **Pinned:** the 15 verbs' new default outputs (`88bf08b4…`). Every other verb's output is checked to be identical with and without the table.
+  - **Progress:** it keeps attempts on items that are no longer offered (AC-F26-001-05). Practice, Planned Sessions and Rule Explanations already catch a refused combination and move to the next word.
+  - **Guidance recorded for later:** いらしてください or お越しください are often more idiomatic invitations; teach 伺ってもよろしいですか separately; prefer おできになる for ability; use 先生がいらっしゃいます for simple presence.
+- **F26-003, V260-USAGE-SHEET-001 (11 ACCEPT):**
+  - **Applied with the owner's wording:** UN000646 (持てる is a valid spelling of the popularity sense), UN000648 ("generally best avoided"; ～ていただけますか), UN000649 (new final sentence: pets, playful use between adults) and UN000652 (in-group recipient; ～てくださる).
+  - **Written by Claude to the owner's note:** UN000651 ("two common uses", owner wording; んだもん is "casual, often justifying or childlike", Claude's wording) and UN000653 (the imperative なさい vs V連用形＋なさい; お～ください or ～ていただけますか for superiors).
+  - **NO_CHANGE:** UN000645, 647, 650, 654 and 655.
+  - All 11 are learner-facing.
+- **F26-004, V260-HELP-SHEET-001 (4 ACCEPT):**
+  - **HT000117:** adds the time-window overlap of Vているうちに (日本に住んでいるうちに京都へ行きたい).
+  - **HT000121:** adds the owner's sentence on する compounds (練習すればするほど).
+  - **HT000126:** "the relationship recurs; the result need not be identical" (会うたびに印象が変わる) replaces "the same every time".
+  - **HT000127:** as drafted.
+- **Tests:** the three v2.60 tests check the accepted state. 413 commands pass.
+
+## v2.60 — F26-002 headword screen; V260-HEADWORD-SHEET-001 to 003 issued (2026-12-13)
+
+- **Screen (AC-F26-002-01),** in `web/data/v260-headwords.js` `screen()`:
+  - Every Master headword containing kanji (4,693) is matched to its Source006 record, by pair and otherwise by surface. 34 have no match.
+  - **111** match a record whose entry carries JMdict's "uk" mark. The snapshot keeps `misc` per entry, not per sense, so Claude checked each mark against the Master meaning. 見る (～てみる), 犬, 所 (～ところ) and 桜 (サクラ "shill") are KEEP because the mark belongs to another sense.
+  - **23** of the 111 already carry an owner-ratified `spellingNote` from their v2.20–v2.50 review (目, 始め, 蛙, 海苔, 点く …). Those decisions stand, and the words are not put on a sheet again.
+  - **Judgement:** Claude screened the other kanji headwords by part of speech and added 3 words with no mark: だらし無い and とんでも無い (KANA-SEARCH) and 頷く (KANA-FIRST). Most words usually written in kana that Master has (たくさん, みかん, ねずみ …) already have kana headwords.
+  - **Result:** 91 candidates. Claude proposes KEEP for 67, KANA-FIRST for 19 and KANA-SEARCH for 5 (執拗い, 如何にも, 颯と, だらし無い, とんでも無い).
+  - **KANA-FIRST (19):** 葉書, 幾ら, 幾つ, 色々, 可愛い, お巡りさん, 側 (そば), 煙草, 詰まらない, 煩い, 止める (やめる), お絞り, お袋, 溢れる, 怠い, 易い (suffix), 家 (うち), 御 (ご), 頷く.
+- **Sheets (AC-F26-002-02):** `docs/reviews/owner-sheets/V260-HEADWORD-SHEET-001` to `003` (31 + 31 + 29 rows). Each row shows the Master meaning in both languages, the Source006 evidence, Claude's proposal, what the learner would see (`shown_as`) and the reason.
+  - **Owner decision:** ACCEPT (take Claude's proposal), or KEEP, KANA-FIRST or KANA-SEARCH to choose differently.
+  - **Holding rule:** a decision with a note holds the row until `NOTE_DISPOSITIONS` records the outcome. `effective()` is null until every row is decided.
+  - **Script:** `node scripts/v260-headwords.js status | issue | sheet | import FILE --date D`. The store is `web/data/v260-owner-headword-decisions.json`.
+- **Not yet applied:** nothing is learner-facing. After the sheets return, the accepted changes become a ratified display field (OD-4 a). Master `japanese`, IDs, readings, meanings and links stay unchanged, and search keeps the old headword (AC-F26-002-03/04).
+- **Found, outside F26-002:** V001600 is headed 安神, the wrong kanji. Its learner-facing gloss reads "source gloss: peace of mind (kanji and reading require verification)", and it duplicates V000622 安心. It came from v1.70 (V170-OWNER-SHEET-011#16). It needs an owner decision, for example a correction row with the F26-005 手数 sheet.
+- **Tests:** `tests/v260-headwords.test.js` (registered).
+
+## v2.60 — V260-HEADWORD-SHEET-001 to 003 returned and applied (2026-12-13)
+
+- **Returned:** all 91 rows ACCEPT, every one with a note. The `:Zone.Identifier` files were deleted. Imported with `--date 2026-12-13`. No note chooses a display other than Claude's proposal, so the result is KEEP 67, KANA-FIRST 19 and KANA-SEARCH 5. `NOTE_DISPOSITIONS` records each row, and `guidance()` keeps the 91 notes verbatim for later usage notes and Help.
+- **Display (OD-4 a):** `web/data/v260-headword-display-browser.js` is generated by `node scripts/v260-headwords.js browser`, and `web/app.js` reads it (cache 2601).
+  - KANA-FIRST shows the kana in the list and on the word page, with "其他寫法 / Also written" giving the kanji. KANA-SEARCH shows the kana only.
+  - Search still matches `v.japanese`, so the old headword always finds the word (AC-F26-002-04).
+  - Master records are unchanged, so engine lists keyed by headword still match (AC-F26-002-03/05).
+  - Practice prompts keep the Master headword. Vocabulary recall already accepts the kana. The word page's 基本形 line follows the display, so a search-only kanji is not shown (app.js cache 2602).
+- **御 (V001730):** the note asks for a prefix part of speech "if available, otherwise keep the storage category … and display it as prefix". The POS list has no prefix, so the stored POS stays N and the chip shows 接頭語 / prefix (`posDisplay`).
+- **Meaning corrections:** 12 notes give replacement meanings: 置く, 付ける, お巡りさん, 渡る, 受ける, 怠い, 易しい, 詣る, 何とか, 共に, 豆, plus 御's prefix label. A 13th, on お絞り ("not exclusively a restaurant item"), gives no wording; Claude wrote "often provided at restaurants" / 「擦手巾（餐廳常提供）」.
+  - The corrections are 16 field changes on 12 records, in `web/data/v260-master-corrections.js`. Each cites its sheet row and applies only over the recorded from-value. The precedent is v1.80 交代: an explicit owner note on another sheet authorizes a correction.
+  - **Applied as an overlay in `web/app.js`,** not in the batch records. A first attempt that changed the records in `master-vocabulary.js` broke 115 of 414 commands: the immutable released-prefix checks (V000001–V001000) and the v1.70 AI-assessment snapshots. Released records therefore stay as released, as with the headword display.
+- **Guidance recorded, not applied:** examples for 詣る such as お墓に参る (the Core Example is unchanged); the separate senses of ～てみる, ～ていく, ～てくる, ～ておく and ～すぎる; わかる, かまう and なんとか also count as valid spellings. These go to later usage notes.
+- **Tests:** `tests/v260-headwords.test.js` checks the decided state, the overlay file, the 16 corrections over the unchanged records, and the script order in `index.html`. All 414 commands pass, and the 15-stage local verifier passed on `f101918`.
+- **Browser check** (headless Chrome over DevTools): searching 煙草 shows たばこ with 其他寫法: 煙草; 執拗い shows しつこい with no kanji; V001730 shows ご with prefix / 接頭語; 豆 shows 豆子；豆類.
+
+## v2.60 — F26-005 engine and check work; review, conjugation and correction sheets issued (2026-12-13)
+
+- **Owner request:** "Go ahead with F26-005, including the 安神 correction".
+- **AC-F26-005-02, engine:** 損する (JMdict vs-i) and 得する (vs-s) are one-kanji Sino-Japanese する verbs that behave as noun + する (損をする, 得をする). `web/conjugation-engine.js` lists them in a new closed list, `NOUN_SURU_SINO`, kept out of the one-kanji rule.
+  - **Potential:** 損できる／得できる instead of 損せられる／得せられる. 決する keeps 決せられる.
+  - **No existing output moves:** a hash of `generate()` (forms and applicability) over all 1,001 Master verbs is the same with the HEAD engine and the new one (55e86b5d…), so nothing was re-pinned.
+  - **Cache keys:** `conjugation-engine.js` 2600. `conjugation-applicability.js` 2600: it now has an empty generated `V260 OWNER OVERRIDES` block, read after the V250 block.
+- **AC-F26-005-03, checks:** `v190-draft-checks.js` has a `mixedScript` option, off by default. With it, the Source006 pair check and the reading-in-kana-line check compare readings as hiragana.
+  - 夏バテ (reading なつばて, example kana line なつバテ) and the kana headword とんかつ (JMdict reading とんカツ) then pass.
+  - `IRREGULAR_HANDLED` adds 損する (vs-i) and 得する (vs-s). Without these, the 4 drafts are flagged EXAMPLE_READING_MISSING, SOURCE_PAIR_MISSING and IRREGULAR_VERB_UNHANDLED.
+  - The check results of v1.90, v2.00, v2.20, v2.40 and v2.50 (drafts and effective entries) hash the same before and after.
+- **AC-F26-005-04, the 4 words,** built on the shared pipelines: `v260-selection.js`, `v260-entry-drafts.js` and `v260-drafts.js` (AI-drafted, 0 blocked), `v260-review-sheets.js`, `v260-owner-note-revisions.js` (empty), `v260-effective-entries.js`, `v260-confirm-sheets.js` and `v260-promotion.js` (V005741–V005744; package only). Script: `scripts/v260-review-sheets.js`.
+  - 夏バテ N (なつばて).
+  - **とんかつ N:** JMdict marks 豚カツ "usually kana", so by the v2.20 OD-3 policy the headword is kana. Claude proposes とんかつ, the usual menu spelling, with 豚カツ and トンカツ as alternates, instead of JMdict's mixed reading とんカツ.
+  - 損する V3 and 得する V3.
+  - All are proposed N3 (provisional).
+- **Sheets issued:**
+  - **V260-REVIEW-SHEET-001 (4 rows):** the complete entries.
+  - **V260-CONJUGATION-SHEET-001 (11 rows):** the two paradigms (section B) and 9 proposed limits with ja / zh-TW / en notes (section C), built by `web/data/v260-conjugation-review.js` and `scripts/v260-conjugation-sheet.js`, which follow the v2.50 code.
+    - restricted: 損できる, 得できる, 得させられる, 損しよう, 損しろ, 得しろ, 得するな;
+    - not applicable: 損される, 得される;
+    - 損させる, 得させる, 損させられる, 得しよう and 損するな stay applicable.
+  - **V260-CORRECTION-SHEET-001 (2 rows):** `web/data/v260-corrections.js` and `scripts/v260-corrections.js`.
+    - **Row 1, V005017 手数:** zh-TW 麻煩；費事 → 麻煩；費事；（將棋、圍棋等的）步數, matching the English.
+    - **Row 2, V001600 安神 (withdraw):** the headword is not a word; the meaning still reads "kanji and reading require verification"; the example 「安神」の読み方を確認します。 is a placeholder whose kana says あんじん; and V000622 安心 covers the word.
+    - **Withdrawal** means: hidden from the list, search, practice and sessions; the record, ID, S001600 and any history are kept.
+    - **Alternative:** correcting it in place would make Master's only headword-and-reading duplicate. REVISE lets the owner choose that instead.
+- **Applied after the sheets return:**
+  - an accepted correction joins `v260-master-corrections.js` (an app-level overlay; released records stay frozen);
+  - a withdrawal goes into the display overlay;
+  - confirmed conjugation limits go into the V260 block;
+  - promotion needs the owner's authorization;
+  - verb-limit rows for 損する and 得する follow promotion.
+- **Tests:** `tests/v260-recorded-words.test.js` (registered). `tests/v250-selection.test.js` asserted that 損する is still flagged as an unhandled class; it now uses 愛する (vs-s), which is still unhandled. All 415 commands pass.
+
+## v2.60 — F26-005 sheets returned and applied (2026-12-13)
+
+- **Owner:** "The sheets are done." Imported with `--date 2026-12-13`; every row ACCEPT, every row with a note. No `Zone.Identifier` files committed.
+- **V260-CORRECTION-SHEET-001 (2):**
+  - **Row 1, 手数:** as proposed; joins `v260-master-corrections.js` (ref V260-CORRECTION-SHEET-001#1). V005017 in Master is unchanged.
+  - **Row 2, 安神:** withdrawal as proposed, with the rationale corrected by the owner. 安神（あんしん） is a rare, attested alternate spelling of 安心 and a Kampo / Chinese-medicine term, so the evidence's claim "not a Japanese word" is withdrawn in `NOTE_DISPOSITIONS`. The entry goes because of its placeholder example, mismatched kana and unverified gloss.
+  - **How the withdrawal works:** `v260-headwords.js` `effective()` marks it `withdrawn` in the display file, and `web/app.js` leaves withdrawn records out of `vocab`. Every list, search, practice, session and example lookup reads `vocab`, so S001600 disappears with it. Master, S001600 and stored practice history are untouched. No specialist entry is added.
+- **V260-REVIEW-SHEET-001 (4):** `v260-owner-note-revisions.js` REVIEW applies the owner's wording.
+  - 夏バテ: example en and zh-TW; 夏ばて kept as an alternate spelling ("retain … as a valid alternate").
+  - 得する: zh-TW 獲利；得到好處；買得划算.
+  - とんかつ and 損する: as drafted.
+  - Guidance for later: teach 損をする and 得をする.
+  - The effective entries pass the checks. The promotion package is 4/4 ready (V005741–V005744, S005741–S005744).
+- **V260-CONJUGATION-SHEET-001 (11):**
+  - Paradigms confirmed, with the guidance not to drill every form without context.
+  - The owner also says not to call 得さない an established older variant without evidence: that wording was only in the row reason (not learner-facing) and is recorded as withdrawn.
+  - 得する CF010 takes the owner's ja / zh-TW / en notes. The other 8 limits are as proposed.
+  - `node scripts/v260-conjugation-sheet.js apply` wrote 9 states (2 verbs) into the V260 block. They take effect once the verbs are in Master.
+- **Promotion:** `scripts/v260-promote.js`, ported from v2.50, wires `n3-batch011-v260.js` and its examples (corpus N3-5744). A `--rehearse` on a copy promoted all 4. In that copy, `evaluate()` gave the sheet's states with source `owner-v260`, including the owner note on 得できる. Not run on this repository: owner authorization pending.
+- **Tests:**
+  - `v260-recorded-words.test.js` now checks the decided state.
+  - `v260-headwords.test.js` counts 25 display entries (V001600 withdrawn) and limits its meaning-correction checks to the headword-sheet rows.
+- **Corpus helper:** `tests/helpers/current-corpus.js` gains `withdrawn` and `learnable` (Master count minus owner-withdrawn records). `browser-current-corpus.test.js` checks what the app renders against `learnable` (5,739: list count, last page, Mastery new/due, workload, coverage and status lines) and the Master data against `count` (5,740).
+- **Browser check (CDP, headless):** `vocab` has 5,739 entries with no V001600. Searching 安神 or V001600 finds nothing, あんしん finds only V000622 安心, and 手数 shows the new zh-TW with the てかず guidance.
+- **Cache keys:** app.js 2603, v260-headword-display-browser.js 2601.
+
+## v2.60 — F26-005 promotion: V005741–V005744 (2026-12-13)
+
+- **Owner authorization:** asked "Do you authorize promoting 夏バテ, とんかつ, 損する and 得する into the Master vocabulary as V005741–V005744?"; the owner answered "Yes". Recorded in the header of `scripts/v260-promote.js`.
+- **Run:** `node scripts/v260-promote.js --authorized` wrote `web/data/n3-batch011-v260.js` and `n3-batch011-v260-examples.js`, and wired both into `master-vocabulary.js` and `index.html`. The result matches the rehearsal on a copy.
+  - Corpus `JE-MASTER-VOCABULARY-N3-5744`, developmentExpansion v2.60.0 (V005741–V005744, 4); previousExpansion v2.50.0.
+  - Master batch = the gated package. Core Examples S005741–S005744. No headword-and-reading duplicate.
+- **Verbs:** 損する and 得する now take the V260 owner limits (4 and 5 states, source `owner-v260`), with 損できる／得できる restricted.
+- **Test pins:**
+  - `current-corpus.js` adds `promotedV260` (count 5,744; learnable 5,743).
+  - `v250-promotion.test.js` is bound to V000001–V005740 and reads the v2.50 metadata as previousExpansion. `v240-promotion.test.js` skips its v2.40 metadata check after v2.60. `v220-promotion`, `v190-n3-level-app` (+4 N3) and `master-vocabulary` (development 4, previous 490) follow the new counts.
+  - `conjugation-sino-single-suru.test.js` lists 損する and 得する as ～できる exceptions.
+  - `v260-headwords.js` `screen()` is bound to V000001–V005740, the corpus the headword sheets reviewed; とんかつ's headword was decided on its own review sheet.
+  - `v260-recorded-words.test.js` checks the promoted state.
+- **Next:** a verb-limit sheet for 損する/得する (AC-F26-005-05); then F26-006.
+
+## v2.60 — F26-005 verb-limit sheet for 損する and 得する (2026-12-13)
+
+- **Modules:** `web/data/v260-verb-limits.js` and `scripts/v260-verb-limits.js` (status | sheet | import), ported from v2.50 (same columns, groups and snapshot); store `v260-owner-verb-limit-decisions.json`.
+- **Issued V260-VERB-LIMITS-SHEET-001 (2 rows, proposed by Claude):**
+  - **損する, NONVOL:** ないようにする and たびに ALLOW; everything else EXCLUDE.
+  - **得する, NONVOL:** ために (得するために is common) and たびに ALLOW; everything else EXCLUDE.
+  - **Both:** passive EXCLUDE (in line with CF011 being not applicable).
+- **Merge:** `scripts/v230-verb-limits.js browser` merges the v2.60 rows once they are accepted (`v260Confirmed`). Until then `v230-verb-limits-browser.js` is byte-identical, and the Grammar Engine refuses both verbs for every limited pattern: it requires a row for verbs after V003750.
+- **Observation for the owner:** the unlimited base patterns still generate both verbs, as they do for every verb (e.g. 損してください, 損したいです). The verb-limit sheet does not cover them.
+
+## v2.60 — F26-005 verb-limit sheet returned and applied; F26-005 complete (2026-12-13)
+
+- **Owner:** "The sheet is done." V260-VERB-LIMITS-SHEET-001: both rows ACCEPT, with notes that confirm NONVOL and all eight flags as drafted. Recorded in `NOTE_DISPOSITIONS` with the owner's clarifications:
+  - intentional loss and 得するつもりで買った can be grammatical;
+  - the passive exclusion covers only the ordinary direct-passive drill;
+  - 損しないうちに is a distinct expression, not covered by the exclusion;
+  - prefer 得するように工夫する or 得するために工夫する;
+  - "These flags regulate pedagogy, not grammaticality."
+- **Applied:** `scripts/v230-verb-limits.js browser` merged the two rows (`v260Confirmed:true`); cache key `v230-verb-limits-browser.js?v=2600`. The Grammar Engine now generates 得するために, 損するたびに and 得するたびに, and still refuses every excluded pattern.
+- **Test pins:** `v250-verb-limits.test.js` compares only V005251–V005740. `v250-grammar-engine.test.js` counts たびに +2.
+- **F26-005 is complete:** AC-F26-005-01 to 04. Next: F26-006, the source study.
+
+## v2.60 — F26-006 vocabulary source study (2026-12-14)
+
+- **Population:** `v220-candidates.js` now keeps the ranked candidates without ichi1 (position 6,110 on, after the v2.20 exclusions) in rank order as `unused`. That is 9,811 words. The requirements' 9,821 is the count before the exclusions: 7 kana-written Master words (良く, 直ぐに, 如何 …) and 3 v1.70 decisions. The change is additive: `candidates` and `counts` are unchanged, and the v2.20, v2.40 and v2.50 selection tests pass.
+- **Sample and judgements:** every 10th word, starting with the first (982). Claude (claude-opus-5-5) judged them with the v2.20 codes, AI-drafted, and screened for M against the live Master V000001–V005744 (私 あたし, 訊く, お酢, お年寄り, お久しぶり, 愛す, お名前, お話, お家). Data: `web/data/v260-source-study.js`, which refuses to build if the sample moves, and `docs/studies/v260-vocabulary-source-study-judgements.csv`.
+- **Result:** 101 select (S3 96, S4 4, S5 1) = 10.3% (Wilson 95% 8.5%–12.3%), about 1,009 words in the group (838–1,211). H 560, J 137, X 66, C 52, P 31, D 18, M 9, N 8. By mark: spec1 19.3%, gai1 11.6%, news2 10.8%, spec2 7.6%, news1 5.8%. Subsets: spec1 ∪ gai1 14.1% (about 694 of 4,940); news only 6.4%.
+- **Report:** `docs/studies/v260-vocabulary-source-study.md`. It gives the yields, what they mean (about 4,900 judgements per 500 words, compared with about 1,750 at the v2.50 rate), and alternative sources: Source006 spec1 ∪ gai1 with a rule pre-screen; a fresh JMdict capture; and an N3 list from the Source004 publisher and a corpus frequency list, both named as questions for the owner because their licences are not in the repository. No word was selected, drafted or promoted.
+- **Test:** `tests/v260-source-study.test.js` is registered in `npm test`.
+- **F26-006 is complete:** AC-F26-006-01 to 04. Next: R26-003 version identity 2.60.0 (needs owner approval), then R26-004.
+
+## v2.60 — R26-003: version identity 2.60.0 (2026-12-14)
+
+- Owner approval of the version change: 2026-12-14 ("Yes.").
+- `package.json` reads 2.60.0, and so do the browser title, header and footer in `web/index.html` (AC-R26-003-01).
+- `tests/v250-version-identity.test.js` was renamed to `tests/v260-version-identity.test.js` and now pins 2.60.0. The retirement is recorded in `docs/development/retired-tests.md` (AC-R26-003-02).
+- Same pattern as v2.50 (bd5f07b).
+- Next: R26-004 release acceptance.
+
+## v2.60 — R26-004: release acceptance (2026-12-14)
+
+- Release acceptance on `040a142` (version 2.60.0), the pushed branch head:
+  - AC-01: full `npm test` (416 commands) passes.
+  - AC-02: `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at 040a14284058cdedb67962a7fdd9425aca98ffdc"). It ran in the main checkout, which was clean.
+  - AC-03: GitHub CI run 49194768579 passes on `040a142`.
+  - AC-04: the release notes `docs/releases/v2.60.0.md` are complete. The keigo, usage-note and Help sections and the Verification and Owner decisions sections are now filled in.
+- F26-007 is done. The verifier accepts the branch and CI passes on the PR. The "Run complete test suite" step took 6 min 17 s on CI, at the edge of AC-F26-007-03's "about 6 minutes"; this is recorded, not optimised.
+- The commits after `040a142` change documentation only.
+- Next: merge PR #106 and PR #107 (out of draft), then tag `v2.60.0` and publish the GitHub Release. Each needs explicit owner approval.

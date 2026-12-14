@@ -64,5 +64,6 @@ const d=(h,k,pos,jpos)=>({entryId:'T'+h,headword:h,kana:k,romaji:'x',pos,meaning
 const flags=(h,k,pos,jpos)=>dc.check([d(h,k,pos)],{foldKana:true,master:[],selection:{selected:[{entryId:'T'+h,pos:jpos}]}}).results[0].flags;
 for(const [h,k,p,j] of [['連れて行く','つれていく','V1','v5k-s'],['連れてくる','つれてくる','V3','vk'],['なさる','なさる','V1','v5aru'],['恋する','こいする','V3','vs-i']])
  assert(!flags(h,k,p,[j]).includes('IRREGULAR_VERB_UNHANDLED'),h);
-assert(flags('損する','そんする','V3',['vs-i']).includes('IRREGULAR_VERB_UNHANDLED'));
+// v2.60 F26-005 handles 損する (vs-i) and 得する (vs-s); 愛する (vs-s) is still not on the list, so it is still flagged.
+assert(flags('愛する','あいする','V3',['vs-s']).includes('IRREGULAR_VERB_UNHANDLED'));
 console.log('v2.50 selection: ok');

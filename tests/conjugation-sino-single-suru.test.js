@@ -20,5 +20,7 @@ assert.strictEqual(cf('勉強する','べんきょうする').reading,'べんき
 assert.strictEqual(c.potential({id:'T',japanese:'する',kana:'する',pos:'V3'}),'できる');
 // No Master verb is given a 〜できる potential unless it is a compound or する itself.
 // Exception: 恋する (v2.50, owner correction on V250-CONJUGATION-SHEET-001: 恋 is a native noun) → 恋できる.
-for(const e of master.filter(e=>e.pos==='V3'&&/^\p{Script=Han}する$/u.test(e.japanese)&&e.japanese!=='恋する'))assert(!c.potential(e).endsWith('できる'),e.id+' '+e.japanese);
+// Exceptions: 損する, 得する (v2.60 F26-005, NOUN_SURU_SINO: behave as 損をする／得をする) → 損できる／得できる.
+for(const e of master.filter(e=>e.pos==='V3'&&['損する','得する'].includes(e.japanese)))assert(c.potential(e).endsWith('できる'),e.id+' '+e.japanese);
+for(const e of master.filter(e=>e.pos==='V3'&&/^\p{Script=Han}する$/u.test(e.japanese)&&!['恋する','損する','得する'].includes(e.japanese)))assert(!c.potential(e).endsWith('できる'),e.id+' '+e.japanese);
 console.log('PASS: one-kanji する verbs use 〜せられる (愛する→愛せる) with applicability notes; compound する-verbs unchanged');

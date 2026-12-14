@@ -34,7 +34,7 @@ const master=require('../web/data/master-vocabulary.js'),all=master.entries.filt
 // Corpus identity and invariants for 5,250 words.
 assert.strictEqual(all.length,5250);
 if(!C.promotedV250)assert.strictEqual(master.corpusId,'JE-MASTER-VOCABULARY-N3-5250');
-assert.deepStrictEqual({...(C.promotedV250?master.previousExpansion:master.developmentExpansion)},{version:'v2.40.0',level:'N3',firstId:'V004501',lastId:'V005250',count:750,targetCount:5250});
+if(!C.promotedV260)assert.deepStrictEqual({...(C.promotedV250?master.previousExpansion:master.developmentExpansion)},{version:'v2.40.0',level:'N3',firstId:'V004501',lastId:'V005250',count:750,targetCount:5250});
 assert.strictEqual(new Set(all.map(e=>e.id)).size,5250);assert.strictEqual(new Set(all.map(e=>e.japanese+'|'+e.kana)).size,5250);
 // The batch is the builder's output; existing IDs are untouched.
 const batch=require('../web/data/n3-batch009-v240.js'),ex=require('../web/data/n3-batch009-v240-examples.js'),promote=require('../scripts/v240-promote.js');
