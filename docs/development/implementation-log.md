@@ -3041,11 +3041,13 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 
 - **Candidates** (`web/data/v270-candidates.js`): the spec1 ∪ gai1 words in the unused Source006 group, 4,940 words in rank order.
   - Excluded as Master words (19, each listed with its Master ID): same spelling 17, same JMdict entry 1, kana form of a uk word 1.
-  - **Rule pre-screen (OD-4 a; 109 removals, listed with their rule, AC-F27-003-02):**
+  - **Rule pre-screen (OD-4 a; 128 removals, listed with their rule, AC-F27-003-02):**
     - NUMERAL 52 (一冊, 何人, 数年);
-    - FUNCTION 31: kana-only words whose every part of speech is a particle, auxiliary, copula or suffix (のに, かしら, です). Conjunctions such as ので and だけど stay;
-    - COMPOUND 26: a Master word + 後／中／書／者 (卒業後, 世界中).
-  - **Remaining:** 4,812 candidates; 482 of them carry an F26-006 sample code as draft evidence.
+    - FUNCTION 25: kana-only words whose every part of speech is a particle, auxiliary, copula or suffix (のに, かしら, です). Conjunctions such as ので and だけど stay;
+    - FRAGMENT 15: single kana (が, ね, は);
+    - COMPOUND 36: a Master word + 後／中／書／者／的／料 (卒業後, 世界中, 科学的).
+    - 的, 料 and the single-kana rule were added the same day to match the AC. None of the 19 rows they removed was at or before candidate 2,259, so the selection and the issued sheets are unchanged.
+  - **Remaining:** 4,793 candidates; 479 of them carry an F26-006 sample code as draft evidence.
 - **Selection** (`web/data/v270-selection.js`, AI, claude-opus-5-5; OD-3 a). Candidates 1–2,259 were judged in order with the v2.20 codes, stopping at the 250th pick.
   - Picks by level: N3 235, N4 12, N5 3 (日本, 変える, はい).
   - Skips: H 1,757, P 131, X 79, C 26, J 5, M 4 (チョコ is a clipped form of チョコレート), D 4, N 3; バーゲンセール is C (Master バーゲン + セール), so judging ran to candidate 2,259 (バーチャル).

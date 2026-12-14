@@ -4,11 +4,11 @@ const assert=require('assert');
 const cand=require('../web/data/v270-candidates.js').prepare(),sel=require('../web/data/v270-selection.js').prepare();
 const M=require('../web/data/master-vocabulary.js').entries.filter(e=>e.id<='V005744');
 assert.strictEqual(cand.counts.group,4940);
-assert.strictEqual(cand.counts.group,cand.counts.masterSpelling+cand.counts.masterEntry+cand.counts.masterKanaWritten+cand.counts.numeral+cand.counts.function+cand.counts.compound+cand.counts.candidates);
+assert.strictEqual(cand.counts.group,cand.counts.masterSpelling+cand.counts.masterEntry+cand.counts.masterKanaWritten+cand.counts.numeral+cand.counts.function+cand.counts.fragment+cand.counts.compound+cand.counts.candidates);
 assert.strictEqual(cand.excluded.length+cand.prescreened.length+cand.candidates.length,4940);
 // Pre-screen removals stay listed with their rule (AC-F27-003-02).
 const rule=w=>(cand.prescreened.find(p=>p.japanese===w)||{}).rule;
-assert.strictEqual(rule('何人'),'NUMERAL');assert.strictEqual(rule('のに'),'FUNCTION');assert.strictEqual(rule('卒業後'),'COMPOUND');
+assert.strictEqual(rule('何人'),'NUMERAL');assert.strictEqual(rule('のに'),'FUNCTION');assert.strictEqual(rule('卒業後'),'COMPOUND');assert.strictEqual(rule('科学的'),'COMPOUND');assert.strictEqual(rule('ね'),'FRAGMENT');
 assert.ok(cand.candidates.some(c=>c.japanese==='だけど'),'conjunctions are not pre-screened');
 cand.candidates.forEach((c,i)=>{assert.strictEqual(c.order,i+1);if(i)assert.ok(c.position>cand.candidates[i-1].position,'rank order');});
 const spell=new Set(M.flatMap(e=>[e.japanese,...(e.alsoWritten||[]),...(e.searchSpellings||[])]));
