@@ -2946,3 +2946,11 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Report:** `docs/studies/v260-vocabulary-source-study.md`. It gives the yields, what they mean (about 4,900 judgements per 500 words, compared with about 1,750 at the v2.50 rate), and alternative sources: Source006 spec1 ∪ gai1 with a rule pre-screen; a fresh JMdict capture; and an N3 list from the Source004 publisher and a corpus frequency list, both named as questions for the owner because their licences are not in the repository. No word was selected, drafted or promoted.
 - **Test:** `tests/v260-source-study.test.js` is registered in `npm test`.
 - **F26-006 is complete:** AC-F26-006-01 to 04. Next: R26-003 version identity 2.60.0 (needs owner approval), then R26-004.
+
+## v2.60 — R26-003: version identity 2.60.0 (2026-12-14)
+
+- Owner approval of the version change: 2026-12-14 ("Yes.").
+- `package.json` reads 2.60.0, and so do the browser title, header and footer in `web/index.html` (AC-R26-003-01).
+- `tests/v250-version-identity.test.js` was renamed to `tests/v260-version-identity.test.js` and now pins 2.60.0. The retirement is recorded in `docs/development/retired-tests.md` (AC-R26-003-02).
+- Same pattern as v2.50 (bd5f07b).
+- Next: R26-004 release acceptance.

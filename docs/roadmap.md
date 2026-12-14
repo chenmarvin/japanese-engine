@@ -310,5 +310,5 @@ Requirements baseline: `docs/requirements/v2.60-requirements.md` (approved 2026-
 - [x] F26-004 — Help revisions for HT000117, HT000121, HT000126, HT000127 accepted on V260-HELP-SHEET-001 (2026-12-12).
 - [x] F26-005 — 手数 corrected, V001600 安神 withdrawn, 損する/得する conjugation and verb limits applied; 夏バテ, とんかつ, 損する, 得する promoted 2026-12-13 on owner authorization (Master 5,744).
 - [x] F26-006 — Vocabulary source study: 982 words judged (every 10th of the 9,811 unused Source006 words), yield 10.3%; report `docs/studies/v260-vocabulary-source-study.md` (2026-12-14).
-- [ ] R26-003 — Version identity 2.60.0 (needs owner approval).
+- [x] R26-003 — Version identity 2.60.0 (owner approval 2026-12-14).
 - [ ] R26-004 — Release acceptance.
