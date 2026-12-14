@@ -3002,3 +3002,14 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - R27-002: README, roadmap and `PROJECT_MEMORY.md` describe v2.60.0 as released and v2.70 as in development. The draft release notes are `docs/releases/v2.70.0.md`.
 - F27-005: `scripts/v170-verify-local.js` accepts `feature/v2.70-*` branches.
 - Next: the F27-002 screen and the F27-001 sheet (rules for the classes already ratified first).
+
+## v2.70 — F27-001 base-pattern classes: V270-BASE-SHEET-001 issued (2026-12-14)
+
+- **Problem (measured):** the 6 base patterns (GP000001–006) take every verb. The 246 owner-NONVOL verbs give 1,476 base outputs (晴れてください, ありたいです, 要っています), and the HARMFUL verbs give 騙してください.
+- **Module:** `web/data/v270-base-patterns.js` and `scripts/v270-base-patterns.js` (`status | sheet | import FILE --date D`). Store `web/data/v270-owner-base-decisions.json`. Classes come from the owner's verb-limit rows (v2.10–v2.60): NONVOL 246, RELATIONAL 15, HARMFUL 9.
+- **Sheet V270-BASE-SHEET-001 (56 rows):**
+  - **18 class rules** (3 classes × 6 patterns), with Claude's proposals: EXCLUDE everything except ～ている (KEEP) for NONVOL and RELATIONAL; for HARMFUL, ～ている and ～てはいけません KEEP (騙してはいけません is the useful sentence).
+  - **38 exceptions:** for example 分かってください, 気づいてください, 痩せたいです, 受かりたいです, 恋したいです, 間違ってもいいです, 見落としてはいけません, なければなりません (ある), 役に立ちたいです and 規則に反してはいけません KEEP; あっています, 要っています, 関しています and 対しています EXCLUDE.
+  - EXCLUDE means "not a default context-free drill", not "ungrammatical".
+- **Design:** a rule row's snapshot covers class, pattern and proposal, not the verb list. So a verb that F27-002 later accepts into a class takes the accepted rule, and the F27-002 sheet shows that effect per verb. `effective(store, extra)` is null until every row is decided. The engine table is added after the import.
+- **Test:** `tests/v270-base-patterns.test.js` (registered). A synthetic all-ACCEPT import checks the table (晴れる, 分かる, ある, 騙す, 役に立つ, and 忘れる as a later NONVOL verb).
