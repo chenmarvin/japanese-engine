@@ -1,0 +1,26 @@
+'use strict';
+// v2.70 F27-003: candidate order, rule pre-screen and the 250-word AI selection (AC-F27-003-01..02).
+const assert=require('assert');
+const cand=require('../web/data/v270-candidates.js').prepare(),sel=require('../web/data/v270-selection.js').prepare();
+const M=require('../web/data/master-vocabulary.js').entries.filter(e=>e.id<='V005744');
+assert.strictEqual(cand.counts.group,4940);
+assert.strictEqual(cand.counts.group,cand.counts.masterSpelling+cand.counts.masterEntry+cand.counts.masterKanaWritten+cand.counts.numeral+cand.counts.function+cand.counts.compound+cand.counts.candidates);
+assert.strictEqual(cand.excluded.length+cand.prescreened.length+cand.candidates.length,4940);
+// Pre-screen removals stay listed with their rule (AC-F27-003-02).
+const rule=w=>(cand.prescreened.find(p=>p.japanese===w)||{}).rule;
+assert.strictEqual(rule('何人'),'NUMERAL');assert.strictEqual(rule('のに'),'FUNCTION');assert.strictEqual(rule('卒業後'),'COMPOUND');
+assert.ok(cand.candidates.some(c=>c.japanese==='だけど'),'conjunctions are not pre-screened');
+cand.candidates.forEach((c,i)=>{assert.strictEqual(c.order,i+1);if(i)assert.ok(c.position>cand.candidates[i-1].position,'rank order');});
+const spell=new Set(M.flatMap(e=>[e.japanese,...(e.alsoWritten||[]),...(e.searchSpellings||[])]));
+assert.ok(cand.candidates.every(c=>!spell.has(c.japanese)),'no candidate is spelled like a Master word');
+// Selection: contiguous judgement from candidate 1, exactly 250 picks, none in Master.
+assert.strictEqual(sel.selectedCount,250);assert.strictEqual(sel.judgedCount,sel.lastJudged);
+assert.strictEqual(sel.selected.length+sel.skipped.length,sel.lastJudged);
+assert.strictEqual(sel.selected.at(-1).candidateOrder,sel.lastJudged,'judging stops at the 250th pick');
+assert.ok(sel.selected.every(p=>!spell.has(p.headword)&&!spell.has(p.sourceSpelling)));
+assert.deepStrictEqual(sel.levels,{N3:235,N5:3,N4:12});
+const kimchi=sel.selected.find(p=>p.kana==='キムチ');assert.strictEqual(kimchi.headword,'キムチ');assert.strictEqual(kimchi.searchSpelling,'沈菜');assert.strictEqual(kimchi.alternateSpelling,null);
+const ebi=sel.selected.find(p=>p.kana==='えび');assert.strictEqual(ebi.headword,'えび');assert.strictEqual(ebi.alternateSpelling,'海老');
+assert.strictEqual(sel.skipped.find(s=>s.headword==='チョコ').code,'M');
+assert.ok(!sel.promotionAllowed&&!sel.learnerFacing&&!cand.promotionAllowed);
+console.log('PASS: v2.70 candidates '+cand.counts.candidates+' after '+(cand.excluded.length)+' Master exclusions and '+cand.prescreened.length+' pre-screen removals; 250 selected through candidate '+sel.lastJudged);

@@ -3036,3 +3036,20 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Partners:** 止める【とめる】, 開く【あく】, お釣り, おいでになる, 拝見する, なさる and 得する link. 辞める is not a Master word and is listed as unresolved.
 - **Files:** `web/data/v270-usage-note-drafts.js`, `v270-usage-notes.js`, `v270-owner-usage-decisions.json`, `v270-usage-notes-browser.js` (empty until accepted, loaded after the v2.60 notes, cache 2700); `scripts/v270-usage-notes.js`. Sheet `docs/reviews/owner-sheets/V270-USAGE-SHEET-001.csv` (16 rows).
 - **Test:** `tests/v270-usage-notes.test.js` (registered). A synthetic ACCEPT merges 16 notes, and UN000001–UN000655 stay unchanged.
+
+## v2.70 — F27-003 candidates, pre-screen and AI selection of 250 words (2026-12-14)
+
+- **Candidates** (`web/data/v270-candidates.js`): the spec1 ∪ gai1 words in the unused Source006 group, 4,940 words in rank order.
+  - Excluded as Master words (19, each listed with its Master ID): same spelling 17, same JMdict entry 1, kana form of a uk word 1.
+  - **Rule pre-screen (OD-4 a; 109 removals, listed with their rule, AC-F27-003-02):**
+    - NUMERAL 52 (一冊, 何人, 数年);
+    - FUNCTION 31: kana-only words whose every part of speech is a particle, auxiliary, copula or suffix (のに, かしら, です). Conjunctions such as ので and だけど stay;
+    - COMPOUND 26: a Master word + 後／中／書／者 (卒業後, 世界中).
+  - **Remaining:** 4,812 candidates; 482 of them carry an F26-006 sample code as draft evidence.
+- **Selection** (`web/data/v270-selection.js`, AI, claude-opus-5-5; OD-3 a). Candidates 1–2,256 were judged in order with the v2.20 codes, stopping at the 250th pick.
+  - Picks by level: N3 235, N4 12, N5 3 (日本, 変える, はい).
+  - Skips: H 1,755, P 131, X 79, C 25, J 5, M 4 (チョコ is a clipped form of チョコレート), D 4, N 3.
+  - Unlisted candidates default to H. No pick contradicts an F26-006 sample code.
+  - **Headwords:** 13 uk picks take kana headwords. Ten uncommon or ateji kanji spellings are search-only (沈菜, 御田, これ等 …); 親父, 海老 and 狸 stay as alternate spellings.
+- **Test:** `tests/v270-selection.test.js` (registered).
+- **Next:** drafts and review sheets for the 250 words. Promotion from V005745 needs owner authorization.
