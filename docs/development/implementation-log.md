@@ -2965,3 +2965,21 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - F26-007 is done. The verifier accepts the branch and CI passes on the PR. The "Run complete test suite" step took 6 min 17 s on CI, at the edge of AC-F26-007-03's "about 6 minutes"; this is recorded, not optimised.
 - The commits after `040a142` change documentation only.
 - Next: merge PR #106 and PR #107 (out of draft), then tag `v2.60.0` and publish the GitHub Release. Each needs explicit owner approval.
+
+## v2.60 — release record (2026-12-14)
+
+- **Owner approvals:**
+  - "I approve all of them." for the requirements (OD-1 to OD-8, 2026-12-12);
+  - "Yes" for the promotion of V005741–V005744 (2026-12-13);
+  - "Yes." for the version change (2026-12-14);
+  - "Approve." for merging PR #106 and PR #107, the tag and the GitHub Release (2026-12-14).
+- **Merges:**
+  - PR #106 (requirements; head `fc64583`, CI 48940252212) was taken out of draft and merged into `main` as `f962fe880531f9a24468e90222881bfc5074b8eb`. Its commits were already in the v2.60 branch.
+  - PR #107 was taken out of draft and merged as `6f345df194d56beb6073d5772a3844c20f01ac47`, a merge commit. Its head `cfae236` differs from the verified `040a142` only in documentation, and CI passed on it (run 49195788658).
+- **Tag:** annotated `v2.60.0` on `6f345df`.
+- **GitHub Release:** "Japanese Engine v2.60.0 — correctness and consolidation", marked latest. The body comes from `docs/releases/v2.60.0.md`, without the status line.
+- **Records:**
+  - The release notes are marked released.
+  - README, roadmap, the v2.60 requirements (R26-004) and `PROJECT_MEMORY.md` now describe v2.60.0 as the latest release.
+  - All v2.60 authorizations are used up.
+  - A further vocabulary batch needs new requirements. The F26-006 study recommends Source006 spec1 ∪ gai1 with a rule pre-screen.
