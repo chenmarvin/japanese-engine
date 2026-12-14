@@ -3070,3 +3070,20 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - Keyword estimates suggest 800–1,000 nouns would carry at least one class.
 - **Proposal:** a ratified side table keyed by Master ID, shaped like the v2.60 headword display; Master is unchanged. Closed lists per pattern (about 200 rows) would make 6 of the 14 patterns generative.
 - Nothing is added to the engine, Master or any sheet.
+
+## v2.70 — F27-005 suite time: disk cache for shared prepare() results (2026-12-14)
+
+- **Measurement:** each of the 420 registered commands was timed on its own: 302 s locally, all passing. Node startup is about 20 ms, so merging commands would save little. Merging is also blocked by acceptance tests that pin exact `node tests/X.test.js` commands.
+  - The repeated work is `v170-effective-entries.prepare()` (1.6 s, of which 0.9 s is the v1.70 editorial packet).
+  - Up to 57 tests can reach it through the require graph, including every v2.20–v2.70 test that builds the v2.20 candidate pool.
+- **Change (AC-F27-005-03, "cache module loads between them"):** `web/data/prepare-disk-cache.js` stores an argument-free, plain-JSON `prepare()` result on disk, deeply frozen when read.
+  - **Key:** the SHA-256 of the module's static require graph (relative `.js`/`.json` requires and `path.join(__dirname, …)` reads, recursively; 181 files for the effective entries). Any change to an input gives a new key.
+  - **Location:** `JE_PREPARE_CACHE_DIR`, or `<tmpdir>/japanese-engine-prepare-cache` by default. `JE_PREPARE_CACHE=off` disables it.
+  - **Applied to:** the default `v170-effective-entries.prepare()` and `v170-ai-editorial-packet.prepare()`.
+  - **Sandboxed loads:** a test that loads either file in a sandbox with injected dependencies (no `__filename`) always computes, so the failure-mode tests still see their mocks.
+- **Result:** the 57 affected tests, alternating cache off and on, took 159 → 115 s and 155 → 127 s locally.
+  - Outputs are unchanged: a cached value is the JSON of the fresh one.
+  - No test command was removed or merged, so `retired-tests.md` is unchanged.
+- **Test:** `tests/v270-prepare-cache.test.js` (registered).
+  - In an empty directory it computes both results fresh, then checks that a second process reads an identical, frozen copy.
+  - It checks that a change two requires deep changes the key, and that an unrelated file does not.
