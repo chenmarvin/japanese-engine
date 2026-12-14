@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v2.50.0 is the latest release; v2.60 is in development (sections below).
+Current status: v2.60.0 is the latest release (section below).
 
 ### v1.50 integrated learning
 
@@ -297,7 +297,7 @@ Requirements baseline: `docs/requirements/v2.50-requirements.md` (approved 2026-
 - [x] R25-003 — Version identity 2.50.0 (owner approval 2026-12-12).
 - [x] R25-004 — Release acceptance on `bd5f07b`; merged `6dae907` (PR #104, after requirements PR #103), tag `v2.50.0`, GitHub Release 2026-12-12.
 
-## v2.60 — correctness and consolidation (in development)
+## v2.60 — correctness and consolidation (released 2026-12-14)
 
 Requirements baseline: `docs/requirements/v2.60-requirements.md` (approved 2026-12-12; the owner approved every recommendation, OD-1 to OD-8). Scope: honorific and humble verbs in generated drills, the "usually kana" headword review of existing words (display field, canonical records unchanged), usage notes and Help revisions from the v2.50 guidance, the 手数 correction and 4 recorded words, and a vocabulary source study with no promotion. No new vocabulary batch.
 
@@ -311,4 +311,4 @@ Requirements baseline: `docs/requirements/v2.60-requirements.md` (approved 2026-
 - [x] F26-005 — 手数 corrected, V001600 安神 withdrawn, 損する/得する conjugation and verb limits applied; 夏バテ, とんかつ, 損する, 得する promoted 2026-12-13 on owner authorization (Master 5,744).
 - [x] F26-006 — Vocabulary source study: 982 words judged (every 10th of the 9,811 unused Source006 words), yield 10.3%; report `docs/studies/v260-vocabulary-source-study.md` (2026-12-14).
 - [x] R26-003 — Version identity 2.60.0 (owner approval 2026-12-14).
-- [x] R26-004 — Release acceptance on `040a142` (2026-12-14): npm test, 15-stage verifier, CI 49194768579.
+- [x] R26-004 — Release acceptance on `040a142`; merged `6f345df` (PR #107, after requirements PR #106), tag `v2.60.0`, GitHub Release 2026-12-14.
