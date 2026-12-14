@@ -57,6 +57,8 @@ An item counts as implemented only after its acceptance criteria and applicable 
 
 **Latest release: v2.60.0 (2026-12-14).** Master Vocabulary: 5,744 controlled records (`JE-MASTER-VOCABULARY-N3-5744`; V001600 is withdrawn from learning, so the app offers 5,743), each with one primary Core Example in Japanese, Traditional Chinese and English. v2.60 stops drilling honorific and humble verbs in unnatural ways (いらっしゃりたいです, 致してください); shows 24 existing headwords the way they are usually written (mostly kana first), with canonical records unchanged; adds 11 usage notes and revises 4 Help topics from the owner's guidance; corrects 手数 and adds 4 recorded words (夏バテ, とんかつ, 損する, 得する); and measures where the next vocabulary could come from (`docs/studies/v260-vocabulary-source-study.md`). Release notes: `docs/releases/v2.60.0.md`.
 
+**In development: v2.70** (branch `feature/v2.70-verb-correctness`; requirements `docs/requirements/v2.70-requirements.md`, approved 2026-12-14). v2.70 stops the basic drill patterns from using verbs that are not under the speaker's control (晴れてください, ありたいです), reviews the verbs that were never classified, adds about 250 everyday words, and turns the guidance recorded in v2.60 into usage notes. Not yet released.
+
 **Previous release: v2.50.0 (2026-12-12)** — honorific verb form corrections, four more N3 generators and 490 words (Master 5,740); release notes `docs/releases/v2.50.0.md`.
 
 The design baseline above (v0.1, established 2026-09-16) remains the architectural foundation.

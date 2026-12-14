@@ -2995,3 +2995,10 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - **Guidance:** keigo points, 損をする／得をする, and the 91 headword notes recorded in v2.60.
   - **Suite:** 416 commands; 6 min 17 s on CI.
 - Nothing is implemented. The draft needs the owner's decisions.
+
+## v2.70 — R27-001 approved; R27-002 documentation; F27-005 verifier (2026-12-14)
+
+- Owner approval: "Approve." (OD-1 to OD-7, every recommendation). The requirements document is marked APPROVED on `feature/v2.70-requirements` (PR #109, kept open as #106 was for v2.60). Work branch `feature/v2.70-verb-correctness` from it.
+- R27-002: README, roadmap and `PROJECT_MEMORY.md` describe v2.60.0 as released and v2.70 as in development. The draft release notes are `docs/releases/v2.70.0.md`.
+- F27-005: `scripts/v170-verify-local.js` accepts `feature/v2.70-*` branches.
+- Next: the F27-002 screen and the F27-001 sheet (rules for the classes already ratified first).
