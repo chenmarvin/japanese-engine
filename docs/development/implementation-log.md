@@ -2734,3 +2734,14 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - README, roadmap, the v2.50 requirements (R25-004) and `PROJECT_MEMORY.md` now describe v2.50.0 as the latest release.
   - All v2.50 authorizations are used up.
   - The v2.20 candidate pool is exhausted, so a further vocabulary batch needs a new source and new requirements.
+
+## v2.60 — R26-001 requirements draft (2026-12-12)
+
+- Owner request: "Draft the v2.60 requirements". Branch `feature/v2.60-requirements` from `main` @ `ab9060d`.
+- Draft `docs/requirements/v2.60-requirements.md`: F26-001 to F26-007, R26-001 to R26-004, and open decisions OD-1 to OD-8, each with Claude's recommendation.
+- Proposed theme: correctness and consolidation, with no new vocabulary. The facts behind it, measured on `ab9060d`:
+  - **Honorific and humble verbs:** the default N5/N4 patterns drill them like ordinary verbs, giving いらっしゃりたいです, 致してください and いただいてください. なさる and 承る are missing from `KEIGO_SKIP`, so なさってくれる is generated.
+  - **Vocabulary:** the v2.20 pool is fully judged. Source006's unused group has 9,821 ranked words without ichi1, mostly newspaper vocabulary, with an unmeasured N3 yield.
+  - **Headwords:** 111 of the 4,693 kanji headwords have a Source006 record marked "usually kana". The count is noisy, since the mark is per sense.
+  - **Recorded:** 16 v2.50 guidance notes (7 vocabulary, 4 grammar explanation, 5 conjugation); the 手数 zh-TW sense gap; 損する, 得する, 夏バテ and 豚カツ.
+- Nothing is implemented. The draft needs the owner's decisions.
