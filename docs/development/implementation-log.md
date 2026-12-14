@@ -3024,3 +3024,15 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Application:** `effective()` returns the accepted rows as Master ID → {group, keep}. `v270-base-patterns.js effective(store, extra)` applies them with the accepted class rules, and a verb's keep list overrides its rule. Accepted rows apply even while other rows are open.
 - **Tooling:** `scripts/v270-verb-classes.js status | summary | sheets | import`. `v270-base-patterns.js` accepts {group, keep} in `extra`.
 - **Test:** `tests/v270-verb-classes.test.js` (registered).
+
+## v2.70 — F27-004 usage notes: V270-USAGE-SHEET-001 issued (2026-12-14)
+
+- **Pool (100 notes):** the 91 V260-HEADWORD-SHEET notes, 6 V260-KEIGO-SHEET-001 notes that name something to teach (#1, 3, 8, 19, 45, 55), and the 損する／得する notes (V260-REVIEW-SHEET-001 #3, #4; V260-CONJUGATION-SHEET-001 #3).
+- **Drafts (16, UN000656–UN000671; AI, claude-opus-5-5):**
+  - keigo: いらっしゃる (いらしてください／お越しください; 先生がいらっしゃいます), 伺う (伺ってもよろしいですか), できる (おできになる);
+  - 損する (損をする, 得をする, 損する可能性がある);
+  - from the headword notes: 見る ～てみる, 行く ～ていく, 来る ～てくる, 置く ～ておく, 過ぎる ～すぎる, 易い ～やすい, 止める やめる／とめる／辞める, 付ける つける／点ける, 釣り／お釣り, 恐れ ～おそれがある, 開く ひらく／あく, and 致す いたします.
+- **Not drafted (80, each with a reason):** headword notes that confirm a display or a gloss already applied in v2.60, the お袋 and 何 notes (already UN000002 and UN000187), お巡りさん (meaning already corrected), and keigo #19 (forms already preserved).
+- **Partners:** 止める【とめる】, 開く【あく】, お釣り, おいでになる, 拝見する, なさる and 得する link. 辞める is not a Master word and is listed as unresolved.
+- **Files:** `web/data/v270-usage-note-drafts.js`, `v270-usage-notes.js`, `v270-owner-usage-decisions.json`, `v270-usage-notes-browser.js` (empty until accepted, loaded after the v2.60 notes, cache 2700); `scripts/v270-usage-notes.js`. Sheet `docs/reviews/owner-sheets/V270-USAGE-SHEET-001.csv` (16 rows).
+- **Test:** `tests/v270-usage-notes.test.js` (registered). A synthetic ACCEPT merges 16 notes, and UN000001–UN000655 stay unchanged.

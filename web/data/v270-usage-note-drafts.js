@@ -1,0 +1,81 @@
+'use strict';
+// v2.70 F27-004 — AI-drafted usage notes from the guidance recorded in v2.60 (v2.70 OD-5 a): the keigo guidance on
+// V260-KEIGO-SHEET-001, 損をする／得をする from V260-REVIEW-SHEET-001 and V260-CONJUGATION-SHEET-001, and the
+// V260-HEADWORD-SHEET notes that name something to teach. Drafted 2026-12-14 by Claude Opus 5.5 (claude-opus-5-5).
+// Drafts only: nothing here is learner-facing until the owner ratifies it on a V270-USAGE-SHEET.
+// [masterId, type, partner headwords, zh-TW text, English text, guidance refs]
+const drafter=Object.freeze({by:'AI',model:'claude-opus-5-5',date:'2026-12-14'});
+const K='V260-KEIGO-SHEET-001#',H1='V260-HEADWORD-SHEET-001#',H2='V260-HEADWORD-SHEET-002#',H3='V260-HEADWORD-SHEET-003#';
+const DRAFTS=[
+['V000644','REGISTER',['おいでになる'],
+ '「いらっしゃる」是「行く・来る・いる」的尊敬語。說長輩或上司在場時，簡單地說「先生がいらっしゃいます」（老師在）即可，不一定要用「～ています」。邀請對方來時，「いらっしゃってください」雖然可以說，但「いらしてください」或「お越しください」通常更自然；「おいでください」也很常用。',
+ 'いらっしゃる is the honorific of 行く, 来る and いる. For a respected person\'s simple presence, 先生がいらっしゃいます is enough; ～ています is not needed. To invite someone, いらっしゃってください is possible, but いらしてください or お越しください is often more idiomatic; おいでください is also common.',
+ [K+'1',K+'3',K+'55']],
+['V000646','REGISTER',['拝見する'],
+ '「伺う」是「聞く・訪ねる」的謙讓語，用於自己的動作：「明日、伺います」（明天去拜訪您）。想徵求對方同意時，用疑問句「伺ってもよろしいですか」或「拝見してもよろしいでしょうか」，比直接說「～てもいいです」更有禮貌。',
+ '伺う is the humble form of 聞く and 訪ねる, used for the speaker\'s own action: 明日、伺います (I will visit you tomorrow). To ask permission, use a question such as 伺ってもよろしいですか or 拝見してもよろしいでしょうか; it is more polite than a statement with ～てもいいです.',
+ [K+'8']],
+['V000593','REGISTER',['なさる'],
+ '說長輩或上司「會、能夠」時，常用尊敬說法「おできになる」：「先生は中国語がおできになります」（老師會說中文）。表示能力時，用「おできになる」，不要用「なさる」的可能形。',
+ 'To say that a respected person can do something, the usual honorific is おできになる: 先生は中国語がおできになります (the teacher can speak Chinese). For ability, use おできになる rather than a potential form of なさる.',
+ [K+'45']],
+['V005743','CONTRAST',['得する'],
+ '「損する」和「損をする」意思相同，都很常用：「急いで買って損をした」（急著買結果吃虧了）。「得する」也一樣可以說「得をする」：「早く予約すると得をします」（早點預約比較划算）。要說「可能會吃虧」時，用「損する可能性がある」，不用「損できる」。',
+ '損する and 損をする mean the same and are both common: 急いで買って損をした (I lost out by buying in a hurry). Likewise 得する can be 得をする: 早く予約すると得をします (booking early saves you money). For a possible loss, say 損する可能性がある, not 損できる.',
+ ['V260-REVIEW-SHEET-001#3','V260-REVIEW-SHEET-001#4','V260-CONJUGATION-SHEET-001#3']],
+['V000002','PATTERN',[],
+ '「見る」本身是「看」。接在動詞て形後的「～てみる」表示「試試看」，這時通常寫平假名：「食べてみる」（吃吃看）、「着てみてもいいですか」（可以試穿嗎）。',
+ '見る on its own means to see or watch. After a verb\'s te-form, ～てみる means to try doing something, and is usually written in kana: 食べてみる (try eating it), 着てみてもいいですか (may I try it on?).',
+ [H1+'1']],
+['V000016','PATTERN',[],
+ '「行く」本身表示去某個地方，寫漢字。接在動詞て形後的「～ていく」表示從現在起逐漸變化或持續下去，通常寫平假名：「これから寒くなっていく」（今後會越來越冷）。',
+ '行く on its own means to go somewhere and is written in kanji. After a verb\'s te-form, ～ていく expresses gradual change or continuation from now on, and is usually written in kana: これから寒くなっていく (it will keep getting colder).',
+ [H1+'2']],
+['V000019','PATTERN',[],
+ '「来る」本身表示「來」。接在動詞て形後的「～てくる」表示朝說話者靠近，或到現在為止的變化，通常寫平假名：「暖かくなってきた」（變暖和了）。「来る」的變化不規則：「来ない」讀「こない」，「来ます」讀「きます」。',
+ '来る on its own means to come. After a verb\'s te-form, ～てくる expresses movement toward the speaker or a change up to now, and is usually written in kana: 暖かくなってきた (it has got warmer). 来る is irregular: 来ない is read こない and 来ます is read きます.',
+ [H1+'3']],
+['V000135','PATTERN',[],
+ '「置く」本身是「放、放置、擺放」，主要不是「丟著不管」的意思：「かばんを机の上に置く」。接在動詞て形後的「～ておく」表示事先做好準備，或保持某種狀態：「旅行の前にホテルを予約しておく」。',
+ '置く on its own means to put or place something; it does not mainly mean to neglect: かばんを机の上に置く. After a verb\'s te-form, ～ておく means doing something in advance, or leaving something as it is: 旅行の前にホテルを予約しておく.',
+ [H1+'10']],
+['V000878','PATTERN',[],
+ '「過ぎる」本身表示時間或地點的「經過、超過」：「約束の時間が過ぎた」。接在動詞ます形語幹或形容詞語幹後的「～すぎる」表示「太～、過度」，通常寫平假名：「食べすぎる」「高すぎる」。',
+ '過ぎる on its own means to pass or exceed, in time or place: 約束の時間が過ぎた. After a verb\'s ます stem or an adjective stem, ～すぎる means too much, and is usually written in kana: 食べすぎる, 高すぎる.',
+ [H2+'8']],
+['V001606','PATTERN',[],
+ '這裡的「やすい」是接在動詞ます形語幹後的「～やすい」，表示「容易～」：「読みやすい」（容易讀）、「使いやすい」（好用）。它不是「安い」（便宜）。接上後整個詞像い形容詞一樣變化：「読みやすかった」。',
+ 'Here やすい is the suffix ～やすい after a verb\'s ます stem, meaning easy to do: 読みやすい (easy to read), 使いやすい (easy to use). It is not 安い (cheap). The whole word then inflects like an i-adjective: 読みやすかった.',
+ [H2+'30']],
+['V001130','CONTRAST',['止める【とめる】','辞める'],
+ '「やめる」表示停止某個活動：「たばこをやめる」。寫成漢字時常用「止める」，但同一個漢字也讀「とめる」（使停下，例如「車を止める」），所以本教材以平假名為主。辭去工作或職位時寫「辞める」：「会社を辞める」。',
+ 'やめる means to stop an activity: たばこをやめる. In kanji it is often written 止める, but the same kanji is also read とめる (to stop something, as in 車を止める), so this course shows it in kana. For quitting a job or position, write 辞める: 会社を辞める.',
+ [H2+'18']],
+['V000181','CONTRAST',[],
+ '「付ける」表示附上、塗上、裝上：「名前を付ける」「薬を付ける」。打開電燈或電器時，通常寫平假名「つける」：「電気をつける」「テレビをつける」，也可以寫「点ける」。不必把「付ける」當成所有意思的唯一寫法。',
+ '付ける means to attach, apply or put on: 名前を付ける, 薬を付ける. For turning on a light or an appliance, つける in kana is usual: 電気をつける, テレビをつける; 点ける is also used. 付ける is not the only correct spelling for every sense.',
+ [H1+'12']],
+['V003386','CONTRAST',['お釣り'],
+ '「釣り」是釣魚：「週末は川へ釣りに行きます」。付錢後找回的零錢是「お釣り」：「お釣りは100円です」。兩者靠「お」和語境區分。',
+ '釣り is fishing: 週末は川へ釣りに行きます. The change you get back after paying is お釣り: お釣りは100円です. The prefix お and the context tell them apart.',
+ [H3+'22']],
+['V002228','PATTERN',[],
+ '「恐れ」除了「害怕」，在正式文章中常以「～おそれがある」表示「有～的危險、可能發生不好的事」：「台風が来るおそれがある」。這個句型常寫平假名「おそれ」，多見於新聞和公告。',
+ 'Besides fear, 恐れ is used in formal writing as ～おそれがある, meaning there is a risk that something bad will happen: 台風が来るおそれがある. In this pattern it is often written おそれ in kana, and it is typical of news and notices.',
+ [H3+'10']],
+['V001049','CONTRAST',['開く【あく】'],
+ '「開く」讀「ひらく」時，常表示打開或舉辦：「会議を開く」「本を開く」。讀「あく」時，表示門、店等自己打開：「ドアが開く」。漢字相同，要依讀音和語境區分。',
+ 'Read ひらく, 開く often means to open something or to hold an event: 会議を開く, 本を開く. Read あく, it means that a door or shop opens by itself: ドアが開く. The kanji is the same; the reading and context tell them apart.',
+ [H2+'12']],
+['V000635','REGISTER',[],
+ '「致す」是「する」的謙讓（丁重）說法：「私が致します」。在「お願いいたします」「よろしくお願いいたします」等固定說法中，通常寫平假名「いたします」。',
+ '致す is the humble (courteous) form of する: 私が致します. In set phrases such as お願いいたします and よろしくお願いいたします, it is usually written in kana: いたします.',
+ [H1+'30']]];
+// Guidance notes in the pool that are not drafted, with the reason (every other headword note: see v270-usage-notes.js).
+const NOT_DRAFTED=Object.freeze({
+ [K+'19']:'Confirms that the irregular polite forms are preserved; the engine already gives them (v2.50).',
+ [H1+'22']:'Already covered by the meaning correction applied in v2.60 (お巡りさん, friendly or child-directed).',
+ [H2+'21']:'Already covered by UN000002 (お袋).',
+ [H3+'11']:'Already covered by UN000187 (何 なに／なん).'
+});
+module.exports=Object.freeze({drafter,DRAFTS:Object.freeze(DRAFTS.map(Object.freeze)),NOT_DRAFTED});
