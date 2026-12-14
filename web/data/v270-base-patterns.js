@@ -86,10 +86,11 @@ const EXCEPTIONS=Object.freeze([
 ].map(Object.freeze));
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
 const grammar=()=>require('../grammar-engine.js'),patterns=()=>require('../grammar-patterns.js');
-// Owner classes from the verb-limit sheets (and, once accepted, the F27-002 classes passed in as `extra`).
+// Owner classes from the verb-limit sheets (and, once accepted, the F27-002 classes passed in as `extra`: Master ID →
+// class, or {group, keep} where keep lists base patterns the owner keeps for that verb against its class rule).
 function classes(extra){
  const m=new Map();for(const mod of VERB_LIMIT_MODULES)for(const r of require('./'+mod+'-verb-limits.js').rows())m.set(r.masterId,r.group);
- for(const [id,g] of Object.entries(extra||{}))m.set(id,g);
+ for(const [id,g] of Object.entries(extra||{}))m.set(id,typeof g==='string'?g:g.group);
  return m;
 }
 function verbs(extra){
@@ -139,6 +140,7 @@ function effective(source,extra){
  for(const v of verbs(extra)){const s=new Set();
   for(const id of BASE){const r=all.find(x=>x.kind==='RULE'&&x.verbClass===v.verbClass&&x.patternId===id);if(decided(r,d)===E&&output(v,id))s.add(id);}
   for(const r of all.filter(r=>r.kind==='EXCEPTION'&&r.verb===v.japanese)){if(decided(r,d)===E)s.add(r.patternId);else s.delete(r.patternId);}
+  const x=extra&&extra[v.id];if(x&&typeof x==='object')for(const id of x.keep||[])s.delete(id);
   if(s.size)out[v.id]=[...s].sort();}
  return freeze(out);
 }

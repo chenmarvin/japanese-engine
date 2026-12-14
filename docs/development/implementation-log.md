@@ -3013,3 +3013,14 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - EXCLUDE means "not a default context-free drill", not "ungrammatical".
 - **Design:** a rule row's snapshot covers class, pattern and proposal, not the verb list. So a verb that F27-002 later accepts into a class takes the accepted rule, and the F27-002 sheet shows that effect per verb. `effective(store, extra)` is null until every row is decided. The engine table is added after the import.
 - **Test:** `tests/v270-base-patterns.test.js` (registered). A synthetic all-ACCEPT import checks the table (晴れる, 分かる, ある, 騙す, 役に立つ, and 忘れる as a later NONVOL verb).
+
+## v2.70 — F27-002 verb classification: V270-CLASS-SHEET-001 and 002 issued (2026-12-14)
+
+- **Screen** (`web/data/v270-verb-classes.js`, AI-drafted by claude-opus-5-5): all 515 Master verbs that no verb-limit sheet classified. Result: VOLITIONAL 444, NONVOL 47, HARMFUL 16, RELATIONAL 8. That is 71 sheet rows, a little under the 80–150 estimate.
+  - Volitionality is judged for the drills. A verb whose six base forms are all natural is VOLITIONAL even if the event is not deliberate (忘れる, 止まる, 感じる, 落ち着く).
+  - Duplicate headwords are keyed by ID: 開く (あく, V000509) and 開ける (ひらける, V001415) are NONVOL; ひらく and あける are VOLITIONAL.
+  - The volitional list is not on sheets. Query it with `node scripts/v270-verb-classes.js summary` (AC-F27-002-02).
+- **Sheets:** V270-CLASS-SHEET-001 (40 rows) and -002 (31). Columns: proposed class, keep patterns (base patterns kept for that verb against the class rule, for example 知りたいです, 死んではいけません, 負けてもいいです), the base drills removed and kept under the proposed V270-BASE rules, and the reason.
+- **Application:** `effective()` returns the accepted rows as Master ID → {group, keep}. `v270-base-patterns.js effective(store, extra)` applies them with the accepted class rules, and a verb's keep list overrides its rule. Accepted rows apply even while other rows are open.
+- **Tooling:** `scripts/v270-verb-classes.js status | summary | sheets | import`. `v270-base-patterns.js` accepts {group, keep} in `extra`.
+- **Test:** `tests/v270-verb-classes.test.js` (registered).
