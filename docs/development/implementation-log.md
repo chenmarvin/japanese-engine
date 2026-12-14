@@ -2954,3 +2954,14 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - `tests/v250-version-identity.test.js` was renamed to `tests/v260-version-identity.test.js` and now pins 2.60.0. The retirement is recorded in `docs/development/retired-tests.md` (AC-R26-003-02).
 - Same pattern as v2.50 (bd5f07b).
 - Next: R26-004 release acceptance.
+
+## v2.60 — R26-004: release acceptance (2026-12-14)
+
+- Release acceptance on `040a142` (version 2.60.0), the pushed branch head:
+  - AC-01: full `npm test` (416 commands) passes.
+  - AC-02: `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at 040a14284058cdedb67962a7fdd9425aca98ffdc"). It ran in the main checkout, which was clean.
+  - AC-03: GitHub CI run 49194768579 passes on `040a142`.
+  - AC-04: the release notes `docs/releases/v2.60.0.md` are complete. The keigo, usage-note and Help sections and the Verification and Owner decisions sections are now filled in.
+- F26-007 is done. The verifier accepts the branch and CI passes on the PR. The "Run complete test suite" step took 6 min 17 s on CI, at the edge of AC-F26-007-03's "about 6 minutes"; this is recorded, not optimised.
+- The commits after `040a142` change documentation only.
+- Next: merge PR #106 and PR #107 (out of draft), then tag `v2.60.0` and publish the GitHub Release. Each needs explicit owner approval.
