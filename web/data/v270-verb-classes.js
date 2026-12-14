@@ -134,7 +134,82 @@ function history(source){const s=readStore(source);if(s.schema!==SCHEMA||!Array.
 function latest(source){const m=new Map();for(const e of history(source))m.set(e.key,e);return m;}
 // An ACCEPT with a note, or a REVISE, holds the row until NOTE_DISPOSITIONS records its outcome
 // ('SHEET#row' → {group, keep}); a disposition with group VOLITIONAL removes the verb from the classes.
-const NOTE_DISPOSITIONS=Object.freeze({});
+// V270-CLASS-SHEET-001/002 (all 71 ACCEPT with a note, 2026-12-14): every note confirms the class and calls the exclusions
+// defaults, not grammatical bans. Two notes correct the keep list: 滑る (deliberate skiing/skating sense, スキーで滑りたいです)
+// and なくす (eliminate sense, 無駄をなくしたいです) each add GP000003 KEEP.
+const NOTE_DISPOSITIONS=Object.freeze(Object.fromEntries([
+ ['V270-CLASS-SHEET-001#1','NONVOL',['GP000005']], // 死ぬ
+ ['V270-CLASS-SHEET-001#2','NONVOL',['GP000003','GP000006']], // 知る
+ ['V270-CLASS-SHEET-001#3','NONVOL',['GP000006']], // 終わる
+ ['V270-CLASS-SHEET-001#4','NONVOL',[]], // 始まる
+ ['V270-CLASS-SHEET-001#5','NONVOL',[]], // 開く
+ ['V270-CLASS-SHEET-001#6','HARMFUL',[]], // いじめる
+ ['V270-CLASS-SHEET-001#7','NONVOL',['GP000005']], // 遅れる
+ ['V270-CLASS-SHEET-001#8','NONVOL',['GP000005']], // 怒る
+ ['V270-CLASS-SHEET-001#9','NONVOL',['GP000003']], // 変わる
+ ['V270-CLASS-SHEET-001#10','RELATIONAL',[]], // くれる
+ ['V270-CLASS-SHEET-001#11','NONVOL',['GP000005']], // けがする
+ ['V270-CLASS-SHEET-001#12','NONVOL',[]], // 心配する
+ ['V270-CLASS-SHEET-001#13','NONVOL',['GP000003']], // 滑る // owner correction: add GP000003 KEEP
+ ['V270-CLASS-SHEET-001#14','HARMFUL',[]], // 盗む
+ ['V270-CLASS-SHEET-001#15','NONVOL',['GP000004']], // ぬれる
+ ['V270-CLASS-SHEET-001#16','NONVOL',[]], // びっくりする
+ ['V270-CLASS-SHEET-001#17','NONVOL',['GP000004','GP000005']], // 負ける
+ ['V270-CLASS-SHEET-001#18','NONVOL',['GP000004','GP000005']], // 間違える
+ ['V270-CLASS-SHEET-001#19','NONVOL',['GP000001']], // 喜ぶ
+ ['V270-CLASS-SHEET-001#20','NONVOL',[]], // ぶつかる
+ ['V270-CLASS-SHEET-001#21','HARMFUL',[]], // 偽る
+ ['V270-CLASS-SHEET-001#22','NONVOL',[]], // 嫌がる
+ ['V270-CLASS-SHEET-001#23','NONVOL',[]], // 憧れる
+ ['V270-CLASS-SHEET-001#24','NONVOL',[]], // 行き過ぎる
+ ['V270-CLASS-SHEET-001#25','NONVOL',[]], // 傷める
+ ['V270-CLASS-SHEET-001#26','NONVOL',['GP000003']], // たどり着く
+ ['V270-CLASS-SHEET-001#27','NONVOL',['GP000005']], // はみ出す
+ ['V270-CLASS-SHEET-001#28','NONVOL',[]], // ひっくり返る
+ ['V270-CLASS-SHEET-001#29','NONVOL',['GP000003']], // めぐり合う
+ ['V270-CLASS-SHEET-001#30','NONVOL',[]], // 安らぐ
+ ['V270-CLASS-SHEET-001#31','NONVOL',[]], // 引き起こす
+ ['V270-CLASS-SHEET-001#32','HARMFUL',[]], // 殴る
+ ['V270-CLASS-SHEET-001#33','NONVOL',[]], // 悔やむ
+ ['V270-CLASS-SHEET-001#34','NONVOL',[]], // 懐かしむ
+ ['V270-CLASS-SHEET-001#35','HARMFUL',[]], // 噛み付く
+ ['V270-CLASS-SHEET-001#36','HARMFUL',[]], // 巻き込む
+ ['V270-CLASS-SHEET-001#37','NONVOL',[]], // 悔いる
+ ['V270-CLASS-SHEET-001#38','NONVOL',[]], // 開ける
+ ['V270-CLASS-SHEET-001#39','RELATIONAL',[]], // 隔てる
+ ['V270-CLASS-SHEET-001#40','NONVOL',[]], // 詰まらせる
+ ['V270-CLASS-SHEET-002#1','HARMFUL',[]], // 虐げる
+ ['V270-CLASS-SHEET-002#2','NONVOL',['GP000005']], // 恐れる
+ ['V270-CLASS-SHEET-002#3','HARMFUL',[]], // 苦しめる
+ ['V270-CLASS-SHEET-002#4','NONVOL',[]], // 群れる
+ ['V270-CLASS-SHEET-002#5','NONVOL',[]], // 経る
+ ['V270-CLASS-SHEET-002#6','NONVOL',['GP000005']], // しくじる
+ ['V270-CLASS-SHEET-002#7','NONVOL',[]], // 哀れむ
+ ['V270-CLASS-SHEET-002#8','RELATIONAL',[]], // よる
+ ['V270-CLASS-SHEET-002#9','RELATIONAL',[]], // 沿う
+ ['V270-CLASS-SHEET-002#10','HARMFUL',[]], // 撃つ
+ ['V270-CLASS-SHEET-002#11','RELATIONAL',[]], // 欠く
+ ['V270-CLASS-SHEET-002#12','NONVOL',[]], // 誤る
+ ['V270-CLASS-SHEET-002#13','HARMFUL',[]], // 絞める
+ ['V270-CLASS-SHEET-002#14','HARMFUL',[]], // 斬る
+ ['V270-CLASS-SHEET-002#15','HARMFUL',[]], // 刺す
+ ['V270-CLASS-SHEET-002#16','NONVOL',[]], // 広がる
+ ['V270-CLASS-SHEET-002#17','NONVOL',['GP000003','GP000005']], // なくす // owner correction: add GP000003 KEEP
+ ['V270-CLASS-SHEET-002#18','NONVOL',[]], // 悲しむ
+ ['V270-CLASS-SHEET-002#19','NONVOL',[]], // 嫌う
+ ['V270-CLASS-SHEET-002#20','NONVOL',[]], // 通じる
+ ['V270-CLASS-SHEET-002#21','RELATIONAL',[]], // 含む
+ ['V270-CLASS-SHEET-002#22','NONVOL',[]], // 苦しむ
+ ['V270-CLASS-SHEET-002#23','NONVOL',[]], // 好む
+ ['V270-CLASS-SHEET-002#24','NONVOL',['GP000005']], // 焦る
+ ['V270-CLASS-SHEET-002#25','HARMFUL',[]], // 裏切る
+ ['V270-CLASS-SHEET-002#26','NONVOL',[]], // 迫る
+ ['V270-CLASS-SHEET-002#27','RELATIONAL',[]], // 勝る
+ ['V270-CLASS-SHEET-002#28','HARMFUL',[]], // 奪う
+ ['V270-CLASS-SHEET-002#29','HARMFUL',[]], // 殺す
+ ['V270-CLASS-SHEET-002#30','HARMFUL',[]], // 襲う
+ ['V270-CLASS-SHEET-002#31','RELATIONAL',[]], // 合う
+].map(([k,group,keep])=>[k,Object.freeze({group,keep:Object.freeze(keep)})])));
 function decided(r,d){const e=d.get(keyOf(r));if(!e||e.snapshot!==snapshot(r))return null;
  if(e.decision==='ACCEPT'&&!e.ownerNote)return {group:r.group,keep:r.keep};return NOTE_DISPOSITIONS[e.sheetId+'#'+e.sheetRow]||null;}
 function status(source){const d=latest(source),all=rows(),ok=all.filter(r=>decided(r,d)).length;return {rows:all.length,decided:ok,pending:all.length-ok,open:ok!==all.length};}

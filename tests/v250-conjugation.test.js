@@ -1,5 +1,6 @@
 'use strict';
 // v2.60 F26-001: this check covers the pre-v2.60 outputs; ignoreKeigoDrill bypasses the accepted honorific drill table
+// (v2.70 F27-001: ignoreBaseClass likewise bypasses the accepted verb-class table, AC-F27-001-03)
 // (tests/v260-keigo.test.js pins the exclusions).
 // v2.50 F25-001 and F25-002: honorific v5aru verb forms, and engine support for 行く／くる compounds and なさる.
 // Deterministic engine behaviour, tested without the UI.
@@ -23,7 +24,7 @@ for(const [id,stem] of Object.entries(HONORIFIC)){
  assert.strictEqual(f.CF016.surface,stem+'れば');assert.strictEqual(f.CF017.surface,stem+'るな');
  assert.strictEqual(cj.politeStem(v),stem+'り','politeStem stays り');
  // Grammar: the ～たい stem stays り; polite ので／が use the corrected ます form.
- assert.strictEqual(g.apply(v,'GP000003',{polite:false,ignoreKeigoDrill:true}).surface,stem+'りたい'); // morphology only (v2.60 excludes it as a drill)
+ assert.strictEqual(g.apply(v,'GP000003',{polite:false,ignoreKeigoDrill:true,ignoreBaseClass:true}).surface,stem+'りたい'); // morphology only (v2.60 excludes it as a drill)
  assert.strictEqual(g.apply(v,'GP000024',{polite:true}).surface,stem+'いますので');
  assert.strictEqual(g.apply(v,'GP000035',{polite:true}).surface,stem+'いますが');
 }

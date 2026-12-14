@@ -1,5 +1,6 @@
 'use strict';
 // v2.60 F26-001: this check covers the pre-v2.60 outputs; ignoreKeigoDrill bypasses the accepted honorific drill table
+// (v2.70 F27-001: ignoreBaseClass likewise bypasses the accepted verb-class table, AC-F27-001-03)
 // (tests/v260-keigo.test.js pins the exclusions).
 // v1.80 F8-004 (engine increment): six more generative grammar patterns, chosen by Master example usage
 // (owner decision OD-2): GP000036 ～て／～で 66, GP000024 ～ので 49, GP000021 になる 25,
@@ -36,14 +37,14 @@ assert.throws(()=>g.apply(w('先生'),'GP000014'),/requires a verb/);
 assert.throws(()=>g.apply(w('食べる'),'GP000021'),/noun or adjective/);
 // Every applicable Master word generates every pattern; readings are kana.
 for(const id of g.V180_IDS)for(const e of master.filter(e=>['V1','V2','V3','A-i','A-na','N'].includes(e.pos))){
- let r;try{r=g.apply(e,id,{ignoreKeigoDrill:true});}catch(x){assert(/requires a verb|noun or adjective/.test(x.message),e.id+' '+id+' '+x.message);continue;}
+ let r;try{r=g.apply(e,id,{ignoreKeigoDrill:true,ignoreBaseClass:true});}catch(x){assert(/requires a verb|noun or adjective/.test(x.message),e.id+' '+id+' '+x.message);continue;}
  assert(r.surface&&r.grammarPatternId===id,e.id+' '+id);
  if(r.reading!=null)assert(/^[぀-ヿー]+$/.test(r.reading),e.id+' '+id+' reading');
 }
 // The original six patterns are unchanged (applyAll default) — v1.60 six-pattern allocation is protected.
 // Pinned over the 622 v1.80 Master verbs (V000001–V002000); verbs added later are covered by the generic loop above.
 const verbs=master.filter(e=>['V1','V2','V3'].includes(e.pos)&&Number(e.id.slice(1))<=2000);
-const rows=verbs.map(e=>[e.id,g.applyAll(e,{ignoreKeigoDrill:true}).map(r=>[r.grammarPatternId,r.surface,r.reading,r.inputFormId,r.variant])]);
+const rows=verbs.map(e=>[e.id,g.applyAll(e,{ignoreKeigoDrill:true,ignoreBaseClass:true}).map(r=>[r.grammarPatternId,r.surface,r.reading,r.inputFormId,r.variant])]);
 assert(rows.every(([,r])=>r.length===6));
 assert.strictEqual(crypto.createHash('sha256').update(JSON.stringify(rows)).digest('hex'),'8c0c4ea280fa54df2f63cbcbc53feeaaf911b765e222a6607e111e3dddb276c4','original six-pattern outputs changed');
 assert.strictEqual(g.applyAll(w('食べる'),{includeV180:true}).length,11,'verbs: original six + five v1.80 (not になる)');

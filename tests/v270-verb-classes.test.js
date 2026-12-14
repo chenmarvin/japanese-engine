@@ -45,4 +45,10 @@ assert.deepStrictEqual(table[id('死ぬ')],['GP000001','GP000003','GP000004','GP
 assert.throws(()=>c.importSheet(csv.replace(/,ACCEPT,/,',ok,'),{reviewDate:'2026-12-14',source:empty}),/ambiguous/);
 assert.throws(()=>c.importSheet(csv,{reviewDate:'2026-12-14',source:{schema:c.SCHEMA,decisions:imp.entries}}),/already imported/);
 const st=c.status(fs.existsSync(c.STORE)?JSON.parse(fs.readFileSync(c.STORE,'utf8')):empty);
+// 2026-12-14: V270-CLASS-SHEET-001/002 returned, 71 ACCEPT with notes; 滑る and なくす take GP000003 KEEP (owner corrections).
+// AC-F27-002-03: the accepted classes are a separate v2.70 block of the verb-limit browser data; no limits flag changes.
+{const live=require('../web/data/v270-verb-classes.js');assert.deepStrictEqual(live.status(),{rows:71,decided:71,pending:0,open:false});
+ const b=require('../web/data/v230-verb-limits-browser.js');assert.deepStrictEqual(JSON.parse(JSON.stringify(b.v270Classes)),JSON.parse(JSON.stringify(live.effective())));
+ const M=require('../web/data/master-vocabulary.js').entries,id=w=>M.find(e=>e.japanese===w&&/^V/.test(e.pos)).id;
+ assert.deepStrictEqual([...b.v270Classes[id('滑る')].keep],['GP000003']);assert.deepStrictEqual([...b.v270Classes[id('なくす')].keep],['GP000003','GP000005']);}
 console.log('v2.70 verb classes: 515 screened, '+st.rows+' on sheets, '+st.decided+' decided');

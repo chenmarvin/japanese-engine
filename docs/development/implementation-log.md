@@ -3113,3 +3113,35 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - **Synthetic:** the issued sheets, filled with ACCEPT in memory and imported with the real importer, give 250 ready records V005745–V005994 (N3 235, N4 12, N5 3). えび keeps 海老 as an alternate spelling; キムチ keeps 沈菜 for search only.
   - **Wiring:** rehearsed on a temporary copy only.
 - Nothing was promoted; promotion still needs the owner's authorization.
+
+## v2.70 — owner sheets imported; binding notes applied (2026-12-14)
+
+The owner returned all 11 V270 sheets ("The sheets are done."): every row is ACCEPT, and every row has a note. The notes are binding (owner-notes rule): owner wording is applied as given, and changes Claude had to word go on a confirmation sheet.
+
+- **F27-004 usage notes:** V270-USAGE-SHEET-001 imported, 16 ACCEPT. `REVISIONS` records each note: 14 NO_CHANGE; 釣り (UN000668) and 開く (UN000670) are TEXT_REVISED in the owner's wording. 16 notes are live in `v270-usage-notes-browser.js`.
+- **F27-002 classes:** V270-CLASS-SHEET-001/002 imported, 71 ACCEPT.
+  - `NOTE_DISPOSITIONS` keep every class. Two owner corrections add GP000003 KEEP: 滑る (スキーで滑りたいです) and なくす (無駄をなくしたいです).
+  - AC-F27-002-03: `scripts/v230-verb-limits.js browser` writes the accepted classes as a separate `v270Classes` block. The `limits` flags are byte-identical.
+- **F27-001 base patterns:**
+  - V270-BASE-SHEET-001 imported, 56 ACCEPT. Every note accepts its proposal and says EXCLUDE is a default drill filter, not a grammar ban. `NOTE_DISPOSITIONS` records the 56 proposals as issued.
+  - **Engine:** `BASE_CLASS_EXCLUDE` is filled from `effective()`: 341 verbs, 1,631 verb–pattern pairs. `applyAll` now skips refused base drills (`baseClassDrill`), as it does keigo drills; before this fix it threw.
+  - **Fingerprints (AC-F27-001-03/04):** verbs outside the table are byte-identical with and without the table. The 341 verbs' new default outputs are pinned (`b1c0cbdd…`). Six older baseline tests read the pre-v2.70 outputs through `ignoreBaseClass:true` beside `ignoreKeigoDrill:true`. No earlier hash was re-pinned.
+  - **V270-BASE-SHEET-002 (18 rows, issued):** the further exceptions the notes suggest (こだわる/見逃す ～てください, 育つ/儲かる/接する/達する ～たい, こぼす/失う ～てはいけません, 達する ～なければなりません, …), each with Claude's KEEP or EXCLUDE proposal. They are `ADDITIONS` rows: an open row leaves the sheet-001 default; an accepted row applies.
+  - **AC-F27-001-05 (Help):** `web/data/v270-help-revisions.js` drafts a drill note for HT000010–HT000015, worded from the owner's notes. The note says practice leaves some verbs out and that this does not mean the forms are ungrammatical. It is issued on V270-HELP-SHEET-001 (6 rows) and is hidden until accepted.
+    - `help-topics.js` loads `v270-help-browser.js`, which is empty for now.
+    - `help-topics.js` exposes `preRevision`, so drafts check against the text before revision.
+    - Test: `tests/v270-help-revisions.test.js` (registered).
+- **F27-003 vocabulary:**
+  - V270-REVIEW-SHEET-001 to 007 imported: 250 ACCEPT.
+  - 168 notes confirm the draft; most others are clarifications with no change.
+  - `REVIEW` applies the owner's wording to 26 words. Where a note offers two wordings, the one it prefers is used, otherwise the first.
+  - ジャージー takes ジャージ as an alternate and keeps its example: the note changes the example "only if the app supports an alternate-form example".
+  - `CONFIRM` holds 14 changes Claude worded:
+    - 6 search-only spellings (総菜, ウィンドウ, クラスメイト, お疲れさま, ウエイトレス, スパゲッティ);
+    - 8 meanings (はい, カステラ, スナック, スポンジ, ゼミ, ソーセージ, デメリット, ネガティブ).
+  - These are issued on V270-CONFIRM-SHEET-001. Promotion stays blocked (`CONFIRMATION_PENDING:14`) and needs authorization afterwards.
+  - `tests/v270-promotion.test.js` now checks the returned decisions, and simulates the confirmation sheet accepted (250 ready records V005745–V005994).
+- **Suite:** all 423 commands pass.
+- **Disclosures:**
+  - **Owner sheets swept into an earlier commit.** Commit `9c28a9a` (the 的／料 pre-screen fix, made with `git commit -am`) also swept in the owner's 11 filled V270 sheet CSVs before they were imported. They are pushed; history is not rewritten. The sheets imported now are those same files.
+  - **A reported check that did not exist.** Earlier I reported that `tests/v270-selection.test.js` checked the drafts against the issued review sheets. The insert had matched nothing, so the check did not exist until `fad1093`.

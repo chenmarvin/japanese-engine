@@ -128,7 +128,48 @@ function validate(e){
 function history(source){const s=readStore(source);if(s.schema!==SCHEMA||!Array.isArray(s.decisions))throw new Error('Unsupported owner base-pattern store');return freeze(s.decisions.map(e=>validate(JSON.parse(JSON.stringify(e)))));}
 function latest(source){const m=new Map();for(const e of history(source))m.set(e.key,e);return m;}
 // An ACCEPT with a note, or a REVISE, holds the row until NOTE_DISPOSITIONS records its outcome ('SHEET#row' → {proposal}).
-const NOTE_DISPOSITIONS=Object.freeze({});
+// V270-BASE-SHEET-001 (all 56 ACCEPT with a note, 2026-12-14): every note accepts the proposal as it stands and says that
+// EXCLUDE is a default for context-free drills, not a grammatical ban (recorded for the Help text, AC-F27-001-05). Notes
+// that suggest further exceptions (こだわる, 見逃す, 育つ, 遅れる, こぼす, 接する …) do not change these rows: they are new
+// rows, proposed on V270-BASE-SHEET-002 (ADDITIONS below), and apply only once accepted.
+const S1_PROPOSALS='EKEEEEEKEEEEEKEEKEKKEEKKKKKKKKKKKKKKKKKKKKKKKKKKEEEEKKKK'; // rows 1–56 as issued: K = KEEP, E = EXCLUDE
+const NOTE_DISPOSITIONS=Object.freeze(Object.fromEntries([...S1_PROPOSALS].map((c,i)=>['V270-BASE-SHEET-001#'+(i+1),Object.freeze({proposal:c==='K'?'KEEP':'EXCLUDE'})])));
+// V270-BASE-SHEET-002: exceptions suggested by the owner's notes on V270-BASE-SHEET-001 (rows 1, 3, 5, 7, 9, 12), each with
+// Claude's proposal. They are added to the accepted table one by one: an accepted ADDITION applies (KEEP removes the
+// pattern from the verb's exclusions, EXCLUDE adds it); an open one leaves the sheet-001 result, which is the conservative
+// default. 成長する, 転ぶ, 油断する and 満たす are VOLITIONAL (every base drill already kept); 遅れる already keeps ～てはいけません.
+// Row: [verb, pattern, proposal, reason]
+const ADDITIONS=Object.freeze([
+ ['こだわる','GP000001',K,'Your note: 細部にこだわってください is a natural request.'],
+ ['見逃す','GP000001',K,'Your note: どうか見逃してください (please let it pass) is a natural request.'],
+ ['転がる','GP000001',E,'ここに転がってください (lie down here) needs a specific setting; keep the default.'],
+ ['願う','GP000001',E,'願ってください needs an object (幸せを願ってください); keep the default.'],
+ ['接する','GP000001',K,'Your note: お客様に丁寧に接してください is a natural instruction.'],
+ ['達する','GP000001',E,'達してください is unusual as a request; keep the default.'],
+ ['発する','GP000001',E,'発してください is formal and unusual as a request; keep the default.'],
+ ['限る','GP000001',E,'お一人様一点に限らせていただきます is the usual form; 限ってください is unusual. Keep the default.'],
+ ['育つ','GP000003',K,'Your note: 大きく育ちたいです is a natural wish.'],
+ ['助かる','GP000003',E,'Your note lists 早く助かりたい; it needs a danger setting, so keep the default as a context-free drill.'],
+ ['儲かる','GP000003',K,'Your note: 儲かりたいです is a common (casual) wish.'],
+ ['接する','GP000003',K,'Your note: 人に接したい; 子どもと接したいです is a natural wish.'],
+ ['達する','GP000003',K,'Your note: 目標に達したいです is a natural goal.'],
+ ['降る','GP000004',E,'Your note: 雨が降ってもいい accepts an outcome, but it needs the subject; keep the default.'],
+ ['こぼす','GP000005',K,'Your note: こぼしてはいけません is a natural caution.'],
+ ['失う','GP000005',K,'Your note: 希望を失ってはいけません is a natural admonition.'],
+ ['壊れる','GP000005',E,'壊れてはいけません needs a setting (この機械は壊れてはいけません); keep the default.'],
+ ['達する','GP000006',K,'Your note: 基準に達しなければなりません is a natural requirement.']]);
+const ADDITION_DISPOSITIONS=Object.freeze({});
+function classesLive(){return require('./v270-verb-classes.js').effective();}
+function additionRows(extra=classesLive()){
+ const vs=verbs(extra);
+ return freeze(ADDITIONS.map(([verb,id,p,reason])=>{
+  const v=vs.filter(x=>x.japanese===verb);if(v.length!==1)throw new Error('Addition verb must be one classified verb: '+verb);
+  const o=output(v[0],id);if(!o)throw new Error('Addition for a pattern '+verb+' does not take: '+id);
+  return {kind:'ADDITION',verbClass:v[0].verbClass,verb,masterId:v[0].id,patternId:id,pattern:patterns().getById(id).patternJa,verbsAffected:[verb],examples:[o],proposal:p,reason};
+ }));
+}
+function decidedAddition(r,d){const e=d.get(keyOf(r));if(!e||e.snapshot!==snapshot(r))return null;
+ if(e.decision==='ACCEPT'&&!e.ownerNote)return r.proposal;const x=ADDITION_DISPOSITIONS[e.sheetId+'#'+e.sheetRow];return x?x.proposal:null;}
 function decided(r,d){const e=d.get(keyOf(r));if(!e||e.snapshot!==snapshot(r))return null;
  if(e.decision==='ACCEPT'&&!e.ownerNote)return r.proposal;const x=NOTE_DISPOSITIONS[e.sheetId+'#'+e.sheetRow];if(!x)return null;
  if(e.decision==='ACCEPT'&&x.proposal!==r.proposal)throw new Error('Disposition contradicts an ACCEPT: '+e.sheetId+'#'+e.sheetRow);return x.proposal;}
@@ -136,17 +177,18 @@ function status(source){const d=latest(source),all=rows(),ok=all.filter(r=>decid
 // Master ID → base pattern IDs excluded as default drills; null while any row is open. An exception overrides its rule.
 function effective(source,extra){
  const d=latest(source),all=rows(extra);if(all.some(r=>!decided(r,d)))return null;
- const out={};
+ const out={},adds=extra?additionRows(extra):[];
  for(const v of verbs(extra)){const s=new Set();
   for(const id of BASE){const r=all.find(x=>x.kind==='RULE'&&x.verbClass===v.verbClass&&x.patternId===id);if(decided(r,d)===E&&output(v,id))s.add(id);}
   for(const r of all.filter(r=>r.kind==='EXCEPTION'&&r.verb===v.japanese)){if(decided(r,d)===E)s.add(r.patternId);else s.delete(r.patternId);}
   const x=extra&&extra[v.id];if(x&&typeof x==='object')for(const id of x.keep||[])s.delete(id);
+  for(const r of adds.filter(r=>r.masterId===v.id)){const x=decidedAddition(r,d);if(x===E)s.add(r.patternId);else if(x===K)s.delete(r.patternId);}
   if(s.size)out[v.id]=[...s].sort();}
  return freeze(out);
 }
 function prepareSheet({number=1,source}={}){
  const id='V270-BASE-SHEET-'+String(number).padStart(3,'0'),d=latest(source);
- const list=rows().filter(r=>!decided(r,d)).map((r,n)=>freeze({sheet_id:id,row:String(n+1),kind:r.kind,class:r.verbClass,verb:r.verb,pattern_id:r.patternId,pattern:r.pattern,
+ const list=[...rows().filter(r=>!decided(r,d)),...additionRows().filter(r=>!decidedAddition(r,d))].map((r,n)=>freeze({sheet_id:id,row:String(n+1),kind:r.kind,class:r.verbClass,verb:r.verb,pattern_id:r.patternId,pattern:r.pattern,
   verbs_affected:r.kind==='RULE'?r.verbsAffected.length+' verbs: '+r.verbsAffected.join('、'):r.verbsAffected.join('、'),current_examples:r.examples.join('、'),
   proposal:r.proposal,claude_reason:r.reason,snapshot:'sha256:'+snapshot(r),owner_decision:'',owner_note:''}));
  return freeze({sheetId:id,rows:list,approvalImplied:false});
@@ -155,7 +197,7 @@ function importSheet(csvText,{reviewDate,source}={}){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(reviewDate||''))throw new Error('Review date YYYY-MM-DD required');
  const t=ratification.parseCsv(csvText);
  if(!t.length||t[0].join(',')!==COLUMNS.join(','))throw new Error('Sheet header changed; re-export the sheet');
- const live=new Map(rows().map(r=>[keyOf(r),r])),prior=history(source),entries=[],seen=new Set();let id=null;
+ const live=new Map([...rows(),...additionRows()].map(r=>[keyOf(r),r])),prior=history(source),entries=[],seen=new Set();let id=null;
  t.slice(1).forEach((cells,k)=>{
   const line=k+2;if(cells.length!==COLUMNS.length)throw new Error('Sheet line '+line+': wrong column count');
   const r=Object.fromEntries(COLUMNS.map((c,j)=>[c,cells[j].trim()]));
@@ -173,4 +215,4 @@ function importSheet(csvText,{reviewDate,source}={}){
  if(id===null)throw new Error('Sheet has no rows');
  return freeze({sheetId:id,rows:seen.size,entries,pending:seen.size-entries.length,approvalImplied:false});
 }
-module.exports=Object.freeze({SCHEMA,STORE,COLUMNS,BASE,CLASSES,RULES,EXCEPTIONS,NOTE_DISPOSITIONS,classes,verbs,output,rows,snapshot,keyOf,history,latest,status,effective,prepareSheet,importSheet});
+module.exports=Object.freeze({SCHEMA,STORE,COLUMNS,BASE,CLASSES,RULES,EXCEPTIONS,ADDITIONS,ADDITION_DISPOSITIONS,additionRows,NOTE_DISPOSITIONS,classes,verbs,output,rows,snapshot,keyOf,history,latest,status,effective,prepareSheet,importSheet});

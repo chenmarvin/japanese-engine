@@ -8,11 +8,11 @@
 **Last synchronized:** 2026-12-14  
 
 **In development: v2.70** (requirements `docs/requirements/v2.70-requirements.md`, approved 2026-12-14, "Approve.", OD-1 to OD-7; requirements PR #109; work branch `feature/v2.70-verb-correctness`). Theme: verb drill correctness plus a small everyday-vocabulary batch. F27-001 owner verb classes in the 6 base patterns (V270-BASE-SHEET-001, class rules + exceptions, listed table like `KEIGO_DRILL_EXCLUDE`); F27-002 Claude screens the 515 unclassified verbs, only non-VOLITIONAL candidates on sheets; F27-003 250 words from Source006 spec1 ∪ gai1 with a rule pre-screen (promotion V005745 onward needs authorization); F27-004 usage notes from the v2.60 guidance; F27-005 suite under 6 min on CI; F27-006 report-only study of the 14 detection-only N3 patterns. Status (2026-12-14): R27-001 approved, R27-002 done, and the verifier accepts `feature/v2.70-*`.
-- Waiting for the owner's returns:
-  - F27-001: V270-BASE-SHEET-001 (56 rows). The engine table `BASE_CLASS_EXCLUDE` and the `ignoreBaseClass` option are in place; the table is empty until the sheet is accepted.
-  - F27-002: V270-CLASS-SHEET-001/002 (71 rows).
-  - F27-003: 128 pre-screened out; 250 selected and drafted; V270-REVIEW-SHEET-001 to 007 issued. Effective entries, confirm sheets and `scripts/v270-promote.js` (V005745–V005994, batch 012) are ready but gated. The verb-limit rows for 持ち上げる, 変える and お世話になる follow promotion, as in v2.50.
-  - F27-004: V270-USAGE-SHEET-001 (16 rows).
+- Owner sheets returned 2026-12-14 (all 11 sheets, every row ACCEPT with a note) and imported; the notes are binding:
+  - F27-001: V270-BASE-SHEET-001 accepted. `BASE_CLASS_EXCLUDE` now holds 341 verbs (default outputs pinned; every other verb byte-identical; older baselines read through `ignoreBaseClass`). Waiting: V270-BASE-SHEET-002 (18 extra exceptions the notes suggest; open rows keep the conservative default) and V270-HELP-SHEET-001 (drill note on HT000010–015, AC-F27-001-05).
+  - F27-002: V270-CLASS-SHEET-001/002 accepted (71 verbs; 滑る and なくす keep ～たい by owner correction); the classes are a `v270Classes` block in `v230-verb-limits-browser.js`, no limit flag changed.
+  - F27-003: 250 ACCEPT; 26 revised to the owner's wording; 14 changes Claude worded wait on V270-CONFIRM-SHEET-001. Promotion (V005745–V005994, batch 012) needs that sheet and then authorization. The verb-limit rows for 持ち上げる, 変える and お世話になる follow promotion, as in v2.50.
+  - F27-004: V270-USAGE-SHEET-001 accepted, 16 notes live (釣り and 開く in the owner's wording).
 - F27-005: a disk cache for the two shared v1.70 `prepare()` results (`web/data/prepare-disk-cache.js`) brings the local suite to 4 min 35 s, from 5 min 13 s. CI time is still to confirm.
 - F27-006: the study is done.
 - Promotion, version, merge, tag and release each need explicit owner approval.

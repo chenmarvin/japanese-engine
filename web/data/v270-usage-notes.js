@@ -52,6 +52,25 @@ function prepare(){
   undrafted:0,notDraftedReasons:reasons,records,unresolvedPartners});
  return cache;
 }
-const REVISIONS=Object.freeze([]);
+// Owner notes on V270-USAGE-SHEET-001 (all 16 ACCEPT with a note, 2026-12-14): 14 confirm the draft; 釣り and 開く take the
+// owner's wording.
+const REVISIONS=Object.freeze([
+ ["UN000656", "NO_CHANGE", "Owner accepts; 先生がいらっしゃいます can mean comes or goes by context; おいでください suits some relationships.", null, null],
+ ["UN000657", "NO_CHANGE", "Owner clarification: 伺う humbles the speaker or the in-group toward the listener; contextual humble permission statements are possible.", null, null],
+ ["UN000658", "NO_CHANGE", "Owner accepts; おできになる is the established honorific; neutral polite forms can also suffice.", null, null],
+ ["UN000659", "NO_CHANGE", "Owner accepts; 損する可能性がある (possibility) is not equivalent to 損できる (ability).", null, null],
+ ["UN000660", "NO_CHANGE", "Owner accepts the 見る／～てみる distinction as drafted.", null, null],
+ ["UN000661", "NO_CHANGE", "Owner clarification: kana for the auxiliary is a tendency, not an absolute rule; ～て行く can be real movement (食べて行く).", null, null],
+ ["UN000662", "NO_CHANGE", "Owner clarification: ～てくる can mean movement toward a reference point; actual movement may be written ～て来る.", null, null],
+ ["UN000663", "NO_CHANGE", "Owner accepts the 置く／～ておく distinction as drafted.", null, null],
+ ["UN000664", "NO_CHANGE", "Owner accepts; optional clarification on adjective stems (高すぎる, 静かすぎる), no change to the note.", null, null],
+ ["UN000665", "NO_CHANGE", "Owner accepts; ～やすい can also mean a tendency (壊れやすい); the examples stay.", null, null],
+ ["UN000666", "NO_CHANGE", "Owner accepts; context decides the spelling of やめる／とめる／辞める.", null, null],
+ ["UN000667", "NO_CHANGE", "Owner accepts; 点ける is typical for lights; one kanji is not forced for every sense.", null, null],
+ ["UN000668", "TEXT_REVISED", "Owner correction: お is not what tells the senses apart; 釣り alone can mean change (owner wording replaces the last sentence).", "「釣り」是釣魚：「週末は川へ釣りに行きます」。付錢後找回的零錢是「お釣り」：「お釣りは100円です」。找零也可說『釣り』；『お釣り』更常見於付款情境，兩義主要依語境區分。", "釣り is fishing: 週末は川へ釣りに行きます. The change you get back after paying is お釣り: お釣りは100円です. 釣り can also mean change; お釣り is common in payment contexts. The context distinguishes the meanings."],
+ ["UN000669", "NO_CHANGE", "Owner accepts; 恐れがある and おそれがある are both standard.", null, null],
+ ["UN000670", "TEXT_REVISED", "Owner correction: ひらく can be intransitive too (花が開く); the note no longer draws an exclusive transitive/intransitive line (owner wording).", "「開く」讀「ひらく」時可表示打開、展開或舉辦（本を開く、会議を開く、花が開く）；讀「あく」時常指門、店等處於打開或開始營業的狀態（ドアが開く）。漢字相同，須依讀音與語境區分。", "Read ひらく, 開く can mean to open, unfold or hold an event (本を開く, 会議を開く, 花が開く). Read あく, it often means a door opens or a shop opens for business (ドアが開く). Both readings can be intransitive; context determines the reading."],
+ ["UN000671", "NO_CHANGE", "Owner accepts; independent いたす written in kana remains valid.", null, null]
+]);
 const api=pipeline.create({version:'V270',prepare,store:storeData,revisionTable:REVISIONS,masterEntries});
 module.exports=Object.freeze({...api,TYPES:pipeline.TYPES,DECISIONS:pipeline.DECISIONS,COLUMNS:pipeline.COLUMNS,snapshot:pipeline.snapshot,FIRST_ID,STORE,REVISIONS,prepare});
