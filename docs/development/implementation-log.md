@@ -3098,3 +3098,18 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - The table is empty, so every output is unchanged.
 - **Guard:** `tests/v270-base-patterns.test.js` now requires the engine table to equal `v270-base-patterns.effective(store, v270-verb-classes.effective())`. That is the empty table while any V270-BASE-SHEET row is open.
 - **After the owner's returns:** fill the table, pin the new default fingerprint, and add the Help text (AC-F27-001-04/05). The Help text waits so that learners never read about a drill exclusion that is not yet live.
+
+## v2.70 — F27-003 review-to-promotion chain prepared (2026-12-14)
+
+- **Modules** (ported from v2.50/v2.60, shared pipelines, AC-F27-003-04/AC-F27-005-02):
+  - `web/data/v270-owner-note-revisions.js` (empty until the returns);
+  - `v270-confirm-sheets.js` (V270-CONFIRM-SHEET-NNN, store `v270-owner-confirm-decisions.json`);
+  - `v270-effective-entries.js`;
+  - `v270-promotion.js` (V005745–V005994, S005745–S005994, tags `v270`, `expansion012`; v2.60 used batch and expansion 011);
+  - `scripts/v270-promote.js`: writes `n3-batch012-v270*.js` and wires them in after batch 011, with corpus `JE-MASTER-VOCABULARY-N3-5994`. Like earlier releases it refuses to run without `--authorized`, and refuses again unless all 250 entries are ready.
+  - `scripts/v270-review-sheets.js` now also runs confirm-export and confirm-import and reports the effective counts.
+- **Test:** `tests/v270-promotion.test.js` (registered).
+  - **Live:** 0 of 250 accepted; the package is not ready; promotion is refused.
+  - **Synthetic:** the issued sheets, filled with ACCEPT in memory and imported with the real importer, give 250 ready records V005745–V005994 (N3 235, N4 12, N5 3). えび keeps 海老 as an alternate spelling; キムチ keeps 沈菜 for search only.
+  - **Wiring:** rehearsed on a temporary copy only.
+- Nothing was promoted; promotion still needs the owner's authorization.
