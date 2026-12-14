@@ -2983,3 +2983,15 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - README, roadmap, the v2.60 requirements (R26-004) and `PROJECT_MEMORY.md` now describe v2.60.0 as the latest release.
   - All v2.60 authorizations are used up.
   - A further vocabulary batch needs new requirements. The F26-006 study recommends Source006 spec1 ∪ gai1 with a rule pre-screen.
+
+## v2.70 — R27-001 requirements draft (2026-12-14)
+
+- Owner request: "continue" after the v2.60.0 release record. Branch `feature/v2.70-requirements` from `main` @ `7b0129a`.
+- Draft `docs/requirements/v2.70-requirements.md`: F27-001 to F27-006, R27-001 to R27-004, and open decisions OD-1 to OD-7, each with Claude's recommendation.
+- Proposed theme: verb drill correctness, plus a small everyday-vocabulary batch. The facts behind it, measured on `7b0129a`:
+  - **Base patterns:** the 6 base patterns take every verb. The 246 verbs that owner sheets classify as NONVOL give 1,476 base outputs, for example 晴れてください, ありたいです and あっています. This follows the owner's v2.60 observation on 損してください.
+  - **Verb classes:** 1,003 Master verbs; owner classes VOLITIONAL 201, NONVOL 246, HONORIFIC 17, RELATIONAL 15, HARMFUL 9; 515 unclassified (V000001–V003748; Claude estimates 80–150 non-volitional).
+  - **Vocabulary:** Source006 spec1 ∪ gai1 has 4,940 unused words, with an estimated 694 selectable (F26-006).
+  - **Guidance:** keigo points, 損をする／得をする, and the 91 headword notes recorded in v2.60.
+  - **Suite:** 416 commands; 6 min 17 s on CI.
+- Nothing is implemented. The draft needs the owner's decisions.
