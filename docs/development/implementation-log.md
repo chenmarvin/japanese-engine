@@ -2937,3 +2937,12 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Applied:** `scripts/v230-verb-limits.js browser` merged the two rows (`v260Confirmed:true`); cache key `v230-verb-limits-browser.js?v=2600`. The Grammar Engine now generates 得するために, 損するたびに and 得するたびに, and still refuses every excluded pattern.
 - **Test pins:** `v250-verb-limits.test.js` compares only V005251–V005740. `v250-grammar-engine.test.js` counts たびに +2.
 - **F26-005 is complete:** AC-F26-005-01 to 04. Next: F26-006, the source study.
+
+## v2.60 — F26-006 vocabulary source study (2026-12-14)
+
+- **Population:** `v220-candidates.js` now keeps the ranked candidates without ichi1 (position 6,110 on, after the v2.20 exclusions) in rank order as `unused`. That is 9,811 words. The requirements' 9,821 is the count before the exclusions: 7 kana-written Master words (良く, 直ぐに, 如何 …) and 3 v1.70 decisions. The change is additive: `candidates` and `counts` are unchanged, and the v2.20, v2.40 and v2.50 selection tests pass.
+- **Sample and judgements:** every 10th word, starting with the first (982). Claude (claude-opus-5-5) judged them with the v2.20 codes, AI-drafted, and screened for M against the live Master V000001–V005744 (私 あたし, 訊く, お酢, お年寄り, お久しぶり, 愛す, お名前, お話, お家). Data: `web/data/v260-source-study.js`, which refuses to build if the sample moves, and `docs/studies/v260-vocabulary-source-study-judgements.csv`.
+- **Result:** 101 select (S3 96, S4 4, S5 1) = 10.3% (Wilson 95% 8.5%–12.3%), about 1,009 words in the group (838–1,211). H 560, J 137, X 66, C 52, P 31, D 18, M 9, N 8. By mark: spec1 19.3%, gai1 11.6%, news2 10.8%, spec2 7.6%, news1 5.8%. Subsets: spec1 ∪ gai1 14.1% (about 694 of 4,940); news only 6.4%.
+- **Report:** `docs/studies/v260-vocabulary-source-study.md`. It gives the yields, what they mean (about 4,900 judgements per 500 words, compared with about 1,750 at the v2.50 rate), and alternative sources: Source006 spec1 ∪ gai1 with a rule pre-screen; a fresh JMdict capture; and an N3 list from the Source004 publisher and a corpus frequency list, both named as questions for the owner because their licences are not in the repository. No word was selected, drafted or promoted.
+- **Test:** `tests/v260-source-study.test.js` is registered in `npm test`.
+- **F26-006 is complete:** AC-F26-006-01 to 04. Next: R26-003 version identity 2.60.0 (needs owner approval), then R26-004.

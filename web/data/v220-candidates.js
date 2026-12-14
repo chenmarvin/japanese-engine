@@ -63,7 +63,7 @@ function prepare(){
  const entryPairs=new Map();for(const r of source.records())(entryPairs.get(r.entryId)||entryPairs.set(r.entryId,[]).get(r.entryId)).push(r);
  const counts={ranked:cand.ranked.length,firstPosition:FIRST_POSITION,fromFirstPosition:0,masterSameSpelling:0,masterSameEntry:0,masterKanaWritten:0,
   priorRejected:0,priorDeferred:0,priorAcceptedNotInMaster:0,notInOrdering:0,ichi1Ranked:0,band49:0,pool:0};
- const masterRefs=[],priorRefs=[],ichi1=[],band49=[];
+ const masterRefs=[],priorRefs=[],ichi1=[],band49=[],unused=[];
  cand.ranked.forEach((r,position)=>{
   if(position<FIRST_POSITION)return;counts.fromFirstPosition++;
   const same=mk.get(key(r.japanese,r.kana));
@@ -80,7 +80,10 @@ function prepare(){
   if(p){const k=p.decision==='REJECT'?'priorRejected':p.decision==='DEFER'?'priorDeferred':'priorAcceptedNotInMaster';counts[k]++;
    priorRefs.push({position,entryId:r.entryId,japanese:r.japanese,kana:r.kana,release:p.release,decision:p.decision});return;}
   const isIchi1=r.priority.includes('ichi1'),isBand49=r.band===49;
-  if(!isIchi1){counts.notInOrdering++;return;}
+  // v2.60 F26-006: the ranked candidates without ichi1 are kept, in rank order, as the unused group the source study
+  // samples (`unused`). Additive only: `candidates` and `counts` are unchanged.
+  if(!isIchi1){counts.notInOrdering++;unused.push({position,entryId:r.entryId,japanese:r.japanese,kana:r.kana,pos:r.pos,band:r.band,
+   priority:[...new Set(r.priority)],usuallyKana:uk,sameKanaMaster:kanaWritten.get(hira(r.kana))||null});return;}
   const j=study.get(r.entryId),sameKana=kanaWritten.get(hira(r.kana))||null;
   const c={position,entryId:r.entryId,japanese:r.japanese,kana:r.kana,pos:r.pos,band:r.band,priority:[...new Set(r.priority)],usuallyKana:uk,sameKanaMaster:sameKana,
    otherSpellings:r.otherSpellings||[],group:isBand49?'BAND49':'ICHI1_RANKED',
@@ -96,7 +99,7 @@ function prepare(){
  const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
  cached=freeze({schema:SCHEMA,sourceSnapshotId:cand.sourceSnapshotId,sourceRecordsSha256:cand.sourceRecordsSha256,firstPosition:FIRST_POSITION,
   lastMaster:LAST_MASTER,ordering:'OD-2 (a) as amended 2026-12-09: two ranked ichi1 candidates, then one band-49 candidate, each in its existing order',
-  counts,excludedMaster:masterRefs,excludedPrior:priorRefs,candidates:ordered,
+  counts,excludedMaster:masterRefs,excludedPrior:priorRefs,candidates:ordered,unused,
   selectionPerformed:false,reviewPerformed:false,promotionAllowed:false,learnerFacing:false});
  return cached;
 }
