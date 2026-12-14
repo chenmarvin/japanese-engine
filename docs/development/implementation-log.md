@@ -3057,3 +3057,16 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Sheets:** V270-REVIEW-SHEET-001 to 007 (40 rows each; 007 has 10), issued through `scripts/v270-review-sheets.js` (shared runner). Decisions go to `web/data/v270-owner-review-decisions.json`.
 - **Test:** `tests/v270-selection.test.js` (registered). It also checks that each issued sheet matches a fresh build.
 - **Next:** import the owner's returns; effective entries and confirm sheets; verb limits and classes for the 2 new verbs (持ち上げる, 変える) and お世話になる; promotion from V005745, which needs owner authorization.
+
+## v2.70 — F27-006 detection-only patterns study (2026-12-14)
+
+- **Report:** `docs/studies/v270-detection-only-patterns-study.md` (AI, claude-opus-5-5; evidence only, OD-7 (b)). For each of the 14 patterns it gives the attachment, the input class, a draft frame, the data available today and the data missing.
+- **Findings:**
+  - Five noun patterns (041, 053, 054, 059, 060) need noun classes and a fixed set of predicates.
+  - てある (042) mostly has its data already: Source006 marks 562 of 901 matched Master verbs transitive. It still needs a result-state flag and a verb–object pair.
+  - The clause patterns (050, 051, 056, 057, 065) need tags on whole sentences, not noun classes.
+- **Measurement:**
+  - Master has 3,824 nouns; 340 carry a topic tag.
+  - Keyword estimates suggest 800–1,000 nouns would carry at least one class.
+- **Proposal:** a ratified side table keyed by Master ID, shaped like the v2.60 headword display; Master is unchanged. Closed lists per pattern (about 200 rows) would make 6 of the 14 patterns generative.
+- Nothing is added to the engine, Master or any sheet.
