@@ -312,8 +312,16 @@
     '申す':[1,4,5,14,30,40,47,48],
     '承る':[1,4,5,14,30,40,47,48]
   }).map(([w,ns])=>[w,Object.freeze(new Set(ns.map(n=>'GP'+String(n).padStart(6,'0'))))])));
+  // v2.70 F27-001 (OD-1 (a), AC-F27-001-02): base patterns GP000001–GP000006 that are not default drills for a verb, by its
+  // verb class (V270-BASE-SHEET-001) and accepted class (V270-CLASS-SHEET-001/002), keyed by Master ID because headwords
+  // repeat (開く あく／ひらく). Empty until the owner's sheets are accepted; then filled from web/data/v270-base-patterns.js
+  // effective() and checked by tests/v270-base-patterns.test.js. A drill safeguard, not a claim that the forms are wrong.
+  // ignoreBaseClass reads the pre-v2.70 outputs (AC-F27-001-03). Numbers are GP IDs (GP000003 → 3).
+  const BASE_CLASS_EXCLUDE=Object.freeze(Object.fromEntries(Object.entries({
+  }).map(([id,ns])=>[id,Object.freeze(new Set(ns.map(n=>'GP'+String(n).padStart(6,'0'))))])));
   function apply(v,patternId,options){
     const p0=patternRegistry.getById(patternId);
+    if(p0&&v&&!(options&&options.ignoreBaseClass)&&BASE_CLASS_EXCLUDE[v.id]&&BASE_CLASS_EXCLUDE[v.id].has(p0.id))throw Object.assign(new Error(p0.id+' is not a default drill for the verb '+v.japanese+' (verb class)'),{baseClassDrill:true});
     if(p0&&v&&!(options&&options.ignoreKeigoDrill)&&KEIGO_DRILL_EXCLUDE[v.japanese]&&KEIGO_DRILL_EXCLUDE[v.japanese].has(p0.id))throw Object.assign(new Error(p0.id+' is not a default drill for the honorific or humble verb '+v.japanese),{keigoDrill:true});
     if(p0&&V210_DETECTION_ONLY.has(p0.id))throw new Error('Pattern is detection-only and cannot be generated: '+p0.id);
     if(p0&&V210_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');return applyV210(v,p0,options);}
@@ -341,5 +349,5 @@
     const ids=new Set([...GENERATIVE_IDS,...(options&&options.includeV180?V180_IDS:[]),...(options&&options.includeV210?V210_IDS:[]),...(options&&options.includeV220?V220_IDS:[]),...(options&&options.includeV230?V230_IDS:[]),...(options&&options.includeV250?V250_IDS:[])]);
     return patternRegistry.patterns.filter(p=>ids.has(p.id)).map(p=>{try{return apply(v,p.id,options);}catch(e){if(e.keigoDrill||V180_IDS.has(p.id)||V210_IDS.has(p.id)||V220_IDS.has(p.id)||V230_IDS.has(p.id)||V250_IDS.has(p.id))return null;throw e;}}).filter(Boolean);
   }
-  return Object.freeze({KEIGO_DRILL_EXCLUDE:Object.freeze(Object.fromEntries(Object.entries(KEIGO_DRILL_EXCLUDE).map(([w,s])=>[w,Object.freeze([...s].sort())]))),V250_IDS:Object.freeze([...V250_IDS]),V250_VARIANTS,V250_BA_HODO:Object.freeze([...V250_BA_HODO]),V230_IDS:Object.freeze([...V230_IDS]),V230_VARIANTS,V230_INSTANT:Object.freeze([...V230_INSTANT]),apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS,V220_IDS:Object.freeze([...V220_IDS]),V220_VARIANTS,V220_STATIVE_SKIP:Object.freeze([...STATIVE_SKIP]),V220_NONCONTROL:Object.freeze([...NONCONTROL]),V220_HARMFUL:Object.freeze([...HARMFUL]),V220_TRIAL_SKIP:Object.freeze([...TRIAL_SKIP]),V220_KEIGO_SKIP:Object.freeze([...KEIGO_SKIP])});
+  return Object.freeze({BASE_CLASS_EXCLUDE:Object.freeze(Object.fromEntries(Object.entries(BASE_CLASS_EXCLUDE).map(([id,s])=>[id,Object.freeze([...s].sort())]))),KEIGO_DRILL_EXCLUDE:Object.freeze(Object.fromEntries(Object.entries(KEIGO_DRILL_EXCLUDE).map(([w,s])=>[w,Object.freeze([...s].sort())]))),V250_IDS:Object.freeze([...V250_IDS]),V250_VARIANTS,V250_BA_HODO:Object.freeze([...V250_BA_HODO]),V230_IDS:Object.freeze([...V230_IDS]),V230_VARIANTS,V230_INSTANT:Object.freeze([...V230_INSTANT]),apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS,V220_IDS:Object.freeze([...V220_IDS]),V220_VARIANTS,V220_STATIVE_SKIP:Object.freeze([...STATIVE_SKIP]),V220_NONCONTROL:Object.freeze([...NONCONTROL]),V220_HARMFUL:Object.freeze([...HARMFUL]),V220_TRIAL_SKIP:Object.freeze([...TRIAL_SKIP]),V220_KEIGO_SKIP:Object.freeze([...KEIGO_SKIP])});
 });

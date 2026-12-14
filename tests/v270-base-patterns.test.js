@@ -49,4 +49,9 @@ assert.deepStrictEqual(b.effective(all,extra).V000160,['GP000001','GP000003','GP
 // Import guards.
 assert.throws(()=>b.importSheet(csv.replace(/,ACCEPT,/,',yes,'),{reviewDate:'2026-12-14',source:{schema:b.SCHEMA,decisions:[]}}),/ambiguous|must be blank/);
 assert.throws(()=>b.importSheet(csv,{reviewDate:'2026-12-14',source:all}),/already imported/);
+// AC-F27-001-02: the engine's listed table is exactly the live accepted table (sheet rules + accepted F27-002 classes);
+// while any V270-BASE-SHEET row is open it stays empty, so no output changes before the owner decides.
+{const g=require('../web/grammar-engine.js'),live=b.effective(undefined,require('../web/data/v270-verb-classes.js').effective());
+ if(live===null)assert.deepStrictEqual(g.BASE_CLASS_EXCLUDE,{},'engine table must stay empty until V270-BASE-SHEET-001 is fully decided');
+ else assert.deepStrictEqual(JSON.parse(JSON.stringify(g.BASE_CLASS_EXCLUDE)),JSON.parse(JSON.stringify(live)),'engine table equals the accepted table');}
 console.log('v2.70 base-pattern classes: '+st.rows+' rows, '+st.decided+' decided');

@@ -3089,3 +3089,12 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
 - **Test:** `tests/v270-prepare-cache.test.js` (registered).
   - In an empty directory it computes both results fresh, then checks that a second process reads an identical, frozen copy.
   - It checks that a change two requires deep changes the key, and that an unrelated file does not.
+
+## v2.70 — F27-001 engine table prepared, empty until accepted (2026-12-14)
+
+- **Engine:** `web/grammar-engine.js` gains `BASE_CLASS_EXCLUDE` (AC-F27-001-02) and an `ignoreBaseClass` option (AC-F27-001-03), as the keigo table and `ignoreKeigoDrill` did.
+  - The table is keyed by Master ID (開く あく／ひらく differ) and lists base patterns GP000001–006 that are not a default drill for that verb.
+  - A refused call throws with `baseClassDrill: true`. Practice and sessions already skip refused combinations.
+  - The table is empty, so every output is unchanged.
+- **Guard:** `tests/v270-base-patterns.test.js` now requires the engine table to equal `v270-base-patterns.effective(store, v270-verb-classes.effective())`. That is the empty table while any V270-BASE-SHEET row is open.
+- **After the owner's returns:** fill the table, pin the new default fingerprint, and add the Help text (AC-F27-001-04/05). The Help text waits so that learners never read about a drill exclusion that is not yet live.
