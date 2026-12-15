@@ -90,6 +90,9 @@ const grammar=()=>require('../grammar-engine.js'),patterns=()=>require('../gramm
 // class, or {group, keep} where keep lists base patterns the owner keeps for that verb against its class rule).
 function classes(extra){
  const m=new Map();for(const mod of VERB_LIMIT_MODULES)for(const r of require('./'+mod+'-verb-limits.js').rows())m.set(r.masterId,r.group);
+ // v2.70 verbs (V270-VERB-LIMITS-SHEET) count only once every row is accepted, so a draft group never changes the table;
+ // an accepted owner group change (OWNER_GROUP) wins over the drafted one.
+ {const v=require('./v270-verb-limits.js');if(v.effective())for(const r of v.rows())m.set(r.masterId,v.OWNER_GROUP.get(r.verb)||r.group);}
  for(const [id,g] of Object.entries(extra||{}))m.set(id,typeof g==='string'?g:g.group);
  return m;
 }

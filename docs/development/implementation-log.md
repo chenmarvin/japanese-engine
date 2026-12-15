@@ -3198,3 +3198,18 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
     - the default Planned Sessions fingerprint over 5,994 words is pinned (`8374fb33…`; the same 300 plans as v2.50, whose pin stays on V000001–V005740).
 - **Suite:** `npm test` passes (6 min 59 s locally, the first run after the Master change, which rebuilds the shared disk cache).
 - **Next:** the verb-limit sheet for the 3 new verbs; V270-HELP-SHEET-002.
+
+## v2.70 — verb-limit sheet for the 3 promoted verbs (2026-12-15)
+
+- **Modules:** `web/data/v270-verb-limits.js` and `scripts/v270-verb-limits.js` (status | sheet | import), ported from v2.60 with the same columns, groups and snapshot. Store `v270-owner-verb-limit-decisions.json`.
+- **Issued V270-VERB-LIMITS-SHEET-001 (3 rows, proposed by Claude):**
+  - **持ち上げる (V005759) and 変える (V005767):** VOLITIONAL, all eight flags ALLOW.
+  - **お世話になる (V005788):** NONVOL. ないようにする, たびに and ているうちに ALLOW; ために, ようにする, passive, deliberate and 最中に EXCLUDE.
+  - The お世話になる reason says what NONVOL does to the base drills. It also asks whether ～たい should be kept (この会社でお世話になりたいです).
+  - 変える was not in Master before; the existing entry is 替える (V004671).
+- **Gating:**
+  - `scripts/v230-verb-limits.js browser` merges the rows only once all are accepted (`v270Confirmed`); until then `v230-verb-limits-browser.js` is byte-identical.
+  - `v270-base-patterns.js` `classes()` reads the v2.70 groups only once the sheet is accepted (an accepted `OWNER_GROUP` wins), so the base-pattern table stays at 341 verbs.
+  - The limited patterns refuse the three verbs until then.
+- **Test:** `tests/v270-verb-limits.test.js` (registered) checks the rows against Master, the issued sheet's snapshots and the gating. It also checks a synthetic all-ACCEPT import, the import guards, and that an ACCEPT with a note holds the row.
+- **CI:** run 49474118791 on `211a5ff` (after promotion) passed, with the suite step at 5 min 52 s, 8 s under the AC-F27-005-03 limit. It was 5 min 04 s before promotion.
