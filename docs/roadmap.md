@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v2.60.0 is the latest release; v2.70 is in development (sections below).
+Current status: v2.70.0 is the latest release; v2.80 is in development (sections below).
 
 ### v1.50 integrated learning
 
@@ -313,17 +313,33 @@ Requirements baseline: `docs/requirements/v2.60-requirements.md` (approved 2026-
 - [x] R26-003 — Version identity 2.60.0 (owner approval 2026-12-14).
 - [x] R26-004 — Release acceptance on `040a142`; merged `6f345df` (PR #107, after requirements PR #106), tag `v2.60.0`, GitHub Release 2026-12-14.
 
-## v2.70 — verb drill correctness and everyday vocabulary (in development)
+## v2.70 — verb drill correctness and everyday vocabulary (released 2026-12-15)
 
 Requirements baseline: `docs/requirements/v2.70-requirements.md` (approved 2026-12-14; the owner approved every recommendation, OD-1 to OD-7). Scope: the owner's verb classes applied to the 6 base patterns, classification of the 515 unclassified verbs, 250 everyday words from Source006 spec1 ∪ gai1 with a rule pre-screen, usage notes from the v2.60 guidance, suite time under 6 minutes, and a report-only design study for the detection-only N3 patterns.
 
 - [x] R27-001 — Requirements baseline approved (2026-12-14).
-- [x] R27-002 — Documentation alignment: README, roadmap, project memory describe v2.60.0 as released and v2.70 as current; draft release notes `docs/releases/v2.70.0.md` (2026-12-14).
-- [ ] F27-005 — Tooling: verifier on `feature/v2.70-*` (done 2026-12-14), CI through the v2.70 PR, suite under 6 minutes.
-- [ ] F27-001 — Verb classes in the base patterns (V270-BASE-SHEET-001).
-- [ ] F27-002 — Classification of the unclassified verbs.
-- [ ] F27-003 — 250 everyday words from Source006 spec1 ∪ gai1 (promotion needs owner authorization).
-- [ ] F27-004 — Usage notes from the v2.60 guidance.
-- [ ] F27-006 — Design study for the detection-only N3 patterns (report only).
-- [ ] R27-003 — Version identity 2.70.0 (needs owner approval).
-- [ ] R27-004 — Release acceptance.
+- [x] R27-002 — Documentation alignment; draft release notes `docs/releases/v2.70.0.md` (2026-12-14).
+- [x] F27-005 — Tooling: verifier on `feature/v2.70-*`, disk cache for the shared v1.70 results, suite under 6 minutes on CI (3 min 17 s at release).
+- [x] F27-001 — Verb classes in the base patterns: V270-BASE-SHEET-001/002, 342 verbs × 1,625 default drills left out; Help HT000010–015 (V270-HELP-SHEET-001/002).
+- [x] F27-002 — 71 previously unclassified verbs classified (V270-CLASS-SHEET-001/002).
+- [x] F27-003 — 250 words V005745–V005994 promoted 2026-12-15 on owner authorization (Master 5,994); limits for the 3 new verbs.
+- [x] F27-004 — Usage notes UN000656–UN000671 (V270-USAGE-SHEET-001).
+- [x] F27-006 — Design study for the detection-only N3 patterns (report only).
+- [x] R27-003 — Version identity 2.70.0 (owner approval 2026-12-15).
+- [x] R27-004 — Release acceptance on `5139381`; merged `e3902e4` (PR #110, after requirements PR #109), tag `v2.70.0`, GitHub Release 2026-12-15.
+
+## v2.80 — first N3 noun-pattern generators and everyday vocabulary (in development)
+
+Requirements baseline: `docs/requirements/v2.80-requirements.md` (approved 2026-12-15; the owner approved every recommendation, OD-1 to OD-7). Scope: an owner-ratified noun-class side table and a てある result-state flag, generators for GP000041, 042, 053, 054, 059 and 060 (Practice, Rule Explanations and the N3 option only), 150 words from the last spec1 ∪ gai1 candidates, usage notes from the v2.70 owner notes, and the approved HT000012/013/015 wording.
+
+- [x] R28-001 — Requirements baseline approved (2026-12-15).
+- [x] R28-002 — Documentation alignment: README, roadmap, project memory describe v2.70.0 as released and v2.80 as current; draft release notes `docs/releases/v2.80.0.md` (2026-12-15).
+- [ ] F28-007 — Tooling: verifier on `feature/v2.80-*` (done 2026-12-15), CI through the v2.80 PR, suite under 6 minutes.
+- [x] F28-001 — Approved Help wording for HT000012, HT000013 and HT000015 (2026-12-15).
+- [ ] F28-002 — Noun-class side table (V280-NOUN-CLASS-SHEET).
+- [ ] F28-003 — てある result-state flag (V280-TEARU-SHEET).
+- [ ] F28-004 — Generators for the six patterns (V280-GRAMMAR-SHEET frames).
+- [ ] F28-005 — 150 everyday words (promotion needs owner authorization).
+- [ ] F28-006 — Usage notes from the v2.70 owner notes.
+- [ ] R28-003 — Version identity 2.80.0 (needs owner approval).
+- [ ] R28-004 — Release acceptance.

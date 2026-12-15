@@ -3272,3 +3272,14 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Theme:** the first N3 noun-pattern generators (GP000041, 053, 054, 059, 060 from an owner-ratified noun-class side table, and GP000042 てある from a result-state flag), the last spec1 ∪ gai1 vocabulary batch, and usage notes from the v2.70 owner notes.
 - **Owner decisions:** OD-1 to OD-7, with Claude's recommendations. The draft needs owner approval.
 - **Approved 2026-12-15:** the owner answered "Approve" to "Do you approve the v2.80 requirements with my recommendations for OD-1 to OD-7?". Every recommendation is accepted, including OD-5 (b), 150 words.
+
+## v2.80 — R28-002 documentation, verifier and F28-001 (2026-12-15)
+
+- **Work branch:** `feature/v2.80-noun-patterns`, created from `feature/v2.80-requirements` (requirements approved 2026-12-15).
+- **R28-002:** README and roadmap describe v2.70.0 as released and v2.80 as in development. Draft release notes: `docs/releases/v2.80.0.md`.
+- **F28-007:** `scripts/v170-verify-local.js` accepts `feature/v2.80-*`.
+- **F28-001** (owner decision 2026-12-15, "Both"):
+  - `v270-help-revisions.js` gains `LATER_DECISIONS`, applied after the sheet dispositions, so the sheet records stay as imported. HT000012, 013 and 015 now read 「例如部分非意志動詞（如晴れる／壊れる）」; English unchanged.
+  - A later decision applies only where its phrase occurs (a simulated draft-only import has none). `tests/v280-help-wording.test.js` (registered) requires all three live topics to change.
+  - `v270-help-revisions.test.js` accepts a sheet replacement that a recorded later decision rewrote.
+  - Overlay cache key `v270-help-browser.js?v=2801`.
