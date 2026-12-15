@@ -66,6 +66,17 @@
       "reviewDate": "2026-12-15",
       "snapshot": "aad59ad8a487723faec98a350886c875e00bc106003cae785001b18f90a2fece",
       "ownerNote": "Accept with clarification; retain the negative-form formation and obligation/necessity explanation. Replace 「非自主動詞（晴れる）」 with 「非意志動詞（例如晴れる）」 and “involuntary verbs (晴れる)” with “non-volitional verbs (e.g., 晴れる)”. To make the result requirement explicit, use 作業は締め切りまでに終わらなければなりません in both after texts. Keep the pedagogical-filter caveat and respect explicit KEEP exceptions."
+    },
+    {
+      "sheetId": "V270-HELP-SHEET-002",
+      "sheetRow": 1,
+      "topicId": "HT000010",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "280ff22dc55ad1b39eca61410fa5f4794f0681b8bb36220f570097ad30b2d74b",
+      "ownerNote": "Accept with clarification; the revised bilingual explanation correctly distinguishes default practice filters from grammatical impossibility and explicitly confirms the KEEP exception for こだわる. The example 食べてください and 細部にこだわってください are natural. For smoother Taiwan Traditional Chinese, replace the duplicated wording 「例如非意志動詞（例如晴れる，即不由主體意志直接控制的動詞）」 with 「例如部分非意志動詞（如晴れる，即不由主體意志直接控制的動詞）」; the English text is accepted. No change to the filter logic is required."
     }
   ]
 }

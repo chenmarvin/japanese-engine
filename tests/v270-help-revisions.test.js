@@ -31,25 +31,25 @@ if(!store.decisions.length){
  assert.deepStrictEqual(t[0],[...hr.COLUMNS]);assert.strictEqual(t.length,7);
  for(const c of t.slice(1))assert.strictEqual(c[hr.COLUMNS.indexOf('snapshot')],'sha256:'+hr.snapshot(rows.find(r=>r.topicId===c[2])));
 }
-// Live (2026-12-15): V270-HELP-SHEET-001 returned, 6 ACCEPT with notes. Rows 2–6 apply the owner's exact replacements;
-// HT000010 was redrafted from row 1's note (Claude wrote the closing sentence) and is on V270-HELP-SHEET-002.
+// Live (2026-12-15): V270-HELP-SHEET-001 returned, 6 ACCEPT with notes; rows 2–6 apply the owner's exact replacements.
+// HT000010 was redrafted from row 1's note and accepted on V270-HELP-SHEET-002 with one owner replacement (zh-TW 例如 wording).
 if(store.decisions.length){
- assert.deepStrictEqual(hr.status(),{rows:6,decided:5,pending:1,accepted:5,rejected:0});
- const acc=new Map(hr.accepted().map(r=>[r.id,r]));assert.deepStrictEqual([...acc.keys()],['HT000011','HT000012','HT000013','HT000014','HT000015']);
+ assert.deepStrictEqual(hr.status(),{rows:6,decided:6,pending:0,accepted:6,rejected:0});
+ const acc=new Map(hr.accepted().map(r=>[r.id,r]));assert.deepStrictEqual([...acc.keys()],rows.map(r=>r.topicId));
  for(const [k,x] of Object.entries(hr.OWNER_REPLACEMENTS)){const a=acc.get(x.topic);
   for(const [,to] of x.zh)assert(a.summaryZhTW.includes(to),k);for(const [,to] of x.en)assert(a.summaryEn.includes(to),k);
   for(const [from] of x.zh.concat(x.en))if(!x.zh.concat(x.en).some(([,to])=>to.includes(from)))assert(!(a.summaryZhTW+a.summaryEn).includes(from),k+' '+from);}
  // HT000014: harm verbs are kept for ～てはいけません (HARMFUL × GP000005 is KEEP), so the text no longer lists them as excluded.
  assert.strictEqual(require('../web/data/v270-base-patterns.js').RULES.HARMFUL.GP000005[0],'KEEP');
  assert(!/verbs that describe harm/.test(acc.get('HT000014').summaryEn)&&/non-endorsing warnings or prohibitions/.test(acc.get('HT000014').summaryEn));
- // Nothing calls 非自主動詞 / involuntary any more in the accepted texts or the HT000010 redraft.
- for(const t of [...acc.values()].map(r=>r.summaryZhTW+r.summaryEn).concat(rows[0].afterZhTW+rows[0].afterEn))assert(!/非自主動詞|involuntary/.test(t));
- // HT000010 is hidden (live text unchanged) and its redraft, naming こだわる as a kept exception, is the only row on sheet 002.
- assert.strictEqual(help.getById('HT000010').summaryEn,rows[0].beforeEn);
+ for(const r of acc.values())assert(!/非自主動詞|involuntary/.test(r.summaryZhTW+r.summaryEn),r.id);
+ // HT000010 takes the owner's smoothed wording (HELP-SHEET-002); HT000012/13/15 keep the owner's sheet-001 text as written.
+ assert(acc.get('HT000010').summaryZhTW.includes('例如部分非意志動詞（如晴れる，')&&!acc.get('HT000010').summaryZhTW.includes('（例如晴れる'));
+ // HT000010 names こだわる as a kept exception, and the engine does drill こだわってください.
+ assert(acc.get('HT000010').summaryEn.includes('such as こだわる (細部にこだわってください)'));assert.strictEqual(acc.get('HT000010').summaryEn,rows[0].afterEn);
  assert(!(require('../web/grammar-engine.js').BASE_CLASS_EXCLUDE[M.find(v=>v.japanese==='こだわる').id]||[]).includes('GP000001'),'こだわる is drilled with ～てください');
- const t=ratification.parseCsv(fs.readFileSync(path.join(root,'docs','reviews','owner-sheets','V270-HELP-SHEET-002.csv'),'utf8')).filter(c=>c.length>1);
- assert.strictEqual(t.length,2);assert.strictEqual(t[1][2],'HT000010');assert.strictEqual(t[1][hr.COLUMNS.indexOf('snapshot')],'sha256:'+hr.snapshot(rows[0]));
  for(const r of hr.accepted())assert.strictEqual(help.getById(r.id).summaryEn,r.summaryEn,r.id+' live');
+ for(const r of hr.accepted())assert.strictEqual(help.getById(r.id).summaryZhTW,r.summaryZhTW,r.id+' live');
 }
 // Synthetic ACCEPT: the overlay replaces only the six summaries; v2.60 revisions are unaffected.
 const empty={schema:hr.SCHEMA,decisions:[]};

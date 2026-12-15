@@ -28,6 +28,18 @@ if(!store.decisions.length){
   for(const id of ['GP000049',...g.V250_IDS])assert.throws(()=>g.apply(v,id,{limits:limits.limits}),/verb-limit review|listed/,v.japanese+' '+id);}
  assert(!require('../web/data/v270-base-patterns.js').classes().has('V005788'),'draft group does not reach the base table');
 }
+// Live (2026-12-15): V270-VERB-LIMITS-SHEET-001 returned, 3 ACCEPT with notes confirming the group and flags; merged.
+if(store.decisions.length){
+ assert.deepStrictEqual(vl.status(),{listed:3,confirmed:3,pending:0,open:false});
+ assert(limits.v270Confirmed);for(const v of verbs)assert.deepStrictEqual({...limits.limits[v.id]},{...vl.effective()[v.id]},v.japanese);
+ assert(/v230-verb-limits-browser\.js\?v=2700/.test(fs.readFileSync(path.join(root,'web','index.html'),'utf8')),'cache key bumped');
+ // The owner's correction to the お世話になる reason (a teaching filter, not impossibility) and its ～たい KEEP.
+ const os=rows.find(r=>r.verb==='お世話になる');assert(/teaching filter, not a claim/.test(os.reason)&&/ことにする/.test(os.reason));
+ assert.deepStrictEqual([...vl.BASE_KEEP.get('お世話になる')],['GP000003']);
+ const v=verbs.find(e=>e.japanese==='お世話になる'),ap=id=>{try{return g.apply(v,id,{limits:limits.limits}).surface;}catch(e){return null;}};
+ assert.deepStrictEqual(['GP000001','GP000002','GP000003','GP000004','GP000005','GP000006'].map(ap),[null,'お世話になっています','お世話になりたいです',null,null,null]);
+ const m=verbs.find(e=>e.japanese==='持ち上げる');assert(g.apply(m,'GP000049',{limits:limits.limits}).surface);
+}
 // Synthetic: all three ACCEPTed without notes → effective rows in the engine's shape; import guards hold.
 const sheet=vl.prepareSheet({number:99,source:{schema:vl.SCHEMA,decisions:[]}});
 const csv=ratification.toCsv({...sheet,rows:sheet.rows.map(r=>({...r,owner_decision:'ACCEPT'}))},vl.COLUMNS);

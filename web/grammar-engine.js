@@ -315,7 +315,7 @@
   // v2.70 F27-001 (OD-1 (a), AC-F27-001-02): base patterns GP000001–GP000006 that are not default drills for a verb, by its
   // verb class (V270-BASE-SHEET-001) and accepted class (V270-CLASS-SHEET-001/002), keyed by Master ID because headwords
   // repeat (開く あく／ひらく). Filled 2026-12-14 from web/data/v270-base-patterns.js effective() after V270-BASE-SHEET-001 and
-  // V270-CLASS-SHEET-001/002 were accepted (341 verbs), and updated 2026-12-15 with the 18 accepted V270-BASE-SHEET-002 additions (10 KEEP); checked by tests/v270-base-patterns.test.js. A drill safeguard, not a claim that the forms are wrong.
+  // V270-CLASS-SHEET-001/002 were accepted (341 verbs), and updated 2026-12-15 with the 18 accepted V270-BASE-SHEET-002 additions (10 KEEP) and お世話になる (V270-VERB-LIMITS-SHEET-001, NONVOL with the owner ～たい KEEP); checked by tests/v270-base-patterns.test.js. A drill safeguard, not a claim that the forms are wrong.
   // ignoreBaseClass reads the pre-v2.70 outputs (AC-F27-001-03). Numbers are GP IDs (GP000003 → 3).
   const BASE_CLASS_EXCLUDE=Object.freeze(Object.fromEntries(Object.entries({
     'V000014':[1,3,4,6], // 死ぬ
@@ -659,6 +659,7 @@
     'V005738':[1,3,4,5,6], // 混む
     'V005743':[1,3,4,5,6], // 損する
     'V005744':[1,4,5,6], // 得する
+    'V005788':[1,4,5,6], // お世話になる
   }).map(([id,ns])=>[id,Object.freeze(new Set(ns.map(n=>'GP'+String(n).padStart(6,'0'))))])));
   function apply(v,patternId,options){
     const p0=patternRegistry.getById(patternId);

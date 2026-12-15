@@ -192,6 +192,8 @@ function effective(source,extra){
   for(const r of all.filter(r=>r.kind==='EXCEPTION'&&r.verb===v.japanese)){if(decided(r,d)===E)s.add(r.patternId);else s.delete(r.patternId);}
   const x=extra&&extra[v.id];if(x&&typeof x==='object')for(const id of x.keep||[])s.delete(id);
   for(const r of adds.filter(r=>r.masterId===v.id)){const x=decidedAddition(r,d);if(x===E)s.add(r.patternId);else if(x===K)s.delete(r.patternId);}
+  // Owner base KEEP overrides recorded on the v2.70 verb-limit sheet (お世話になる ～たい), live once that sheet is accepted.
+  {const vl=require('./v270-verb-limits.js');if(vl.effective())for(const id of vl.BASE_KEEP.get(v.japanese)||[])if(v.id>=vl.FIRST)s.delete(id);}
   if(s.size)out[v.id]=[...s].sort();}
  return freeze(out);
 }

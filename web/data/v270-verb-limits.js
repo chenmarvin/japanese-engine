@@ -21,7 +21,7 @@ const GROUPS=Object.freeze({VOLITIONAL:'Controllable action.',NONVOL:'Not normal
 const LIMITS=Object.freeze([
  ['持ち上げる','VOLITIONAL','A','A','A','A','A','A','A','A','A controllable physical action: 持ち上げるために, 膝を曲げて持ち上げるようにする, 一人で持ち上げないようにする, 持ち上げてみる, 持ち上げるたびに, 持ち上げている最中に, 何度も持ち上げているうちに are all natural. Passive 持ち上げられる is natural (also "be flattered", a separate sense).'],
  ['変える','VOLITIONAL','A','A','A','A','A','A','A','A','A controllable action: 習慣を変えるために, 変えるようにする, 設定を変えないようにする, 変えてみる, 髪型を変えるたびに, 設定を変えている最中に, 何度も変えているうちに are natural. Passive 変えられる is natural, though the same form is also the potential.'],
- ['お世話になる','NONVOL','E','E','A','E','E','A','E','A','Being cared for or helped is not an action the subject performs. 人にお世話にならないようにする, お世話になるたびに and 長くお世話になっているうちに are natural. ために, ようにする, 最中に and the passive are odd. Deliberate excluded: 叔母の家にお世話になるつもり／ことにする are natural in the "stay with" sense, but てみる and させてください are not, so the group default stays. As NONVOL, the base drills also leave out ～てください, ～たい, ～てもいいです, ～てはいけません and ～なければなりません; お世話になっています stays. (この会社でお世話になりたいです is natural in a job interview: say if ～たい should be kept.)']
+ ['お世話になる','NONVOL','E','E','A','E','E','A','E','A','Being cared for or helped is not an action the subject performs, so the context-free drills use the NONVOL defaults. This is a teaching filter, not a claim that the excluded forms are ungrammatical: お世話になることにする and お世話になるつもり are natural where arrangements are chosen, and context can make positive ようにする and other excluded constructions possible. 人にお世話にならないようにする, お世話になるたびに and 長くお世話になっているうちに are natural drills. The generic passive drill (お世話になられる, which may read as honorific) stays out. Base drills: ～たい is kept by the owner (これからもこちらでお世話になりたいです) and ～ています stays (いつもお世話になっています); ～てください, ～てもいいです, ～てはいけません and ～なければなりません keep the NONVOL default (しばらくお世話になってもいいですか is natural in context).']
 ].map(Object.freeze));
 const F={A:'ALLOW',E:'EXCLUDE'};
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
@@ -60,8 +60,18 @@ function history(source=storeData){
 function latest(source=storeData){const m=new Map();for(const e of history(source))m.set(e.masterId,e);return m;}
 // An ACCEPT with a note is binding: the row counts as confirmed only once NOTE_DISPOSITIONS records that the note confirms
 // it; a note asking for a change is applied through OWNER_REVISIONS / OWNER_CONTEXT / OWNER_GROUP, so the confirmed snapshot
-// stays on the sheet's values (as v2.50 and v2.60). Empty until V270-VERB-LIMITS-SHEET-001 is returned.
-const NOTE_DISPOSITIONS=Object.freeze(new Set([]));
+// stays on the sheet's values (as v2.50 and v2.60).
+// V270-VERB-LIMITS-SHEET-001 (2026-12-15): all 3 ACCEPT with notes; group and all eight flags as drafted.
+//   持ち上げる, 変える: notes confirm; 持ち上げられる／変えられる are passive or potential by context (the flatter sense of
+//     持ち上げる is separate; do not confuse 変える with intransitive 変わる). Recorded; no flag change.
+//   お世話になる: NONVOL and the flags retained. Correction applied to the reason below (a context-free teaching filter, not
+//     grammatical impossibility; お世話になることにする／つもり are natural where arrangements are chosen). The note adds an
+//     explicit base-drill KEEP for GP000003 (お世話になりたいです): BASE_KEEP, applied by v270-base-patterns.js effective().
+//     ～ています stays (NONVOL keeps GP000002); しばらくお世話になってもいいですか is natural in context; the generic passive
+//     drill お世話になられる stays out (passive EXCLUDE).
+const NOTE_DISPOSITIONS=Object.freeze(new Set(['持ち上げる','変える','お世話になる']));
+// Owner base-pattern KEEP overrides for these verbs (verb → base pattern IDs drilled despite the group rule).
+const BASE_KEEP=Object.freeze(new Map([['お世話になる',Object.freeze(['GP000003'])]]));
 const OWNER_CONTEXT=Object.freeze([]);
 const OWNER_REVISIONS=Object.freeze([]);
 const OWNER_GROUP=Object.freeze(new Map());
@@ -107,4 +117,4 @@ function importSheet(csvText,{reviewDate,source=storeData}={}){
  if(id===null)throw new Error('Sheet has no rows');
  return freeze({sheetId:id,rows:seen.size,entries,pending:seen.size-entries.length,approvalImplied:false});
 }
-module.exports=Object.freeze({SCHEMA,COLUMNS,FIRST,STORE,LIMITS,OWNER_CONTEXT,OWNER_REVISIONS,OWNER_GROUP,rows,snapshot,history,latest,status,effective,prepareSheet,importSheet});
+module.exports=Object.freeze({SCHEMA,COLUMNS,FIRST,STORE,LIMITS,OWNER_CONTEXT,OWNER_REVISIONS,OWNER_GROUP,BASE_KEEP,rows,snapshot,history,latest,status,effective,prepareSheet,importSheet});

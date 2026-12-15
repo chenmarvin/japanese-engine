@@ -87,7 +87,9 @@ if(C.promotedV270){
  assert.deepStrictEqual(verbs.map(e=>e.japanese).sort(),['お世話になる','変える','持ち上げる'].sort());
  for(const v of added){if(['V1','V2','V3'].includes(v.pos)){const f=cj.generate(v);assert(f.length>0&&f.every(x=>x.surface&&x.reading),v.japanese);}
   if(['A-i','A-na'].includes(v.pos))assert(aj.generate(v).length>0,v.japanese);}
- for(const v of verbs){assert(!g.BASE_CLASS_EXCLUDE[v.id]);if(!limits[v.id])assert.throws(()=>g.apply(v,'GP000049',{limits}),undefined,v.japanese+' refused until its limits row');}
+ // After V270-VERB-LIMITS-SHEET-001 (accepted 2026-12-15) each has its row, and お世話になる joins the base table (NONVOL, ～たい kept).
+ for(const v of verbs){if(!limits[v.id]){assert(!g.BASE_CLASS_EXCLUDE[v.id]);assert.throws(()=>g.apply(v,'GP000049',{limits}),undefined,v.japanese+' refused until its limits row');}
+  else assert.deepStrictEqual(g.BASE_CLASS_EXCLUDE[v.id]?[...g.BASE_CLASS_EXCLUDE[v.id]]:[],v.japanese==='お世話になる'?['GP000001','GP000004','GP000005','GP000006']:[],v.japanese);}
  // Progress, goals, plans and sessions count and schedule the new words; earlier words' mastery is unchanged.
  const mastery=require('../web/mastery-engine.js'),goals=require('../web/learning-goals.js'),recommendations=require('../web/learning-recommendations.js');
  const adaptive=require('../web/adaptive-study-plan.js'),planned=require('../web/planned-session.js');

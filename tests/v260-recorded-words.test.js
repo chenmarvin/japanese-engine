@@ -71,7 +71,8 @@ assert.deepStrictEqual(vl.status(),{listed:2,confirmed:2,pending:0,open:false});
 const lim=require('../web/data/v230-verb-limits-browser.js');assert.strictEqual(lim.v260Confirmed,true);
 assert.deepStrictEqual({...lim.limits.V005743},{...vl.effective().V005743});
 assert.deepStrictEqual([lim.limits.V005743.youNiSuruNegative,lim.limits.V005743.tabiNi,lim.limits.V005744.tameNi,lim.limits.V005744.tabiNi],['ALLOW','ALLOW','ALLOW','ALLOW']);
-assert(/v230-verb-limits-browser\.js\?v=2600/.test(fs.readFileSync(path.join(root,'web','index.html'),'utf8')));
+// The cache key was bumped to 2600 when the v2.60 rows merged; later merges (v2.70: 2700) bump it again.
+assert(Number((/v230-verb-limits-browser\.js\?v=(\d+)/.exec(fs.readFileSync(path.join(root,'web','index.html'),'utf8'))||[])[1])>=2600);
 {const ge=require('../web/grammar-engine.js'),o={includeV180:true,includeV210:true,includeV220:true,includeV230:true,includeV250:true,limits:lim.limits};
  const out=v=>ge.applyAll(v,o).map(x=>x.surface);
  const son=out(added[2]),toku=out(added[3]);

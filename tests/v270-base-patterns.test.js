@@ -5,7 +5,7 @@ const b=require('../web/data/v270-base-patterns.js'),g=require('../web/grammar-e
 const M=require('../web/data/master-vocabulary.js').entries,byId=new Map(M.map(e=>[e.id,e]));
 // AC-F27-001-01: classes from the owner's verb-limit sheets; every classified verb is a Master verb.
 const vs=b.verbs();
-assert.deepStrictEqual(vs.reduce((m,v)=>(m[v.verbClass]=(m[v.verbClass]||0)+1,m),{}),{NONVOL:246,RELATIONAL:15,HARMFUL:9});
+assert.deepStrictEqual(vs.reduce((m,v)=>(m[v.verbClass]=(m[v.verbClass]||0)+1,m),{}),{NONVOL:246+(require('../web/data/v270-verb-limits.js').effective()?1:0),RELATIONAL:15,HARMFUL:9}); // +お世話になる once V270-VERB-LIMITS-SHEET-001 is accepted
 for(const v of vs)assert(/^V[123]$/.test(v.pos),v.japanese);
 assert.deepStrictEqual([...b.BASE],[...g.GENERATIVE_IDS].sort());
 const rows=b.rows();
@@ -20,7 +20,7 @@ for(const r of rows){
  if(r.kind==='EXCEPTION')assert.notStrictEqual(r.proposal,b.RULES[r.verbClass][r.patternId][0],r.verb);
 }
 // The problem being fixed: today every NONVOL verb takes every base pattern.
-assert.strictEqual(rows.filter(r=>r.kind==='RULE'&&r.verbClass==='NONVOL').reduce((n,r)=>n+r.verbsAffected.length,0),1476);
+assert.strictEqual(rows.filter(r=>r.kind==='RULE'&&r.verbClass==='NONVOL').reduce((n,r)=>n+r.verbsAffected.length,0),6*(246+(require('../web/data/v270-verb-limits.js').effective()?1:0))); // 6 patterns × NONVOL verbs (+お世話になる after V270-VERB-LIMITS-SHEET-001)
 // Rule snapshots do not depend on the verb list, so a verb accepted into a class later (F27-002) takes the accepted rule.
 const rule=rows.find(r=>r.kind==='RULE'&&r.verbClass==='NONVOL'&&r.patternId==='GP000001');
 assert.strictEqual(b.snapshot(rule),b.snapshot({...rule,verbsAffected:[]}));
@@ -59,7 +59,9 @@ assert.throws(()=>b.importSheet(csv,{reviewDate:'2026-12-14',source:all}),/alrea
 // Live state: V270-BASE-SHEET-001 and V270-CLASS-SHEET-001/002 accepted 2026-12-14 (every row ACCEPT with a note).
 const cls=require('../web/data/v270-verb-classes.js').effective(),live=b.effective(undefined,cls);
 assert.deepStrictEqual(b.status(),{rows:56,decided:56,pending:0,open:false});assert(live);
-assert.strictEqual(Object.keys(live).length,341);
+// 341 from the sheets; お世話になる (V005788) joins once V270-VERB-LIMITS-SHEET-001 is accepted (NONVOL, owner ～たい KEEP).
+const v270l=require('../web/data/v270-verb-limits.js').effective();
+assert.strictEqual(Object.keys(live).length,v270l?342:341);if(v270l)assert.deepStrictEqual(live.V005788,['GP000001','GP000004','GP000005','GP000006']);
 const lv=w=>live[b.verbs(cls).find(v=>v.japanese===w).id];
 // Owner corrections on the class sheets: 滑る and なくす keep ～たい (GP000003).
 assert(!lv('滑る').includes('GP000003')&&!lv('なくす').includes('GP000003'));
@@ -67,19 +69,19 @@ assert(!lv('なくす').includes('GP000005'),'なくしてはいけません kep
 // V270-BASE-SHEET-002 returned 2026-12-15: 18 ACCEPT, each note accepting the proposal as issued (10 KEEP, 8 EXCLUDE).
 assert.strictEqual(b.ADDITIONS.length,18);
 const s2=b.prepareSheet({number:3});assert.strictEqual(s2.rows.length,0,'no base-pattern row is open');
-assert.strictEqual(Object.values(live).reduce((n,x)=>n+x.length,0),1621,'1,631 sheet-001 pairs less the 10 accepted KEEP additions');
+assert.strictEqual(Object.values(live).reduce((n,x)=>n+x.length,0),v270l?1625:1621,'1,631 sheet-001 pairs less the 10 accepted KEEP additions (+4 for お世話になる)');
 for(const [w,id] of [['こだわる','GP000001'],['見逃す','GP000001'],['接する','GP000001'],['育つ','GP000003'],['儲かる','GP000003'],['接する','GP000003'],
  ['達する','GP000003'],['こぼす','GP000005'],['失う','GP000005'],['達する','GP000006']])assert(!lv(w).includes(id),'accepted KEEP '+w+' '+id);
 for(const [w,id] of [['転がる','GP000001'],['願う','GP000001'],['達する','GP000001'],['発する','GP000001'],['限る','GP000001'],['助かる','GP000003'],
  ['降る','GP000004'],['壊れる','GP000005']])assert(lv(w).includes(id),'accepted EXCLUDE (default kept) '+w+' '+id);
 // The owner's rationale correction for 転がる (row 3) is in the recorded reason; a reason is not part of the snapshot.
 assert(/roll or tumble/.test(b.ADDITIONS.find(r=>r[0]==='転がる')[3]));
-// AC-F27-001-04: verbs outside the table generate exactly what they did before; the new default outputs of the 341 verbs are pinned.
+// AC-F27-001-04: verbs outside the table generate exactly what they did before; the new default outputs of the table's verbs are pinned.
 {const crypto=require('crypto'),ids=[...g.GENERATIVE_IDS].sort(),T=g.BASE_CLASS_EXCLUDE;
  const h=(list,o)=>{const x=crypto.createHash('sha256');for(const v of list)for(const id of ids){let r;try{r=g.apply(v,id,o).surface;}catch(e){r='X';}x.update(v.id+id+r+'\n');}return x.digest('hex');};
- const out=M.filter(v=>!T[v.id]),inn=M.filter(v=>T[v.id]);assert.strictEqual(inn.length,341);
+ const out=M.filter(v=>!T[v.id]),inn=M.filter(v=>T[v.id]);assert.strictEqual(inn.length,v270l?342:341);
  assert.strictEqual(h(out,{}),h(out,{ignoreBaseClass:true}),'no other verb changes');
- assert.strictEqual(h(inn,{}),'c24eb7646e77ff5d827149596870caa9e954503f3809f0bae34f676bab794b2b'); // was b1c0cbdd… before the 10 V270-BASE-SHEET-002 KEEPs (2026-12-15)
+ assert.strictEqual(h(inn,{}),'87b66f0cfa7485dc2c707a3378b2a75eb3b7c6ffa9a210be23213ba20a491e18'); // 342 verbs; was c24eb764… before お世話になる joined, b1c0cbdd… before the 10 V270-BASE-SHEET-002 KEEPs (2026-12-15)
  assert.notStrictEqual(h(inn,{ignoreBaseClass:true}),h(inn,{}));
  // applyAll skips refused base drills instead of failing; progress keeps an earlier attempt on a drill no longer offered.
  const v=M.find(x=>x.japanese==='死ぬ');assert(!g.applyAll(v).some(r=>r.grammarPatternId==='GP000001'));

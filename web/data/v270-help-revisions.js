@@ -68,6 +68,8 @@ function latest(source){const m=new Map();for(const e of history(source))m.set(e
 // given ([find, replace] pairs on the draft, each found exactly once). Row 1 (HT000010) also asks Claude to make the per-verb
 // exceptions clear, so it is redrafted above and goes to V270-HELP-SHEET-002.
 const OWNER_REPLACEMENTS=Object.freeze({
+ // V270-HELP-SHEET-002 (2026-12-15): HT000010 redraft ACCEPT; the note replaces the duplicated 例如 in zh-TW, English accepted.
+ 'V270-HELP-SHEET-002#1':{topic:'HT000010',zh:[['例如非意志動詞（例如晴れる，即不由主體意志直接控制的動詞）','例如部分非意志動詞（如晴れる，即不由主體意志直接控制的動詞）']],en:[]},
  'V270-HELP-SHEET-001#2':{topic:'HT000011',zh:[['（例如「ある」）','（例如表示存在的「ある」）']],en:[['(such as ある)','(such as existential ある)']]},
  'V270-HELP-SHEET-001#3':{topic:'HT000012',
   zh:[['表示說話者想做某事','表示想做某事或希望某種結果發生，陳述句通常表達說話者本人的願望'],['非自主動詞（晴れる）','非意志動詞（例如晴れる）']],

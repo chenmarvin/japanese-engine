@@ -3218,3 +3218,25 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - `effective()` returns `null` before building rows when the sheet has no decision.
   - `v270-base-patterns.test.js`: 15.3 s with the memo alone, 13.7 s with both fixes (12.8 s before promotion). No assertion changed.
   - **CI after the fix:** run 49477575369 on `3f82dd0` passed, with the suite step at 4 min 25 s, down from 5 min 52 s. AC-F27-005-03 is met with a wide margin again.
+
+## v2.70 — V270-HELP-SHEET-002 and V270-VERB-LIMITS-SHEET-001 imported; all v2.70 owner sheets closed (2026-12-15)
+
+- **V270-HELP-SHEET-002 (HT000010, ACCEPT with a note):**
+  - The owner accepts the redraft, including the こだわる exception sentence. The note replaces the duplicated wording 「例如非意志動詞（例如晴れる，…）」 with 「例如部分非意志動詞（如晴れる，…）」; the English text is accepted. Applied as given through `OWNER_REPLACEMENTS`.
+  - All six base-pattern Help topics (HT000010–015) are now live (AC-F27-001-05). Cache key `v270-help-browser.js?v=2701`; the file had changed since `?v=2700` was set.
+  - **Observation for the owner (no change made):** HT000012, 013 and 015 still read 例如非意志動詞（例如…）. That is the owner's own sheet-001 replacement text; the smoothing on sheet 002 named only HT000010.
+- **V270-VERB-LIMITS-SHEET-001 (3 ACCEPT with notes):**
+  - The notes confirm the group and all eight flags for each verb. `NOTE_DISPOSITIONS` records them.
+  - **お世話になる:**
+    - **Reason:** reworded per the owner's correction. It is a context-free teaching filter, not a claim of impossibility, and お世話になることにする／つもり are natural.
+    - **Base-drill ～たい:** the owner adds an explicit KEEP (`BASE_KEEP`, applied in `v270-base-patterns.js` `effective()` once the sheet is accepted).
+  - **Merged:** `scripts/v230-verb-limits.js browser` (`v270Confirmed`; cache key `v230-verb-limits-browser.js?v=2700`).
+  - **Generated counts:** the v2.50 generators gain +3 ているうちに, +3 たびに and +2 最中に.
+  - **Base table:** お世話になる (NONVOL) joins `BASE_CLASS_EXCLUDE` with ～てください, ～てもいいです, ～てはいけません and ～なければなりません. That makes 342 verbs and 1,625 pairs. It keeps お世話になっています and お世話になりたいです.
+  - **Engine change:** compared with the HEAD engine over the whole Master, only those four お世話になる base drills change. The pin is now `87b66f0c…`. The default-session pin over 5,994 words (`8374fb33…`) is unchanged.
+- **Tests:**
+  - `v270-verb-limits`, `v270-help-revisions`, `v270-base-patterns` and `v270-promotion` now check the accepted state.
+  - `v250-grammar-engine` counts the v2.70 rows.
+  - `v260-recorded-words` accepts a later verb-limits cache key.
+- **Suite:** `npm test` passes.
+- **State:** no owner sheet is open. F27-001 to F27-006 are implemented. Next: R27-003 version identity (2.70.0) and R27-004 release acceptance. The version, merges, tag and release each need explicit owner approval.
