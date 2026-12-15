@@ -3217,3 +3217,4 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - `masterVerbs()` is now computed once per process.
   - `effective()` returns `null` before building rows when the sheet has no decision.
   - `v270-base-patterns.test.js`: 15.3 s with the memo alone, 13.7 s with both fixes (12.8 s before promotion). No assertion changed.
+  - **CI after the fix:** run 49477575369 on `3f82dd0` passed, with the suite step at 4 min 25 s, down from 5 min 52 s. AC-F27-005-03 is met with a wide margin again.
