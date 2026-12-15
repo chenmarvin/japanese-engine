@@ -3283,3 +3283,22 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - A later decision applies only where its phrase occurs (a simulated draft-only import has none). `tests/v280-help-wording.test.js` (registered) requires all three live topics to change.
   - `v270-help-revisions.test.js` accepts a sheet replacement that a recorded later decision rewrote.
   - Overlay cache key `v270-help-browser.js?v=2801`.
+
+## v2.80 — F28-002/003/004 side tables and owner sheets issued (2026-12-15)
+
+- **Shared sheet code:** `web/data/v280-sheet-table.js` gives each side table the same columns, snapshot, ACCEPT/REVISE/REJECT import, binding notes (held until a disposition) and `effective()` (null until every row is decided).
+- **F28-004 frames** (`web/data/v280-frames.js`, OD-7 (a)): 11 fixed frames, issued on V280-GRAMMAR-SHEET-001.
+  - **Frames:** Nによって違います／Nによります; Nが Vてあります; Nによると、明日は雨が降るそうです (weather) and …駅の近くに新しい店ができるそうです (events); Nにとって大切です／難しいです; Nと共に過ごしました (companion) and Nと共に変わります (change); Nに対して丁寧です／優しいです.
+  - Each frame has kana, English and Traditional Chinese glosses, the pattern's existing Help topic and two samples.
+- **F28-002 noun classes** (`web/data/v280-noun-classes.js`, OD-2 (a)): 138 rows. VARIES_BY 32, INFO_SOURCE 18, VIEWPOINT 32, COMPANION 22, CHANGE 10, TARGET 24.
+  - Each row is a Master noun (私 is PRON) with the frames it takes. Weather-only sources take only the weather frame; events-only sources take only the events frame.
+  - 丁寧 is not offered toward animals, family or friends.
+  - CHANGE has 10 rows, not 20, because only these read naturally in 「Nと共に変わります」.
+  - Issued on V280-NOUN-CLASS-SHEET-001 to 004 (35, 35, 35, 33 rows).
+- **F28-003 てある** (`web/data/v280-tearu.js`, OD-4 (a)): 38 transitive verbs, each with an object noun and the sample Nが Vてあります. Issued on V280-TEARU-SHEET-001.
+  - 29 objects come from the verb's Core Example. The module checks that the object appears there.
+  - 9 objects are proposed, with the reason. Examples: かける (the example is 電話をかける, so 絵がかけてあります) and 洗う (手を洗う, so お皿が洗ってあります).
+  - Verbs screened VOLITIONAL in v2.70 are included; accepting the row is the owner's decision for that verb.
+- **Script:** `scripts/v280-sheets.js` (status | issue | import FILE --date).
+- **Test:** `tests/v280-sheets.test.js` (registered) checks the rows against Master and the frames, the issued sheets' snapshots, and the import rules through the real importer. Nothing reaches the engine yet, and Master is unchanged.
+- **Suite:** `npm test` passes.

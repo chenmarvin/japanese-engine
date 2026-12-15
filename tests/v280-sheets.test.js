@@ -1,0 +1,53 @@
+'use strict';
+// v2.80 F28-002/003/004: the noun-class, てある and frame side tables and their owner sheets. Nothing reaches the engine
+// until every row of a table is decided (effective() null); Master records are not changed.
+const assert=require('assert'),fs=require('fs'),path=require('path');
+const nc=require('../web/data/v280-noun-classes.js'),te=require('../web/data/v280-tearu.js'),fr=require('../web/data/v280-frames.js');
+const ratification=require('../web/data/v170-owner-ratification.js'),M=require('../web/data/master-vocabulary.js');
+const dir=path.join(__dirname,'..','docs','reviews','owner-sheets');
+// Frames: 11, two per pattern except てある (1) and Nと共に (one per class); every pattern has its existing Help topic.
+const frames=fr.rows();assert.strictEqual(frames.length,11);
+assert.deepStrictEqual([...new Set(frames.map(f=>f.patternId))],['GP000041','GP000042','GP000053','GP000054','GP000059','GP000060']);
+for(const f of frames){assert(f.ja.includes('{N}')&&f.kana.includes('{K}')&&f.en.includes('{N}')&&f.zh.includes('{N}'),f.id);
+ assert(require('../web/help-topics.js').getById(fr.PATTERN_HELP[f.patternId]).gpRefs.includes(f.patternId),f.id);}
+// Noun classes: 138 rows over Master nouns (and 私), closed lists per class.
+const rows=nc.rows(),count={};rows.forEach(r=>count[r.cls]=(count[r.cls]||0)+1);
+assert.deepStrictEqual(count,{VARIES_BY:32,INFO_SOURCE:18,VIEWPOINT:32,COMPANION:22,CHANGE:10,TARGET:24});
+const byId=new Map(M.entries.map(e=>[e.id,e]));
+for(const r of rows){const e=byId.get(r.masterId);assert(e&&e.japanese===r.japanese&&/^(N|PRON)$/.test(e.pos),r.masterId);
+ assert(r.frames.length&&r.frames.every(id=>frames.find(f=>f.id===id&&f.cls===r.cls)),r.masterId+' '+r.cls);
+ assert(/^[^\s]+(によって違います|によります|によると、|にとって|と共に|に対して)/.test(nc.sample(r)),r.japanese);}
+// Weather-only and events-only sources, and frames that do not fit (丁寧 toward animals, family or friends) are limited.
+const fr_=(ja,cls)=>rows.find(r=>r.japanese===ja&&r.cls===cls).frames.join(' ');
+assert.strictEqual(fr_('天気予報','INFO_SOURCE'),'F053-1');assert.strictEqual(fr_('噂','INFO_SOURCE'),'F053-2');
+for(const w of ['動物','犬','家族','友達'])assert.strictEqual(fr_(w,'TARGET'),'F060-2',w);
+// てある: 38 transitive verbs; the object comes from the Core Example unless the reason says why it is proposed.
+const tr=te.rows();assert.strictEqual(tr.length,38);
+for(const r of tr){assert(['CORE_EXAMPLE','PROPOSED'].includes(r.source));if(r.source==='PROPOSED')assert(/Core Example/.test(r.reason),r.verb);
+ assert.strictEqual(te.sample(r).japanese,r.object+'が'+r.te+'あります');assert(te.sample(r).reading.endsWith('てあります')||te.sample(r).reading.endsWith('であります'));}
+assert.deepStrictEqual(tr.filter(r=>r.source==='PROPOSED').map(r=>r.verb),['かける','飾る','準備する','片付ける','植える','決める','洗う','磨く','残す']);
+// Issued sheets: every row's snapshot is live; together they cover every open row exactly once.
+const stores=[[fr,'V280-GRAMMAR-SHEET'],[te,'V280-TEARU-SHEET'],[nc,'V280-NOUN-CLASS-SHEET']];
+for(const [t,prefix] of stores){
+ const files=fs.readdirSync(dir).filter(f=>f.startsWith(prefix+'-')).sort(),seen=new Set();
+ for(const f of files){const tab=ratification.parseCsv(fs.readFileSync(path.join(dir,f),'utf8')).filter(c=>c.length>1);
+  assert.deepStrictEqual(tab[0],[...t.COLUMNS],f);for(const c of tab.slice(1)){const s=c[t.COLUMNS.indexOf('snapshot')];assert(!seen.has(s),f);seen.add(s);}}
+ const store=fs.existsSync(t.STORE)?JSON.parse(fs.readFileSync(t.STORE,'utf8')):t.empty();
+ if(!store.decisions.length){assert.strictEqual(seen.size,t.status().rows,prefix);assert.strictEqual(t.effective(),null,prefix+' not effective while open');}
+}
+assert.deepStrictEqual(fs.readdirSync(dir).filter(f=>/^V280-NOUN-CLASS-SHEET-\d{3}\.csv$/.test(f)).length,4);
+// Synthetic decisions through the real importer: ACCEPT keeps, REJECT drops, ACCEPT with a note holds the table open,
+// ambiguous answers and re-imports are refused.
+{const s=nc.prepareSheet({number:99,source:nc.empty()}),dec=(r,i)=>({...r,owner_decision:i===0?'REJECT':'ACCEPT'});
+ const imp=nc.importSheet(nc.toCsv({...s,rows:s.rows.map((r,i)=>dec(r,i))}),{reviewDate:'2026-12-15',source:nc.empty()}),st={schema:nc.SCHEMA,decisions:imp.entries};
+ assert.strictEqual(nc.effective(st).length,137);const b=nc.byNoun(st);assert(!b.V000550||!b.V000550.VARIES_BY,'rejected row dropped');
+ assert.deepStrictEqual(b.V000111,{VIEWPOINT:['F054-1','F054-2'],COMPANION:['F059-1'],TARGET:['F060-1','F060-2']});
+ const noted=nc.importSheet(nc.toCsv({...s,rows:s.rows.map((r,i)=>({...r,owner_decision:'ACCEPT',owner_note:i===3?'note':''}))}),{reviewDate:'2026-12-15',source:nc.empty()});
+ assert.strictEqual(nc.effective({schema:nc.SCHEMA,decisions:noted.entries}),null,'a note holds the table until disposed');
+ assert.throws(()=>nc.importSheet(nc.toCsv({...s,rows:s.rows.map(r=>({...r,owner_decision:'OK'}))}),{reviewDate:'2026-12-15',source:nc.empty()}),/ambiguous/);
+ assert.throws(()=>nc.importSheet(nc.toCsv({...s,rows:s.rows.map(r=>({...r,owner_decision:'ACCEPT'}))}),{reviewDate:'2026-12-15',source:st}),/already imported/);
+ const t=te.prepareSheet({number:99,source:te.empty()}),ti=te.importSheet(te.toCsv({...t,rows:t.rows.map(r=>({...r,owner_decision:'ACCEPT'}))}),{reviewDate:'2026-12-15',source:te.empty()});
+ assert.deepStrictEqual({...te.byVerb({schema:te.SCHEMA,decisions:ti.entries}).V000125},{objectId:'V000149',object:'窓',objectKana:'まど'});}
+// Master is untouched.
+assert.strictEqual(M.entries.length,5994);assert.strictEqual(M.corpusId,'JE-MASTER-VOCABULARY-N3-5994');
+console.log('v2.80 side tables: '+frames.length+' frames, '+rows.length+' noun-class rows, '+tr.length+' てある rows; '+JSON.stringify([fr.status(),te.status(),nc.status()].map(s=>s.pending))+' open');
