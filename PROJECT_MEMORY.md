@@ -5,7 +5,7 @@
 **Recorded published integration baseline:** `main` @ `6f345df` (v2.60.0 release merge of PR #107)  
 **Current package:** `2.60.0` (released)  
 **Latest published baseline:** `v2.60.0`: PR #107 merged into `main` as `6f345df194d56beb6073d5772a3844c20f01ac47` (branch head `cfae236` differs from the verified `040a142` only in documentation; CI 49195788658 passed on it). Requirements PR #106 merged first as `f962fe8`.  
-**Last synchronized:** 2026-12-14  
+**Last synchronized:** 2026-12-15  
 
 **In development: v2.70** (requirements `docs/requirements/v2.70-requirements.md`, approved 2026-12-14, "Approve.", OD-1 to OD-7; requirements PR #109; work branch `feature/v2.70-verb-correctness`). Theme: verb drill correctness plus a small everyday-vocabulary batch. F27-001 owner verb classes in the 6 base patterns (V270-BASE-SHEET-001, class rules + exceptions, listed table like `KEIGO_DRILL_EXCLUDE`); F27-002 Claude screens the 515 unclassified verbs, only non-VOLITIONAL candidates on sheets; F27-003 250 words from Source006 spec1 ∪ gai1 with a rule pre-screen (promotion V005745 onward needs authorization); F27-004 usage notes from the v2.60 guidance; F27-005 suite under 6 min on CI; F27-006 report-only study of the 14 detection-only N3 patterns. Status (2026-12-14): R27-001 approved, R27-002 done, and the verifier accepts `feature/v2.70-*`.
 - Owner sheets returned 2026-12-14 (all 11 sheets, every row ACCEPT with a note) and imported; the notes are binding:
@@ -13,7 +13,7 @@
   - F27-002: V270-CLASS-SHEET-001/002 accepted (71 verbs; 滑る and なくす keep ～たい by owner correction); the classes are a `v270Classes` block in `v230-verb-limits-browser.js`, no limit flag changed.
   - F27-003: 250 ACCEPT; 26 revised to the owner's wording; 14 changes Claude worded wait on V270-CONFIRM-SHEET-001. Promotion (V005745–V005994, batch 012) needs that sheet and then authorization. The verb-limit rows for 持ち上げる, 変える and お世話になる follow promotion, as in v2.50.
   - F27-004: V270-USAGE-SHEET-001 accepted, 16 notes live (釣り and 開く in the owner's wording).
-- F27-005: a disk cache for the two shared v1.70 `prepare()` results (`web/data/prepare-disk-cache.js`) brings the local suite to 4 min 35 s, from 5 min 13 s. CI time is still to confirm.
+- F27-005 done 2026-12-15: a disk cache for the two shared v1.70 `prepare()` results (`web/data/prepare-disk-cache.js`) brings the local suite to 4 min 35 s, from 5 min 13 s. CI run 49457981650 (manual dispatch on `80f5887`) passed, with the suite step at 5 min 04 s, under the 6-minute limit (v2.60.0 release CI: 3 min 31 s).
 - F27-006: the study is done.
 - Promotion, version, merge, tag and release each need explicit owner approval.
 

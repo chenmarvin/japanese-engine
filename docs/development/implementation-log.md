@@ -3145,3 +3145,11 @@ The owner returned all 11 V270 sheets ("The sheets are done."): every row is ACC
 - **Disclosures:**
   - **Owner sheets swept into an earlier commit.** Commit `9c28a9a` (the 的／料 pre-screen fix, made with `git commit -am`) also swept in the owner's 11 filled V270 sheet CSVs before they were imported. They are pushed; history is not rewritten. The sheets imported now are those same files.
   - **A reported check that did not exist.** Earlier I reported that `tests/v270-selection.test.js` checked the drafts against the issued review sheets. The insert had matched nothing, so the check did not exist until `fad1093`.
+
+## v2.70 — F27-005 CI suite time confirmed (2026-12-15)
+
+- The CI workflow runs on pull requests to `main`, so it was started by hand (`workflow_dispatch`) on `feature/v2.70-verb-correctness` at `80f5887`.
+- **Run 49457981650 passed.** The "Run complete test suite" step took 5 min 04 s; the whole job took 6 min 24 s. AC-F27-005-03 (suite under 6 minutes on CI) is met, with about 56 s to spare.
+- **Comparison:** the v2.60.0 release CI (run 49218724291 on `6f345df`) ran the suite in 3 min 31 s. Run locally, the seven v2.70 test commands take about 25 s together (`v270-base-patterns` 12.8 s, `v270-verb-classes` 4.5 s, `v270-prepare-cache` 3.9 s, the rest under 2 s each). The rest of the increase was not broken down; the likely causes are the six baseline tests that now also compute `ignoreBaseClass` outputs, and runner variance.
+- No test command was merged or removed.
+- **Still open:** V270-CONFIRM-SHEET-001 (14 rows), V270-BASE-SHEET-002 (18) and V270-HELP-SHEET-001 (6) are unfilled.
