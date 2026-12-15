@@ -1,5 +1,6 @@
 'use strict';
 // v2.60 F26-001: this check covers the pre-v2.60 outputs; ignoreKeigoDrill bypasses the accepted honorific drill table
+// (v2.70 F27-001: ignoreBaseClass likewise bypasses the accepted verb-class table, AC-F27-001-03)
 // (tests/v260-keigo.test.js pins the exclusions).
 // v2.20 F22-006: generators, Practice, Rule Explanations and Planned Sessions for the ten generative N5/N4 patterns.
 const assert=require('assert'),crypto=require('crypto');
@@ -14,8 +15,8 @@ assert.deepStrictEqual([...g.V220_IDS],V220);
 // AC-F22-006-03: the 21 earlier generators (and their v2.10 variants) give the same output for every Master word as before
 // v2.20 (hash taken with the v2.10 engine, 2026-12-09).
 const h=crypto.createHash('sha256');
-for(const v of M){let out;try{out=g.applyAll(v,{includeV180:true,includeV210:true,limits,ignoreKeigoDrill:true});}catch(e){out='ERR '+e.message;}h.update(v.id+JSON.stringify(out)+'\n');
- for(const id of g.V210_IDS)for(const vr of g.V210_VARIANTS[id]){let r;try{r=g.apply(v,id,{limits,variant:vr,ignoreKeigoDrill:true});}catch(e){r='ERR '+e.message;}h.update(JSON.stringify(r));}}
+for(const v of M){let out;try{out=g.applyAll(v,{includeV180:true,includeV210:true,limits,ignoreKeigoDrill:true,ignoreBaseClass:true});}catch(e){out='ERR '+e.message;}h.update(v.id+JSON.stringify(out)+'\n');
+ for(const id of g.V210_IDS)for(const vr of g.V210_VARIANTS[id]){let r;try{r=g.apply(v,id,{limits,variant:vr,ignoreKeigoDrill:true,ignoreBaseClass:true});}catch(e){r='ERR '+e.message;}h.update(JSON.stringify(r));}}
 // Re-pinned for v2.50 F25-001 (2026-12-12): the ます forms (CF002/004/006/008) and imperative (CF015) of いらっしゃる, おっしゃる and くださる (V000644/V000685/V000769) were corrected. Verified: with those three verbs left out, the old and new engines give the same hash (d8c23e59…), so nothing else changed. Previous hash 4cec610c…. Re-pinned again 2026-12-12 after V250-CONJUGATION-SHEET-001 (owner-confirmed applicability of the same three verbs' other forms; GP000048's potential variant is now refused for them); the same exclusion check holds.
 assert.strictEqual(h.digest('hex'),'0fdf5dddf73ff8981439974a2d755f467d5946a91e2418d972c4727dc226b620','earlier generators unchanged');
 // …and so are verb CF / adjective AF outputs for every Master word and pattern detection over the 3,750 Core Examples

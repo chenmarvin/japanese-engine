@@ -1,5 +1,6 @@
 'use strict';
 // v2.60 F26-001: this check covers the pre-v2.60 outputs; ignoreKeigoDrill bypasses the accepted honorific drill table
+// (v2.70 F27-001: ignoreBaseClass likewise bypasses the accepted verb-class table, AC-F27-001-03)
 // (tests/v260-keigo.test.js pins the exclusions).
 // v2.30 F23-003: generators for five v2.30 N3 patterns (OD-3 b), built only from controlled conjugation forms.
 const assert=require('assert'),crypto=require('crypto');
@@ -54,7 +55,7 @@ assert.strictEqual(verbs.length,696);
 // AC-F23-003-03: the 31 earlier generators and their variants are unchanged over all 4,500 Master words (hash taken before v2.30).
 const h=crypto.createHash('sha256'),ids=[...g.GENERATIVE_IDS,...g.V180_IDS,...g.V210_IDS,...g.V220_IDS];assert.strictEqual(ids.length,31);
 for(const v of M)for(const id of ids)for(const vr of (g.V210_VARIANTS[id]||g.V220_VARIANTS[id]||[null]))for(const polite of [true,false]){
- let r;try{r=JSON.stringify(g.apply(v,id,{limits:table,variant:vr,polite,ignoreKeigoDrill:true}));}catch(e){r='X:'+e.message;}h.update(v.id+'|'+id+'|'+vr+'|'+polite+'|'+r+'\n');}
+ let r;try{r=JSON.stringify(g.apply(v,id,{limits:table,variant:vr,polite,ignoreKeigoDrill:true,ignoreBaseClass:true}));}catch(e){r='X:'+e.message;}h.update(v.id+'|'+id+'|'+vr+'|'+polite+'|'+r+'\n');}
 // Re-pinned 2026-12-11 after the owner's instruction on V230-GRAMMAR-SHEET-003 (GP000049-deliberateLimits): the 36 v2.20
 // verbs (V003751+) are no longer assumed eligible for ために, Nに＋受身, ようにする, つもり, てみる and ことにする until
 // V230-VERB-LIMITS-SHEET-001 is accepted. Verified against the previous engine: with only those 648 results (v2.20 verbs ×

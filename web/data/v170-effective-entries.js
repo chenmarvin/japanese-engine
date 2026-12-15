@@ -74,7 +74,9 @@ function prepare({identityStore,table=CHANGES,excludeNotePrefix=''}={}){
  const plain=identityStore===undefined&&table===CHANGES;
  if(plain&&!excludeNotePrefix&&defaultCache)return defaultCache;
  if(plain&&excludeNotePrefix&&prefixCache.has(excludeNotePrefix))return prefixCache.get(excludeNotePrefix);
- const result=compute(identityStore,table,excludeNotePrefix);
+ // v2.70 F27-005: the default result is shared between test processes through the disk cache (prepare-disk-cache.js).
+ const result=plain&&!excludeNotePrefix&&typeof __filename==='string'?require('./prepare-disk-cache.js').cached(__filename,'v170-effective-entries',()=>compute(identityStore,table,excludeNotePrefix))
+  :compute(identityStore,table,excludeNotePrefix);
  if(plain&&!excludeNotePrefix)defaultCache=result;
  if(plain&&excludeNotePrefix)prefixCache.set(excludeNotePrefix,result);
  return result;

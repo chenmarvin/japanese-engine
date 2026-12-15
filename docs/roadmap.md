@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v2.60.0 is the latest release (section below).
+Current status: v2.60.0 is the latest release; v2.70 is in development (sections below).
 
 ### v1.50 integrated learning
 
@@ -312,3 +312,18 @@ Requirements baseline: `docs/requirements/v2.60-requirements.md` (approved 2026-
 - [x] F26-006 — Vocabulary source study: 982 words judged (every 10th of the 9,811 unused Source006 words), yield 10.3%; report `docs/studies/v260-vocabulary-source-study.md` (2026-12-14).
 - [x] R26-003 — Version identity 2.60.0 (owner approval 2026-12-14).
 - [x] R26-004 — Release acceptance on `040a142`; merged `6f345df` (PR #107, after requirements PR #106), tag `v2.60.0`, GitHub Release 2026-12-14.
+
+## v2.70 — verb drill correctness and everyday vocabulary (in development)
+
+Requirements baseline: `docs/requirements/v2.70-requirements.md` (approved 2026-12-14; the owner approved every recommendation, OD-1 to OD-7). Scope: the owner's verb classes applied to the 6 base patterns, classification of the 515 unclassified verbs, 250 everyday words from Source006 spec1 ∪ gai1 with a rule pre-screen, usage notes from the v2.60 guidance, suite time under 6 minutes, and a report-only design study for the detection-only N3 patterns.
+
+- [x] R27-001 — Requirements baseline approved (2026-12-14).
+- [x] R27-002 — Documentation alignment: README, roadmap, project memory describe v2.60.0 as released and v2.70 as current; draft release notes `docs/releases/v2.70.0.md` (2026-12-14).
+- [ ] F27-005 — Tooling: verifier on `feature/v2.70-*` (done 2026-12-14), CI through the v2.70 PR, suite under 6 minutes.
+- [ ] F27-001 — Verb classes in the base patterns (V270-BASE-SHEET-001).
+- [ ] F27-002 — Classification of the unclassified verbs.
+- [ ] F27-003 — 250 everyday words from Source006 spec1 ∪ gai1 (promotion needs owner authorization).
+- [ ] F27-004 — Usage notes from the v2.60 guidance.
+- [ ] F27-006 — Design study for the detection-only N3 patterns (report only).
+- [ ] R27-003 — Version identity 2.70.0 (needs owner approval).
+- [ ] R27-004 — Release acceptance.

@@ -2995,3 +2995,263 @@ Owner authorization, 2026-12-10: "Yes", in reply to promoting the 750 accepted w
   - **Guidance:** keigo points, 損をする／得をする, and the 91 headword notes recorded in v2.60.
   - **Suite:** 416 commands; 6 min 17 s on CI.
 - Nothing is implemented. The draft needs the owner's decisions.
+
+## v2.70 — R27-001 approved; R27-002 documentation; F27-005 verifier (2026-12-14)
+
+- Owner approval: "Approve." (OD-1 to OD-7, every recommendation). The requirements document is marked APPROVED on `feature/v2.70-requirements` (PR #109, kept open as #106 was for v2.60). Work branch `feature/v2.70-verb-correctness` from it.
+- R27-002: README, roadmap and `PROJECT_MEMORY.md` describe v2.60.0 as released and v2.70 as in development. The draft release notes are `docs/releases/v2.70.0.md`.
+- F27-005: `scripts/v170-verify-local.js` accepts `feature/v2.70-*` branches.
+- Next: the F27-002 screen and the F27-001 sheet (rules for the classes already ratified first).
+
+## v2.70 — F27-001 base-pattern classes: V270-BASE-SHEET-001 issued (2026-12-14)
+
+- **Problem (measured):** the 6 base patterns (GP000001–006) take every verb. The 246 owner-NONVOL verbs give 1,476 base outputs (晴れてください, ありたいです, 要っています), and the HARMFUL verbs give 騙してください.
+- **Module:** `web/data/v270-base-patterns.js` and `scripts/v270-base-patterns.js` (`status | sheet | import FILE --date D`). Store `web/data/v270-owner-base-decisions.json`. Classes come from the owner's verb-limit rows (v2.10–v2.60): NONVOL 246, RELATIONAL 15, HARMFUL 9.
+- **Sheet V270-BASE-SHEET-001 (56 rows):**
+  - **18 class rules** (3 classes × 6 patterns), with Claude's proposals: EXCLUDE everything except ～ている (KEEP) for NONVOL and RELATIONAL; for HARMFUL, ～ている and ～てはいけません KEEP (騙してはいけません is the useful sentence).
+  - **38 exceptions:** for example 分かってください, 気づいてください, 痩せたいです, 受かりたいです, 恋したいです, 間違ってもいいです, 見落としてはいけません, なければなりません (ある), 役に立ちたいです and 規則に反してはいけません KEEP; あっています, 要っています, 関しています and 対しています EXCLUDE.
+  - EXCLUDE means "not a default context-free drill", not "ungrammatical".
+- **Design:** a rule row's snapshot covers class, pattern and proposal, not the verb list. So a verb that F27-002 later accepts into a class takes the accepted rule, and the F27-002 sheet shows that effect per verb. `effective(store, extra)` is null until every row is decided. The engine table is added after the import.
+- **Test:** `tests/v270-base-patterns.test.js` (registered). A synthetic all-ACCEPT import checks the table (晴れる, 分かる, ある, 騙す, 役に立つ, and 忘れる as a later NONVOL verb).
+
+## v2.70 — F27-002 verb classification: V270-CLASS-SHEET-001 and 002 issued (2026-12-14)
+
+- **Screen** (`web/data/v270-verb-classes.js`, AI-drafted by claude-opus-5-5): all 515 Master verbs that no verb-limit sheet classified. Result: VOLITIONAL 444, NONVOL 47, HARMFUL 16, RELATIONAL 8. That is 71 sheet rows, a little under the 80–150 estimate.
+  - Volitionality is judged for the drills. A verb whose six base forms are all natural is VOLITIONAL even if the event is not deliberate (忘れる, 止まる, 感じる, 落ち着く).
+  - Duplicate headwords are keyed by ID: 開く (あく, V000509) and 開ける (ひらける, V001415) are NONVOL; ひらく and あける are VOLITIONAL.
+  - The volitional list is not on sheets. Query it with `node scripts/v270-verb-classes.js summary` (AC-F27-002-02).
+- **Sheets:** V270-CLASS-SHEET-001 (40 rows) and -002 (31). Columns: proposed class, keep patterns (base patterns kept for that verb against the class rule, for example 知りたいです, 死んではいけません, 負けてもいいです), the base drills removed and kept under the proposed V270-BASE rules, and the reason.
+- **Application:** `effective()` returns the accepted rows as Master ID → {group, keep}. `v270-base-patterns.js effective(store, extra)` applies them with the accepted class rules, and a verb's keep list overrides its rule. Accepted rows apply even while other rows are open.
+- **Tooling:** `scripts/v270-verb-classes.js status | summary | sheets | import`. `v270-base-patterns.js` accepts {group, keep} in `extra`.
+- **Test:** `tests/v270-verb-classes.test.js` (registered).
+
+## v2.70 — F27-004 usage notes: V270-USAGE-SHEET-001 issued (2026-12-14)
+
+- **Pool (100 notes):** the 91 V260-HEADWORD-SHEET notes, 6 V260-KEIGO-SHEET-001 notes that name something to teach (#1, 3, 8, 19, 45, 55), and the 損する／得する notes (V260-REVIEW-SHEET-001 #3, #4; V260-CONJUGATION-SHEET-001 #3).
+- **Drafts (16, UN000656–UN000671; AI, claude-opus-5-5):**
+  - keigo: いらっしゃる (いらしてください／お越しください; 先生がいらっしゃいます), 伺う (伺ってもよろしいですか), できる (おできになる);
+  - 損する (損をする, 得をする, 損する可能性がある);
+  - from the headword notes: 見る ～てみる, 行く ～ていく, 来る ～てくる, 置く ～ておく, 過ぎる ～すぎる, 易い ～やすい, 止める やめる／とめる／辞める, 付ける つける／点ける, 釣り／お釣り, 恐れ ～おそれがある, 開く ひらく／あく, and 致す いたします.
+- **Not drafted (80, each with a reason):** headword notes that confirm a display or a gloss already applied in v2.60, the お袋 and 何 notes (already UN000002 and UN000187), お巡りさん (meaning already corrected), and keigo #19 (forms already preserved).
+- **Partners:** 止める【とめる】, 開く【あく】, お釣り, おいでになる, 拝見する, なさる and 得する link. 辞める is not a Master word and is listed as unresolved.
+- **Files:** `web/data/v270-usage-note-drafts.js`, `v270-usage-notes.js`, `v270-owner-usage-decisions.json`, `v270-usage-notes-browser.js` (empty until accepted, loaded after the v2.60 notes, cache 2700); `scripts/v270-usage-notes.js`. Sheet `docs/reviews/owner-sheets/V270-USAGE-SHEET-001.csv` (16 rows).
+- **Test:** `tests/v270-usage-notes.test.js` (registered). A synthetic ACCEPT merges 16 notes, and UN000001–UN000655 stay unchanged.
+
+## v2.70 — F27-003 candidates, pre-screen and AI selection of 250 words (2026-12-14)
+
+- **Candidates** (`web/data/v270-candidates.js`): the spec1 ∪ gai1 words in the unused Source006 group, 4,940 words in rank order.
+  - Excluded as Master words (19, each listed with its Master ID): same spelling 17, same JMdict entry 1, kana form of a uk word 1.
+  - **Rule pre-screen (OD-4 a; 128 removals, listed with their rule, AC-F27-003-02):**
+    - NUMERAL 52 (一冊, 何人, 数年);
+    - FUNCTION 25: kana-only words whose every part of speech is a particle, auxiliary, copula or suffix (のに, かしら, です). Conjunctions such as ので and だけど stay;
+    - FRAGMENT 15: single kana (が, ね, は);
+    - COMPOUND 36: a Master word + 後／中／書／者／的／料 (卒業後, 世界中, 科学的).
+    - 的, 料 and the single-kana rule were added the same day to match the AC. None of the 19 rows they removed was at or before candidate 2,259, so the selection and the issued sheets are unchanged.
+  - **Remaining:** 4,793 candidates; 479 of them carry an F26-006 sample code as draft evidence.
+- **Selection** (`web/data/v270-selection.js`, AI, claude-opus-5-5; OD-3 a). Candidates 1–2,259 were judged in order with the v2.20 codes, stopping at the 250th pick.
+  - Picks by level: N3 235, N4 12, N5 3 (日本, 変える, はい).
+  - Skips: H 1,757, P 131, X 79, C 26, J 5, M 4 (チョコ is a clipped form of チョコレート), D 4, N 3; バーゲンセール is C (Master バーゲン + セール), so judging ran to candidate 2,259 (バーチャル).
+  - Unlisted candidates default to H. No pick contradicts an F26-006 sample code.
+  - **Headwords:** 13 uk picks take kana headwords. Ten uncommon or ateji kanji spellings are search-only (沈菜, 御田, これ等 …); 親父, 海老 and 狸 stay as alternate spellings.
+- **Drafts** (`web/data/v270-entry-drafts.js`, `v270-drafts.js`; AI, claude-opus-5-5, AC-F27-003-03): 250 complete entries (POS, English and Traditional Chinese meanings, an example sentence with kana, English and Chinese).
+  - Written against the owner's drafting rules from earlier sheets: Taiwan terms (洗髮精, 雲霄飛車, 大學T, 藥妝店), register marked (おやじ, おい), Japanese-specific senses (クレーム = complaint, トレーナー = sweatshirt, スタンプ ≠ postage stamp), digits for times and amounts.
+  - The shared v1.90 checks run against Master V000001–V005744 with kana folding and mixed-script readings (生ビール, セーラー服). Result: 0 blocked; INFO only (15 basic-level gaps; 8 same-kana Master words, such as 鮭／酒 and カツ／勝つ).
+- **Sheets:** V270-REVIEW-SHEET-001 to 007 (40 rows each; 007 has 10), issued through `scripts/v270-review-sheets.js` (shared runner). Decisions go to `web/data/v270-owner-review-decisions.json`.
+- **Test:** `tests/v270-selection.test.js` (registered). It also checks that each issued sheet matches a fresh build.
+- **Next:** import the owner's returns; effective entries and confirm sheets; verb limits and classes for the 2 new verbs (持ち上げる, 変える) and お世話になる; promotion from V005745, which needs owner authorization.
+
+## v2.70 — F27-006 detection-only patterns study (2026-12-14)
+
+- **Report:** `docs/studies/v270-detection-only-patterns-study.md` (AI, claude-opus-5-5; evidence only, OD-7 (b)). For each of the 14 patterns it gives the attachment, the input class, a draft frame, the data available today and the data missing.
+- **Findings:**
+  - Five noun patterns (041, 053, 054, 059, 060) need noun classes and a fixed set of predicates.
+  - てある (042) mostly has its data already: Source006 marks 562 of 901 matched Master verbs transitive. It still needs a result-state flag and a verb–object pair.
+  - The clause patterns (050, 051, 056, 057, 065) need tags on whole sentences, not noun classes.
+- **Measurement:**
+  - Master has 3,824 nouns; 340 carry a topic tag.
+  - Keyword estimates suggest 800–1,000 nouns would carry at least one class.
+- **Proposal:** a ratified side table keyed by Master ID, shaped like the v2.60 headword display; Master is unchanged. Closed lists per pattern (about 200 rows) would make 6 of the 14 patterns generative.
+- Nothing is added to the engine, Master or any sheet.
+
+## v2.70 — F27-005 suite time: disk cache for shared prepare() results (2026-12-14)
+
+- **Measurement:** each of the 420 registered commands was timed on its own: 302 s locally, all passing. Node startup is about 20 ms, so merging commands would save little. Merging is also blocked by acceptance tests that pin exact `node tests/X.test.js` commands.
+  - The repeated work is `v170-effective-entries.prepare()` (1.6 s, of which 0.9 s is the v1.70 editorial packet).
+  - Up to 57 tests can reach it through the require graph, including every v2.20–v2.70 test that builds the v2.20 candidate pool.
+- **Change (AC-F27-005-03, "cache module loads between them"):** `web/data/prepare-disk-cache.js` stores an argument-free, plain-JSON `prepare()` result on disk, deeply frozen when read.
+  - **Key:** the SHA-256 of the module's static require graph (relative `.js`/`.json` requires and `path.join(__dirname, …)` reads, recursively; 181 files for the effective entries). Any change to an input gives a new key.
+  - **Location:** `JE_PREPARE_CACHE_DIR`, or `<tmpdir>/japanese-engine-prepare-cache` by default. `JE_PREPARE_CACHE=off` disables it.
+  - **Applied to:** the default `v170-effective-entries.prepare()` and `v170-ai-editorial-packet.prepare()`.
+  - **Sandboxed loads:** a test that loads either file in a sandbox with injected dependencies (no `__filename`) always computes, so the failure-mode tests still see their mocks.
+- **Result:** the 57 affected tests, alternating cache off and on, took 159 → 115 s and 155 → 127 s locally.
+  - Outputs are unchanged: a cached value is the JSON of the fresh one.
+  - No test command was removed or merged, so `retired-tests.md` is unchanged.
+- **Test:** `tests/v270-prepare-cache.test.js` (registered).
+  - In an empty directory it computes both results fresh, then checks that a second process reads an identical, frozen copy.
+  - It checks that a change two requires deep changes the key, and that an unrelated file does not.
+
+## v2.70 — F27-001 engine table prepared, empty until accepted (2026-12-14)
+
+- **Engine:** `web/grammar-engine.js` gains `BASE_CLASS_EXCLUDE` (AC-F27-001-02) and an `ignoreBaseClass` option (AC-F27-001-03), as the keigo table and `ignoreKeigoDrill` did.
+  - The table is keyed by Master ID (開く あく／ひらく differ) and lists base patterns GP000001–006 that are not a default drill for that verb.
+  - A refused call throws with `baseClassDrill: true`. Practice and sessions already skip refused combinations.
+  - The table is empty, so every output is unchanged.
+- **Guard:** `tests/v270-base-patterns.test.js` now requires the engine table to equal `v270-base-patterns.effective(store, v270-verb-classes.effective())`. That is the empty table while any V270-BASE-SHEET row is open.
+- **After the owner's returns:** fill the table, pin the new default fingerprint, and add the Help text (AC-F27-001-04/05). The Help text waits so that learners never read about a drill exclusion that is not yet live.
+
+## v2.70 — F27-003 review-to-promotion chain prepared (2026-12-14)
+
+- **Modules** (ported from v2.50/v2.60, shared pipelines, AC-F27-003-04/AC-F27-005-02):
+  - `web/data/v270-owner-note-revisions.js` (empty until the returns);
+  - `v270-confirm-sheets.js` (V270-CONFIRM-SHEET-NNN, store `v270-owner-confirm-decisions.json`);
+  - `v270-effective-entries.js`;
+  - `v270-promotion.js` (V005745–V005994, S005745–S005994, tags `v270`, `expansion012`; v2.60 used batch and expansion 011);
+  - `scripts/v270-promote.js`: writes `n3-batch012-v270*.js` and wires them in after batch 011, with corpus `JE-MASTER-VOCABULARY-N3-5994`. Like earlier releases it refuses to run without `--authorized`, and refuses again unless all 250 entries are ready.
+  - `scripts/v270-review-sheets.js` now also runs confirm-export and confirm-import and reports the effective counts.
+- **Test:** `tests/v270-promotion.test.js` (registered).
+  - **Live:** 0 of 250 accepted; the package is not ready; promotion is refused.
+  - **Synthetic:** the issued sheets, filled with ACCEPT in memory and imported with the real importer, give 250 ready records V005745–V005994 (N3 235, N4 12, N5 3). えび keeps 海老 as an alternate spelling; キムチ keeps 沈菜 for search only.
+  - **Wiring:** rehearsed on a temporary copy only.
+- Nothing was promoted; promotion still needs the owner's authorization.
+
+## v2.70 — owner sheets imported; binding notes applied (2026-12-14)
+
+The owner returned all 11 V270 sheets ("The sheets are done."): every row is ACCEPT, and every row has a note. The notes are binding (owner-notes rule): owner wording is applied as given, and changes Claude had to word go on a confirmation sheet.
+
+- **F27-004 usage notes:** V270-USAGE-SHEET-001 imported, 16 ACCEPT. `REVISIONS` records each note: 14 NO_CHANGE; 釣り (UN000668) and 開く (UN000670) are TEXT_REVISED in the owner's wording. 16 notes are live in `v270-usage-notes-browser.js`.
+- **F27-002 classes:** V270-CLASS-SHEET-001/002 imported, 71 ACCEPT.
+  - `NOTE_DISPOSITIONS` keep every class. Two owner corrections add GP000003 KEEP: 滑る (スキーで滑りたいです) and なくす (無駄をなくしたいです).
+  - AC-F27-002-03: `scripts/v230-verb-limits.js browser` writes the accepted classes as a separate `v270Classes` block. The `limits` flags are byte-identical.
+- **F27-001 base patterns:**
+  - V270-BASE-SHEET-001 imported, 56 ACCEPT. Every note accepts its proposal and says EXCLUDE is a default drill filter, not a grammar ban. `NOTE_DISPOSITIONS` records the 56 proposals as issued.
+  - **Engine:** `BASE_CLASS_EXCLUDE` is filled from `effective()`: 341 verbs, 1,631 verb–pattern pairs. `applyAll` now skips refused base drills (`baseClassDrill`), as it does keigo drills; before this fix it threw.
+  - **Fingerprints (AC-F27-001-03/04):** verbs outside the table are byte-identical with and without the table. The 341 verbs' new default outputs are pinned (`b1c0cbdd…`). Six older baseline tests read the pre-v2.70 outputs through `ignoreBaseClass:true` beside `ignoreKeigoDrill:true`. No earlier hash was re-pinned.
+  - **V270-BASE-SHEET-002 (18 rows, issued):** the further exceptions the notes suggest (こだわる/見逃す ～てください, 育つ/儲かる/接する/達する ～たい, こぼす/失う ～てはいけません, 達する ～なければなりません, …), each with Claude's KEEP or EXCLUDE proposal. They are `ADDITIONS` rows: an open row leaves the sheet-001 default; an accepted row applies.
+  - **AC-F27-001-05 (Help):** `web/data/v270-help-revisions.js` drafts a drill note for HT000010–HT000015, worded from the owner's notes. The note says practice leaves some verbs out and that this does not mean the forms are ungrammatical. It is issued on V270-HELP-SHEET-001 (6 rows) and is hidden until accepted.
+    - `help-topics.js` loads `v270-help-browser.js`, which is empty for now.
+    - `help-topics.js` exposes `preRevision`, so drafts check against the text before revision.
+    - Test: `tests/v270-help-revisions.test.js` (registered).
+- **F27-003 vocabulary:**
+  - V270-REVIEW-SHEET-001 to 007 imported: 250 ACCEPT.
+  - 168 notes confirm the draft; most others are clarifications with no change.
+  - `REVIEW` applies the owner's wording to 26 words. Where a note offers two wordings, the one it prefers is used, otherwise the first.
+  - ジャージー takes ジャージ as an alternate and keeps its example: the note changes the example "only if the app supports an alternate-form example".
+  - `CONFIRM` holds 14 changes Claude worded:
+    - 6 search-only spellings (総菜, ウィンドウ, クラスメイト, お疲れさま, ウエイトレス, スパゲッティ);
+    - 8 meanings (はい, カステラ, スナック, スポンジ, ゼミ, ソーセージ, デメリット, ネガティブ).
+  - These are issued on V270-CONFIRM-SHEET-001. Promotion stays blocked (`CONFIRMATION_PENDING:14`) and needs authorization afterwards.
+  - `tests/v270-promotion.test.js` now checks the returned decisions, and simulates the confirmation sheet accepted (250 ready records V005745–V005994).
+- **Suite:** all 423 commands pass.
+- **Disclosures:**
+  - **Owner sheets swept into an earlier commit.** Commit `9c28a9a` (the 的／料 pre-screen fix, made with `git commit -am`) also swept in the owner's 11 filled V270 sheet CSVs before they were imported. They are pushed; history is not rewritten. The sheets imported now are those same files.
+  - **A reported check that did not exist.** Earlier I reported that `tests/v270-selection.test.js` checked the drafts against the issued review sheets. The insert had matched nothing, so the check did not exist until `fad1093`.
+
+## v2.70 — F27-005 CI suite time confirmed (2026-12-15)
+
+- The CI workflow runs on pull requests to `main`, so it was started by hand (`workflow_dispatch`) on `feature/v2.70-verb-correctness` at `80f5887`.
+- **Run 49457981650 passed.** The "Run complete test suite" step took 5 min 04 s; the whole job took 6 min 24 s. AC-F27-005-03 (suite under 6 minutes on CI) is met, with about 56 s to spare.
+- **Comparison:** the v2.60.0 release CI (run 49218724291 on `6f345df`) ran the suite in 3 min 31 s. Run locally, the seven v2.70 test commands take about 25 s together (`v270-base-patterns` 12.8 s, `v270-verb-classes` 4.5 s, `v270-prepare-cache` 3.9 s, the rest under 2 s each). The rest of the increase was not broken down; the likely causes are the six baseline tests that now also compute `ignoreBaseClass` outputs, and runner variance.
+- No test command was merged or removed.
+- **Still open:** V270-CONFIRM-SHEET-001 (14 rows), V270-BASE-SHEET-002 (18) and V270-HELP-SHEET-001 (6) are unfilled.
+
+## v2.70 — confirmation, base-pattern and Help sheets imported (2026-12-15)
+
+The owner returned the three follow-up sheets ("The sheets are done."): 38 rows, every one ACCEPT with a note.
+
+- **V270-CONFIRM-SHEET-001 (14 ACCEPT, F27-003):** every note agrees with the change as worded. Optional remarks (a gender-neutral 店員／スタッフ entry "can be introduced separately"; 義大利直麵 "may be used") change nothing.
+  - **Verified:** a kana search for そうざい finds 惣菜. The list search in `web/app.js` matches `kana` as well as `searchSpellings`.
+  - **Package ready:** the effective entries have 0 awaiting confirmation, and the promotion package is ready: 250/250, no blockers, V005745–V005994 (N3 235, N4 12, N5 3).
+  - **Not promoted.** Promotion needs the owner's explicit authorization.
+  - **Test:** `tests/v270-promotion.test.js` now checks the live package, not a simulation. The live records must equal the simulated all-ACCEPT build, apart from source labels and the `spellingNote` the live module adds. The confirmed wording must be applied (ネガティブ, デメリット, 総菜). Promotion must still refuse without `--authorized`.
+- **V270-BASE-SHEET-002 (18 ACCEPT, F27-001):** every note accepts the proposal as issued.
+  - **Rows:** `ADDITION_DISPOSITIONS` records the 18 rows (10 KEEP, 8 EXCLUDE). A disposition that contradicts an ACCEPT now throws, as on sheet 001.
+  - **Reasons corrected:** row 3 corrects the 転がる rationale (it means roll or tumble; "lie down" is ここで横になってください). Rows 4, 6, 7, 8, 10, 14 and 17 say the EXCLUDE forms are grammatical in context. Those eight reasons are reworded from the notes. A reason is not part of a row's snapshot.
+  - **Engine:** `BASE_CLASS_EXCLUDE` still covers 341 verbs, now with 1,621 pairs (was 1,631). Compared with the HEAD engine over the whole Master, exactly 10 results change, each from refused to generated: こだわる／見逃す／接する ～てください, 育つ／儲かる／接する／達する ～たい, こぼす／失う ～てはいけません, 達する ～なければなりません.
+  - **Fingerprint:** the pin for the 341 verbs' default outputs is now `c24eb764…` (was `b1c0cbdd…`). Verbs outside the table are still byte-identical with and without the table.
+- **V270-HELP-SHEET-001 (6 ACCEPT, AC-F27-001-05):**
+  - **Rows 2–6 (HT000011–HT000015):** the notes give exact replacement text, applied as given through `OWNER_REPLACEMENTS`. Each find string must occur exactly once in the draft. These five revisions are live through `v270-help-browser.js`.
+  - **HT000014 correction:** harm verbs are kept for ～てはいけません (HARMFUL × GP000005 is KEEP), so my draft wrongly listed them as excluded.
+  - **Terminology:** 非自主動詞／involuntary becomes 非意志動詞／non-volitional throughout.
+  - **Row 1 (HT000010):** the owner's term replacement is applied. The note also asks to make clear that the filter covers only some verbs or senses and that per-verb KEEP exceptions such as こだわる exist. こだわる ～てください is now drilled, so I wrote that closing sentence myself. The redraft is on **V270-HELP-SHEET-002** (1 row), and HT000010 keeps its earlier live text until it is accepted.
+  - **Test:** `tests/v270-help-revisions.test.js` checks the live state: which topics are accepted and that each replacement is present.
+- **Suite:** `npm test` passes, 5 min 19 s locally.
+- **Next:** V270-HELP-SHEET-002, then the owner's authorization for promotion (batch 012). The verb-limit rows for 持ち上げる, 変える and お世話になる follow promotion, then the version, merges, tag and release, each needing explicit approval.
+
+## v2.70 — F27-003 promotion: V005745–V005994 (2026-12-15)
+
+- **Owner authorization:** asked "Do you authorize adding the 250 v2.70 words (V005745–V005994) to the Master vocabulary, taking it from 5,744 to 5,994 words?"; the owner answered "Yes". Recorded in the header of `scripts/v270-promote.js`.
+- **Run:** I first rehearsed on a copy (`--rehearse`), then ran `node scripts/v270-promote.js --authorized`. It wrote `web/data/n3-batch012-v270.js` and `n3-batch012-v270-examples.js` and wired both into `master-vocabulary.js` and `index.html`. All four files match the rehearsal byte for byte.
+  - Corpus `JE-MASTER-VOCABULARY-N3-5994`, developmentExpansion v2.70.0 (V005745–V005994, 250); previousExpansion v2.60.0.
+  - Levels: N3 235, N4 12, N5 3. Core Examples S005745–S005994. No headword-and-reading duplicate.
+- **Verbs:** three new verbs (持ち上げる, 変える, お世話になる). They conjugate, and the base patterns take them like any unclassified verb. The limited patterns refuse them until their verb-limit rows are accepted, as with v2.50 and v2.60.
+- **Test pins:**
+  - `current-corpus.js` adds `promotedV270` (count 5,994; learnable 5,993, with V001600 still withdrawn).
+  - **Bound to the corpus they reviewed:** `v270-verb-classes.js` `unclassified()` → V000001–V005744 (the F27-002 screen), `v260-source-study` Master check → V000001–V005744 (話し方 is now in Master), and `v260-recorded-words` → V000001–V005744. The last also reads the v2.60 metadata as previousExpansion.
+  - `v250-promotion` skips its v2.50 metadata check after v2.70.
+  - **Counts:** `master-vocabulary` (development 250, previous 4), `v190-n3-level-app` (+235 N3) and `v220-promotion` (`C.count`) follow the new counts.
+  - `v180-grammar-patterns` also leaves out the v2.60 and v2.70 example files from its v1.80 selection count.
+  - `v270-promotion.test.js` checks the promoted state:
+    - the batch and its examples equal the package and are reproducible;
+    - the confirmed wording is applied;
+    - every new verb and adjective conjugates;
+    - mastery, goals, plans and sessions count 5,994 words, with earlier mastery unchanged;
+    - the default Planned Sessions fingerprint over 5,994 words is pinned (`8374fb33…`; the same 300 plans as v2.50, whose pin stays on V000001–V005740).
+- **Suite:** `npm test` passes (6 min 59 s locally, the first run after the Master change, which rebuilds the shared disk cache).
+- **Next:** the verb-limit sheet for the 3 new verbs; V270-HELP-SHEET-002.
+
+## v2.70 — verb-limit sheet for the 3 promoted verbs (2026-12-15)
+
+- **Modules:** `web/data/v270-verb-limits.js` and `scripts/v270-verb-limits.js` (status | sheet | import), ported from v2.60 with the same columns, groups and snapshot. Store `v270-owner-verb-limit-decisions.json`.
+- **Issued V270-VERB-LIMITS-SHEET-001 (3 rows, proposed by Claude):**
+  - **持ち上げる (V005759) and 変える (V005767):** VOLITIONAL, all eight flags ALLOW.
+  - **お世話になる (V005788):** NONVOL. ないようにする, たびに and ているうちに ALLOW; ために, ようにする, passive, deliberate and 最中に EXCLUDE.
+  - The お世話になる reason says what NONVOL does to the base drills. It also asks whether ～たい should be kept (この会社でお世話になりたいです).
+  - 変える was not in Master before; the existing entry is 替える (V004671).
+- **Gating:**
+  - `scripts/v230-verb-limits.js browser` merges the rows only once all are accepted (`v270Confirmed`); until then `v230-verb-limits-browser.js` is byte-identical.
+  - `v270-base-patterns.js` `classes()` reads the v2.70 groups only once the sheet is accepted (an accepted `OWNER_GROUP` wins), so the base-pattern table stays at 341 verbs.
+  - The limited patterns refuse the three verbs until then.
+- **Test:** `tests/v270-verb-limits.test.js` (registered) checks the rows against Master, the issued sheet's snapshots and the gating. It also checks a synthetic all-ACCEPT import, the import guards, and that an ACCEPT with a note holds the row.
+- **CI:** run 49474118791 on `211a5ff` (after promotion) passed, with the suite step at 5 min 52 s, 8 s under the AC-F27-005-03 limit. It was 5 min 04 s before promotion.
+- **Suite time fix (same day):** `v270-base-patterns.js` `classes()` reads the v2.70 verb-limit module, and that module's `rows()` rebuilt the v2.70 effective entries, with draft checks against the whole Master, on every call. A CPU profile showed the cost in `v190-draft-checks.js`.
+  - `masterVerbs()` is now computed once per process.
+  - `effective()` returns `null` before building rows when the sheet has no decision.
+  - `v270-base-patterns.test.js`: 15.3 s with the memo alone, 13.7 s with both fixes (12.8 s before promotion). No assertion changed.
+  - **CI after the fix:** run 49477575369 on `3f82dd0` passed, with the suite step at 4 min 25 s, down from 5 min 52 s. AC-F27-005-03 is met with a wide margin again.
+
+## v2.70 — V270-HELP-SHEET-002 and V270-VERB-LIMITS-SHEET-001 imported; all v2.70 owner sheets closed (2026-12-15)
+
+- **V270-HELP-SHEET-002 (HT000010, ACCEPT with a note):**
+  - The owner accepts the redraft, including the こだわる exception sentence. The note replaces the duplicated wording 「例如非意志動詞（例如晴れる，…）」 with 「例如部分非意志動詞（如晴れる，…）」; the English text is accepted. Applied as given through `OWNER_REPLACEMENTS`.
+  - All six base-pattern Help topics (HT000010–015) are now live (AC-F27-001-05). Cache key `v270-help-browser.js?v=2701`; the file had changed since `?v=2700` was set.
+  - **Observation for the owner (no change made):** HT000012, 013 and 015 still read 例如非意志動詞（例如…）. That is the owner's own sheet-001 replacement text; the smoothing on sheet 002 named only HT000010.
+- **V270-VERB-LIMITS-SHEET-001 (3 ACCEPT with notes):**
+  - The notes confirm the group and all eight flags for each verb. `NOTE_DISPOSITIONS` records them.
+  - **お世話になる:**
+    - **Reason:** reworded per the owner's correction. It is a context-free teaching filter, not a claim of impossibility, and お世話になることにする／つもり are natural.
+    - **Base-drill ～たい:** the owner adds an explicit KEEP (`BASE_KEEP`, applied in `v270-base-patterns.js` `effective()` once the sheet is accepted).
+  - **Merged:** `scripts/v230-verb-limits.js browser` (`v270Confirmed`; cache key `v230-verb-limits-browser.js?v=2700`).
+  - **Generated counts:** the v2.50 generators gain +3 ているうちに, +3 たびに and +2 最中に.
+  - **Base table:** お世話になる (NONVOL) joins `BASE_CLASS_EXCLUDE` with ～てください, ～てもいいです, ～てはいけません and ～なければなりません. That makes 342 verbs and 1,625 pairs. It keeps お世話になっています and お世話になりたいです.
+  - **Engine change:** compared with the HEAD engine over the whole Master, only those four お世話になる base drills change. The pin is now `87b66f0c…`. The default-session pin over 5,994 words (`8374fb33…`) is unchanged.
+- **Tests:**
+  - `v270-verb-limits`, `v270-help-revisions`, `v270-base-patterns` and `v270-promotion` now check the accepted state.
+  - `v250-grammar-engine` counts the v2.70 rows.
+  - `v260-recorded-words` accepts a later verb-limits cache key.
+- **Suite:** `npm test` passes.
+- **State:** no owner sheet is open. F27-001 to F27-006 are implemented. Next: R27-003 version identity (2.70.0) and R27-004 release acceptance. The version, merges, tag and release each need explicit owner approval.
+
+## v2.70 — R27-003 version identity 2.70.0 (2026-12-15)
+
+- **Owner approval:** asked "Do you approve changing the package version to 2.70.0?"; the owner answered "Yes".
+- **Changed:** `package.json` reads 2.70.0, and the three browser labels in `web/index.html` (title, header, footer) read v2.70.0.
+- **Test:** `tests/v270-version-identity.test.js` replaces `tests/v260-version-identity.test.js`, which is listed in `retired-tests.md`.
+
+## v2.70 — R27-004 release acceptance (2026-12-15)
+
+- **Release candidate:** `5139381` (version 2.70.0).
+- **`npm test`:** 424 commands, all pass.
+- **Local verifier:** `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at 51393817bade6860815f5801e6f006c9baced783"). It ran in the clean main checkout.
+- **GitHub CI:** run 49490172464 passes on `5139381`, with the suite step at 3 min 17 s.
+- **Release notes:** `docs/releases/v2.70.0.md` is complete, apart from the release status line.
+- **Next:** merge requirements PR #109, then the work branch (a release PR, to be opened from `feature/v2.70-verb-correctness`); tag `v2.70.0`; GitHub Release. Each needs explicit owner approval.

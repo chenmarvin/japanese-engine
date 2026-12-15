@@ -29,7 +29,8 @@ const w=study.wilson(0,10);assert.strictEqual(w.low,0);assert(w.high>0.27&&w.hig
 // Words already in the live Master (other spellings or the polite prefix) are M, never a selection.
 const sel=new Set(p.selected.map(s=>s.japanese));
 for(const x of ['訊く','お酢','お年寄り','お久しぶり','愛す'])assert(!sel.has(x),x);
-const master=new Set(require('../web/data/master-vocabulary.js').entries.map(e=>e.japanese));
+// Bound to V000001–V005744, the Master the study screened; v2.70 later promoted some selected words (話し方 …).
+const master=new Set(require('../web/data/master-vocabulary.js').entries.filter(e=>e.id<='V005744').map(e=>e.japanese));
 for(const s of p.selected)assert(!master.has(s.japanese),s.japanese+' is a Master headword');
 // AC-03 / AC-04: report only, AI-drafted, not owner decisions.
 assert.strictEqual(p.selectionPerformed,false);assert.strictEqual(p.draftingPerformed,false);

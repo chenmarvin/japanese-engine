@@ -1,5 +1,6 @@
 'use strict';
 // v2.60 F26-001: this check covers the pre-v2.60 outputs; ignoreKeigoDrill bypasses the accepted honorific drill table
+// (v2.70 F27-001: ignoreBaseClass likewise bypasses the accepted verb-class table, AC-F27-001-03)
 // (tests/v260-keigo.test.js pins the exclusions).
 // v2.10 F21-002: N3 (provisional) patterns GP000037–GP000048 in the registry and the Grammar Engine; verb limits.
 const assert=require('assert'),fs=require('fs'),path=require('path');
@@ -45,7 +46,7 @@ assert.throws(()=>g.apply(w('疲れる',V),'GP000045',{limits:table}),/verb limi
 assert.strictEqual(g.applyAll(w('書く',V)).length,6);
 assert(g.applyAll(w('書く',V),{includeV210:true}).every(r=>!['GP000037','GP000038','GP000045'].includes(r.grammarPatternId)));
 // Every generative v2.10 pattern succeeds for most Master verbs (the conjugation engine supplies every input).
-for(const id of ['GP000039','GP000040','GP000044','GP000046','GP000048']){let ok=0;const vs=M.filter(e=>V.includes(e.pos));for(const v of vs){try{g.apply(v,id,{ignoreKeigoDrill:true});ok++;}catch(e){}}assert(ok>=vs.length-2,id+' '+ok);}
+for(const id of ['GP000039','GP000040','GP000044','GP000046','GP000048']){let ok=0;const vs=M.filter(e=>V.includes(e.pos));for(const v of vs){try{g.apply(v,id,{ignoreKeigoDrill:true,ignoreBaseClass:true});ok++;}catch(e){}}assert(ok>=vs.length-2,id+' '+ok);}
 // Verb limits: drafted list, every row a Master verb, ALLOW/EXCLUDE only, closed until confirmed.
 const st=limits.status();
 assert.strictEqual(st.listed,145);assert.strictEqual(new Set(limits.rows().map(r=>r.masterId)).size,145);
