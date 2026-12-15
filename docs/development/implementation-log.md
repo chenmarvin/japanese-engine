@@ -3240,3 +3240,9 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - `v260-recorded-words` accepts a later verb-limits cache key.
 - **Suite:** `npm test` passes.
 - **State:** no owner sheet is open. F27-001 to F27-006 are implemented. Next: R27-003 version identity (2.70.0) and R27-004 release acceptance. The version, merges, tag and release each need explicit owner approval.
+
+## v2.70 — R27-003 version identity 2.70.0 (2026-12-15)
+
+- **Owner approval:** asked "Do you approve changing the package version to 2.70.0?"; the owner answered "Yes".
+- **Changed:** `package.json` reads 2.70.0, and the three browser labels in `web/index.html` (title, header, footer) read v2.70.0.
+- **Test:** `tests/v270-version-identity.test.js` replaces `tests/v260-version-identity.test.js`, which is listed in `retired-tests.md`.
