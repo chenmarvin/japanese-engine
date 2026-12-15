@@ -3255,3 +3255,12 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **GitHub CI:** run 49490172464 passes on `5139381`, with the suite step at 3 min 17 s.
 - **Release notes:** `docs/releases/v2.70.0.md` is complete, apart from the release status line.
 - **Next:** merge requirements PR #109, then the work branch (a release PR, to be opened from `feature/v2.70-verb-correctness`); tag `v2.70.0`; GitHub Release. Each needs explicit owner approval.
+
+## v2.70.0 released (2026-12-15)
+
+- **Owner approval:** "Yes" to merging PR #109, opening and merging the release PR, tagging `v2.70.0` and publishing the GitHub Release.
+- **Requirements PR #109:** marked ready and merged into `main` as `7dbeb62`.
+- **Release PR #110** (`feature/v2.70-verb-correctness`, head `8dec823`, which differs from the verified `5139381` only in documentation): PR CI run 49491312985 passed. Merged into `main` as `e3902e48a199d37816961959d20364bd49983dfc`.
+- **Tag:** annotated tag `v2.70.0` on `e3902e4`.
+- **GitHub Release:** "Japanese Engine v2.70.0 — verb drill correctness and everyday vocabulary", published from `docs/releases/v2.70.0.md` and marked latest.
+- **This record:** branch `docs/v2.70.0-release-record`. Merging it needs owner approval.
