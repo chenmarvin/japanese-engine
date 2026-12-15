@@ -64,23 +64,22 @@ const lv=w=>live[b.verbs(cls).find(v=>v.japanese===w).id];
 // Owner corrections on the class sheets: 滑る and なくす keep ～たい (GP000003).
 assert(!lv('滑る').includes('GP000003')&&!lv('なくす').includes('GP000003'));
 assert(!lv('なくす').includes('GP000005'),'なくしてはいけません kept');
-// V270-BASE-SHEET-002 additions: open rows leave the sheet-001 result; accepted ones apply.
+// V270-BASE-SHEET-002 returned 2026-12-15: 18 ACCEPT, each note accepting the proposal as issued (10 KEEP, 8 EXCLUDE).
 assert.strictEqual(b.ADDITIONS.length,18);
-assert(lv('こだわる').includes('GP000001')&&lv('壊れる').includes('GP000005'));
-const s2=b.prepareSheet({number:2});assert.strictEqual(s2.rows.length,18-b.additionRows().filter(r=>{const e=b.latest().get(b.keyOf(r));return e;}).length);
-if(s2.rows.length===18){
- const csv2=ratification.toCsv({...s2,rows:s2.rows.map(r=>({...r,owner_decision:'ACCEPT'}))},b.COLUMNS);
- const imp2=b.importSheet(csv2,{reviewDate:'2026-12-14',source:b.history().length?{schema:b.SCHEMA,decisions:[...b.history()]}:undefined});
- const after=b.effective({schema:b.SCHEMA,decisions:[...b.history(),...imp2.entries]},cls),av=w=>after[b.verbs(cls).find(v=>v.japanese===w).id]||[];
- assert(!av('こだわる').includes('GP000001'),'accepted KEEP applies');assert(av('壊れる').includes('GP000005'),'accepted EXCLUDE keeps the default');
- assert(!av('達する').includes('GP000006')&&av('達する').includes('GP000001'));
-}
+const s2=b.prepareSheet({number:3});assert.strictEqual(s2.rows.length,0,'no base-pattern row is open');
+assert.strictEqual(Object.values(live).reduce((n,x)=>n+x.length,0),1621,'1,631 sheet-001 pairs less the 10 accepted KEEP additions');
+for(const [w,id] of [['こだわる','GP000001'],['見逃す','GP000001'],['接する','GP000001'],['育つ','GP000003'],['儲かる','GP000003'],['接する','GP000003'],
+ ['達する','GP000003'],['こぼす','GP000005'],['失う','GP000005'],['達する','GP000006']])assert(!lv(w).includes(id),'accepted KEEP '+w+' '+id);
+for(const [w,id] of [['転がる','GP000001'],['願う','GP000001'],['達する','GP000001'],['発する','GP000001'],['限る','GP000001'],['助かる','GP000003'],
+ ['降る','GP000004'],['壊れる','GP000005']])assert(lv(w).includes(id),'accepted EXCLUDE (default kept) '+w+' '+id);
+// The owner's rationale correction for 転がる (row 3) is in the recorded reason; a reason is not part of the snapshot.
+assert(/roll or tumble/.test(b.ADDITIONS.find(r=>r[0]==='転がる')[3]));
 // AC-F27-001-04: verbs outside the table generate exactly what they did before; the new default outputs of the 341 verbs are pinned.
 {const crypto=require('crypto'),ids=[...g.GENERATIVE_IDS].sort(),T=g.BASE_CLASS_EXCLUDE;
  const h=(list,o)=>{const x=crypto.createHash('sha256');for(const v of list)for(const id of ids){let r;try{r=g.apply(v,id,o).surface;}catch(e){r='X';}x.update(v.id+id+r+'\n');}return x.digest('hex');};
  const out=M.filter(v=>!T[v.id]),inn=M.filter(v=>T[v.id]);assert.strictEqual(inn.length,341);
  assert.strictEqual(h(out,{}),h(out,{ignoreBaseClass:true}),'no other verb changes');
- assert.strictEqual(h(inn,{}),'b1c0cbdd72bc223b80dbbdb184cbd19ead82d3ef50b7edf39c7e772a63efc50f');
+ assert.strictEqual(h(inn,{}),'c24eb7646e77ff5d827149596870caa9e954503f3809f0bae34f676bab794b2b'); // was b1c0cbdd… before the 10 V270-BASE-SHEET-002 KEEPs (2026-12-15)
  assert.notStrictEqual(h(inn,{ignoreBaseClass:true}),h(inn,{}));
  // applyAll skips refused base drills instead of failing; progress keeps an earlier attempt on a drill no longer offered.
  const v=M.find(x=>x.japanese==='死ぬ');assert(!g.applyAll(v).some(r=>r.grammarPatternId==='GP000001'));

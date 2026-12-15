@@ -142,23 +142,28 @@ const NOTE_DISPOSITIONS=Object.freeze(Object.fromEntries([...S1_PROPOSALS].map((
 const ADDITIONS=Object.freeze([
  ['こだわる','GP000001',K,'Your note: 細部にこだわってください is a natural request.'],
  ['見逃す','GP000001',K,'Your note: どうか見逃してください (please let it pass) is a natural request.'],
- ['転がる','GP000001',E,'ここに転がってください (lie down here) needs a specific setting; keep the default.'],
- ['願う','GP000001',E,'願ってください needs an object (幸せを願ってください); keep the default.'],
+ ['転がる','GP000001',E,'Owner correction (V270-BASE-SHEET-002 row 3): 転がる normally means roll or tumble (床の上を転がってください in an exercise); an ordinary instruction to lie down is ここで横になってください. Not taught as "lie down". Keep the default.'],
+ ['願う','GP000001',E,'Owner clarification (row 4): 願ってください is grammatical and natural when the wished-for outcome is supplied or understood (みんなの幸せを願ってください); keep the context-free default.'],
  ['接する','GP000001',K,'Your note: お客様に丁寧に接してください is a natural instruction.'],
- ['達する','GP000001',E,'達してください is unusual as a request; keep the default.'],
- ['発する','GP000001',E,'発してください is formal and unusual as a request; keep the default.'],
- ['限る','GP000001',E,'お一人様一点に限らせていただきます is the usual form; 限ってください is unusual. Keep the default.'],
+ ['達する','GP000001',E,'Owner clarification (row 6): a specified target and a controllable action can make 達してください meaningful; not a ban. Keep the conservative context-free default.'],
+ ['発する','GP000001',E,'Owner clarification (row 7): 発してください is valid but formal and normally needs context (異常があったら警報を発してください); keep the default.'],
+ ['限る','GP000001',E,'Owner clarification (row 8): the default covers the relational ～に限る sense; for restricting something, 回答は要点に限ってください is natural, so 限ってください is not inherently unnatural. Keep the default.'],
  ['育つ','GP000003',K,'Your note: 大きく育ちたいです is a natural wish.'],
- ['助かる','GP000003',E,'Your note lists 早く助かりたい; it needs a danger setting, so keep the default as a context-free drill.'],
+ ['助かる','GP000003',E,'Owner clarification (row 10): 早く助かりたい and 何とか助かりたい are valid wishes in danger or illness; grammaticality is not controllability. Keep the default drill.'],
  ['儲かる','GP000003',K,'Your note: 儲かりたいです is a common (casual) wish.'],
  ['接する','GP000003',K,'Your note: 人に接したい; 子どもと接したいです is a natural wish.'],
  ['達する','GP000003',K,'Your note: 目標に達したいです is a natural goal.'],
- ['降る','GP000004',E,'Your note: 雨が降ってもいい accepts an outcome, but it needs the subject; keep the default.'],
+ ['降る','GP000004',E,'Owner clarification (row 14): 雨が降ってもいいです accepts an outcome, not permission to the rain; it needs an explicit subject and context. Keep the bare default.'],
  ['こぼす','GP000005',K,'Your note: こぼしてはいけません is a natural caution.'],
  ['失う','GP000005',K,'Your note: 希望を失ってはいけません is a natural admonition.'],
- ['壊れる','GP000005',E,'壊れてはいけません needs a setting (この機械は壊れてはいけません); keep the default.'],
+ ['壊れる','GP000005',E,'Owner clarification (row 17): この機械は作業中に壊れてはいけません is grammatical as a requirement in such a setting; keep the conservative default.'],
  ['達する','GP000006',K,'Your note: 基準に達しなければなりません is a natural requirement.']]);
-const ADDITION_DISPOSITIONS=Object.freeze({});
+// V270-BASE-SHEET-002 returned 2026-12-15: all 18 ACCEPT with a note. Every note accepts the proposal as issued (rows 3, 4, 6,
+// 7, 8, 10, 14 and 17 keep EXCLUDE as the context-free default and say the form is grammatical in context; row 3 corrects
+// the rationale, applied above with the other reasons the notes clarify; a reason is not part of a row's snapshot).
+// Row 8's "a sense-specific override can be used" and row 11's 儲ける remark are optional and change nothing.
+const S2_PROPOSALS='KKEEKEEEKEKKKEKKEK'; // rows 1–18 as issued
+const ADDITION_DISPOSITIONS=Object.freeze(Object.fromEntries([...S2_PROPOSALS].map((c,i)=>['V270-BASE-SHEET-002#'+(i+1),Object.freeze({proposal:c==='K'?'KEEP':'EXCLUDE'})])));
 function classesLive(){return require('./v270-verb-classes.js').effective();}
 function additionRows(extra=classesLive()){
  const vs=verbs(extra);
@@ -169,7 +174,8 @@ function additionRows(extra=classesLive()){
  }));
 }
 function decidedAddition(r,d){const e=d.get(keyOf(r));if(!e||e.snapshot!==snapshot(r))return null;
- if(e.decision==='ACCEPT'&&!e.ownerNote)return r.proposal;const x=ADDITION_DISPOSITIONS[e.sheetId+'#'+e.sheetRow];return x?x.proposal:null;}
+ if(e.decision==='ACCEPT'&&!e.ownerNote)return r.proposal;const x=ADDITION_DISPOSITIONS[e.sheetId+'#'+e.sheetRow];if(!x)return null;
+ if(e.decision==='ACCEPT'&&x.proposal!==r.proposal)throw new Error('Disposition contradicts an ACCEPT: '+e.sheetId+'#'+e.sheetRow);return x.proposal;}
 function decided(r,d){const e=d.get(keyOf(r));if(!e||e.snapshot!==snapshot(r))return null;
  if(e.decision==='ACCEPT'&&!e.ownerNote)return r.proposal;const x=NOTE_DISPOSITIONS[e.sheetId+'#'+e.sheetRow];if(!x)return null;
  if(e.decision==='ACCEPT'&&x.proposal!==r.proposal)throw new Error('Disposition contradicts an ACCEPT: '+e.sheetId+'#'+e.sheetRow);return x.proposal;}

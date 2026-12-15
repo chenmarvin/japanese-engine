@@ -1,0 +1,71 @@
+{
+  "schema": "V270-OWNER-HELP-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V270-HELP-SHEET-001",
+      "sheetRow": 1,
+      "topicId": "HT000010",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "eecded872bf21de9a39ebc1225283b2eb47add12fa2959de0c6f9478da81b42f",
+      "ownerNote": "Accept with clarification; preserve the proposed rule and example. For consistent learner-friendly terminology, replace 「非自主動詞（晴れる）」 with 「非意志動詞（例如晴れる，即不由主體意志直接控制的動詞）」 in after_zh_tw, and “involuntary verbs (晴れる)” with “non-volitional verbs (e.g., 晴れる)” in after_en. Make clear that the exclusion applies only to some verbs/senses and that individual KEEP overrides (including こだわる) are permitted."
+    },
+    {
+      "sheetId": "V270-HELP-SHEET-001",
+      "sheetRow": 2,
+      "topicId": "HT000011",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "e5b2c0dd5b18768d202d88eb24f47df70977734cf1642b80319e8de94aa19e1f",
+      "ownerNote": "Accept with clarification; keep both after texts. To avoid implying that every use of ある is covered, replace 「（例如「ある」）」 with 「（例如表示存在的「ある」）」 and “(such as ある)” with “(such as existential ある)”. Retain the neutral, third-person restriction for harmful-action examples; this is a teaching policy, not a general restriction on ～ている."
+    },
+    {
+      "sheetId": "V270-HELP-SHEET-001",
+      "sheetRow": 3,
+      "topicId": "HT000012",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "901887dde64c4b2a0d42c76444fffd8e124cad8062047655737915e451924ed7",
+      "ownerNote": "Accept with correction; in after_zh_tw replace 「表示說話者想做某事」 with 「表示想做某事或希望某種結果發生，陳述句通常表達說話者本人的願望」; in after_en replace “to express wanting to do something” with “to express a desire to do something or for an outcome to occur, usually the speaker’s own wish in a statement”. Replace 「非自主動詞（晴れる）」 with 「非意志動詞（例如晴れる）」 and “involuntary verbs (晴れる)” with “non-volitional verbs (e.g., 晴れる)”. Retain the example and the default-filter caveat, with explicit KEEP exceptions taking precedence."
+    },
+    {
+      "sheetId": "V270-HELP-SHEET-001",
+      "sheetRow": 4,
+      "topicId": "HT000013",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "33f6cd18116476ce4e79f9b628caf42b5f98f2faaaed84a7bdf87175666d0414",
+      "ownerNote": "Accept with correction; in after_zh_tw replace 「可表示許可或「做～也可以」」 with 「可表示許可，或表示某個結果也可以接受」; in after_en replace “expresses permission or that doing something is acceptable” with “expresses permission or acceptance of an action or outcome”. Replace 「非自主動詞（壊れる）」 with 「非意志動詞（例如壊れる）」 and “involuntary verbs (壊れる)” with “non-volitional verbs (e.g., 壊れる)”. For the final example use 「（例如：雨が降ってもいいです；在不介意下雨的情境中）」 and “(e.g., 雨が降ってもいいです, when rain would be an acceptable outcome)”. Preserve the default-filter caveat and individual exceptions."
+    },
+    {
+      "sheetId": "V270-HELP-SHEET-001",
+      "sheetRow": 5,
+      "topicId": "HT000014",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "a193800ffbaa83104d8356cacf8218651af7cd3eb0daec87cdee839ed0c6d44b",
+      "ownerNote": "Accept with correction; the HARMFUL class is KEEP for GP000005 (non-endorsing prohibitions), not a blanket exclusion. In after_zh_tw replace 「例如非自主動詞（壊れる）、表示關係的動詞或描述傷害的動詞。」 with 「例如部分非意志動詞（壊れる）或表示關係的動詞。描述傷害的動詞則可用於明確制止傷害的警告或禁止句。」 In after_en replace “such as involuntary verbs (壊れる), verbs of relation, or verbs that describe harm.” with “such as certain non-volitional verbs (e.g., 壊れる) or verbs of relation. Verbs describing harm may be used in clear, non-endorsing warnings or prohibitions.” Keep the filter caveat. Prefer the contextual example この機械は作業中に壊れてはいけません in both after texts."
+    },
+    {
+      "sheetId": "V270-HELP-SHEET-001",
+      "sheetRow": 6,
+      "topicId": "HT000015",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "aad59ad8a487723faec98a350886c875e00bc106003cae785001b18f90a2fece",
+      "ownerNote": "Accept with clarification; retain the negative-form formation and obligation/necessity explanation. Replace 「非自主動詞（晴れる）」 with 「非意志動詞（例如晴れる）」 and “involuntary verbs (晴れる)” with “non-volitional verbs (e.g., 晴れる)”. To make the result requirement explicit, use 作業は締め切りまでに終わらなければなりません in both after texts. Keep the pedagogical-filter caveat and respect explicit KEEP exceptions."
+    }
+  ]
+}

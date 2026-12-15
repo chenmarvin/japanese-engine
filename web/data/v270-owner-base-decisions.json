@@ -616,6 +616,204 @@
       "reviewDate": "2026-12-14",
       "snapshot": "f3e134cde26020da4e4b81ba20166ef852d86c9f981df0dfaf4fc1248f8d87ea",
       "ownerNote": "Accept; KEEP 役に立たなければなりません for a contextual requirement (not a general moral obligation imposed on the learner)."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 1,
+      "key": "ADDITION:NONVOL:こだわる:GP000001",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "e1749c7f9b84153120591062a9a1e8e7f00cbc205829a44247ef74d3ff9f5e9d",
+      "ownerNote": "Accept; KEEP. 細部にこだわってください is a natural request when こだわる means pay close attention to detail. This sense-specific exception overrides the NONVOL default."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 2,
+      "key": "ADDITION:NONVOL:見逃す:GP000001",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "d8929957342769cf478dc0551839a261eedb04807df5508a9f4b20a15302b767",
+      "ownerNote": "Accept; KEEP. どうか見逃してください is a natural request for someone to overlook or let something pass; it is not a request to miss something unintentionally."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 3,
+      "key": "ADDITION:NONVOL:転がる:GP000001",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "bd1522365a663f65fa3af554334ce5e50a0723b22391cb02e036a36729f43b29",
+      "ownerNote": "Accept with correction; EXCLUDE remains appropriate for context-free drills. Correct the rationale: 転がる normally means roll/tumble (e.g. 床の上を転がってください in an exercise); for an ordinary instruction to lie down, use ここで横になってください. Do not teach lie down as its default meaning."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 4,
+      "key": "ADDITION:NONVOL:願う:GP000001",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "10fadbff8969e65e16005229e17938c87f9f6b8023137842d39b906e6ab127d6",
+      "ownerNote": "Accept with clarification; EXCLUDE as the context-free default. 願ってください is grammatical and can be natural when the wished-for outcome is supplied or understood, e.g. みんなの幸せを願ってください. The object need not be explicit in every utterance."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 5,
+      "key": "ADDITION:RELATIONAL:接する:GP000001",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "ac175d72a705152e796d36f27a4c800722d121ed5cfd4b486feaaab294d08a4d",
+      "ownerNote": "Accept; KEEP. お客様に丁寧に接してください is a natural instruction about interpersonal conduct."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 6,
+      "key": "ADDITION:RELATIONAL:達する:GP000001",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "fb71540f7b3d095af5358df2bcbece9dfc3279bebec8c184084473495876296c",
+      "ownerNote": "Accept with clarification; EXCLUDE as the conservative context-free default. A specified target and controllable action can make a request meaningful; this is not a ban on 達してください."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 7,
+      "key": "ADDITION:RELATIONAL:発する:GP000001",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "48f015d10aba43fe76c08d7a179eb824f145cce898a292d4e12136eba949325d",
+      "ownerNote": "Accept with clarification; EXCLUDE because the request is formal and normally needs context, e.g. 異常があったら警報を発してください. 発してください is grammatically valid."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 8,
+      "key": "ADDITION:RELATIONAL:限る:GP000001",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "caaae72a263095fab242b89b7faba45603473177815d3ca6bbdf11c39731dada",
+      "ownerNote": "Accept with clarification; EXCLUDE as a context-free default for the relational ～に限る sense. For the active sense of restricting something, 回答は要点に限ってください is a natural instruction; do not teach 限ってください as inherently unnatural. A sense-specific override can be used with an explicit restriction target."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 9,
+      "key": "ADDITION:NONVOL:育つ:GP000003",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "657e68ece63af368e09ffc5aa41aed03e69eaf22a6c7eacd57780f2c59e66bc5",
+      "ownerNote": "Accept; KEEP. 大きく育ちたいです can express a child’s wish to grow; context or an animate speaker is important. Not every inanimate use of 育つ takes たい naturally."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 10,
+      "key": "ADDITION:NONVOL:助かる:GP000003",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "01afb85d9e5ce879959247b0055a928de0076bd6e622646b6cb77177ededd869",
+      "ownerNote": "Accept with clarification; EXCLUDE for the default drill, but 早く助かりたい or 何とか助かりたい are valid wishes in a situation of danger or illness. Do not equate grammaticality with controllability."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 11,
+      "key": "ADDITION:NONVOL:儲かる:GP000003",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "bc6fe06c436f9d83bd9d9287b9c9db610eaaf7be0d9523ccf31245fb014e1ee1",
+      "ownerNote": "Accept with clarification; KEEP for the contextual wish to make a profit (もっと儲かりたい). 儲けたい is often more idiomatic when the intended sense is actively wanting to earn money; distinguish intransitive 儲かる from transitive 儲ける."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 12,
+      "key": "ADDITION:RELATIONAL:接する:GP000003",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "1a9dbe405214c003b5686f048fc21eff658df47cc590b534034ec1928a09e6f7",
+      "ownerNote": "Accept; KEEP. 子どもと接したいです is natural for wishing to interact with children; 人と接したい is another useful contextual example."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 13,
+      "key": "ADDITION:RELATIONAL:達する:GP000003",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "53234959878f53b96df776d913b9d356fcfd0c2fe342408ba204256bf6566ead",
+      "ownerNote": "Accept; KEEP. 目標に達したいです is a natural wish to reach a goal."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 14,
+      "key": "ADDITION:NONVOL:降る:GP000004",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "df7a7ff8fdba9528e1847615bbc85d29f29346bb66b406a356a780e2552919eb",
+      "ownerNote": "Accept with clarification; EXCLUDE as the bare default drill. 雨が降ってもいいです can express acceptance of an outcome, not permission granted to the rain. An explicit subject and a supportive context make the construction intelligible."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 15,
+      "key": "ADDITION:NONVOL:こぼす:GP000005",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "c53c2d2badf228e286969fa1c9be0075f44230ea227a4b9c91c7a651f4366aab",
+      "ownerNote": "Accept; KEEP. こぼしてはいけません is a natural caution against spilling something, even when spilling would be accidental."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 16,
+      "key": "ADDITION:NONVOL:失う:GP000005",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "4bd15346f5bef91fdaa21dcc7fb3df5fb9d23cb6d628ecae184da683c2c98010",
+      "ownerNote": "Accept; KEEP. 希望を失ってはいけません is a natural admonition; it does not imply that every loss is voluntary."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 17,
+      "key": "ADDITION:NONVOL:壊れる:GP000005",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "0bae57150c9ae2afcd1583c5b03a235388dcead01cb752ed316bbfb314642c0c",
+      "ownerNote": "Accept with clarification; EXCLUDE as a conservative context-free drill. この機械は作業中に壊れてはいけません can express a requirement that the machine must not break; the form is grammatical in such a setting."
+    },
+    {
+      "sheetId": "V270-BASE-SHEET-002",
+      "sheetRow": 18,
+      "key": "ADDITION:RELATIONAL:達する:GP000006",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "466a6afa00e4790649b50fe92abe3fa0d9f48852c0b0ec06127393344de74284",
+      "ownerNote": "Accept; KEEP. 基準に達しなければなりません is a natural requirement concerning attainment of a specified standard."
     }
   ]
 }

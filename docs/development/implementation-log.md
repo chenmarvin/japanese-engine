@@ -3153,3 +3153,26 @@ The owner returned all 11 V270 sheets ("The sheets are done."): every row is ACC
 - **Comparison:** the v2.60.0 release CI (run 49218724291 on `6f345df`) ran the suite in 3 min 31 s. Run locally, the seven v2.70 test commands take about 25 s together (`v270-base-patterns` 12.8 s, `v270-verb-classes` 4.5 s, `v270-prepare-cache` 3.9 s, the rest under 2 s each). The rest of the increase was not broken down; the likely causes are the six baseline tests that now also compute `ignoreBaseClass` outputs, and runner variance.
 - No test command was merged or removed.
 - **Still open:** V270-CONFIRM-SHEET-001 (14 rows), V270-BASE-SHEET-002 (18) and V270-HELP-SHEET-001 (6) are unfilled.
+
+## v2.70 — confirmation, base-pattern and Help sheets imported (2026-12-15)
+
+The owner returned the three follow-up sheets ("The sheets are done."): 38 rows, every one ACCEPT with a note.
+
+- **V270-CONFIRM-SHEET-001 (14 ACCEPT, F27-003):** every note agrees with the change as worded. Optional remarks (a gender-neutral 店員／スタッフ entry "can be introduced separately"; 義大利直麵 "may be used") change nothing.
+  - **Verified:** a kana search for そうざい finds 惣菜. The list search in `web/app.js` matches `kana` as well as `searchSpellings`.
+  - **Package ready:** the effective entries have 0 awaiting confirmation, and the promotion package is ready: 250/250, no blockers, V005745–V005994 (N3 235, N4 12, N5 3).
+  - **Not promoted.** Promotion needs the owner's explicit authorization.
+  - **Test:** `tests/v270-promotion.test.js` now checks the live package, not a simulation. The live records must equal the simulated all-ACCEPT build, apart from source labels and the `spellingNote` the live module adds. The confirmed wording must be applied (ネガティブ, デメリット, 総菜). Promotion must still refuse without `--authorized`.
+- **V270-BASE-SHEET-002 (18 ACCEPT, F27-001):** every note accepts the proposal as issued.
+  - **Rows:** `ADDITION_DISPOSITIONS` records the 18 rows (10 KEEP, 8 EXCLUDE). A disposition that contradicts an ACCEPT now throws, as on sheet 001.
+  - **Reasons corrected:** row 3 corrects the 転がる rationale (it means roll or tumble; "lie down" is ここで横になってください). Rows 4, 6, 7, 8, 10, 14 and 17 say the EXCLUDE forms are grammatical in context. Those eight reasons are reworded from the notes. A reason is not part of a row's snapshot.
+  - **Engine:** `BASE_CLASS_EXCLUDE` still covers 341 verbs, now with 1,621 pairs (was 1,631). Compared with the HEAD engine over the whole Master, exactly 10 results change, each from refused to generated: こだわる／見逃す／接する ～てください, 育つ／儲かる／接する／達する ～たい, こぼす／失う ～てはいけません, 達する ～なければなりません.
+  - **Fingerprint:** the pin for the 341 verbs' default outputs is now `c24eb764…` (was `b1c0cbdd…`). Verbs outside the table are still byte-identical with and without the table.
+- **V270-HELP-SHEET-001 (6 ACCEPT, AC-F27-001-05):**
+  - **Rows 2–6 (HT000011–HT000015):** the notes give exact replacement text, applied as given through `OWNER_REPLACEMENTS`. Each find string must occur exactly once in the draft. These five revisions are live through `v270-help-browser.js`.
+  - **HT000014 correction:** harm verbs are kept for ～てはいけません (HARMFUL × GP000005 is KEEP), so my draft wrongly listed them as excluded.
+  - **Terminology:** 非自主動詞／involuntary becomes 非意志動詞／non-volitional throughout.
+  - **Row 1 (HT000010):** the owner's term replacement is applied. The note also asks to make clear that the filter covers only some verbs or senses and that per-verb KEEP exceptions such as こだわる exist. こだわる ～てください is now drilled, so I wrote that closing sentence myself. The redraft is on **V270-HELP-SHEET-002** (1 row), and HT000010 keeps its earlier live text until it is accepted.
+  - **Test:** `tests/v270-help-revisions.test.js` checks the live state: which topics are accepted and that each replacement is present.
+- **Suite:** `npm test` passes, 5 min 19 s locally.
+- **Next:** V270-HELP-SHEET-002, then the owner's authorization for promotion (batch 012). The verb-limit rows for 持ち上げる, 変える and お世話になる follow promotion, then the version, merges, tag and release, each needing explicit approval.

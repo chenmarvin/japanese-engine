@@ -14,7 +14,7 @@ const DECISIONS=Object.freeze(['ACCEPT','REVISE','REJECT']),AMBIGUOUS=Object.fre
 const drafter=Object.freeze({by:'AI',model:'claude-opus-5-5',date:'2026-12-14'});
 // The owner's guidance this draft follows (V270-BASE-SHEET-001 and V270-CLASS-SHEET-001/002, 2026-12-14), by base pattern.
 const GUIDANCE=Object.freeze({
- GP000001:'Owner (V270-BASE-SHEET-001 row 1): EXCLUDE is a conservative default drill filter, not a claim that the form is ungrammatical; requests such as 細部にこだわってください can be natural.',
+ GP000001:'Owner (V270-BASE-SHEET-001 row 1): EXCLUDE is a conservative default drill filter, not a claim that the form is ungrammatical; requests such as 細部にこだわってください can be natural. Owner (V270-HELP-SHEET-001 row 1): use 非意志動詞（例如晴れる，即不由主體意志直接控制的動詞）/ non-volitional verbs (e.g., 晴れる); make clear that the exclusion applies only to some verbs/senses and that individual KEEP overrides (including こだわる, now drilled per V270-BASE-SHEET-002 row 1) are permitted. The term change is the owner\'s wording; the closing sentence is Claude\'s.',
  GP000002:'Owner (V270-BASE-SHEET-001 row 14): HARMFUL ～ている should use non-endorsing, third-person examples; ある has no ～ている form in this sense.',
  GP000003:'Owner (V270-BASE-SHEET-001 row 3): ～たい is natural for 早く元気になりたい, 成長したい and similar when context supports the sense.',
  GP000004:'Owner (V270-CLASS-SHEET-001 row 15): ～てもいい with a non-volitional verb accepts an outcome; default exclusions are pedagogical.',
@@ -22,9 +22,12 @@ const GUIDANCE=Object.freeze({
  GP000006:'Owner (V270-CLASS-SHEET-001 row 3): 終わらなければなりません is natural with a deadline; excluded patterns are defaults only.'});
 // [topicId, guidance key, revised zh-TW summary, revised English summary]
 const DRAFTS=Object.freeze([
+ // HT000010 was revised 2026-12-15 from the owner's note on V270-HELP-SHEET-001 row 1: the owner's term replacements are
+ // applied as given, and the closing sentence on per-verb KEEP exceptions (こだわる is now drilled, V270-BASE-SHEET-002 row 1)
+ // is Claude's wording, so the revised row is issued again on V270-HELP-SHEET-002 (its sheet-001 ACCEPT no longer matches).
  ["HT000010","GP000001",
-  "動詞先變成て形，再加「ください」，用來提出有禮貌的請求。例：食べる→食べて→食べてください。本教材的自動練習（預設練習題）不會把這個句型用在某些動詞上，例如非自主動詞（晴れる）、表示關係的動詞或描述傷害的動詞。這只是預設練習的篩選，並不表示這些說法不合文法；在適當的語境中，這類句子也可能很自然（細部にこだわってください）。",
-  "Attach ください to the te-form to make a polite request: 食べる→食べて→食べてください. Automatic practice in this course (the default drills) does not use this pattern with some verbs, such as involuntary verbs (晴れる), verbs of relation, or verbs that describe harm. This is only a filter on the default drills; it does not mean these forms are ungrammatical. In a suitable context such sentences can be natural (細部にこだわってください)."],
+  "動詞先變成て形，再加「ください」，用來提出有禮貌的請求。例：食べる→食べて→食べてください。本教材的自動練習（預設練習題）不會把這個句型用在某些動詞上，例如非意志動詞（例如晴れる，即不由主體意志直接控制的動詞）、表示關係的動詞或描述傷害的動詞。這只是預設練習的篩選，並不表示這些說法不合文法；在適當的語境中，這類句子也可能很自然。這項篩選只適用於部分動詞或部分詞義，個別動詞也可以列為例外而照常練習，例如「こだわる」（細部にこだわってください）。",
+  "Attach ください to the te-form to make a polite request: 食べる→食べて→食べてください. Automatic practice in this course (the default drills) does not use this pattern with some verbs, such as non-volitional verbs (e.g., 晴れる), verbs of relation, or verbs that describe harm. This is only a filter on the default drills; it does not mean these forms are ungrammatical. In a suitable context such sentences can be natural. The filter applies only to some verbs or senses, and individual verbs can be kept as exceptions and drilled as usual, such as こだわる (細部にこだわってください)."],
  ["HT000011","GP000002",
   "「～ている」不只有「正在～」。依動詞與情境，可表示進行中的動作、持續／反覆活動，或動作完成後留下的結果狀態。本教材的自動練習不會把「～ている」用在少數動詞上（例如「ある」）；對於描述傷害的動詞，例句只用第三人稱的客觀描述。這只是預設練習的篩選，不是文法上的絕對限制。",
   "～ている is not limited to progressive “be doing.” Depending on the verb and context, it can express an ongoing action, continuing/repeated activity, or a resulting state. Automatic practice in this course leaves out ～ている for a few verbs (such as ある), and for verbs that describe harm it uses only neutral, third-person descriptions. This is a filter on the default drills, not a categorical grammar rule."],
@@ -61,11 +64,30 @@ function history(source){const s=readStore(source);if(s.schema!==SCHEMA||!Array.
 function latest(source){const m=new Map();for(const e of history(source))m.set(e.topicId,e);return m;}
 // An ACCEPT with a note, or a REVISE, holds until NOTE_DISPOSITIONS records the outcome: 'SHEET#row' → {kind:'NO_CHANGE'} or
 // {kind:'TEXT_REVISED', zh, en} (owner replacement text).
-const NOTE_DISPOSITIONS=Object.freeze({});
+// V270-HELP-SHEET-001 returned 2026-12-15, all 6 ACCEPT with a note. Rows 2–6 give exact replacement text, applied here as
+// given ([find, replace] pairs on the draft, each found exactly once). Row 1 (HT000010) also asks Claude to make the per-verb
+// exceptions clear, so it is redrafted above and goes to V270-HELP-SHEET-002.
+const OWNER_REPLACEMENTS=Object.freeze({
+ 'V270-HELP-SHEET-001#2':{topic:'HT000011',zh:[['（例如「ある」）','（例如表示存在的「ある」）']],en:[['(such as ある)','(such as existential ある)']]},
+ 'V270-HELP-SHEET-001#3':{topic:'HT000012',
+  zh:[['表示說話者想做某事','表示想做某事或希望某種結果發生，陳述句通常表達說話者本人的願望'],['非自主動詞（晴れる）','非意志動詞（例如晴れる）']],
+  en:[['to express wanting to do something','to express a desire to do something or for an outcome to occur, usually the speaker’s own wish in a statement'],['involuntary verbs (晴れる)','non-volitional verbs (e.g., 晴れる)']]},
+ 'V270-HELP-SHEET-001#4':{topic:'HT000013',
+  zh:[['可表示許可或「做～也可以」','可表示許可，或表示某個結果也可以接受'],['非自主動詞（壊れる）','非意志動詞（例如壊れる）'],['（雨が降ってもいいです）','（例如：雨が降ってもいいです；在不介意下雨的情境中）']],
+  en:[['expresses permission or that doing something is acceptable','expresses permission or acceptance of an action or outcome'],['involuntary verbs (壊れる)','non-volitional verbs (e.g., 壊れる)'],['(雨が降ってもいいです)','(e.g., 雨が降ってもいいです, when rain would be an acceptable outcome)']]},
+ 'V270-HELP-SHEET-001#5':{topic:'HT000014',
+  zh:[['例如非自主動詞（壊れる）、表示關係的動詞或描述傷害的動詞。','例如部分非意志動詞（壊れる）或表示關係的動詞。描述傷害的動詞則可用於明確制止傷害的警告或禁止句。'],['（この機械は壊れてはいけません）','（この機械は作業中に壊れてはいけません）']],
+  en:[['such as involuntary verbs (壊れる), verbs of relation, or verbs that describe harm.','such as certain non-volitional verbs (e.g., 壊れる) or verbs of relation. Verbs describing harm may be used in clear, non-endorsing warnings or prohibitions.'],['(この機械は壊れてはいけません)','(この機械は作業中に壊れてはいけません)']]},
+ 'V270-HELP-SHEET-001#6':{topic:'HT000015',
+  zh:[['非自主動詞（晴れる）','非意志動詞（例如晴れる）'],['（締め切りまでに終わらなければなりません）','（作業は締め切りまでに終わらなければなりません）']],
+  en:[['involuntary verbs (晴れる)','non-volitional verbs (e.g., 晴れる)'],['(締め切りまでに終わらなければなりません)','(作業は締め切りまでに終わらなければなりません)']]}});
+function replaceOnce(text,pairs,where){return pairs.reduce((t,[a,b])=>{if(t.split(a).length!==2)throw new Error(where+': owner replacement target not found exactly once: '+a);return t.replace(a,()=>b);},text);}
+const NOTE_DISPOSITIONS=Object.freeze(Object.fromEntries(Object.entries(OWNER_REPLACEMENTS).map(([k,x])=>{const d=DRAFTS.find(r=>r[0]===x.topic);
+ return [k,Object.freeze({kind:'TEXT_REVISED',topic:x.topic,zh:replaceOnce(d[2],x.zh,k),en:replaceOnce(d[3],x.en,k)})];})));
 function outcome(r,d){const e=d.get(r.topicId);if(!e||e.snapshot!==snapshot(r))return null;
  if(e.decision==='REJECT')return {kind:'REJECTED'};
  if(e.decision==='ACCEPT'&&!e.ownerNote)return {kind:'ACCEPTED',zh:r.afterZhTW,en:r.afterEn};
- const x=NOTE_DISPOSITIONS[e.sheetId+'#'+e.sheetRow];if(!x)return null;
+ const x=NOTE_DISPOSITIONS[e.sheetId+'#'+e.sheetRow];if(!x)return null;if(x.topic&&x.topic!==r.topicId)throw new Error('Disposition for another topic: '+e.sheetId+'#'+e.sheetRow);
  return x.kind==='TEXT_REVISED'?{kind:'ACCEPTED',zh:x.zh,en:x.en}:x.kind==='NO_CHANGE'?{kind:'ACCEPTED',zh:r.afterZhTW,en:r.afterEn}:{kind:'REJECTED'};}
 function status(source){const d=latest(source),all=rows(),o=all.map(r=>outcome(r,d));return {rows:all.length,decided:o.filter(Boolean).length,pending:o.filter(x=>!x).length,
  accepted:o.filter(x=>x&&x.kind==='ACCEPTED').length,rejected:o.filter(x=>x&&x.kind==='REJECTED').length};}
@@ -101,4 +123,4 @@ function importSheet(csvText,{reviewDate,source}={}){
  if(id===null)throw new Error('Sheet has no rows');
  return freeze({sheetId:id,rows:seen.size,entries,pending:seen.size-entries.length,approvalImplied:false});
 }
-module.exports=Object.freeze({SCHEMA,STORE,COLUMNS,DRAFTS,GUIDANCE,NOTE_DISPOSITIONS,drafter,rows,snapshot,history,latest,status,accepted,renderBrowser,prepareSheet,importSheet});
+module.exports=Object.freeze({SCHEMA,STORE,COLUMNS,DRAFTS,GUIDANCE,OWNER_REPLACEMENTS,NOTE_DISPOSITIONS,drafter,rows,snapshot,history,latest,status,accepted,renderBrowser,prepareSheet,importSheet});

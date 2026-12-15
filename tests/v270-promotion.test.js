@@ -6,24 +6,24 @@
 const assert=require('assert'),fs=require('fs'),path=require('path'),os=require('os');
 const sheets=require('../web/data/v270-review-sheets.js'),eff=require('../web/data/v270-effective-entries.js').prepare();
 const promo=require('../web/data/v270-promotion.js'),live=promo.prepare(),promote=require('../scripts/v270-promote.js');
-// Live state: V270-REVIEW-SHEET-001–007 returned 2026-12-14, 250 ACCEPT; 26 revised to the owner's wording; 14 changes
-// Claude completed wait on V270-CONFIRM-SHEET-001, so the package is not ready and promotion is refused.
+// Live state: V270-REVIEW-SHEET-001–007 returned 2026-12-14, 250 ACCEPT; 26 revised to the owner's wording. The 14 changes
+// Claude completed were confirmed on V270-CONFIRM-SHEET-001 (returned 2026-12-15, 14 ACCEPT; every note agrees with the
+// change as worded), so the package is ready. Promotion still refuses to run without the owner's explicit authorization.
 const store=sheets.readStore(),notes=require('../web/data/v270-owner-note-revisions.js');
 assert.strictEqual(store.decisions.length,250);assert(store.decisions.every(d=>d.decision==='ACCEPT'));
 assert.strictEqual(eff.accepted,250);assert.strictEqual(eff.revisedByNote,26);assert.strictEqual(eff.checks.blocked,0);
 const confirmLive=require('../web/data/v270-confirm-sheets.js').readStore();
-if(!confirmLive.decisions.length){
- assert.strictEqual(live.allReady,false);assert.deepStrictEqual(live.blockerCounts,{CONFIRMATION_PENDING:14});
- assert.throws(()=>promote.run([]),/explicit owner authorization/);
- assert.throws(()=>promote.run(['--authorized']),/Promotion refused/);
- // The issued confirmation sheet lists exactly the pending changes.
- const t=require('../web/data/v170-owner-ratification.js').parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V270-CONFIRM-SHEET-001.csv'),'utf8')).filter(c=>c.length>1);
- assert.deepStrictEqual(t.slice(1).map(c=>c[2]),notes.CONFIRM.map(c=>c.ref));
-}
+assert.deepStrictEqual(confirmLive.decisions.map(d=>d.sourceRef),notes.CONFIRM.map(c=>c.ref));
+assert(confirmLive.decisions.every(d=>d.decision==='ACCEPT'&&d.sheetId==='V270-CONFIRM-SHEET-001'));
+assert(live.allReady,JSON.stringify(live.blockerCounts));assert.strictEqual(live.records.length,250);assert.strictEqual(live.promotionPerformed,false);
+assert.throws(()=>promote.run([]),/explicit owner authorization/);
 const ex=w=>eff.entries.find(e=>e.headword===w);
 assert.strictEqual(ex('髪型').example.japanese,'髪型を変えたら、友達が気づきました。');assert.strictEqual(ex('髪型').example['zh-TW'],'換了髮型之後，朋友注意到了。');
 assert.strictEqual(ex('ジャージー').alternateSpelling,'ジャージ');assert.strictEqual(ex('ジャージー').example.japanese,'体育の授業ではジャージーを着ます。');
-assert.strictEqual(ex('ネガティブ').meanings.en,'negative (pessimistic); negative (of a photo)','unconfirmed wording is not applied');
+// Confirmed wording is applied (V270-CONFIRM-SHEET-001 rows 13, 14, 1).
+assert.strictEqual(ex('ネガティブ').meanings.en,'negative; pessimistic');assert.strictEqual(ex('ネガティブ').meanings['zh-TW'],'負面的；消極的');
+assert.strictEqual(ex('デメリット').meanings.en,'disadvantage; drawback; demerit');
+assert.strictEqual(ex('惣菜').searchSpelling,'総菜');
 // Simulated: every confirmation row ACCEPTed. Same shared pipelines; nothing is written.
 const pipeline=require('../web/data/effective-entries-pipeline.js'),drafts=require('../web/data/v270-drafts.js');
 const effS=pipeline.createEffectiveEntries({schema:'V270-EFFECTIVE-ENTRIES-1',drafts:()=>drafts.prepare().drafts,reviewStore:()=>store,
@@ -45,6 +45,10 @@ assert.deepStrictEqual(rec('えび').entry.alsoWritten,['海老']);assert.deepSt
 assert(!rec('キムチ').entry.alsoWritten);
 assert.deepStrictEqual(rec('ウインドウ').entry.searchSpellings,['ウィンドウ']);assert.deepStrictEqual(rec('ジャージー').entry.alsoWritten,['ジャージ']);
 assert.strictEqual(rec('ネガティブ').entry.meanings.en,'negative; pessimistic');
+// The live package (real confirmation decisions) equals the simulated all-ACCEPT one, apart from source labels and the
+// spelling notes the live module adds (the simulated build has no spellingNote).
+const strip=rs=>JSON.stringify(rs,(k,v)=>k==='source'||k==='spellingNote'?undefined:v);
+assert.strictEqual(strip(live.records),strip(p.records),'live package equals the simulated one apart from source labels and spelling notes');
 // The wiring rehearses on a copy only.
 const t=fs.mkdtempSync(path.join(os.tmpdir(),'v270-wire-'));fs.mkdirSync(path.join(t,'web','data'),{recursive:true});
 fs.copyFileSync(path.join(__dirname,'..','web','index.html'),path.join(t,'web','index.html'));
@@ -55,4 +59,4 @@ if(!fs.readFileSync(path.join(t,'web','index.html'),'utf8').includes('n3-batch01
  assert(m.includes("corpusId:'JE-MASTER-VOCABULARY-N3-5994'")&&m.includes("require('./n3-batch012-v270.js')"));
 }
 fs.rmSync(t,{recursive:true,force:true});
-console.log('v2.70 promotion chain: '+eff.accepted+'/250 accepted, '+eff.revisedByNote+' revised to owner wording; with the 14 confirmations accepted, 250 ready records V005745–V005994; not promoted');
+console.log('v2.70 promotion chain: '+eff.accepted+'/250 accepted, '+eff.revisedByNote+' revised to owner wording, 14 confirmed; live package ready, 250 records V005745–V005994; not promoted (needs authorization)');
