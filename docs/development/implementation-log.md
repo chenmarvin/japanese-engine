@@ -3246,3 +3246,12 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Owner approval:** asked "Do you approve changing the package version to 2.70.0?"; the owner answered "Yes".
 - **Changed:** `package.json` reads 2.70.0, and the three browser labels in `web/index.html` (title, header, footer) read v2.70.0.
 - **Test:** `tests/v270-version-identity.test.js` replaces `tests/v260-version-identity.test.js`, which is listed in `retired-tests.md`.
+
+## v2.70 — R27-004 release acceptance (2026-12-15)
+
+- **Release candidate:** `5139381` (version 2.70.0).
+- **`npm test`:** 424 commands, all pass.
+- **Local verifier:** `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at 51393817bade6860815f5801e6f006c9baced783"). It ran in the clean main checkout.
+- **GitHub CI:** run 49490172464 passes on `5139381`, with the suite step at 3 min 17 s.
+- **Release notes:** `docs/releases/v2.70.0.md` is complete, apart from the release status line.
+- **Next:** merge requirements PR #109, then the work branch (a release PR, to be opened from `feature/v2.70-verb-correctness`); tag `v2.70.0`; GitHub Release. Each needs explicit owner approval.
