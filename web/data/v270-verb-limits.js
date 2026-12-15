@@ -27,7 +27,11 @@ const F={A:'ALLOW',E:'EXCLUDE'};
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
 const VERB=['V1','V2','V3'],vid=n=>'V'+String(n).padStart(6,'0');
 // The new verbs: Master V005745–V005994, which must agree with the v2.70 effective entries (all 250 accepted, contiguous).
-function masterVerbs(){
+// Computed once per process: the effective entries and Master do not change while it runs, and classes() in
+// v270-base-patterns.js reads these rows on every call (rebuilding the effective entries each time cost seconds per test).
+let verbsCache=null;
+function masterVerbs(){if(!verbsCache)verbsCache=freeze(computeVerbs());return verbsCache;}
+function computeVerbs(){
  const master=require('./master-vocabulary.js').entries.filter(e=>e.id>=FIRST&&e.id<=LAST);
  const eff=require('./v270-effective-entries.js').prepare().entries;
  if(eff.length!==250||eff.some((e,i)=>e.order!==i+1))throw new Error('v2.70 effective entries are not complete');
@@ -66,6 +70,7 @@ const confirmed=(r,d)=>{const e=d.get(r.masterId);return !!e&&e.decision==='ACCE
 function status(source=storeData){const d=latest(source),all=rows(),ok=all.filter(r=>confirmed(r,d)).length;return {listed:all.length,confirmed:ok,pending:all.length-ok,open:ok!==all.length};}
 // Rows for the engine's limits table (merged with the v2.10 table); null while any row is unconfirmed.
 function effective(source=storeData){
+ if(!history(source).length)return null; // no owner decision yet: nothing can be confirmed (and rows() is not built)
  if(status(source).open)return null;const out={};
  const ctx=new Map(OWNER_CONTEXT),revisions=new Map(OWNER_REVISIONS);
  for(const r of rows()){const x={tameNi:r.tameNi,youNiSuru:r.youNiSuru,youNiSuruNegative:r.youNiSuruNegative,passive:r.passive,deliberate:r.deliberate,
