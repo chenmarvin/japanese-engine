@@ -3271,3 +3271,4 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Draft:** `docs/requirements/v2.80-requirements.md` on branch `feature/v2.80-requirements`, baseline main @ `0c6c5e1`.
 - **Theme:** the first N3 noun-pattern generators (GP000041, 053, 054, 059, 060 from an owner-ratified noun-class side table, and GP000042 てある from a result-state flag), the last spec1 ∪ gai1 vocabulary batch, and usage notes from the v2.70 owner notes.
 - **Owner decisions:** OD-1 to OD-7, with Claude's recommendations. The draft needs owner approval.
+- **Approved 2026-12-15:** the owner answered "Approve" to "Do you approve the v2.80 requirements with my recommendations for OD-1 to OD-7?". Every recommendation is accepted, including OD-5 (b), 150 words.
