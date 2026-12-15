@@ -92,7 +92,8 @@ const SCREEN=Object.freeze({
  '襲う':['HARMFUL',[],'Attacking.']
 });
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
-function unclassified(){const cls=base.classes();return require('./master-vocabulary.js').entries.filter(e=>/^V[123]$/.test(e.pos)&&!cls.has(e.id));}
+// Bound to V000001–V005744, the Master the F27-002 screen covered; verbs promoted in v2.70 (V005745+) take a verb-limit sheet row.
+function unclassified(){const cls=base.classes();return require('./master-vocabulary.js').entries.filter(e=>e.id<='V005744'&&/^V[123]$/.test(e.pos)&&!cls.has(e.id));}
 function screen(){
  const un=unclassified(),count=new Map();for(const e of un)count.set(e.japanese,(count.get(e.japanese)||0)+1);
  const used=new Set(),out=[];

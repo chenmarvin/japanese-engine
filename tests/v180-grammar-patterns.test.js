@@ -14,8 +14,8 @@ const s=(x,id,o)=>g.apply(w(x),id,o).surface,rd=(x,id,o)=>g.apply(w(x),id,o).rea
 assert.deepStrictEqual([...g.V180_IDS].sort(),['GP000014','GP000021','GP000024','GP000025','GP000035','GP000036']);
 // Selection rule: these six are the most-used patterns in the 2,000 Core Examples that had no generator yet.
 const html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8');
-// The selection was made over the 2,000 Core Examples of v1.80; later (v1.90, v2.00, v2.20, v2.40, v2.50) example files are excluded.
-const files=[...html.matchAll(/src="(data\/[^"?]*(?:examples|core-examples-coverage)[^"?]*\.js)/g)].map(m=>m[1]).filter(f=>!/v190|v200|v220|v240|v250/.test(f));
+// The selection was made over the 2,000 Core Examples of v1.80; later (v1.90, v2.00, v2.20, v2.40, v2.50, v2.60, v2.70) example files are excluded.
+const files=[...html.matchAll(/src="(data\/[^"?]*(?:examples|core-examples-coverage)[^"?]*\.js)/g)].map(m=>m[1]).filter(f=>!/v190|v200|v220|v240|v250|v260|v270/.test(f));
 const counts={};
 for(const f of files)for(const x of require('../web/'+f).sentences)for(const p of se.detectGrammarPatterns(x.japanese))counts[p.id]=(counts[p.id]||0)+1;
 const ranked=Object.entries(counts).filter(([id])=>!g.GENERATIVE_IDS.includes(id)).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)).slice(0,6).map(([id])=>id).sort();

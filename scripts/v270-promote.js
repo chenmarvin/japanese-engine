@@ -1,6 +1,7 @@
 'use strict';
 // v2.70 F27-003 (AC-F27-003-04): controlled promotion of the 250 owner-accepted v2.70 words into Master as
-// V005745–V005994 (owner authorization required; not yet given).
+// V005745–V005994. Owner authorization given 2026-12-15: asked "Do you authorize adding the 250 v2.70 words (V005745–V005994)
+// to the Master vocabulary, taking it from 5,744 to 5,994 words?", the owner answered "Yes". Run once with --authorized.
 //   node scripts/v270-promote.js --rehearse DIR   write the changes into a copy at DIR (never commit it)
 //   node scripts/v270-promote.js --authorized     write into this repository (only after explicit owner authorization)
 // Writes web/data/n3-batch012-v270.js and web/data/n3-batch012-v270-examples.js and wires them into

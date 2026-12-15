@@ -45,12 +45,13 @@ assert.deepStrictEqual([pkg.planned,pkg.ready,pkg.allReady,pkg.firstId,pkg.lastI
 assert.deepStrictEqual(pkg.records.find(r=>r.entry.japanese==='とんかつ').entry.alsoWritten,['豚カツ','トンカツ']);
 // Promoted 2026-12-13 on owner authorization ("Yes") by scripts/v260-promote.js: Master holds exactly the package.
 const C=require('./helpers/current-corpus.js');assert(C.promotedV260,'v2.60 batch promoted');
-const MV=require('../web/data/master-vocabulary.js'),added=master.filter(e=>e.id>'V005740');
-assert.strictEqual(master.length,5744);assert.strictEqual(MV.corpusId,'JE-MASTER-VOCABULARY-N3-5744');
-assert.deepStrictEqual({...MV.developmentExpansion},{version:'v2.60.0',level:'N3',firstId:'V005741',lastId:'V005744',count:4,targetCount:5744});
+// Bound to V000001–V005744 once v2.70 is promoted (the v2.70 words are checked in tests/v270-promotion.test.js).
+const MV=require('../web/data/master-vocabulary.js'),added=master.filter(e=>e.id>'V005740'&&e.id<='V005744');
+assert.strictEqual(master.filter(e=>e.id<='V005744').length,5744);if(!C.promotedV270)assert.strictEqual(MV.corpusId,'JE-MASTER-VOCABULARY-N3-5744');
+assert.deepStrictEqual({...(C.promotedV270?MV.previousExpansion:MV.developmentExpansion)},{version:'v2.60.0',level:'N3',firstId:'V005741',lastId:'V005744',count:4,targetCount:5744});
 assert.deepStrictEqual(added,pkg.records.map(r=>r.entry),'Master batch equals the gated package');
 assert.deepStrictEqual(added.map(e=>e.id+' '+e.japanese+' '+e.reviewRef),['V005741 夏バテ V260-REVIEW-SHEET-001#1','V005742 とんかつ V260-REVIEW-SHEET-001#2','V005743 損する V260-REVIEW-SHEET-001#3','V005744 得する V260-REVIEW-SHEET-001#4']);
-assert.strictEqual(new Set(master.map(e=>e.japanese+'|'+e.kana)).size,5744,'no headword-and-reading duplicate');
+assert.strictEqual(new Set(master.map(e=>e.japanese+'|'+e.kana)).size,master.length,'no headword-and-reading duplicate');
 const exs=require('../web/data/n3-batch011-v260-examples.js');
 assert.deepStrictEqual(exs.links.filter(l=>l.role==='primary').map(l=>l.vocabularyId+'>'+l.sentenceId),['V005741>S005741','V005742>S005742','V005743>S005743','V005744>S005744']);
 assert.strictEqual(exs.sentences[0].translations.en,'After several hot days in a row, I ended up feeling worn out by the summer heat.');
@@ -59,7 +60,7 @@ assert.strictEqual(added[3].meanings['zh-TW'],'獲利；得到好處；買得划
 for(const v of added.slice(2)){const g=cj.generate(v),f=id=>g.find(x=>x.id===id);
  assert(f('CF010').surface.endsWith('できる'));assert.strictEqual(f('CF010').applicability,'restricted');assert.strictEqual(f('CF011').applicability,'not-applicable');
  assert.strictEqual(g.filter(x=>x.applicabilitySource==='owner-v260').length,v.japanese==='損する'?4:5);}
-assert.strictEqual(C.learnable,5743,'5,744 in Master; V001600 withdrawn');
+assert.strictEqual(C.learnable,C.count-1,'V001600 withdrawn: the app offers one word fewer than Master holds');
 // Verb limits for the 2 promoted verbs (V260-VERB-LIMITS-SHEET-001): until accepted, the limited patterns refuse them.
 const vl=require('../web/data/v260-verb-limits.js');
 assert.deepStrictEqual(vl.rows().map(r=>r.masterId+' '+r.verb),['V005743 損する','V005744 得する']);

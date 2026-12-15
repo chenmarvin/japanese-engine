@@ -59,4 +59,62 @@ if(!fs.readFileSync(path.join(t,'web','index.html'),'utf8').includes('n3-batch01
  assert(m.includes("corpusId:'JE-MASTER-VOCABULARY-N3-5994'")&&m.includes("require('./n3-batch012-v270.js')"));
 }
 fs.rmSync(t,{recursive:true,force:true});
-console.log('v2.70 promotion chain: '+eff.accepted+'/250 accepted, '+eff.revisedByNote+' revised to owner wording, 14 confirmed; live package ready, 250 records V005745–V005994; not promoted (needs authorization)');
+// --- After promotion: authorized by the owner 2026-12-15 ("Yes"); scripts/v270-promote.js --authorized ---
+const C=require('./helpers/current-corpus.js');
+if(C.promotedV270){
+ const crypto=require('crypto'),master=require('../web/data/master-vocabulary.js'),all=master.entries.filter(e=>e.id<='V005994');
+ assert.strictEqual(all.length,5994);assert.strictEqual(C.count,5994);assert.strictEqual(master.corpusId,'JE-MASTER-VOCABULARY-N3-5994');
+ assert.deepStrictEqual({...master.developmentExpansion},{version:'v2.70.0',level:'N3',firstId:'V005745',lastId:'V005994',count:250,targetCount:5994});
+ assert.deepStrictEqual({...master.previousExpansion},{version:'v2.60.0',level:'N3',firstId:'V005741',lastId:'V005744',count:4,targetCount:5744});
+ assert.strictEqual(new Set(all.map(e=>e.id)).size,5994);assert.strictEqual(new Set(all.map(e=>e.japanese+'|'+e.kana)).size,5994,'no headword-and-reading duplicate');
+ // The batch is the builder's output; existing IDs are untouched.
+ const batch=require('../web/data/n3-batch012-v270.js'),exb=require('../web/data/n3-batch012-v270-examples.js');
+ assert.deepStrictEqual(JSON.parse(JSON.stringify(batch.entries)),JSON.parse(JSON.stringify(live.records.map(r=>r.entry))));
+ assert.deepStrictEqual(JSON.parse(JSON.stringify(exb.sentences)),JSON.parse(JSON.stringify(live.records.map(r=>r.sentence))));
+ assert.deepStrictEqual(JSON.parse(JSON.stringify(exb.links)),JSON.parse(JSON.stringify(live.records.map(r=>r.link))));
+ assert.deepStrictEqual(all.slice(5744).map(e=>e.id),live.records.map(r=>r.entry.id));
+ assert.strictEqual(fs.readFileSync(path.join(__dirname,'..','web','data','n3-batch012-v270.js'),'utf8'),promote.batchFile(live.records),'batch file reproducible');
+ assert.strictEqual(fs.readFileSync(path.join(__dirname,'..','web','data','n3-batch012-v270-examples.js'),'utf8'),promote.examplesFile(live.records),'examples file reproducible');
+ const html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8');
+ for(const x of ['data/n3-batch012-v270.js','data/n3-batch012-v270-examples.js','JapaneseN3Examples012V270.sentences','JapaneseN3Examples012V270.links'])assert(html.includes(x),x);
+ const added=all.slice(5744),m=j=>added.find(e=>e.japanese===j);
+ assert.deepStrictEqual(m('惣菜').searchSpellings,['総菜']);assert.strictEqual(m('ネガティブ').meanings.en,'negative; pessimistic');assert.deepStrictEqual(m('えび').alsoWritten,['海老']);
+ assert.strictEqual(added.filter(e=>e.curriculumLevel==='N3-provisional').length,235);
+ // Every new verb and adjective conjugates. The verbs are not in the verb-limit table yet, so the limited patterns refuse them
+ // until their verb-limit sheet is accepted (as for v2.50 and v2.60); the base patterns take them like any unclassified verb.
+ const g=require('../web/grammar-engine.js'),cj=require('../web/conjugation-engine.js'),aj=require('../web/adjective-engine.js');
+ const limits=require('../web/data/v230-verb-limits-browser.js').limits,verbs=added.filter(e=>['V1','V2','V3'].includes(e.pos));
+ assert.deepStrictEqual(verbs.map(e=>e.japanese).sort(),['お世話になる','変える','持ち上げる'].sort());
+ for(const v of added){if(['V1','V2','V3'].includes(v.pos)){const f=cj.generate(v);assert(f.length>0&&f.every(x=>x.surface&&x.reading),v.japanese);}
+  if(['A-i','A-na'].includes(v.pos))assert(aj.generate(v).length>0,v.japanese);}
+ for(const v of verbs){assert(!g.BASE_CLASS_EXCLUDE[v.id]);if(!limits[v.id])assert.throws(()=>g.apply(v,'GP000049',{limits}),undefined,v.japanese+' refused until its limits row');}
+ // Progress, goals, plans and sessions count and schedule the new words; earlier words' mastery is unchanged.
+ const mastery=require('../web/mastery-engine.js'),goals=require('../web/learning-goals.js'),recommendations=require('../web/learning-recommendations.js');
+ const adaptive=require('../web/adaptive-study-plan.js'),planned=require('../web/planned-session.js');
+ const before=all.slice(0,5744),now=10*86400000,hist=list=>({attempts:list.map(([vocabularyId,correct,day])=>({vocabularyId,correct,day}))});
+ const hOld=hist([['V000010',true,0],['V000600',false,1],['V005251',false,4]]),hAll=hist([...hOld.attempts.map(a=>[a.vocabularyId,a.correct,a.day]),['V005745',false,5],['V005994',false,6]]);
+ const sum=mastery.summary(all,hAll,{now});assert.strictEqual(sum.total,5994);assert.strictEqual(sum.new+sum.learning+sum.review+sum.mastered,5994);
+ const goal=goals.create(all,hAll,mastery,{now,targetMastered:100,targetAccuracy:.8});assert.strictEqual(goal.total,5994);
+ const a0=new Map(mastery.items(before,hOld,{now}).map(x=>[x.vocabularyId||x.id,JSON.stringify(x)])),a1=new Map(mastery.items(all,hOld,{now}).map(x=>[x.vocabularyId||x.id,JSON.stringify(x)]));
+ for(const e of before)assert.strictEqual(a1.get(e.id),a0.get(e.id),e.id);
+ const plan=adaptive.create(all,hAll,mastery,goal,recommendations.create(all,hAll,mastery,goal,{now,limit:50}),{now,target:20,newLimit:20});
+ for(const id of ['V005745','V005994'])assert(plan.vocabularyIds.includes(id),id+' scheduled');
+ const session=planned.create(all,plan,hAll);assert(planned.summary(session).size>0);
+ assert.deepStrictEqual(planned.restore(all,JSON.parse(JSON.stringify(session))).items,session.items);
+ // Default Planned Sessions change only through the larger word pool and the v2.70 base-pattern table. Same 300 random plans
+ // and histories as tests/v250-promotion.test.js (whose pin stays on V000001–V005740), drawn from all 5,994 words; pinned here.
+ let seed=7;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;
+ const types=['vocabulary-recall','morphology-recall','grammar-recall'],gps=['GP000001','GP000002','GP000003','GP000004','GP000005','GP000006','GP000021','GP000024','GP000025','GP000035','GP000036','GP000037','GP000040'];
+ const n3=[...g.V210_IDS,...g.V230_IDS,...g.V250_IDS],fp=crypto.createHash('sha256');let fromV270=0;
+ for(let t=0;t<300;t++){
+  const ids=[];while(ids.length<10){const v=all[Math.floor(rnd()*all.length)];if(!ids.includes(v.id))ids.push(v.id);}
+  const attempts=[];const k=Math.floor(rnd()*60);for(let i=0;i<k;i++){const ty=types[Math.floor(rnd()*3)];attempts.push({sequence:i+1,type:ty,vocabularyId:ids[Math.floor(rnd()*10)],grammarPatternId:ty==='grammar-recall'?gps[Math.floor(rnd()*gps.length)]:null,correct:rnd()<.6,day:Math.floor(rnd()*20)});}
+  const a=planned.create(all,{mode:['mastery','accuracy','maintain'][t%3],vocabularyIds:ids},{attempts});
+  assert(a.items.every(i=>!n3.includes(i.grammarPatternId)),'no N3 pattern by default');
+  fromV270+=a.items.filter(i=>i.vocabularyId>='V005745').length;fp.update(JSON.stringify(a));
+ }
+ assert(fromV270>0,'default sessions include v2.70 words');
+ const digest=fp.digest('hex');if(process.env.PRINT_FP)console.log(digest);
+ assert.strictEqual(digest,'8374fb3311d1f16e141d376d89ad1c027805767d4a778fced6bbc46d3e2444d3','default Planned Sessions (v2.70, 5,994 words)');
+}
+console.log('v2.70 promotion chain: '+eff.accepted+'/250 accepted, '+eff.revisedByNote+' revised to owner wording, 14 confirmed; '+(C.promotedV270?'promoted V005745–V005994 (Master 5,994)':'live package ready, 250 records V005745–V005994; not promoted (needs authorization)'));

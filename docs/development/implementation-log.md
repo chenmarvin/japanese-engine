@@ -3176,3 +3176,25 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - **Test:** `tests/v270-help-revisions.test.js` checks the live state: which topics are accepted and that each replacement is present.
 - **Suite:** `npm test` passes, 5 min 19 s locally.
 - **Next:** V270-HELP-SHEET-002, then the owner's authorization for promotion (batch 012). The verb-limit rows for 持ち上げる, 変える and お世話になる follow promotion, then the version, merges, tag and release, each needing explicit approval.
+
+## v2.70 — F27-003 promotion: V005745–V005994 (2026-12-15)
+
+- **Owner authorization:** asked "Do you authorize adding the 250 v2.70 words (V005745–V005994) to the Master vocabulary, taking it from 5,744 to 5,994 words?"; the owner answered "Yes". Recorded in the header of `scripts/v270-promote.js`.
+- **Run:** I first rehearsed on a copy (`--rehearse`), then ran `node scripts/v270-promote.js --authorized`. It wrote `web/data/n3-batch012-v270.js` and `n3-batch012-v270-examples.js` and wired both into `master-vocabulary.js` and `index.html`. All four files match the rehearsal byte for byte.
+  - Corpus `JE-MASTER-VOCABULARY-N3-5994`, developmentExpansion v2.70.0 (V005745–V005994, 250); previousExpansion v2.60.0.
+  - Levels: N3 235, N4 12, N5 3. Core Examples S005745–S005994. No headword-and-reading duplicate.
+- **Verbs:** three new verbs (持ち上げる, 変える, お世話になる). They conjugate, and the base patterns take them like any unclassified verb. The limited patterns refuse them until their verb-limit rows are accepted, as with v2.50 and v2.60.
+- **Test pins:**
+  - `current-corpus.js` adds `promotedV270` (count 5,994; learnable 5,993, with V001600 still withdrawn).
+  - **Bound to the corpus they reviewed:** `v270-verb-classes.js` `unclassified()` → V000001–V005744 (the F27-002 screen), `v260-source-study` Master check → V000001–V005744 (話し方 is now in Master), and `v260-recorded-words` → V000001–V005744. The last also reads the v2.60 metadata as previousExpansion.
+  - `v250-promotion` skips its v2.50 metadata check after v2.70.
+  - **Counts:** `master-vocabulary` (development 250, previous 4), `v190-n3-level-app` (+235 N3) and `v220-promotion` (`C.count`) follow the new counts.
+  - `v180-grammar-patterns` also leaves out the v2.60 and v2.70 example files from its v1.80 selection count.
+  - `v270-promotion.test.js` checks the promoted state:
+    - the batch and its examples equal the package and are reproducible;
+    - the confirmed wording is applied;
+    - every new verb and adjective conjugates;
+    - mastery, goals, plans and sessions count 5,994 words, with earlier mastery unchanged;
+    - the default Planned Sessions fingerprint over 5,994 words is pinned (`8374fb33…`; the same 300 plans as v2.50, whose pin stays on V000001–V005740).
+- **Suite:** `npm test` passes (6 min 59 s locally, the first run after the Master change, which rebuilds the shared disk cache).
+- **Next:** the verb-limit sheet for the 3 new verbs; V270-HELP-SHEET-002.
