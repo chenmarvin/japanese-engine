@@ -1,0 +1,126 @@
+{
+  "schema": "V280-OWNER-FRAME-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V280-GRAMMAR-SHEET-001",
+      "sheetRow": 1,
+      "key": "F041-1",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "efb9c72da2cf8052d869718999b3675c1a51d866b744dadca92dd0ba5d6b4e66",
+      "ownerNote": "Accept with clarification; Accept the VARIES_BY dependent-dimension frame, Japanese and kana. Keep “It differs depending on {N}.” and 「依{N}而不同。」 Render {N} as a single contextual noun phrase, with appropriate English article/possessive and plurality, not the entire dictionary gloss. The two GP000041 frames cover dependency, not every causal, instrumental or agentive use of によって."
+    },
+    {
+      "sheetId": "V280-GRAMMAR-SHEET-001",
+      "sheetRow": 2,
+      "key": "F041-2",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "58579fd739b342034553ed640efc8775a7f60700968cb2fb424a38e7f39a7624",
+      "ownerNote": "Accept with clarification; Accept the natural predicate frame and bilingual meaning; 場合によります and 人によります are especially useful conversational responses. Insert a context-appropriate English noun phrase; the standalone answer depends on the preceding question. This frame covers the predicate sense of による."
+    },
+    {
+      "sheetId": "V280-GRAMMAR-SHEET-001",
+      "sheetRow": 3,
+      "key": "F042-1",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "1d357120d8828070b6d9f49605caada060f0396e0fcb5b118e4d707ecab2464e",
+      "ownerNote": "Accept with clarification; Accept the core result-state frame; {V} and {VK} must be the Japanese and reading te-forms (e.g. 開けて／あけて), not dictionary form. Use the contextual English past participle in {V-ed} and a Chinese action/result gloss in zh_tw, not Japanese kana or mechanical -ed. Treat the fixed “The” as part of the English noun-phrase renderer, avoiding a doubled article or inappropriate singular agreement (e.g. “The plates have been laid out”). A deliberate prior transitive action produces a state that still holds; a natural TW gloss is 「{N}已經{V}好了，並維持著該狀態（有人特意這麼做）。」 The frame practices Nが; the separate Nを～てある preparation use is also possible. Do not infer permanence or restrict the construction to visible physical results."
+    },
+    {
+      "sheetId": "V280-GRAMMAR-SHEET-001",
+      "sheetRow": 4,
+      "key": "F053-1",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "3ad9be99847d9ef1f4a8a53101f571d7b8ab637cb45e8ad26df96bd92701b205",
+      "ownerNote": "Accept with correction; Correct zh_tw to 「根據{N}，明天會下雨。」 (the source conveys reported information; 好像 can suggest conjecture/appearance rather than hearsay). Correct en template to “According to {N}, it will rain tomorrow.” Render {N} as a contextually appropriate English source NP including its own article/determiner (e.g. the weather forecast, the news), not a duplicated fixed “the”. Japanese/kana and sample sources accepted; ～そうです here is hearsay, not appearance."
+    },
+    {
+      "sheetId": "V280-GRAMMAR-SHEET-001",
+      "sheetRow": 5,
+      "key": "F053-2",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "9b1a7b0e76217842e851305833d57676205b91673e8443265e35cb421e8fd5f1",
+      "ownerNote": "Accept with correction; Correct zh_tw to 「根據{N}，車站附近將開一家新店。」 Correct en to “According to {N}, a new shop is opening near the station.” Insert a contextual source NP with its own article (e.g. the newspaper, a rumor), avoiding double articles; the source already indicates hearsay. Japanese/kana accepted. によれば is also valid, but these two frames specifically practice によると."
+    },
+    {
+      "sheetId": "V280-GRAMMAR-SHEET-001",
+      "sheetRow": 6,
+      "key": "F054-1",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "04d5ab883d1a9997a218506bd17500165564d0dd0ee23e1732e70e1f8c8e9f35",
+      "ownerNote": "Accept with clarification; Accept Japanese, kana and translations. For English, insert an appropriate viewpoint NP (e.g. me for 私, children for 子供, my mother for 母); never insert raw “I; me” after for. Context supplies what is important; にとって denotes a perspective or benchmark, not just an action directed toward someone."
+    },
+    {
+      "sheetId": "V280-GRAMMAR-SHEET-001",
+      "sheetRow": 7,
+      "key": "F054-2",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "50d214e11ac4903330bde5a07003a89851622ddbfa759debefce26ef898894dc",
+      "ownerNote": "Accept with clarification; Accept Japanese, kana and translations. Render viewpoint nouns contextually, including object-case pronouns and articles. Context supplies the task that is difficult; the evaluative frame is natural."
+    },
+    {
+      "sheetId": "V280-GRAMMAR-SHEET-001",
+      "sheetRow": 8,
+      "key": "F059-1",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "b162d49983c3e8d555e5c82509180eaa66c41f1a6c01b3923b99774e0eb9a279",
+      "ownerNote": "Accept with correction; Correct incomplete English sentence to “I spent time with {N}.” and zh_tw to 「我和{N}共度了一段時光。」 Japanese/kana and COMPANION sample accepted; an omitted subject/time is natural in context. If the source supplies a different subject, translate accordingly. と共に is more formal than と一緒に; this is the companion use, not the Vる concurrent-change construction."
+    },
+    {
+      "sheetId": "V280-GRAMMAR-SHEET-001",
+      "sheetRow": 9,
+      "key": "F059-2",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "8b98c0b1ba6cc7802e9ee9fb926d1e09dafe368836074005f179028c5842c1e0",
+      "ownerNote": "Accept; Accept Japanese, kana and translations for the concurrent-change noun frame. Use a context-appropriate English/Chinese noun phrase; the thing changing is understood. The noun frame does not exhaust the separate verb use of と共に."
+    },
+    {
+      "sheetId": "V280-GRAMMAR-SHEET-001",
+      "sheetRow": 10,
+      "key": "F060-1",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "7612fc5c568905ef2087363c3ae95d3d9f5f00acf6ec675e1af3b75682ca87f6",
+      "ownerNote": "Accept with correction; Correct en to a complete sentence: “They are polite toward {N}.” (or the known contextual subject). Japanese/kana and zh_tw are accepted; 丁寧です describes a person's manner, with contextual subject understood. For fuller examples, {N}に対して丁寧に接します is natural. Nに対して marks the target here; contrastive clauses are a separate use."
+    },
+    {
+      "sheetId": "V280-GRAMMAR-SHEET-001",
+      "sheetRow": 11,
+      "key": "F060-2",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "8889eabc37c9c31b4158f49f1735cd7f07045a30d697653395dee57238c780a9",
+      "ownerNote": "Accept with correction; Correct en to “They are kind to {N}.” (or the known contextual subject), and zh_tw to 「對{N}很友善。」 or 「對{N}很親切。」; 溫柔 is possible in a gentle-manner sense but too narrow for common kindness. Japanese/kana and sample targets accepted."
+    }
+  ]
+}

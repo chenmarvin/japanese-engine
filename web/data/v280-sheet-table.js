@@ -29,10 +29,12 @@ function create(spec){
  function outcome(r,d){const e=d.get(spec.key(r));if(!e||e.snapshot!==snapshot(r))return null;
   if(e.decision==='REJECT')return {kind:'DROP'};
   if(e.decision==='ACCEPT'&&!e.ownerNote)return {kind:'KEEP',row:r};
-  const x=(spec.dispositions||{})[e.sheetId+'#'+e.sheetRow];if(!x)return null;
+  const x=dispositions()[e.sheetId+'#'+e.sheetRow];if(!x)return null;
   if(x.key&&x.key!==spec.key(r))throw new Error('Disposition for another row: '+e.sheetId+'#'+e.sheetRow);
   if(x.kind==='DROP')return {kind:'DROP'};
   return {kind:'KEEP',row:x.kind==='REVISED'?Object.freeze({...r,...x.row}):r};}
+ // dispositions may be an object or a function (built lazily from rows(), which reads Master).
+ let D=null;const dispositions=()=>D||(D=typeof spec.dispositions==='function'?spec.dispositions():(spec.dispositions||{}));
  function status(source){const d=latest(source),all=spec.rows(),o=all.map(r=>outcome(r,d));
   return {rows:all.length,decided:o.filter(Boolean).length,pending:o.filter(x=>!x).length,kept:o.filter(x=>x&&x.kind==='KEEP').length,dropped:o.filter(x=>x&&x.kind==='DROP').length};}
  // The accepted rows (as revised by any disposition); null while any row is open.
@@ -67,4 +69,14 @@ function create(spec){
  const toCsv=sheet=>ratification.toCsv(sheet,COLUMNS);
  return Object.freeze({SCHEMA:spec.schema,STORE:spec.store,COLUMNS,SHEET,snapshot,history,latest,outcome,status,effective,prepareSheet,importSheet,toCsv,empty});
 }
-module.exports=Object.freeze({create,DECISIONS});
+// Dispositions for sheets issued in rows() order: each sheet [sheetId, first index, count] covers rows()[first..first+count);
+// every row is KEEP (its note read and needing no change) unless `changed` (key → {kind, row, note}) says otherwise.
+// Each entry carries its key, so outcome() refuses a disposition that lands on another row.
+function inSheetOrder(rows,key,sheets,changed={}){
+ const out={},used=new Set();
+ for(const [id,first,count] of sheets)rows.slice(first,first+count).forEach((r,i)=>{const k=key(r),c=changed[k];if(c)used.add(k);
+  out[id+'#'+(i+1)]=Object.freeze({key:k,...(c||{kind:'KEEP',note:'Owner note confirms the row as drafted; guidance applied in the renderings.'})});});
+ const unused=Object.keys(changed).filter(k=>!used.has(k));if(unused.length)throw new Error('Disposition for no issued row: '+unused.join());
+ return Object.freeze(out);
+}
+module.exports=Object.freeze({create,inSheetOrder,DECISIONS});

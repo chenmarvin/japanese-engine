@@ -3302,3 +3302,15 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Script:** `scripts/v280-sheets.js` (status | issue | import FILE --date).
 - **Test:** `tests/v280-sheets.test.js` (registered) checks the rows against Master and the frames, the issued sheets' snapshots, and the import rules through the real importer. Nothing reaches the engine yet, and Master is unchanged.
 - **Suite:** `npm test` passes.
+
+## v2.80 — V280 table sheets imported; renderings confirmation sheets issued (2026-12-15)
+
+- **Sheets imported** (`node scripts/v280-sheets.js import FILE --date 2026-12-15`): V280-GRAMMAR-SHEET-001, V280-TEARU-SHEET-001 and V280-NOUN-CLASS-SHEET-001 to 004. All 222 rows were ACCEPT, each with a binding note.
+- **Every note read and given a disposition** keyed to its row, through `inSheetOrder` in `v280-sheet-table.js`.
+  - **Frames:** six owner corrections (F042-1, F053-1/2, F059-1, F060-1/2). F042-1 English is Claude's: "{N} {have} been {V} (on purpose)." It claims no permanence. The Japanese of all frames is unchanged.
+  - **Noun classes:** 親 and 両親 TARGET take F060-2 only. 目上 uses the slot alias 目上の人. The other 135 rows are unchanged.
+  - **てある:** 付ける shows つけて and is a spelling variant of つける (not drilled twice; both Master IDs kept). Context where the owner gave the fuller sentence: 机の上に, 壁に, ボトルに, 庭に, 白く, 靴の, ひもで, クリップで.
+- **Renderings:** the notes require {N} to be a contextual noun phrase, never the dictionary gloss. `web/data/v280-renderings.js` holds Claude's English and Traditional Chinese phrases for the 176 accepted rows, with the full rendered sentences. Examples: 私→me, 母→my mother, 恋人→my partner, 先輩→my senpai.
+  - Issued on V280-CONFIRM-SHEET-001 and 002 (88 rows each).
+  - The drills generate only after these are accepted.
+- **Test:** `tests/v280-sheets.test.js` now covers the accepted branch. `npm test` passes.

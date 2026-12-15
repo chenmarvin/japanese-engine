@@ -23,16 +23,31 @@ const FRAMES=Object.freeze([
 ].map(Object.freeze));
 const PATTERN_HELP=Object.freeze({GP000041:'HT000076',GP000042:'HT000077',GP000053:'HT000112',GP000054:'HT000113',GP000059:'HT000118',GP000060:'HT000119'});
 const rows=()=>FRAMES.map(([id,patternId,cls,ja,kana,en,zh,reason])=>Object.freeze({id,patternId,cls,ja,kana,en,zh,reason}));
-const fill=(f,{ja,kana,v,vk})=>({japanese:f.ja.replace('{N}',ja).replace('{V}',v||''),reading:f.kana.replace('{K}',kana).replace('{VK}',vk||'')});
+// pre/mid: optional context before the noun (壁に) and between が and the verb (ひもで), from the accepted てある rows.
+const fill=(f,{ja,kana,v,vk,pre='',preKana='',mid='',midKana=''})=>({japanese:f.ja.replace('{N}',pre+ja).replace('{V}',mid+(v||'')),
+ reading:f.kana.replace('{K}',preKana+kana).replace('{VK}',midKana+(vk||''))});
 // Two sample members per frame, to show the output (the members themselves are decided on the noun-class and てある sheets).
 const SAMPLES=Object.freeze({'F041-1':[['国','くに'],['季節','きせつ']],'F041-2':[['場合','ばあい'],['人','ひと']],'F042-1':[['窓','まど','開けて','あけて'],['名前','なまえ','書いて','かいて']],
  'F053-1':[['天気予報','てんきよほう'],['ニュース','ニュース']],'F053-2':[['新聞','しんぶん'],['噂','うわさ']],'F054-1':[['子供','こども'],['留学生','りゅうがくせい']],
  'F054-2':[['初心者','しょしんしゃ'],['外国人','がいこくじん']],'F059-1':[['家族','かぞく'],['仲間','なかま']],'F059-2':[['時代','じだい'],['年齢','ねんれい']],
  'F060-1':[['お客様','おきゃくさま'],['上司','じょうし']],'F060-2':[['子供','こども'],['動物','どうぶつ']]});
-const DISPOSITIONS=Object.freeze({});
+// Owner decisions 2026-12-15 on V280-GRAMMAR-SHEET-001: all 11 ACCEPT with notes. Japanese and kana are accepted as drafted
+// for every frame. The English and Chinese corrections below are the owner's wording. F042-1 English is Claude's (it follows the
+// owner's note: subject agreement, no claim of permanence) and is confirmed on V280-CONFIRM-SHEET-001 with the rendered
+// sentences. Every note also asks that {N} be a contextual noun phrase (the Internet, me, my mother), never the raw
+// dictionary gloss; v280-renderings.js carries those phrases.
+const CHANGED=Object.freeze({
+ 'F042-1':{kind:'REVISED',row:{en:'{N} {have} been {V} (on purpose).',zh:'{N}已經{V}好了，並維持著該狀態（有人特意這麼做）。'},note:'#3: te-form in {V}; English past participle with agreement; owner\'s zh gloss; no permanence implied.'},
+ 'F053-1':{kind:'REVISED',row:{en:'According to {N}, it will rain tomorrow.',zh:'根據{N}，明天會下雨。'},note:'#4: owner correction (hearsay, not 好像); {N} carries its own article.'},
+ 'F053-2':{kind:'REVISED',row:{en:'According to {N}, a new shop is opening near the station.',zh:'根據{N}，車站附近將開一家新店。'},note:'#5: owner correction.'},
+ 'F059-1':{kind:'REVISED',row:{en:'I spent time with {N}.',zh:'我和{N}共度了一段時光。'},note:'#8: owner correction (complete sentence).'},
+ 'F060-1':{kind:'REVISED',row:{en:'They are polite toward {N}.'},note:'#10: owner correction (complete sentence); zh accepted.'},
+ 'F060-2':{kind:'REVISED',row:{en:'They are kind to {N}.',zh:'對{N}很友善。'},note:'#11: owner correction; 友善 chosen of the owner\'s 友善／親切.'}});
+let DISP=null;
+const DISPOSITIONS=()=>DISP||(DISP=table.inSheetOrder(rows(),r=>r.id,[['V280-GRAMMAR-SHEET-001',0,11]],CHANGED));
 const sheet=table.create({name:'frame',schema:'V280-OWNER-FRAME-DECISIONS-1',sheetPrefix:'V280-GRAMMAR-SHEET',store:path.join(__dirname,'v280-owner-frame-decisions.json'),
  key:r=>r.id,snap:r=>[r.patternId,r.cls,r.ja,r.kana,r.en,r.zh],rows,dispositions:DISPOSITIONS,
  columns:[['frame_id',r=>r.id],['pattern_id',r=>r.patternId],['pattern',r=>require('../grammar-patterns.js').getById(r.patternId).patternJa],['help_topic',r=>PATTERN_HELP[r.patternId]],
   ['slot_class',r=>r.cls],['japanese',r=>r.ja],['kana',r=>r.kana],['en',r=>r.en],['zh_tw',r=>r.zh],
   ['samples',r=>SAMPLES[r.id].map(([ja,kana,v,vk])=>fill(r,{ja,kana,v,vk}).japanese).join(' ／ ')],['claude_reason',r=>r.reason]]});
-module.exports=Object.freeze({...sheet,FRAMES,PATTERN_HELP,DISPOSITIONS,drafter,rows,fill});
+module.exports=Object.freeze({...sheet,FRAMES,PATTERN_HELP,CHANGED,DISPOSITIONS,drafter,rows,fill});

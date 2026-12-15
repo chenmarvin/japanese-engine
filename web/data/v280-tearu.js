@@ -71,12 +71,29 @@ function coreExamples(){
   for(const s of d.sentences||[])S.set(s.id,s);for(const l of d.links||[])if(l.role==='primary')P.set(l.vocabularyId,l.sentenceId);}
  return id=>S.get(P.get(id));
 }
-const sample=r=>frames.fill(frames.rows().find(f=>f.id==='F042-1'),{ja:r.object,kana:r.objectKana,v:r.te,vk:r.teKana});
-const DISPOSITIONS=Object.freeze({});
+const sample=r=>frames.fill(frames.rows().find(f=>f.id==='F042-1'),{ja:r.object,kana:r.objectKana,v:r.te,vk:r.teKana,pre:r.pre,preKana:r.preKana,mid:r.mid,midKana:r.midKana});
+// Owner decisions 2026-12-15 on V280-TEARU-SHEET-001: all 38 ACCEPT with notes; every verb and object kept. The notes that
+// change the drill: 付ける shows the lighting spelling つけて and is a spelling variant of つける (row 12), so its sentence is
+// not drilled twice; and where the owner gave a fuller sentence as the clearer one, its context is added (pre: before the
+// noun; mid: between が and the verb). Claude's application of these is confirmed on V280-CONFIRM-SHEET-001.
+const ctx=(pre,preKana,mid,midKana,note)=>({kind:'REVISED',row:Object.freeze({pre,preKana,mid,midKana}),note});
+const CHANGED=Object.freeze({
+ V000181:{kind:'REVISED',row:Object.freeze({te:'つけて',teKana:'つけて',variantOf:'V005712'}),note:'#13: lighting sense displayed つけて; spelling variant of つける (V005712), not drilled twice; both Master IDs kept.'},
+ V000135:ctx('机の上に','つくえのうえに','','','#4: 机の上にかぎが置いてあります.'),
+ V000538:ctx('壁に','かべに','','','#6: 壁に絵がかけてあります for fuller context; kana headword kept.'),
+ V000179:ctx('ボトルに','ボトルに','','','#9: ボトルに水が入れてあります (water needs its container).'),
+ V000645:ctx('庭に','にわに','','','#16: 庭に木が植えてあります.'),
+ V001003:ctx('','','白く','しろく','#20: 壁が白く塗ってあります is the more complete example and matches the Core Example.'),
+ V001800:ctx('靴の','くつの','','','#34: 靴のひもが結んであります is clearer.'),
+ V003604:ctx('','','ひもで','ひもで','#35: 新聞がひもで縛ってあります is the clearer sample.'),
+ V001782:ctx('','','クリップで','クリップで','#36: 紙がクリップで留めてあります gives a clear result.')});
+let DISP=null;
+const DISPOSITIONS=()=>DISP||(DISP=table.inSheetOrder(rows(),r=>r.masterId,[['V280-TEARU-SHEET-001',0,38]],CHANGED));
 const sheet=table.create({name:'tearu',schema:'V280-OWNER-TEARU-DECISIONS-1',sheetPrefix:'V280-TEARU-SHEET',store:path.join(__dirname,'v280-owner-tearu-decisions.json'),
  key:r=>r.masterId,snap:r=>[r.verb,r.kana,r.objectId,r.object],rows,dispositions:DISPOSITIONS,
  columns:[['master_id',r=>r.masterId],['verb',r=>r.verb],['kana',r=>r.kana],['object',r=>r.object],['object_id',r=>r.objectId],['object_source',r=>r.source],
   ['core_example',r=>r.coreExample],['sample',r=>sample(r).japanese],['claude_reason',r=>r.reason]]});
 // Verb Master ID → {objectId, object, objectKana}; null while any row is open.
-function byVerb(source){const eff=sheet.effective(source);if(!eff)return null;return Object.freeze(Object.fromEntries(eff.map(r=>[r.masterId,Object.freeze({objectId:r.objectId,object:r.object,objectKana:r.objectKana})])));}
-module.exports=Object.freeze({...sheet,ROWS,DISPOSITIONS,drafter,rows,sample,byVerb});
+function byVerb(source){const eff=sheet.effective(source);if(!eff)return null;return Object.freeze(Object.fromEntries(eff.map(r=>[r.masterId,Object.freeze({objectId:r.objectId,object:r.object,objectKana:r.objectKana,te:r.te,teKana:r.teKana,
+ pre:r.pre||'',preKana:r.preKana||'',mid:r.mid||'',midKana:r.midKana||'',variantOf:r.variantOf||null})])));}
+module.exports=Object.freeze({...sheet,ROWS,CHANGED,DISPOSITIONS,drafter,rows,sample,byVerb});

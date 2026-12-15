@@ -1,22 +1,25 @@
 'use strict';
 // v2.80 F28-002/003/004 owner sheets: status | issue | import FILE [--date YYYY-MM-DD]
-//   issue  writes V280-GRAMMAR-SHEET-001 (frames), V280-TEARU-SHEET-001 and V280-NOUN-CLASS-SHEET-001..004 (35 rows each)
-//          for rows not yet decided; it never overwrites an existing sheet.
+//   issue  writes sheets for rows not yet decided: V280-GRAMMAR-SHEET (frames), V280-TEARU-SHEET, V280-NOUN-CLASS-SHEET
+//          (35 rows each) and, once those three tables are accepted, V280-CONFIRM-SHEET (renderings, 88 rows each); it never
+//          overwrites an existing sheet.
 //   import picks the table from the sheet ID and appends the owner's decisions to that table's store.
 const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..'),dir=path.join(root,'docs','reviews','owner-sheets');
 const TABLES=Object.freeze({'V280-GRAMMAR-SHEET':require('../web/data/v280-frames.js'),'V280-TEARU-SHEET':require('../web/data/v280-tearu.js'),
- 'V280-NOUN-CLASS-SHEET':require('../web/data/v280-noun-classes.js')});
-const NOUN_SHEET_SIZE=35;
+ 'V280-NOUN-CLASS-SHEET':require('../web/data/v280-noun-classes.js'),'V280-CONFIRM-SHEET':require('../web/data/v280-renderings.js')});
+const SPLIT=Object.freeze({'V280-NOUN-CLASS-SHEET':35,'V280-CONFIRM-SHEET':88});
 const readStore=t=>fs.existsSync(t.STORE)?JSON.parse(fs.readFileSync(t.STORE,'utf8')):t.empty();
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function write(t,sheet){if(!sheet.rows.length)return null;const file=path.join(dir,sheet.sheetId+'.csv');fs.writeFileSync(file,t.toCsv(sheet),{encoding:'utf8',flag:'wx'});return {sheetId:sheet.sheetId,rows:sheet.rows.length};}
 function next(prefix){const n=fs.readdirSync(dir).filter(f=>f.startsWith(prefix+'-')&&f.endsWith('.csv')).length;return n+1;}
 function issue(){
  const out=[];
- for(const prefix of ['V280-GRAMMAR-SHEET','V280-TEARU-SHEET']){const t=TABLES[prefix],s=t.prepareSheet({number:next(prefix),source:readStore(t)});const r=write(t,s);if(r)out.push(r);}
- const t=TABLES['V280-NOUN-CLASS-SHEET'],open=t.status(readStore(t)).pending,first=next('V280-NOUN-CLASS-SHEET');
- for(let part=0;part*NOUN_SHEET_SIZE<open;part++){const r=write(t,t.prepareSheet({number:first+part,source:readStore(t),size:NOUN_SHEET_SIZE,part}));if(r)out.push(r);}
+ for(const [prefix,t] of Object.entries(TABLES)){
+  if(prefix==='V280-CONFIRM-SHEET'&&!(TABLES['V280-NOUN-CLASS-SHEET'].effective(readStore(TABLES['V280-NOUN-CLASS-SHEET']))&&TABLES['V280-TEARU-SHEET'].effective(readStore(TABLES['V280-TEARU-SHEET']))))continue;
+  const size=SPLIT[prefix]||Infinity,open=t.status(readStore(t)).pending,first=next(prefix);
+  for(let part=0;part*size<open;part++){const r=write(t,t.prepareSheet({number:first+part,source:readStore(t),size,part}));if(r)out.push(r);}
+ }
  return out;
 }
 function importFile(args){

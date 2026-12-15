@@ -59,8 +59,18 @@ function rows(){
  const keys=cache.map(r=>r.masterId+':'+r.cls);if(new Set(keys).size!==keys.length)throw new Error('Duplicate noun-class row');
  return cache;
 }
-const sample=r=>frames.rows().filter(f=>r.frames.includes(f.id)).map(f=>frames.fill(f,{ja:r.japanese,kana:r.kana}).japanese).join(' ／ ');
-const DISPOSITIONS=Object.freeze({});
+const slot=r=>({ja:r.slotJa||r.japanese,kana:r.slotKana||r.kana});
+const sample=r=>frames.rows().filter(f=>r.frames.includes(f.id)).map(f=>frames.fill(f,slot(r)).japanese).join(' ／ ');
+// Owner decisions 2026-12-15 on V280-NOUN-CLASS-SHEET-001 to 004: all 138 rows ACCEPT, each with a note. Every note was
+// read; the notes that change the drill are below. The rest confirm the row and give rendering guidance (私 → "me",
+// 母 → "my mother", 恋人 → "partner", 先輩 not "senior citizen"), carried by the English/Chinese renderings (v280-renderings.js).
+const CHANGED=Object.freeze({
+ 'V000699:TARGET':{kind:'REVISED',row:{frames:Object.freeze(['F060-2'])},note:'V280-NOUN-CLASS-SHEET-004#25: F060-2 only by default, like 家族 and 友達; 親に対して丁寧です is possible in context, not banned.'},
+ 'V000386:TARGET':{kind:'REVISED',row:{frames:Object.freeze(['F060-2'])},note:'V280-NOUN-CLASS-SHEET-004#26: F060-2 only by default; courtesy toward parents is possible in context.'},
+ 'V005168:TARGET':{kind:'REVISED',row:{slotJa:'目上の人',slotKana:'めうえのひと'},note:'V280-NOUN-CLASS-SHEET-004#27: slot alias supported, so the drill reads 目上の人に対して丁寧です; Master headword and reading unchanged.'}});
+let DISP=null;
+const DISPOSITIONS=()=>DISP||(DISP=table.inSheetOrder(rows(),r=>r.masterId+':'+r.cls,
+ [['V280-NOUN-CLASS-SHEET-001',0,35],['V280-NOUN-CLASS-SHEET-002',35,35],['V280-NOUN-CLASS-SHEET-003',70,35],['V280-NOUN-CLASS-SHEET-004',105,33]],CHANGED));
 const sheet=table.create({name:'noun-class',schema:'V280-OWNER-NOUN-CLASS-DECISIONS-1',sheetPrefix:'V280-NOUN-CLASS-SHEET',store:path.join(__dirname,'v280-owner-noun-class-decisions.json'),
  key:r=>r.masterId+':'+r.cls,snap:r=>[r.japanese,r.kana,r.frames],rows,dispositions:DISPOSITIONS,
  columns:[['class',r=>r.cls],['pattern_id',r=>r.patternId],['master_id',r=>r.masterId],['noun',r=>r.japanese],['kana',r=>r.kana],['meaning_en',r=>r.meaningEn],
@@ -68,4 +78,4 @@ const sheet=table.create({name:'noun-class',schema:'V280-OWNER-NOUN-CLASS-DECISI
 // Master ID → {class → frame IDs}, from the accepted rows; null while any row is open.
 function byNoun(source){const eff=sheet.effective(source);if(!eff)return null;const out={};
  for(const r of eff){(out[r.masterId]=out[r.masterId]||{})[r.cls]=r.frames;}return Object.freeze(out);}
-module.exports=Object.freeze({...sheet,CLASS_PATTERN,MEMBERS,DISPOSITIONS,drafter,rows,sample,byNoun});
+module.exports=Object.freeze({...sheet,CLASS_PATTERN,MEMBERS,CHANGED,DISPOSITIONS,drafter,rows,sample,slot,byNoun});

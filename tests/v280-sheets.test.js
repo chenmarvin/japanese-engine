@@ -27,15 +27,37 @@ for(const r of tr){assert(['CORE_EXAMPLE','PROPOSED'].includes(r.source));if(r.s
  assert.strictEqual(te.sample(r).japanese,r.object+'が'+r.te+'あります');assert(te.sample(r).reading.endsWith('てあります')||te.sample(r).reading.endsWith('であります'));}
 assert.deepStrictEqual(tr.filter(r=>r.source==='PROPOSED').map(r=>r.verb),['かける','飾る','準備する','片付ける','植える','決める','洗う','磨く','残す']);
 // Issued sheets: every row's snapshot is live; together they cover every open row exactly once.
-const stores=[[fr,'V280-GRAMMAR-SHEET'],[te,'V280-TEARU-SHEET'],[nc,'V280-NOUN-CLASS-SHEET']];
+const rd=require('../web/data/v280-renderings.js');
+const stores=[[fr,'V280-GRAMMAR-SHEET'],[te,'V280-TEARU-SHEET'],[nc,'V280-NOUN-CLASS-SHEET'],[rd,'V280-CONFIRM-SHEET']];
 for(const [t,prefix] of stores){
- const files=fs.readdirSync(dir).filter(f=>f.startsWith(prefix+'-')).sort(),seen=new Set();
+ const files=fs.readdirSync(dir).filter(f=>f.startsWith(prefix+'-')&&f.endsWith('.csv')).sort(),seen=new Set();
  for(const f of files){const tab=ratification.parseCsv(fs.readFileSync(path.join(dir,f),'utf8')).filter(c=>c.length>1);
   assert.deepStrictEqual(tab[0],[...t.COLUMNS],f);for(const c of tab.slice(1)){const s=c[t.COLUMNS.indexOf('snapshot')];assert(!seen.has(s),f);seen.add(s);}}
  const store=fs.existsSync(t.STORE)?JSON.parse(fs.readFileSync(t.STORE,'utf8')):t.empty();
  if(!store.decisions.length){assert.strictEqual(seen.size,t.status().rows,prefix);assert.strictEqual(t.effective(),null,prefix+' not effective while open');}
 }
 assert.deepStrictEqual(fs.readdirSync(dir).filter(f=>/^V280-NOUN-CLASS-SHEET-\d{3}\.csv$/.test(f)).length,4);
+// Owner decisions 2026-12-15: every row of the three tables ACCEPT with a note; each note has a disposition keyed to its row.
+for(const t of [fr,te,nc]){const st=t.status();assert.deepStrictEqual([st.pending,st.dropped],[0,0]);
+ for(const e of t.history())assert(e.decision==='ACCEPT'&&e.ownerNote,e.sheetId+'#'+e.sheetRow);
+ const D=typeof t.DISPOSITIONS==='function'?t.DISPOSITIONS():t.DISPOSITIONS;assert.strictEqual(Object.keys(D).length,t.history().length);
+ for(const e of t.history())assert.strictEqual(D[e.sheetId+'#'+e.sheetRow].key,e.key,e.sheetId+'#'+e.sheetRow);}
+const F=Object.fromEntries(fr.effective().map(f=>[f.id,f]));
+assert.strictEqual(F['F053-1'].zh,'根據{N}，明天會下雨。');assert.strictEqual(F['F059-1'].en,'I spent time with {N}.');assert.strictEqual(F['F060-2'].zh,'對{N}很友善。');
+assert.strictEqual(F['F041-1'].en,frames.find(f=>f.id==='F041-1').en,'unchanged frames keep the draft');
+const B=nc.byNoun();assert.deepStrictEqual(B.V000699.TARGET,['F060-2']);assert.deepStrictEqual(B.V000386.TARGET,['F060-2']);
+assert.strictEqual(nc.sample(nc.effective().find(r=>r.masterId==='V005168')),'目上の人に対して丁寧です');
+const T=te.byVerb();assert.strictEqual(T.V000181.variantOf,'V005712');assert.strictEqual(T.V000181.te,'つけて');
+assert.strictEqual(te.sample(te.effective().find(r=>r.masterId==='V003604')).japanese,'新聞がひもで縛ってあります');
+// Renderings (Claude's wording, V280-CONFIRM-SHEET-001/002): one row per accepted noun-class and てある row; contextual
+// phrases, never a raw dictionary gloss with semicolons; agreement in the てある English.
+const R=rd.rows();assert.strictEqual(R.length,38+138);
+for(const r of R)for(const x of r.sentences){assert(!/;|\{|\}/.test(x.en+x.zh),r.key);assert(/^[A-Z]/.test(x.en)&&/[.]$/.test(x.en)&&/。$/.test(x.zh),r.key);}
+const S=k=>rd.rows().find(r=>r.key===k).sentences.map(x=>x.en);
+assert.deepStrictEqual(S('V000456:VIEWPOINT'),['It is important for me.','It is difficult for me.']);
+assert.deepStrictEqual(S('V005591'),['The plates have been laid out (on purpose).']);
+assert.deepStrictEqual(S('V000024:VIEWPOINT'),['It is important for my mother.','It is difficult for my mother.']);
+assert.strictEqual(rd.effective(),null,'drills wait for the confirmation sheet');
 // Synthetic decisions through the real importer: ACCEPT keeps, REJECT drops, ACCEPT with a note holds the table open,
 // ambiguous answers and re-imports are refused.
 {const s=nc.prepareSheet({number:99,source:nc.empty()}),dec=(r,i)=>({...r,owner_decision:i===0?'REJECT':'ACCEPT'});
@@ -47,7 +69,7 @@ assert.deepStrictEqual(fs.readdirSync(dir).filter(f=>/^V280-NOUN-CLASS-SHEET-\d{
  assert.throws(()=>nc.importSheet(nc.toCsv({...s,rows:s.rows.map(r=>({...r,owner_decision:'OK'}))}),{reviewDate:'2026-12-15',source:nc.empty()}),/ambiguous/);
  assert.throws(()=>nc.importSheet(nc.toCsv({...s,rows:s.rows.map(r=>({...r,owner_decision:'ACCEPT'}))}),{reviewDate:'2026-12-15',source:st}),/already imported/);
  const t=te.prepareSheet({number:99,source:te.empty()}),ti=te.importSheet(te.toCsv({...t,rows:t.rows.map(r=>({...r,owner_decision:'ACCEPT'}))}),{reviewDate:'2026-12-15',source:te.empty()});
- assert.deepStrictEqual({...te.byVerb({schema:te.SCHEMA,decisions:ti.entries}).V000125},{objectId:'V000149',object:'窓',objectKana:'まど'});}
+ assert.deepStrictEqual({...te.byVerb({schema:te.SCHEMA,decisions:ti.entries}).V000125},{objectId:'V000149',object:'窓',objectKana:'まど',te:'開けて',teKana:'あけて',pre:'',preKana:'',mid:'',midKana:'',variantOf:null});}
 // Master is untouched.
 assert.strictEqual(M.entries.length,5994);assert.strictEqual(M.corpusId,'JE-MASTER-VOCABULARY-N3-5994');
-console.log('v2.80 side tables: '+frames.length+' frames, '+rows.length+' noun-class rows, '+tr.length+' てある rows; '+JSON.stringify([fr.status(),te.status(),nc.status()].map(s=>s.pending))+' open');
+console.log('v2.80 side tables: '+frames.length+' frames, '+rows.length+' noun-class rows, '+tr.length+' てある rows accepted; '+R.length+' renderings on V280-CONFIRM-SHEET ('+rd.status().pending+' open)');
