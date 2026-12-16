@@ -3375,3 +3375,17 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Not drafted, with recorded reasons:** 74 notes (GLOSS, SPELLING, HOMOPHONE, DRILL, COVERED). Covered by existing notes: UN000670, UN000053, UN000230, UN000562, UN000646, UN000319.
 - **Issued:** V280-USAGE-SHEET-001 (25 rows). `web/data/v280-usage-notes-browser.js` is empty until the sheet is accepted, and loads after v2.70's.
 - **Tests:** `tests/v280-usage-notes.test.js`. The suite passes (429 commands, parallel runner, 89 s).
+
+## v2.80 — F28-005 selection and drafts; V280-REVIEW-SHEET-001–004 issued (2026-12-16)
+
+- **Candidates** (`web/data/v280-selection.js`): the 2,534 spec1 ∪ gai1 candidates after the last v2.70 judged position (2,259), in v2.70 rank order. They were re-screened against Master V000001–V005994 (0 removed); no earlier owner decision names any pick.
+- **Judgement:** Claude (Opus 5.5) judged them in order with the v2.20 codes until 150 were selected, at candidate 3,453.
+  - 1,194 candidates judged: 150 selected (149 N3, plus ヨーロッパ N4), 966 H, 78 P. The other 1,340 stay unjudged; there is no shortfall.
+  - Country names stay P, as in Master. ヨーロッパ is selected beside Master's アジア and アフリカ, with the ateji 欧羅巴 kept for search only (OD-6).
+  - All picks are loanwords, mostly katakana (food, clothing, home, technology, leisure).
+- **Drafts:** `web/data/v280-entry-drafts.js` holds 150 complete entries written with the owner's v2.20–v2.70 drafting corrections applied. `v280-drafts.js` runs the shared checks: 0 blocked; one informational BASIC_LEVEL_GAP (ヨーロッパ).
+- **Pipeline:** `v280-review-sheets.js`, `v280-owner-note-revisions.js` (empty), `v280-effective-entries.js`, `v280-confirm-sheets.js` and `scripts/v280-review-sheets.js` reuse the shared code unchanged.
+- **Issued:** V280-REVIEW-SHEET-001–004 (40/40/40/30 rows).
+- **AC-04:** no verb was selected (the する-nouns are drafted as nouns), so no verb-limit rows are needed.
+- **Tests:** `tests/v280-selection.test.js`. The suite passes (430 commands, 95 s).
+- **Still to come:** promotion from V005995 onward, which needs the owner's authorization; the AC-05 fingerprint re-pin comes with promotion.
