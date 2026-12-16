@@ -3426,3 +3426,13 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Owner approval:** asked "Do you want me to change the app's version to 2.80.0 on the feature branch?"; the owner answered "Yes".
 - **Changed:** `package.json` reads 2.80.0, and the three browser labels in `web/index.html` (title, header, footer) read v2.80.0.
 - **Test:** `tests/v280-version-identity.test.js` replaces `tests/v270-version-identity.test.js`, which is listed in `retired-tests.md`.
+
+## v2.80 — R28-004 release acceptance (2026-12-16)
+
+- **Owner approval:** "Yes, go ahead" to writing the release acceptance and notes and opening the release PR (no merge).
+- **Release candidate:** `75d74599` (version 2.80.0).
+- **`npm test`** (serial): 431 commands, all pass, 250 s locally. **`npm run test:ci`:** 431/431.
+- **Local verifier:** `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at e7c52856f8ec6a5f8577a66c41642795fd6c6122"), in the clean checkout; `e7c5285` differs from `75d74599` only in the release notes.
+- **Open:** AC-F28-007-03. CI's serial suite step took 6 min 10 s on `decf0bb`; the switch to `npm run test:ci` waits for a token with the `workflow` scope.
+- **Release notes:** `docs/releases/v2.80.0.md` complete, apart from the release status line and the CI run.
+- **Next:** the release PR from `feature/v2.80-noun-patterns`; merges (requirements PR #112 and the release PR), tag `v2.80.0` and the GitHub Release each need explicit owner approval.
