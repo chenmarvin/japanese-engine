@@ -43,7 +43,8 @@ else{
  const vars=id=>g.V210_VARIANTS[id]||g.V220_VARIANTS[id]||g.V230_VARIANTS[id]||g.V250_VARIANTS[id]||[null];
  const hash=bypass=>{const h=crypto.createHash('sha256');for(const v of M){if(k.CLASS[v.japanese]&&/^V[123]$/.test(v.pos))continue;
   for(const id of ids)for(const variant of vars(id)){let r;try{r=g.apply(v,id,{limits,variant,ignoreKeigoDrill:bypass}).surface;}catch(e){r='X';}h.update(v.id+id+variant+r+'\n');}}return h.digest('hex');};
- assert.strictEqual(hash(false),hash(true));
+ // v2.80 F28-007: most calls throw; skipping stack capture keeps the same results and saves seconds.
+ {const limit=Error.stackTraceLimit;Error.stackTraceLimit=0;try{assert.strictEqual(hash(false),hash(true));}finally{Error.stackTraceLimit=limit;}}
  // The new default outputs of the 15 verbs, pinned.
  const h=crypto.createHash('sha256');for(const v of k.verbs())for(const id of ids)for(const variant of vars(id)){let r;try{r=g.apply(v,id,{limits,variant}).surface;}catch(e){r='X';}h.update(v.id+id+variant+r+'\n');}
  assert.strictEqual(h.digest('hex'),PIN);

@@ -79,6 +79,26 @@
     // v2.30 F23-003 (AC-F23-003-04): generative v2.30 N3 patterns. The answer must equal the Grammar Engine's output for the
     // exercise's variant under the merged owner-confirmed verb limits; the explanation is the pattern's v2.30 Help topic (HT000108+).
     // v2.50 F25-003: the four v2.50 generators use the same path; their Help topics are HT000117, HT000121, HT000126, HT000127.
+    // v2.80 F28-004: the six v2.80 patterns. The answer must equal the Grammar Engine's output for the exercise's frame (its
+    // variant) from the accepted v2.80 tables; the explanation is the pattern's existing Help topic (HT000076, 077, 112, 113,
+    // 118, 119).
+    if(grammar.V280_IDS&&grammar.V280_IDS.includes(exercise.grammarPatternId)){
+      const id=exercise.grammarPatternId,variant=exercise.grammarVariant||null;
+      if(!vocabulary||!vocabulary.id||exercise.vocabularyId!==vocabulary.id||typeof exercise.answer!=='string')return unavailable();
+      if(variant!==null&&!(grammar.V280_VARIANTS[id]||[]).includes(variant))return unavailable();
+      let generated;
+      try{generated=grammar.apply(vocabulary,id,{variant});}catch(_){return unavailable();}
+      if(!generated||generated.grammarPatternId!==id||generated.sourceVocabularyId!==vocabulary.id||
+         generated.surface!==exercise.answer||(exercise.inputFormId||null)!==(generated.inputFormId||null))return unavailable();
+      const topic=help.getTopicsForGrammar(id).find(t=>t.id===grammar.V280_HELP[id]);
+      if(!topic)return unavailable();
+      const input=generated.inputFormId;
+      return Object.freeze({
+        status:'applicable',
+        references:Object.freeze({cfIds:Object.freeze(input&&/^CF/.test(input)?[input]:[]),gpIds:Object.freeze([id]),spIds:EMPTY,epIds:EMPTY,htIds:Object.freeze([topic.id])}),
+        explanation:Object.freeze({zhTW:topic.summaryZhTW,en:topic.summaryEn})
+      });
+    }
     const v250=grammar.V250_IDS&&grammar.V250_IDS.includes(exercise.grammarPatternId);
     if(v250||(grammar.V230_IDS&&grammar.V230_IDS.includes(exercise.grammarPatternId))){
       const id=exercise.grammarPatternId;

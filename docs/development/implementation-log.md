@@ -3272,3 +3272,167 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Theme:** the first N3 noun-pattern generators (GP000041, 053, 054, 059, 060 from an owner-ratified noun-class side table, and GP000042 てある from a result-state flag), the last spec1 ∪ gai1 vocabulary batch, and usage notes from the v2.70 owner notes.
 - **Owner decisions:** OD-1 to OD-7, with Claude's recommendations. The draft needs owner approval.
 - **Approved 2026-12-15:** the owner answered "Approve" to "Do you approve the v2.80 requirements with my recommendations for OD-1 to OD-7?". Every recommendation is accepted, including OD-5 (b), 150 words.
+
+## v2.80 — R28-002 documentation, verifier and F28-001 (2026-12-15)
+
+- **Work branch:** `feature/v2.80-noun-patterns`, created from `feature/v2.80-requirements` (requirements approved 2026-12-15).
+- **R28-002:** README and roadmap describe v2.70.0 as released and v2.80 as in development. Draft release notes: `docs/releases/v2.80.0.md`.
+- **F28-007:** `scripts/v170-verify-local.js` accepts `feature/v2.80-*`.
+- **F28-001** (owner decision 2026-12-15, "Both"):
+  - `v270-help-revisions.js` gains `LATER_DECISIONS`, applied after the sheet dispositions, so the sheet records stay as imported. HT000012, 013 and 015 now read 「例如部分非意志動詞（如晴れる／壊れる）」; English unchanged.
+  - A later decision applies only where its phrase occurs (a simulated draft-only import has none). `tests/v280-help-wording.test.js` (registered) requires all three live topics to change.
+  - `v270-help-revisions.test.js` accepts a sheet replacement that a recorded later decision rewrote.
+  - Overlay cache key `v270-help-browser.js?v=2801`.
+
+## v2.80 — F28-002/003/004 side tables and owner sheets issued (2026-12-15)
+
+- **Shared sheet code:** `web/data/v280-sheet-table.js` gives each side table the same columns, snapshot, ACCEPT/REVISE/REJECT import, binding notes (held until a disposition) and `effective()` (null until every row is decided).
+- **F28-004 frames** (`web/data/v280-frames.js`, OD-7 (a)): 11 fixed frames, issued on V280-GRAMMAR-SHEET-001.
+  - **Frames:** Nによって違います／Nによります; Nが Vてあります; Nによると、明日は雨が降るそうです (weather) and …駅の近くに新しい店ができるそうです (events); Nにとって大切です／難しいです; Nと共に過ごしました (companion) and Nと共に変わります (change); Nに対して丁寧です／優しいです.
+  - Each frame has kana, English and Traditional Chinese glosses, the pattern's existing Help topic and two samples.
+- **F28-002 noun classes** (`web/data/v280-noun-classes.js`, OD-2 (a)): 138 rows. VARIES_BY 32, INFO_SOURCE 18, VIEWPOINT 32, COMPANION 22, CHANGE 10, TARGET 24.
+  - Each row is a Master noun (私 is PRON) with the frames it takes. Weather-only sources take only the weather frame; events-only sources take only the events frame.
+  - 丁寧 is not offered toward animals, family or friends.
+  - CHANGE has 10 rows, not 20, because only these read naturally in 「Nと共に変わります」.
+  - Issued on V280-NOUN-CLASS-SHEET-001 to 004 (35, 35, 35, 33 rows).
+- **F28-003 てある** (`web/data/v280-tearu.js`, OD-4 (a)): 38 transitive verbs, each with an object noun and the sample Nが Vてあります. Issued on V280-TEARU-SHEET-001.
+  - 29 objects come from the verb's Core Example. The module checks that the object appears there.
+  - 9 objects are proposed, with the reason. Examples: かける (the example is 電話をかける, so 絵がかけてあります) and 洗う (手を洗う, so お皿が洗ってあります).
+  - Verbs screened VOLITIONAL in v2.70 are included; accepting the row is the owner's decision for that verb.
+- **Script:** `scripts/v280-sheets.js` (status | issue | import FILE --date).
+- **Test:** `tests/v280-sheets.test.js` (registered) checks the rows against Master and the frames, the issued sheets' snapshots, and the import rules through the real importer. Nothing reaches the engine yet, and Master is unchanged.
+- **Suite:** `npm test` passes.
+
+## v2.80 — V280 table sheets imported; renderings confirmation sheets issued (2026-12-15)
+
+- **Sheets imported** (`node scripts/v280-sheets.js import FILE --date 2026-12-15`): V280-GRAMMAR-SHEET-001, V280-TEARU-SHEET-001 and V280-NOUN-CLASS-SHEET-001 to 004. All 222 rows were ACCEPT, each with a binding note.
+- **Every note read and given a disposition** keyed to its row, through `inSheetOrder` in `v280-sheet-table.js`.
+  - **Frames:** six owner corrections (F042-1, F053-1/2, F059-1, F060-1/2). F042-1 English is Claude's: "{N} {have} been {V} (on purpose)." It claims no permanence. The Japanese of all frames is unchanged.
+  - **Noun classes:** 親 and 両親 TARGET take F060-2 only. 目上 uses the slot alias 目上の人. The other 135 rows are unchanged.
+  - **てある:** 付ける shows つけて and is a spelling variant of つける (not drilled twice; both Master IDs kept). Context where the owner gave the fuller sentence: 机の上に, 壁に, ボトルに, 庭に, 白く, 靴の, ひもで, クリップで.
+- **Renderings:** the notes require {N} to be a contextual noun phrase, never the dictionary gloss. `web/data/v280-renderings.js` holds Claude's English and Traditional Chinese phrases for the 176 accepted rows, with the full rendered sentences. Examples: 私→me, 母→my mother, 恋人→my partner, 先輩→my senpai.
+  - Issued on V280-CONFIRM-SHEET-001 and 002 (88 rows each).
+  - The drills generate only after these are accepted.
+- **Test:** `tests/v280-sheets.test.js` now covers the accepted branch. `npm test` passes.
+
+## v2.80 — confirmation sheets imported; F28-004 generators (2026-12-15/16)
+
+- **Confirmation sheets:** V280-CONFIRM-SHEET-001/002 imported, 176 ACCEPT with notes.
+  - 18 corrections applied in the owner's wording (`FIX` in `web/data/v280-renderings.js`):
+    - **Chinese overrides:** 置く, 飾る, 入れる, 干す and 残す; 日 → 日期; 相手 → 與對方相處時…;
+    - **English:** 自分 → me personally (我自己); 先輩/後輩 → senior/junior classmates or colleagues; 目上の人 → people senior to them (長輩或地位較高的人); idiomatic English for the Nと共に変わります rows (with age, over time, as the years go by, as one grows, over the years).
+  - The other notes confirm the rows. "On purpose" and （有人特意這麼做） are teaching glosses.
+- **Browser bundle:** `web/data/v280-noun-patterns-browser.js` (`node scripts/v280-sheets.js browser`) holds the accepted frames, noun classes, てある rows and renderings. It records accepted:false until all four tables are accepted. A test checks that it is reproducible.
+- **Grammar Engine** (`applyV280`; `V280_IDS`, `V280_VARIANTS` (frame IDs), `V280_HELP`):
+  - generates GP000041, 042, 053, 054, 059 and 060;
+  - refuses words without an accepted row and frames the noun does not take;
+  - builds てある on controlled CF009; an accepted spelling change must keep CF009's reading; 付ける is refused as a spelling variant of つける;
+  - leaves `applyAll` (default outputs) unchanged.
+  - `grammar-patterns.js`: the six patterns are now `generation:'generative'`. The GP000001–048 registry pin is kept: the test maps the two changed fields back.
+- **Practice:**
+  - The prompt names the frame with its accepted translation, for example 目上の人に対して丁寧です（They are polite toward people senior to them.）. The answer accepts the reading.
+  - Rule Explanations use HT000076, 077, 112, 113, 118 and 119.
+  - The N3 session option adds the patterns, including for noun items. Default sessions are unchanged.
+- **Help:** HT000076 and HT000077 still say "not generated for practice". Claude's replacement sentences are on V280-HELP-SHEET-001 (4 rows, `web/data/v280-help.js`, overlay `web/data/v280-help-browser.js`, empty until accepted).
+- **Tests:**
+  - new `tests/v280-generators.test.js`: all 221 noun drills and 37 てある drills, refusals, prompts, Rule Explanations, N3 sessions, the page;
+  - count or set updates for the six newly generative patterns in seven v2.10–v2.50 tests (no hash re-pinned);
+  - `help-ui` accepts a bumped cache key.
+- **Cache keys:** grammar-patterns, grammar-engine, practice-engine, rule-explanation, planned-session, app and help-topics are bumped to 2800.
+- **Suite:** `npm test` passes (427 commands).
+
+## v2.80 — V280-HELP-SHEET-001 imported (2026-12-16)
+
+- **Decisions:** all 4 rows ACCEPT with notes. Row 1 (HT000076 English) is kept as drafted. Rows 2–4 use the owner's wording:
+  - HT000076 Chinese adds 要看～ for the Nによります frame;
+  - HT000077 English and Chinese explain that the paired noun is the affected noun, marked by が, and that other valid uses are recognised in sentences but not generated.
+- **Help text:** `web/data/v280-help-browser.js` now carries the accepted revisions, so HT000076/077 no longer say "not generated for practice".
+- **Tests:** the v2.10 review test treats its drafts as a frozen record. The live text is checked by `tests/v280-generators.test.js`.
+- **Suite:** `npm test` passes.
+
+## v2.80 — F28-007 suite time (2026-12-16)
+
+- **Problem:** CI's "Run complete test suite" took 6 min 10 s on decf0bb, over the 6-minute target. The serial suite takes about 316 s locally.
+- **Parallel runner:** `scripts/run-tests.js` (`npm run test:ci`) runs every registered command from `package.json` `scripts.test` in its own process with N workers (`JE_TEST_JOBS`, default CPUs up to 8). It prints the full output of any failure.
+  - `npm test` stays serial and unchanged. The CI step switch to `npm run test:ci` waits for a token with the workflow scope (patch held locally); CI still runs `npm test`.
+  - Coverage is unchanged and no command is removed. Tests write only to mkdtemp directories, and the prepare() disk cache writes atomically.
+  - Local runs: 113 s with 8 jobs; 130 s and 136 s with 4 jobs (all pass, tree clean). `tests/v280-test-runner.test.js` pins the runner to the registry and CI.
+- **Slow tests fixed** (same results, less work):
+  - `v240`/`v250`/`v260-verb-limits.js` `masterVerbs()` memoized per process, as v2.70 does: `v270-base-patterns` 10.6 → 3.4 s;
+  - `v170-ai-proposal-recheck` refusal cases reuse the frozen full-entry reports: 14.7 → 2.4 s;
+  - the `v260-keigo` all-Master hash skips stack capture for the expected throws: 9.1 → 3.2 s;
+  - `grammar-patterns.js` `getById` uses a Map.
+- **Not kept:** a one-pass canonical stringifier for the editorial packet gave identical output but was slower, so it was reverted.
+
+## v2.80 — F28-006 usage notes drafted; V280-USAGE-SHEET-001 issued (2026-12-16)
+
+- **Pool** (`web/data/v280-usage-notes.js`, reproducible): every owner note on the v2.70 review, class, base-pattern, verb-limit and confirmation sheets that contrasts or distinguishes (a cue word) and names another Japanese word or form than the row's headword. That gives 106 notes. The v2.70 Help and usage sheets are left out, since those notes concern text already published.
+- **Drafted:** 32 pool notes, into 25 usage notes, UN000672–UN000696 (`web/data/v280-usage-note-drafts.js`, Claude Opus 5.5, 2026-12-16):
+  - 変える／変わる (and 帰る etc.); 儲かる／儲ける; 転がる (not 横になる); 開く（あく）／開ける; 要る (not 要っている; 居る); ある (あります, not 合っています);
+  - ～てもいい for accepting an outcome (on いい, GP000004); お世話になる; 持ち上げる (flatter; 持ち上げられる); 滑る; なくす／無くす; よる／寄る (GP000041);
+  - 見逃す; こだわる; ぶつかる; 鮭 (さけ／しゃけ; 酒); おやじ; だけど／しかし; 安物; スナック; トレーナー; シュークリーム; ハンバーグ; ドラッグストア; ネガティブ／ネガ.
+  - Each cites its source notes, links its Master word and partners, and carries grammarRefs where a pattern exists.
+- **Not drafted, with recorded reasons:** 74 notes (GLOSS, SPELLING, HOMOPHONE, DRILL, COVERED). Covered by existing notes: UN000670, UN000053, UN000230, UN000562, UN000646, UN000319.
+- **Issued:** V280-USAGE-SHEET-001 (25 rows). `web/data/v280-usage-notes-browser.js` is empty until the sheet is accepted, and loads after v2.70's.
+- **Tests:** `tests/v280-usage-notes.test.js`. The suite passes (429 commands, parallel runner, 89 s).
+
+## v2.80 — F28-005 selection and drafts; V280-REVIEW-SHEET-001–004 issued (2026-12-16)
+
+- **Candidates** (`web/data/v280-selection.js`): the 2,534 spec1 ∪ gai1 candidates after the last v2.70 judged position (2,259), in v2.70 rank order. They were re-screened against Master V000001–V005994 (0 removed); no earlier owner decision names any pick.
+- **Judgement:** Claude (Opus 5.5) judged them in order with the v2.20 codes until 150 were selected, at candidate 3,453.
+  - 1,194 candidates judged: 150 selected (149 N3, plus ヨーロッパ N4), 966 H, 78 P. The other 1,340 stay unjudged; there is no shortfall.
+  - Country names stay P, as in Master. ヨーロッパ is selected beside Master's アジア and アフリカ, with the ateji 欧羅巴 kept for search only (OD-6).
+  - All picks are loanwords, mostly katakana (food, clothing, home, technology, leisure).
+- **Drafts:** `web/data/v280-entry-drafts.js` holds 150 complete entries written with the owner's v2.20–v2.70 drafting corrections applied. `v280-drafts.js` runs the shared checks: 0 blocked; one informational BASIC_LEVEL_GAP (ヨーロッパ).
+- **Pipeline:** `v280-review-sheets.js`, `v280-owner-note-revisions.js` (empty), `v280-effective-entries.js`, `v280-confirm-sheets.js` and `scripts/v280-review-sheets.js` reuse the shared code unchanged.
+- **Issued:** V280-REVIEW-SHEET-001–004 (40/40/40/30 rows).
+- **AC-04:** no verb was selected (the する-nouns are drafted as nouns), so no verb-limit rows are needed.
+- **Tests:** `tests/v280-selection.test.js`. The suite passes (430 commands, 95 s).
+- **Still to come:** promotion from V005995 onward, which needs the owner's authorization; the AC-05 fingerprint re-pin comes with promotion.
+
+## v2.80 — V280 review and usage sheets imported; two confirmation sheets issued (2026-12-16)
+
+- **V280-REVIEW-SHEET-001–004** (150 vocabulary entries): all ACCEPT, every row with a note.
+  - 30 "Accept with correction" notes are applied as given (`web/data/v280-owner-note-revisions.js` REVIEW). Examples: ピーマン, ピラフ, ファイル, フリー, フローリング, ボス, マーガリン, メロン, ライバル.
+  - Three changes need confirmation (CONFIRM), on **V280-VOCAB-CONFIRM-SHEET-001**:
+    - バレンタインデー: worded as a traditional tendency;
+    - ホームステイ: 住在寄宿家庭 as the primary zh gloss;
+    - パック: the reading ひとパック suggested in place of the note's いちパック.
+  - The confirmation sheet is named V280-VOCAB-CONFIRM-SHEET because V280-CONFIRM-SHEET-001/002 are the F28-004 renderings sheets, which `scripts/v280-sheets.js` numbers by counting files.
+  - Effective entries: 150 accepted, 30 revised, 0 blocked. Two guidance notes (ピアス, ポーズ) are recorded for later.
+- **V280-USAGE-SHEET-001** (25 usage notes): all ACCEPT with notes (`web/data/v280-usage-note-revisions.js`).
+  - Owner text is applied verbatim for 開く, ぶつかる and だけど, plus the exact substitutions for 滑る and ネガティブ. The other 16 notes confirm the drafts.
+  - Four notes have Claude-completed wording: 変える, 儲かる, 要る, 持ち上げる. They stay hidden (`v280-usage-confirm.js`, the v2.30 mechanism) until **V280-USAGE-CONFIRM-SHEET-001** is accepted.
+  - 21 notes are now learner-facing in `web/data/v280-usage-notes-browser.js`.
+- **Tests:** updated for the accepted state. The suite passes (430 commands).
+
+## v2.80 — confirmation sheets accepted (2026-12-16)
+
+- **V280-VOCAB-CONFIRM-SHEET-001:** 3 ACCEPT (バレンタインデー, ホームステイ, パック reading ひとパック). Store: `web/data/v280-owner-confirm-decisions.json`. Effective entries: 150 accepted, 30 revised, 0 blocked, 0 awaiting confirmation.
+- **V280-USAGE-CONFIRM-SHEET-001:** 4 ACCEPT (UN000672 変える, 673 儲かる, 676 要る, 680 持ち上げる). The owner noted that the blank zh column for UN000680 means the draft zh stays unchanged, which is what the revision does. All 25 notes are learner-facing; the browser bundle is regenerated.
+- **Tests:** `v280-selection` and `v280-usage-notes` gained confirmed-state branches.
+- No V280 owner sheet is open. Next: promotion of the 150 words from V005995 onward (needs authorization).
+
+## v2.80 — 150 words promoted into Master (2026-12-16)
+
+- **Authorization:** asked "Do you want me to add the 150 new words to the vocabulary list as entries V005995 to V006144?", the owner answered "Yes, promote the 150 words" (2026-12-16).
+- **Package:** `web/data/v280-promotion.js` (the shared `promotion-pipeline.js`; duplicates checked against V000001–V005994): 150/150 ready, 0 blockers; levels N3 149, N4 1 (ヨーロッパ, `N4-gap-provisional`, 欧羅巴 kept for search only). POS: 138 N, 10 A-na, 2 ADV; no verbs, so no verb-limit sheet.
+- **Promotion:** `scripts/v280-promote.js --authorized` (rehearsed on a copy first) wrote `web/data/n3-batch013-v280.js` and `n3-batch013-v280-examples.js` and wired them into `master-vocabulary.js` and `web/index.html`. Master is 6,144 words (`JE-MASTER-VOCABULARY-N3-6144`); developmentExpansion v2.80.0 V005995–V006144, previousExpansion v2.70.0.
+- **AC-05:** `tests/v280-promotion.test.js` checks the batch against the package, owner corrections and confirmed wording in Master, progress/goals/plans/sessions over 6,144 words, and pins the default Planned Sessions fingerprint over 6,144 words (`db96b832…`). The v2.70 pin over V000001–V005994 is unchanged.
+- **Tests bound or re-counted:** `tests/helpers/current-corpus.js` (`promotedV280`, 6,144), `master-vocabulary`, `v190-n3-level-app` (+149 N3), `v260-recorded-words`, `v270-promotion` (bound to V005994), `v280-sheets` (Master size from the corpus helper).
+
+## v2.80 — R28-003 version identity 2.80.0 (2026-12-16)
+
+- **Owner approval:** asked "Do you want me to change the app's version to 2.80.0 on the feature branch?"; the owner answered "Yes".
+- **Changed:** `package.json` reads 2.80.0, and the three browser labels in `web/index.html` (title, header, footer) read v2.80.0.
+- **Test:** `tests/v280-version-identity.test.js` replaces `tests/v270-version-identity.test.js`, which is listed in `retired-tests.md`.
+
+## v2.80 — R28-004 release acceptance (2026-12-16)
+
+- **Owner approval:** "Yes, go ahead" to writing the release acceptance and notes and opening the release PR (no merge).
+- **Release candidate:** `75d74599` (version 2.80.0).
+- **`npm test`** (serial): 431 commands, all pass, 250 s locally. **`npm run test:ci`:** 431/431.
+- **Local verifier:** `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at e7c52856f8ec6a5f8577a66c41642795fd6c6122"), in the clean checkout; `e7c5285` differs from `75d74599` only in the release notes.
+- **GitHub CI:** run 49765731501 passes on `9061093` (release PR #113, docs-only difference from `75d74599`); the serial suite step took 3 min 13 s, so AC-F28-007-03 is met on this run. An earlier run on `decf0bb` took 6 min 10 s for the same step, so the switch to `npm run test:ci` (needs a token with the `workflow` scope) stays a recommended follow-up.
+- **Release notes:** `docs/releases/v2.80.0.md` complete, apart from the release status line.
+- **Next:** the release PR from `feature/v2.80-noun-patterns`; merges (requirements PR #112 and the release PR), tag `v2.80.0` and the GitHub Release each need explicit owner approval.

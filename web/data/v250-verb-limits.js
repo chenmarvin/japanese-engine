@@ -202,7 +202,11 @@ const F={A:'ALLOW',E:'EXCLUDE'};
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
 const VERB=['V1','V2','V3'],vid=n=>'V'+String(n).padStart(6,'0');
 // The new verbs: Master V005251–V005740, which must agree with the v2.50 effective entries (all 490 accepted, contiguous).
-function masterVerbs(){
+// Computed once per process (as in v270-verb-limits.js, v2.80 F28-007): the effective entries and Master do not change
+// while it runs, and v270-base-patterns.js classes() reads these rows on every call.
+let verbsCache=null;
+function masterVerbs(){if(!verbsCache)verbsCache=freeze(computeVerbs());return verbsCache;}
+function computeVerbs(){
  const master=require('./master-vocabulary.js').entries.filter(e=>e.id>=FIRST&&e.id<=LAST);
  const eff=require('./v250-effective-entries.js').prepare().entries;
  if(eff.length!==490||eff.some((e,i)=>e.order!==i+1))throw new Error('v2.50 effective entries are not complete');

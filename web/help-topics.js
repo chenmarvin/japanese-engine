@@ -9,7 +9,9 @@
   const v260=typeof module==='object'&&module.exports?require('./data/v260-help-browser.js'):root.JapaneseV260HelpRevisions;
   // v2.70 F27-001: owner-accepted drill notes on the six base-pattern topics (AC-F27-001-05).
   const v270=typeof module==='object'&&module.exports?require('./data/v270-help-browser.js'):root.JapaneseV270HelpRevisions;
-  const api=factory(v210&&Array.isArray(v210.topics)?v210.topics:[],v220&&Array.isArray(v220.topics)?v220.topics:[],v230&&Array.isArray(v230.topics)?v230.topics:[],[...(v260&&Array.isArray(v260.revisions)?v260.revisions:[]),...(v270&&Array.isArray(v270.revisions)?v270.revisions:[])]);
+  // v2.80 F28-004: accepted HT000076/HT000077 revisions (V280-HELP-SHEET); none overlap the v2.60/v2.70 revisions.
+  const v280=typeof module==='object'&&module.exports?require('./data/v280-help-browser.js'):root.JapaneseV280HelpRevisions;
+  const api=factory(v210&&Array.isArray(v210.topics)?v210.topics:[],v220&&Array.isArray(v220.topics)?v220.topics:[],v230&&Array.isArray(v230.topics)?v230.topics:[],[...(v260&&Array.isArray(v260.revisions)?v260.revisions:[]),...(v270&&Array.isArray(v270.revisions)?v270.revisions:[]),...(v280&&Array.isArray(v280.revisions)?v280.revisions:[])]);
   if(typeof module==='object'&&module.exports) module.exports=api;
   root.JapaneseHelpTopics=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(v210Topics,v220Topics,v230Topics,v260Revisions){

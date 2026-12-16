@@ -36,8 +36,10 @@ if(!store.decisions.length){
 if(store.decisions.length){
  assert.deepStrictEqual(hr.status(),{rows:6,decided:6,pending:0,accepted:6,rejected:0});
  const acc=new Map(hr.accepted().map(r=>[r.id,r]));assert.deepStrictEqual([...acc.keys()],rows.map(r=>r.topicId));
+ // A later owner decision (v2.80 F28-001) may rewrite part of a replacement; tests/v280-help-wording.test.js checks it.
+ const laterHit=(topic,to)=>hr.LATER_DECISIONS.some(x=>x.topic===topic&&x.zh.some(([f])=>f.includes(to)));
  for(const [k,x] of Object.entries(hr.OWNER_REPLACEMENTS)){const a=acc.get(x.topic);
-  for(const [,to] of x.zh)assert(a.summaryZhTW.includes(to),k);for(const [,to] of x.en)assert(a.summaryEn.includes(to),k);
+  for(const [,to] of x.zh)assert(a.summaryZhTW.includes(to)||laterHit(x.topic,to),k);for(const [,to] of x.en)assert(a.summaryEn.includes(to),k);
   for(const [from] of x.zh.concat(x.en))if(!x.zh.concat(x.en).some(([,to])=>to.includes(from)))assert(!(a.summaryZhTW+a.summaryEn).includes(from),k+' '+from);}
  // HT000014: harm verbs are kept for ～てはいけません (HARMFUL × GP000005 is KEEP), so the text no longer lists them as excluded.
  assert.strictEqual(require('../web/data/v270-base-patterns.js').RULES.HARMFUL.GP000005[0],'KEEP');

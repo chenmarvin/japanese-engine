@@ -23,7 +23,10 @@ const recheckPlans=require('../web/data/v170-ai-proposal-recheck-data.js');
 for(const p of recheckPlans){const i=rows.findIndex(r=>r.selectionId===p.selectionId);rows[i]=clone(p.expectedBaseRecord.sourceSnapshot);}
 const proposalBefore=JSON.stringify({rows,packets,master,risks});
 const baseReports=Array.from({length:20},(_,i)=>a.prepare(i+1)),baseCoverage=a.coverage();
-const fullApi={coverage:()=>a.coverage(),prepare:n=>a.prepare(n)},dataKey='./v170-ai-proposal-recheck-data.js';
+// v2.80 F28-007: the full-entry reports do not depend on the recheck data each refusal case alters, so they are computed once
+// (baseReports/baseCoverage above) instead of again for every case; checked frozen so a case cannot change them.
+assert(baseReports.every(r=>Object.isFrozen(r))&&Object.isFrozen(baseCoverage));
+const fullApi={coverage:()=>baseCoverage,prepare:n=>baseReports[n-1]},dataKey='./v170-ai-proposal-recheck-data.js';
 function recheck(overrides={}){return load('web/data/v170-ai-proposal-recheck.js',{'./v170-ai-full-entry-assessment.js':fullApi,...overrides});}
 const b=recheck(),report=b.prepare();
 assert.strictEqual(report.schema,'V170-AI-PROPOSAL-RECHECK-1');assert.strictEqual(report.assessmentScope,'SCOPED_AI_PROPOSAL_RECHECK');assert.strictEqual(report.assessedAgainstCommit,'08b9256e0e05c4cb39ed9e6042944c73ee24190a');
