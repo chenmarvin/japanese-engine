@@ -1,1 +1,49 @@
-{"schema":"V280-OWNER-USAGE-CONFIRM-DECISIONS-1","decisions":[]}
+{
+  "schema": "V280-OWNER-USAGE-CONFIRM-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V280-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 1,
+      "usageId": "UN000672",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-16",
+      "snapshot": "107e55ab62b9d044bad60a51d9ace19e4a832e1f8954af4278604d3dc59ac168",
+      "ownerNote": "Accept; both proposed texts correctly distinguish the action of changing something (変える) from the subject undergoing a change (変わる), without implying that the latter excludes an external cause. The passive/potential and homophone notes are also correct."
+    },
+    {
+      "sheetId": "V280-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 2,
+      "usageId": "UN000673",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-16",
+      "snapshot": "b3bdf8a0615c72c83cf018e9b166c0bbc77017d46dc2d3bfcc386340b415f6ed",
+      "ownerNote": "Accept; both proposed texts correctly distinguish the intransitive profit sense 儲かる from transitive 儲ける and acknowledge that a person may be the topic in context. The examples and comparison of 儲けたい and 儲かりたい are appropriate."
+    },
+    {
+      "sheetId": "V280-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 3,
+      "usageId": "UN000676",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-16",
+      "snapshot": "f2155adf1fdf7216aeb07f63ad11f98f0ef8fe27cbea67a44e6c22937d83cbb1",
+      "ownerNote": "Accept; both proposed texts accurately describe the ordinary standard learner usage of stative 要る without making an absolute claim about every dialect or special context. The contrast with 居る is correct."
+    },
+    {
+      "sheetId": "V280-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 4,
+      "usageId": "UN000680",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-16",
+      "snapshot": "2a446a150054e51d3c8bde595534e21f098838cc3d1eed91a61a60ab26450b10",
+      "ownerNote": "Accept; “to praise or flatter someone” is natural English and accurately expresses the figurative use of 持ち上げる. The blank proposed_zh_tw means no Traditional Chinese revision: retain draft_zh_tw unchanged. The physical-action and passive/potential explanations remain correct."
+    }
+  ]
+}

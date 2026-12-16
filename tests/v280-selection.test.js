@@ -48,6 +48,11 @@ else{
  if(!done.size){assert.deepStrictEqual(e('パック').pendingConfirmation,['V280-REVIEW-SHEET-001#20']);assert.strictEqual(e('パック').example.kana,'スーパーで たまごを いちパック かいました。');
   const t=R.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V280-VOCAB-CONFIRM-SHEET-001.csv'),'utf8'));
   assert.deepStrictEqual(t.slice(1).map(c=>c[2]),notes.CONFIRM.map(c=>c.ref));}
+ else{assert.strictEqual(done.size,3);assert.ok(cs.readStore().decisions.every(d=>d.decision==='ACCEPT'));
+  assert.ok(!eff.entries.some(x=>x.pendingConfirmation&&x.pendingConfirmation.length));
+  assert.strictEqual(e('パック').example.kana,'スーパーで たまごを ひとパック かいました。');
+  assert.strictEqual(e('ホームステイ').meanings['zh-TW'],'住在寄宿家庭；在當地家庭寄宿');
+  assert.strictEqual(e('バレンタインデー').meanings['zh-TW'],'情人節（在日本傳統上多由女性送巧克力）');}
  assert.ok(!fs.readdirSync(path.join(__dirname,'..','docs','reviews','owner-sheets')).some(f=>/^V280-CONFIRM-SHEET-00[3-9]/.test(f)),'vocabulary confirmations do not take renderings sheet numbers');
 }
 console.log('PASS: v2.80 150 selected from 2,534 candidates through candidate 3,453; 150 drafts, 0 blocked, 4 review sheets issued');

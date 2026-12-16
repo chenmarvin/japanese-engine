@@ -3405,3 +3405,10 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - Four notes have Claude-completed wording: 変える, 儲かる, 要る, 持ち上げる. They stay hidden (`v280-usage-confirm.js`, the v2.30 mechanism) until **V280-USAGE-CONFIRM-SHEET-001** is accepted.
   - 21 notes are now learner-facing in `web/data/v280-usage-notes-browser.js`.
 - **Tests:** updated for the accepted state. The suite passes (430 commands).
+
+## v2.80 — confirmation sheets accepted (2026-12-16)
+
+- **V280-VOCAB-CONFIRM-SHEET-001:** 3 ACCEPT (バレンタインデー, ホームステイ, パック reading ひとパック). Store: `web/data/v280-owner-confirm-decisions.json`. Effective entries: 150 accepted, 30 revised, 0 blocked, 0 awaiting confirmation.
+- **V280-USAGE-CONFIRM-SHEET-001:** 4 ACCEPT (UN000672 変える, 673 儲かる, 676 要る, 680 持ち上げる). The owner noted that the blank zh column for UN000680 means the draft zh stays unchanged, which is what the revision does. All 25 notes are learner-facing; the browser bundle is regenerated.
+- **Tests:** `v280-selection` and `v280-usage-notes` gained confirmed-state branches.
+- No V280 owner sheet is open. Next: promotion of the 150 words from V005995 onward (needs authorization).

@@ -69,6 +69,9 @@ if(store.decisions.length){
  if(!cstore.decisions.length){assert.deepStrictEqual([...cs.held()].sort(),[...rev.CONFIRM]);for(const id of rev.CONFIRM)assert.ok(!live.has(id),id);
   const t=ratification.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V280-USAGE-CONFIRM-SHEET-001.csv'),'utf8'));
   assert.deepStrictEqual(t.slice(1).map(c=>c[2]),[...rev.CONFIRM]);}
+ else{assert.strictEqual(cstore.decisions.length,4);assert.ok(cstore.decisions.every(d=>d.decision==='ACCEPT'));assert.strictEqual(cs.held().size,0);
+  for(const id of rev.CONFIRM)assert.ok(live.has(id),id);
+  assert.ok(/whatever the cause/.test(live.get('UN000672').en)&&/to praise or flatter someone/.test(live.get('UN000680').en)&&/奉承/.test(live.get('UN000680').zhTW));}
  assert.strictEqual(live.size,25-cs.held().size);
  assert.ok(live.get('UN000675').en.startsWith('開く (あく) is intransitive and describes opening'));
  assert.ok(/在雪地路面上打滑/.test(live.get('UN000681').zhTW)&&/悲觀的/.test(live.get('UN000696').zhTW)&&/攝影中的負片/.test(live.get('UN000696').zhTW));

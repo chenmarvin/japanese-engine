@@ -1,0 +1,38 @@
+{
+ "schema": "V280-VOCAB-OWNER-CONFIRM-DECISIONS-1",
+ "decisions": [
+  {
+   "sheetId": "V280-VOCAB-CONFIRM-SHEET-001",
+   "sheetRow": 1,
+   "sourceRef": "V280-REVIEW-SHEET-001#9",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; both meanings correctly characterize chocolate-giving as a traditional tendency in Japan, not a universal rule.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-16"
+  },
+  {
+   "sheetId": "V280-VOCAB-CONFIRM-SHEET-001",
+   "sheetRow": 2,
+   "sourceRef": "V280-REVIEW-SHEET-003#9",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; both Traditional Chinese glosses accurately describe staying with a host family rather than the host family itself.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-16"
+  },
+  {
+   "sheetId": "V280-VOCAB-CONFIRM-SHEET-001",
+   "sheetRow": 3,
+   "sourceRef": "V280-REVIEW-SHEET-001#20",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; ひとパック is a natural and common reading for 1パック in this example. Keep the Japanese sentence and both translations unchanged.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-16"
+  }
+ ]
+}
