@@ -23,7 +23,14 @@ const ROWS=Object.freeze([
 ].map(([topicId,field,from,to,reason])=>Object.freeze({topicId,field,from,to,reason})));
 function base(){return new Map(require('./v210-grammar-browser.js').topics.map(t=>[t.id,t]));}
 function rows(){const B=base();for(const r of ROWS){const t=B.get(r.topicId);if(!t||t[r.field].split(r.from).length!==2)throw new Error('Sentence not found once in '+r.topicId+' '+r.field);}return ROWS;}
-const DISPOSITIONS=Object.freeze({});
+// Owner decisions 2026-12-16 on V280-HELP-SHEET-001: all 4 ACCEPT with notes. Row 1 is confirmed as drafted; rows 2–4 are
+// replaced by the owner's wording (the に-marked noun is the affected noun marked by が; 要看～ names the Nによります frame).
+const CHANGED=Object.freeze({
+ 'HT000076:summaryZhTW':{kind:'REVISED',row:{to:'自動練習只產生『依～而不同／要看～』的用法（Nによって違います、Nによります），名詞取自經核對的清單；其他用法只在句子中辨識。'},note:'#2: owner wording.'},
+ 'HT000077:summaryEn':{kind:'REVISED',row:{to:' Automatic practice generates this result-state pattern only for a checked list of transitive verbs, each paired with an appropriate affected noun marked by が (e.g., 窓が開けてあります). Other grammatically valid uses are recognised in sentences but are not generated automatically.'},note:'#3: owner wording.'},
+ 'HT000077:summaryZhTW':{kind:'REVISED',row:{to:'自動練習只使用經核對的他動詞清單，每個動詞搭配一個自然的、受到動作影響的名詞；在此結果狀態句型中，該名詞以『が』標示（例如：窓が開けてあります）。其他合乎文法的用例只在句子中辨識，不自動產生練習。'},note:'#4: owner wording.'}});
+let DISP=null;
+const DISPOSITIONS=()=>DISP||(DISP=table.inSheetOrder(rows(),r=>r.topicId+':'+r.field,[['V280-HELP-SHEET-001',0,4]],CHANGED));
 const sheet=table.create({name:'help',schema:'V280-OWNER-HELP-DECISIONS-1',sheetPrefix:'V280-HELP-SHEET',store:path.join(__dirname,'v280-owner-help-decisions.json'),
  key:r=>r.topicId+':'+r.field,snap:r=>[r.from,r.to],rows,dispositions:DISPOSITIONS,
  columns:[['topic_id',r=>r.topicId],['field',r=>r.field],['current',r=>r.from.trim()],['proposed',r=>r.to.trim()],['claude_reason',r=>r.reason]]});
@@ -31,4 +38,4 @@ const sheet=table.create({name:'help',schema:'V280-OWNER-HELP-DECISIONS-1',sheet
 function revisions(source){const eff=sheet.effective(source);if(!eff)return [];const B=base(),out=new Map();
  for(const r of eff){const t=out.get(r.topicId)||{id:r.topicId,summaryEn:B.get(r.topicId).summaryEn,summaryZhTW:B.get(r.topicId).summaryZhTW};t[r.field]=t[r.field].replace(r.from,r.to);out.set(r.topicId,t);}
  return [...out.values()];}
-module.exports=Object.freeze({...sheet,ROWS,DISPOSITIONS,drafter,rows,revisions});
+module.exports=Object.freeze({...sheet,ROWS,CHANGED,DISPOSITIONS,drafter,rows,revisions});

@@ -18,8 +18,9 @@ for(const p of d.patterns){
  for(const t of pl.japaneseTerms(p.summaryEn))assert(p.summaryZhTW.includes(t),p.helpId+' '+t);
  assert(!/として |と して/.test(p.summaryZhTW+p.summaryEn));
  // Detection-only patterns say so; generative ones do not.
- // v2.80 F28-004: HT000076/HT000077 keep the old sentence until V280-HELP-SHEET-001 is accepted (web/data/v280-help.js).
- if(!require('../web/data/v280-help.js').effective()&&['GP000041','GP000042'].includes(p.gpId))assert(/not generated for practice/.test(p.summaryEn),p.gpId);
+ // v2.80 F28-004: these v2.10 drafts are a frozen record and keep the old sentence for GP000041/042; the live HT000076/077
+ // text comes from V280-HELP-SHEET-001 (checked by tests/v280-generators.test.js).
+ if(['GP000041','GP000042'].includes(p.gpId))assert(/not generated for practice/.test(p.summaryEn),p.gpId);
  else assert.strictEqual(/not generated for practice/.test(p.summaryEn),gp.getById(p.gpId).generation==='detection-only',p.gpId);
  // Linked Core Examples are detected as the pattern.
  for(const id of p.coreRefs)assert(review.items().find(i=>i.id===p.helpId).links.includes(id));
@@ -52,7 +53,7 @@ for(const r of require('../web/data/v210-grammar-revisions.js').REVISIONS){
  if(r[1]==='NO_CHANGE'){assert.deepStrictEqual(r[3],{});continue;}
  const c=accNow.get(r[0]).content,kind=accNow.get(r[0]).kind,gpId=accNow.get(r[0]).gpId;
  if(kind==='EXPLANATION'){for(const t of pl.japaneseTerms(c.summaryEn))assert(c.summaryZhTW.includes(t),r[0]+' '+t);
-  if(!require('../web/data/v280-help.js').effective()&&['GP000041','GP000042'].includes(gpId))assert(/not generated for practice/.test(c.summaryEn),r[0]);
+  if(['GP000041','GP000042'].includes(gpId))assert(/not generated for practice/.test(c.summaryEn),r[0]);
   else assert.strictEqual(/not generated for practice/.test(c.summaryEn),gp.getById(gpId).generation==='detection-only',r[0]);}
  if(kind==='EXAMPLE'){assert(checks.kanaRunCheck(c.japanese,c.kana),r[0]+' kana');assert.deepStrictEqual(n3(c.japanese),[gpId],r[0]+' detection');
   // Every linked word (refreshed with the Japanese, or the draft's) is a Master entry whose stem is in the sentence.

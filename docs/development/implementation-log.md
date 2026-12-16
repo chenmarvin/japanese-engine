@@ -3340,3 +3340,12 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - `help-ui` accepts a bumped cache key.
 - **Cache keys:** grammar-patterns, grammar-engine, practice-engine, rule-explanation, planned-session, app and help-topics are bumped to 2800.
 - **Suite:** `npm test` passes (427 commands).
+
+## v2.80 — V280-HELP-SHEET-001 imported (2026-12-16)
+
+- **Decisions:** all 4 rows ACCEPT with notes. Row 1 (HT000076 English) is kept as drafted. Rows 2–4 use the owner's wording:
+  - HT000076 Chinese adds 要看～ for the Nによります frame;
+  - HT000077 English and Chinese explain that the paired noun is the affected noun, marked by が, and that other valid uses are recognised in sentences but not generated.
+- **Help text:** `web/data/v280-help-browser.js` now carries the accepted revisions, so HT000076/077 no longer say "not generated for practice".
+- **Tests:** the v2.10 review test treats its drafts as a frozen record. The live text is checked by `tests/v280-generators.test.js`.
+- **Suite:** `npm test` passes.

@@ -17,9 +17,13 @@ assert.strictEqual(T.accepted,true);
 {const hs=require('../web/data/v280-help.js'),help=require('../web/help-topics.js');
  assert.strictEqual(sheets.helpText(),fs.readFileSync(sheets.HELP_FILE,'utf8'),'v280-help-browser.js is stale');
  const acc=hs.effective();
- for(const r of hs.rows()){const t=help.getById(r.topicId)[r.field];assert(t.includes(acc?r.to:r.from),r.topicId+' '+r.field);}
- for(const r of hs.rows().filter(x=>x.field==='summaryEn'))for(const term of require('../web/data/usage-note-pipeline.js').japaneseTerms(r.to))
-  assert(hs.rows().find(x=>x.topicId===r.topicId&&x.field==='summaryZhTW').to.includes(term),r.topicId+' '+term);}
+ for(const r of acc||hs.rows()){const t=help.getById(r.topicId)[r.field];assert(t.includes(acc?r.to:r.from),r.topicId+' '+r.field);}
+ // Owner decisions 2026-12-16: all 4 ACCEPT; rows 2–4 in the owner's wording. No topic still says "not generated for practice".
+ assert(acc&&acc.length===4,'V280-HELP-SHEET-001 accepted');
+ for(const id of ['HT000076','HT000077'])assert(!/not generated for practice/.test(help.getById(id).summaryEn),id);
+ assert(help.getById('HT000077').summaryEn.includes('affected noun marked by が'));assert(help.getById('HT000076').summaryZhTW.includes('『依～而不同／要看～』'));
+ for(const r of acc.filter(x=>x.field==='summaryEn'))for(const term of require('../web/data/usage-note-pipeline.js').japaneseTerms(r.to))
+  assert(acc.find(x=>x.topicId===r.topicId&&x.field==='summaryZhTW').to.includes(term),r.topicId+' '+term);}
 assert.deepStrictEqual([...g.V280_IDS],V280);assert.deepStrictEqual({...g.V280_HELP},HT);
 assert.deepStrictEqual(Object.fromEntries(V280.map(id=>[id,[...g.V280_VARIANTS[id]]])),
  {GP000041:['F041-1','F041-2'],GP000042:['F042-1'],GP000053:['F053-1','F053-2'],GP000054:['F054-1','F054-2'],GP000059:['F059-1','F059-2'],GP000060:['F060-1','F060-2']});
