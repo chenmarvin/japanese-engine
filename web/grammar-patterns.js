@@ -85,7 +85,8 @@
   {id:'GP000067',key:'tabiNi',patternJa:'Vる／Nの＋たびに',labelZhTW:'每次～（都）',labelEn:'every time ~',jlpt:'N3',curriculumLevel:'N3-provisional',category:'repeated-occasion',inputType:'clause-pattern',inputFormId:null,attachmentRule:'Vる|noun+の+たびに',politeness:'neutral',generation:'generative'},
   {id:'GP000068',key:'saichuuNi',patternJa:'Vている／Nの＋最中に',labelZhTW:'正在～的時候（常被打斷）',labelEn:'right in the middle of ~ (often an interruption)',jlpt:'N3',curriculumLevel:'N3-provisional',category:'in-progress-interruption',inputType:'clause-pattern',inputFormId:null,attachmentRule:'Vている|noun+の+最中に',politeness:'neutral',generation:'generative'}
   ]);
-  function getById(id){return patterns.find(p=>p.id===id)||null;}
+  const byId=new Map(patterns.map(p=>[p.id,p]));
+  function getById(id){return byId.get(id)||null;}
   function getByKey(key){return patterns.find(p=>p.key===key)||null;}
   return Object.freeze({patterns,getById,getByKey});
 });

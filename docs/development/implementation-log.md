@@ -3349,3 +3349,17 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Help text:** `web/data/v280-help-browser.js` now carries the accepted revisions, so HT000076/077 no longer say "not generated for practice".
 - **Tests:** the v2.10 review test treats its drafts as a frozen record. The live text is checked by `tests/v280-generators.test.js`.
 - **Suite:** `npm test` passes.
+
+## v2.80 — F28-007 suite time (2026-12-16)
+
+- **Problem:** CI's "Run complete test suite" took 6 min 10 s on decf0bb, over the 6-minute target. The serial suite takes about 316 s locally.
+- **Parallel runner:** `scripts/run-tests.js` (`npm run test:ci`) runs every registered command from `package.json` `scripts.test` in its own process with N workers (`JE_TEST_JOBS`, default CPUs up to 8). It prints the full output of any failure.
+  - `npm test` stays serial and unchanged. The CI step switch to `npm run test:ci` waits for a token with the workflow scope (patch held locally); CI still runs `npm test`.
+  - Coverage is unchanged and no command is removed. Tests write only to mkdtemp directories, and the prepare() disk cache writes atomically.
+  - Local runs: 113 s with 8 jobs; 130 s and 136 s with 4 jobs (all pass, tree clean). `tests/v280-test-runner.test.js` pins the runner to the registry and CI.
+- **Slow tests fixed** (same results, less work):
+  - `v240`/`v250`/`v260-verb-limits.js` `masterVerbs()` memoized per process, as v2.70 does: `v270-base-patterns` 10.6 → 3.4 s;
+  - `v170-ai-proposal-recheck` refusal cases reuse the frozen full-entry reports: 14.7 → 2.4 s;
+  - the `v260-keigo` all-Master hash skips stack capture for the expected throws: 9.1 → 3.2 s;
+  - `grammar-patterns.js` `getById` uses a Map.
+- **Not kept:** a one-pass canonical stringifier for the editorial packet gave identical output but was slower, so it was reverted.

@@ -152,7 +152,11 @@ const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Obj
 const VERB=['V1','V2','V3'],vid=n=>'V'+String(n).padStart(6,'0');
 // The new verbs with their planned IDs. Before promotion: the effective entries (all 750 accepted, contiguous orders);
 // after promotion: Master V004501–V005250, which must agree.
-function masterVerbs(){
+// Computed once per process (as in v270-verb-limits.js, v2.80 F28-007): the effective entries and Master do not change
+// while it runs, and v270-base-patterns.js classes() reads these rows on every call.
+let verbsCache=null;
+function masterVerbs(){if(!verbsCache)verbsCache=freeze(computeVerbs());return verbsCache;}
+function computeVerbs(){
  const master=require('./master-vocabulary.js').entries.filter(e=>e.id>=FIRST&&e.id<=LAST);
  const eff=require('./v240-effective-entries.js').prepare().entries;
  if(eff.length!==750||eff.some((e,i)=>e.order!==i+1))throw new Error('v2.40 effective entries are not complete');
