@@ -3389,3 +3389,19 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **AC-04:** no verb was selected (the する-nouns are drafted as nouns), so no verb-limit rows are needed.
 - **Tests:** `tests/v280-selection.test.js`. The suite passes (430 commands, 95 s).
 - **Still to come:** promotion from V005995 onward, which needs the owner's authorization; the AC-05 fingerprint re-pin comes with promotion.
+
+## v2.80 — V280 review and usage sheets imported; two confirmation sheets issued (2026-12-16)
+
+- **V280-REVIEW-SHEET-001–004** (150 vocabulary entries): all ACCEPT, every row with a note.
+  - 30 "Accept with correction" notes are applied as given (`web/data/v280-owner-note-revisions.js` REVIEW). Examples: ピーマン, ピラフ, ファイル, フリー, フローリング, ボス, マーガリン, メロン, ライバル.
+  - Three changes need confirmation (CONFIRM), on **V280-VOCAB-CONFIRM-SHEET-001**:
+    - バレンタインデー: worded as a traditional tendency;
+    - ホームステイ: 住在寄宿家庭 as the primary zh gloss;
+    - パック: the reading ひとパック suggested in place of the note's いちパック.
+  - The confirmation sheet is named V280-VOCAB-CONFIRM-SHEET because V280-CONFIRM-SHEET-001/002 are the F28-004 renderings sheets, which `scripts/v280-sheets.js` numbers by counting files.
+  - Effective entries: 150 accepted, 30 revised, 0 blocked. Two guidance notes (ピアス, ポーズ) are recorded for later.
+- **V280-USAGE-SHEET-001** (25 usage notes): all ACCEPT with notes (`web/data/v280-usage-note-revisions.js`).
+  - Owner text is applied verbatim for 開く, ぶつかる and だけど, plus the exact substitutions for 滑る and ネガティブ. The other 16 notes confirm the drafts.
+  - Four notes have Claude-completed wording: 変える, 儲かる, 要る, 持ち上げる. They stay hidden (`v280-usage-confirm.js`, the v2.30 mechanism) until **V280-USAGE-CONFIRM-SHEET-001** is accepted.
+  - 21 notes are now learner-facing in `web/data/v280-usage-notes-browser.js`.
+- **Tests:** updated for the accepted state. The suite passes (430 commands).

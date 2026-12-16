@@ -50,12 +50,29 @@ const tab=ratification.parseCsv(ratification.toCsv(usage.prepareSheet({number:99
 const col=c=>usage.COLUMNS.indexOf(c);for(const r of tab.slice(1))r[col('owner_decision')]='ACCEPT';
 const csv=ratification.toCsv({rows:tab.slice(1).map(r=>Object.fromEntries(usage.COLUMNS.map((c,i)=>[c,r[i]])))},usage.COLUMNS);
 const acc={schema:usage.SCHEMA,decisions:usage.importSheet(csv,{reviewDate:'2026-12-16',source:empty}).entries};
-assert.strictEqual(usage.accepted(acc).length,25);
+const held=require('../web/data/v280-usage-confirm.js').held();
+assert.strictEqual(usage.accepted(acc).length,25-held.size);
 const ctx={};vm.createContext(ctx);ctx.globalThis=ctx;
 for(const f of ['v180','v200','v210','v230','v250','v260','v270'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..','web','data',f+'-usage-notes-browser.js'),'utf8'),ctx);
 const before=JSON.parse(JSON.stringify(ctx.JapaneseUsageNotes.notes));assert.strictEqual(Object.keys(before).length,671);
 vm.runInContext(usage.renderBrowser(acc),ctx);
-const after=ctx.JapaneseUsageNotes;assert.strictEqual(Object.keys(after.notes).length,696);
+const after=ctx.JapaneseUsageNotes;assert.strictEqual(Object.keys(after.notes).length,671+25-held.size);
 for(const [k,v] of Object.entries(before))assert.deepStrictEqual(JSON.parse(JSON.stringify(after.notes[k])),v);
-assert(after.byMaster.V000738.includes('UN000672'));assert.deepStrictEqual([...after.notes.UN000683.grammarRefs],['GP000041']);
+assert.deepStrictEqual([...after.notes.UN000683.grammarRefs],['GP000041']);
+// Owner review (V280-USAGE-SHEET-001, 2026-12-16): all 25 ACCEPT; owner replacement text applied verbatim; the four notes
+// whose wording Claude completed stay hidden until accepted on V280-USAGE-CONFIRM-SHEET-001.
+if(store.decisions.length){
+ const rev=require('../web/data/v280-usage-note-revisions.js'),live=new Map(usage.accepted().map(r=>[r.usageId,r]));
+ assert.strictEqual(store.decisions.length,25);assert.ok(store.decisions.every(d=>d.decision==='ACCEPT'&&d.ownerNote));
+ assert.deepStrictEqual([...rev.CONFIRM],['UN000672','UN000673','UN000676','UN000680']);
+ const cs=require('../web/data/v280-usage-confirm.js'),cstore=JSON.parse(fs.readFileSync(path.join(__dirname,'..','web','data','v280-owner-usage-confirm-decisions.json'),'utf8'));
+ if(!cstore.decisions.length){assert.deepStrictEqual([...cs.held()].sort(),[...rev.CONFIRM]);for(const id of rev.CONFIRM)assert.ok(!live.has(id),id);
+  const t=ratification.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V280-USAGE-CONFIRM-SHEET-001.csv'),'utf8'));
+  assert.deepStrictEqual(t.slice(1).map(c=>c[2]),[...rev.CONFIRM]);}
+ assert.strictEqual(live.size,25-cs.held().size);
+ assert.ok(live.get('UN000675').en.startsWith('開く (あく) is intransitive and describes opening'));
+ assert.ok(/在雪地路面上打滑/.test(live.get('UN000681').zhTW)&&/悲觀的/.test(live.get('UN000696').zhTW)&&/攝影中的負片/.test(live.get('UN000696').zhTW));
+ assert.ok(/禮貌會話也可用「ですが」/.test(live.get('UN000689').zhTW)&&/正面からぶつかる/.test(live.get('UN000686').en));
+ for(const r of live.values())for(const t of pl.japaneseTerms(r.en))assert(r.zhTW.includes(t),r.usageId+' '+t);
+}
 console.log('PASS: v2.80 usage notes UN000672–UN000696 drafted from the v2.70 owner notes; aligned; hidden until accepted; merge after UN000671');

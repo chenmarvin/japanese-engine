@@ -58,6 +58,9 @@ function prepare(){
   undrafted:0,notDraftedReasons:reasons,records,unresolvedPartners});
  return cache;
 }
-const REVISIONS=Object.freeze([]);
-const api=pipeline.create({version:'V280',prepare,store:storeData,revisionTable:REVISIONS,masterEntries});
+// Owner-note dispositions (V280-USAGE-SHEET-001, 2026-12-16): v280-usage-note-revisions.js. Notes whose wording Claude
+// completed from an owner note stay hidden until confirmed (v280-usage-confirm.js).
+const REVISIONS=require('./v280-usage-note-revisions.js').REVISIONS;
+const api=pipeline.create({version:'V280',prepare,store:storeData,revisionTable:REVISIONS,masterEntries,
+ held:()=>require('./v280-usage-confirm.js').held()});
 module.exports=Object.freeze({...api,TYPES:pipeline.TYPES,DECISIONS:pipeline.DECISIONS,COLUMNS:pipeline.COLUMNS,snapshot:pipeline.snapshot,FIRST_ID,STORE,REVISIONS,SOURCES,prepare});

@@ -35,4 +35,19 @@ assert.ok(drafts.prepare().drafts.every(d=>!/^V[123]$/.test(d.pos)));
 // Nothing is effective before the owner's decisions.
 const eff=require('../web/data/v280-effective-entries.js').prepare();
 if(!sheets.readStore().decisions.length)assert.strictEqual(eff.accepted,0);
+else{
+ // Owner review 2026-12-16: all 150 ACCEPT; 30 owner corrections applied as given; three changes wait on
+ // V280-VOCAB-CONFIRM-SHEET-001 (named apart from the F28-004 V280-CONFIRM-SHEET files).
+ assert.strictEqual(eff.accepted,150);assert.strictEqual(eff.revisedByNote,30);assert.strictEqual(eff.checks.blocked,0);
+ const notes=require('../web/data/v280-owner-note-revisions.js'),cs=require('../web/data/v280-confirm-sheets.js');
+ assert.strictEqual(Object.keys(notes.REVIEW).length,30);assert.strictEqual(notes.CONFIRM.length,3);
+ const e=w=>eff.entries.find(x=>x.headword===w);
+ assert.strictEqual(e('ピーマン').meanings['zh-TW'],'青椒（通常指綠色甜椒）');assert.strictEqual(e('ライバル').example.japanese,'彼とは高校時代からライバルです。');
+ assert.strictEqual(e('ファイル').example.japanese,'書類をファイルに入れて保管しました。');
+ const done=new Set(cs.readStore().decisions.map(d=>d.sourceRef));
+ if(!done.size){assert.deepStrictEqual(e('パック').pendingConfirmation,['V280-REVIEW-SHEET-001#20']);assert.strictEqual(e('パック').example.kana,'スーパーで たまごを いちパック かいました。');
+  const t=R.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V280-VOCAB-CONFIRM-SHEET-001.csv'),'utf8'));
+  assert.deepStrictEqual(t.slice(1).map(c=>c[2]),notes.CONFIRM.map(c=>c.ref));}
+ assert.ok(!fs.readdirSync(path.join(__dirname,'..','docs','reviews','owner-sheets')).some(f=>/^V280-CONFIRM-SHEET-00[3-9]/.test(f)),'vocabulary confirmations do not take renderings sheet numbers');
+}
 console.log('PASS: v2.80 150 selected from 2,534 candidates through candidate 3,453; 150 drafts, 0 blocked, 4 review sheets issued');
