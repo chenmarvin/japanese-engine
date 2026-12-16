@@ -25,16 +25,18 @@ const isVerbPos=v=>!v||!v.pos||['V1','V2','V3'].includes(v.pos);
 // limits, adjective items ～そうだ (GP000047); noun items are unchanged. Without the option, sessions are built exactly as before.
 // v2.30 F23-003 (OD-3 b): the five generative v2.30 N3 patterns join the same N3 option; default sessions are unchanged.
 // v2.50 F25-003: so do the four accepted on V250-GRAMMAR-SHEET-001 (GP000058, GP000062, GP000067, GP000068).
-const V210_IDS=Object.freeze([...(grammarEngine&&grammarEngine.V210_IDS?grammarEngine.V210_IDS:[]),...(grammarEngine&&grammarEngine.V230_IDS?grammarEngine.V230_IDS:[]),...(grammarEngine&&grammarEngine.V250_IDS?grammarEngine.V250_IDS:[])]);
+// v2.80 F28-004 (OD-3 (a)): so do the six v2.80 patterns; with the N3 option a noun item may also get the noun patterns its
+// accepted noun-class rows allow. Default sessions are unchanged.
+const V210_IDS=Object.freeze([...(grammarEngine&&grammarEngine.V210_IDS?grammarEngine.V210_IDS:[]),...(grammarEngine&&grammarEngine.V230_IDS?grammarEngine.V230_IDS:[]),...(grammarEngine&&grammarEngine.V250_IDS?grammarEngine.V250_IDS:[]),...(grammarEngine&&grammarEngine.V280_IDS?grammarEngine.V280_IDS:[])]);
 // v2.20 F22-006 (OD-5): the ten generative N5/N4 patterns join the default rotation for every learner: verb items may get
 // any of them the word takes (verb limits where the pattern needs a deliberate action), adjective items ～たら, ～ても and
 // (い-adjectives) ～ば. Default plans therefore change from v2.10 for the same history; recorded progress does not.
 const V220_IDS=Object.freeze(grammarEngine&&grammarEngine.V220_IDS?[...grammarEngine.V220_IDS]:[]);
-const v210Variants=id=>(grammarEngine&&grammarEngine.V210_VARIANTS&&grammarEngine.V210_VARIANTS[id])||(grammarEngine&&grammarEngine.V220_VARIANTS&&grammarEngine.V220_VARIANTS[id])||(grammarEngine&&grammarEngine.V230_VARIANTS&&grammarEngine.V230_VARIANTS[id])||(grammarEngine&&grammarEngine.V250_VARIANTS&&grammarEngine.V250_VARIANTS[id])||[null];
+const v210Variants=id=>(grammarEngine&&grammarEngine.V210_VARIANTS&&grammarEngine.V210_VARIANTS[id])||(grammarEngine&&grammarEngine.V220_VARIANTS&&grammarEngine.V220_VARIANTS[id])||(grammarEngine&&grammarEngine.V230_VARIANTS&&grammarEngine.V230_VARIANTS[id])||(grammarEngine&&grammarEngine.V250_VARIANTS&&grammarEngine.V250_VARIANTS[id])||(grammarEngine&&grammarEngine.V280_IDS&&grammarEngine.V280_IDS.includes(id)?grammarEngine.V280_VARIANTS[id]:null)||[null];
 const hasVariant=(id,n3)=>V220_IDS.includes(id)||(n3&&V210_IDS.includes(id));
 function v210Applies(v,id,variant){if(!v||!grammarEngine||!v210Limits||!v210Limits.limits)return false;try{grammarEngine.apply(v,id,{limits:v210Limits.limits,variant});return true;}catch(_){return false;}}
 const v210Usable=(v,id)=>v210Variants(id).some(x=>v210Applies(v,id,x));
-function grammarPool(v,n3){const base=isVerbPos(v)?GRAMMAR_IDS:NOMINAL_GRAMMAR_IDS;if(!v||v.pos==='N')return base;const v220=V220_IDS.filter(id=>v210Usable(v,id));if(!n3)return Object.freeze([...base,...v220]);return Object.freeze([...base,...v220,...V210_IDS.filter(id=>v210Usable(v,id))]);}
+function grammarPool(v,n3){const base=isVerbPos(v)?GRAMMAR_IDS:NOMINAL_GRAMMAR_IDS;if(!v||v.pos==='N')return n3&&v?Object.freeze([...base,...V210_IDS.filter(id=>v210Usable(v,id))]):base;const v220=V220_IDS.filter(id=>v210Usable(v,id));if(!n3)return Object.freeze([...base,...v220]);return Object.freeze([...base,...v220,...V210_IDS.filter(id=>v210Usable(v,id))]);}
 // The variant rotates with how often the pattern was practised or allocated, skipping variants the word does not take.
 function pickVariant(v,id,turn){const all=v210Variants(id);for(let k=0;k<all.length;k++){const x=all[(turn+k)%all.length];if(v210Applies(v,id,x))return x;}return null;}
 function applicableModes(v){if(!v||!v.pos)return['vocabulary','morphology','grammar'];if(['V1','V2','V3'].includes(v.pos))return['vocabulary','morphology','grammar'];if(['A-i','A-na','N'].includes(v.pos))return['vocabulary','morphology','grammar'];return['vocabulary'];}

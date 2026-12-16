@@ -12,14 +12,16 @@ const V=['V1','V2','V3'];
 const v210=gp.patterns.slice(36,48); // GP000049 onward are v2.30 (tests/v230-grammar-detection.test.js)
 assert.deepStrictEqual(v210.map(p=>[p.id,p.key]),sel.selected().map(s=>[s.gpId,s.key]));
 for(const p of v210){assert.strictEqual(p.curriculumLevel,'N3-provisional');assert(['generative','detection-only'].includes(p.generation));}
-assert.deepStrictEqual(v210.filter(p=>p.generation==='detection-only').map(p=>p.key),['niYotte','teAru','aidaNi']);
-assert.deepStrictEqual(new Set(v210.filter(p=>p.generation==='generative').map(p=>p.id)),new Set(g.V210_IDS));
+// v2.80 F28-004: Nによって (GP000041) and てある (GP000042) become generative from the accepted v2.80 tables (g.V280_IDS).
+assert.deepStrictEqual(v210.filter(p=>p.generation==='detection-only').map(p=>p.key),g.V280_IDS.length?['aidaNi']:['niYotte','teAru','aidaNi']);
+assert.deepStrictEqual(new Set(v210.filter(p=>p.generation==='generative').map(p=>p.id)),new Set([...g.V210_IDS,...g.V280_IDS.filter(id=>id<'GP000049')]));
 assert.strictEqual(gp.getByKey('niYotte').labelZhTW,'藉由～／依～而異／由於～／由～（動作者）');
 assert.strictEqual(gp.getByKey('teOku').labelZhTW,'事先～／先～好／讓～維持原狀');
 assert.strictEqual(gp.getByKey('aidaNi').patternJa,'Vている／Vる／Nの＋間／間に');
 assert.strictEqual(gp.getByKey('youNiNaru').patternJa,'Vる／Vない（可能形を含む）＋ようになる');
 // Detection-only patterns refuse generation.
-for(const id of g.V210_DETECTION_ONLY)assert.throws(()=>g.apply(w('書く',V),id),/detection-only/);
+// v2.80 F28-004: GP000041/042 are generated from the accepted v2.80 tables (tests/v280-generators.test.js); GP000043 stays detection-only.
+for(const id of g.V210_DETECTION_ONLY)if(!g.V280_IDS.includes(id))assert.throws(()=>g.apply(w('書く',V),id),/detection-only/);
 // Generation from controlled outputs.
 const s=(j,id,o,pos=V)=>{const r=g.apply(w(j,pos),id,o);return [r.surface,r.reading,r.inputFormId];};
 assert.deepStrictEqual(s('行く','GP000039',{variant:'negative',polite:true}),['行かないことがあります','いかないことがあります','CF003']);

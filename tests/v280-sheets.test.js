@@ -57,7 +57,16 @@ const S=k=>rd.rows().find(r=>r.key===k).sentences.map(x=>x.en);
 assert.deepStrictEqual(S('V000456:VIEWPOINT'),['It is important for me.','It is difficult for me.']);
 assert.deepStrictEqual(S('V005591'),['The plates have been laid out (on purpose).']);
 assert.deepStrictEqual(S('V000024:VIEWPOINT'),['It is important for my mother.','It is difficult for my mother.']);
-assert.strictEqual(rd.effective(),null,'drills wait for the confirmation sheet');
+// V280-CONFIRM-SHEET-001/002 (owner 2026-12-15): all 176 ACCEPT with notes; 18 corrections applied in the owner's wording.
+{const st=rd.status();assert.deepStrictEqual([st.rows,st.pending,st.dropped],[176,0,0]);const D=rd.DISPOSITIONS();
+ for(const e of rd.history())assert(e.decision==='ACCEPT'&&e.ownerNote&&D[e.sheetId+'#'+e.sheetRow].key===e.key,e.sheetId+'#'+e.sheetRow);
+ assert.strictEqual(Object.values(D).filter(x=>x.kind==='REVISED').length,Object.keys(rd.FIX).length);
+ const B=rd.byKey(),E=(k,i=0)=>B[k][i];
+ assert.strictEqual(E('V000713').en,'Flowers have been put on display as decoration (on purpose).');
+ assert.strictEqual(E('V001387').zh,'棉被已經拿出來晾曬，現在還晾著（有人特意這麼做）。');
+ assert.deepStrictEqual(B['V002125:TARGET'].map(x=>x.zh),['與對方相處時很有禮貌。','與對方相處時很友善。']);
+ assert.strictEqual(E('V000107:CHANGE').en,'It changes over time.');assert.strictEqual(E('V000569:VIEWPOINT',1).en,'It is difficult for me personally.');
+ assert.strictEqual(E('V000550:VARIES_BY').en,R.find(r=>r.key==='V000550:VARIES_BY').sentences[0].en,'confirmed rows keep the rendering');}
 // Synthetic decisions through the real importer: ACCEPT keeps, REJECT drops, ACCEPT with a note holds the table open,
 // ambiguous answers and re-imports are refused.
 {const s=nc.prepareSheet({number:99,source:nc.empty()}),dec=(r,i)=>({...r,owner_decision:i===0?'REJECT':'ACCEPT'});
@@ -72,4 +81,4 @@ assert.strictEqual(rd.effective(),null,'drills wait for the confirmation sheet')
  assert.deepStrictEqual({...te.byVerb({schema:te.SCHEMA,decisions:ti.entries}).V000125},{objectId:'V000149',object:'窓',objectKana:'まど',te:'開けて',teKana:'あけて',pre:'',preKana:'',mid:'',midKana:'',variantOf:null});}
 // Master is untouched.
 assert.strictEqual(M.entries.length,5994);assert.strictEqual(M.corpusId,'JE-MASTER-VOCABULARY-N3-5994');
-console.log('v2.80 side tables: '+frames.length+' frames, '+rows.length+' noun-class rows, '+tr.length+' てある rows accepted; '+R.length+' renderings on V280-CONFIRM-SHEET ('+rd.status().pending+' open)');
+console.log('v2.80 side tables: '+frames.length+' frames, '+rows.length+' noun-class rows, '+tr.length+' てある rows accepted; '+R.length+' renderings accepted');

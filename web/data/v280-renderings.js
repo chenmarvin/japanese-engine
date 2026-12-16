@@ -75,11 +75,42 @@ function rows(){
  if(extra.length)throw new Error('Renderings for rows not accepted: '+extra.join());
  return cache;
 }
-const DISPOSITIONS=Object.freeze({});
+// Owner decisions 2026-12-15 on V280-CONFIRM-SHEET-001/002: all 176 ACCEPT with notes. Every note was read; the corrections
+// are below, in the owner's wording (en/zh: the full sentences, one per frame of the row, replacing the rendered ones; a
+// missing entry keeps the rendered sentence). The other notes confirm the row: "on purpose" and the Chinese
+// 「（有人特意這麼做）」 are teaching glosses, not required in every idiomatic translation, and imply no permanence.
+const FIX=Object.freeze({
+ V000135:{n:'1#4',zh:['鑰匙已經放在桌上了，現在還在那裡（有人特意這麼做）。']},
+ V000713:{n:'1#8',enPhrase:'Flowers / put on display as decoration',zhPhrase:'花 / 擺放作為裝飾',en:['Flowers have been put on display as decoration (on purpose).'],zh:['花已經擺放好作為裝飾，現在還擺在那裡（有人特意這麼做）。']},
+ V000179:{n:'1#9',zh:['瓶子裡已經裝好水了，水還在瓶裡（有人特意這麼做）。']},
+ V001387:{n:'1#22',zhPhrase:'棉被 / 拿出來晾曬',zh:['棉被已經拿出來晾曬，現在還晾著（有人特意這麼做）。']},
+ V002808:{n:'1#38',zhPhrase:'便條 / 留下',zh:['有人特意留下了一張便條，便條現在還在那裡。']},
+ 'V001032:VARIES_BY':{n:'1#52',zhPhrase:'日期',zh:['依日期而不同。','要看日期。']},
+ 'V000569:VIEWPOINT':{n:'2#29',enPhrase:'me personally',zhPhrase:'我自己',en:['It is important for me personally.','It is difficult for me personally.'],zh:['對我自己來說很重要。','對我自己來說很難。']},
+ 'V000905:COMPANION':{n:'2#44',enPhrase:'my senior classmates or colleagues',en:['I spent time with my senior classmates or colleagues.']},
+ 'V003268:COMPANION':{n:'2#45',enPhrase:'my junior classmates or colleagues',en:['I spent time with my junior classmates or colleagues.']},
+ 'V002401:CHANGE':{n:'2#56',en:['It changes with age.']},
+ 'V000107:CHANGE':{n:'2#58',en:['It changes over time.']},
+ 'V000435:CHANGE':{n:'2#59',en:['It changes as the years go by.']},
+ 'V002116:CHANGE':{n:'2#61',en:['It changes as one grows.']},
+ 'V002673:CHANGE':{n:'2#62',en:['It changes over time.']},
+ 'V003996:CHANGE':{n:'2#63',en:['It changes over the years.']},
+ 'V002125:TARGET':{n:'2#70',zh:['與對方相處時很有禮貌。','與對方相處時很友善。']},
+ 'V005168:TARGET':{n:'2#82',enPhrase:'people senior to them',zhPhrase:'長輩或地位較高的人',en:['They are polite toward people senior to them.'],zh:['對長輩或地位較高的人很有禮貌。']}});
+function revised(r,x){
+ const pick=(arr,i,v)=>arr&&arr[i]!==undefined?arr[i]:v;
+ if((x.en&&x.en.length!==r.sentences.length)||(x.zh&&x.zh.length!==r.sentences.length))throw new Error('Fix does not match the frames of '+r.key);
+ return Object.freeze({en:x.enPhrase||r.en,zh:x.zhPhrase||r.zh,sentences:Object.freeze(r.sentences.map((s,i)=>Object.freeze({...s,en:pick(x.en,i,s.en),zh:pick(x.zh,i,s.zh)})))});
+}
+let DISP=null;
+const DISPOSITIONS=()=>DISP||(DISP=(()=>{const R=rows();
+ const changed=Object.fromEntries(Object.entries(FIX).map(([k,x])=>{const r=R.find(y=>y.key===k);if(!r)throw new Error('No rendering row '+k);
+  return [k,{kind:'REVISED',row:revised(r,x),note:'V280-CONFIRM-SHEET-00'+x.n+': owner correction.'}];}));
+ return table.inSheetOrder(R,r=>r.key,[['V280-CONFIRM-SHEET-001',0,88],['V280-CONFIRM-SHEET-002',88,88]],changed);})());
 const sheet=table.create({name:'rendering',schema:'V280-OWNER-RENDERING-DECISIONS-1',sheetPrefix:'V280-CONFIRM-SHEET',store:path.join(__dirname,'v280-owner-rendering-decisions.json'),
  key:r=>r.key,snap:r=>r.sentences.map(s=>[s.japanese,s.en,s.zh]),rows,dispositions:DISPOSITIONS,
  columns:[['kind',r=>r.kind],['key',r=>r.key],['word',r=>r.word],['en_phrase',r=>r.en],['zh_phrase',r=>r.zh],
   ['japanese',r=>r.sentences.map(s=>s.japanese).join(' ／ ')],['en',r=>r.sentences.map(s=>s.en).join(' / ')],['zh_tw',r=>r.sentences.map(s=>s.zh).join(' ／ ')]]});
 // key → sentences [{frameId, japanese, reading, en, zh}]; null until the confirmation sheet is decided.
 function byKey(source){const eff=sheet.effective(source);if(!eff)return null;return Object.freeze(Object.fromEntries(eff.map(r=>[r.key,r.sentences])));}
-module.exports=Object.freeze({...sheet,NP,TE,DISPOSITIONS,drafter,rows,byKey});
+module.exports=Object.freeze({...sheet,NP,TE,FIX,DISPOSITIONS,drafter,rows,byKey});

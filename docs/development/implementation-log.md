@@ -3314,3 +3314,29 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - Issued on V280-CONFIRM-SHEET-001 and 002 (88 rows each).
   - The drills generate only after these are accepted.
 - **Test:** `tests/v280-sheets.test.js` now covers the accepted branch. `npm test` passes.
+
+## v2.80 — confirmation sheets imported; F28-004 generators (2026-12-15/16)
+
+- **Confirmation sheets:** V280-CONFIRM-SHEET-001/002 imported, 176 ACCEPT with notes.
+  - 18 corrections applied in the owner's wording (`FIX` in `web/data/v280-renderings.js`):
+    - **Chinese overrides:** 置く, 飾る, 入れる, 干す and 残す; 日 → 日期; 相手 → 與對方相處時…;
+    - **English:** 自分 → me personally (我自己); 先輩/後輩 → senior/junior classmates or colleagues; 目上の人 → people senior to them (長輩或地位較高的人); idiomatic English for the Nと共に変わります rows (with age, over time, as the years go by, as one grows, over the years).
+  - The other notes confirm the rows. "On purpose" and （有人特意這麼做） are teaching glosses.
+- **Browser bundle:** `web/data/v280-noun-patterns-browser.js` (`node scripts/v280-sheets.js browser`) holds the accepted frames, noun classes, てある rows and renderings. It records accepted:false until all four tables are accepted. A test checks that it is reproducible.
+- **Grammar Engine** (`applyV280`; `V280_IDS`, `V280_VARIANTS` (frame IDs), `V280_HELP`):
+  - generates GP000041, 042, 053, 054, 059 and 060;
+  - refuses words without an accepted row and frames the noun does not take;
+  - builds てある on controlled CF009; an accepted spelling change must keep CF009's reading; 付ける is refused as a spelling variant of つける;
+  - leaves `applyAll` (default outputs) unchanged.
+  - `grammar-patterns.js`: the six patterns are now `generation:'generative'`. The GP000001–048 registry pin is kept: the test maps the two changed fields back.
+- **Practice:**
+  - The prompt names the frame with its accepted translation, for example 目上の人に対して丁寧です（They are polite toward people senior to them.）. The answer accepts the reading.
+  - Rule Explanations use HT000076, 077, 112, 113, 118 and 119.
+  - The N3 session option adds the patterns, including for noun items. Default sessions are unchanged.
+- **Help:** HT000076 and HT000077 still say "not generated for practice". Claude's replacement sentences are on V280-HELP-SHEET-001 (4 rows, `web/data/v280-help.js`, overlay `web/data/v280-help-browser.js`, empty until accepted).
+- **Tests:**
+  - new `tests/v280-generators.test.js`: all 221 noun drills and 37 てある drills, refusals, prompts, Rule Explanations, N3 sessions, the page;
+  - count or set updates for the six newly generative patterns in seven v2.10–v2.50 tests (no hash re-pinned);
+  - `help-ui` accepts a bumped cache key.
+- **Cache keys:** grammar-patterns, grammar-engine, practice-engine, rule-explanation, planned-session, app and help-topics are bumped to 2800.
+- **Suite:** `npm test` passes (427 commands).
