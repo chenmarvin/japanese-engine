@@ -3433,6 +3433,6 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Release candidate:** `75d74599` (version 2.80.0).
 - **`npm test`** (serial): 431 commands, all pass, 250 s locally. **`npm run test:ci`:** 431/431.
 - **Local verifier:** `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at e7c52856f8ec6a5f8577a66c41642795fd6c6122"), in the clean checkout; `e7c5285` differs from `75d74599` only in the release notes.
-- **Open:** AC-F28-007-03. CI's serial suite step took 6 min 10 s on `decf0bb`; the switch to `npm run test:ci` waits for a token with the `workflow` scope.
-- **Release notes:** `docs/releases/v2.80.0.md` complete, apart from the release status line and the CI run.
+- **GitHub CI:** run 49765731501 passes on `9061093` (release PR #113, docs-only difference from `75d74599`); the serial suite step took 3 min 13 s, so AC-F28-007-03 is met on this run. An earlier run on `decf0bb` took 6 min 10 s for the same step, so the switch to `npm run test:ci` (needs a token with the `workflow` scope) stays a recommended follow-up.
+- **Release notes:** `docs/releases/v2.80.0.md` complete, apart from the release status line.
 - **Next:** the release PR from `feature/v2.80-noun-patterns`; merges (requirements PR #112 and the release PR), tag `v2.80.0` and the GitHub Release each need explicit owner approval.
