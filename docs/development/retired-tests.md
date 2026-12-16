@@ -130,3 +130,5 @@ To re-check, run `node <file>` for each file listed here. A file that changes ca
 - `tests/v250-version-identity.test.js` pins package version 2.50.0. It was replaced by `tests/v260-version-identity.test.js` at v2.60.0 (2026-12-14, owner approval of the version change).
 
 - `tests/v260-version-identity.test.js` pins package version 2.60.0. It was replaced by `tests/v270-version-identity.test.js` at v2.70.0 (2026-12-15, owner approval of the version change).
+
+- `tests/v270-version-identity.test.js` pins package version 2.70.0. It was replaced by `tests/v280-version-identity.test.js` at v2.80.0 (2026-12-16, owner approval of the version change).

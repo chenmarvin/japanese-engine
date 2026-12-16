@@ -3420,3 +3420,9 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Promotion:** `scripts/v280-promote.js --authorized` (rehearsed on a copy first) wrote `web/data/n3-batch013-v280.js` and `n3-batch013-v280-examples.js` and wired them into `master-vocabulary.js` and `web/index.html`. Master is 6,144 words (`JE-MASTER-VOCABULARY-N3-6144`); developmentExpansion v2.80.0 V005995–V006144, previousExpansion v2.70.0.
 - **AC-05:** `tests/v280-promotion.test.js` checks the batch against the package, owner corrections and confirmed wording in Master, progress/goals/plans/sessions over 6,144 words, and pins the default Planned Sessions fingerprint over 6,144 words (`db96b832…`). The v2.70 pin over V000001–V005994 is unchanged.
 - **Tests bound or re-counted:** `tests/helpers/current-corpus.js` (`promotedV280`, 6,144), `master-vocabulary`, `v190-n3-level-app` (+149 N3), `v260-recorded-words`, `v270-promotion` (bound to V005994), `v280-sheets` (Master size from the corpus helper).
+
+## v2.80 — R28-003 version identity 2.80.0 (2026-12-16)
+
+- **Owner approval:** asked "Do you want me to change the app's version to 2.80.0 on the feature branch?"; the owner answered "Yes".
+- **Changed:** `package.json` reads 2.80.0, and the three browser labels in `web/index.html` (title, header, footer) read v2.80.0.
+- **Test:** `tests/v280-version-identity.test.js` replaces `tests/v270-version-identity.test.js`, which is listed in `retired-tests.md`.
