@@ -3363,3 +3363,15 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - the `v260-keigo` all-Master hash skips stack capture for the expected throws: 9.1 → 3.2 s;
   - `grammar-patterns.js` `getById` uses a Map.
 - **Not kept:** a one-pass canonical stringifier for the editorial packet gave identical output but was slower, so it was reverted.
+
+## v2.80 — F28-006 usage notes drafted; V280-USAGE-SHEET-001 issued (2026-12-16)
+
+- **Pool** (`web/data/v280-usage-notes.js`, reproducible): every owner note on the v2.70 review, class, base-pattern, verb-limit and confirmation sheets that contrasts or distinguishes (a cue word) and names another Japanese word or form than the row's headword. That gives 106 notes. The v2.70 Help and usage sheets are left out, since those notes concern text already published.
+- **Drafted:** 32 pool notes, into 25 usage notes, UN000672–UN000696 (`web/data/v280-usage-note-drafts.js`, Claude Opus 5.5, 2026-12-16):
+  - 変える／変わる (and 帰る etc.); 儲かる／儲ける; 転がる (not 横になる); 開く（あく）／開ける; 要る (not 要っている; 居る); ある (あります, not 合っています);
+  - ～てもいい for accepting an outcome (on いい, GP000004); お世話になる; 持ち上げる (flatter; 持ち上げられる); 滑る; なくす／無くす; よる／寄る (GP000041);
+  - 見逃す; こだわる; ぶつかる; 鮭 (さけ／しゃけ; 酒); おやじ; だけど／しかし; 安物; スナック; トレーナー; シュークリーム; ハンバーグ; ドラッグストア; ネガティブ／ネガ.
+  - Each cites its source notes, links its Master word and partners, and carries grammarRefs where a pattern exists.
+- **Not drafted, with recorded reasons:** 74 notes (GLOSS, SPELLING, HOMOPHONE, DRILL, COVERED). Covered by existing notes: UN000670, UN000053, UN000230, UN000562, UN000646, UN000319.
+- **Issued:** V280-USAGE-SHEET-001 (25 rows). `web/data/v280-usage-notes-browser.js` is empty until the sheet is accepted, and loads after v2.70's.
+- **Tests:** `tests/v280-usage-notes.test.js`. The suite passes (429 commands, parallel runner, 89 s).
