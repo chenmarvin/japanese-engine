@@ -3264,3 +3264,11 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Tag:** annotated tag `v2.70.0` on `e3902e4`.
 - **GitHub Release:** "Japanese Engine v2.70.0 — verb drill correctness and everyday vocabulary", published from `docs/releases/v2.70.0.md` and marked latest.
 - **This record:** branch `docs/v2.70.0-release-record`. Merging it needs owner approval.
+
+## v2.80 — requirements draft (2026-12-15)
+
+- **Owner:** "Approve", clarified by question as "Both". (1) The HT000012/013/015 wording change to 「例如部分非意志動詞（如X）」 is approved and carried into v2.80 as F28-001. (2) Claude drafts the v2.80 requirements.
+- **Draft:** `docs/requirements/v2.80-requirements.md` on branch `feature/v2.80-requirements`, baseline main @ `0c6c5e1`.
+- **Theme:** the first N3 noun-pattern generators (GP000041, 053, 054, 059, 060 from an owner-ratified noun-class side table, and GP000042 てある from a result-state flag), the last spec1 ∪ gai1 vocabulary batch, and usage notes from the v2.70 owner notes.
+- **Owner decisions:** OD-1 to OD-7, with Claude's recommendations. The draft needs owner approval.
+- **Approved 2026-12-15:** the owner answered "Approve" to "Do you approve the v2.80 requirements with my recommendations for OD-1 to OD-7?". Every recommendation is accepted, including OD-5 (b), 150 words.
