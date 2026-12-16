@@ -3412,3 +3412,11 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **V280-USAGE-CONFIRM-SHEET-001:** 4 ACCEPT (UN000672 変える, 673 儲かる, 676 要る, 680 持ち上げる). The owner noted that the blank zh column for UN000680 means the draft zh stays unchanged, which is what the revision does. All 25 notes are learner-facing; the browser bundle is regenerated.
 - **Tests:** `v280-selection` and `v280-usage-notes` gained confirmed-state branches.
 - No V280 owner sheet is open. Next: promotion of the 150 words from V005995 onward (needs authorization).
+
+## v2.80 — 150 words promoted into Master (2026-12-16)
+
+- **Authorization:** asked "Do you want me to add the 150 new words to the vocabulary list as entries V005995 to V006144?", the owner answered "Yes, promote the 150 words" (2026-12-16).
+- **Package:** `web/data/v280-promotion.js` (the shared `promotion-pipeline.js`; duplicates checked against V000001–V005994): 150/150 ready, 0 blockers; levels N3 149, N4 1 (ヨーロッパ, `N4-gap-provisional`, 欧羅巴 kept for search only). POS: 138 N, 10 A-na, 2 ADV; no verbs, so no verb-limit sheet.
+- **Promotion:** `scripts/v280-promote.js --authorized` (rehearsed on a copy first) wrote `web/data/n3-batch013-v280.js` and `n3-batch013-v280-examples.js` and wired them into `master-vocabulary.js` and `web/index.html`. Master is 6,144 words (`JE-MASTER-VOCABULARY-N3-6144`); developmentExpansion v2.80.0 V005995–V006144, previousExpansion v2.70.0.
+- **AC-05:** `tests/v280-promotion.test.js` checks the batch against the package, owner corrections and confirmed wording in Master, progress/goals/plans/sessions over 6,144 words, and pins the default Planned Sessions fingerprint over 6,144 words (`db96b832…`). The v2.70 pin over V000001–V005994 is unchanged.
+- **Tests bound or re-counted:** `tests/helpers/current-corpus.js` (`promotedV280`, 6,144), `master-vocabulary`, `v190-n3-level-app` (+149 N3), `v260-recorded-words`, `v270-promotion` (bound to V005994), `v280-sheets` (Master size from the corpus helper).

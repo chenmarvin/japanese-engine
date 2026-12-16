@@ -79,6 +79,6 @@ assert.deepStrictEqual(S('V000024:VIEWPOINT'),['It is important for my mother.',
  assert.throws(()=>nc.importSheet(nc.toCsv({...s,rows:s.rows.map(r=>({...r,owner_decision:'ACCEPT'}))}),{reviewDate:'2026-12-15',source:st}),/already imported/);
  const t=te.prepareSheet({number:99,source:te.empty()}),ti=te.importSheet(te.toCsv({...t,rows:t.rows.map(r=>({...r,owner_decision:'ACCEPT'}))}),{reviewDate:'2026-12-15',source:te.empty()});
  assert.deepStrictEqual({...te.byVerb({schema:te.SCHEMA,decisions:ti.entries}).V000125},{objectId:'V000149',object:'窓',objectKana:'まど',te:'開けて',teKana:'あけて',pre:'',preKana:'',mid:'',midKana:'',variantOf:null});}
-// Master is untouched.
-assert.strictEqual(M.entries.length,5994);assert.strictEqual(M.corpusId,'JE-MASTER-VOCABULARY-N3-5994');
+// The side tables leave Master untouched: its size changes only by promotion (v2.80: 150 words, tests/v280-promotion.test.js).
+const C=require('./helpers/current-corpus.js');assert.strictEqual(M.entries.length,C.count);assert.strictEqual(M.corpusId,C.corpusId);
 console.log('v2.80 side tables: '+frames.length+' frames, '+rows.length+' noun-class rows, '+tr.length+' てある rows accepted; '+R.length+' renderings accepted');

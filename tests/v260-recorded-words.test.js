@@ -48,7 +48,8 @@ const C=require('./helpers/current-corpus.js');assert(C.promotedV260,'v2.60 batc
 // Bound to V000001–V005744 once v2.70 is promoted (the v2.70 words are checked in tests/v270-promotion.test.js).
 const MV=require('../web/data/master-vocabulary.js'),added=master.filter(e=>e.id>'V005740'&&e.id<='V005744');
 assert.strictEqual(master.filter(e=>e.id<='V005744').length,5744);if(!C.promotedV270)assert.strictEqual(MV.corpusId,'JE-MASTER-VOCABULARY-N3-5744');
-assert.deepStrictEqual({...(C.promotedV270?MV.previousExpansion:MV.developmentExpansion)},{version:'v2.60.0',level:'N3',firstId:'V005741',lastId:'V005744',count:4,targetCount:5744});
+// After v2.80 the v2.60 metadata is no longer development or previous; its records stay bound below.
+if(!C.promotedV280)assert.deepStrictEqual({...(C.promotedV270?MV.previousExpansion:MV.developmentExpansion)},{version:'v2.60.0',level:'N3',firstId:'V005741',lastId:'V005744',count:4,targetCount:5744});
 assert.deepStrictEqual(added,pkg.records.map(r=>r.entry),'Master batch equals the gated package');
 assert.deepStrictEqual(added.map(e=>e.id+' '+e.japanese+' '+e.reviewRef),['V005741 夏バテ V260-REVIEW-SHEET-001#1','V005742 とんかつ V260-REVIEW-SHEET-001#2','V005743 損する V260-REVIEW-SHEET-001#3','V005744 得する V260-REVIEW-SHEET-001#4']);
 assert.strictEqual(new Set(master.map(e=>e.japanese+'|'+e.kana)).size,master.length,'no headword-and-reading duplicate');
