@@ -66,7 +66,7 @@ if(C.promotedV270){
  // Bound to V000001–V005994 once v2.80 is promoted (the v2.80 words are checked in tests/v280-promotion.test.js).
  assert.strictEqual(all.length,5994);if(!C.promotedV280){assert.strictEqual(C.count,5994);assert.strictEqual(master.corpusId,'JE-MASTER-VOCABULARY-N3-5994');}
  const v270Meta={version:'v2.70.0',level:'N3',firstId:'V005745',lastId:'V005994',count:250,targetCount:5994};
- assert.deepStrictEqual({...(C.promotedV280?master.previousExpansion:master.developmentExpansion)},v270Meta);
+ if(!C.promotedV290)assert.deepStrictEqual({...(C.promotedV280?master.previousExpansion:master.developmentExpansion)},v270Meta);
  if(!C.promotedV280)assert.deepStrictEqual({...master.previousExpansion},{version:'v2.60.0',level:'N3',firstId:'V005741',lastId:'V005744',count:4,targetCount:5744});
  assert.strictEqual(new Set(all.map(e=>e.id)).size,5994);assert.strictEqual(new Set(all.map(e=>e.japanese+'|'+e.kana)).size,5994,'no headword-and-reading duplicate');
  // The batch is the builder's output; existing IDs are untouched.

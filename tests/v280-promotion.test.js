@@ -19,14 +19,15 @@ const t=fs.mkdtempSync(path.join(os.tmpdir(),'v280-wire-'));fs.mkdirSync(path.jo
 fs.copyFileSync(path.join(__dirname,'..','web','index.html'),path.join(t,'web','index.html'));
 fs.copyFileSync(path.join(__dirname,'..','web','data','master-vocabulary.js'),path.join(t,'web','data','master-vocabulary.js'));
 promote.wire(t);assert(fs.readFileSync(path.join(t,'web','index.html'),'utf8').includes('<script src="data/n3-batch013-v280.js"></script>'));
-assert(fs.readFileSync(path.join(t,'web','data','master-vocabulary.js'),'utf8').includes("corpusId:'JE-MASTER-VOCABULARY-N3-6144'"));
+assert(fs.readFileSync(path.join(t,'web','data','master-vocabulary.js'),'utf8').includes('n3-batch013-v280.js'));
 fs.rmSync(t,{recursive:true,force:true});
 // --- After promotion ---
 const C=require('./helpers/current-corpus.js');assert(C.promotedV280,'v2.80 batch promoted');
 const master=require('../web/data/master-vocabulary.js'),all=master.entries.filter(e=>e.id<='V006144');
-assert.strictEqual(all.length,6144);assert.strictEqual(C.count,6144);assert.strictEqual(master.corpusId,'JE-MASTER-VOCABULARY-N3-6144');
-assert.deepStrictEqual({...master.developmentExpansion},{version:'v2.80.0',level:'N3',firstId:'V005995',lastId:'V006144',count:150,targetCount:6144});
-assert.deepStrictEqual({...master.previousExpansion},{version:'v2.70.0',level:'N3',firstId:'V005745',lastId:'V005994',count:250,targetCount:5994});
+// Bound to V000001–V006144 once v2.90 is promoted (the v2.90 words are checked in tests/v290-promotion.test.js).
+assert.strictEqual(all.length,6144);if(!C.promotedV290){assert.strictEqual(C.count,6144);assert.strictEqual(master.corpusId,'JE-MASTER-VOCABULARY-N3-6144');}
+assert.deepStrictEqual({...(C.promotedV290?master.previousExpansion:master.developmentExpansion)},{version:'v2.80.0',level:'N3',firstId:'V005995',lastId:'V006144',count:150,targetCount:6144});
+if(!C.promotedV290)assert.deepStrictEqual({...master.previousExpansion},{version:'v2.70.0',level:'N3',firstId:'V005745',lastId:'V005994',count:250,targetCount:5994});
 assert.strictEqual(new Set(all.map(e=>e.id)).size,6144);assert.strictEqual(new Set(all.map(e=>e.japanese+'|'+e.kana)).size,6144,'no headword-and-reading duplicate');
 const batch=require('../web/data/n3-batch013-v280.js'),exb=require('../web/data/n3-batch013-v280-examples.js');
 const plain=x=>JSON.parse(JSON.stringify(x));

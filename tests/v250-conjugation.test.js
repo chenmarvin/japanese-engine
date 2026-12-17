@@ -36,7 +36,9 @@ assert.deepStrictEqual(verbs.filter(e=>cj.isHonorificAru(e)).map(e=>e.id),['V000
 assert.deepStrictEqual(verbs.filter(e=>/て(来る|くる|行く|いく)$/.test(e.japanese)).map(e=>e.id),[]);
 {const later=master.filter(e=>e.id>'V005250'&&['V1','V2','V3'].includes(e.pos));
  if(later.length){assert.deepStrictEqual(later.filter(e=>cj.isHonorificAru(e)).map(e=>e.japanese),['なさる']);
-  assert.deepStrictEqual(later.filter(e=>/て(来る|くる|行く|いく)$/.test(e.japanese)).map(e=>e.japanese),['連れて行く','連れてくる','やってくる']);
+  assert.deepStrictEqual(later.filter(e=>/て(来る|くる|行く|いく)$/.test(e.japanese)).map(e=>e.japanese),['連れて行く','連れてくる','やってくる',
+   // v2.90 (owner-accepted, promoted 2026-12-17): conjugate like 来る／行く (tests/v290-promotion.test.js).
+   ...(require('./helpers/current-corpus.js').promotedV290?['持ってくる','ついていく','ついてくる']:[])]);
   const kv=later.find(e=>e.japanese==='恋する');assert.strictEqual(cj.generate(kv).find(f=>f.id==='CF010').surface,'恋できる');}}
 assert(!cj.isHonorificAru({id:'X',japanese:'めくる',kana:'めくる',pos:'V1'}),'ending ～る alone does not qualify');
 assert(!cj.isHonorificAru({id:'X',japanese:'なさる',kana:'なさる',pos:'V3'}),'only V1 records qualify');

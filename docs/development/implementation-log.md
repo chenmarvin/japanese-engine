@@ -3598,3 +3598,32 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - an N3 list: no licence evidence in the repository;
   - a corpus frequency list: nothing in the repository.
 - For each option the note records what the owner would need to provide.
+
+## v2.90 — 268 words promoted into Master (2026-12-17)
+
+- **Authorization:** asked "Do you authorize promoting the 268 accepted v2.90 words into the Master Vocabulary as V006145–V006412?", the owner answered "Yes" (2026-12-17). Recorded in the header of `scripts/v290-promote.js`.
+- **Package:** `web/data/v290-promotion.js` uses the shared `promotion-pipeline.js` and checks duplicates against V000001–V006144.
+  - 268/268 ready, 0 blockers.
+  - Levels: N3 245, N4 16, N5 7 (会社員 at N5, as confirmed).
+  - POS: 181 N, 24 verbs (12 V1, 10 V2, 2 V3), 19 ADV, 13 Expression, 8 EXP, 7 CONJ, 7 A-na, 5 A-i, 2 Prenoun, 2 PRON.
+- **Promotion:**
+  - **Rehearsal:** rehearsed on a copy first. The real run of `scripts/v290-promote.js --authorized` matches it byte for byte.
+  - **Files:** it wrote `web/data/n3-batch014-v290.js` and `n3-batch014-v290-examples.js` and wired them into `master-vocabulary.js` and `web/index.html`.
+  - **Corpus:** Master is 6,412 words (`JE-MASTER-VOCABULARY-N3-6412`). developmentExpansion is v2.90.0 (V006145–V006412, 268); previousExpansion is v2.80.0.
+- **Source-pair exception (並べ替える, V006395):** kept on its confirmation row, as for the v2.40/v2.50 waivers.
+  - The row is `waive SOURCE_PAIR_MISSING`, `waiveExact`, and the test checks it is the only one.
+  - The record keeps its provenance: `sourceRef Source006:2394230` and `reviewRef V290-REVIEW-SHEET-007#11`.
+  - Master has no field for check exceptions, and none was added.
+- **New test:** `tests/v290-promotion.test.js` checks:
+  - that the batch equals the package and is reproducible;
+  - that the 54 owner corrections and 38 confirmed changes are in Master;
+  - that the 24 verbs and 12 adjectives conjugate (うまくいく, ついていく, 持ってくる and ついてくる keep 行く／来る forms);
+  - that progress, goals, plans and sessions work over 6,412 words, with earlier mastery unchanged.
+  - It also pins the default Planned Sessions fingerprint over 6,412 words (`d5de8849…`); no N3 pattern appears by default.
+- **Tests bound or re-counted:**
+  - `tests/helpers/current-corpus.js` gains `promotedV290` (6,412).
+  - `master-vocabulary` and `v190-n3-level-app` (+245 N3) follow the new counts.
+  - `v270-promotion` and `v280-promotion` are bound to their own corpora; the v2.80 pin stays on V000001–V006144.
+  - `v250-conjugation` adds 持ってくる, ついていく and ついてくる to the closed compound 来る／行く list.
+- **Verbs:** the limited patterns refuse the 24 new verbs until their verb-limit rows are accepted; the base patterns take them like any unclassified verb. The verb-limit sheet follows.
+- **Suite:** 436 commands pass.
