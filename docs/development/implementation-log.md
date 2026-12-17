@@ -3708,3 +3708,18 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Added:** `NOTICE.md` with the EDRDG JMdict attribution (CC BY-SA 4.0) and Source004's provenance, at `5efd39e`.
 - **Visibility:** changed to public with `gh repo edit --visibility public` after the owner's "Yes".
 - **CI:** run 50013109155 on `5efd39e` passes. The serial suite step took 3 min 20 s, so AC-F29-007-03 is met. AC-F29-007-02 (CI on `npm run test:ci`) is still open, since it needs the `workflow` scope.
+
+## v2.90.0 released (2026-12-17)
+
+- **Owner approvals (all 2026-12-17):**
+  - "Yes" to merging requirements PR #115 and then release PR #116;
+  - "Yes" to the annotated tag `v2.90.0` on `d8940f9` and the GitHub Release.
+- **Merges:**
+  - #115 was marked ready and merged as `12391f5`. Its CI was re-run first; the earlier run had been refused for billing.
+  - #116 was merged as `d8940f9`, after PR CI 50013930564 passed on `273c5b7`. `main` equals the tested release branch.
+- **Main CI:** run 50015201096 on `d8940f9` passes.
+- **Tag and Release:**
+  - Annotated tag `v2.90.0` (tag object `718eaf5`) on `d8940f9`.
+  - GitHub Release "Japanese Engine v2.90.0 — N3 noun-form drills, hearsay and the last spec1 ∪ gai1 words", from `docs/releases/v2.90.0.md` with the released status line.
+- **This record:** README, roadmap, `PROJECT_MEMORY.md` and the release notes' status line describe v2.90.0 as released. It goes in a documentation-only PR, whose merge needs the owner's approval.
+- **Carries over:** AC-F29-007-02, CI on `npm run test:ci` (needs a token with the `workflow` scope).
