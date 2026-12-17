@@ -3446,3 +3446,10 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **GitHub Release:** "Japanese Engine v2.80.0 — N3 noun-pattern drills and everyday vocabulary", published from `docs/releases/v2.80.0.md` and marked latest.
 - **Follow-up:** switch CI to `npm run test:ci` once a token has the `workflow` scope.
 - **This record:** branch `docs/v2.80.0-release-record`. Merging it needs owner approval.
+
+## v2.90 — requirements draft (2026-12-17)
+
+- **Owner:** "Draft the v2.90 requirements".
+- **Draft:** `docs/requirements/v2.90-requirements.md` on branch `feature/v2.90-requirements`, baseline main @ `615220b`.
+- **Theme:** the remaining noun-based N3 drills (the Nの forms of GP000043 間に, 055 おかげで and 066 せいで, from PERIOD and CAUSE noun classes; hearsay そうだ GP000051 inside the accepted Nによると frames), the rest of the spec1 ∪ gai1 candidates (1,340 after rank 3,453), usage notes from the v2.80 owner notes (about 100 qualify by the F28-006 screen), a report-only note on the next vocabulary source, and the CI switch to `npm run test:ci`.
+- **Owner decisions:** OD-1 to OD-7, with Claude's recommendations. The draft needs owner approval.
