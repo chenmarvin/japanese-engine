@@ -3697,3 +3697,14 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Open:** AC-F29-007-02 (CI on `npm run test:ci`) needs the `workflow` scope; AC-F29-007-03 (CI suite under 6 minutes) cannot be measured until CI runs.
 - **Release notes:** `docs/releases/v2.90.0.md` complete, apart from the release status line and the CI result.
 - **Next:** merges (requirements PR #115 and release PR #116), tag `v2.90.0` and the GitHub Release each need explicit owner approval.
+
+## v2.90 — repository made public; CI passes (2026-12-17)
+
+- **Cause of the refused CI runs:** the private repository on GitHub Free had used its 2,000 Actions minutes for December (311 runs). With a $0 spending limit, GitHub refuses jobs, and its message mentions failed payments. Nothing was charged.
+- **Owner decision:** make the repository public (option 3).
+- **Pre-publication scan of the full history:**
+  - No tokens, keys or credential files were found.
+  - The owner accepted that the personal email in about 600 commits and the Source004 JLPT Sensei list (no reuse terms recorded) are visible in history.
+- **Added:** `NOTICE.md` with the EDRDG JMdict attribution (CC BY-SA 4.0) and Source004's provenance, at `5efd39e`.
+- **Visibility:** changed to public with `gh repo edit --visibility public` after the owner's "Yes".
+- **CI:** run 50013109155 on `5efd39e` passes. The serial suite step took 3 min 20 s, so AC-F29-007-03 is met. AC-F29-007-02 (CI on `npm run test:ci`) is still open, since it needs the `workflow` scope.
