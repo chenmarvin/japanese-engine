@@ -1,0 +1,269 @@
+{
+  "schema": "V290-OWNER-VERB-LIMIT-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 1,
+      "masterId": "V006223",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "1ab6cb33772ef7a3ec8f5b54299c1796a1e85b11a62516a459e09c47633f9581",
+      "ownerNote": "Accept; Keep VOLITIONAL and all proposed flags. Consider a plan or decision as the object; for passive practice provide a clear patient subject, e.g. 提案の内容が改めて考え直された. Use a bounded deliberation for 最中に."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 2,
+      "masterId": "V006233",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "ca127a7e46cd567fc0a15260be107435a308d0c2c630859b07ac52b8857857c6",
+      "ownerNote": "Accept with correction; you_ni_suru: ALLOW (context-validated arranged outcome), e.g. 十分に準備して、会議がうまくいくようにする. NONVOL and other flags retained for generic drills. うまくいくために is not inherently ungrammatical; purpose with ように is generally easier to model. Keep negative prevention excluded for generic generation. うまくいっているうちに is natural for a favorable time window. If an explicit arranging subject and appropriate context cannot be guaranteed, retain you_ni_suru EXCLUDE for automatic generation."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 3,
+      "masterId": "V006236",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "4fa66b3e52e65c1301f3b3a5f17d959b54417e0784a8e56848957dd9d21abf63",
+      "ownerNote": "Accept; Keep VOLITIONAL and proposed flags. Conjugate final 来る correctly (持ってきて, 持ってこない, 持ってこられる); model passive only with unambiguous context, e.g. 泥だらけの靴を部屋に持ってこられた. 持ってきている is often resultative, but may describe repeated or ongoing bringing with context; exclusions are conservative for context-free drills, not grammatical bans."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 4,
+      "masterId": "V006239",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "7b208e45a88d89a26b689048d121bca347a7fd0ac3c579202c3fdb0d5c11fc6a",
+      "ownerNote": "Accept with correction; you_ni_suru: ALLOW for a controlled arrangement of availability, e.g. 必要な資料がいつでも手に入るようにする. Keep NONVOL and nai_you_ni_suru ALLOW (子どもの手に入らないようにする); other flags unchanged. If the generator cannot provide an explicit available item and safe arranging context, keep you_ni_suru EXCLUDE for automatic drills."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 5,
+      "masterId": "V006240",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "5d083572f0012b3f4c4682a81f2264e8859a576e309670f8c9ee036f7021175a",
+      "ownerNote": "Accept with clarification; Keep VOLITIONAL, other flags, and passive ALLOW only with a clear passive rather than potential context (e.g. 探していた限定品をほかの人に先に手に入れられてしまった). If such a context cannot be guaranteed, exclude passive in automatic generation. Obtaining is generally a bounded outcome; retain temporal default exclusions."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 6,
+      "masterId": "V006267",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "66859da8fcbdad8d592d61fcf1f4c852fd795186edcad3ddaffd8edc4883a208",
+      "ownerNote": "Accept with correction; tame_ni: ALLOW, you_ni_suru: ALLOW for goal-directed adaptation comparable to 慣れる (新しい職場になじむために、自分から挨拶する／新しい環境になじむようにする). Keep NONVOL for gradual change and other exclusions as generic defaults. If context-validated purpose/arrangement is unavailable, retain EXCLUDE for automated drills; this is not a claim that other natural contextual constructions are impossible."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 7,
+      "masterId": "V006271",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "cb840e4580b6bbe2052d9782cda74588919f8e4f43b9a8348d008af83541c2c1",
+      "ownerNote": "Accept with clarification; Keep NONVOL and proposed flags. For tabi_ni use a bounded increment, e.g. 一つ年をとるたびに、時間の大切さを実感する. Ageing is gradual, not a discrete event without such context. Exclusions are conservative for drill generation."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 8,
+      "masterId": "V006273",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "299478e7ed329415e9cdd3df92961cef0a5c3eeb72f8b1662499e90096d9722f",
+      "ownerNote": "Accept with correction; you_ni_suru: ALLOW for deliberately arranging a result, e.g. シールがきれいにはがれるようにする. Keep NONVOL, nai_you_ni_suru ALLOW (ラベルがはがれないようにする), and other flags. If a safe and natural arranged-outcome example cannot be guaranteed, retain you_ni_suru EXCLUDE for generic automatic drills. Distinguish はがす from intransitive はがれる."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 9,
+      "masterId": "V006274",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "26f76af76ac37b64083d617f1109ddd0ac5419454afd09e3c8e7c85c0608b8f4",
+      "ownerNote": "Accept with correction; saichuu_ni: ALLOW and uchi_ni: ALLOW in a context-validated ongoing following activity, e.g. ガイドについていっている最中に雨が降り始めた／ガイドについていっているうちに道を覚えた. ついていっている can be progressive, not necessarily resultative. Keep passive EXCLUDE for generic drills, VOLITIONAL and other flags. If a bounded/progressive activity cannot be guaranteed, keep the two temporal flags EXCLUDE for context-free generation."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 10,
+      "masterId": "V006275",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "2c0c176d50bcb5237ea6f96f53b0ed39ebf563d826ca058f2bd93b780472483c",
+      "ownerNote": "Accept with correction; you_ni_suru: ALLOW for the arranged attachment/adhesion result, e.g. ラベルがしっかり付くようにする. Keep NONVOL, nai_you_ni_suru ALLOW (汚れが付かないようにする), and other flags. Use only context-validated examples; otherwise retain you_ni_suru EXCLUDE for automatic drills. 付いている often describes a resulting state."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 11,
+      "masterId": "V006277",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "5d70ea4b2c99bc23ad63e34df4e9c1963208f8e902b2645ca426386067ff9d8a",
+      "ownerNote": "Accept with clarification; Keep HARMFUL group as an exercise-generation safeguard, not an inherent lexical or grammatical prohibition. Retain nai_you_ni_suru and passive ALLOW with safe contexts (動物を閉じ込めないようにする／エレベーターに閉じ込められた). Other flags kept excluded for generic drills. Benign technical senses such as 熱を閉じ込める require separately curated context."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 12,
+      "masterId": "V006280",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "978a21dadc7c80a5dfcb4b59ec41fbba11ddddee95db78d0759fbf18564dfd57",
+      "ownerNote": "Accept; Keep VOLITIONAL and all flags. Context can be starting a project/company or launching software; use a process for 最中に and ているうちに. Specify passive context, e.g. 新しい会社が立ち上げられた."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 13,
+      "masterId": "V006289",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "a08643af9f261b477c2fadd0865d743d8803e42373393b9018c1b0b69e77e06d",
+      "ownerNote": "Accept with correction; you_ni_suru: ALLOW, nai_you_ni_suru: ALLOW for noticing through precautions or preventing another person from noticing, e.g. 変化にすぐ気がつくようにする／相手が気がつかないようにする. Maintain NONVOL, other flags, and default exclusions for spontaneous noticing. Use only context-validated examples with clear subject; otherwise retain EXCLUDE for automatic generation. Consistent with 気づく."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 14,
+      "masterId": "V006293",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "2867416a3f287b2af20a95ee0d83a46512ef8e4d8f0c26351ad10a85306b1e02",
+      "ownerNote": "Accept; Keep VOLITIONAL and all proposed flags. Use a sticker, label or digital text/image as object; provide a clear patient for passive (ラベルが貼り付けられた), and a bounded physical or digital process for temporal forms."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 15,
+      "masterId": "V006297",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "9de8b69d44ee73424a98feaff4350920ec32a5520c1bfe18f5b67ce86938f927",
+      "ownerNote": "Accept; Keep VOLITIONAL and all proposed flags. Use a safe natural context, e.g. 夢を追いかける or a dog chasing a ball, and passive context such as 犬に追いかけられる. Avoid treating pursuit of a person as a recommended action."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 16,
+      "masterId": "V006305",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "fe4f0a17aaae0eec5507c647b9013f736a956667eeeb6f63fee0af99694bb2d6",
+      "ownerNote": "Accept with correction; passive: EXCLUDE for default drills. This Master entry V006305 is かむ meaning to blow the nose (鼻をかむ), not 噛む meaning bite/chew. Replace the reason and generated example templates accordingly: 鼻をかむためにティッシュを用意する／必要なときは鼻をかむようにする／強く鼻をかまないようにする／鼻をかんでみる／鼻をかむたびに／鼻をかんでいる最中に／何度も鼻をかんでいるうちに. Retain VOLITIONAL and other proposed ALLOW flags, with explicit 鼻を context in every drill; かまれる／犬にかまれた belongs to the separate bite sense. If the generator cannot supply 鼻を and sense-correct context, exclude affected automatic drills rather than teach chewing."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 17,
+      "masterId": "V006322",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "df548488631610210b2486cb747902a8a43b5294fd88dbc3051af8f4e61187ab",
+      "ownerNote": "Accept with correction; tame_ni: ALLOW and deliberate: ALLOW in curated attitude/action contexts (相手の気持ちを思いやるために、まず話を聞く／相手の事情を思いやってみる). Keep VOLITIONAL, you_ni_suru ALLOW and other generic exclusions. If the generator cannot ensure appropriate context, retain tame_ni and deliberate EXCLUDE for automatic drills. 思いやられる may have a distinct spontaneous concern sense, not a default passive exercise."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 18,
+      "masterId": "V006326",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "07a7f3ff348ef5a51cd121dfda17fde981b8ac0e097cba3fca4133c5515403df",
+      "ownerNote": "Accept with clarification; Keep VOLITIONAL and proposed generic flags. Separate skill acquisition and wearing senses in examples; 身につけられる is commonly potential, so retain passive exclusion unless a clear curated passive context exists. 身につけている can indicate wearing or possession of a skill; temporal exclusions are for default generation, not inherent grammatical impossibility."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 19,
+      "masterId": "V006352",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "9d71ea4f513b96bd6cca7d259a4411c195ba104f2310171f9da6198ddb7c0bdc",
+      "ownerNote": "Accept with correction; you_ni_suru: ALLOW and nai_you_ni_suru: ALLOW for explicit caused arrangements, e.g. 子どもが迷わずついてくるようにする／犬が外までついてこないようにする. Keep VOLITIONAL for the follower, tabi_ni ALLOW, remaining generic exclusions. ついてきている may be ongoing, not solely resultative; curated trial and temporal contexts may be valid. Do not treat speaker perspective as a grammatical ban. If context or subject roles cannot be guaranteed, retain the two ようにする flags EXCLUDE for automatic drills."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 20,
+      "masterId": "V006362",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "3a48eb8e8ef8ba78bc5b08fc014d1475f89fde3fa74b19ed97fa6d4e14b5c6e2",
+      "ownerNote": "Accept; Keep VOLITIONAL and proposed flags for the brief-appearance idiom 顔を出す. Passive and temporal exclusions are appropriate for generic exercises; do not confuse with the literal act of putting one’s face out. Contextually bounded attendance is possible but not a default exercise."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 21,
+      "masterId": "V006376",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "5be4d8aeeb44cf33e4237654bb4da5e5ab91bdd4565e564100469c458daf50bb",
+      "ownerNote": "Accept with correction; you_ni_suru: ALLOW and nai_you_ni_suru: ALLOW only for context-validated arrangements of waking/non-waking, e.g. 朝自然に目が覚めるようにする／赤ちゃんの目が覚めないようにする. Keep NONVOL and other flags, including tabi_ni. Waking itself is not directly volitional. If an explicit arrangement/prevention context cannot be guaranteed, retain both flags EXCLUDE for generic drills."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 22,
+      "masterId": "V006387",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "8fdd34ad3853ada51dd6cce6a6ac20fdf4f96a0b6b949cff493442b35b97c1f7",
+      "ownerNote": "Accept with clarification; Keep HONORIFIC and proposed exclusions as conservative register safeguards, including the explicitly proposed base-drill limitations. ご覧になっています is valid; ご覧になってください is grammatical but ご覧ください is the usual concise polite request, which should be taught alongside the full honorific form. Do not imply the excluded forms are impossible: e.g. ご覧になりたい方 or ご覧になっておいてください can be natural in appropriate contexts. Use honorific forms for the respected other person, not oneself."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 23,
+      "masterId": "V006395",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "562bd56c1a363c3b3c41840f630210483887eb811c0a977d338dda6d879152d8",
+      "ownerNote": "Accept; Keep VOLITIONAL and all proposed flags. Use the approved 並べ替える／ならべかえる entry and a named item/order; with passive identify the patient, e.g. 名前があいうえお順に並べ替えられた. Use the approved distinct reading, not 並び替える."
+    },
+    {
+      "sheetId": "V290-VERB-LIMITS-SHEET-001",
+      "sheetRow": 24,
+      "masterId": "V006410",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-17",
+      "snapshot": "b009533a2352c03b1119a77e9387e4a7e55647f7ec5c262f9488e68ecca6f4df",
+      "ownerNote": "Accept with correction; deliberate: ALLOW (もう少し様子を見てみる is natural, not redundant as a trial/assessment); saichuu_ni: ALLOW only for a bounded checking/monitoring activity, e.g. 試運転の様子を見ている最中に電話が鳴った. Keep VOLITIONAL, other flags and うちに ALLOW for appropriate observation. If a bounded monitoring context cannot be guaranteed, retain saichuu_ni EXCLUDE for automatic drills. For generic wait-and-see, もう少し様子を見る is also natural."
+    }
+  ]
+}

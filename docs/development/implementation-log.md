@@ -3649,3 +3649,32 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - a synthetic all-ACCEPT import, built in memory only;
   - the import guards, and that an ACCEPT with a note holds the row.
 - **Suite:** 437 commands pass.
+
+## v2.90 — V290-VERB-LIMITS-SHEET-001 imported (owner 2026-12-17); rows merged
+
+- **Sheet:** all 24 ACCEPT, every row with a note. Every group was kept as drafted. `NOTE_DISPOSITIONS` in `web/data/v290-verb-limits.js` records each note.
+- **Notes that confirm the row** (context and example advice only): 考え直す, 持ってくる, 年をとる, 閉じ込める, 立ち上げる, 貼り付ける, 追いかける, 身につける, 顔を出す and 並べ替える.
+- **Conditional ALLOWs → `CONTEXT`.** The notes say "ALLOW … if context cannot be guaranteed, retain EXCLUDE for automatic drills". As in V210/V230/V240 `OWNER_CONTEXT`, CONTEXT means owner-reviewed examples only; the engine generates only ALLOW. The flags:
+  - うまくいく, 手に入る, はがれる, 付く: ようにする;
+  - 手に入れる: passive;
+  - なじむ: ために, ようにする;
+  - ついていく: 最中に, ているうちに;
+  - 気がつく, ついてくる, 目が覚める: ようにする, ないようにする;
+  - 思いやる: ために, trial;
+  - 様子を見る: 最中に.
+- **Unconditional corrections:** 様子を見る trial → ALLOW (もう少し様子を見てみる); かむ passive → EXCLUDE.
+- **かむ (V006305) is 鼻をかむ, not 噛む (V000731).** The owner caught my wrong reason, which described chewing and biting.
+  - The reason is replaced.
+  - Every drill needs explicit 鼻を, which the generators cannot supply. So its ALLOW flags (and 使役Vてください) are CONTEXT, and its base drills GP000001–006 are excluded (`BASE_EXCLUDE` → `v270-base-patterns.js effective()` → engine `BASE_CLASS_EXCLUDE`). It has no automatic drill now. 噛む is untouched.
+- **ご覧になる:** the proposed keigo base-drill limits are accepted and added to the engine's `KEIGO_DRILL_EXCLUDE`, as for いらっしゃる. Only ご覧になってください and ご覧になっています remain. Recorded guidance for a later usage note: teach ご覧ください alongside ご覧になってください.
+- **Merged:**
+  - `scripts/v230-verb-limits.js browser` sets `v290Confirmed`; the cache key is `v230-verb-limits-browser.js?v=2900`.
+  - The v2.50 generators gain +19 たびに, +5 最中に and +7 ているうちに.
+  - The base table gains the accepted NONVOL rules for 8 verbs and the HARMFUL rule for 閉じ込める, plus かむ. That makes 352 verbs and 1,675 pairs.
+  - The 342 earlier verbs keep the pin `87b66f0c…`; the 352-verb table is pinned at `b05a80c6…`.
+  - The default-session pin over 6,412 words (`d5de8849…`) is unchanged.
+- **Tests:**
+  - `v290-verb-limits` checks the accepted state.
+  - `v270-base-patterns`, `v260-keigo`, `v250-grammar-engine` and `v270-verb-limits` follow the v2.90 rows.
+- **Suite:** 437 commands pass.
+- **State:** no owner sheet is open. Next: R29-002 documentation, then R29-003 version 2.90.0 (needs approval).

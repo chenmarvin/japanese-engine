@@ -344,6 +344,8 @@
   // forms are ungrammatical. Numbers are GP IDs (GP000003 → 3).
   const KEIGO_DRILL_EXCLUDE=Object.freeze(Object.fromEntries(Object.entries({
     'いらっしゃる':[3,4,5,6,30,40,44,48],
+    // v2.90: ご覧になる (honorific 見る), accepted on V290-VERB-LIMITS-SHEET-001 2026-12-17, as いらっしゃる.
+    'ご覧になる':[3,4,5,6,30,40,44,48],
     'おいでになる':[1,3,4,5,6,30,40,44,48],
     'おっしゃる':[3,4,5,6,30,40,44,48],
     'くださる':[1,3,4,5,6,14,30,40,44,48],
@@ -707,6 +709,17 @@
     'V005743':[1,3,4,5,6], // 損する
     'V005744':[1,4,5,6], // 得する
     'V005788':[1,4,5,6], // お世話になる
+    // v2.90 (V290-VERB-LIMITS-SHEET-001, accepted 2026-12-17): the accepted NONVOL/HARMFUL class rules for the v2.90 verbs, and かむ.
+    'V006233':[1,3,4,5,6], // うまくいく
+    'V006239':[1,3,4,5,6], // 手に入る
+    'V006267':[1,3,4,5,6], // なじむ
+    'V006271':[1,3,4,5,6], // 年をとる
+    'V006273':[1,3,4,5,6], // はがれる
+    'V006275':[1,3,4,5,6], // 付く
+    'V006277':[1,3,4,6], // 閉じ込める
+    'V006289':[1,3,4,5,6], // 気がつく
+    'V006305':[1,2,3,4,5,6], // かむ (鼻をかむ; base drills cannot supply 鼻を: BASE_EXCLUDE)
+    'V006376':[1,3,4,5,6], // 目が覚める
   }).map(([id,ns])=>[id,Object.freeze(new Set(ns.map(n=>'GP'+String(n).padStart(6,'0'))))])));
   function apply(v,patternId,options){
     const p0=patternRegistry.getById(patternId);

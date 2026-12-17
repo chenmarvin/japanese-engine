@@ -34,7 +34,7 @@ const LIMITS=Object.freeze([
  ['気がつく','NONVOL','E','E','E','E','E','A','E','E','Noticing is not under the subject\'s control. 気がつくたびに is natural; 気がつかないようにする and the other patterns are not natural context-free drills.'],
  ['貼り付ける','VOLITIONAL','A','A','A','A','A','A','A','A','A controllable action (also copy-and-paste): 貼り付けるために, 貼り付けるようにする, 貼り付けないようにする, 貼り付けられる, 貼り付けてみる, 貼り付けるたびに, 貼り付けている最中に and 貼り付けているうちに are natural.'],
  ['追いかける','VOLITIONAL','A','A','A','A','A','A','A','A','A controllable action: 夢を追いかけるために, 追いかけるようにする, 追いかけないようにする, 犬に追いかけられる, 追いかけてみる, 追いかけるたびに, 追いかけている最中に and 追いかけているうちに are natural.'],
- ['かむ','VOLITIONAL','A','A','A','A','A','A','A','A','Chewing (よくかむようにする, かんでみる, かむたびに, かんでいる最中に, かんでいるうちに) is the drilled sense. The passive かまれる (犬にかまれた) is natural and common.'],
+ ['かむ','VOLITIONAL','A','A','A','A','A','A','A','A','This entry (V006305) is かむ "to blow one\'s nose" (鼻をかむ), not 噛む (bite, chew; V000731). Natural with 鼻を: 鼻をかむためにティッシュを用意する, 必要なときは鼻をかむようにする, 強く鼻をかまないようにする, 鼻をかんでみる, 鼻をかむたびに, 鼻をかんでいる最中に, 何度も鼻をかんでいるうちに. かまれる／犬にかまれた belong to the bite sense, so passive is excluded. Owner correction (V290-VERB-LIMITS-SHEET-001): drills need explicit 鼻を, which the automatic generators cannot supply, so the other flags are CONTEXT and the base drills are excluded rather than teach the wrong sense.'],
  ['思いやる','VOLITIONAL','E','A','E','E','E','E','E','E','An attitude more than a single action: 相手を思いやるようにする is the natural drill. 思いやるために, 思いやらないようにする, 思いやられる (also "to be a cause for worry", a separate sense), 思いやってみる, たびに, 最中に and ているうちに are not natural context-free drills.'],
  ['身につける','VOLITIONAL','A','A','A','E','A','A','E','E','Acquiring a skill or wearing something: 技術を身につけるために, 身につけるようにする, 身につけないようにする, 身につけてみる and 身につけるたびに are natural. 身につけられる reads as the potential, so passive is excluded; 身につけている is a result state, so 最中に and ているうちに are excluded.'],
  ['ついてくる','VOLITIONAL','E','E','E','E','E','A','E','E','Someone else comes along toward the speaker (conjugates like 来る), so the speaker-centred drills (ために, ようにする, trial) and the adversative passive ついてこられる are not natural context-free drills. ついてくるたびに is natural; ついてきている is resultative, so 最中に and ているうちに are excluded.'],
@@ -82,14 +82,33 @@ function latest(source=storeData){const m=new Map();for(const e of history(sourc
 // An ACCEPT with a note is binding: the row counts as confirmed only once NOTE_DISPOSITIONS records that the note confirms
 // it; a note asking for a change is applied through OWNER_REVISIONS / OWNER_CONTEXT / OWNER_GROUP, so the confirmed snapshot
 // stays on the sheet's values (as v2.50 and v2.60).
-// No owner decision yet (V290-VERB-LIMITS-SHEET-001 issued 2026-12-17).
-const NOTE_DISPOSITIONS=Object.freeze(new Set());
+// V290-VERB-LIMITS-SHEET-001 (2026-12-17): all 24 ACCEPT with notes; every group as drafted. Dispositions:
+//   Notes that confirm the row (examples and context advice only): 考え直す, 持ってくる (passive only with clear context;
+//     ALLOW kept as accepted), 年をとる, 閉じ込める, 立ち上げる, 貼り付ける, 追いかける, 身につける, 顔を出す, 並べ替える.
+//   "ALLOW … if context cannot be guaranteed, retain EXCLUDE for automatic drills" → CONTEXT (owner-reviewed examples only;
+//     the engine generates only ALLOW), as V210/V230/V240 OWNER_CONTEXT: うまくいく ようにする; 手に入る ようにする;
+//     手に入れる passive (passive vs potential); なじむ ために, ようにする; はがれる ようにする; ついていく 最中に, ているうちに;
+//     付く ようにする; 気がつく ようにする, ないようにする; 思いやる ために, trial; ついてくる ようにする, ないようにする;
+//     目が覚める ようにする, ないようにする; 様子を見る 最中に.
+//   Unconditional corrections (OWNER_REVISIONS): 様子を見る trial ALLOW (もう少し様子を見てみる is natural); かむ passive EXCLUDE.
+//   かむ (V006305) is 鼻をかむ, not 噛む: reason replaced; every drill needs explicit 鼻を, which the generators cannot supply, so
+//     its ALLOW flags (and 使役Vてください) are CONTEXT and its base drills GP000001–006 are excluded (BASE_EXCLUDE).
+//   ご覧になる: HONORIFIC and the proposed base-drill limits accepted (KEIGO_DRILL_PROPOSAL, now in the engine's keigo table);
+//     the note asks that ご覧ください be taught alongside ご覧になってください (guidance for a later usage note).
+const NOTE_DISPOSITIONS=Object.freeze(new Set(['考え直す','うまくいく','持ってくる','手に入る','手に入れる','なじむ','年をとる','はがれる','ついていく','付く',
+ '閉じ込める','立ち上げる','気がつく','貼り付ける','追いかける','かむ','思いやる','身につける','ついてくる','顔を出す','目が覚める','ご覧になる','並べ替える','様子を見る']));
 // Owner base-pattern KEEP overrides for these verbs (verb → base pattern IDs drilled despite the group rule).
 const BASE_KEEP=Object.freeze(new Map());
-// Proposed on the ご覧になる row: base drills kept out for the honorific verb (GP IDs), live only once the sheet is accepted.
+// Owner base-pattern exclusions for a verb outside the class rules (Master ID → base pattern IDs), live once accepted.
+const BASE_EXCLUDE=Object.freeze(new Map([['V006305',Object.freeze(['GP000001','GP000002','GP000003','GP000004','GP000005','GP000006'])]]));
+// Accepted on the ご覧になる row: base drills kept out for the honorific verb (GP IDs).
 const KEIGO_DRILL_PROPOSAL=Object.freeze({'ご覧になる':Object.freeze(['GP000003','GP000004','GP000005','GP000006','GP000030','GP000040','GP000044','GP000048'])});
-const OWNER_CONTEXT=Object.freeze([]);
-const OWNER_REVISIONS=Object.freeze([]);
+const OWNER_CONTEXT=Object.freeze([
+ ['うまくいく',['youNiSuru']],['手に入る',['youNiSuru']],['手に入れる',['passive']],['なじむ',['tameNi','youNiSuru']],['はがれる',['youNiSuru']],
+ ['ついていく',['saichuuNi','uchiNi']],['付く',['youNiSuru']],['気がつく',['youNiSuru','youNiSuruNegative']],['思いやる',['tameNi','deliberate','causativeRequest']],
+ ['ついてくる',['youNiSuru','youNiSuruNegative']],['目が覚める',['youNiSuru','youNiSuruNegative']],['様子を見る',['saichuuNi']],
+ ['かむ',['tameNi','youNiSuru','youNiSuruNegative','deliberate','causativeRequest','tabiNi','saichuuNi','uchiNi']]].map(Object.freeze));
+const OWNER_REVISIONS=Object.freeze([['様子を見る',{deliberate:'ALLOW'}],['かむ',{passive:'EXCLUDE'}]].map(Object.freeze));
 const OWNER_GROUP=Object.freeze(new Map());
 const DISPOSED_SHEET='V290-VERB-LIMITS-SHEET-001';
 const confirmed=(r,d)=>{const e=d.get(r.masterId);return !!e&&e.decision==='ACCEPT'&&e.snapshot===snapshot(r)&&(!e.ownerNote||(e.sheetId===DISPOSED_SHEET&&NOTE_DISPOSITIONS.has(r.verb)));};
@@ -133,4 +152,4 @@ function importSheet(csvText,{reviewDate,source=storeData}={}){
  if(id===null)throw new Error('Sheet has no rows');
  return freeze({sheetId:id,rows:seen.size,entries,pending:seen.size-entries.length,approvalImplied:false});
 }
-module.exports=Object.freeze({SCHEMA,COLUMNS,FIRST,STORE,LIMITS,KEIGO_DRILL_PROPOSAL,OWNER_CONTEXT,OWNER_REVISIONS,OWNER_GROUP,BASE_KEEP,rows,snapshot,history,latest,status,effective,prepareSheet,importSheet});
+module.exports=Object.freeze({SCHEMA,COLUMNS,FIRST,STORE,LIMITS,KEIGO_DRILL_PROPOSAL,BASE_EXCLUDE,OWNER_CONTEXT,OWNER_REVISIONS,OWNER_GROUP,BASE_KEEP,rows,snapshot,history,latest,status,effective,prepareSheet,importSheet});

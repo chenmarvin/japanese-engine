@@ -28,7 +28,10 @@ if(st.open)assert.strictEqual(k.effective(store),null);
 else{
  // 2026-12-12: V260-KEIGO-SHEET-001, 56 ACCEPT (every note confirms the proposal). The engine's listed table equals effective().
  assert.deepStrictEqual(st,{rows:56,decided:56,pending:0,open:false});
- const eff=k.effective(store);assert.deepStrictEqual(JSON.parse(JSON.stringify(g.KEIGO_DRILL_EXCLUDE)),JSON.parse(JSON.stringify(eff)));
+ const eff=k.effective(store);
+ // v2.90: plus ご覧になる, accepted on V290-VERB-LIMITS-SHEET-001 (tests/v290-verb-limits.test.js).
+ const v290=require('../web/data/v290-verb-limits.js'),extra=v290.effective()?v290.KEIGO_DRILL_PROPOSAL:{};
+ assert.deepStrictEqual(JSON.parse(JSON.stringify(g.KEIGO_DRILL_EXCLUDE)),JSON.parse(JSON.stringify({...eff,...extra})));
  assert.strictEqual(Object.values(eff).reduce((n,x)=>n+x.length,0),122);
  // AC-F26-001-03: refused as default drills, with the forms themselves unchanged.
  assert.throws(()=>g.apply(verb('いらっしゃる'),'GP000003',{limits}),/not a default drill/);
@@ -41,7 +44,7 @@ else{
  // AC-F26-001-04: no other verb's generated output changes.
  const crypto=require('crypto'),ids=[...g.GENERATIVE_IDS,...g.V180_IDS,...g.V220_IDS,...g.V210_IDS,...g.V230_IDS,...g.V250_IDS];
  const vars=id=>g.V210_VARIANTS[id]||g.V220_VARIANTS[id]||g.V230_VARIANTS[id]||g.V250_VARIANTS[id]||[null];
- const hash=bypass=>{const h=crypto.createHash('sha256');for(const v of M){if(k.CLASS[v.japanese]&&/^V[123]$/.test(v.pos))continue;
+ const hash=bypass=>{const h=crypto.createHash('sha256');for(const v of M){if((k.CLASS[v.japanese]||extra[v.japanese])&&/^V[123]$/.test(v.pos))continue;
   for(const id of ids)for(const variant of vars(id)){let r;try{r=g.apply(v,id,{limits,variant,ignoreKeigoDrill:bypass}).surface;}catch(e){r='X';}h.update(v.id+id+variant+r+'\n');}}return h.digest('hex');};
  // v2.80 F28-007: most calls throw; skipping stack capture keeps the same results and saves seconds.
  {const limit=Error.stackTraceLimit;Error.stackTraceLimit=0;try{assert.strictEqual(hash(false),hash(true));}finally{Error.stackTraceLimit=limit;}}
