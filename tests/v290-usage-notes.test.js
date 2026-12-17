@@ -58,4 +58,12 @@ vm.runInContext(usage.renderBrowser(acc),ctx);
 const after=ctx.JapaneseUsageNotes;assert.strictEqual(Object.keys(after.notes).length,720);
 for(const [k,v] of Object.entries(before))assert.deepStrictEqual(JSON.parse(JSON.stringify(after.notes[k])),v);
 assert(after.byMaster.V000301.includes('UN000715'));
+// V290-USAGE-SHEET-001 returned 2026-12-17: all 24 ACCEPT; the owner's replacement texts are live verbatim.
+assert.strictEqual(store.decisions.length,24);assert.strictEqual(usage.accepted().length,24);
+const live={};vm.createContext(live);live.globalThis=live;
+for(const f of ['v180','v200','v210','v230','v250','v260','v270','v280','v290'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..','web','data',f+'-usage-notes-browser.js'),'utf8'),live);
+const L=live.JapaneseUsageNotes.notes;assert.strictEqual(Object.keys(L).length,720);
+assert(/^In Japanese, ピアス usually refers to earrings for pierced ears/.test(L.UN000698.en)&&/在日本，夾式/.test(L.UN000698.zhTW));
+assert(/標準常用寫法/.test(L.UN000705.zhTW)&&/the passing mark is 70 points/.test(L.UN000714.en)&&/social\/professional rank/.test(L.UN000720.en));
+assert.strictEqual(L.UN000703.en,rec('ベビーシッター').en);
 console.log('PASS: v2.90 usage notes UN000697–UN000720 drafted from the v2.80 owner notes; aligned; hidden until accepted; merge after UN000696');

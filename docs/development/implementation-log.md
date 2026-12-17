@@ -3510,3 +3510,16 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Yield is above the requirements' estimate** of 120–170. The spec1 rows after the katakana block are multi-word everyday expressions and greetings, which yield more than the gai1 rows did.
 - **Test:** `tests/v290-selection.test.js` (registered). Suite: 434 commands pass.
 - **Next:** entry drafts and review sheets (shared pipelines). The batch size goes to the owner first, because 272 is well above the estimate OD-5 was decided on.
+
+## v2.90 — V290-CONFIRM-SHEET-001 and V290-USAGE-SHEET-001 imported (owner 2026-12-17)
+
+- **Renderings** (V290-CONFIRM-SHEET-001): all 85 ACCEPT with notes. Five corrections, applied in the owner's wording (`web/data/v290-renderings.js` FIX):
+  - 正月: zh without the redundant 期間;
+  - ホームステイ: 住在寄宿家庭;
+  - 霧: 起霧, not 濃霧;
+  - 故障: 故障, not 車輛故障;
+  - 雷: lightning for the train frame, thunder for the sleep frame.
+
+  The other notes confirm their rows as contextual renderings. Row 54's reading みな for 皆 was already the rendered reading. All four v2.90 side tables are now accepted. Next: the GP000043/055/066/051 generators.
+- **Usage notes** (V290-USAGE-SHEET-001): all 24 ACCEPT. Eight replacement texts are applied verbatim (`web/data/v290-usage-note-revisions.js`): UN000698, 699, 705, 708, 710, 714, 718 and 720. No wording was completed by Claude, so nothing is held for confirmation. UN000697–UN000720 are live; the usage-note total is 720.
+- **Tests:** `v290-sheets` and `v290-usage-notes` pin the imported state. Suite: 434 commands pass.

@@ -58,4 +58,10 @@ if(nc.history().length){
 }
 // Master and the engine are untouched.
 assert.strictEqual(M.entries.length,C.count);assert(!/v290/.test(fs.readFileSync(path.join(__dirname,'..','web','grammar-engine.js'),'utf8')));
+// V290-CONFIRM-SHEET-001 returned 2026-12-17: all 85 ACCEPT; five corrections in the owner's wording.
+{const rd=require('../web/data/v290-renderings.js'),b=rd.byKey();assert.strictEqual(Object.keys(b).length,85);
+ assert.deepStrictEqual(Object.keys(rd.FIX),['V003104:PERIOD','V006083:PERIOD','V003536:UNFAVOURABLE_CAUSE','V002875:UNFAVOURABLE_CAUSE','V003544:UNFAVOURABLE_CAUSE']);
+ assert.deepStrictEqual(b['V003544:UNFAVOURABLE_CAUSE'].map(x=>x.en),['The train was late because of lightning.','I could not sleep well because of the thunder.']);
+ assert.deepStrictEqual(b['V003536:UNFAVOURABLE_CAUSE'].map(x=>x.zh),['因為起霧，電車誤點了。']);
+ assert.strictEqual(b['V001100:FAVOURABLE_CAUSE'][0].reading.slice(0,2),'みな');}
 console.log('v2.90 side tables: '+frames.length+' frames, '+rows.length+' noun-class rows, '+help.rows().length+' Help rows accepted; V290-CONFIRM-SHEET-001 (85 renderings) issued');

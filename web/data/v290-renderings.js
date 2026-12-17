@@ -57,8 +57,26 @@ function rows(){
  if(extra.length)throw new Error('Renderings for rows not accepted: '+extra.join());
  return cache;
 }
-const FIX=Object.freeze({});
-const DISPOSITIONS=()=>({});
+// Owner decisions 2026-12-17 on V290-CONFIRM-SHEET-001: all 85 ACCEPT with notes. Every note was read; the corrections are
+// below, in the owner's wording (en/zh: the full sentences, one per frame of the row, replacing the rendered ones; a missing
+// entry keeps the rendered sentence). The other notes confirm the row as a contextual rendering (not a definition or an
+// efficacy claim); row 54's reading みな for 皆 is already the rendered reading.
+const FIX=Object.freeze({
+ 'V003104:PERIOD':{n:'1#7',zh:['新年假期中，我讀了三本書。','整個新年假期，我一直都很忙。']},
+ 'V006083:PERIOD':{n:'1#13',zhPhrase:'住在寄宿家庭',zh:['住在寄宿家庭的期間，我讀了三本書。','住在寄宿家庭的期間，我一直都很忙。']},
+ 'V003536:UNFAVOURABLE_CAUSE':{n:'1#60',zhPhrase:'起霧',zh:['因為起霧，電車誤點了。']},
+ 'V002875:UNFAVOURABLE_CAUSE':{n:'1#62',zhPhrase:'故障',zh:['因為故障，電車誤點了。']},
+ 'V003544:UNFAVOURABLE_CAUSE':{n:'1#67',en:['The train was late because of lightning.','I could not sleep well because of the thunder.'],zh:['因為雷電，電車誤點了。','因為打雷，我沒睡好。']}});
+function revised(r,x){
+ const pick=(arr,i,v)=>arr&&arr[i]!==undefined?arr[i]:v;
+ if((x.en&&x.en.length!==r.sentences.length)||(x.zh&&x.zh.length!==r.sentences.length))throw new Error('Fix does not match the frames of '+r.key);
+ return Object.freeze({en:x.enPhrase||r.en,zh:x.zhPhrase||r.zh,sentences:Object.freeze(r.sentences.map((s,i)=>Object.freeze({...s,en:pick(x.en,i,s.en),zh:pick(x.zh,i,s.zh)})))});
+}
+let DISP=null;
+const DISPOSITIONS=()=>DISP||(DISP=(()=>{const R=rows();
+ const changed=Object.fromEntries(Object.entries(FIX).map(([k,x])=>{const r=R.find(y=>y.key===k);if(!r)throw new Error('No rendering row '+k);
+  return [k,{kind:'REVISED',row:revised(r,x),note:'V290-CONFIRM-SHEET-00'+x.n+': owner correction.'}];}));
+ return table.inSheetOrder(R,r=>r.key,[['V290-CONFIRM-SHEET-001',0,85]],changed);})());
 const sheet=table.create({name:'rendering',schema:'V290-OWNER-RENDERING-DECISIONS-1',sheetPrefix:'V290-CONFIRM-SHEET',store:path.join(__dirname,'v290-owner-rendering-decisions.json'),
  key:r=>r.key,snap:r=>r.sentences.map(s=>[s.japanese,s.en,s.zh]),rows,dispositions:DISPOSITIONS,
  columns:[['kind',r=>r.kind],['key',r=>r.key],['word',r=>r.word],['en_phrase',r=>r.en],['zh_phrase',r=>r.zh],

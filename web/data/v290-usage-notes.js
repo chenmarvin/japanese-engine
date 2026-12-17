@@ -61,6 +61,8 @@ function prepare(){
   undrafted:0,notDraftedReasons:reasons,records,unresolvedPartners});
  return cache;
 }
-const REVISIONS=Object.freeze([]);
+// Owner-note dispositions (V290-USAGE-SHEET-001, 2026-12-17): v290-usage-note-revisions.js. All replacement wording is the
+// owner's, so no note is held for confirmation.
+const REVISIONS=require('./v290-usage-note-revisions.js').REVISIONS;
 const api=pipeline.create({version:'V290',prepare,store:storeData,revisionTable:REVISIONS,masterEntries});
 module.exports=Object.freeze({...api,TYPES:pipeline.TYPES,DECISIONS:pipeline.DECISIONS,COLUMNS:pipeline.COLUMNS,snapshot:pipeline.snapshot,FIRST_ID,STORE,REVISIONS,SOURCES,prepare});
