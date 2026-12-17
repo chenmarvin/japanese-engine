@@ -351,11 +351,11 @@ Requirements baseline: `docs/requirements/v2.90-requirements.md` (approved 2026-
 - [x] R29-001 — Requirements baseline approved (2026-12-17).
 - [x] R29-002 — Documentation alignment: README, roadmap, project memory describe v2.80.0 as released and v2.90 as current; draft release notes `docs/releases/v2.90.0.md` (2026-12-17).
 - [ ] F29-007 — Tooling: verifier on `feature/v2.90-*` (done 2026-12-17), CI on `npm run test:ci` (needs a token with the `workflow` scope), suite under 6 minutes.
-- [ ] F29-001 — PERIOD, FAVOURABLE_CAUSE and UNFAVOURABLE_CAUSE noun classes (V290-NOUN-CLASS-SHEET).
-- [ ] F29-002 — Generators for the Nの forms of GP000043, 055 and 066 (V290-GRAMMAR-SHEET frames, V290-CONFIRM-SHEET renderings).
-- [ ] F29-003 — Hearsay そうだ in the accepted Nによると frames.
-- [ ] F29-004 — Everyday vocabulary, rest of spec1 ∪ gai1 (promotion needs owner authorization).
-- [ ] F29-005 — Usage notes from the v2.80 owner notes.
-- [ ] F29-006 — Next vocabulary source: options note (report only).
-- [ ] R29-003 — Version identity 2.90.0 (needs owner approval).
-- [ ] R29-004 — Release acceptance.
+- [x] F29-001 — PERIOD, FAVOURABLE_CAUSE and UNFAVOURABLE_CAUSE noun classes: 85 rows accepted (V290-NOUN-CLASS-SHEET-001 to 003, 2026-12-17).
+- [x] F29-002 — Generators for the Nの forms of GP000043, 055 and 066 (V290-GRAMMAR-SHEET-001 frames, V290-CONFIRM-SHEET-001 renderings; HT000078 revision live).
+- [x] F29-003 — Hearsay そうだ in the accepted Nによると frames (167 noun drills across the four patterns).
+- [x] F29-004 — Everyday vocabulary, rest of spec1 ∪ gai1: 268 words promoted (V006145–V006412, Master 6,412); verb limits for the 24 verbs accepted (V290-VERB-LIMITS-SHEET-001).
+- [x] F29-005 — Usage notes from the v2.80 owner notes: UN000697–UN000720 (V290-USAGE-SHEET-001).
+- [x] F29-006 — Next vocabulary source: options note (`docs/studies/v290-vocabulary-source-options.md`, report only).
+- [x] R29-003 — Version identity 2.90.0 (owner approval 2026-12-17).
+- [ ] R29-004 — Release acceptance (release PR open; merges, tag and GitHub Release need owner approval).
