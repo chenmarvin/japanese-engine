@@ -60,10 +60,17 @@ assert.strictEqual(eff.checks.blocked,0);
 const notes=require('../web/data/v290-owner-note-revisions.js'),vc=require('../web/data/v290-confirm-sheets.js');
 assert.strictEqual(notes.CONFIRM.length,38);
 const byH=h=>eff.entries.find(x=>x.headword===h);
-assert.strictEqual(byH('機内').example.japanese,'機内で飲み物をもらいました。');assert.strictEqual(byH('並び替える').headword,'並び替える');
-if(!vc.readStore().decisions.length){
- assert.strictEqual(eff.confirmPending.length,38);assert.ok(!eff.entries.some(x=>['イルカ','並べ替える','BGM','ATM','なじむ','はがれる'].includes(x.headword)));
- const t=R.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V290-VOCAB-CONFIRM-SHEET-001.csv'),'utf8')).filter(r=>r.length>1);
- assert.deepStrictEqual(t.slice(1).map(r=>r[2]),notes.CONFIRM.map(c=>c.ref));
-}
+assert.strictEqual(byH('機内').example.japanese,'機内で飲み物をもらいました。');
+// V290-VOCAB-CONFIRM-SHEET-001 returned 2026-12-17: all 38 ACCEPT; every change applies.
+assert.strictEqual(vc.readStore().decisions.length,38);assert.ok(eff.entries.every(x=>!x.pendingConfirmation.length));
+const t=R.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V290-VOCAB-CONFIRM-SHEET-001.csv'),'utf8')).filter(r=>r.length>1);
+assert.deepStrictEqual(t.slice(1).map(r=>r[2]),notes.CONFIRM.map(c=>c.ref));
+const field=(h,...k)=>{const x=byH(h);assert.ok(x,h);return k.map(f=>x[f]);};
+assert.deepStrictEqual(field('イルカ','kana','alternateSpelling','searchSpelling'),['イルカ','いるか','海豚']);
+assert.deepStrictEqual(field('並べ替える','kana','romaji','alternateSpelling'),['ならべかえる','narabekaeru',null]);
+assert.deepStrictEqual(field('BGM','alternateSpelling'),['ＢＧＭ']);assert.deepStrictEqual(field('ATM','alternateSpelling'),['ＡＴＭ']);
+assert.deepStrictEqual(field('など','pos'),['EXP']);assert.deepStrictEqual(field('ずつ','pos'),['EXP']);
+assert.deepStrictEqual(field('会社員','proposedLevel'),['N5']);assert.deepStrictEqual(field('あんた','searchSpelling'),[null]);
+assert.deepStrictEqual(field('かき','alternateSpelling','searchSpelling'),[null,'牡蠣']);
+assert.ok(['なじむ','はがれる'].every(h=>byH(h)));
 console.log('PASS: v2.90 selection: all 1,340 remaining spec1 ∪ gai1 candidates judged; 268 selected (20.0%); 268 drafts, 0 blocked, 7 review sheets issued; nothing learner-facing');

@@ -3563,3 +3563,15 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Shared pipeline:** `effective-entries-pipeline.js` FIELD gains `kana`, so a confirmed reading change can apply. This is additive; earlier batches don't use it.
 - **Fix:** the confirmation module now names its sheets V290-VOCAB-CONFIRM-SHEET, because V290-CONFIRM-SHEET already holds the renderings sheet. The export guard against overwriting an issued sheet caught the clash.
 - **Suite:** 434 commands pass.
+
+## v2.90 — V290-VOCAB-CONFIRM-SHEET-001 imported (owner 2026-12-17); all 268 entries final
+
+- **Confirmation sheet:** all 38 ACCEPT. The notes confirm each change as proposed. The effective entries now carry:
+  - the search-only spellings;
+  - イルカ, なじむ, はがれる, BGM, ATM and 並べ替える (source-pair exception recorded for that exact record);
+  - 会社員 at N5;
+  - など and ずつ as EXP;
+  - the three waived glosses.
+- **Result:** 268 accepted, 0 blocked, nothing pending.
+- **Owner recommendation for a future schema update:** dedicated particle (PART) and suffix (SUF) POS tags with bilingual labels. EXP is an interim mapping, not the true POS.
+- **Next:** promotion of V006145–V006412, which needs owner authorization. Verb-limit rows for the 24 verbs follow it.
