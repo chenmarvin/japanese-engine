@@ -3627,3 +3627,25 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - `v250-conjugation` adds 持ってくる, ついていく and ついてくる to the closed compound 来る／行く list.
 - **Verbs:** the limited patterns refuse the 24 new verbs until their verb-limit rows are accepted; the base patterns take them like any unclassified verb. The verb-limit sheet follows.
 - **Suite:** 436 commands pass.
+
+## v2.90 — verb-limit sheet for the 24 promoted verbs (2026-12-17)
+
+- **Modules:** `web/data/v290-verb-limits.js` and `scripts/v290-verb-limits.js` (status | sheet | import). They are ported from v2.70 with the same columns, groups, flags and snapshot. The store is `v290-owner-verb-limit-decisions.json`, created on import.
+- **Issued V290-VERB-LIMITS-SHEET-001 (24 rows, proposed by Claude).** Groups: VOLITIONAL 14, NONVOL 8, HARMFUL 1, HONORIFIC 1.
+  - **NONVOL:** うまくいく, 手に入る, なじむ, 年をとる, はがれる, 付く, 気がつく and 目が覚める. Each excludes ために, ようにする and trial, as the group defaults do.
+  - **HARMFUL:** 閉じ込める (ないようにする and the passive allowed).
+  - **HONORIFIC:** ご覧になる, all eight flags excluded, as for なさる.
+  - **Resultative ～ている:** 持ってくる, 手に入れる, ついていく, 身につける, ついてくる and 顔を出す exclude 最中に and ているうちに, because their ～ている forms are resultative.
+  - **思いやる and ついてくる:** VOLITIONAL with most flags excluded; each reason explains why.
+- **ご覧になる base drills:** today the base patterns produce ご覧になりたいです, ご覧にならなければなりません and others.
+  - The row proposes keeping ～てください and ～ています and excluding the other eight, as V260-KEIGO-SHEET-001 does for いらっしゃる (`KEIGO_DRILL_PROPOSAL`).
+  - It becomes an engine exclusion only after the row is accepted.
+- **Gating:**
+  - `scripts/v230-verb-limits.js browser` merges the rows only once all are accepted (`v290Confirmed`). Until then `v230-verb-limits-browser.js` is byte-identical.
+  - `v270-base-patterns.js` `classes()` reads the v2.90 groups only once the sheet is accepted.
+  - The limited patterns refuse the 24 verbs until then.
+- **Test:** `tests/v290-verb-limits.test.js` checks:
+  - the rows against Master, the issued sheet's snapshots and the gating;
+  - a synthetic all-ACCEPT import, built in memory only;
+  - the import guards, and that an ACCEPT with a note holds the row.
+- **Suite:** 437 commands pass.

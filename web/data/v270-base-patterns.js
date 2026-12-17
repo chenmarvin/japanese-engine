@@ -93,6 +93,8 @@ function classes(extra){
  // v2.70 verbs (V270-VERB-LIMITS-SHEET) count only once every row is accepted, so a draft group never changes the table;
  // an accepted owner group change (OWNER_GROUP) wins over the drafted one.
  {const v=require('./v270-verb-limits.js');if(v.effective())for(const r of v.rows())m.set(r.masterId,v.OWNER_GROUP.get(r.verb)||r.group);}
+ // v2.90 verbs (V290-VERB-LIMITS-SHEET) likewise, only once every row is accepted.
+ {const v=require('./v290-verb-limits.js');if(v.effective())for(const r of v.rows())m.set(r.masterId,v.OWNER_GROUP.get(r.verb)||r.group);}
  for(const [id,g] of Object.entries(extra||{}))m.set(id,typeof g==='string'?g:g.group);
  return m;
 }
