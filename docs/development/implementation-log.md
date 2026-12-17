@@ -3496,3 +3496,17 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Not drafted:** 57 notes, each with a reason: GLOSS, SPELLING, DRILL (a default-drill choice, not a grammar rule), RENDERING, HELP (explained in the pattern's Help topic) or COVERED (UN000675, UN000557).
 - **Sheet:** V290-USAGE-SHEET-001 (24 rows). `scripts/v290-usage-notes.js` (status | sheet | import | browser). The bundle `web/data/v290-usage-notes-browser.js` is empty until accepted and loads after the v2.80 bundle.
 - **Test:** `tests/v290-usage-notes.test.js` (registered). Suite: 433 commands pass.
+
+## v2.90 — F29-004 selection: all 1,340 remaining spec1 ∪ gai1 candidates judged (2026-12-17)
+
+- `web/data/v290-selection.js`: the 1,340 candidates after v2.80's last judged position (3,453), re-screened against Master V000001–V006144. None was removed, and no earlier owner decision names a pick.
+- Claude judged every candidate with the v2.20 codes (OD-5 a: no cap).
+- **Result: 272 selected, a 20.3% yield:**
+  - 249 N3, 17 N4 gap, 6 N5 gap;
+  - the N5 gaps: 女の人, 男の人, はじめまして, 行ってきます, いってらっしゃい, よろしくお願いします;
+  - 51 picks take the kana headword. Seven rare or misleading kanji spellings are search-only, such as 貴方 for あんた and 宛 for ずつ.
+- **Not selected:** H 574, C 186, X 163, P 78, J 31, M 17, N 10, D 9.
+- **v2.70 precedent applied:** language names, -家 and cuisine compounds are C; place names are P; generated grammar phrases are X.
+- **Yield is above the requirements' estimate** of 120–170. The spec1 rows after the katakana block are multi-word everyday expressions and greetings, which yield more than the gai1 rows did.
+- **Test:** `tests/v290-selection.test.js` (registered). Suite: 434 commands pass.
+- **Next:** entry drafts and review sheets (shared pipelines). The batch size goes to the owner first, because 272 is well above the estimate OD-5 was decided on.
