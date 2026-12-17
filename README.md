@@ -55,11 +55,13 @@ An item counts as implemented only after its acceptance criteria and applicable 
 
 ## Status
 
-**Latest release: v2.70.0 (2026-12-15).** Master Vocabulary: 5,994 controlled records (`JE-MASTER-VOCABULARY-N3-5994`; V001600 is withdrawn from learning, so the app offers 5,993), each with one primary Core Example in Japanese, Traditional Chinese and English. v2.70 makes the six basic verb drills respect whether a verb is under the subject's control (342 verbs leave out 1,625 default drills, with owner-kept exceptions such as 分かってください and お世話になりたいです), classifies 71 more verbs, adds 250 everyday words and 16 usage notes, and explains in Help that a left-out drill is not a grammar rule. Release notes: `docs/releases/v2.70.0.md`.
+**Latest release: v2.80.0 (2026-12-16).** Master Vocabulary: 6,144 controlled records (`JE-MASTER-VOCABULARY-N3-6144`; V001600 is withdrawn from learning, so the app offers 6,143), each with one primary Core Example in Japanese, Traditional Chinese and English. v2.80 adds the first drills for six N3 patterns (Nによって, Nによると, Nにとって, Nと共に, Nに対して and 他動詞Vてある) from small owner-ratified noun and verb lists, in Practice, Rule Explanations and the N3 session option. It also adds 150 everyday words and 25 usage notes. Release notes: `docs/releases/v2.80.0.md`.
 
-**In development: v2.80** (branch `feature/v2.80-noun-patterns`; requirements `docs/requirements/v2.80-requirements.md`, approved 2026-12-15). v2.80 adds the first drills for N3 noun patterns (Nによって, Nによると, Nにとって, Nと共に, Nに対して, 他動詞Vてある) from small owner-ratified noun and verb lists, adds about 150 everyday words, and turns the teaching points in the v2.70 owner notes into usage notes. Not yet released.
+**In development: v2.90** (branch `feature/v2.90-noun-forms`; requirements `docs/requirements/v2.90-requirements.md`, approved 2026-12-17). v2.90 adds drills for Nの間に, Nのおかげで and Nのせいで from owner-ratified noun lists, drills hearsay そうだ inside the accepted Nによると sentences, finishes the spec1 ∪ gai1 vocabulary candidates, and turns the teaching points in the v2.80 owner notes into usage notes. On the branch: version 2.90.0, Master 6,412 (`JE-MASTER-VOCABULARY-N3-6412`, +268 words), 167 new noun drills and 24 usage notes. Not yet released.
 
-**Previous release: v2.60.0 (2026-12-14)** — honorific and humble verb drills, "usually kana" headword display, usage notes and Help revisions (Master 5,744); release notes `docs/releases/v2.60.0.md`.
+**Previous release: v2.70.0 (2026-12-15)** — verb drills respect whether a verb is under the subject's control; 250 everyday words and 16 usage notes (Master 5,994); release notes `docs/releases/v2.70.0.md`.
+
+**Earlier release: v2.60.0 (2026-12-14)** — honorific and humble verb drills, "usually kana" headword display, usage notes and Help revisions (Master 5,744); release notes `docs/releases/v2.60.0.md`.
 
 The design baseline above (v0.1, established 2026-09-16) remains the architectural foundation.
 

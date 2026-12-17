@@ -52,9 +52,9 @@ assert.throws(()=>g.apply(w('動物'),'GP000060',{variant:'F060-1'}),/noun class
 assert.throws(()=>g.apply(w('親'),'GP000060',{variant:'F060-1'}),/noun class/);
 assert.throws(()=>g.apply(w('国'),'GP000041',{variant:'F053-1'}),/Unsupported variant/);
 assert.throws(()=>g.apply(w('国'),'GP000041',{v280Tables:{accepted:false}}),/owner-accepted/);
-// Not in applyAll (the default outputs); GP000043 stays detection-only.
+// Not in applyAll (the default outputs). v2.90 F29-002 makes GP000043 generative for accepted PERIOD nouns only (tests/v290-generators.test.js).
 assert(!g.applyAll(w('書く',/^V/)).some(x=>V280.includes(x.grammarPatternId)));
-assert.throws(()=>g.apply(w('書く',/^V/),'GP000043'),/detection-only/);
+assert.throws(()=>g.apply(w('書く',/^V/),'GP000043'),/no accepted noun-class row/);
 // Practice prompts name the frame with its translation; answers accept the reading; Rule Explanations use the Help topic.
 const q=pe.createGrammarRecall(w('目上'),g,gp,'GP000060','en',{variant:'F060-1'});
 assert.strictEqual(q.prompt,'目上 → '+gp.getById('GP000060').patternJa+' · '+gp.getById('GP000060').labelEn+' · 目上の人に対して丁寧です（They are polite toward people senior to them.）');
@@ -88,7 +88,7 @@ for(const [,src,inline] of html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<
 node('#practiceGrammar').onclick();
 const options=[...node('#practice').innerHTML.matchAll(/<option value="(GP\d{6})"/g)].map(m=>m[1]);
 for(const id of V280)assert(options.includes(id),'Practice offers '+id);
-assert.strictEqual(options.length,12+9+10+5+4+6,'v2.80 adds six generative N3 patterns');
+assert.strictEqual(options.length,12+9+10+5+4+6+g.V290_IDS.length,'v2.80 adds six generative N3 patterns (v2.90 four more)');
 for(const id of V280){
  node('#practiceGrammarPattern').value=id;node('#practiceGrammarPattern').onchange();
  const x=vm.runInContext('practiceExercise()',context),v=byId.get(x.vocabularyId);

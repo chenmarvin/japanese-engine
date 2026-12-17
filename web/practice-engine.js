@@ -29,7 +29,7 @@ function createGrammarRecall(vocabulary,grammar,patterns,patternId,locale='zh-TW
   const pattern=patterns.getById(patternId);if(!pattern)throw new Error('unknown grammar pattern');
   const generated=options?grammar.apply(vocabulary,patternId,options):grammar.apply(vocabulary,patternId),label=locale==='en'?pattern.labelEn:pattern.labelZhTW;
   // v2.20 F22-006: the generative N5/N4 patterns carry variants the same way.
-  const variants=(grammar.V210_VARIANTS&&grammar.V210_VARIANTS[patternId])||(grammar.V220_VARIANTS&&grammar.V220_VARIANTS[patternId])||(grammar.V230_VARIANTS&&grammar.V230_VARIANTS[patternId])||(grammar.V250_VARIANTS&&grammar.V250_VARIANTS[patternId])||(grammar.V280_IDS&&grammar.V280_IDS.includes(patternId)?grammar.V280_VARIANTS[patternId]:undefined),variant=options&&options.variant||null;
+  const variants=(grammar.V210_VARIANTS&&grammar.V210_VARIANTS[patternId])||(grammar.V220_VARIANTS&&grammar.V220_VARIANTS[patternId])||(grammar.V230_VARIANTS&&grammar.V230_VARIANTS[patternId])||(grammar.V250_VARIANTS&&grammar.V250_VARIANTS[patternId])||(grammar.V280_IDS&&grammar.V280_IDS.includes(patternId)?grammar.V280_VARIANTS[patternId]:undefined)||(grammar.V290_IDS&&grammar.V290_IDS.includes(patternId)?grammar.V290_VARIANTS[patternId]:undefined),variant=options&&options.variant||null;
   let hint=variants&&variants.length>1&&!V230_HINTS[patternId]&&!generated.frameId?' · '+VARIANT_LABELS[variant||'default'][locale==='en'?'en':'zh']:'';
   // v2.30 F23-003: ～てほしい and ～ところだ name the target shape of each variant; their answers are polite (～です).
   if(V230_HINTS[patternId]){const x=V230_HINTS[patternId][variant||'default'];if(!x)throw new Error('Unsupported variant '+variant+' for '+patternId);hint=' · '+x[locale==='en'?'en':'zh'];}

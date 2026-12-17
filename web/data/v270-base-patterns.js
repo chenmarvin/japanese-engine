@@ -93,6 +93,8 @@ function classes(extra){
  // v2.70 verbs (V270-VERB-LIMITS-SHEET) count only once every row is accepted, so a draft group never changes the table;
  // an accepted owner group change (OWNER_GROUP) wins over the drafted one.
  {const v=require('./v270-verb-limits.js');if(v.effective())for(const r of v.rows())m.set(r.masterId,v.OWNER_GROUP.get(r.verb)||r.group);}
+ // v2.90 verbs (V290-VERB-LIMITS-SHEET) likewise, only once every row is accepted.
+ {const v=require('./v290-verb-limits.js');if(v.effective())for(const r of v.rows())m.set(r.masterId,v.OWNER_GROUP.get(r.verb)||r.group);}
  for(const [id,g] of Object.entries(extra||{}))m.set(id,typeof g==='string'?g:g.group);
  return m;
 }
@@ -194,7 +196,11 @@ function effective(source,extra){
   for(const r of adds.filter(r=>r.masterId===v.id)){const x=decidedAddition(r,d);if(x===E)s.add(r.patternId);else if(x===K)s.delete(r.patternId);}
   // Owner base KEEP overrides recorded on the v2.70 verb-limit sheet (お世話になる ～たい), live once that sheet is accepted.
   {const vl=require('./v270-verb-limits.js');if(vl.effective())for(const id of vl.BASE_KEEP.get(v.japanese)||[])if(v.id>=vl.FIRST)s.delete(id);}
+  {const vl=require('./v290-verb-limits.js');if(vl.effective())for(const id of vl.BASE_KEEP.get(v.japanese)||[])if(v.id>=vl.FIRST)s.delete(id);}
   if(s.size)out[v.id]=[...s].sort();}
+ // v2.90 owner base exclusions outside the class rules (V290-VERB-LIMITS-SHEET-001: かむ V006305, the 鼻をかむ sense, whose
+ // base drills cannot supply 鼻を), live once that sheet is accepted.
+ {const vl=require('./v290-verb-limits.js');if(vl.effective())for(const [id,ids] of vl.BASE_EXCLUDE)out[id]=[...new Set([...(out[id]||[]),...ids])].sort();}
  return freeze(out);
 }
 function prepareSheet({number=1,source}={}){

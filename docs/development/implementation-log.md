@@ -3454,3 +3454,257 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Theme:** the remaining noun-based N3 drills (the Nの forms of GP000043 間に, 055 おかげで and 066 せいで, from PERIOD and CAUSE noun classes; hearsay そうだ GP000051 inside the accepted Nによると frames), the rest of the spec1 ∪ gai1 candidates (1,340 after rank 3,453), usage notes from the v2.80 owner notes (about 100 qualify by the F28-006 screen), a report-only note on the next vocabulary source, and the CI switch to `npm run test:ci`.
 - **Owner decisions:** OD-1 to OD-7, with Claude's recommendations. The draft needs owner approval.
 - **Approved 2026-12-17:** the owner answered "Yes" to "Do you approve the v2.90 requirements with my recommendations for OD-1 to OD-7?". Every recommendation is accepted, including OD-5 (a), all 1,340 remaining candidates.
+
+## v2.90 — R29-002 documentation and verifier (2026-12-17)
+
+- **Work branch:** `feature/v2.90-noun-forms`, created from `feature/v2.90-requirements` (requirements approved 2026-12-17).
+- **R29-002:** README and roadmap describe v2.80.0 as released and v2.90 as in development; `PROJECT_MEMORY.md` records the v2.90 status. Draft release notes: `docs/releases/v2.90.0.md`.
+- **F29-007:** `scripts/v170-verify-local.js` accepts `feature/v2.90-*` (the pattern now takes any `v2.N0`).
+
+## v2.90 — F29-001/002/003 side tables and owner sheets issued (2026-12-17)
+
+- **Shared code:** the v2.80 `v280-sheet-table.js` is reused unchanged (same columns, snapshots, ACCEPT/REVISE/REJECT import, binding notes, `effective()` null until every row is decided).
+- **Frames** (`web/data/v290-frames.js`, OD-1 (a), OD-4 (a)): 10 frames on V290-GRAMMAR-SHEET-001.
+  - GP000043: Nの間に、本を三冊読みました (間に, within the period) and Nの間、ずっと忙しかったです (間, throughout).
+  - GP000055: Nのおかげで、元気になりました (health) and …試験に合格しました (study).
+  - GP000066: Nのせいで、電車が遅れました (travel) and …よく眠れませんでした (sleep).
+  - GP000051 hearsay: four reported clauses after a verb, an i-adjective, a verb and a noun + だ (…工事中だそうです). Each follows an accepted v2.80 Nによると frame (weather F053-1 or events F053-2), so the accepted INFO_SOURCE nouns are reused with no new noun rows.
+  - English and Chinese follow the owner's v2.80 corrections: complete English sentences, {N} as a contextual phrase (renderings later), no 好像.
+- **Noun classes** (`web/data/v290-noun-classes.js`, OD-2 (a)): 85 rows, PERIOD 27, FAVOURABLE_CAUSE 27, UNFAVOURABLE_CAUSE 31. Each row lists the frames it reads naturally in (入院 takes 間に only; 合宿, 研修, 実習 take 間 only). Points in time are excluded. する-verbs and na-adjectives (勉強, 運動, 心配) are not Master nouns and are not used. Issued on V290-NOUN-CLASS-SHEET-001 to 003 (30, 30, 25 rows).
+- **Help** (`web/data/v290-help.js`, AC-F29-002-05): HT000078 is the only target topic that says "not generated for practice". The replacement sentences, in the owner's HT000076/077 wording style, are on V290-HELP-SHEET-001 (2 rows).
+- **Script:** `scripts/v290-sheets.js` (status | issue | import FILE --date); `issue` does not reissue a table that has an open sheet.
+- **Test:** `tests/v290-sheets.test.js` (registered) checks the rows against Master and the frames, the hearsay samples against the accepted v2.80 INFO_SOURCE rows, the issued sheets' snapshots and the import rules. Nothing reaches the engine yet, and Master is unchanged.
+
+## v2.90 — V290 table sheets imported; renderings confirmation sheet issued (2026-12-17)
+
+- **Imported** (`node scripts/v290-sheets.js import FILE --date 2026-12-17`): V290-GRAMMAR-SHEET-001 (10), V290-NOUN-CLASS-SHEET-001 to 003 (85) and V290-HELP-SHEET-001 (2). All 97 rows ACCEPT, each with a note; every note has a disposition.
+  - **Frames:** F043-2 English "I was busy throughout {N}."; F055-1 "Thanks to {N}, I felt better." / 多虧了{N}，我好多了。 (owner wording). Japanese and kana accepted as drafted.
+  - **Noun classes:** 栄養 takes the slot alias 十分な栄養 (adequate nutrition, 充足的營養). The other 84 rows are unchanged; the notes say that an omitted frame is a default-drill choice, not a grammatical ban, and give rendering guidance.
+  - **Help:** both HT000078 sentences use the owner's wording (the 間 and 間に clause forms, including Vる where appropriate, are outside automatic generation). They go live with the generators, so Help does not describe drills that do not exist yet.
+- **Renderings:** `web/data/v290-renderings.js` holds Claude's English and Traditional Chinese phrases for the 85 accepted rows, written to the notes (my doctor, the review I did, my hospital stay, jet lag, 補習班, 護理師, 前輩). Where the 期間 frame reads stiffly in Chinese (seasons, 夜, 午後, 旅) or a noun needs a frame-specific sense (雷: thunderstorm for the delay, thunder for sleep), the row carries full sentences. Issued on V290-CONFIRM-SHEET-001 (85 rows). GP000051 reuses the accepted v2.80 INFO_SOURCE phrases and has no rows.
+- **Test:** `tests/v290-sheets.test.js` covers the accepted branch and the confirmation sheet.
+
+## v2.90 — F29-005 usage notes drafted; V290-USAGE-SHEET-001 issued (2026-12-17)
+
+- **Pool** (`web/data/v290-usage-notes.js`, the F28-006 screen): 83 owner notes on the v2.80 vocabulary review and confirmation, noun-class, てある, frame and renderings sheets that contrast or distinguish and name another Japanese word. The Help and usage sheets are left out.
+- **Drafts** (`web/data/v290-usage-note-drafts.js`, Claude, 2026-12-17): 24 notes, UN000697–UN000720, citing 26 pool notes:
+  - loanword sense traps from the v2.80 words: ピーマン／パプリカ, ピアス／イヤリング, フリー (fixed expressions; 無料, 暇), フローリング／畳, プリン, ヘルシー (not "light"), ベビーシッター, ホームステイ (the stay, not the family), ボウリング／ボーリング, ボス／上司, ポーズ (pose／pause), マジック (magic／marker), マッシュルーム／きのこ, マニキュア, ミキサー (blender), メロン, ライブ, ライン;
+  - 新聞 (newspaper) vs ニュース, a trap for Chinese speakers;
+  - てある contrasts: 閉める (閉まっています vs 閉めてあります), 消す, 干す (still airing, not necessarily dry);
+  - 友人 vs 友達 (register), 目上 (age, seniority or rank).
+  - ピアス and ポーズ were recorded for a later release in v2.80 (AC-F29-005-01).
+- **Not drafted:** 57 notes, each with a reason: GLOSS, SPELLING, DRILL (a default-drill choice, not a grammar rule), RENDERING, HELP (explained in the pattern's Help topic) or COVERED (UN000675, UN000557).
+- **Sheet:** V290-USAGE-SHEET-001 (24 rows). `scripts/v290-usage-notes.js` (status | sheet | import | browser). The bundle `web/data/v290-usage-notes-browser.js` is empty until accepted and loads after the v2.80 bundle.
+- **Test:** `tests/v290-usage-notes.test.js` (registered). Suite: 433 commands pass.
+
+## v2.90 — F29-004 selection: all 1,340 remaining spec1 ∪ gai1 candidates judged (2026-12-17)
+
+- `web/data/v290-selection.js`: the 1,340 candidates after v2.80's last judged position (3,453), re-screened against Master V000001–V006144. None was removed, and no earlier owner decision names a pick.
+- Claude judged every candidate with the v2.20 codes (OD-5 a: no cap).
+- **Result: 272 selected, a 20.3% yield:**
+  - 249 N3, 17 N4 gap, 6 N5 gap;
+  - the N5 gaps: 女の人, 男の人, はじめまして, 行ってきます, いってらっしゃい, よろしくお願いします;
+  - 51 picks take the kana headword. Seven rare or misleading kanji spellings are search-only, such as 貴方 for あんた and 宛 for ずつ.
+- **Not selected:** H 574, C 186, X 163, P 78, J 31, M 17, N 10, D 9.
+- **v2.70 precedent applied:** language names, -家 and cuisine compounds are C; place names are P; generated grammar phrases are X.
+- **Yield is above the requirements' estimate** of 120–170. The spec1 rows after the katakana block are multi-word everyday expressions and greetings, which yield more than the gai1 rows did.
+- **Test:** `tests/v290-selection.test.js` (registered). Suite: 434 commands pass.
+- **Next:** entry drafts and review sheets (shared pipelines). The batch size goes to the owner first, because 272 is well above the estimate OD-5 was decided on.
+
+## v2.90 — V290-CONFIRM-SHEET-001 and V290-USAGE-SHEET-001 imported (owner 2026-12-17)
+
+- **Renderings** (V290-CONFIRM-SHEET-001): all 85 ACCEPT with notes. Five corrections, applied in the owner's wording (`web/data/v290-renderings.js` FIX):
+  - 正月: zh without the redundant 期間;
+  - ホームステイ: 住在寄宿家庭;
+  - 霧: 起霧, not 濃霧;
+  - 故障: 故障, not 車輛故障;
+  - 雷: lightning for the train frame, thunder for the sleep frame.
+
+  The other notes confirm their rows as contextual renderings. Row 54's reading みな for 皆 was already the rendered reading. All four v2.90 side tables are now accepted. Next: the GP000043/055/066/051 generators.
+- **Usage notes** (V290-USAGE-SHEET-001): all 24 ACCEPT. Eight replacement texts are applied verbatim (`web/data/v290-usage-note-revisions.js`): UN000698, 699, 705, 708, 710, 714, 718 and 720. No wording was completed by Claude, so nothing is held for confirmation. UN000697–UN000720 are live; the usage-note total is 720.
+- **Tests:** `v290-sheets` and `v290-usage-notes` pin the imported state. Suite: 434 commands pass.
+
+## v2.90 — F29-004 drafts: 268 entries; V290-REVIEW-SHEET-001–007 issued (2026-12-17)
+
+- **Batch size:** the owner said "Continue drafting", so all qualifying words are drafted (OD-5 a, no cap).
+- **Selection trimmed to 268.** Four picks duplicated existing Master words and are now coded M:
+  - あっという間 (あっという間に);
+  - 仕方ない (仕方がない);
+  - お互いに (互いに);
+  - お手数 (手数).
+
+  The yield is 20.0%. Initialism readings drop JMdict's ・ (ＢＧＭ ビージーエム, ＡＴＭ エーティーエム).
+- **Drafts:** `web/data/v290-entry-drafts.js` (Claude, 2026-12-17), with the owner's v2.20–v2.80 drafting corrections applied. Shared modules: `v290-drafts.js`, `v290-review-sheets.js`, `v290-effective-entries.js`, `v290-confirm-sheets.js`, `v290-owner-note-revisions.js` and `scripts/v290-review-sheets.js`.
+- **Checks:** 0 blocked. Informational flags only:
+  - SAME_KANA_MASTER 4: かき／柿, いつか／五日, 付く／着く・点く, かむ／噛む;
+  - BASIC_LEVEL_GAP 23.
+
+  Glosses no longer quote Japanese (the check forbids kana in translations).
+- **Engine fix:** `web/conjugation-engine.js` `isIku` now also covers うまくいく. It previously generated うまくいいた／うまくいいて. ついていく, うまくいく, 持ってくる and ついてくる are added to the handled irregular verbs in `v190-draft-checks.js`.
+- **Verbs:** 24 new verbs. Verb-limit rows follow promotion, keyed by Master ID as in v2.70. Until then the Grammar Engine generates none of them.
+- **Sheets:** V290-REVIEW-SHEET-001–007 (40 × 6 + 28).
+- **Tests:** `tests/v290-selection.test.js` pins the drafts, sheets and irregular forms. Suite: 434 commands pass.
+
+## v2.90 — V290-REVIEW-SHEET-001–007 imported (owner 2026-12-17); V290-VOCAB-CONFIRM-SHEET-001 issued
+
+- **Review sheets:** all 268 ACCEPT, every row with a note.
+- **Applied as given** (`web/data/v290-owner-note-revisions.js` REVIEW): 54 rows of corrections that give new field values.
+  - Examples: コインランドリー in the ランドリー example; neutral examples for 機内, うつ病, ストーカー, ノンアルコール and 様子を見る; ご覧になりましたか.
+  - Taiwan terms: 百日圓商店, 客運 and 家長觀課.
+- **On V290-VOCAB-CONFIRM-SHEET-001** (38 rows, applied only once confirmed):
+  - 25 "recognition-only" kanji spellings moved to search-only (因みに, 牡蠣, 吃驚, 鯖 and others);
+  - headword changes: イルカ (reading changed), なじむ, はがれる, BGM, ATM, and 並べ替える (reading ならべかえる, source-pair check waived for that exact entry);
+  - あんた loses the 貴方 search spelling;
+  - 会社員 moves to N5;
+  - など and ずつ become EXP. The project has no particle or suffix tag, so the owner can REVISE;
+  - the owner's glosses for リュックサック, レトルト and ございます quote Japanese, so the translation check is waived for that exact wording.
+- **Other notes:** clarifications that need no change. 21 teaching points are recorded as guidance for later usage notes.
+- **Trial run:** an in-memory trial with all 38 changes accepted leaves no entry blocked.
+- **Shared pipeline:** `effective-entries-pipeline.js` FIELD gains `kana`, so a confirmed reading change can apply. This is additive; earlier batches don't use it.
+- **Fix:** the confirmation module now names its sheets V290-VOCAB-CONFIRM-SHEET, because V290-CONFIRM-SHEET already holds the renderings sheet. The export guard against overwriting an issued sheet caught the clash.
+- **Suite:** 434 commands pass.
+
+## v2.90 — V290-VOCAB-CONFIRM-SHEET-001 imported (owner 2026-12-17); all 268 entries final
+
+- **Confirmation sheet:** all 38 ACCEPT. The notes confirm each change as proposed. The effective entries now carry:
+  - the search-only spellings;
+  - イルカ, なじむ, はがれる, BGM, ATM and 並べ替える (source-pair exception recorded for that exact record);
+  - 会社員 at N5;
+  - など and ずつ as EXP;
+  - the three waived glosses.
+- **Result:** 268 accepted, 0 blocked, nothing pending.
+- **Owner recommendation for a future schema update:** dedicated particle (PART) and suffix (SUF) POS tags with bilingual labels. EXP is an interim mapping, not the true POS.
+- **Next:** promotion of V006145–V006412, which needs owner authorization. Verb-limit rows for the 24 verbs follow it.
+
+## v2.90 — F29-002/003 generators: GP000043, GP000051, GP000055, GP000066 (accepted sheets 2026-12-17)
+
+- **Bundles:** `scripts/v290-sheets.js browser` writes two files.
+  - `web/data/v290-noun-patterns-browser.js` holds the accepted V290 frames, the PERIOD and CAUSE noun-class rows, and their accepted renderings.
+  - Hearsay (GP000051) takes the accepted v2.80 INFO_SOURCE rows. A noun that takes F053-1 gets F051-1/F051-2; one that takes F053-2 gets F051-3/F051-4. Each sentence is the accepted frame filled with the noun's accepted v2.80 phrase.
+  - `web/data/v290-help-browser.js` holds the accepted HT000078 revision. It goes live with the generators it describes.
+- **Grammar Engine:** `V290_IDS`, `V290_VARIANTS` and `V290_HELP` reuse the v2.80 frame mechanism (`applyV280` with the v2.90 tables). A noun without an accepted row is refused, as is a frame the noun does not take. The four patterns are marked `generation:'generative'` in `grammar-patterns.js`; their clause forms stay detection-only.
+- **Where they appear:** Practice (manual and N3 session items), Rule Explanations (HT000078, 110, 114, 125) and the N3 Planned Session option. Default sessions and applyAll are unchanged; the existing fingerprints pass as they are.
+- **Coverage:** 167 noun drills (GP000043 48, GP000051 50, GP000055 33, GP000066 36).
+- **Tests:** `tests/v290-generators.test.js` is new. These tests had pinned the detection-only state and now follow `V290_IDS`, as they already did for `V280_IDS`: v210-grammar-engine, v210-grammar-review (the frozen v2.10 GP000043 draft keeps its old sentence), v210-practice-sessions, v230-grammar-engine, v230-grammar-detection, v230-practice-sessions, v250-grammar-engine, v280-generators and v290-sheets.
+- **Suite:** 435 commands pass.
+
+## v2.90 — F29-006 vocabulary source options note
+
+- `docs/studies/v290-vocabulary-source-options.md`: report only, AI-drafted; nothing is selected or captured.
+- **spec1 ∪ gai1 is used up:** v2.70–v2.90 judged all 4,793 candidates and selected 668 (13.9%, against the v2.60 forecast of 14.1%).
+- **Remaining Source006 rows:** 1,621 spec2 rows, estimated 7.6% yield (about 124 words), and 3,241 news1-only rows, estimated 5.8% (about 189 words).
+- **Other options:**
+  - a fresh JMdict capture: same licence, but unlikely to raise the yield;
+  - an N3 list: no licence evidence in the repository;
+  - a corpus frequency list: nothing in the repository.
+- For each option the note records what the owner would need to provide.
+
+## v2.90 — 268 words promoted into Master (2026-12-17)
+
+- **Authorization:** asked "Do you authorize promoting the 268 accepted v2.90 words into the Master Vocabulary as V006145–V006412?", the owner answered "Yes" (2026-12-17). Recorded in the header of `scripts/v290-promote.js`.
+- **Package:** `web/data/v290-promotion.js` uses the shared `promotion-pipeline.js` and checks duplicates against V000001–V006144.
+  - 268/268 ready, 0 blockers.
+  - Levels: N3 245, N4 16, N5 7 (会社員 at N5, as confirmed).
+  - POS: 181 N, 24 verbs (12 V1, 10 V2, 2 V3), 19 ADV, 13 Expression, 8 EXP, 7 CONJ, 7 A-na, 5 A-i, 2 Prenoun, 2 PRON.
+- **Promotion:**
+  - **Rehearsal:** rehearsed on a copy first. The real run of `scripts/v290-promote.js --authorized` matches it byte for byte.
+  - **Files:** it wrote `web/data/n3-batch014-v290.js` and `n3-batch014-v290-examples.js` and wired them into `master-vocabulary.js` and `web/index.html`.
+  - **Corpus:** Master is 6,412 words (`JE-MASTER-VOCABULARY-N3-6412`). developmentExpansion is v2.90.0 (V006145–V006412, 268); previousExpansion is v2.80.0.
+- **Source-pair exception (並べ替える, V006395):** kept on its confirmation row, as for the v2.40/v2.50 waivers.
+  - The row is `waive SOURCE_PAIR_MISSING`, `waiveExact`, and the test checks it is the only one.
+  - The record keeps its provenance: `sourceRef Source006:2394230` and `reviewRef V290-REVIEW-SHEET-007#11`.
+  - Master has no field for check exceptions, and none was added.
+- **New test:** `tests/v290-promotion.test.js` checks:
+  - that the batch equals the package and is reproducible;
+  - that the 54 owner corrections and 38 confirmed changes are in Master;
+  - that the 24 verbs and 12 adjectives conjugate (うまくいく, ついていく, 持ってくる and ついてくる keep 行く／来る forms);
+  - that progress, goals, plans and sessions work over 6,412 words, with earlier mastery unchanged.
+  - It also pins the default Planned Sessions fingerprint over 6,412 words (`d5de8849…`); no N3 pattern appears by default.
+- **Tests bound or re-counted:**
+  - `tests/helpers/current-corpus.js` gains `promotedV290` (6,412).
+  - `master-vocabulary` and `v190-n3-level-app` (+245 N3) follow the new counts.
+  - `v270-promotion` and `v280-promotion` are bound to their own corpora; the v2.80 pin stays on V000001–V006144.
+  - `v250-conjugation` adds 持ってくる, ついていく and ついてくる to the closed compound 来る／行く list.
+- **Verbs:** the limited patterns refuse the 24 new verbs until their verb-limit rows are accepted; the base patterns take them like any unclassified verb. The verb-limit sheet follows.
+- **Suite:** 436 commands pass.
+
+## v2.90 — verb-limit sheet for the 24 promoted verbs (2026-12-17)
+
+- **Modules:** `web/data/v290-verb-limits.js` and `scripts/v290-verb-limits.js` (status | sheet | import). They are ported from v2.70 with the same columns, groups, flags and snapshot. The store is `v290-owner-verb-limit-decisions.json`, created on import.
+- **Issued V290-VERB-LIMITS-SHEET-001 (24 rows, proposed by Claude).** Groups: VOLITIONAL 14, NONVOL 8, HARMFUL 1, HONORIFIC 1.
+  - **NONVOL:** うまくいく, 手に入る, なじむ, 年をとる, はがれる, 付く, 気がつく and 目が覚める. Each excludes ために, ようにする and trial, as the group defaults do.
+  - **HARMFUL:** 閉じ込める (ないようにする and the passive allowed).
+  - **HONORIFIC:** ご覧になる, all eight flags excluded, as for なさる.
+  - **Resultative ～ている:** 持ってくる, 手に入れる, ついていく, 身につける, ついてくる and 顔を出す exclude 最中に and ているうちに, because their ～ている forms are resultative.
+  - **思いやる and ついてくる:** VOLITIONAL with most flags excluded; each reason explains why.
+- **ご覧になる base drills:** today the base patterns produce ご覧になりたいです, ご覧にならなければなりません and others.
+  - The row proposes keeping ～てください and ～ています and excluding the other eight, as V260-KEIGO-SHEET-001 does for いらっしゃる (`KEIGO_DRILL_PROPOSAL`).
+  - It becomes an engine exclusion only after the row is accepted.
+- **Gating:**
+  - `scripts/v230-verb-limits.js browser` merges the rows only once all are accepted (`v290Confirmed`). Until then `v230-verb-limits-browser.js` is byte-identical.
+  - `v270-base-patterns.js` `classes()` reads the v2.90 groups only once the sheet is accepted.
+  - The limited patterns refuse the 24 verbs until then.
+- **Test:** `tests/v290-verb-limits.test.js` checks:
+  - the rows against Master, the issued sheet's snapshots and the gating;
+  - a synthetic all-ACCEPT import, built in memory only;
+  - the import guards, and that an ACCEPT with a note holds the row.
+- **Suite:** 437 commands pass.
+
+## v2.90 — V290-VERB-LIMITS-SHEET-001 imported (owner 2026-12-17); rows merged
+
+- **Sheet:** all 24 ACCEPT, every row with a note. Every group was kept as drafted. `NOTE_DISPOSITIONS` in `web/data/v290-verb-limits.js` records each note.
+- **Notes that confirm the row** (context and example advice only): 考え直す, 持ってくる, 年をとる, 閉じ込める, 立ち上げる, 貼り付ける, 追いかける, 身につける, 顔を出す and 並べ替える.
+- **Conditional ALLOWs → `CONTEXT`.** The notes say "ALLOW … if context cannot be guaranteed, retain EXCLUDE for automatic drills". As in V210/V230/V240 `OWNER_CONTEXT`, CONTEXT means owner-reviewed examples only; the engine generates only ALLOW. The flags:
+  - うまくいく, 手に入る, はがれる, 付く: ようにする;
+  - 手に入れる: passive;
+  - なじむ: ために, ようにする;
+  - ついていく: 最中に, ているうちに;
+  - 気がつく, ついてくる, 目が覚める: ようにする, ないようにする;
+  - 思いやる: ために, trial;
+  - 様子を見る: 最中に.
+- **Unconditional corrections:** 様子を見る trial → ALLOW (もう少し様子を見てみる); かむ passive → EXCLUDE.
+- **かむ (V006305) is 鼻をかむ, not 噛む (V000731).** The owner caught my wrong reason, which described chewing and biting.
+  - The reason is replaced.
+  - Every drill needs explicit 鼻を, which the generators cannot supply. So its ALLOW flags (and 使役Vてください) are CONTEXT, and its base drills GP000001–006 are excluded (`BASE_EXCLUDE` → `v270-base-patterns.js effective()` → engine `BASE_CLASS_EXCLUDE`). It has no automatic drill now. 噛む is untouched.
+- **ご覧になる:** the proposed keigo base-drill limits are accepted and added to the engine's `KEIGO_DRILL_EXCLUDE`, as for いらっしゃる. Only ご覧になってください and ご覧になっています remain. Recorded guidance for a later usage note: teach ご覧ください alongside ご覧になってください.
+- **Merged:**
+  - `scripts/v230-verb-limits.js browser` sets `v290Confirmed`; the cache key is `v230-verb-limits-browser.js?v=2900`.
+  - The v2.50 generators gain +19 たびに, +5 最中に and +7 ているうちに.
+  - The base table gains the accepted NONVOL rules for 8 verbs and the HARMFUL rule for 閉じ込める, plus かむ. That makes 352 verbs and 1,675 pairs.
+  - The 342 earlier verbs keep the pin `87b66f0c…`; the 352-verb table is pinned at `b05a80c6…`.
+  - The default-session pin over 6,412 words (`d5de8849…`) is unchanged.
+- **Tests:**
+  - `v290-verb-limits` checks the accepted state.
+  - `v270-base-patterns`, `v260-keigo`, `v250-grammar-engine` and `v270-verb-limits` follow the v2.90 rows.
+- **Suite:** 437 commands pass.
+- **State:** no owner sheet is open. Next: R29-002 documentation, then R29-003 version 2.90.0 (needs approval).
+
+## v2.90 — R29-003 version identity 2.90.0 (2026-12-17)
+
+- **Owner approval:** asked "Do you approve changing the app's version to 2.90.0 on the feature branch?"; the owner answered "Yes".
+- **Changed:** `package.json` reads 2.90.0, and the three browser labels in `web/index.html` (title, header, footer) read v2.90.0.
+- **Test:** `tests/v290-version-identity.test.js` replaces `tests/v280-version-identity.test.js`, which is listed in `retired-tests.md`.
+- **Suite:** 437 commands pass.
+
+## v2.90 — R29-004 release acceptance (2026-12-17)
+
+- **Owner approval:** "Yes" to writing the release acceptance and notes and opening the release PR (no merge).
+- **Release candidate:** `df15ade` (version 2.90.0).
+- **`npm test` (serial):** 437 commands, all pass, 5 min 11 s locally. **`npm run test:ci`:** 437/437.
+- **Local verifier:** `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at df15ade4dcca9ea18864017c0c57b94bfc52ace5").
+- **Release PR:** #116 (`feature/v2.90-noun-forms` → `main`).
+- **GitHub CI:** run 50010150232 did not start. GitHub annotated it "The job was not started because recent account payments have failed or your spending limit needs to be increased". This is an account billing issue, not a test result. Re-run once it is resolved.
+- **Open:** AC-F29-007-02 (CI on `npm run test:ci`) needs the `workflow` scope; AC-F29-007-03 (CI suite under 6 minutes) cannot be measured until CI runs.
+- **Release notes:** `docs/releases/v2.90.0.md` complete, apart from the release status line and the CI result.
+- **Next:** merges (requirements PR #115 and release PR #116), tag `v2.90.0` and the GitHub Release each need explicit owner approval.
+
+## v2.90 — repository made public; CI passes (2026-12-17)
+
+- **Cause of the refused CI runs:** the private repository on GitHub Free had used its 2,000 Actions minutes for December (311 runs). With a $0 spending limit, GitHub refuses jobs, and its message mentions failed payments. Nothing was charged.
+- **Owner decision:** make the repository public (option 3).
+- **Pre-publication scan of the full history:**
+  - No tokens, keys or credential files were found.
+  - The owner accepted that the personal email in about 600 commits and the Source004 JLPT Sensei list (no reuse terms recorded) are visible in history.
+- **Added:** `NOTICE.md` with the EDRDG JMdict attribution (CC BY-SA 4.0) and Source004's provenance, at `5efd39e`.
+- **Visibility:** changed to public with `gh repo edit --visibility public` after the owner's "Yes".
+- **CI:** run 50013109155 on `5efd39e` passes. The serial suite step took 3 min 20 s, so AC-F29-007-03 is met. AC-F29-007-02 (CI on `npm run test:ci`) is still open, since it needs the `workflow` scope.
