@@ -3,7 +3,7 @@
 **Purpose:** Current cross-session handoff context for humans and coding agents.  
 **Repository:** `chenmarvin/japanese-engine`  
 **Recorded published integration baseline:** `main` @ `75a59d6` (v2.80.0 release merge of PR #113)  
-**Current package:** `2.80.0` (released)  
+**Current package:** `2.90.0` on `feature/v2.90-noun-forms` (owner approval 2026-12-17; not yet released). `main` is at 2.80.0.
 **Latest published baseline:** `v2.80.0`: PR #113 merged into `main` as `75a59d6bda0e0dde7bbfa144b5d90012b6560072` (branch head `95ec1b0` differs from the verified `75d74599` only in documentation; PR CI 49766659959 passed on it, and main CI 49768097305 on the merge). Requirements PR #112 merged first as `269071e`.  
 **Last synchronized:** 2026-12-17  
 

@@ -3678,3 +3678,10 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - `v270-base-patterns`, `v260-keigo`, `v250-grammar-engine` and `v270-verb-limits` follow the v2.90 rows.
 - **Suite:** 437 commands pass.
 - **State:** no owner sheet is open. Next: R29-002 documentation, then R29-003 version 2.90.0 (needs approval).
+
+## v2.90 — R29-003 version identity 2.90.0 (2026-12-17)
+
+- **Owner approval:** asked "Do you approve changing the app's version to 2.90.0 on the feature branch?"; the owner answered "Yes".
+- **Changed:** `package.json` reads 2.90.0, and the three browser labels in `web/index.html` (title, header, footer) read v2.90.0.
+- **Test:** `tests/v290-version-identity.test.js` replaces `tests/v280-version-identity.test.js`, which is listed in `retired-tests.md`.
+- **Suite:** 437 commands pass.
