@@ -3436,3 +3436,13 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **GitHub CI:** run 49765731501 passes on `9061093` (release PR #113, docs-only difference from `75d74599`); the serial suite step took 3 min 13 s, so AC-F28-007-03 is met on this run. An earlier run on `decf0bb` took 6 min 10 s for the same step, so the switch to `npm run test:ci` (needs a token with the `workflow` scope) stays a recommended follow-up.
 - **Release notes:** `docs/releases/v2.80.0.md` complete, apart from the release status line.
 - **Next:** the release PR from `feature/v2.80-noun-patterns`; merges (requirements PR #112 and the release PR), tag `v2.80.0` and the GitHub Release each need explicit owner approval.
+
+## v2.80.0 released (2026-12-16)
+
+- **Owner approval:** "Yes" to merging PR #112 and then PR #113, and "Yes" to tagging `v2.80.0` and publishing the GitHub Release once main CI passed.
+- **Requirements PR #112:** marked ready and merged into `main` as `269071e`.
+- **Release PR #113** (`feature/v2.80-noun-patterns`, head `95ec1b0`, which differs from the verified `75d74599` only in documentation): PR CI runs 49765731501 and 49766659959 (after #112's merge; suite step 5 min 25 s) passed. Merged into `main` as `75a59d6bda0e0dde7bbfa144b5d90012b6560072`; main CI run 49768097305 passed on it.
+- **Tag:** annotated tag `v2.80.0` on `75a59d6`.
+- **GitHub Release:** "Japanese Engine v2.80.0 — N3 noun-pattern drills and everyday vocabulary", published from `docs/releases/v2.80.0.md` and marked latest.
+- **Follow-up:** switch CI to `npm run test:ci` once a token has the `workflow` scope.
+- **This record:** branch `docs/v2.80.0-release-record`. Merging it needs owner approval.
