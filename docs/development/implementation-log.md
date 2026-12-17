@@ -3587,3 +3587,14 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Coverage:** 167 noun drills (GP000043 48, GP000051 50, GP000055 33, GP000066 36).
 - **Tests:** `tests/v290-generators.test.js` is new. These tests had pinned the detection-only state and now follow `V290_IDS`, as they already did for `V280_IDS`: v210-grammar-engine, v210-grammar-review (the frozen v2.10 GP000043 draft keeps its old sentence), v210-practice-sessions, v230-grammar-engine, v230-grammar-detection, v230-practice-sessions, v250-grammar-engine, v280-generators and v290-sheets.
 - **Suite:** 435 commands pass.
+
+## v2.90 — F29-006 vocabulary source options note
+
+- `docs/studies/v290-vocabulary-source-options.md`: report only, AI-drafted; nothing is selected or captured.
+- **spec1 ∪ gai1 is used up:** v2.70–v2.90 judged all 4,793 candidates and selected 668 (13.9%, against the v2.60 forecast of 14.1%).
+- **Remaining Source006 rows:** 1,621 spec2 rows, estimated 7.6% yield (about 124 words), and 3,241 news1-only rows, estimated 5.8% (about 189 words).
+- **Other options:**
+  - a fresh JMdict capture: same licence, but unlikely to raise the yield;
+  - an N3 list: no licence evidence in the repository;
+  - a corpus frequency list: nothing in the repository.
+- For each option the note records what the owner would need to provide.
