@@ -3453,3 +3453,4 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Draft:** `docs/requirements/v2.90-requirements.md` on branch `feature/v2.90-requirements`, baseline main @ `615220b`.
 - **Theme:** the remaining noun-based N3 drills (the Nの forms of GP000043 間に, 055 おかげで and 066 せいで, from PERIOD and CAUSE noun classes; hearsay そうだ GP000051 inside the accepted Nによると frames), the rest of the spec1 ∪ gai1 candidates (1,340 after rank 3,453), usage notes from the v2.80 owner notes (about 100 qualify by the F28-006 screen), a report-only note on the next vocabulary source, and the CI switch to `npm run test:ci`.
 - **Owner decisions:** OD-1 to OD-7, with Claude's recommendations. The draft needs owner approval.
+- **Approved 2026-12-17:** the owner answered "Yes" to "Do you approve the v2.90 requirements with my recommendations for OD-1 to OD-7?". Every recommendation is accepted, including OD-5 (a), all 1,340 remaining candidates.
