@@ -3460,3 +3460,17 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Work branch:** `feature/v2.90-noun-forms`, created from `feature/v2.90-requirements` (requirements approved 2026-12-17).
 - **R29-002:** README and roadmap describe v2.80.0 as released and v2.90 as in development; `PROJECT_MEMORY.md` records the v2.90 status. Draft release notes: `docs/releases/v2.90.0.md`.
 - **F29-007:** `scripts/v170-verify-local.js` accepts `feature/v2.90-*` (the pattern now takes any `v2.N0`).
+
+## v2.90 — F29-001/002/003 side tables and owner sheets issued (2026-12-17)
+
+- **Shared code:** the v2.80 `v280-sheet-table.js` is reused unchanged (same columns, snapshots, ACCEPT/REVISE/REJECT import, binding notes, `effective()` null until every row is decided).
+- **Frames** (`web/data/v290-frames.js`, OD-1 (a), OD-4 (a)): 10 frames on V290-GRAMMAR-SHEET-001.
+  - GP000043: Nの間に、本を三冊読みました (間に, within the period) and Nの間、ずっと忙しかったです (間, throughout).
+  - GP000055: Nのおかげで、元気になりました (health) and …試験に合格しました (study).
+  - GP000066: Nのせいで、電車が遅れました (travel) and …よく眠れませんでした (sleep).
+  - GP000051 hearsay: four reported clauses after a verb, an i-adjective, a verb and a noun + だ (…工事中だそうです). Each follows an accepted v2.80 Nによると frame (weather F053-1 or events F053-2), so the accepted INFO_SOURCE nouns are reused with no new noun rows.
+  - English and Chinese follow the owner's v2.80 corrections: complete English sentences, {N} as a contextual phrase (renderings later), no 好像.
+- **Noun classes** (`web/data/v290-noun-classes.js`, OD-2 (a)): 85 rows, PERIOD 27, FAVOURABLE_CAUSE 27, UNFAVOURABLE_CAUSE 31. Each row lists the frames it reads naturally in (入院 takes 間に only; 合宿, 研修, 実習 take 間 only). Points in time are excluded. する-verbs and na-adjectives (勉強, 運動, 心配) are not Master nouns and are not used. Issued on V290-NOUN-CLASS-SHEET-001 to 003 (30, 30, 25 rows).
+- **Help** (`web/data/v290-help.js`, AC-F29-002-05): HT000078 is the only target topic that says "not generated for practice". The replacement sentences, in the owner's HT000076/077 wording style, are on V290-HELP-SHEET-001 (2 rows).
+- **Script:** `scripts/v290-sheets.js` (status | issue | import FILE --date); `issue` does not reissue a table that has an open sheet.
+- **Test:** `tests/v290-sheets.test.js` (registered) checks the rows against Master and the frames, the hearsay samples against the accepted v2.80 INFO_SOURCE rows, the issued sheets' snapshots and the import rules. Nothing reaches the engine yet, and Master is unchanged.
