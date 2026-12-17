@@ -8,8 +8,8 @@ const BLOCK=Object.freeze(['POS_INVALID','ROMAJI_INVALID','SOURCE_PAIR_MISSING',
 // JMdict irregular verb classes and the headwords the engines handle explicitly for each (v1.90: v5u-s added; v2.50
 // F25-002: the 行く compound, the くる compounds, the honorific v5aru verbs and 恋する, accepted on V250-CONJUGATION-SHEET-001;
 // v2.60 F26-005: 損する (vs-i) and 得する (vs-s), whose potential is 損できる／得できる, on V260-CONJUGATION-SHEET-001).
-const IRREGULAR_HANDLED=Object.freeze({'v5u-s':['問う','乞う','請う'],'v5k-s':['行く','いく','連れて行く'],'v5r-i':['ある'],
- 'vk':['連れてくる','やってくる'],'v5aru':['いらっしゃる','おっしゃる','くださる','なさる'],'vs-i':['恋する','損する'],'vs-s':['得する']});
+const IRREGULAR_HANDLED=Object.freeze({'v5u-s':['問う','乞う','請う'],'v5k-s':['行く','いく','連れて行く','ついていく','うまくいく'],'v5r-i':['ある'],
+ 'vk':['連れてくる','やってくる','持ってくる','ついてくる'],'v5aru':['いらっしゃる','おっしゃる','くださる','なさる'],'vs-i':['恋する','損する'],'vs-s':['得する']});
 const INFO=Object.freeze(['SAME_KANA_MASTER','SAME_HEADWORD_MASTER','SAME_KANA_NEW','BASIC_LEVEL_GAP']);
 const KANA=/[ぁ-ゖァ-ヺー]/;
 const PUNCT=/[、。？！「」・…]/g;

@@ -11,8 +11,8 @@
   // v2.50 F25-002: くる compounds (連れてくる, やってくる) conjugate like 来る after their て; the kanji or kana of 来
   // follows the headword. Only V3 verbs reach these checks, and no Master verb before v2.50 ends in て来る／てくる.
   function isKuru(w){return w==='来る'||w==='くる'||/て(来る|くる)$/.test(w);}
-  // v2.50 F25-002: 行く compounds (連れて行く) take 行って／行った like 行く.
-  function isIku(w){return w==='行く'||w==='いく'||/て(行く|いく)$/.test(w);}
+  // v2.50 F25-002: 行く compounds (連れて行く) take 行って／行った like 行く. v2.90 F29-004: so does うまくいく (うまくいった).
+  function isIku(w){return w==='行く'||w==='いく'||/(て|うまく)(行く|いく)$/.test(w);}
   // v2.50 F25-001: honorific v5aru verbs take い before ます and in the imperative (いらっしゃいます, ください); every
   // other form, including the ～たい／～ながら stem (politeStem: おっしゃり), is regular godan. A closed list, as
   // U_SPECIAL is; reading surfaces carry the flag.

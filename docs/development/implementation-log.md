@@ -3523,3 +3523,24 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   The other notes confirm their rows as contextual renderings. Row 54's reading みな for 皆 was already the rendered reading. All four v2.90 side tables are now accepted. Next: the GP000043/055/066/051 generators.
 - **Usage notes** (V290-USAGE-SHEET-001): all 24 ACCEPT. Eight replacement texts are applied verbatim (`web/data/v290-usage-note-revisions.js`): UN000698, 699, 705, 708, 710, 714, 718 and 720. No wording was completed by Claude, so nothing is held for confirmation. UN000697–UN000720 are live; the usage-note total is 720.
 - **Tests:** `v290-sheets` and `v290-usage-notes` pin the imported state. Suite: 434 commands pass.
+
+## v2.90 — F29-004 drafts: 268 entries; V290-REVIEW-SHEET-001–007 issued (2026-12-17)
+
+- **Batch size:** the owner said "Continue drafting", so all qualifying words are drafted (OD-5 a, no cap).
+- **Selection trimmed to 268.** Four picks duplicated existing Master words and are now coded M:
+  - あっという間 (あっという間に);
+  - 仕方ない (仕方がない);
+  - お互いに (互いに);
+  - お手数 (手数).
+
+  The yield is 20.0%. Initialism readings drop JMdict's ・ (ＢＧＭ ビージーエム, ＡＴＭ エーティーエム).
+- **Drafts:** `web/data/v290-entry-drafts.js` (Claude, 2026-12-17), with the owner's v2.20–v2.80 drafting corrections applied. Shared modules: `v290-drafts.js`, `v290-review-sheets.js`, `v290-effective-entries.js`, `v290-confirm-sheets.js`, `v290-owner-note-revisions.js` and `scripts/v290-review-sheets.js`.
+- **Checks:** 0 blocked. Informational flags only:
+  - SAME_KANA_MASTER 4: かき／柿, いつか／五日, 付く／着く・点く, かむ／噛む;
+  - BASIC_LEVEL_GAP 23.
+
+  Glosses no longer quote Japanese (the check forbids kana in translations).
+- **Engine fix:** `web/conjugation-engine.js` `isIku` now also covers うまくいく. It previously generated うまくいいた／うまくいいて. ついていく, うまくいく, 持ってくる and ついてくる are added to the handled irregular verbs in `v190-draft-checks.js`.
+- **Verbs:** 24 new verbs. Verb-limit rows follow promotion, keyed by Master ID as in v2.70. Until then the Grammar Engine generates none of them.
+- **Sheets:** V290-REVIEW-SHEET-001–007 (40 × 6 + 28).
+- **Tests:** `tests/v290-selection.test.js` pins the drafts, sheets and irregular forms. Suite: 434 commands pass.
