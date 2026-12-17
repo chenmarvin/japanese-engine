@@ -3483,3 +3483,16 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - **Help:** both HT000078 sentences use the owner's wording (the 間 and 間に clause forms, including Vる where appropriate, are outside automatic generation). They go live with the generators, so Help does not describe drills that do not exist yet.
 - **Renderings:** `web/data/v290-renderings.js` holds Claude's English and Traditional Chinese phrases for the 85 accepted rows, written to the notes (my doctor, the review I did, my hospital stay, jet lag, 補習班, 護理師, 前輩). Where the 期間 frame reads stiffly in Chinese (seasons, 夜, 午後, 旅) or a noun needs a frame-specific sense (雷: thunderstorm for the delay, thunder for sleep), the row carries full sentences. Issued on V290-CONFIRM-SHEET-001 (85 rows). GP000051 reuses the accepted v2.80 INFO_SOURCE phrases and has no rows.
 - **Test:** `tests/v290-sheets.test.js` covers the accepted branch and the confirmation sheet.
+
+## v2.90 — F29-005 usage notes drafted; V290-USAGE-SHEET-001 issued (2026-12-17)
+
+- **Pool** (`web/data/v290-usage-notes.js`, the F28-006 screen): 83 owner notes on the v2.80 vocabulary review and confirmation, noun-class, てある, frame and renderings sheets that contrast or distinguish and name another Japanese word. The Help and usage sheets are left out.
+- **Drafts** (`web/data/v290-usage-note-drafts.js`, Claude, 2026-12-17): 24 notes, UN000697–UN000720, citing 26 pool notes:
+  - loanword sense traps from the v2.80 words: ピーマン／パプリカ, ピアス／イヤリング, フリー (fixed expressions; 無料, 暇), フローリング／畳, プリン, ヘルシー (not "light"), ベビーシッター, ホームステイ (the stay, not the family), ボウリング／ボーリング, ボス／上司, ポーズ (pose／pause), マジック (magic／marker), マッシュルーム／きのこ, マニキュア, ミキサー (blender), メロン, ライブ, ライン;
+  - 新聞 (newspaper) vs ニュース, a trap for Chinese speakers;
+  - てある contrasts: 閉める (閉まっています vs 閉めてあります), 消す, 干す (still airing, not necessarily dry);
+  - 友人 vs 友達 (register), 目上 (age, seniority or rank).
+  - ピアス and ポーズ were recorded for a later release in v2.80 (AC-F29-005-01).
+- **Not drafted:** 57 notes, each with a reason: GLOSS, SPELLING, DRILL (a default-drill choice, not a grammar rule), RENDERING, HELP (explained in the pattern's Help topic) or COVERED (UN000675, UN000557).
+- **Sheet:** V290-USAGE-SHEET-001 (24 rows). `scripts/v290-usage-notes.js` (status | sheet | import | browser). The bundle `web/data/v290-usage-notes-browser.js` is empty until accepted and loads after the v2.80 bundle.
+- **Test:** `tests/v290-usage-notes.test.js` (registered). Suite: 433 commands pass.
