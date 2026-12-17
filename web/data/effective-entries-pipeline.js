@@ -4,7 +4,7 @@
 // words are effective; the checks run again on the revised text. Changes Claude derived from a note (CONFIRM) take
 // effect only after the owner ACCEPTs them on a confirmation sheet.
 const path=require('path'),fs=require('fs');
-const FIELD={note:()=>['headwordNote'],alt:()=>['alternateSpelling'],altSearch:()=>['searchSpelling'],alsoRead:()=>['alsoRead'],also:()=>['alsoWritten'],head:()=>['headword'],pos:()=>['pos'],romaji:()=>['romaji'],en:()=>['meanings','en'],
+const FIELD={note:()=>['headwordNote'],alt:()=>['alternateSpelling'],altSearch:()=>['searchSpelling'],alsoRead:()=>['alsoRead'],also:()=>['alsoWritten'],head:()=>['headword'],kana:()=>['kana'],pos:()=>['pos'],romaji:()=>['romaji'],en:()=>['meanings','en'],
  zh:()=>['meanings','zh-TW'],exJa:()=>['example','japanese'],exKana:()=>['example','kana'],exEn:()=>['example','en'],exZh:()=>['example','zh-TW']};
 // v2.40 (owner note on V240-CONFIRM-SHEET-001): a waiver with waiveScope holds only for the exact confirmed wording in the
 // confirmed fields: every translation that contains kana must be one of those fields and still equal its confirmed value,

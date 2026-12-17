@@ -3544,3 +3544,22 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Verbs:** 24 new verbs. Verb-limit rows follow promotion, keyed by Master ID as in v2.70. Until then the Grammar Engine generates none of them.
 - **Sheets:** V290-REVIEW-SHEET-001–007 (40 × 6 + 28).
 - **Tests:** `tests/v290-selection.test.js` pins the drafts, sheets and irregular forms. Suite: 434 commands pass.
+
+## v2.90 — V290-REVIEW-SHEET-001–007 imported (owner 2026-12-17); V290-VOCAB-CONFIRM-SHEET-001 issued
+
+- **Review sheets:** all 268 ACCEPT, every row with a note.
+- **Applied as given** (`web/data/v290-owner-note-revisions.js` REVIEW): 54 rows of corrections that give new field values.
+  - Examples: コインランドリー in the ランドリー example; neutral examples for 機内, うつ病, ストーカー, ノンアルコール and 様子を見る; ご覧になりましたか.
+  - Taiwan terms: 百日圓商店, 客運 and 家長觀課.
+- **On V290-VOCAB-CONFIRM-SHEET-001** (38 rows, applied only once confirmed):
+  - 25 "recognition-only" kanji spellings moved to search-only (因みに, 牡蠣, 吃驚, 鯖 and others);
+  - headword changes: イルカ (reading changed), なじむ, はがれる, BGM, ATM, and 並べ替える (reading ならべかえる, source-pair check waived for that exact entry);
+  - あんた loses the 貴方 search spelling;
+  - 会社員 moves to N5;
+  - など and ずつ become EXP. The project has no particle or suffix tag, so the owner can REVISE;
+  - the owner's glosses for リュックサック, レトルト and ございます quote Japanese, so the translation check is waived for that exact wording.
+- **Other notes:** clarifications that need no change. 21 teaching points are recorded as guidance for later usage notes.
+- **Trial run:** an in-memory trial with all 38 changes accepted leaves no entry blocked.
+- **Shared pipeline:** `effective-entries-pipeline.js` FIELD gains `kana`, so a confirmed reading change can apply. This is additive; earlier batches don't use it.
+- **Fix:** the confirmation module now names its sheets V290-VOCAB-CONFIRM-SHEET, because V290-CONFIRM-SHEET already holds the renderings sheet. The export guard against overwriting an issued sheet caught the clash.
+- **Suite:** 434 commands pass.

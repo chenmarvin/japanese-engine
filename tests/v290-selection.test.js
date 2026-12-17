@@ -53,5 +53,17 @@ assert.strictEqual(te('持ってくる','もってくる','V3'),'持ってきて
 assert.strictEqual(drafts.prepare().drafts.filter(d=>/^V[123]$/.test(d.pos)).length,24);
 // Nothing is effective before the owner's decisions.
 const eff=require('../web/data/v290-effective-entries.js').prepare();
-if(!sheets.readStore().decisions.length)assert.strictEqual(eff.accepted,0);
+// V290-REVIEW-SHEET-001–007 returned 2026-12-17: all 268 ACCEPT with notes; 54 corrections applied as given; 38 changes
+// (headword, reading, display, POS, level, waivers) wait on V290-VOCAB-CONFIRM-SHEET-001 and apply only once confirmed.
+assert.strictEqual(sheets.readStore().decisions.length,268);assert.strictEqual(eff.accepted,268);assert.strictEqual(eff.revisedByNote,54);
+assert.strictEqual(eff.checks.blocked,0);
+const notes=require('../web/data/v290-owner-note-revisions.js'),vc=require('../web/data/v290-confirm-sheets.js');
+assert.strictEqual(notes.CONFIRM.length,38);
+const byH=h=>eff.entries.find(x=>x.headword===h);
+assert.strictEqual(byH('機内').example.japanese,'機内で飲み物をもらいました。');assert.strictEqual(byH('並び替える').headword,'並び替える');
+if(!vc.readStore().decisions.length){
+ assert.strictEqual(eff.confirmPending.length,38);assert.ok(!eff.entries.some(x=>['イルカ','並べ替える','BGM','ATM','なじむ','はがれる'].includes(x.headword)));
+ const t=R.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V290-VOCAB-CONFIRM-SHEET-001.csv'),'utf8')).filter(r=>r.length>1);
+ assert.deepStrictEqual(t.slice(1).map(r=>r[2]),notes.CONFIRM.map(c=>c.ref));
+}
 console.log('PASS: v2.90 selection: all 1,340 remaining spec1 ∪ gai1 candidates judged; 268 selected (20.0%); 268 drafts, 0 blocked, 7 review sheets issued; nothing learner-facing');
