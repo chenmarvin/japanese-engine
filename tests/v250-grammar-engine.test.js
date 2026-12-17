@@ -85,7 +85,7 @@ for(const [,src,inline] of html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<
 node('#practiceGrammar').onclick();
 const options=[...node('#practice').innerHTML.matchAll(/<option value="(GP\d{6})"/g)].map(m=>m[1]);
 for(const id of V250)assert(options.includes(id),'Practice offers '+id);
-assert.strictEqual(options.length,12+9+10+5+4+g.V280_IDS.length,'v2.50 adds four generative N3 patterns (v2.80 six more)');
+assert.strictEqual(options.length,12+9+10+5+4+g.V280_IDS.length+g.V290_IDS.length,'v2.50 adds four generative N3 patterns (v2.80 six more)');
 for(const id of V250){
  node('#practiceGrammarPattern').value=id;node('#practiceGrammarPattern').onchange();
  const q=vm.runInContext('practiceExercise()',context),v=byId.get(q.vocabularyId);

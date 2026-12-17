@@ -82,15 +82,17 @@
     // v2.80 F28-004: the six v2.80 patterns. The answer must equal the Grammar Engine's output for the exercise's frame (its
     // variant) from the accepted v2.80 tables; the explanation is the pattern's existing Help topic (HT000076, 077, 112, 113,
     // 118, 119).
-    if(grammar.V280_IDS&&grammar.V280_IDS.includes(exercise.grammarPatternId)){
-      const id=exercise.grammarPatternId,variant=exercise.grammarVariant||null;
+    // v2.90 F29-002/003: GP000043, 051, 055 and 066 the same way (Help topics HT000078, 110, 114, 125).
+    const v290=grammar.V290_IDS&&grammar.V290_IDS.includes(exercise.grammarPatternId);
+    if(v290||(grammar.V280_IDS&&grammar.V280_IDS.includes(exercise.grammarPatternId))){
+      const id=exercise.grammarPatternId,variant=exercise.grammarVariant||null,VAR=v290?grammar.V290_VARIANTS:grammar.V280_VARIANTS,HELP=v290?grammar.V290_HELP:grammar.V280_HELP;
       if(!vocabulary||!vocabulary.id||exercise.vocabularyId!==vocabulary.id||typeof exercise.answer!=='string')return unavailable();
-      if(variant!==null&&!(grammar.V280_VARIANTS[id]||[]).includes(variant))return unavailable();
+      if(variant!==null&&!(VAR[id]||[]).includes(variant))return unavailable();
       let generated;
       try{generated=grammar.apply(vocabulary,id,{variant});}catch(_){return unavailable();}
       if(!generated||generated.grammarPatternId!==id||generated.sourceVocabularyId!==vocabulary.id||
          generated.surface!==exercise.answer||(exercise.inputFormId||null)!==(generated.inputFormId||null))return unavailable();
-      const topic=help.getTopicsForGrammar(id).find(t=>t.id===grammar.V280_HELP[id]);
+      const topic=help.getTopicsForGrammar(id).find(t=>t.id===HELP[id]);
       if(!topic)return unavailable();
       const input=generated.inputFormId;
       return Object.freeze({

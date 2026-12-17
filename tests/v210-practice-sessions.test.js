@@ -97,7 +97,7 @@ assert.strictEqual(require('../web/adaptive-practice.js').modeForAttemptType(aft
 
 // AC-F21-004-04: detection-only patterns are never generated; they appear in sentence analysis (n3GrammarPatternIds)
 // and Help, while grammarPatternIds (learning evidence) stays N5/N4.
-for(const id of DET){assert.throws(()=>g.apply(w('食べる'),id,{limits}),g.V280_IDS.includes(id)?/no accepted/:/detection-only/);assert.strictEqual(help.topics.some(t=>t.gpRefs.includes(id)&&Number(t.id.slice(2))>=72),!heldGp.has(id),id);}
+for(const id of DET){assert.throws(()=>g.apply(w('食べる'),id,{limits}),g.V280_IDS.includes(id)||g.V290_IDS.includes(id)?/no accepted/:/detection-only/);assert.strictEqual(help.topics.some(t=>t.gpRefs.includes(id)&&Number(t.id.slice(2))>=72),!heldGp.has(id),id);}
 const a1=se.analyze({id:'X1',japanese:'留守の間に、荷物が届きました。'});
 assert.deepStrictEqual([...a1.n3GrammarPatternIds],['GP000043']);assert(!a1.grammarPatternIds.some(id=>Number(id.slice(2))>=37));
 assert(!('n3GrammarPatternIds' in a1.traceability));
@@ -124,8 +124,8 @@ function loadBrowser(){
 const b=loadBrowser();
 b.node('#practiceGrammar').onclick();
 const options=[...b.node('#practice').innerHTML.matchAll(/<option value="(GP\d{6})"/g)].map(m=>m[1]);
-for(const id of GEN)assert(options.includes(id),'Practice offers '+id);for(const id of DET)assert.strictEqual(options.includes(id),g.V280_IDS.includes(id),'Practice offers '+id+' only if v2.80 generates it');
-assert.strictEqual(options.length,12+9+10+5+4+g.V280_IDS.length,'v2.20 adds ten generative N5/N4 patterns; v2.30 adds five N3 patterns; v2.50 four more');
+for(const id of GEN)assert(options.includes(id),'Practice offers '+id);for(const id of DET)assert.strictEqual(options.includes(id),g.V280_IDS.includes(id)||g.V290_IDS.includes(id),'Practice offers '+id+' only if v2.80 or v2.90 generates it');
+assert.strictEqual(options.length,12+9+10+5+4+g.V280_IDS.length+g.V290_IDS.length,'v2.20 adds ten generative N5/N4 patterns; v2.30 adds five N3 patterns; v2.50 four more');
 for(const id of [...GEN,...g.V220_IDS]){
  b.node('#practiceGrammarPattern').value=id;b.node('#practiceGrammarPattern').onchange();
  const h=b.node('#practice').innerHTML;assert(h.includes('<span class="chip">'+id+'</span>'),id);

@@ -3575,3 +3575,15 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Result:** 268 accepted, 0 blocked, nothing pending.
 - **Owner recommendation for a future schema update:** dedicated particle (PART) and suffix (SUF) POS tags with bilingual labels. EXP is an interim mapping, not the true POS.
 - **Next:** promotion of V006145–V006412, which needs owner authorization. Verb-limit rows for the 24 verbs follow it.
+
+## v2.90 — F29-002/003 generators: GP000043, GP000051, GP000055, GP000066 (accepted sheets 2026-12-17)
+
+- **Bundles:** `scripts/v290-sheets.js browser` writes two files.
+  - `web/data/v290-noun-patterns-browser.js` holds the accepted V290 frames, the PERIOD and CAUSE noun-class rows, and their accepted renderings.
+  - Hearsay (GP000051) takes the accepted v2.80 INFO_SOURCE rows. A noun that takes F053-1 gets F051-1/F051-2; one that takes F053-2 gets F051-3/F051-4. Each sentence is the accepted frame filled with the noun's accepted v2.80 phrase.
+  - `web/data/v290-help-browser.js` holds the accepted HT000078 revision. It goes live with the generators it describes.
+- **Grammar Engine:** `V290_IDS`, `V290_VARIANTS` and `V290_HELP` reuse the v2.80 frame mechanism (`applyV280` with the v2.90 tables). A noun without an accepted row is refused, as is a frame the noun does not take. The four patterns are marked `generation:'generative'` in `grammar-patterns.js`; their clause forms stay detection-only.
+- **Where they appear:** Practice (manual and N3 session items), Rule Explanations (HT000078, 110, 114, 125) and the N3 Planned Session option. Default sessions and applyAll are unchanged; the existing fingerprints pass as they are.
+- **Coverage:** 167 noun drills (GP000043 48, GP000051 50, GP000055 33, GP000066 36).
+- **Tests:** `tests/v290-generators.test.js` is new. These tests had pinned the detection-only state and now follow `V290_IDS`, as they already did for `V280_IDS`: v210-grammar-engine, v210-grammar-review (the frozen v2.10 GP000043 draft keeps its old sentence), v210-practice-sessions, v230-grammar-engine, v230-grammar-detection, v230-practice-sessions, v250-grammar-engine, v280-generators and v290-sheets.
+- **Suite:** 435 commands pass.

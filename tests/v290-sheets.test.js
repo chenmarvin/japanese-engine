@@ -56,8 +56,8 @@ if(nc.history().length){
  const c=read('V290-CONFIRM-SHEET-001.csv');assert.strictEqual(c[0].join(','),rd.COLUMNS.join(','));assert.strictEqual(c.length-1,85);
  const live=new Set(RR.map(r=>'sha256:'+rd.snapshot(r)));for(const row of c.slice(1))assert(live.has(row[rd.COLUMNS.indexOf('snapshot')]),'confirm row '+row[1]);
 }
-// Master and the engine are untouched.
-assert.strictEqual(M.entries.length,C.count);assert(!/v290/.test(fs.readFileSync(path.join(__dirname,'..','web','grammar-engine.js'),'utf8')));
+// Master is untouched; the engine reads only the generated bundle (scripts/v290-sheets.js browser), never the stores.
+assert.strictEqual(M.entries.length,C.count);{const ge=fs.readFileSync(path.join(__dirname,'..','web','grammar-engine.js'),'utf8');assert(/v290-noun-patterns-browser\.js/.test(ge));assert(!/v290-(frames|noun-classes|renderings)|owner-.*decisions/.test(ge));}
 // V290-CONFIRM-SHEET-001 returned 2026-12-17: all 85 ACCEPT; five corrections in the owner's wording.
 {const rd=require('../web/data/v290-renderings.js'),b=rd.byKey();assert.strictEqual(Object.keys(b).length,85);
  assert.deepStrictEqual(Object.keys(rd.FIX),['V003104:PERIOD','V006083:PERIOD','V003536:UNFAVOURABLE_CAUSE','V002875:UNFAVOURABLE_CAUSE','V003544:UNFAVOURABLE_CAUSE']);
