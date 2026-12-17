@@ -3685,3 +3685,15 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Changed:** `package.json` reads 2.90.0, and the three browser labels in `web/index.html` (title, header, footer) read v2.90.0.
 - **Test:** `tests/v290-version-identity.test.js` replaces `tests/v280-version-identity.test.js`, which is listed in `retired-tests.md`.
 - **Suite:** 437 commands pass.
+
+## v2.90 — R29-004 release acceptance (2026-12-17)
+
+- **Owner approval:** "Yes" to writing the release acceptance and notes and opening the release PR (no merge).
+- **Release candidate:** `df15ade` (version 2.90.0).
+- **`npm test` (serial):** 437 commands, all pass, 5 min 11 s locally. **`npm run test:ci`:** 437/437.
+- **Local verifier:** `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at df15ade4dcca9ea18864017c0c57b94bfc52ace5").
+- **Release PR:** #116 (`feature/v2.90-noun-forms` → `main`).
+- **GitHub CI:** run 50010150232 did not start. GitHub annotated it "The job was not started because recent account payments have failed or your spending limit needs to be increased". This is an account billing issue, not a test result. Re-run once it is resolved.
+- **Open:** AC-F29-007-02 (CI on `npm run test:ci`) needs the `workflow` scope; AC-F29-007-03 (CI suite under 6 minutes) cannot be measured until CI runs.
+- **Release notes:** `docs/releases/v2.90.0.md` complete, apart from the release status line and the CI result.
+- **Next:** merges (requirements PR #115 and release PR #116), tag `v2.90.0` and the GitHub Release each need explicit owner approval.
