@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v2.70.0 is the latest release; v2.80 is in development (sections below).
+Current status: v2.80.0 is the latest release; v2.90 is in development (sections below).
 
 ### v1.50 integrated learning
 
@@ -328,18 +328,34 @@ Requirements baseline: `docs/requirements/v2.70-requirements.md` (approved 2026-
 - [x] R27-003 — Version identity 2.70.0 (owner approval 2026-12-15).
 - [x] R27-004 — Release acceptance on `5139381`; merged `e3902e4` (PR #110, after requirements PR #109), tag `v2.70.0`, GitHub Release 2026-12-15.
 
-## v2.80 — first N3 noun-pattern generators and everyday vocabulary (in development)
+## v2.80 — first N3 noun-pattern generators and everyday vocabulary (released 2026-12-16)
 
-Requirements baseline: `docs/requirements/v2.80-requirements.md` (approved 2026-12-15; the owner approved every recommendation, OD-1 to OD-7). Scope: an owner-ratified noun-class side table and a てある result-state flag, generators for GP000041, 042, 053, 054, 059 and 060 (Practice, Rule Explanations and the N3 option only), 150 words from the last spec1 ∪ gai1 candidates, usage notes from the v2.70 owner notes, and the approved HT000012/013/015 wording.
+Requirements baseline: `docs/requirements/v2.80-requirements.md` (approved 2026-12-15; the owner approved every recommendation, OD-1 to OD-7). Release notes: `docs/releases/v2.80.0.md`.
 
 - [x] R28-001 — Requirements baseline approved (2026-12-15).
-- [x] R28-002 — Documentation alignment: README, roadmap, project memory describe v2.70.0 as released and v2.80 as current; draft release notes `docs/releases/v2.80.0.md` (2026-12-15).
-- [ ] F28-007 — Tooling: verifier on `feature/v2.80-*` (done 2026-12-15), CI through the v2.80 PR, suite under 6 minutes.
+- [x] R28-002 — Documentation alignment; draft release notes `docs/releases/v2.80.0.md` (2026-12-15).
+- [x] F28-007 — Tooling: verifier on `feature/v2.80-*`; parallel runner `npm run test:ci`; CI suite step 3 min 13 s on the release PR (the CI switch to `test:ci` carries over to v2.90).
 - [x] F28-001 — Approved Help wording for HT000012, HT000013 and HT000015 (2026-12-15).
-- [ ] F28-002 — Noun-class side table (V280-NOUN-CLASS-SHEET).
-- [ ] F28-003 — てある result-state flag (V280-TEARU-SHEET).
-- [ ] F28-004 — Generators for the six patterns (V280-GRAMMAR-SHEET frames).
-- [ ] F28-005 — 150 everyday words (promotion needs owner authorization).
-- [ ] F28-006 — Usage notes from the v2.70 owner notes.
-- [ ] R28-003 — Version identity 2.80.0 (needs owner approval).
-- [ ] R28-004 — Release acceptance.
+- [x] F28-002 — Noun-class side table (V280-NOUN-CLASS-SHEET-001 to 004, 138 ACCEPT).
+- [x] F28-003 — てある result-state flag (V280-TEARU-SHEET-001, 38 ACCEPT).
+- [x] F28-004 — Generators for GP000041, 042, 053, 054, 059 and 060 (11 frames, 176 confirmed renderings).
+- [x] F28-005 — 150 everyday words, promoted as V005995–V006144 (Master 6,144).
+- [x] F28-006 — Usage notes UN000672–UN000696.
+- [x] R28-003 — Version identity 2.80.0 (2026-12-16).
+- [x] R28-004 — Release acceptance on `75d74599`; merged `75a59d6` (PR #113, after requirements PR #112), tag `v2.80.0`, GitHub Release 2026-12-16.
+
+## v2.90 — remaining noun-based N3 drills and the end of spec1 ∪ gai1 (in development)
+
+Requirements baseline: `docs/requirements/v2.90-requirements.md` (approved 2026-12-17; the owner approved every recommendation, OD-1 to OD-7). Scope: PERIOD and CAUSE noun classes and generators for the Nの forms of GP000043, 055 and 066; hearsay そうだ (GP000051) inside the accepted Nによると frames; the remaining 1,340 spec1 ∪ gai1 candidates; usage notes from the v2.80 owner notes; a report-only note on the next vocabulary source; the CI switch to `npm run test:ci`.
+
+- [x] R29-001 — Requirements baseline approved (2026-12-17).
+- [x] R29-002 — Documentation alignment: README, roadmap, project memory describe v2.80.0 as released and v2.90 as current; draft release notes `docs/releases/v2.90.0.md` (2026-12-17).
+- [ ] F29-007 — Tooling: verifier on `feature/v2.90-*` (done 2026-12-17), CI on `npm run test:ci` (needs a token with the `workflow` scope), suite under 6 minutes.
+- [ ] F29-001 — PERIOD, FAVOURABLE_CAUSE and UNFAVOURABLE_CAUSE noun classes (V290-NOUN-CLASS-SHEET).
+- [ ] F29-002 — Generators for the Nの forms of GP000043, 055 and 066 (V290-GRAMMAR-SHEET frames, V290-CONFIRM-SHEET renderings).
+- [ ] F29-003 — Hearsay そうだ in the accepted Nによると frames.
+- [ ] F29-004 — Everyday vocabulary, rest of spec1 ∪ gai1 (promotion needs owner authorization).
+- [ ] F29-005 — Usage notes from the v2.80 owner notes.
+- [ ] F29-006 — Next vocabulary source: options note (report only).
+- [ ] R29-003 — Version identity 2.90.0 (needs owner approval).
+- [ ] R29-004 — Release acceptance.
