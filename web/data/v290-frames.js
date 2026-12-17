@@ -43,8 +43,14 @@ const SAMPLES=Object.freeze({'F043-1':[['夏休み','なつやすみ'],['入院'
  'F066-1':[['大雪','おおゆき'],['事故','じこ']],'F066-2':[['騒音','そうおん'],['時差','じさ']],
  'F051-1':[['天気予報','てんきよほう'],['ニュース','ニュース']],'F051-2':[['天気予報','てんきよほう'],['新聞','しんぶん']],
  'F051-3':[['噂','うわさ'],['新聞','しんぶん']],'F051-4':[['ネット','ネット'],['掲示板','けいじばん']]});
-const CHANGED=Object.freeze({});
-const DISPOSITIONS=()=>({});
+// Owner decisions 2026-12-17 on V290-GRAMMAR-SHEET-001: all 10 ACCEPT with notes. Japanese and kana are accepted as drafted
+// for every frame. The two corrections below are the owner's wording; every other note confirms the frame and asks that {N} be
+// a contextual noun phrase (my doctor, the review I did, during my hospital stay), carried by the renderings (V290-CONFIRM-SHEET).
+const CHANGED=Object.freeze({
+ 'F043-2':{kind:'REVISED',row:{en:'I was busy throughout {N}.'},note:'#2: owner correction (no redundant "the whole time during"); zh accepted.'},
+ 'F055-1':{kind:'REVISED',row:{en:'Thanks to {N}, I felt better.',zh:'多虧了{N}，我好多了。'},note:'#3: owner correction (元気になる covers feeling better, not only full recovery).'}});
+let DISP=null;
+const DISPOSITIONS=()=>DISP||(DISP=table.inSheetOrder(rows(),r=>r.id,[['V290-GRAMMAR-SHEET-001',0,10]],CHANGED));
 const sheet=table.create({name:'frame',schema:'V290-OWNER-FRAME-DECISIONS-1',sheetPrefix:'V290-GRAMMAR-SHEET',store:path.join(__dirname,'v290-owner-frame-decisions.json'),
  key:r=>r.id,snap:r=>[r.patternId,r.cls,r.ja,r.kana,r.en,r.zh,r.follows||''],rows,dispositions:DISPOSITIONS,
  columns:[['frame_id',r=>r.id],['pattern_id',r=>r.patternId],['pattern',r=>require('../grammar-patterns.js').getById(r.patternId).patternJa],['help_topic',r=>PATTERN_HELP[r.patternId]],

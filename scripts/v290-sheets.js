@@ -1,13 +1,13 @@
 'use strict';
 // v2.90 F29-001/002/003 owner sheets: status | issue | import FILE [--date YYYY-MM-DD]
 //   issue  writes sheets for rows not yet decided: V290-GRAMMAR-SHEET (frames), V290-NOUN-CLASS-SHEET (30 rows each) and
-//          V290-HELP-SHEET; it never overwrites an existing sheet. Renderings (V290-CONFIRM-SHEET) follow once the frames and
-//          noun classes are accepted.
+//          V290-HELP-SHEET, and V290-CONFIRM-SHEET (renderings) once the frames and noun classes are accepted; it never
+//          overwrites an existing sheet.
 //   import picks the table from the sheet ID and appends the owner's decisions to that table's store.
 const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..'),dir=path.join(root,'docs','reviews','owner-sheets');
 const TABLES=Object.freeze({'V290-GRAMMAR-SHEET':require('../web/data/v290-frames.js'),'V290-NOUN-CLASS-SHEET':require('../web/data/v290-noun-classes.js'),
- 'V290-HELP-SHEET':require('../web/data/v290-help.js')});
+ 'V290-HELP-SHEET':require('../web/data/v290-help.js'),'V290-CONFIRM-SHEET':require('../web/data/v290-renderings.js')});
 const SPLIT=Object.freeze({'V290-NOUN-CLASS-SHEET':30});
 const readStore=t=>fs.existsSync(t.STORE)?JSON.parse(fs.readFileSync(t.STORE,'utf8')):t.empty();
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -16,6 +16,8 @@ function next(prefix){return fs.readdirSync(dir).filter(f=>f.startsWith(prefix+'
 function issue(){
  const out=[];
  for(const [prefix,t] of Object.entries(TABLES)){
+  // Renderings need the accepted frames and noun classes.
+  if(prefix==='V290-CONFIRM-SHEET'&&!(TABLES['V290-GRAMMAR-SHEET'].effective(readStore(TABLES['V290-GRAMMAR-SHEET']))&&TABLES['V290-NOUN-CLASS-SHEET'].effective(readStore(TABLES['V290-NOUN-CLASS-SHEET']))))continue;
   const open=t.status(readStore(t)).pending,size=SPLIT[prefix]||Math.max(open,1),first=next(prefix);
   // A table whose open rows are already on an issued, not yet imported sheet is not issued again.
   const issued=fs.readdirSync(dir).filter(f=>f.startsWith(prefix+'-')).map(f=>f.replace(/\.csv$/,'')),imported=new Set(readStore(t).decisions.map(d=>d.sheetId));

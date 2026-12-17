@@ -40,6 +40,22 @@ assert.throws(()=>nc.importSheet(nc.toCsv({...s,rows:s.rows.map(r=>({...r,owner_
 assert.throws(()=>nc.importSheet(nc.toCsv({...s,rows:s.rows.map(r=>({...r,owner_decision:'REVISE'}))}),{reviewDate:'2026-12-17',source:nc.empty()}),/REVISE needs owner_note/);
 const ok=nc.importSheet(nc.toCsv({...s,rows:s.rows.map(r=>({...r,owner_decision:'ACCEPT'}))}),{reviewDate:'2026-12-17',source:nc.empty()});
 assert.strictEqual(ok.entries.length,30);assert.strictEqual(nc.effective({schema:nc.SCHEMA,decisions:ok.entries}),null,'null until every row is decided');
+// Accepted 2026-12-17: all 97 rows ACCEPT with notes; every note has a disposition (owner wording for F043-2, F055-1 and both
+// HT000078 sentences; 栄養 takes the slot alias 十分な栄養).
+if(nc.history().length){
+ const F=fr.effective(),N=nc.effective(),H=help.revisions();assert(F&&N,'frames and noun classes accepted');
+ assert.strictEqual(F.find(f=>f.id==='F043-2').en,'I was busy throughout {N}.');
+ assert.deepStrictEqual([F.find(f=>f.id==='F055-1').en,F.find(f=>f.id==='F055-1').zh],['Thanks to {N}, I felt better.','多虧了{N}，我好多了。']);
+ assert.strictEqual(N.length,85);assert.strictEqual(nc.sample(N.find(r=>r.masterId==='V003061')),'十分な栄養のおかげで、元気になりました');
+ assert(/Vる間／間に where appropriate/.test(H[0].summaryEn)&&/適用情境下的Vる間／間に/.test(H[0].summaryZhTW));
+ // Renderings: one row per accepted noun-class row, one sentence per frame, on V290-CONFIRM-SHEET-001.
+ const rd=require('../web/data/v290-renderings.js'),RR=rd.rows();assert.strictEqual(RR.length,85);
+ for(const r of RR){assert.strictEqual(r.sentences.length,N.find(n=>n.masterId+':'+n.cls===r.key).frames.length,r.key);
+  for(const x of r.sentences){assert(x.en&&x.zh&&!x.en.includes('{N}')&&!x.zh.includes('{N}'),r.key);assert(!/好像/.test(x.zh),r.key);}}
+ assert.strictEqual(RR.find(r=>r.key==='V003061:FAVOURABLE_CAUSE').sentences[0].en,'Thanks to adequate nutrition, I felt better.');
+ const c=read('V290-CONFIRM-SHEET-001.csv');assert.strictEqual(c[0].join(','),rd.COLUMNS.join(','));assert.strictEqual(c.length-1,85);
+ const live=new Set(RR.map(r=>'sha256:'+rd.snapshot(r)));for(const row of c.slice(1))assert(live.has(row[rd.COLUMNS.indexOf('snapshot')]),'confirm row '+row[1]);
+}
 // Master and the engine are untouched.
 assert.strictEqual(M.entries.length,C.count);assert(!/v290/.test(fs.readFileSync(path.join(__dirname,'..','web','grammar-engine.js'),'utf8')));
-console.log('v2.90 side tables: '+frames.length+' frames, '+rows.length+' noun-class rows, '+help.rows().length+' Help rows; 5 sheets issued');
+console.log('v2.90 side tables: '+frames.length+' frames, '+rows.length+' noun-class rows, '+help.rows().length+' Help rows accepted; V290-CONFIRM-SHEET-001 (85 renderings) issued');

@@ -3474,3 +3474,12 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Help** (`web/data/v290-help.js`, AC-F29-002-05): HT000078 is the only target topic that says "not generated for practice". The replacement sentences, in the owner's HT000076/077 wording style, are on V290-HELP-SHEET-001 (2 rows).
 - **Script:** `scripts/v290-sheets.js` (status | issue | import FILE --date); `issue` does not reissue a table that has an open sheet.
 - **Test:** `tests/v290-sheets.test.js` (registered) checks the rows against Master and the frames, the hearsay samples against the accepted v2.80 INFO_SOURCE rows, the issued sheets' snapshots and the import rules. Nothing reaches the engine yet, and Master is unchanged.
+
+## v2.90 — V290 table sheets imported; renderings confirmation sheet issued (2026-12-17)
+
+- **Imported** (`node scripts/v290-sheets.js import FILE --date 2026-12-17`): V290-GRAMMAR-SHEET-001 (10), V290-NOUN-CLASS-SHEET-001 to 003 (85) and V290-HELP-SHEET-001 (2). All 97 rows ACCEPT, each with a note; every note has a disposition.
+  - **Frames:** F043-2 English "I was busy throughout {N}."; F055-1 "Thanks to {N}, I felt better." / 多虧了{N}，我好多了。 (owner wording). Japanese and kana accepted as drafted.
+  - **Noun classes:** 栄養 takes the slot alias 十分な栄養 (adequate nutrition, 充足的營養). The other 84 rows are unchanged; the notes say that an omitted frame is a default-drill choice, not a grammatical ban, and give rendering guidance.
+  - **Help:** both HT000078 sentences use the owner's wording (the 間 and 間に clause forms, including Vる where appropriate, are outside automatic generation). They go live with the generators, so Help does not describe drills that do not exist yet.
+- **Renderings:** `web/data/v290-renderings.js` holds Claude's English and Traditional Chinese phrases for the 85 accepted rows, written to the notes (my doctor, the review I did, my hospital stay, jet lag, 補習班, 護理師, 前輩). Where the 期間 frame reads stiffly in Chinese (seasons, 夜, 午後, 旅) or a noun needs a frame-specific sense (雷: thunderstorm for the delay, thunder for sleep), the row carries full sentences. Issued on V290-CONFIRM-SHEET-001 (85 rows). GP000051 reuses the accepted v2.80 INFO_SOURCE phrases and has no rows.
+- **Test:** `tests/v290-sheets.test.js` covers the accepted branch and the confirmation sheet.

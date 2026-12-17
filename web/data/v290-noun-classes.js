@@ -54,8 +54,15 @@ function rows(){
 }
 const slot=r=>({ja:r.slotJa||r.japanese,kana:r.slotKana||r.kana});
 const sample=r=>frames.rows().filter(f=>r.frames.includes(f.id)).map(f=>frames.fill(f,slot(r)).japanese).join(' ／ ');
-const CHANGED=Object.freeze({});
-const DISPOSITIONS=()=>({});
+// Owner decisions 2026-12-17 on V290-NOUN-CLASS-SHEET-001 to 003: all 85 rows ACCEPT, each with a note. Every note was read.
+// One changes the drill: 栄養 takes the slot alias 十分な栄養 (the bare noun is vague as a cause). The others confirm the row,
+// say that an omitted frame is a default-drill choice, not a grammatical ban, and give rendering guidance (医者 → my doctor,
+// 先輩 a senior who helped, 熱 = fever, 時差 → jet lag, the noun sense rather than the suru-verb gloss), carried by the renderings.
+const CHANGED=Object.freeze({
+ 'V003061:FAVOURABLE_CAUSE':{kind:'REVISED',row:{slotJa:'十分な栄養',slotKana:'じゅうぶんなえいよう'},note:'V290-NOUN-CLASS-SHEET-002#8: owner correction; slot alias supported, so the drill reads 十分な栄養のおかげで、元気になりました ("adequate nutrition", 充足的營養); Master headword unchanged.'}});
+let DISP=null;
+const DISPOSITIONS=()=>DISP||(DISP=table.inSheetOrder(rows(),r=>r.masterId+':'+r.cls,
+ [['V290-NOUN-CLASS-SHEET-001',0,30],['V290-NOUN-CLASS-SHEET-002',30,30],['V290-NOUN-CLASS-SHEET-003',60,25]],CHANGED));
 const sheet=table.create({name:'noun-class',schema:'V290-OWNER-NOUN-CLASS-DECISIONS-1',sheetPrefix:'V290-NOUN-CLASS-SHEET',store:path.join(__dirname,'v290-owner-noun-class-decisions.json'),
  key:r=>r.masterId+':'+r.cls,snap:r=>[r.japanese,r.kana,r.frames],rows,dispositions:DISPOSITIONS,
  columns:[['class',r=>r.cls],['pattern_id',r=>r.patternId],['master_id',r=>r.masterId],['noun',r=>r.japanese],['kana',r=>r.kana],['meaning_en',r=>r.meaningEn],
