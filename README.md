@@ -57,6 +57,8 @@ An item counts as implemented only after its acceptance criteria and applicable 
 
 **Latest release: v2.90.0 (2026-12-17).** Master Vocabulary: 6,412 controlled records (`JE-MASTER-VOCABULARY-N3-6412`; V001600 is withdrawn from learning, so the app offers 6,411), each with one primary Core Example in Japanese, Traditional Chinese and English. v2.90 adds drills for Nの間に／Nの間, Nのおかげで, Nのせいで and hearsay そうだ (in the Nによると sentences) from owner-ratified noun lists, in Practice, Rule Explanations and the N3 session option. It also adds 268 everyday words, which finish the spec1 ∪ gai1 source, and 24 usage notes. Release notes: `docs/releases/v2.90.0.md`. Third-party data notices: `NOTICE.md`.
 
+**In development: v3.00** (branch `feature/v3.00-clause-patterns`; requirements `docs/requirements/v3.00-requirements.md`, approved 2026-12-18). v3.00 adds drills for the last four N3 patterns that were only recognised in sentences (ようだ, はずだ, らしい, わけではない), from short owner-ratified situations, so every grammar pattern can be drilled. It also adds about 120 everyday words and turns the teaching points in the v2.90 owner notes into usage notes. Not yet released.
+
 **Previous release: v2.80.0 (2026-12-16)** — the first drills for six N3 noun patterns and てある; 150 everyday words and 25 usage notes (Master 6,144); release notes `docs/releases/v2.80.0.md`.
 
 **Previous release: v2.70.0 (2026-12-15)** — verb drills respect whether a verb is under the subject's control; 250 everyday words and 16 usage notes (Master 5,994); release notes `docs/releases/v2.70.0.md`.

@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v2.90.0 is the latest release (sections below).
+Current status: v2.90.0 is the latest release; v3.00 is in development (sections below).
 
 ### v1.50 integrated learning
 
@@ -359,3 +359,19 @@ Requirements baseline: `docs/requirements/v2.90-requirements.md` (approved 2026-
 - [x] F29-006 — Next vocabulary source: options note (`docs/studies/v290-vocabulary-source-options.md`, report only).
 - [x] R29-003 — Version identity 2.90.0 (owner approval 2026-12-17).
 - [x] R29-004 — Release acceptance on `df15ade`; merged `d8940f9` (PR #116, after requirements PR #115), tag `v2.90.0`, GitHub Release 2026-12-17.
+
+## v3.00 — every grammar pattern can be drilled (in development)
+
+Requirements baseline: `docs/requirements/v3.00-requirements.md` (approved 2026-12-18; the owner approved every recommendation, OD-1 to OD-7). Scope: owner-ratified context items and generators for GP000050 ようだ, 056 はずだ, 057 らしい and 065 わけではない; the 1,621 spec2 rows of Source006; usage notes from the v2.90 owner notes; Help contrasts for the four topics; the CI switch to `npm run test:ci`.
+
+- [x] R30-001 — Requirements baseline approved (2026-12-18).
+- [x] R30-002 — Documentation alignment: README, roadmap, project memory describe v2.90.0 as released and v3.00 as current; draft release notes `docs/releases/v3.00.0.md` (2026-12-18).
+- [ ] F30-007 — Tooling: verifier on `feature/v3.00-*` (done 2026-12-18), CI on `npm run test:ci` (needs a token with the `workflow` scope), suite under 6 minutes.
+- [ ] F30-001 — Context items for the clause patterns (V300-CONTEXT-SHEET, one per pattern).
+- [ ] F30-002 — Generators for GP000050, 056, 057 and 065 (V300-CONFIRM-SHEET renderings).
+- [ ] F30-003 — The new patterns in Practice, Rule Explanations and the N3 option; default sessions unchanged.
+- [ ] F30-004 — Everyday vocabulary from the spec2 rows (promotion needs owner authorization).
+- [ ] F30-005 — Usage notes from the v2.90 owner notes.
+- [ ] F30-006 — Help contrasts for HT000109, 115, 116 and 124 (V300-HELP-SHEET-001).
+- [ ] R30-003 — Version identity 3.00.0 (needs owner approval).
+- [ ] R30-004 — Release acceptance.

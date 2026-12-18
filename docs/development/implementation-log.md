@@ -3737,3 +3737,10 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Measurement behind OD-2:** detection over all 6,412 Core Examples finds GP000050 6 (some similes), 056 1, 057 0 and 065 1. That is too few to drill from tagged existing sentences.
 - **Owner decisions:** OD-1 to OD-7, with Claude's recommendations. The draft needs owner approval.
 - **Approved 2026-12-18:** the owner answered "Yes": every recommendation, OD-1 to OD-7.
+
+## v3.00 — R30-002 documentation alignment; verifier accepts feature/v3.00-* (2026-12-18)
+
+- **Work branch:** `feature/v3.00-clause-patterns`, from the approved requirements branch (`0eb4021`).
+- **Documentation:** README, roadmap and `PROJECT_MEMORY.md` describe v2.90.0 as released and v3.00 as in development. Draft release notes are in `docs/releases/v3.00.0.md`.
+- **F30-007:** `scripts/v170-verify-local.js` accepts `feature/v3.00-*` (AC-F30-007-01). GitHub CI already runs on every PR into `main`, so the workflow needs no change. The `test:ci` switch still needs the `workflow` scope.
+- **Check:** `npm run test:ci` passes, 437/437 in 98 s.
