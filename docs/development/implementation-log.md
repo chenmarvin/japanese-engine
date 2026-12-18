@@ -3936,3 +3936,13 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - `v300-verb-limits` has a live section.
 - **Check:** `npm run test:ci` passes, 442/442. The default-session pins are unchanged.
 - **Guidance kept for later curated drills:** 耳を澄ます, 髪をとかす, deliberate 焦がす (cooking), and the owner's sample sentences in the notes.
+
+## v3.00 — R30-003 version identity 3.00.0 (owner approval 2026-12-18)
+
+- **Owner:** asked "Do you approve changing the version to 3.00.0?", the owner answered "Yes".
+- **Version:** `package.json` and the three page labels (title, header and footer) read 3.00.0.
+- **Tests:** `tests/v290-version-identity.test.js` was renamed to `tests/v300-version-identity.test.js` and the old one is listed in `docs/development/retired-tests.md`.
+- **Roadmap:** F30-004 is ticked done.
+- **Check:** `npm run test:ci` passes.
+- **Still needed, each with its own approval:** R30-004 release acceptance, the merges (PR #118 and the release PR), the tag and the GitHub Release.
+- **Still open:** F30-006 Help contrasts (HT000109/116/124) and F30-007 CI on `test:ci`.

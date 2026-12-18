@@ -3,7 +3,7 @@
 **Purpose:** Current cross-session handoff context for humans and coding agents.  
 **Repository:** `chenmarvin/japanese-engine`  
 **Recorded published integration baseline:** `main` @ `d8940f9` (v2.90.0 release merge of PR #116)  
-**Current package:** `2.90.0` (released)  
+**Current package:** `3.00.0` on `feature/v3.00-clause-patterns` (owner approval 2026-12-18; not yet released). `main` is at 2.90.0.  
 **Latest published baseline:** `v2.90.0`: PR #116 merged into `main` as `d8940f9ac2b979999d883a811edc9cee4df58661` (branch head `273c5b7` differs from the verified `df15ade` only in documentation and `NOTICE.md`; PR CI 50013930564 passed on it, and main CI 50015201096 on the merge). Requirements PR #115 merged first as `12391f5`. The repository has been public since 2026-12-17 (owner decision; `NOTICE.md` records the JMdict attribution).  
 **Last synchronized:** 2026-12-18  
 
