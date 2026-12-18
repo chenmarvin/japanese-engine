@@ -3736,3 +3736,4 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - The CI switch to `npm run test:ci`, carried over.
 - **Measurement behind OD-2:** detection over all 6,412 Core Examples finds GP000050 6 (some similes), 056 1, 057 0 and 065 1. That is too few to drill from tagged existing sentences.
 - **Owner decisions:** OD-1 to OD-7, with Claude's recommendations. The draft needs owner approval.
+- **Approved 2026-12-18:** the owner answered "Yes": every recommendation, OD-1 to OD-7.
