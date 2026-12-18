@@ -7,6 +7,8 @@
 // values are applied as given below; only the "; " or ". " that separates a value from the rest of the note is dropped.
 // Corrections that quote Japanese inside a translation (a check waiver) and spelling or display changes go on
 // V300-VOCAB-CONFIRM-SHEET-001. The other notes confirm the draft or clarify without asking for a change.
+// 2026-12-18: V300-VOCAB-CONFIRM-SHEET-001 returned, all 6 ACCEPT. The three waiver notes restrict the exception to the exact
+// record, field and text ("not a general waiver"), so those rows carry waiveExact as well as waiveScope (v2.50 precedent).
 const SCHEMA='V300-OWNER-NOTE-REVISIONS-1';
 const R=(sheet,row)=>'V300-REVIEW-SHEET-00'+sheet+'#'+row;
 const F=Object.freeze;
@@ -48,7 +50,7 @@ const REVIEW=F({
 const CONFIRM=F([
  F({ref:R(1,12),kind:'WORDING',change:'見慣れる: meaning_en → "to become accustomed to seeing; to get used to the sight of (negative 見慣れない: unfamiliar, not accustomed to seeing)" (your wording)',
   why:'Your wording quotes 見慣れない inside the English meaning; the translation check is waived for this exact wording.',
-  apply:F({en:'to become accustomed to seeing; to get used to the sight of (negative 見慣れない: unfamiliar, not accustomed to seeing)'}),waive:F(['TRANSLATION_INVALID']),waiveScope:true}),
+  apply:F({en:'to become accustomed to seeing; to get used to the sight of (negative 見慣れない: unfamiliar, not accustomed to seeing)'}),waive:F(['TRANSLATION_INVALID']),waiveScope:true,waiveExact:true}),
  F({ref:R(1,34),kind:'DISPLAY',change:'竜巻: 龍巻 → search-only spelling (not displayed); 竜巻 stays the display spelling',
   why:'Your note: "龍巻 (recognition/search only)". Claude maps this to the project\'s search-only spelling.',apply:F({altSearch:'龍巻'})}),
  F({ref:R(2,5),kind:'DISPLAY',change:'釣り銭: add 釣銭 as a search-only spelling (not displayed)',
@@ -56,12 +58,12 @@ const CONFIRM=F([
  F({ref:R(3,19),kind:'WORDING',change:'澄ます: meanings → "to make clear (a liquid); to clear or concentrate the mind; to listen attentively (耳を澄ます); to put on a composed or unconcerned look" / 「使液體澄清；使心神沉靜、集中；（耳を澄ます）側耳傾聽；裝出若無其事或一本正經的樣子」 (your wording)',
   why:'Your wording quotes 耳を澄ます inside both meanings; the translation check is waived for this exact wording.',
   apply:F({en:'to make clear (a liquid); to clear or concentrate the mind; to listen attentively (耳を澄ます); to put on a composed or unconcerned look',zh:'使液體澄清；使心神沉靜、集中；（耳を澄ます）側耳傾聽；裝出若無其事或一本正經的樣子'}),
-  waive:F(['TRANSLATION_INVALID']),waiveScope:true}),
+  waive:F(['TRANSLATION_INVALID']),waiveScope:true,waiveExact:true}),
  F({ref:R(4,1),kind:'DISPLAY',change:'メモリーカード: add メモリカード as a search-only spelling (not displayed)',
   why:'Your note: "メモリカード is another standard variant if search support is desired". Claude proposes adding it, so either spelling finds the word.',apply:F({altSearch:'メモリカード'})}),
  F({ref:R(4,11),kind:'WORDING',change:'キャラ: meaning_zh_tw → 「角色；人設；個性、形象（キャラクター 的口語簡稱）」 (your wording)',
   why:'Your wording names キャラクター inside the Chinese meaning; the translation check is waived for this exact wording.',
-  apply:F({zh:'角色；人設；個性、形象（キャラクター 的口語簡稱）'}),waive:F(['TRANSLATION_INVALID']),waiveScope:true})
+  apply:F({zh:'角色；人設；個性、形象（キャラクター 的口語簡稱）'}),waive:F(['TRANSLATION_INVALID']),waiveScope:true,waiveExact:true})
 ]);
 const CONFIRM_REPLY=F({});
 const GUIDANCE_PATTERN=/\b(Teach|teach|Distinguish|distinguish|Link|Recognize|Explain|Contrast|contrast|compare)\b/;

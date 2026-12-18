@@ -3868,3 +3868,11 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - **色とりどり:** a drill safeguard after promotion. The owner asks that attributive drills not force な (色とりどりの花 is the common form).
   - **自体:** the owner notes that its suffix-like use after a noun should be documented.
 - **Check:** `npm run test:ci` passes, 440/440.
+
+## v3.00 — V300-VOCAB-CONFIRM-SHEET-001 imported (owner 2026-12-18)
+
+- **Owner:** "The sheet is done." All 6 rows ACCEPT, imported with `scripts/v300-review-sheets.js confirm-import` (dated 2026-12-18).
+  - **Spellings:** 龍巻, 釣銭 and メモリカード are search-only spellings; the display spellings are unchanged.
+  - **Waivers:** the three waivers (見慣れる, 澄ます, キャラ) apply. The owner restricted each to "the exact record/field/text … not a general waiver", so those rows carry `waiveExact` as well as `waiveScope` (v2.50 precedent). `tests/v300-selection.test.js` checks that a waiver stops holding once its wording changes.
+- **Result:** 145 effective entries, 0 blocked, none pending. They are ready for promotion from V006413, which needs owner authorization.
+- **Check:** `npm run test:ci` passes, 440/440.
