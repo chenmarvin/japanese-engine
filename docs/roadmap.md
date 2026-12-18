@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v2.90.0 is the latest release; v3.00 is in development (sections below).
+Current status: v3.00.0 is the latest release (2026-12-18).
 
 ### v1.50 integrated learning
 
@@ -360,7 +360,7 @@ Requirements baseline: `docs/requirements/v2.90-requirements.md` (approved 2026-
 - [x] R29-003 — Version identity 2.90.0 (owner approval 2026-12-17).
 - [x] R29-004 — Release acceptance on `df15ade`; merged `d8940f9` (PR #116, after requirements PR #115), tag `v2.90.0`, GitHub Release 2026-12-17.
 
-## v3.00 — every grammar pattern can be drilled (in development)
+## v3.00 — every grammar pattern can be drilled (released 2026-12-18)
 
 Requirements baseline: `docs/requirements/v3.00-requirements.md` (approved 2026-12-18; the owner approved every recommendation, OD-1 to OD-7). Scope: owner-ratified context items and generators for GP000050 ようだ, 056 はずだ, 057 らしい and 065 わけではない; the 1,621 spec2 rows of Source006; usage notes from the v2.90 owner notes; Help contrasts for the four topics; the CI switch to `npm run test:ci`.
 
@@ -373,5 +373,5 @@ Requirements baseline: `docs/requirements/v3.00-requirements.md` (approved 2026-
 - [x] F30-004 — Everyday vocabulary from the spec2 rows (promotion needs owner authorization). 2026-12-18: all 1,619 candidates judged, 145 selected (9.0%); V300-REVIEW-SHEET-001 to 004 returned (145 ACCEPT); V300-VOCAB-CONFIRM-SHEET-001 returned (6 ACCEPT); promoted as V006413–V006557 (owner authorization 2026-12-18; Master 6,557). V300-VERB-LIMITS-SHEET-001 returned 2026-12-18 (20 ACCEPT with notes; 11 verbs' conditional ALLOWs held as CONTEXT; merged); 色とりどり attributive safeguard in place.
 - [x] F30-005 — Usage notes from the v2.90 owner notes (UN000721–UN000755, 35 live; V300-USAGE-CONFIRM-SHEET-001 all ACCEPT 2026-12-18).
 - [x] F30-006 — Help contrasts for HT000109, 115, 116 and 124 (V300-HELP-SHEET-001 accepted 2026-12-18; the HT000115 はずだ／わけだ contrast is live; HT000109, 116 and 124 already state their contrasts, re-checked against the drill items 2026-12-18).
-- [ ] R30-003 — Version identity 3.00.0 (needs owner approval).
-- [ ] R30-004 — Release acceptance.
+- [x] R30-003 — Version identity 3.00.0 (owner approval 2026-12-18).
+- [x] R30-004 — Release acceptance on `3f888a7`; merged `319074c` (PR #119, with requirements PR #118), tag `v3.00.0`, GitHub Release 2026-12-18.
