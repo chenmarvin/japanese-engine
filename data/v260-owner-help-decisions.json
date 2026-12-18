@@ -1,0 +1,49 @@
+{
+  "schema": "V260-OWNER-HELP-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V260-HELP-SHEET-001",
+      "sheetRow": 1,
+      "topicId": "HT000117",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "06d9bd79cc54de508130b6d004d0a49e4a4cad5799ccecee2d2ff409e18bc861",
+      "ownerNote": "Owner: Accept; both explanations are accurate. Make the overlap explicit: Vているうちに can also express doing something within a time window (日本に住んでいるうちに京都へ行きたい), not only a change that happens unnoticed. The N3 drill restriction remains separate from grammatical eligibility."
+    },
+    {
+      "sheetId": "V260-HELP-SHEET-001",
+      "sheetRow": 2,
+      "topicId": "HT000121",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "faa65263ab6b4a5d6527f93cc83c428bd731e24daa61acb37b8ed0afb4e1b653",
+      "ownerNote": "Owner: Accept with clarification; the repeated pattern is correct, but for する compounds repeat the verb する alone after the first clause as in 練習すればするほど. Add to after_zh_tw: 「する複合動詞通常第二次只重複『する』，例如『練習すればするほど』。」 Add to after_en: \"With a noun + する verb, the second occurrence normally repeats just する, as in 練習すればするほど.\" The proportional relationship and restricted generator list are appropriate."
+    },
+    {
+      "sheetId": "V260-HELP-SHEET-001",
+      "sheetRow": 3,
+      "topicId": "HT000126",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "a1cd174b5267b5b110236157c9f34013466167a4985de64aa4ab1ea5cff98af2",
+      "ownerNote": "Owner: Accept; the definition, examples and safeguard are suitable. Clarify that たびに stresses recurrence of the relationship, not necessarily an identical result each time (会うたびに印象が変わる is natural). The current auto-practice restriction is not a grammatical prohibition."
+    },
+    {
+      "sheetId": "V260-HELP-SHEET-001",
+      "sheetRow": 4,
+      "topicId": "HT000127",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "20f89a1286c3bfbf178c8a54e2cc7a3bf70496fdd489ff6d29657b94f159a6ff",
+      "ownerNote": "Owner: Accept; ～最中に emphasizes being in the middle of an ongoing event, often with an interruption. Both explanations correctly distinguish generation safeguards from grammatical rules."
+    }
+  ]
+}

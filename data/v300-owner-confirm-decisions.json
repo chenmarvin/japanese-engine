@@ -1,0 +1,71 @@
+{
+ "schema": "V300-VOCAB-OWNER-CONFIRM-DECISIONS-1",
+ "decisions": [
+  {
+   "sheetId": "V300-VOCAB-CONFIRM-SHEET-001",
+   "sheetRow": 1,
+   "sourceRef": "V300-REVIEW-SHEET-001#12",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; Approve the exact proposed English wording for 見慣れる. The embedded Japanese form 見慣れない illustrates the negative sense accurately; allow only the exact record/field/text exception to the translation-language check, not a general waiver. Retain the previously corrected Chinese meaning and example translation.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-18"
+  },
+  {
+   "sheetId": "V300-VOCAB-CONFIRM-SHEET-001",
+   "sheetRow": 2,
+   "sourceRef": "V300-REVIEW-SHEET-001#34",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; Keep 竜巻 as the learner-facing spelling and 龍巻 as a search-only same-reading variant. Retain the corrected tornado meaning and the existing example and reading.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-18"
+  },
+  {
+   "sheetId": "V300-VOCAB-CONFIRM-SHEET-001",
+   "sheetRow": 3,
+   "sourceRef": "V300-REVIEW-SHEET-002#5",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; Add 釣銭 as a search-only same-reading spelling; retain 釣り銭 as the display headword and the distinction from お釣り and 小銭. No identity merge or reading change.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-18"
+  },
+  {
+   "sheetId": "V300-VOCAB-CONFIRM-SHEET-001",
+   "sheetRow": 4,
+   "sourceRef": "V300-REVIEW-SHEET-003#19",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; Approve both exact proposed meanings for 澄ます, including 耳を澄ます as a Japanese collocation within each explanation. Allow the translation-language check exception only for these exact record/field/text combinations. Retain V1, example and reading; do not merge a different-sense homophone.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-18"
+  },
+  {
+   "sheetId": "V300-VOCAB-CONFIRM-SHEET-001",
+   "sheetRow": 5,
+   "sourceRef": "V300-REVIEW-SHEET-004#1",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; Add メモリカード as search-only orthographic variant; retain メモリーカード as the primary spelling and reading, with the approved memory-card example. The variant has its own shorter vowel spelling; search association only, not a replacement reading.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-18"
+  },
+  {
+   "sheetId": "V300-VOCAB-CONFIRM-SHEET-001",
+   "sheetRow": 6,
+   "sourceRef": "V300-REVIEW-SHEET-004#11",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; Approve the exact proposed Traditional Chinese meaning for キャラ, with キャラクター cited as its Japanese source word. Restrict the language-check exception to the exact record/field/text and retain the previously corrected personality-context example translation.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-18"
+  }
+ ]
+}

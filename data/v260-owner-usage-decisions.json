@@ -1,0 +1,137 @@
+{
+  "schema": "V260-OWNER-USAGE-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V260-USAGE-SHEET-001",
+      "sheetRow": 1,
+      "usageId": "UN000645",
+      "masterId": "V005264",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "3b1c9da459542e5d74d49cec1b4c1d9383307601a8c0474a2464b3a503e8896f",
+      "ownerNote": "Owner: Accept; appropriate distinction between careless/irresponsible, the strong stop request and a suitable degree. The positive meaning requires context; ちょうどいい加減に焼けた is usable. The bilingual wording is natural."
+    },
+    {
+      "sheetId": "V260-USAGE-SHEET-001",
+      "sheetRow": 2,
+      "usageId": "UN000646",
+      "masterId": "V005313",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "722f5bcfe719b602541855881fbbb348f111795bfc20afd9e4473e9fb858cdf3",
+      "ownerNote": "Owner: Accept with clarification; both explanations are accurate, including nonromantic popularity. Explicitly acknowledge the alternate spelling: add usage_zh_tw: 「表示受歡迎時也可寫作『持てる』，但本教材用平假名來區別可能形。」 Add usage_en: \"持てる is also a valid spelling of the popularity sense, but this course uses kana to distinguish it from the potential form.\""
+    },
+    {
+      "sheetId": "V260-USAGE-SHEET-001",
+      "sheetRow": 3,
+      "usageId": "UN000647",
+      "masterId": "V005422",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "b25ec91a93a805efca2369c98acda5b08eee2007a7ee24f339c89213afe23577",
+      "ownerNote": "Owner: Accept; kana-first is appropriate. The spellings overlap by sense and are not exclusive; the wound and oil examples are natural. 滲みる and 浸みる are less common spellings and need not be memorized at this level."
+    },
+    {
+      "sheetId": "V260-USAGE-SHEET-001",
+      "sheetRow": 4,
+      "usageId": "UN000648",
+      "masterId": "V005515",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "e3c44325f4b5d7151753147023025f3d34ba18ec410368e5b5c864a454f22a69",
+      "ownerNote": "Owner: Accept with clarification; ちょうだい is familiar/direct and generally inappropriate to strangers or superiors, rather than absolutely never used. Replace “is not used with strangers or superiors” with “is generally best avoided with strangers or superiors”; zh-TW 「一般不宜對陌生人、長輩或上司使用」. More deferential requests may use ～ていただけますか depending on the situation. Humble 頂戴する is correctly distinguished."
+    },
+    {
+      "sheetId": "V260-USAGE-SHEET-001",
+      "sheetRow": 5,
+      "usageId": "UN000649",
+      "masterId": "V005596",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "96957b031b8e1a08bd6d83daa667b8df87a0bc409e10aff4c589a147c0041b22",
+      "ownerNote": "Owner: Accept with correction; avoid a categorical statement about adults. Replace final usage_zh_tw sentence: 「成人之間一般的擁抱通常說『ハグ』或較正式的『抱擁』；『抱っこ』主要指把小孩抱起或抱在懷裡，也可用於抱寵物，或在成人間帶有撒嬌、玩笑的語境。」 Replace final usage_en sentence: \"An ordinary hug between adults is generally ハグ or the more formal 抱擁. 抱っこ primarily means picking up or holding a child, but can also refer to holding a pet or be used playfully between adults.\""
+    },
+    {
+      "sheetId": "V260-USAGE-SHEET-001",
+      "sheetRow": 6,
+      "usageId": "UN000650",
+      "masterId": "V005611",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "cef0e3878b58ca02d18c4c1c38762af240b6687346d9535cef04656079ba0cf5",
+      "ownerNote": "Owner: Accept; the home greeting and formal adverb senses are appropriate. The recent-past interpretation can occur in sentences such as ただいま到着しました, so do not exclude it categorically; its core adverb meaning is now/at present."
+    },
+    {
+      "sheetId": "V260-USAGE-SHEET-001",
+      "sheetRow": 7,
+      "usageId": "UN000651",
+      "masterId": "V005732",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "f56c6123f4f1b66bf9c1dfdf5e9d1f880b8f80d11d8f2af51e25dee190a40c43",
+      "ownerNote": "Owner: Accept with clarification; replace “has two uses” with “has two common uses” and 「有兩種用法」 with 「有兩種常見用法」, since other uses exist. んだもん is casual and often justificatory or childlike, not necessarily affectionate; examples and the conjunction/particle distinction are correct."
+    },
+    {
+      "sheetId": "V260-USAGE-SHEET-001",
+      "sheetRow": 8,
+      "usageId": "UN000652",
+      "masterId": "V000769",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "c3b6e245ff7cd60c11b10ca121a58194ae11de0bdfbe541a7b91c84841bff618",
+      "ownerNote": "Owner: Accept with clarification; くださる denotes giving to the speaker or the speaker's in-group, not only the speaker personally. Add usage_zh_tw: 「也可表示給自己這一方的人，或以『～てくださる』表示別人為自己這一方做某事。」 Add usage_en: \"The recipient may also be someone in the speaker's in-group; ～てくださる expresses someone doing something for the speaker's side.\" ください is correctly distinguished from blunt imperative drills."
+    },
+    {
+      "sheetId": "V260-USAGE-SHEET-001",
+      "sheetRow": 9,
+      "usageId": "UN000653",
+      "masterId": "V005254",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "6ebed06a3aa656ef6a8a729dc4e7ba147c6e23d08bed4ffd0879c7691a58d531",
+      "ownerNote": "Owner: Accept with clarification; distinguish the standalone imperative なさい of なさる from the productive V連用形＋なさい construction. For requests to a superior, ～てください may be suitable in some contexts, but more deferential お～ください or ～ていただけますか may be preferable. The ability and なす passive distinctions are correct."
+    },
+    {
+      "sheetId": "V260-USAGE-SHEET-001",
+      "sheetRow": 10,
+      "usageId": "UN000654",
+      "masterId": "V005252",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "1bf04e59aa8d56e60c7c9fd05ef00a9e24b4643651c6629f7732b551d7561060",
+      "ownerNote": "Owner: Accept; potential and passive share the same standard form 連れてこられる; both example sentences and translations are appropriate. The potential may be distinguished by object and agent context."
+    },
+    {
+      "sheetId": "V260-USAGE-SHEET-001",
+      "sheetRow": 11,
+      "usageId": "UN000655",
+      "masterId": "V005253",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-12",
+      "snapshot": "9573f0651c03313d6da49dfba8e2dbca499330b022d9e29bb7a019167397ea4d",
+      "ownerNote": "Owner: Accept; potential and indirect passive share やってこられる. First example naturally conveys making it this far alone; the second is an adversity passive. No direct passive is implied for the intransitive motion verb."
+    }
+  ]
+}

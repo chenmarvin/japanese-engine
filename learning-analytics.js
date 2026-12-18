@@ -1,0 +1,12 @@
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.JapaneseLearningAnalytics=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+function attempts(state){return state&&Array.isArray(state.attempts)?state.attempts:[]}
+function validDay(x){return typeof x==='number'&&isFinite(x)}
+function daily(state){const map={};for(const a of attempts(state)){if(!validDay(a.day))continue;const d=map[a.day]||(map[a.day]={day:a.day,attempts:0,correct:0});d.attempts++;if(a.correct)d.correct++;}return Object.freeze(Object.values(map).sort((a,b)=>a.day-b.day).map(x=>Object.freeze({...x,accuracy:x.attempts?x.correct/x.attempts:0})));}
+function streak(state,nowDay){const days=new Set(daily(state).map(x=>x.day));let n=0;for(let d=Number(nowDay);days.has(d);d--)n++;return n;}
+function trend(state,window=7){const xs=daily(state).slice(-Math.max(1,Number(window)||7)),attemptCount=xs.reduce((n,x)=>n+x.attempts,0),correct=xs.reduce((n,x)=>n+x.correct,0);return Object.freeze({days:xs.length,attempts:attemptCount,correct,accuracy:attemptCount?correct/attemptCount:0});}
+function snapshot(state,day){return Object.freeze({attempts:Object.freeze(attempts(state).filter(x=>validDay(x.day)&&x.day<=day))});}
+function masteryHistory(vocabulary,state,mastery,nowDay,window=7){if(!mastery||typeof mastery.summary!=='function')throw new Error('mastery engine required');const end=Number(nowDay),count=Math.max(1,Number(window)||7),rows=[];for(let d=end-count+1;d<=end;d++){const s=mastery.summary(vocabulary,snapshot(state,d),d*86400000);rows.push(Object.freeze({day:d,new:s.new,learning:s.learning,review:s.review,mastered:s.mastered,due:s.due,total:s.total}));}return Object.freeze(rows);}
+function workload(vocabulary,state,mastery,nowDay,window=7){const xs=masteryHistory(vocabulary,state,mastery,nowDay,window),first=xs[0],last=xs[xs.length-1];return Object.freeze({days:xs.length,due:xs.map(x=>Object.freeze({day:x.day,due:x.due})),currentDue:last.due,peakDue:Math.max(...xs.map(x=>x.due)),mastered:last.mastered,masteredDelta:last.mastered-first.mastered,review:last.review,learning:last.learning,new:last.new});}
+function summary(state,nowDay){const xs=daily(state),t=trend(state,7);return Object.freeze({activeDays:xs.length,currentStreak:streak(state,nowDay),recentAttempts:t.attempts,recentAccuracy:t.accuracy,daily:xs});}
+return Object.freeze({daily,streak,trend,snapshot,masteryHistory,workload,summary});
+});

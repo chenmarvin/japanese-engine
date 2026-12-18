@@ -1,0 +1,159 @@
+{
+ "schema": "V270-OWNER-CONFIRM-DECISIONS-1",
+ "decisions": [
+  {
+   "sheetId": "V270-CONFIRM-SHEET-001",
+   "sheetRow": 1,
+   "sourceRef": "V270-REVIEW-SHEET-001#3",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; retain 惣菜 and add 総菜 as a search-only spelling. Kana search should also find そうざい; no need to display a second headword.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-15"
+  },
+  {
+   "sheetId": "V270-CONFIRM-SHEET-001",
+   "sheetRow": 2,
+   "sourceRef": "V270-REVIEW-SHEET-001#32",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; retain ウインドウ as the chosen display spelling and index ウィンドウ as a search-only variant. Both spellings are legitimate; search should recognize both.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-15"
+  },
+  {
+   "sheetId": "V270-CONFIRM-SHEET-001",
+   "sheetRow": 3,
+   "sourceRef": "V270-REVIEW-SHEET-001#33",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; retain クラスメート and index クラスメイト as a search-only variant. Both are valid spellings.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-15"
+  },
+  {
+   "sheetId": "V270-CONFIRM-SHEET-001",
+   "sheetRow": 4,
+   "sourceRef": "V270-REVIEW-SHEET-002#7",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; retain お疲れ様 and index お疲れさま as a search-only spelling. Both are natural written forms.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-15"
+  },
+  {
+   "sheetId": "V270-CONFIRM-SHEET-001",
+   "sheetRow": 5,
+   "sourceRef": "V270-REVIEW-SHEET-002#23",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; apply the proposed zh-TW meaning 「是；好的；（點名時）有／到；（遞東西時）給你」. The added roll-call gloss is natural in context.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-15"
+  },
+  {
+   "sheetId": "V270-CONFIRM-SHEET-001",
+   "sheetRow": 6,
+   "sourceRef": "V270-REVIEW-SHEET-003#3",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; retain ウェイトレス and index ウエイトレス as a search-only variant. 女服務生 matches the gender-specific term; suitable gender-neutral 店員 or スタッフ can be introduced separately.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-15"
+  },
+  {
+   "sheetId": "V270-CONFIRM-SHEET-001",
+   "sheetRow": 7,
+   "sourceRef": "V270-REVIEW-SHEET-003#18",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; use 「長崎蛋糕」. Honey is not a defining ingredient of every カステラ.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-15"
+  },
+  {
+   "sheetId": "V270-CONFIRM-SHEET-001",
+   "sheetRow": 8,
+   "sourceRef": "V270-REVIEW-SHEET-005#26",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; apply 「零食；小吃；小型日式酒吧」. The bar sense is specifically a Japanese snack bar, often with a hostess; distinguish it from the food senses.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-15"
+  },
+  {
+   "sheetId": "V270-CONFIRM-SHEET-001",
+   "sheetRow": 9,
+   "sourceRef": "V270-REVIEW-SHEET-005#28",
+   "kind": "DISPLAY",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; index スパゲッティ as a search-only spelling and retain スパゲティ. Both variants are valid. 義大利麵 is the accepted core zh-TW gloss; 義大利直麵 may be used if distinguishing spaghetti from pasta generally.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-15"
+  },
+  {
+   "sheetId": "V270-CONFIRM-SHEET-001",
+   "sheetRow": 10,
+   "sourceRef": "V270-REVIEW-SHEET-005#31",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; use 「海綿；洗碗海綿；海綿蛋糕」. 洗碗海綿 is more specific than 菜瓜布.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-15"
+  },
+  {
+   "sheetId": "V270-CONFIRM-SHEET-001",
+   "sheetRow": 11,
+   "sourceRef": "V270-REVIEW-SHEET-005#37",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; use 「（大學）專題討論課；研討小組」. ゼミ is a seminar or seminar group, not necessarily a research laboratory.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-15"
+  },
+  {
+   "sheetId": "V270-CONFIRM-SHEET-001",
+   "sheetRow": 12,
+   "sourceRef": "V270-REVIEW-SHEET-005#39",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; use 「香腸」. ソーセージ is not limited to German sausage.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-15"
+  },
+  {
+   "sheetId": "V270-CONFIRM-SHEET-001",
+   "sheetRow": 13,
+   "sourceRef": "V270-REVIEW-SHEET-006#23",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; use “disadvantage; drawback; demerit” in that order. The first two are the most learner-friendly translations; demerit is a secondary, less common choice for this sense.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-15"
+  },
+  {
+   "sheetId": "V270-CONFIRM-SHEET-001",
+   "sheetRow": 14,
+   "sourceRef": "V270-REVIEW-SHEET-006#37",
+   "kind": "WORDING",
+   "decision": "ACCEPT",
+   "ownerNote": "Accept; apply “negative; pessimistic” and 「負面的；消極的」. The photography noun sense belongs under ネガ or ネガフィルム rather than this adjective entry.",
+   "reviewerType": "OWNER",
+   "reviewerId": "PROJECT_OWNER",
+   "reviewDate": "2026-12-15"
+  }
+ ]
+}

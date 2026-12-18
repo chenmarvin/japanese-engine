@@ -1,0 +1,1425 @@
+{
+ "schema": "V170-RISK-JMDICT-EVIDENCE-1",
+ "note": "Extracts of live dictionary lookups performed by Claude Opus 5.5 on 2026-12-02 (first three matching JMdict entries, first three senses each). Not edited by hand.",
+ "lookups": {
+  "移す": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E7%A7%BB%E3%81%99",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "うつす"
+     ],
+     "otherForms": [
+      "遷す/うつす"
+     ],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "to transfer (to a different place, group, etc.)",
+        "to change",
+        "to move (something)",
+        "to swap"
+       ],
+       "pos": [
+        "Godan verb with 'su' ending",
+        "Transitive verb"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "to move to the next stage (of a plan, etc.)"
+       ],
+       "pos": [
+        "Godan verb with 'su' ending",
+        "Transitive verb"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "to divert (one's attention) to",
+        "to focus on (something different)"
+       ],
+       "pos": [
+        "Godan verb with 'su' ending",
+        "Transitive verb"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "依る": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E4%BE%9D%E3%82%8B",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "よる"
+     ],
+     "otherForms": [
+      "因る/よる",
+      "拠る/よる",
+      "由る/よる"
+     ],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "to be due to",
+        "to be caused by"
+       ],
+       "pos": [
+        "Godan verb with 'ru' ending",
+        "Intransitive verb"
+       ],
+       "tags": [
+        "Usually written using kana alone"
+       ]
+      },
+      {
+       "en": [
+        "to depend on",
+        "to turn on"
+       ],
+       "pos": [
+        "Godan verb with 'ru' ending",
+        "Intransitive verb"
+       ],
+       "tags": [
+        "Usually written using kana alone"
+       ]
+      },
+      {
+       "en": [
+        "to be based on",
+        "to come from"
+       ],
+       "pos": [
+        "Godan verb with 'ru' ending",
+        "Intransitive verb"
+       ],
+       "tags": [
+        "Usually written using kana alone"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "映る": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E6%98%A0%E3%82%8B",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "うつる"
+     ],
+     "otherForms": [],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "to be reflected",
+        "to harmonize with",
+        "to harmonise with",
+        "to come out (of a photo)"
+       ],
+       "pos": [
+        "Godan verb with 'ru' ending",
+        "Intransitive verb"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "to appear (to someone)",
+        "to seem",
+        "to strike one as"
+       ],
+       "pos": [
+        "Godan verb with 'ru' ending",
+        "Intransitive verb"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "詠む": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E8%A9%A0%E3%82%80",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "よむ"
+     ],
+     "otherForms": [],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "to compose (a Japanese poem)",
+        "to write",
+        "to use as the theme of a poem"
+       ],
+       "pos": [
+        "Godan verb with 'mu' ending",
+        "Transitive verb"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "to recite (e.g. a poem)",
+        "to chant",
+        "to intone"
+       ],
+       "pos": [
+        "Godan verb with 'mu' ending",
+        "Transitive verb"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "花鳥": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E8%8A%B1%E9%B3%A5",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "かちょう"
+     ],
+     "otherForms": [],
+     "common": false,
+     "senses": [
+      {
+       "en": [
+        "flowers and birds"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "我": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E6%88%91",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "われ",
+      "わ",
+      "あれ",
+      "あ",
+      "わぬ",
+      "わろ"
+     ],
+     "otherForms": [
+      "吾/われ",
+      "吾/わ",
+      "吾/あれ",
+      "吾/あ"
+     ],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "I",
+        "me"
+       ],
+       "pos": [
+        "Pronoun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "oneself"
+       ],
+       "pos": [
+        "Pronoun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "you"
+       ],
+       "pos": [
+        "Pronoun"
+       ],
+       "tags": [
+        "Archaic"
+       ]
+      }
+     ]
+    },
+    {
+     "readings": [
+      "わが"
+     ],
+     "otherForms": [
+      "我が/わが",
+      "吾が/わが"
+     ],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "my",
+        "our",
+        "one's own"
+       ],
+       "pos": [
+        "Pre-noun adjectival (rentaishi)"
+       ],
+       "tags": []
+      }
+     ]
+    },
+    {
+     "readings": [
+      "が"
+     ],
+     "otherForms": [],
+     "common": false,
+     "senses": [
+      {
+       "en": [
+        "obstinacy"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": [
+        "Buddhism"
+       ]
+      },
+      {
+       "en": [
+        "atman",
+        "the self",
+        "the ego"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "改定": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E6%94%B9%E5%AE%9A",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "かいてい",
+      "かいじょう"
+     ],
+     "otherForms": [],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "revision (of a rule, price, etc.)",
+        "alteration",
+        "change"
+       ],
+       "pos": [
+        "Noun",
+        "Suru verb"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "空ける": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E7%A9%BA%E3%81%91%E3%82%8B",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "あける"
+     ],
+     "otherForms": [
+      "開ける/あける",
+      "明ける/あける"
+     ],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "to open (a door, etc.)",
+        "to unwrap (e.g. parcel, package)",
+        "to unlock"
+       ],
+       "pos": [
+        "Ichidan verb",
+        "Transitive verb"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "to open (for business, etc.)"
+       ],
+       "pos": [
+        "Ichidan verb",
+        "Transitive verb"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "to empty",
+        "to remove",
+        "to make space",
+        "to make room"
+       ],
+       "pos": [
+        "Ichidan verb",
+        "Transitive verb"
+       ],
+       "tags": []
+      }
+     ]
+    },
+    {
+     "readings": [
+      "うつける"
+     ],
+     "otherForms": [
+      "虚ける/うつける"
+     ],
+     "common": false,
+     "senses": [
+      {
+       "en": [
+        "to become empty (hollow)"
+       ],
+       "pos": [
+        "Ichidan verb",
+        "Intransitive verb"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "to relax from a tense situation into a vacant or absent minded state"
+       ],
+       "pos": [
+        "Ichidan verb",
+        "Intransitive verb"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "破れる": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E3%82%84%E3%81%B6%E3%82%8C%E3%82%8B",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "やぶれる"
+     ],
+     "otherForms": [],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "to get torn",
+        "to tear",
+        "to rip",
+        "to break"
+       ],
+       "pos": [
+        "Ichidan verb",
+        "Intransitive verb"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "to be broken off (of negotiations, etc.)",
+        "to break down",
+        "to collapse",
+        "to fall into ruin"
+       ],
+       "pos": [
+        "Ichidan verb",
+        "Intransitive verb"
+       ],
+       "tags": []
+      }
+     ]
+    },
+    {
+     "readings": [
+      "われる"
+     ],
+     "otherForms": [
+      "割れる/われる"
+     ],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "to break",
+        "to be smashed"
+       ],
+       "pos": [
+        "Ichidan verb",
+        "Intransitive verb"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "to split",
+        "to crack",
+        "to fissure",
+        "to be torn"
+       ],
+       "pos": [
+        "Ichidan verb",
+        "Intransitive verb"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "to be divided (opinion, vote, etc.)",
+        "to split (e.g. of a party)"
+       ],
+       "pos": [
+        "Ichidan verb",
+        "Intransitive verb"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ],
+   "secondaryUrl": "https://jisho.org/api/v1/search/words?keyword=%E7%A0%B4%E3%82%8C%E3%82%8B"
+  },
+  "鬼": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E9%AC%BC",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "おに",
+      "き"
+     ],
+     "otherForms": [],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "ogre",
+        "demon",
+        "oni"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "spirit of a deceased person"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "ogre-like person (i.e. fierce, relentless, merciless, etc.)"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      }
+     ]
+    },
+    {
+     "readings": [
+      "しこ"
+     ],
+     "otherForms": [
+      "醜/しこ"
+     ],
+     "common": false,
+     "senses": [
+      {
+       "en": [
+        "ugly",
+        "repulsive",
+        "detestable",
+        "contemptible"
+       ],
+       "pos": [
+        "Noun, used as a prefix"
+       ],
+       "tags": [
+        "Derogatory",
+        "Rare term"
+       ]
+      },
+      {
+       "en": [
+        "unworthy",
+        "insignificant",
+        "humble"
+       ],
+       "pos": [
+        "Noun, used as a prefix"
+       ],
+       "tags": [
+        "Rare term"
+       ]
+      },
+      {
+       "en": [
+        "strong and frightening thing"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": [
+        "Archaic"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "義兄": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E7%BE%A9%E5%85%84",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "ぎけい",
+      "あに"
+     ],
+     "otherForms": [],
+     "common": false,
+     "senses": [
+      {
+       "en": [
+        "brother-in-law (spouse's older brother or older sister's husband)"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "older stepbrother"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "義姉": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E7%BE%A9%E5%A7%89",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "ぎし",
+      "あね"
+     ],
+     "otherForms": [],
+     "common": false,
+     "senses": [
+      {
+       "en": [
+        "sister-in-law (spouse's older sister or older brother's wife)"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "older stepsister",
+        "older adopted sister",
+        "non-blood-related older sister"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "義弟": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E7%BE%A9%E5%BC%9F",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "ぎてい",
+      "おとうと"
+     ],
+     "otherForms": [],
+     "common": false,
+     "senses": [
+      {
+       "en": [
+        "brother-in-law (spouse's younger brother or younger sister's husband)"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "younger stepbrother"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": [
+        "Rare term"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "義母": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E7%BE%A9%E6%AF%8D",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "ぎぼ",
+      "はは"
+     ],
+     "otherForms": [],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "mother-in-law"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "foster mother"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "step mother"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "義妹": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E7%BE%A9%E5%A6%B9",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "ぎまい",
+      "いもうと"
+     ],
+     "otherForms": [],
+     "common": false,
+     "senses": [
+      {
+       "en": [
+        "sister-in-law (spouse's younger sister or younger brother's wife)"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "younger stepsister",
+        "younger adopted sister",
+        "non-blood-related younger sister"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "弓": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E5%BC%93",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "ゆみ",
+      "ゆ"
+     ],
+     "otherForms": [],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "bow (weapon)"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "archery"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "bow (for a violin, etc.)"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      }
+     ]
+    },
+    {
+     "readings": [
+      "たらし"
+     ],
+     "otherForms": [
+      "執/たらし"
+     ],
+     "common": false,
+     "senses": [
+      {
+       "en": [
+        "bow (and arrow; esp. of a noble)"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": [
+        "Archaic"
+       ]
+      }
+     ]
+    },
+    {
+     "readings": [
+      "きゅう"
+     ],
+     "otherForms": [],
+     "common": false,
+     "senses": [
+      {
+       "en": [
+        "bow (and arrow)"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "unit of distance to an archery target (approx. six feet)"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "unit of distance for land surveying (approx. eight feet)"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "境": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E5%A2%83",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "さかい",
+      "きょう"
+     ],
+     "otherForms": [
+      "界/さかい"
+     ],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "border",
+        "boundary"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "turning point",
+        "watershed"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "area",
+        "region",
+        "spot",
+        "space"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "結う": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E7%B5%90%E3%81%86",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "ゆう",
+      "いう"
+     ],
+     "otherForms": [],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "to do up (hair)",
+        "to dress",
+        "to arrange"
+       ],
+       "pos": [
+        "Godan verb with 'u' ending",
+        "Transitive verb"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "to tie",
+        "to bind",
+        "to fasten",
+        "to make (a fence)"
+       ],
+       "pos": [
+        "Godan verb with 'u' ending",
+        "Transitive verb"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "門": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E3%82%82%E3%82%93",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "もん"
+     ],
+     "otherForms": [],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "gate"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "branch of learning based on the teachings of a single master",
+        "school"
+       ],
+       "pos": [
+        "Noun",
+        "Noun, used as a suffix"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "phylum",
+        "division"
+       ],
+       "pos": [
+        "Noun",
+        "Noun, used as a suffix"
+       ],
+       "tags": [
+        "Biology"
+       ]
+      }
+     ]
+    },
+    {
+     "readings": [
+      "と"
+     ],
+     "otherForms": [
+      "戸/と"
+     ],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "door (esp. Japanese-style)"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "shutter",
+        "window shutter"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "entrance (to a home)"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": [
+        "Archaic"
+       ]
+      }
+     ]
+    }
+   ],
+   "secondaryUrl": "https://jisho.org/api/v1/search/words?keyword=%E9%96%80"
+  },
+  "左右": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E5%B7%A6%E5%8F%B3",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "さゆう",
+      "そう"
+     ],
+     "otherForms": [],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "left and right",
+        "right and left"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "(asserting) control",
+        "influence",
+        "domination"
+       ],
+       "pos": [
+        "Noun",
+        "Suru verb"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "one's attendants",
+        "people accompanying one"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      }
+     ]
+    },
+    {
+     "readings": [
+      "とにかく"
+     ],
+     "otherForms": [
+      "兎に角/とにかく"
+     ],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "anyway",
+        "anyhow",
+        "at any rate",
+        "in any case"
+       ],
+       "pos": [
+        "Adverb (fukushi)"
+       ],
+       "tags": [
+        "Usually written using kana alone"
+       ]
+      },
+      {
+       "en": [
+        "setting aside ...",
+        "regardless of ..."
+       ],
+       "pos": [
+        "Adverb (fukushi)"
+       ],
+       "tags": [
+        "Usually written using kana alone"
+       ]
+      },
+      {
+       "en": [
+        "really",
+        "truly",
+        "certainly",
+        "definitely"
+       ],
+       "pos": [
+        "Adverb (fukushi)"
+       ],
+       "tags": [
+        "Usually written using kana alone",
+        "Colloquial"
+       ]
+      }
+     ]
+    },
+    {
+     "readings": [
+      "とかく"
+     ],
+     "otherForms": [
+      "兎角/とかく"
+     ],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "(doing) various things",
+        "(doing) this and that"
+       ],
+       "pos": [
+        "Adverb (fukushi)",
+        "Suru verb"
+       ],
+       "tags": [
+        "Usually written using kana alone"
+       ]
+      },
+      {
+       "en": [
+        "being apt to",
+        "being prone to",
+        "tending to"
+       ],
+       "pos": [
+        "Adverb (fukushi)"
+       ],
+       "tags": [
+        "Usually written using kana alone"
+       ]
+      },
+      {
+       "en": [
+        "at any rate",
+        "anyhow",
+        "anyway"
+       ],
+       "pos": [
+        "Adverb (fukushi)"
+       ],
+       "tags": [
+        "Usually written using kana alone"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "酸味": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E9%85%B8%E5%91%B3",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "さんみ",
+      "すみ"
+     ],
+     "otherForms": [
+      "酸み/すみ"
+     ],
+     "common": false,
+     "senses": [
+      {
+       "en": [
+        "sourness",
+        "acidity"
+       ],
+       "pos": [
+        "Noun",
+        "Noun which may take the genitive case particle 'no'"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "飼う": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E9%A3%BC%E3%81%86",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "かう"
+     ],
+     "otherForms": [],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "to keep (a pet or other animal)",
+        "to have",
+        "to own",
+        "to raise"
+       ],
+       "pos": [
+        "Godan verb with 'u' ending",
+        "Transitive verb"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "事由": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E4%BA%8B%E7%94%B1",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "じゆう"
+     ],
+     "otherForms": [],
+     "common": false,
+     "senses": [
+      {
+       "en": [
+        "reason",
+        "cause",
+        "whys and wherefores",
+        "particulars"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "次点": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E6%AC%A1%E7%82%B9",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "じてん"
+     ],
+     "otherForms": [],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "runner-up"
+       ],
+       "pos": [
+        "Noun"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  },
+  "描く": {
+   "url": "https://jisho.org/api/v1/search/words?keyword=%E6%8F%8F%E3%81%8F",
+   "source": "JMdict via jisho.org API",
+   "retrieved": "2026-12-02",
+   "entries": [
+    {
+     "readings": [
+      "えがく",
+      "かく"
+     ],
+     "otherForms": [
+      "画く/えがく",
+      "画く/かく"
+     ],
+     "common": true,
+     "senses": [
+      {
+       "en": [
+        "to draw",
+        "to paint",
+        "to sketch"
+       ],
+       "pos": [
+        "Godan verb with 'ku' ending",
+        "Transitive verb"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "to depict",
+        "to describe"
+       ],
+       "pos": [
+        "Godan verb with 'ku' ending",
+        "Transitive verb"
+       ],
+       "tags": []
+      },
+      {
+       "en": [
+        "to picture in one's mind",
+        "to imagine"
+       ],
+       "pos": [
+        "Godan verb with 'ku' ending",
+        "Transitive verb"
+       ],
+       "tags": []
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

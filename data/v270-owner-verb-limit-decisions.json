@@ -1,0 +1,38 @@
+{
+  "schema": "V270-OWNER-VERB-LIMIT-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V270-VERB-LIMITS-SHEET-001",
+      "sheetRow": 1,
+      "masterId": "V005759",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "7b83914982f07198a6c60d9ca968761d8966b873578cd2a06da9a0e9e81fd950",
+      "ownerNote": "Accept; VOLITIONAL and all eight ALLOW flags are appropriate for the ordinary intentional physical-action sense of 持ち上げる（もちあげる）. The proposed examples are natural; use clear objects and contexts for the drills. 持ち上げられる can be passive or potential depending on context; the figurative praise/flatter sense is separate."
+    },
+    {
+      "sheetId": "V270-VERB-LIMITS-SHEET-001",
+      "sheetRow": 2,
+      "masterId": "V005767",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "594852ad8412de46988e6f86abbcad13dfc6ea5a384ef2a7f71d781b8e8bc564",
+      "ownerNote": "Accept; VOLITIONAL and all eight ALLOW flags are appropriate for the intentional transitive sense of 変える（かえる）. The proposed examples match the eight patterns. 変えられる is both passive and potential; distinguish by context and do not confuse 変える with intransitive 変わる."
+    },
+    {
+      "sheetId": "V270-VERB-LIMITS-SHEET-001",
+      "sheetRow": 3,
+      "masterId": "V005788",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-15",
+      "snapshot": "e6db16a22abfbc0147ac00b94dc909df551f6167b62d4dd6bfa88e9819aa2960",
+      "ownerNote": "Accept with correction; retain NONVOL and the eight proposed default flags (EXCLUDE ために／ようにする／passive／deliberate／最中に; ALLOW ないようにする／たびに／うちに). The reason should describe a context-free pedagogical filter, not grammatical impossibility: お世話になることにする and お世話になるつもり are natural where arrangements are chosen, and context can also make positive ようにする or other excluded constructions possible. Add an explicit base-drill KEEP override for GP000003 ～たい／～たいです: お世話になりたいです (e.g. これからもこちらでお世話になりたいです) is a natural wish to receive help, be looked after, or maintain a relationship. Keep ～ている／～ています (いつもお世話になっています). Retain the other base EXCLUDE defaults for context-free drilling; contextual forms such as しばらくお世話になってもいいですか are natural requests for permission, so do not state they are ungrammatical. Avoid お世話になられる as a generic passive drill (it may be honorific rather than passive)."
+    }
+  ]
+}

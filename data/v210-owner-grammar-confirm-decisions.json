@@ -1,0 +1,38 @@
+{
+  "schema": "V210-OWNER-GRAMMAR-CONFIRM-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V210-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 1,
+      "itemId": "HT000078",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-08",
+      "snapshot": "d4f20c3a5e75be4323542d8fde44bd39ba52ac723ae04a6dd42d6b224b7aff0f",
+      "ownerNote": "Owner: Accept; both proposed explanations faithfully implement the correction: 間 describes a sustained action/state over the interval, whereas 間に allows an event, change or completed action within it, not necessarily instantaneous. Other sustained predicates and the detection-only policy are correctly retained."
+    },
+    {
+      "sheetId": "V210-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 2,
+      "itemId": "HT000081",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-08",
+      "snapshot": "1a615870b31bc24fb3069d98e35417b7213bc69e6b4fa30a1e072be303cbc110",
+      "ownerNote": "Owner: Accept; both proposed explanations correctly distinguish ことになる (a decision or arrangement presented as settled) from ことにする (the act of deciding), without implying that different people must decide. Consequence and rule usages are retained."
+    },
+    {
+      "sheetId": "V210-GRAMMAR-CONFIRM-SHEET-001",
+      "sheetRow": 3,
+      "itemId": "HT000083",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-08",
+      "snapshot": "532ab81806b418cd5ec27dbc0e561f2d1115e44ad5852aef83400acc8d560255",
+      "ownerNote": "Owner: Accept; both proposed explanations correctly clarify that the change need not be gradual, distinguish 食べなくなった from 食べないようになった, and contrast ようになる (the change that occurs) with ようにする (intentional effort or arrangement). Examples and translations are appropriate."
+    }
+  ]
+}

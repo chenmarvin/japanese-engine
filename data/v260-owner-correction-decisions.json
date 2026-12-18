@@ -1,0 +1,29 @@
+{
+  "schema": "V260-OWNER-CORRECTION-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V260-CORRECTION-SHEET-001",
+      "sheetRow": 1,
+      "masterId": "V005017",
+      "change": "meaning zh-TW",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-13",
+      "snapshot": "b8e65d2da53dc3a2e825a344b3124f9c29baf4fddbf104f0e7fa5573004f6ddd",
+      "ownerNote": "Accept; update the Traditional Chinese to 「麻煩；費事；（將棋、圍棋等的）步數」 as proposed. For the board-game move-count sense, てかず is the usual reading; retain the existing sense-dependent reading guidance in English and UN000644 and do not teach that this sense is necessarily read てすう. The proposed Chinese meaning is natural and consistent with the approved English."
+    },
+    {
+      "sheetId": "V260-CORRECTION-SHEET-001",
+      "sheetRow": 2,
+      "masterId": "V001600",
+      "change": "withdraw",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-13",
+      "snapshot": "02f5263fb63668181a56d45b43297b88b841b6783d0cc955230ca5996f4557d7",
+      "ownerNote": "Accept with correction to rationale; the withdrawal of V001600 from active learning is appropriate, retaining its ID, example, audit trail and practice history exactly as proposed. Do not claim 安神 is not a Japanese word: 安神（あんしん） is a rare/attested alternate spelling of 安心 and 安神 is also a specialist Kampo/Chinese-medicine term (readings あんしん or あんじん are encountered in that context). For ordinary relief/peace of mind, teach standard 安心（あんしん） via existing V000622. The placeholder example and mismatched kana justify withdrawal of this separate learner entry; do not delete or merge historical records. A usage note on 安心な／安心する can be added if appropriate later; do not add an unsupported specialist entry."
+    }
+  ]
+}
