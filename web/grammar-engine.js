@@ -42,7 +42,8 @@
         return out(null,w,r,w+(polite?'ですが':'だが'),cat(r,polite?'ですが':'だが'),polite?'polite':'plain');
       case 'GP000025':
         if(isVerb){f=formById(v,'CF001');return out('CF001',f.surface,f.reading,f.surface+'とき',cat(f.reading,'とき'));}
-        if(isI||isNa){f=adjForm(v,'attributive');return out(f.formDefinitionId,f.surface,f.reading,f.surface+'とき',cat(f.reading,'とき'));}
+        if(isI||isNa){if(isNa&&NO_NA_TOKI.includes(v.japanese))throw new Error('～とき is not drilled for '+v.japanese+': before a noun it usually takes の, not な');
+          f=adjForm(v,'attributive');return out(f.formDefinitionId,f.surface,f.reading,f.surface+'とき',cat(f.reading,'とき'));}
         return out(null,w,r,w+'のとき',cat(r,'のとき'));
       case 'GP000021':{
         if(isVerb)throw new Error('〜になる／〜くなる takes a noun or adjective (verbs use 〜ようになる)');
@@ -147,6 +148,9 @@
   // unnatural, not a claim that the verbs are incompatible (理由が分かってから, 意味が分かり始める are natural in context);
   // a combination is whitelisted only with a validated, sense-appropriate template, which v2.20 does not have.
   const STATIVE_SKIP=new Set(['ある','いる','要る','できる','分かる','違う','異なる','関する','対する','属する','反する']);
+  // v3.00 owner note (V300-REVIEW-SHEET, 2026-12-18): drills must not force 色とりどりな; before a noun 色とりどりの is the
+  // usual form, so ～とき (GP000025) is not generated for it. Earlier の-preferring words keep their v1.80 behaviour.
+  const NO_NA_TOKI=Object.freeze(['色とりどり']);
   const STATIVE_SKIP_BY_PATTERN=Object.freeze({GP000011:STATIVE_SKIP,GP000017:STATIVE_SKIP,GP000026:STATIVE_SKIP,GP000030:STATIVE_SKIP});
   const KEIGO_SKIP=new Set(['いただく','いらっしゃる','伺う','おいでになる','おっしゃる','くださる','差し上げる','参る','召し上がる','申し上げる','申す','致す','拝見する','なさる','承る']); // v2.60 F26-001 (AC-F26-001-02): なさる and 承る, added in v2.50, join the list.
   function applyV220(v,p,options){
@@ -792,5 +796,5 @@
     const ids=new Set([...GENERATIVE_IDS,...(options&&options.includeV180?V180_IDS:[]),...(options&&options.includeV210?V210_IDS:[]),...(options&&options.includeV220?V220_IDS:[]),...(options&&options.includeV230?V230_IDS:[]),...(options&&options.includeV250?V250_IDS:[])]);
     return patternRegistry.patterns.filter(p=>ids.has(p.id)).map(p=>{try{return apply(v,p.id,options);}catch(e){if(e.keigoDrill||e.baseClassDrill||V180_IDS.has(p.id)||V210_IDS.has(p.id)||V220_IDS.has(p.id)||V230_IDS.has(p.id)||V250_IDS.has(p.id))return null;throw e;}}).filter(Boolean);
   }
-  return Object.freeze({V280_IDS:Object.freeze(V280?[...V280_IDS]:[]),V280_VARIANTS,V280_HELP,V290_IDS:Object.freeze(V290?[...V290_IDS]:[]),V290_VARIANTS,V290_HELP,V300_IDS:Object.freeze(V300?[...V300_IDS]:[]),V300_VARIANTS,V300_HELP,BASE_CLASS_EXCLUDE:Object.freeze(Object.fromEntries(Object.entries(BASE_CLASS_EXCLUDE).map(([id,s])=>[id,Object.freeze([...s].sort())]))),KEIGO_DRILL_EXCLUDE:Object.freeze(Object.fromEntries(Object.entries(KEIGO_DRILL_EXCLUDE).map(([w,s])=>[w,Object.freeze([...s].sort())]))),V250_IDS:Object.freeze([...V250_IDS]),V250_VARIANTS,V250_BA_HODO:Object.freeze([...V250_BA_HODO]),V230_IDS:Object.freeze([...V230_IDS]),V230_VARIANTS,V230_INSTANT:Object.freeze([...V230_INSTANT]),apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS,V220_IDS:Object.freeze([...V220_IDS]),V220_VARIANTS,V220_STATIVE_SKIP:Object.freeze([...STATIVE_SKIP]),V220_NONCONTROL:Object.freeze([...NONCONTROL]),V220_HARMFUL:Object.freeze([...HARMFUL]),V220_TRIAL_SKIP:Object.freeze([...TRIAL_SKIP]),V220_KEIGO_SKIP:Object.freeze([...KEIGO_SKIP])});
+  return Object.freeze({V280_IDS:Object.freeze(V280?[...V280_IDS]:[]),V280_VARIANTS,V280_HELP,V290_IDS:Object.freeze(V290?[...V290_IDS]:[]),V290_VARIANTS,V290_HELP,V300_IDS:Object.freeze(V300?[...V300_IDS]:[]),V300_VARIANTS,V300_HELP,NO_NA_TOKI,BASE_CLASS_EXCLUDE:Object.freeze(Object.fromEntries(Object.entries(BASE_CLASS_EXCLUDE).map(([id,s])=>[id,Object.freeze([...s].sort())]))),KEIGO_DRILL_EXCLUDE:Object.freeze(Object.fromEntries(Object.entries(KEIGO_DRILL_EXCLUDE).map(([w,s])=>[w,Object.freeze([...s].sort())]))),V250_IDS:Object.freeze([...V250_IDS]),V250_VARIANTS,V250_BA_HODO:Object.freeze([...V250_BA_HODO]),V230_IDS:Object.freeze([...V230_IDS]),V230_VARIANTS,V230_INSTANT:Object.freeze([...V230_INSTANT]),apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS,V220_IDS:Object.freeze([...V220_IDS]),V220_VARIANTS,V220_STATIVE_SKIP:Object.freeze([...STATIVE_SKIP]),V220_NONCONTROL:Object.freeze([...NONCONTROL]),V220_HARMFUL:Object.freeze([...HARMFUL]),V220_TRIAL_SKIP:Object.freeze([...TRIAL_SKIP]),V220_KEIGO_SKIP:Object.freeze([...KEIGO_SKIP])});
 });

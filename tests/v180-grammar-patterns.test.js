@@ -35,9 +35,10 @@ assert.strictEqual(rd('静か','GP000025'),'しずかなとき');
 assert.strictEqual(g.apply(w('高い'),'GP000036').inputFormId,'AF011','adjective inputs cite AF IDs');
 assert.throws(()=>g.apply(w('先生'),'GP000014'),/requires a verb/);
 assert.throws(()=>g.apply(w('食べる'),'GP000021'),/noun or adjective/);
-// Every applicable Master word generates every pattern; readings are kana.
+// Every applicable Master word generates every pattern; readings are kana. v3.00 owner note: ～とき is not drilled for the
+// な-adjectives in g.NO_NA_TOKI (色とりどり, which usually takes の before a noun).
 for(const id of g.V180_IDS)for(const e of master.filter(e=>['V1','V2','V3','A-i','A-na','N'].includes(e.pos))){
- let r;try{r=g.apply(e,id,{ignoreKeigoDrill:true,ignoreBaseClass:true});}catch(x){assert(/requires a verb|noun or adjective/.test(x.message),e.id+' '+id+' '+x.message);continue;}
+ let r;try{r=g.apply(e,id,{ignoreKeigoDrill:true,ignoreBaseClass:true});}catch(x){assert(/requires a verb|noun or adjective/.test(x.message)||(id==='GP000025'&&g.NO_NA_TOKI.includes(e.japanese)&&/usually takes の/.test(x.message)),e.id+' '+id+' '+x.message);continue;}
  assert(r.surface&&r.grammarPatternId===id,e.id+' '+id);
  if(r.reading!=null)assert(/^[぀-ヿー]+$/.test(r.reading),e.id+' '+id+' reading');
 }

@@ -370,7 +370,7 @@ Requirements baseline: `docs/requirements/v3.00-requirements.md` (approved 2026-
 - [x] F30-001 — Context items for the clause patterns (V300-CONTEXT-SHEET-001 to 004, 100 items, owner ACCEPT 2026-12-18).
 - [x] F30-002 — Generators for GP000050, 056, 057 and 065 from the accepted items (no V300-CONFIRM-SHEET needed: every rendering change was owner wording).
 - [x] F30-003 — The new patterns in Practice, Rule Explanations and the N3 option; default sessions unchanged (`tests/v300-generators.test.js`).
-- [ ] F30-004 — Everyday vocabulary from the spec2 rows (promotion needs owner authorization). 2026-12-18: all 1,619 candidates judged, 145 selected (9.0%); V300-REVIEW-SHEET-001 to 004 returned (145 ACCEPT); V300-VOCAB-CONFIRM-SHEET-001 returned (6 ACCEPT); promoted as V006413–V006557 (owner authorization 2026-12-18; Master 6,557).
+- [ ] F30-004 — Everyday vocabulary from the spec2 rows (promotion needs owner authorization). 2026-12-18: all 1,619 candidates judged, 145 selected (9.0%); V300-REVIEW-SHEET-001 to 004 returned (145 ACCEPT); V300-VOCAB-CONFIRM-SHEET-001 returned (6 ACCEPT); promoted as V006413–V006557 (owner authorization 2026-12-18; Master 6,557). V300-VERB-LIMITS-SHEET-001 issued (20 verbs; the limited patterns refuse them until it is accepted); 色とりどり attributive safeguard in place.
 - [x] F30-005 — Usage notes from the v2.90 owner notes (UN000721–UN000755, 35 live; V300-USAGE-CONFIRM-SHEET-001 all ACCEPT 2026-12-18).
 - [ ] F30-006 — Help contrasts for HT000109, 115, 116 and 124 (V300-HELP-SHEET-001; the HT000115 はずだ／わけだ contrast is live).
 - [ ] R30-003 — Version identity 3.00.0 (needs owner approval).

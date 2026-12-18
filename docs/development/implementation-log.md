@@ -3897,3 +3897,23 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Next:**
   - verb-limit rows for the 20 new verbs, which stay out of generated patterns until their rows are accepted;
   - the 色とりどり attributive safeguard.
+
+## v3.00 — F30-004 verb limits for the 20 new verbs; 色とりどり safeguard (2026-12-18)
+
+- **Verb limits** (AC-F30-004-04): `web/data/v300-verb-limits.js` and `scripts/v300-verb-limits.js` follow v2.90.
+  - 20 rows keyed by Master ID: 14 VOLITIONAL, 6 NONVOL.
+  - Claude drafted the flags as conservative drill defaults, not prohibitions. 澄ます (needs 耳を) and とかす (needs 髪を; its kana matches 溶かす V004750) have every flag excluded.
+  - V300-VERB-LIMITS-SHEET-001 issued, 20 rows.
+  - Until every row is accepted:
+    - the limited patterns (ために, ようにする, passive, てみる, たびに, 最中に, ているうちに …) refuse the 20 verbs;
+    - `v230-verb-limits-browser.js` is unchanged;
+    - the groups do not reach the base-pattern table.
+  - The wiring is in `scripts/v230-verb-limits.js` (`v300Confirmed`) and in `v270-base-patterns.js`: classes, BASE_KEEP and BASE_EXCLUDE.
+- **色とりどり** (owner note, V300-REVIEW-SHEET 2026-12-18: drills must not force な):
+  - `adjective-applicability.js` NO_ATTRIBUTIVE now includes 色とりどり. AF009 is restricted, with the note "Before a noun, 色とりどりの is the usual form."
+  - The Grammar Engine's `NO_NA_TOKI` refuses ～とき (GP000025) for it.
+  - `planned-session.js` no longer allocates GP000025 to it.
+  - なので and になる stay. The earlier の-preferring words (最高, 夢中 …) keep their v1.80 behaviour, so no earlier pin moves.
+  - `tests/v180-grammar-patterns.test.js` allows only this refusal.
+- **Tests:** new `tests/v300-verb-limits.test.js` (registered). The synthetic ACCEPTs are built in memory only.
+- **Check:** `npm run test:ci` passes, 442/442. The v3.00 default-session pin is unchanged.

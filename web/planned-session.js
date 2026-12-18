@@ -37,7 +37,9 @@ const v210Variants=id=>(grammarEngine&&grammarEngine.V210_VARIANTS&&grammarEngin
 const hasVariant=(id,n3)=>V220_IDS.includes(id)||(n3&&V210_IDS.includes(id));
 function v210Applies(v,id,variant){if(!v||!grammarEngine||!v210Limits||!v210Limits.limits)return false;try{grammarEngine.apply(v,id,{limits:v210Limits.limits,variant});return true;}catch(_){return false;}}
 const v210Usable=(v,id)=>v210Variants(id).some(x=>v210Applies(v,id,x));
-function grammarPool(v,n3){const base=isVerbPos(v)?GRAMMAR_IDS:NOMINAL_GRAMMAR_IDS;if(!v||v.pos==='N')return n3&&v?Object.freeze([...base,...V210_IDS.filter(id=>v210Usable(v,id))]):base;const v220=V220_IDS.filter(id=>v210Usable(v,id));if(!n3)return Object.freeze([...base,...v220]);return Object.freeze([...base,...v220,...V210_IDS.filter(id=>v210Usable(v,id))]);}
+// v3.00 owner note (2026-12-18): ～とき is not allocated to a な-adjective the engine does not drill with な (色とりどり).
+const noNaToki=v=>!!(v&&v.pos==='A-na'&&grammarEngine&&grammarEngine.NO_NA_TOKI&&grammarEngine.NO_NA_TOKI.includes(v.japanese));
+function grammarPool(v,n3){const base=isVerbPos(v)?GRAMMAR_IDS:noNaToki(v)?NOMINAL_GRAMMAR_IDS.filter(id=>id!=='GP000025'):NOMINAL_GRAMMAR_IDS;if(!v||v.pos==='N')return n3&&v?Object.freeze([...base,...V210_IDS.filter(id=>v210Usable(v,id))]):base;const v220=V220_IDS.filter(id=>v210Usable(v,id));if(!n3)return Object.freeze([...base,...v220]);return Object.freeze([...base,...v220,...V210_IDS.filter(id=>v210Usable(v,id))]);}
 // The variant rotates with how often the pattern was practised or allocated, skipping variants the word does not take.
 function pickVariant(v,id,turn){const all=v210Variants(id);for(let k=0;k<all.length;k++){const x=all[(turn+k)%all.length];if(v210Applies(v,id,x))return x;}return null;}
 function applicableModes(v){if(!v||!v.pos)return['vocabulary','morphology','grammar'];if(['V1','V2','V3'].includes(v.pos))return['vocabulary','morphology','grammar'];if(['A-i','A-na','N'].includes(v.pos))return['vocabulary','morphology','grammar'];return['vocabulary'];}
