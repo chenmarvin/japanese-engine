@@ -3977,3 +3977,4 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Release notes:** `docs/releases/v3.00.0.md` is complete. Its overview states the limit: no pattern is detection-only and every N3 pattern has a generator, but 14 early N5/N4 patterns have none.
 - **Open:** AC-F30-007 (CI on `npm run test:ci`) needs the `workflow` scope.
 - **Next:** the merges (release PR and requirements PR #118), tag `v3.00.0` and the GitHub Release each need explicit owner approval.
+- **CI (added after the PR opened):** release PR #119 opened. CI run 50257311645 passes on `1911a46`; the serial suite step took 4 min 51 s. AC-R30-004-03 is met.
