@@ -9,7 +9,7 @@ const g=require('../web/grammar-engine.js'),gp=require('../web/grammar-patterns.
 const eff=require('../web/data/v210-verb-limits.js').effective(),table=eff.limits||eff;
 assert.deepStrictEqual([...g.V230_IDS],['GP000049','GP000052','GP000061','GP000063','GP000064']);
 // v2.50 F25-003 adds the four patterns accepted on V250-GRAMMAR-SHEET-001 (g.V250_IDS).
-assert.deepStrictEqual(new Set(gp.patterns.slice(48).filter(p=>p.generation==='generative').map(p=>p.id)),new Set([...g.V230_IDS,...g.V250_IDS,...g.V280_IDS.filter(id=>id>='GP000049'),...g.V290_IDS.filter(id=>id>='GP000049')]));// v2.80 F28-004 adds GP000053/054/059/060
+assert.deepStrictEqual(new Set(gp.patterns.slice(48).filter(p=>p.generation==='generative').map(p=>p.id)),new Set([...g.V230_IDS,...g.V250_IDS,...g.V280_IDS.filter(id=>id>='GP000049'),...g.V290_IDS.filter(id=>id>='GP000049'),...g.V300_IDS]));// v2.80 F28-004 adds GP000053/054/059/060
 const verbs=M.filter(e=>/^V[123]$/.test(e.pos)),w=j=>verbs.find(e=>e.japanese===j);
 const s=(j,id,o={})=>{const r=g.apply(w(j),id,{limits:table,...o});return [r.surface,r.reading,r.inputFormId,r.variant];};
 // Spot checks: each output is a controlled form plus the pattern's fixed tail.

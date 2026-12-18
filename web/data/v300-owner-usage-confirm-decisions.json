@@ -1,0 +1,38 @@
+{
+  "schema": "V300-OWNER-USAGE-CONFIRM-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V300-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 1,
+      "usageId": "UN000725",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-18",
+      "snapshot": "66ff6c1b84354d17aa8220e81d1cda2d34007c1eadab476fb7b2961dba4fcba4",
+      "ownerNote": "Accept; The proposed bilingual explanation now includes both future and indefinite past uses of いつか. The examples and the distinction from 五日 are accurate and appropriate for learners."
+    },
+    {
+      "sheetId": "V300-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 2,
+      "usageId": "UN000734",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-18",
+      "snapshot": "9a0934efc0fb68423721a469e551fe17ea880700e4296b17334bab2ebe5ae8d8",
+      "ownerNote": "Accept with correction; proposed_zh_tw: 「宅配便」是一般說法，指把包裹送到府上的宅配服務。「宅急便」是大和運輸（ヤマト運輸）宅配服務的名稱（商標）。日常會話裡有時會用「宅急便」泛指宅配，但在正式用語中，「宅急便」宜用於特指大和運輸的服務；泛指宅配或提到其他公司時，一般用「宅配便」。 This avoids the overly categorical 才適合 while retaining the approved brand/generic distinction. Retain proposed_en."
+    },
+    {
+      "sheetId": "V300-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 3,
+      "usageId": "UN000747",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-18",
+      "snapshot": "c32fc0991a188fe1be8aa5980ad67f01c5429393d1f0f913bbc044ece068ec9e",
+      "ownerNote": "Accept; Both proposed explanations correctly identify ご覧になる as the honorific form of 見る for the respected other person, not the speaker’s own action. The Japanese example and translations match. ご覧ください is the usual concise request; ご覧になってください is grammatical but less common. Retain the prior register safeguards for generated drills."
+    }
+  ]
+}

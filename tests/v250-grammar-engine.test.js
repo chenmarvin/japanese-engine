@@ -51,8 +51,8 @@ const v250Open=require('../web/data/v250-verb-limits.js').status().open;
 // v2.70: V270-VERB-LIMITS-SHEET-001 allows うちに and たびに for all three verbs (+3 each) and 最中に for 持ち上げる and 変える (+2).
 const v270n=require('../web/data/v270-verb-limits.js').status().open?0:1;
 // v2.90: the accepted V290-VERB-LIMITS-SHEET-001 rows add たびに for 19 verbs, 最中に for 5 and ているうちに for 7 (CONTEXT does not generate).
-const v290n=require('../web/data/v290-verb-limits.js').status().open?0:1;
-assert.deepStrictEqual(count,v250Open?{GP000058:708,GP000062:30,GP000067:803,GP000068:708}:{GP000058:708+37+3*v270n+7*v290n,GP000062:30,GP000067:803+105+(require('../web/data/v260-verb-limits.js').status().open?0:2)+3*v270n+19*v290n,GP000068:708+33+2*v270n+5*v290n});
+const v290n=require('../web/data/v290-verb-limits.js').status().open?0:1,v300n=require('../web/data/v300-verb-limits.js').status().open?0:1;
+assert.deepStrictEqual(count,v250Open?{GP000058:708,GP000062:30,GP000067:803,GP000068:708}:{GP000058:708+37+3*v270n+7*v290n+4*v300n,GP000062:30,GP000067:803+105+(require('../web/data/v260-verb-limits.js').status().open?0:2)+3*v270n+19*v290n+4*v300n,GP000068:708+33+2*v270n+5*v290n+4*v300n});
 // v2.60 F26-005: V260-VERB-LIMITS-SHEET-001 allows たびに for 損する and 得する (+2); their other v2.50 columns are EXCLUDE.
 assert(/ · Vているうちに$/.test(pe.createGrammarRecall(w('読む'),g,gp,'GP000058','en',{limits}).prompt));
 assert(/ · VばVるほど$/.test(pe.createGrammarRecall(w('読む'),g,gp,'GP000062','zh-TW',{limits}).prompt));
@@ -87,7 +87,7 @@ for(const [,src,inline] of html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<
 node('#practiceGrammar').onclick();
 const options=[...node('#practice').innerHTML.matchAll(/<option value="(GP\d{6})"/g)].map(m=>m[1]);
 for(const id of V250)assert(options.includes(id),'Practice offers '+id);
-assert.strictEqual(options.length,12+9+10+5+4+g.V280_IDS.length+g.V290_IDS.length,'v2.50 adds four generative N3 patterns (v2.80 six more)');
+assert.strictEqual(options.length,12+9+10+5+4+g.V280_IDS.length+g.V290_IDS.length+g.V300_IDS.length,'v2.50 adds four generative N3 patterns (v2.80 six more; v2.90 and v3.00 four each)');
 for(const id of V250){
  node('#practiceGrammarPattern').value=id;node('#practiceGrammarPattern').onchange();
  const q=vm.runInContext('practiceExercise()',context),v=byId.get(q.vocabularyId);

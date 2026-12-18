@@ -5,8 +5,9 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   // Teaching applicability of adjective forms (v1.80 F8-001). Notes are aligned ja / zh-TW / en.
   const STATES=Object.freeze({APPLICABLE:'applicable',RESTRICTED:'restricted',NOT_APPLICABLE:'not-applicable'});
-  // な-adjectives that normally take の before a noun.
-  const NO_ATTRIBUTIVE=Object.freeze(['最高','最低','当然','本気','夢中','過多','不足','寝不足','機嫌']);
+  // な-adjectives that normally take の before a noun. v3.00 (owner note, V300-REVIEW-SHEET 2026-12-18): 色とりどり
+  // (色とりどりの花); drills must not force 色とりどりな.
+  const NO_ATTRIBUTIVE=Object.freeze(['最高','最低','当然','本気','夢中','過多','不足','寝不足','機嫌','色とりどり']);
   const OVERRIDES=Object.freeze({
     '同じ':Object.freeze({
       AF009:['applicable','「同じ」は名詞の前で「な」をつけません（同じ本）。','「同じ」修飾名詞時不加「な」（同じ本）。','同じ modifies a noun directly, without な (同じ本).'],

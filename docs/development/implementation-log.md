@@ -3723,3 +3723,258 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - GitHub Release "Japanese Engine v2.90.0 — N3 noun-form drills, hearsay and the last spec1 ∪ gai1 words", from `docs/releases/v2.90.0.md` with the released status line.
 - **This record:** README, roadmap, `PROJECT_MEMORY.md` and the release notes' status line describe v2.90.0 as released. It goes in a documentation-only PR, whose merge needs the owner's approval.
 - **Carries over:** AC-F29-007-02, CI on `npm run test:ci` (needs a token with the `workflow` scope).
+
+## v3.00 — requirements draft (2026-12-18)
+
+- **Owner:** "Draft the v3.00 requirements".
+- **Draft:** `docs/requirements/v3.00-requirements.md` on branch `feature/v3.00-requirements`, baseline main @ `6954a7a`.
+- **Theme:** every grammar pattern can be drilled.
+  - Owner-ratified context items (about 100, 20–30 per pattern) for the last four detection-only N3 patterns: GP000050 ようだ, 056 はずだ, 057 らしい and 065 わけではない. The clause is built by the conjugation, adjective or noun-copula engine.
+  - About 120 words from the 1,621 spec2 rows of Source006.
+  - Usage notes from the v2.90 owner notes (59 by the F28-006 screen, plus 21 recorded points and the ご覧ください guidance).
+  - Help contrasts for the four topics.
+  - The CI switch to `npm run test:ci`, carried over.
+- **Measurement behind OD-2:** detection over all 6,412 Core Examples finds GP000050 6 (some similes), 056 1, 057 0 and 065 1. That is too few to drill from tagged existing sentences.
+- **Owner decisions:** OD-1 to OD-7, with Claude's recommendations. The draft needs owner approval.
+- **Approved 2026-12-18:** the owner answered "Yes": every recommendation, OD-1 to OD-7.
+
+## v3.00 — R30-002 documentation alignment; verifier accepts feature/v3.00-* (2026-12-18)
+
+- **Work branch:** `feature/v3.00-clause-patterns`, from the approved requirements branch (`0eb4021`).
+- **Documentation:** README, roadmap and `PROJECT_MEMORY.md` describe v2.90.0 as released and v3.00 as in development. Draft release notes are in `docs/releases/v3.00.0.md`.
+- **F30-007:** `scripts/v170-verify-local.js` accepts `feature/v3.00-*` (AC-F30-007-01). GitHub CI already runs on every PR into `main`, so the workflow needs no change. The `test:ci` switch still needs the `workflow` scope.
+- **Check:** `npm run test:ci` passes, 437/437 in 98 s.
+
+## v3.00 — context items, Help contrast and usage notes; six owner sheets issued (2026-12-18)
+
+- **F30-001, context items** (`web/data/v300-context-items.js`): 100 items, 25 per pattern, for GP000050 ようだ, 056 はずだ, 057 らしい and 065 わけではない.
+  - **What an item holds:** a context sentence (in Japanese, Traditional Chinese and English), the words before the clause, a Master word and a plain form. The forms are non-past, past, negative, past negative and ている.
+  - **How the clause is built:** it comes from the engine that owns the form: the Conjugation Engine (CF001/005/003/007, or CF009 + いる), the Adjective Engine, or the Noun-copula Engine for past and negative nouns. No form is hand-written.
+  - **Attachment:** a noun takes の before ようだ and はずだ, nothing before らしい, and という before わけではない (the usual form per HT000124). A na-adjective takes な, except before らしい, where it uses the stem. ようだ items also accept みたいです.
+  - **Coverage:** all five forms and all six parts of speech (V1, V2, V3, A-i, A-na, N) are used.
+  - **Drafting rules applied:** durations in digits; no そうです inside a らしい context; 祖父／祖母 kept side-neutral in the Chinese.
+  - **Words avoided:** 詰まらない (Master's spelling is the rarely-written kanji) and 辞める (not in Master).
+- **F30-006, Help** (`web/data/v300-help.js`):
+  - None of HT000109/115/116/124 says the pattern is "not generated".
+  - Three topics already state their contrast: the simile use (天使のようです), the 男らしい suffix, and 行かない vs 行かないわけではない.
+  - HT000115 gets one appended sentence per language contrasting はずだ with わけだ, worded as a tendency. わけだ is explained, not drilled.
+- **F30-005, usage notes** (`web/data/v300-usage-notes.js`, `v300-usage-note-drafts.js`, `scripts/v300-usage-notes.js`):
+  - **Pool:** 131 notes, by the F28-006 screen over the V290 review, vocabulary-confirmation, noun-class, frame, renderings and verb-limit stores, plus the 21 review notes matching the v2.90 GUIDANCE pattern.
+  - **Drafted:** 35 notes, UN000721–UN000755, citing 46 pool notes. The other 85 have recorded reasons: gloss, spelling, part of speech, conjugation, drill, rendering or Help.
+  - **Yield:** above the 15–25 estimate, because the GUIDANCE notes and the verb-limit sheet added teaching points. Examples: ご覧ください, かむ vs 噛む, 顔を出す.
+  - **Coverage check:** no existing note covered any drafted word.
+- **Sheets issued** (`scripts/v300-sheets.js issue`, `scripts/v300-usage-notes.js sheet`):
+  - V300-CONTEXT-SHEET-001 to 004 (25 rows each, one per pattern);
+  - V300-HELP-SHEET-001 (2 rows);
+  - V300-USAGE-SHEET-001 (35 rows).
+
+  The Help and usage drafts were regenerated once before issue, so that the sheets carry the final snapshots.
+- **Test:** `tests/v300-sheets.test.js` (registered).
+  - It rebuilds every clause independently from the engines, and pins the attachment rules, the pool counts and the sheet snapshots.
+  - It also checks that nothing is live: the Grammar Engine, Help and `index.html` are untouched, and the four patterns stay detection-only.
+- **Check:** `npm run test:ci` passes, 438/438.
+
+## v3.00 — first six sheets imported (owner 2026-12-18)
+
+- **Owner:** "The sheets are done." The filled CSVs were saved over the repo copies, not in Downloads.
+  - Decisions: 137 rows, all ACCEPT, every row with a binding note.
+  - Imported with `scripts/v300-sheets.js import` and `scripts/v300-usage-notes.js import`, dated 2026-12-18.
+- **Context items** (`web/data/v300-context-items.js` CHANGED, DISPOSITIONS): 25 owner corrections, applied as given. Most strengthen the evidence in the context sentence (C050-14 from a distance, C056-16 a known job plan, C057-22 a 「本日休業」 sign).
+  - C056-11 moves from fever to prices (値段はもう下がったはずです), to avoid a medical claim.
+  - C065-17 becomes 朝に強い.
+  - Both are rebuilt from the same Master word and form.
+  - C065-20 keeps its answer. GP000065 drills will show the owner's pattern line (PROMPT_PATTERN, N＋という＋わけではない); the registry text is unchanged.
+  - Notes on C050-01, C057-01/04/12/20 ask that a prompt name the target pattern, since other inference forms can fit. This is carried by the F30-002 generator.
+  - All 100 items are effective.
+- **AC-F30-002-02:** the context sheets carried each item's full renderings, and every rendering change is the owner's own wording. No Claude-completed rendering remains, so no V300-CONFIRM-SHEET is needed.
+- **Help:** both HT000115 rows use the owner's wording verbatim ("typical uses, not a strict before-versus-after-confirmation rule").
+- **Usage** (`web/data/v300-usage-note-revisions.js`):
+  - 10 owner replacement texts applied verbatim: UN000730, 732, 735, 736, 741, 744, 745, 749 and 754 in both languages; UN000755 in Chinese only.
+  - 22 notes confirm the draft.
+  - 3 clarifications needed Claude-completed wording: UN000725 いつか (past use), UN000734 宅急便 (Yamato Transport's service) and UN000747 ご覧になる (the respected person's action). They are held by `v300-usage-confirm.js` and issued on V300-USAGE-CONFIRM-SHEET-001 (3 rows).
+  - Result: 32 notes accepted.
+- **Not live yet:** the generators, Help and usage notes are not wired into the page. That comes with F30-002/003.
+- **Test:** `tests/v300-sheets.test.js` now pins the imported state.
+
+## v3.00 — F30-002/003/006: clause-pattern generators wired (2026-12-18)
+
+- **Bundles:** `scripts/v300-sheets.js browser` writes `web/data/v300-clause-patterns-browser.js` (the 100 accepted items, with endings, noun particles, Help topics and the owner's GP000065 pattern line) and `web/data/v300-help-browser.js` (the accepted HT000115 rows). `scripts/v300-usage-notes.js browser` writes `web/data/v300-usage-notes-browser.js` (32 notes; the 3 held notes are left out).
+- **Grammar Engine** (`web/grammar-engine.js`, `V300_IDS`, `V300_VARIANTS`, `V300_HELP`, `applyV300`):
+  - The variant is the item ID. A word with no accepted item is refused.
+  - The clause is rebuilt from controlled output only: CF001/003/005/007, CF009 + いる for ている, Adjective Engine forms, or the noun with its particle (の for ようだ／はずだ, none for らしい, という for わけではない). The full sentence must equal the accepted one, or the drill is refused.
+  - The result carries the context, the shape hint (前文～ようです), both translations, the pattern line for GP000065 and, for ようだ, the みたいです alternative.
+  - The items are not part of `applyAll`, the default outputs.
+- **Practice** (`web/practice-engine.js`): a context item's prompt shows the situation, the shape and the meaning, and names the target pattern, as the owner notes asked. みたいです and its reading are accepted for GP000050.
+- **Wiring:** Rule Explanations (the pattern's Help topic HT000109/115/116/124), Planned Sessions (N3 option only), app.js (manual Practice choices and session exercises), help-topics.js (the HT000115 revision) and index.html (three bundles after their v2.90 counterparts; the existing cache keys are kept, as in v2.90).
+- **Registry:** `generation` for GP000050/056/057/065 changes from detection-only to generative. No pattern is marked detection-only now.
+  - Note for AC-F30-002-05: 14 early N5/N4 patterns (GP000007–010, 012, 013, 018–020, 027, 028, 032–034) never had a `generation` field or a generator. They are recognised in sentences only. `tests/v300-generators.test.js` lists them so the gap stays visible. All N3 patterns have a generator.
+- **Tests:**
+  - New `tests/v300-generators.test.js` (registered). Every item regenerates its accepted sentence and readings; it checks the refusals, prompts in both locales, the みたいです alternative, Rule Explanations, the live HT000115 text, N3-only allocation and session restore, and on the page: manual Practice for all four, recorded answers, session exercises, and 752 usage notes with the 3 held absent.
+  - Updated for four more generative patterns: v210/v230/v250 practice-session and engine tests, v230 detection, v280/v290 generators. `tests/v300-sheets.test.js` now expects the patterns generative and the HT000115 text live, and checks that the page reads only the generated bundles.
+- **Check:** `npm run test:ci` passes, 439/439.
+
+## v3.00 — V300-USAGE-CONFIRM-SHEET-001 imported (owner 2026-12-18)
+
+- **Owner:** "The sheet is done." All 3 rows ACCEPT, imported with `scripts/v300-usage-confirm.js import` (dated 2026-12-18), which also rewrote `web/data/v300-usage-notes-browser.js`.
+  - UN000725 いつか (future and indefinite past uses) and UN000747 ご覧になる (the respected person's action; ご覧ください as the usual request): accepted as proposed. The owner's note on ご覧になる asks to keep the register safeguards for generated drills; the v2.90 KEIGO_DRILL_EXCLUDE row for ご覧になる is unchanged.
+  - UN000734 宅急便: accepted with a correction to the Chinese, applied verbatim (it avoids the categorical 才適合: 「在正式用語中，「宅急便」宜用於特指大和運輸的服務」). The English is kept as confirmed.
+- **New mechanism (first ACCEPT with a correction on a confirmation sheet):** `CONFIRMED_PROPOSAL` in `web/data/v300-usage-note-revisions.js` keeps the wording the owner confirmed on the sheet. `v300-usage-confirm.js` takes the snapshot from it, so the recorded ACCEPT still matches, while the live text is the owner's correction. Owner wording needs no further confirmation.
+- **Result:** no note held. All 35 usage notes UN000721–UN000755 are live (755 on the page). F30-005 is done.
+- **Tests:** `tests/v300-sheets.test.js` and `tests/v300-generators.test.js` updated. `npm run test:ci` passes, 439/439.
+
+## v3.00 — F30-004: spec2 vocabulary judged, drafted and issued (2026-12-18)
+
+- **Candidates** (`web/data/v300-selection.js`): the 1,621 unused Source006 rows that carry spec2 but neither spec1 nor gai1 (the v2.90 study's count), in Source006 order. Re-screened against Master V000001–V006412 (spelling, same JMdict entry, kana-written word), which removes 2 (憎い V000455, 幼子 V001778) and leaves 1,619. No earlier owner decision store names any pick as a headword.
+- **Judgement:** Claude (Opus 5.5) judged all 1,619 in order with the v2.20 codes (OD-5 a, no cap).
+  - **Selected:** 145 (9.0%), against the F29-006 estimate of about 124 (95% range 71–209). Levels: N3 143, N4 1 (自己紹介), N5 1 (何歳).
+  - **Skipped:** H 1,401, X 29, C 24, D 9, P 4, J 4, N 2, M 1 (お葬式 = 葬式).
+  - School-grammar terms were judged like other words: 主語, 母音 and 部首 are selected.
+  - All 12 rows the v2.60 study coded as selectable are selected.
+  - 7 picks marked "usually kana" take their kana headword (OD-3/OD-6): たけのこ, ゆする, とかす, しろくま, かといって, いっそのこと, そうしたら. Only 然うしたら is kept as a search-only spelling.
+- **Drafts** (`web/data/v300-entry-drafts.js`, `v300-drafts.js`): 145 complete entries, AI-drafted with the owner's drafting rules (Taiwan terms; "usually" rather than absolute claims; durations and counts in digits; register marked; kinship words that do not assume a side; hearsay kept apart from appearance).
+  - Shared v1.90 checks: 0 blocked. Six first drafts had kana inside a translation; they were reworded before issue.
+  - Informational flags shown on the sheets: SAME_KANA_MASTER 7 (線香/専攻, 糖分/当分, 厳禁/現金, 街灯/該当, 澄ます/済ます, ホット/ほっと, とかす/溶かす); BASIC_LEVEL_GAP 2.
+- **Review sheets** (`web/data/v300-review-sheets.js`, `scripts/v300-review-sheets.js`, the shared v2.20–v2.90 pipeline): V300-REVIEW-SHEET-001 to 004 (40/40/40/25 rows) issued. Owner notes, the confirmation sheets (V300-VOCAB-CONFIRM-SHEET-NNN) and effective entries use the same code as v2.90; their stores are empty.
+- **Not yet:**
+  - Promotion from V006413 (needs owner authorization).
+  - Verb-limit rows for the 20 new verbs (after promotion, keyed by Master ID, as in v2.70–v2.90).
+- **Test:** `tests/v300-selection.test.js` (registered). `npm run test:ci` passes, 440/440.
+
+## v3.00 — V300-REVIEW-SHEET-001 to 004 imported (owner 2026-12-18)
+
+- **Owner:** "The sheets are done." All 145 rows are ACCEPT, each with a binding note. Imported with `scripts/v300-review-sheets.js import` (dated 2026-12-18).
+- **REVIEW** (`web/data/v300-owner-note-revisions.js`): 33 entries take the owner's replacement wording as given. Only the "; " or ". " that separates a value from the rest of the note is dropped. Notable changes:
+  - 手荷物 and 追加料金: examples tied to a specific flight or weight limit, rather than a universal rule.
+  - 錠剤 and 不健康: neutral examples with no dosing instruction or health claim.
+  - 横幅: 120センチ is read ひゃくにじゅうセンチ.
+  - 氷点下: 零下, not the ambiguous 零度以下.
+  - 母方: 我外公, since 母方の祖父 names the side.
+  - 昼飯: "traditionally masculine-sounding, but not restricted to men".
+  - 裏道: no longer equated with 捷徑.
+  - 後々: "far ahead" removed.
+- **CONFIRM:** V300-VOCAB-CONFIRM-SHEET-001 issued (6 rows):
+  - three check waivers for owner wording that quotes Japanese inside a translation (見慣れる, 澄ます, キャラ);
+  - 龍巻 as search-only (the note says "recognition/search only");
+  - 釣銭 and メモリカード proposed as search-only spellings (the notes say "if supported" and "if search support is desired").
+
+  An in-memory simulation (no decision store written) confirmed that all six apply with 0 blocked. None of the three spellings is a Master spelling.
+- **No change** where the notes confirm or clarify the draft:
+  - the 7 same-kana pairs stay separate entries, as the owner notes say identical reading is not identity;
+  - the kana headwords keep their kanji as the displayed alternate (たけのこ／筍, ゆする／揺する, とかす／梳かす, しろくま／白熊, かといって, いっそのこと);
+  - そうしたら keeps 然うしたら search-only;
+  - 何歳 stays N5 and 自己紹介 N4.
+- **For later:**
+  - **GUIDANCE (11 notes, for usage notes):** 逃す/逃がす, 吹き飛ぶ/吹き飛ばす, 焦がす/焦げる, 昼飯 versus 昼ご飯/昼食, 星占い versus 占星術, ホット and とかす versus their homophones, among others.
+  - **色とりどり:** a drill safeguard after promotion. The owner asks that attributive drills not force な (色とりどりの花 is the common form).
+  - **自体:** the owner notes that its suffix-like use after a noun should be documented.
+- **Check:** `npm run test:ci` passes, 440/440.
+
+## v3.00 — V300-VOCAB-CONFIRM-SHEET-001 imported (owner 2026-12-18)
+
+- **Owner:** "The sheet is done." All 6 rows ACCEPT, imported with `scripts/v300-review-sheets.js confirm-import` (dated 2026-12-18).
+  - **Spellings:** 龍巻, 釣銭 and メモリカード are search-only spellings; the display spellings are unchanged.
+  - **Waivers:** the three waivers (見慣れる, 澄ます, キャラ) apply. The owner restricted each to "the exact record/field/text … not a general waiver", so those rows carry `waiveExact` as well as `waiveScope` (v2.50 precedent). `tests/v300-selection.test.js` checks that a waiver stops holding once its wording changes.
+- **Result:** 145 effective entries, 0 blocked, none pending. They are ready for promotion from V006413, which needs owner authorization.
+- **Check:** `npm run test:ci` passes, 440/440.
+
+## v3.00 — F30-004 promotion: V006413–V006557 (owner authorization 2026-12-18)
+
+- **Owner:** asked "Do you authorize adding the 145 accepted words to Master as V006413–V006557?", the owner answered "Yes".
+- **Package:** `web/data/v300-promotion.js` (shared promotion pipeline; gates all pass, 145/145 ready).
+- **Promotion:** `scripts/v300-promote.js` was rehearsed on a scratch copy, then run once with `--authorized`. It wrote `web/data/n3-batch015-v300.js` and `n3-batch015-v300-examples.js` and wired them into `master-vocabulary.js` and `index.html`.
+- **Master:** 6,557 records (corpus `JE-MASTER-VOCABULARY-N3-6557`). The development expansion is v3.00.0 (V006413–V006557, 145); the previous expansion is v2.90.0. Existing IDs are untouched.
+- **Tests:**
+  - `tests/helpers/current-corpus.js` knows batch 015.
+  - Pins bound to the v2.90 corpus are kept for V000001–V006412 and guarded by `promotedV300`: `master-vocabulary`, `v190-n3-level-app` (+143 N3), `v280-promotion` and `v290-promotion`.
+  - New `tests/v300-promotion.test.js` (registered) checks:
+    - the batch is reproducible from the package;
+    - the owner corrections and confirmed spellings reach Master (龍巻, 釣銭, メモリカード; 然うしたら search-only);
+    - 何歳 is N5 and 自己紹介 N4;
+    - the 20 verbs conjugate;
+    - earlier words' mastery is unchanged.
+  - The default Planned Session fingerprint is re-pinned over 6,557 words. The v2.90 pin over 6,412 is kept, and no N3 pattern, including the v3.00 clause patterns, appears by default.
+- **Check:** `npm run test:ci` passes, 441/441.
+- **Next:**
+  - verb-limit rows for the 20 new verbs, which stay out of generated patterns until their rows are accepted;
+  - the 色とりどり attributive safeguard.
+
+## v3.00 — F30-004 verb limits for the 20 new verbs; 色とりどり safeguard (2026-12-18)
+
+- **Verb limits** (AC-F30-004-04): `web/data/v300-verb-limits.js` and `scripts/v300-verb-limits.js` follow v2.90.
+  - 20 rows keyed by Master ID: 14 VOLITIONAL, 6 NONVOL.
+  - Claude drafted the flags as conservative drill defaults, not prohibitions. 澄ます (needs 耳を) and とかす (needs 髪を; its kana matches 溶かす V004750) have every flag excluded.
+  - V300-VERB-LIMITS-SHEET-001 issued, 20 rows.
+  - Until every row is accepted:
+    - the limited patterns (ために, ようにする, passive, てみる, たびに, 最中に, ているうちに …) refuse the 20 verbs;
+    - `v230-verb-limits-browser.js` is unchanged;
+    - the groups do not reach the base-pattern table.
+  - The wiring is in `scripts/v230-verb-limits.js` (`v300Confirmed`) and in `v270-base-patterns.js`: classes, BASE_KEEP and BASE_EXCLUDE.
+- **色とりどり** (owner note, V300-REVIEW-SHEET 2026-12-18: drills must not force な):
+  - `adjective-applicability.js` NO_ATTRIBUTIVE now includes 色とりどり. AF009 is restricted, with the note "Before a noun, 色とりどりの is the usual form."
+  - The Grammar Engine's `NO_NA_TOKI` refuses ～とき (GP000025) for it.
+  - `planned-session.js` no longer allocates GP000025 to it.
+  - なので and になる stay. The earlier の-preferring words (最高, 夢中 …) keep their v1.80 behaviour, so no earlier pin moves.
+  - `tests/v180-grammar-patterns.test.js` allows only this refusal.
+- **Tests:** new `tests/v300-verb-limits.test.js` (registered). The synthetic ACCEPTs are built in memory only.
+- **Check:** `npm run test:ci` passes, 442/442. The v3.00 default-session pin is unchanged.
+
+## v3.00 — import V300-VERB-LIMITS-SHEET-001 (owner 2026-12-18)
+
+- **Owner:** "The sheet is done." All 20 rows are ACCEPT with notes. Every group is as drafted, and no note changes a flag unconditionally.
+- **Dispositions** (`web/data/v300-verb-limits.js`, as in v2.90):
+  - Notes that confirm the row: 見慣れる, 見分ける, 積み重ねる, 逃す, 聞き取る, 澄ます, 生き残る, 焦がす, とかす.
+  - Conditional ALLOWs ("only with … context; otherwise retain EXCLUDE for automatic drills") become CONTEXT, which is never generated. This applies to 抱き合う, 走り回る, 読み返す, 吹き飛ぶ, 挟まる, 吐き出す, 詰め込む, 上回る, 助け合う, 送り返す and ゆする.
+  - The generators supply no reciprocal participants, so 抱き合う's drafted たびに／最中に and 助け合う's drafted ようにする are CONTEXT, as their notes require.
+  - Reason corrections use the owner's words: 抱き合う, 読み返す and 聞き取る. Reasons are not part of the row snapshot.
+- **Merged:**
+  - `v230-verb-limits-browser.js` gains `v300Confirmed`; the cache key is now `?v=3000`.
+  - The engine's `BASE_CLASS_EXCLUDE` gains the NONVOL rule for 見慣れる, 逃す, 吹き飛ぶ, 挟まる, 上回る and 焦がす (GP000001/3/4/5/6).
+- **Tests:**
+  - `v270-base-patterns`: 358 verbs, 1,705 pairs. The 352-verb pin is kept and the new table is pinned.
+  - `v250-grammar-engine`: たびに, 最中に and ているうちに each +4.
+  - `v270-` and `v290-verb-limits` accept the new cache key.
+  - `v300-verb-limits` has a live section.
+- **Check:** `npm run test:ci` passes, 442/442. The default-session pins are unchanged.
+- **Guidance kept for later curated drills:** 耳を澄ます, 髪をとかす, deliberate 焦がす (cooking), and the owner's sample sentences in the notes.
+
+## v3.00 — R30-003 version identity 3.00.0 (owner approval 2026-12-18)
+
+- **Owner:** asked "Do you approve changing the version to 3.00.0?", the owner answered "Yes".
+- **Version:** `package.json` and the three page labels (title, header and footer) read 3.00.0.
+- **Tests:** `tests/v290-version-identity.test.js` was renamed to `tests/v300-version-identity.test.js` and the old one is listed in `docs/development/retired-tests.md`.
+- **Roadmap:** F30-004 is ticked done.
+- **Check:** `npm run test:ci` passes.
+- **Still needed, each with its own approval:** R30-004 release acceptance, the merges (PR #118 and the release PR), the tag and the GitHub Release.
+- **Still open:** F30-006 Help contrasts (HT000109/116/124) and F30-007 CI on `test:ci`.
+
+## v3.00 — F30-006 closed (check, 2026-12-18)
+
+- **Status:** V300-HELP-SHEET-001 was accepted 2026-12-18 and the HT000115 contrast is live. The roadmap box had stayed open, so it is ticked now.
+- **Re-check:** HT000109, HT000116 and HT000124 were checked against the 100 accepted drill items (AC-F30-006-01/02).
+  - None says the pattern is not generated, or describes only detection.
+  - The noun items read as inferences in their contexts: 留守のようです, 風邪らしい, 休みらしい, 病気というわけではない. They do not read as the 男らしい suffix, which HT000116 already sets apart.
+  - The simile use (HT000109) and 行かない／行かないわけではない (HT000124) are already stated.
+  - No new Help row is needed, and no Help ID changed (AC-F30-006-03).
+- **Still open, an owner decision:** whether 澄ます (V006511) and とかす (V006540) lose base drills GP000001–006, as かむ did.
+
+## v3.00 — 澄ます／とかす base drills excluded (owner decision 2026-12-18)
+
+- **Owner:** asked whether 澄ます and とかす keep base drills they cannot give an object (耳を／髪を; とかす reads the same as 溶かす), the owner chose "Exclude both".
+- **Change:**
+  - `v300-verb-limits.js` BASE_EXCLUDE and the engine's `BASE_CLASS_EXCLUDE` now hold GP000001–006 for V006511 and V006540, as かむ V006305 in v2.90.
+  - Morphology still forms both verbs.
+- **Tests:**
+  - `v270-base-patterns`: 360 verbs, 1,717 pairs. The earlier pins are kept and the table is re-pinned.
+  - `v300-verb-limits` checks the exclusion.
+- **Check:** `npm run test:ci` passes, 442/442. The default-session pins are unchanged.
+
+## v3.00 — R30-004 release acceptance (2026-12-18)
+
+- **Owner approval:** "Approve" to R30-004 release acceptance and opening the release PR (no merge).
+- **Release candidate:** `3f888a7` (version 3.00.0).
+- **`npm test` (serial):** 442 commands, all pass, 5 min 11 s locally. **`npm run test:ci`:** 442/442.
+- **Local verifier:** `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at 3f888a74cbf659ea0ca7f14c948be8eb203c0b45").
+- **Release notes:** `docs/releases/v3.00.0.md` is complete. Its overview states the limit: no pattern is detection-only and every N3 pattern has a generator, but 14 early N5/N4 patterns have none.
+- **Open:** AC-F30-007 (CI on `npm run test:ci`) needs the `workflow` scope.
+- **Next:** the merges (release PR and requirements PR #118), tag `v3.00.0` and the GitHub Release each need explicit owner approval.
+- **CI (added after the PR opened):** release PR #119 opened. CI run 50257311645 passes on `1911a46`; the serial suite step took 4 min 51 s. AC-R30-004-03 is met.

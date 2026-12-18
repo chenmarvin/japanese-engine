@@ -1,0 +1,27 @@
+{
+  "schema": "V300-OWNER-HELP-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V300-HELP-SHEET-001",
+      "sheetRow": 1,
+      "key": "HT000115:summaryEn",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-18",
+      "snapshot": "d2c2ecc7b3e884d40745074f00813628c6ff192cd6f5dfe7db6440ae860701e8",
+      "ownerNote": "Accept with correction; proposed: ～はずがない means “there is no way ~.” Compare ～わけだ: はずだ expresses what the speaker reasonably expects to be true on the basis of information or assumptions (もう着いたはずです, “They should have arrived by now”). わけだ presents a conclusion that follows from a fact or reason, often explaining a known result (道が混んでいたから、遅れたわけです, “That's why they were late: the roads were congested”). These are typical uses, not a strict before-versus-after-confirmation rule. Retain the comparison without presenting confirmation timing as an absolute boundary."
+    },
+    {
+      "sheetId": "V300-HELP-SHEET-001",
+      "sheetRow": 2,
+      "key": "HT000115:summaryZhTW",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-18",
+      "snapshot": "be5078c2cd5c50848e4e7f55c80f844f6fcbbb32ff4b80f9bde326b35fc013e5",
+      "ownerNote": "Accept with correction; proposed: 「～はずがない」表示「不可能～」。比較「～わけだ」：「はずだ」是根據已有的資訊或合理的推測，判斷某件事應該是如此（もう着いたはずです：現在應該已經到了）；「わけだ」則是根據某個事實或理由得出結論，常用來解釋已知的結果，相當於「難怪～」「所以才～」（道が混んでいたから、遅れたわけです：因為路上塞車，所以才遲到）。這是兩者的典型用法，並不是以是否已確認為絕對界線。 Match the revised English and eliminate redundant 根據已有的根據."
+    }
+  ]
+}

@@ -4,11 +4,12 @@
     typeof module==='object'&&module.exports?require('./conjugation-engine.js'):root.JapaneseConjugationEngine,
     typeof module==='object'&&module.exports?require('./adjective-engine.js'):root.JapaneseAdjectiveEngine,
     typeof module==='object'&&module.exports?require('./data/v280-noun-patterns-browser.js'):root.JapaneseV280NounPatterns,
-    typeof module==='object'&&module.exports?require('./data/v290-noun-patterns-browser.js'):root.JapaneseV290NounPatterns
+    typeof module==='object'&&module.exports?require('./data/v290-noun-patterns-browser.js'):root.JapaneseV290NounPatterns,
+    typeof module==='object'&&module.exports?require('./data/v300-clause-patterns-browser.js'):root.JapaneseV300ClausePatterns
   );
   if(typeof module==='object'&&module.exports) module.exports=api;
   root.JapaneseGrammarEngine=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(patternRegistry,conjugationEngine,adjectiveEngine,v280Tables,v290Tables){
+})(typeof globalThis!=='undefined'?globalThis:this,function(patternRegistry,conjugationEngine,adjectiveEngine,v280Tables,v290Tables,v300Tables){
   if(!patternRegistry||!conjugationEngine) throw new Error('Grammar Engine requires grammar patterns and Conjugation Engine');
   const VERB_POS=new Set(['V1','V2','V3']);
   const GENERATIVE_IDS=new Set(['GP000001','GP000002','GP000003','GP000004','GP000005','GP000006']);
@@ -41,7 +42,8 @@
         return out(null,w,r,w+(polite?'ですが':'だが'),cat(r,polite?'ですが':'だが'),polite?'polite':'plain');
       case 'GP000025':
         if(isVerb){f=formById(v,'CF001');return out('CF001',f.surface,f.reading,f.surface+'とき',cat(f.reading,'とき'));}
-        if(isI||isNa){f=adjForm(v,'attributive');return out(f.formDefinitionId,f.surface,f.reading,f.surface+'とき',cat(f.reading,'とき'));}
+        if(isI||isNa){if(isNa&&NO_NA_TOKI.includes(v.japanese))throw new Error('～とき is not drilled for '+v.japanese+': before a noun it usually takes の, not な');
+          f=adjForm(v,'attributive');return out(f.formDefinitionId,f.surface,f.reading,f.surface+'とき',cat(f.reading,'とき'));}
         return out(null,w,r,w+'のとき',cat(r,'のとき'));
       case 'GP000021':{
         if(isVerb)throw new Error('〜になる／〜くなる takes a noun or adjective (verbs use 〜ようになる)');
@@ -146,6 +148,9 @@
   // unnatural, not a claim that the verbs are incompatible (理由が分かってから, 意味が分かり始める are natural in context);
   // a combination is whitelisted only with a validated, sense-appropriate template, which v2.20 does not have.
   const STATIVE_SKIP=new Set(['ある','いる','要る','できる','分かる','違う','異なる','関する','対する','属する','反する']);
+  // v3.00 owner note (V300-REVIEW-SHEET, 2026-12-18): drills must not force 色とりどりな; before a noun 色とりどりの is the
+  // usual form, so ～とき (GP000025) is not generated for it. Earlier の-preferring words keep their v1.80 behaviour.
+  const NO_NA_TOKI=Object.freeze(['色とりどり']);
   const STATIVE_SKIP_BY_PATTERN=Object.freeze({GP000011:STATIVE_SKIP,GP000017:STATIVE_SKIP,GP000026:STATIVE_SKIP,GP000030:STATIVE_SKIP});
   const KEIGO_SKIP=new Set(['いただく','いらっしゃる','伺う','おいでになる','おっしゃる','くださる','差し上げる','参る','召し上がる','申し上げる','申す','致す','拝見する','なさる','承る']); // v2.60 F26-001 (AC-F26-001-02): なさる and 承る, added in v2.50, join the list.
   function applyV220(v,p,options){
@@ -303,6 +308,43 @@
   const V290_IDS=new Set(['GP000043','GP000051','GP000055','GP000066']);
   const V290_VARIANTS=Object.freeze(Object.fromEntries([...V290_IDS].map(id=>[id,Object.freeze(V290?Object.keys(V290.frames).filter(f=>V290.frames[f].patternId===id):[])])));
   const V290_HELP=Object.freeze(V290?{...V290.help}:{});
+  // v3.00 F30-002/003: GP000050 ようだ／みたいだ, GP000056 はずだ, GP000057 らしい and GP000065 わけではない, from the accepted
+  // context items (V300-CONTEXT-SHEET-001 to 004, owner 2026-12-18; web/data/v300-clause-patterns-browser.js). An item is one
+  // Master word in one plain form inside a short situation. The clause is built here from controlled output only (CF forms,
+  // CF009 + いる for ている, Adjective Engine forms, or the noun with its particle) and must equal the accepted sentence, or the
+  // drill is refused. A word without an accepted item is refused. The variant is the item ID. Practice, Rule Explanations and
+  // the N3 option only: default Planned Sessions are unchanged (OD-4 a).
+  const V300=v300Tables&&v300Tables.accepted?v300Tables:null;
+  const V300_IDS=new Set(['GP000050','GP000056','GP000057','GP000065']);
+  const V300_VARIANTS=Object.freeze(Object.fromEntries([...V300_IDS].map(id=>[id,Object.freeze(V300?Object.keys(V300.items).filter(k=>V300.items[k].patternId===id):[])])));
+  const V300_HELP=Object.freeze(V300?{...V300.help}:{});
+  const V300_VERB_FORM=Object.freeze({NONPAST:'CF001',PAST:'CF005',NEGATIVE:'CF003',PAST_NEGATIVE:'CF007',TE_IRU:'CF009'});
+  const V300_ADJ_FORM=Object.freeze({NONPAST:'plainPresentAffirmative',PAST:'plainPastAffirmative',NEGATIVE:'plainPresentNegative',PAST_NEGATIVE:'plainPastNegative'});
+  function v300Clause(v,patternId,form,t){
+    if(VERB_POS.has(v.pos)){const id=V300_VERB_FORM[form];if(!id)throw new Error('Unknown form '+form);const f=formById(v,id),r=f.reading==null?f.surface:f.reading;
+      return form==='TE_IRU'?{inputFormId:'CF009',inputSurface:f.surface,inputReading:f.reading,surface:f.surface+'いる',reading:r+'いる'}:{inputFormId:id,inputSurface:f.surface,inputReading:f.reading,surface:f.surface,reading:r};}
+    if(v.pos==='A-i'||v.pos==='A-na'){
+      if(v.pos==='A-na'&&form==='NONPAST'){if(patternId==='GP000057')return {inputFormId:null,inputSurface:v.japanese,inputReading:v.kana||null,surface:v.japanese,reading:v.kana};
+        const f=adjForm(v,'attributive');return {inputFormId:f.formDefinitionId,inputSurface:f.surface,inputReading:f.reading,surface:f.surface,reading:f.reading};}
+      const key=V300_ADJ_FORM[form];if(!key)throw new Error(patternId+': '+form+' is not an adjective form');const f=adjForm(v,key);
+      return {inputFormId:f.formDefinitionId,inputSurface:f.surface,inputReading:f.reading,surface:f.surface,reading:f.reading};}
+    if(v.pos==='N'&&form==='NONPAST'){const link=t.nounLink[patternId];return {inputFormId:null,inputSurface:v.japanese,inputReading:v.kana||null,surface:v.japanese+link,reading:v.kana+link};}
+    throw new Error(patternId+' is not generated for '+v.japanese+' in the form '+form);
+  }
+  function applyV300(v,p,options,tables){
+    const t=tables||V300;if(!t||!t.accepted)throw new Error(p.id+' needs the owner-accepted v3.00 context items');
+    if(!v||!v.id)throw new Error('Grammar pattern requires vocabulary');
+    const ids=Object.keys(t.items).filter(k=>t.items[k].patternId===p.id),variant=(options&&options.variant)||null;
+    if(variant!==null&&!ids.includes(variant))throw new Error('Unsupported variant '+variant+' for '+p.id);
+    const id=variant===null?ids.find(k=>t.items[k].masterId===v.id):variant,it=id&&t.items[id];
+    if(!it||it.masterId!==v.id)throw new Error(p.id+' is not generated for '+v.japanese+(variant?' with item '+variant:'')+' (no accepted context item)');
+    const c=v300Clause(v,p.id,it.form,t),[end,endKana]=t.endings[p.id],japanese=it.preJa+c.surface+end,reading=it.preKana+c.reading+endKana;
+    if(japanese!==it.japanese||reading!==it.reading)throw new Error(p.id+': accepted context item '+id+' does not match the generated sentence for '+v.japanese);
+    const alternates=it.alt?[it.alt.japanese,it.alt.reading]:[];
+    return Object.freeze({...generated(v,p,c.inputFormId,c.inputSurface,c.inputReading,japanese,reading,id),frameId:id,contextItem:true,
+      contextJa:it.ctxJa,contextEn:it.ctxEn,contextZhTW:it.ctxZh,hintJa:it.preJa+'～'+end,translationEn:it.en,translationZhTW:it.zh,
+      promptPattern:(t.promptPattern&&t.promptPattern[p.id])||null,alternates:Object.freeze(alternates)});
+  }
   function applyV280(v,p,options,tables,label){
     const t=tables||(options&&options.v280Tables)||V280;
     if(!t||!t.accepted)throw new Error(p.id+' needs the owner-accepted '+(label||'v2.80')+' tables');
@@ -720,6 +762,16 @@
     'V006289':[1,3,4,5,6], // 気がつく
     'V006305':[1,2,3,4,5,6], // かむ (鼻をかむ; base drills cannot supply 鼻を: BASE_EXCLUDE)
     'V006376':[1,3,4,5,6], // 目が覚める
+    // v3.00 (V300-VERB-LIMITS-SHEET-001, accepted 2026-12-18): the accepted NONVOL class rule for the v3.00 NONVOL verbs.
+    'V006424':[1,3,4,5,6], // 見慣れる
+    'V006468':[1,3,4,5,6], // 逃す
+    'V006482':[1,3,4,5,6], // 吹き飛ぶ
+    'V006488':[1,3,4,5,6], // 挟まる
+    'V006510':[1,3,4,5,6], // 上回る
+    'V006527':[1,3,4,5,6], // 焦がす
+    // Owner decision 2026-12-18: 澄ます and とかす get no base drills (the drills cannot supply 耳を／髪を), as かむ.
+    'V006511':[1,2,3,4,5,6], // 澄ます
+    'V006540':[1,2,3,4,5,6], // とかす
   }).map(([id,ns])=>[id,Object.freeze(new Set(ns.map(n=>'GP'+String(n).padStart(6,'0'))))])));
   function apply(v,patternId,options){
     const p0=patternRegistry.getById(patternId);
@@ -727,6 +779,7 @@
     if(p0&&v&&!(options&&options.ignoreKeigoDrill)&&KEIGO_DRILL_EXCLUDE[v.japanese]&&KEIGO_DRILL_EXCLUDE[v.japanese].has(p0.id))throw Object.assign(new Error(p0.id+' is not a default drill for the honorific or humble verb '+v.japanese),{keigoDrill:true});
     if(p0&&V280_IDS.has(p0.id)&&(V280||(options&&options.v280Tables)))return applyV280(v,p0,options);
     if(p0&&V290_IDS.has(p0.id)&&(V290||(options&&options.v290Tables)))return applyV280(v,p0,options,(options&&options.v290Tables)||V290,'v2.90');
+    if(p0&&V300_IDS.has(p0.id)&&(V300||(options&&options.v300Tables)))return applyV300(v,p0,options,(options&&options.v300Tables)||V300);
     if(p0&&V210_DETECTION_ONLY.has(p0.id))throw new Error('Pattern is detection-only and cannot be generated: '+p0.id);
     if(p0&&V210_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');return applyV210(v,p0,options);}
     if(p0&&V220_IDS.has(p0.id)){if(!v)throw new Error('Grammar pattern requires vocabulary');return applyV220(v,p0,options);}
@@ -753,5 +806,5 @@
     const ids=new Set([...GENERATIVE_IDS,...(options&&options.includeV180?V180_IDS:[]),...(options&&options.includeV210?V210_IDS:[]),...(options&&options.includeV220?V220_IDS:[]),...(options&&options.includeV230?V230_IDS:[]),...(options&&options.includeV250?V250_IDS:[])]);
     return patternRegistry.patterns.filter(p=>ids.has(p.id)).map(p=>{try{return apply(v,p.id,options);}catch(e){if(e.keigoDrill||e.baseClassDrill||V180_IDS.has(p.id)||V210_IDS.has(p.id)||V220_IDS.has(p.id)||V230_IDS.has(p.id)||V250_IDS.has(p.id))return null;throw e;}}).filter(Boolean);
   }
-  return Object.freeze({V280_IDS:Object.freeze(V280?[...V280_IDS]:[]),V280_VARIANTS,V280_HELP,V290_IDS:Object.freeze(V290?[...V290_IDS]:[]),V290_VARIANTS,V290_HELP,BASE_CLASS_EXCLUDE:Object.freeze(Object.fromEntries(Object.entries(BASE_CLASS_EXCLUDE).map(([id,s])=>[id,Object.freeze([...s].sort())]))),KEIGO_DRILL_EXCLUDE:Object.freeze(Object.fromEntries(Object.entries(KEIGO_DRILL_EXCLUDE).map(([w,s])=>[w,Object.freeze([...s].sort())]))),V250_IDS:Object.freeze([...V250_IDS]),V250_VARIANTS,V250_BA_HODO:Object.freeze([...V250_BA_HODO]),V230_IDS:Object.freeze([...V230_IDS]),V230_VARIANTS,V230_INSTANT:Object.freeze([...V230_INSTANT]),apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS,V220_IDS:Object.freeze([...V220_IDS]),V220_VARIANTS,V220_STATIVE_SKIP:Object.freeze([...STATIVE_SKIP]),V220_NONCONTROL:Object.freeze([...NONCONTROL]),V220_HARMFUL:Object.freeze([...HARMFUL]),V220_TRIAL_SKIP:Object.freeze([...TRIAL_SKIP]),V220_KEIGO_SKIP:Object.freeze([...KEIGO_SKIP])});
+  return Object.freeze({V280_IDS:Object.freeze(V280?[...V280_IDS]:[]),V280_VARIANTS,V280_HELP,V290_IDS:Object.freeze(V290?[...V290_IDS]:[]),V290_VARIANTS,V290_HELP,V300_IDS:Object.freeze(V300?[...V300_IDS]:[]),V300_VARIANTS,V300_HELP,NO_NA_TOKI,BASE_CLASS_EXCLUDE:Object.freeze(Object.fromEntries(Object.entries(BASE_CLASS_EXCLUDE).map(([id,s])=>[id,Object.freeze([...s].sort())]))),KEIGO_DRILL_EXCLUDE:Object.freeze(Object.fromEntries(Object.entries(KEIGO_DRILL_EXCLUDE).map(([w,s])=>[w,Object.freeze([...s].sort())]))),V250_IDS:Object.freeze([...V250_IDS]),V250_VARIANTS,V250_BA_HODO:Object.freeze([...V250_BA_HODO]),V230_IDS:Object.freeze([...V230_IDS]),V230_VARIANTS,V230_INSTANT:Object.freeze([...V230_INSTANT]),apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS,V220_IDS:Object.freeze([...V220_IDS]),V220_VARIANTS,V220_STATIVE_SKIP:Object.freeze([...STATIVE_SKIP]),V220_NONCONTROL:Object.freeze([...NONCONTROL]),V220_HARMFUL:Object.freeze([...HARMFUL]),V220_TRIAL_SKIP:Object.freeze([...TRIAL_SKIP]),V220_KEIGO_SKIP:Object.freeze([...KEIGO_SKIP])});
 });

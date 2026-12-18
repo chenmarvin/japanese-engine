@@ -24,9 +24,10 @@ fs.rmSync(t,{recursive:true,force:true});
 // --- After promotion ---
 const C=require('./helpers/current-corpus.js');assert(C.promotedV290,'v2.90 batch promoted');
 const master=require('../web/data/master-vocabulary.js'),all=master.entries.filter(e=>e.id<='V006412');
-assert.strictEqual(all.length,6412);assert.strictEqual(C.count,6412);assert.strictEqual(master.corpusId,'JE-MASTER-VOCABULARY-N3-6412');
-assert.deepStrictEqual({...master.developmentExpansion},{version:'v2.90.0',level:'N3',firstId:'V006145',lastId:'V006412',count:268,targetCount:6412});
-assert.deepStrictEqual({...master.previousExpansion},{version:'v2.80.0',level:'N3',firstId:'V005995',lastId:'V006144',count:150,targetCount:6144});
+// Bound to V000001–V006412 once v3.00 is promoted (the v3.00 words are checked in tests/v300-promotion.test.js).
+assert.strictEqual(all.length,6412);if(!C.promotedV300){assert.strictEqual(C.count,6412);assert.strictEqual(master.corpusId,'JE-MASTER-VOCABULARY-N3-6412');}
+assert.deepStrictEqual({...(C.promotedV300?master.previousExpansion:master.developmentExpansion)},{version:'v2.90.0',level:'N3',firstId:'V006145',lastId:'V006412',count:268,targetCount:6412});
+if(!C.promotedV300)assert.deepStrictEqual({...master.previousExpansion},{version:'v2.80.0',level:'N3',firstId:'V005995',lastId:'V006144',count:150,targetCount:6144});
 assert.strictEqual(new Set(all.map(e=>e.id)).size,6412);assert.strictEqual(new Set(all.map(e=>e.japanese+'|'+e.kana)).size,6412,'no headword-and-reading duplicate');
 const batch=require('../web/data/n3-batch014-v290.js'),exb=require('../web/data/n3-batch014-v290-examples.js');
 const plain=x=>JSON.parse(JSON.stringify(x));
