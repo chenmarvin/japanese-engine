@@ -3773,3 +3773,25 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - It rebuilds every clause independently from the engines, and pins the attachment rules, the pool counts and the sheet snapshots.
   - It also checks that nothing is live: the Grammar Engine, Help and `index.html` are untouched, and the four patterns stay detection-only.
 - **Check:** `npm run test:ci` passes, 438/438.
+
+## v3.00 — first six sheets imported (owner 2026-12-18)
+
+- **Owner:** "The sheets are done." The filled CSVs were saved over the repo copies, not in Downloads.
+  - Decisions: 137 rows, all ACCEPT, every row with a binding note.
+  - Imported with `scripts/v300-sheets.js import` and `scripts/v300-usage-notes.js import`, dated 2026-12-18.
+- **Context items** (`web/data/v300-context-items.js` CHANGED, DISPOSITIONS): 25 owner corrections, applied as given. Most strengthen the evidence in the context sentence (C050-14 from a distance, C056-16 a known job plan, C057-22 a 「本日休業」 sign).
+  - C056-11 moves from fever to prices (値段はもう下がったはずです), to avoid a medical claim.
+  - C065-17 becomes 朝に強い.
+  - Both are rebuilt from the same Master word and form.
+  - C065-20 keeps its answer. GP000065 drills will show the owner's pattern line (PROMPT_PATTERN, N＋という＋わけではない); the registry text is unchanged.
+  - Notes on C050-01, C057-01/04/12/20 ask that a prompt name the target pattern, since other inference forms can fit. This is carried by the F30-002 generator.
+  - All 100 items are effective.
+- **AC-F30-002-02:** the context sheets carried each item's full renderings, and every rendering change is the owner's own wording. No Claude-completed rendering remains, so no V300-CONFIRM-SHEET is needed.
+- **Help:** both HT000115 rows use the owner's wording verbatim ("typical uses, not a strict before-versus-after-confirmation rule").
+- **Usage** (`web/data/v300-usage-note-revisions.js`):
+  - 10 owner replacement texts applied verbatim: UN000730, 732, 735, 736, 741, 744, 745, 749 and 754 in both languages; UN000755 in Chinese only.
+  - 22 notes confirm the draft.
+  - 3 clarifications needed Claude-completed wording: UN000725 いつか (past use), UN000734 宅急便 (Yamato Transport's service) and UN000747 ご覧になる (the respected person's action). They are held by `v300-usage-confirm.js` and issued on V300-USAGE-CONFIRM-SHEET-001 (3 rows).
+  - Result: 32 notes accepted.
+- **Not live yet:** the generators, Help and usage notes are not wired into the page. That comes with F30-002/003.
+- **Test:** `tests/v300-sheets.test.js` now pins the imported state.

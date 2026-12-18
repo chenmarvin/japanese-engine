@@ -180,12 +180,57 @@ function rows(){
  }));
  return cache;
 }
-const CHANGED=Object.freeze({});
-const DISPOSITIONS=()=>({});
+// Owner decisions 2026-12-18 on V300-CONTEXT-SHEET-001 to 004: all 100 ACCEPT, every row with a note. The corrections below
+// are the owner's wording, applied as given (fields not named keep the draft). Where a correction changes the words before
+// the clause (C056-11, C065-17), the sentence and reading are rebuilt from the same Master word and form by build(), so the
+// clause still comes from its engine. Every other note confirms the item; the notes that ask for the target pattern to be
+// named in the prompt (C050-01, C057-01, C057-04, C057-12, C057-20) are carried by the generator (PROMPT_PATTERN, F30-002):
+// other natural inference expressions are not marked wrong, the prompt names the one being practised.
+const O=(ctxJa,ctxEn,ctxZh)=>({ctxJa,ctxEn,ctxZh});
+const CHANGED_ROWS={
+ 'C050-01':[{ctxZh:'房間的燈沒開，喊了也沒有人回應。'},'#1'],
+ 'C050-07':[{ctxZh:'鈴木先生總是只剩下蔬菜不吃。'},'#7'],
+ 'C050-14':[O('遠くから見ると、公園の桜の木の下に、人がたくさん集まっています。','From a distance, I can see a lot of people gathered under the cherry trees in the park.','從遠處看，公園的櫻花樹下聚集了很多人。'),'#14'],
+ 'C050-16':[{ctxZh:'圖書館入口的燈沒開，門也打不開。'},'#16'],
+ 'C050-19':[{en:'It seems he did poorly on the test.'},'#19'],
+ 'C050-21':[O('姉は食事のあと、「明日は大変だ」と言って、試験の問題集を開きました。','After dinner, my older sister said, “Tomorrow is going to be tough,” and opened an exam practice book.','姊姊吃完飯後說：「明天會很辛苦。」接著翻開了考試題庫。'),'#21'],
+ 'C056-02':[O('荷物は昨日送りました。配達には2日かかるそうです。','I sent the package yesterday. I was told delivery takes two days.','包裹昨天寄出去了。聽說配送需要兩天。'),'#2'],
+ 'C056-09':[O('佐藤さんはその日、出張で大阪にいました。会議は東京の本社で対面で行われました。','Sato-san was in Osaka on a business trip that day. The meeting was held in person at the Tokyo head office.','佐藤先生那天在大阪出差。會議是在東京總公司以實體方式舉行的。'),'#9'],
+ 'C056-11':[{...O('この店では今日から値下げすると聞きました。','I heard that this shop was lowering its prices starting today.','聽說這家店從今天開始降價。'),preJa:'値段はもう',preKana:'ねだんはもう',en:'The prices should have gone down by now.',zh:'價格應該已經降了。'},'#11'],
+ 'C056-14':[O('林さんはめったに病気をしません。毎朝走っています。','Hayashi-san rarely gets sick and goes running every morning.','林先生很少生病，每天早上都去跑步。'),'#14'],
+ 'C056-15':[O('あの人気の映画は先週公開されたばかりです。','That popular movie only came out last week.','那部很受歡迎的電影上週才剛上映。'),'#15'],
+ 'C056-16':[O('木村さんの息子さんは、今年の春に大学を卒業しました。4月から会社に入る予定だと聞きました。今はもう夏です。','Kimura-san\'s son graduated from university this spring. I heard he was planning to start work at a company in April. It is already summer.','木村先生的兒子今年春天大學畢業了。聽說他預計4月開始到公司上班。現在已經是夏天了。'),'#16'],
+ 'C056-17':[O('昨日、車にガソリンを満タンに入れました。今日は近くの店まで行くだけです。','I filled the car\'s tank yesterday. Today I\'m only driving to a nearby shop.','昨天才把車子的油加滿，今天只要開到附近的店。'),'#17'],
+ 'C056-18':[O('この時計は、先週電池を替えて、時刻も合わせました。','I changed this clock\'s battery last week and set it to the correct time.','這個時鐘上週才換過電池，也調好了時間。'),'#18'],
+ 'C056-24':[O('弟は試験のためによく勉強していました。試験は簡単だったと、みんな言っていました。','My younger brother studied hard for the exam. Everyone said it was easy.','弟弟為了考試很認真讀書。大家都說考試很簡單。'),'#24'],
+ 'C057-06':[O('課長が、山田さんから「風邪をひいたので休みます」とメールが来たと言っていました。','The section chief said Yamada-san had emailed: “I\'ve caught a cold, so I\'ll take the day off.”','課長說，山田先生寄信來說：「我感冒了，所以要請假。」'),'#6'],
+ 'C057-07':[O('朝から店の前に長い列ができていて、ケーキを買いに来た人がたくさんいます。','There has been a long line in front of the shop since morning, with many people there to buy cake.','從早上開始店門口就排了長長的隊伍，很多人都是來買蛋糕的。'),'#7'],
+ 'C057-13':[O('祖母から手紙が来ました。毎日散歩をしていると書いてありました。','I got a letter from my grandmother saying she goes for a walk every day.','祖母寄來一封信，信上說她每天都去散步。'),'#13'],
+ 'C057-18':[O('佐藤さんは最近、毎晩遅くまで会社に残っています。会議のあいだもずっとあくびをしていました。','Sato-san has been staying late at the office every night lately and was yawning throughout the meeting.','佐藤先生最近每晚都在公司待到很晚，開會時也一直打哈欠。'),'#18'],
+ 'C057-22':[O('店のドアに「本日休業」と書いた紙が貼ってあります。','There is a note on the shop door saying “Closed today.”','店門上貼了一張寫著「今日公休」的紙。'),'#22'],
+ 'C057-24':[{ctxZh:'看過那部電影的朋友說，他在電影播放途中看了好幾次時間。'},'#24'],
+ 'C065-05':[{en:'But that doesn\'t mean I understand everything in Japanese.',zh:'但這並不代表我所有的日文都懂。'},'#5'],
+ 'C065-17':[{preJa:'朝に',preKana:'あさに',zh:'她並不是特別擅長早起。'},'#17'],
+ 'C065-18':[O('英語の映画は、字幕で見ます。','I watch English-language films with subtitles.','我看英文電影時都會看字幕。'),'#18'],
+ 'C065-19':[{zh:'她並不是和大家相處得不好。'},'#19']};
+// GP000065 drills show this pattern line (owner, V300-CONTEXT-SHEET-004#20), not the registry's Nの label; the registry
+// text is unchanged.
+const PROMPT_PATTERN=Object.freeze({GP000065:'V／A-i普通形＋わけではない、A-na語幹＋な＋わけではない、N＋という＋わけではない（口語ではN＋な＋わけではないも可）'});
+const SHEET_OF={GP000050:'V300-CONTEXT-SHEET-001',GP000056:'V300-CONTEXT-SHEET-002',GP000057:'V300-CONTEXT-SHEET-003',GP000065:'V300-CONTEXT-SHEET-004'};
+let DISP=null;
+function DISPOSITIONS(){
+ if(DISP)return DISP;const M=master(),all=rows(),changed={};
+ for(const [id,[ch,ref]] of Object.entries(CHANGED_ROWS)){const r=all.find(x=>x.id===id);if(!r)throw new Error('No item '+id);
+  const next={...r,...ch},b=build(next,M);
+  changed[id]={kind:'REVISED',row:{...ch,japanese:b.japanese,reading:b.reading,...(b.alt?{alt:b.alt}:{})},note:SHEET_OF[r.patternId]+ref+': owner wording applied as given.'};}
+ changed['C065-20']={kind:'KEEP',note:'V300-CONTEXT-SHEET-004#20: answer kept; the GP000065 prompt shows the owner\'s pattern line (PROMPT_PATTERN).'};
+ return DISP=table.inSheetOrder(all,r=>r.id,[['V300-CONTEXT-SHEET-001',0,25],['V300-CONTEXT-SHEET-002',25,25],['V300-CONTEXT-SHEET-003',50,25],['V300-CONTEXT-SHEET-004',75,25]],changed);
+}
+const CHANGED=Object.freeze(CHANGED_ROWS);
 const sheet=table.create({name:'context',schema:'V300-OWNER-CONTEXT-DECISIONS-1',sheetPrefix:'V300-CONTEXT-SHEET',store:path.join(__dirname,'v300-owner-context-decisions.json'),
  key:r=>r.id,snap:r=>[r.patternId,r.ctxJa,r.ctxEn,r.ctxZh,r.preJa,r.preKana,r.masterId,r.form,r.en,r.zh],rows,dispositions:DISPOSITIONS,
  columns:[['item_id',r=>r.id],['pattern_id',r=>r.patternId],['pattern',r=>require('../grammar-patterns.js').getById(r.patternId).patternJa],['help_topic',r=>PATTERN_HELP[r.patternId]],
   ['context_ja',r=>r.ctxJa],['context_en',r=>r.ctxEn],['context_zh_tw',r=>r.ctxZh],
   ['target_word',r=>r.headword+'【'+r.kana+'】 '+r.masterId+' '+r.pos],['form',r=>FORM_LABEL[r.form]],
   ['sentence_ja',r=>r.japanese],['sentence_kana',r=>r.reading],['also_accepted',r=>r.alt?r.alt.japanese:''],['en',r=>r.en],['zh_tw',r=>r.zh],['claude_reason',r=>r.reason]]});
-module.exports=Object.freeze({...sheet,ITEMS,FORMS,ENDING,PATTERN_HELP,NOUN_LINK,CHANGED,DISPOSITIONS,drafter,rows,clause,build});
+module.exports=Object.freeze({...sheet,ITEMS,FORMS,ENDING,PATTERN_HELP,PROMPT_PATTERN,NOUN_LINK,CHANGED,DISPOSITIONS,drafter,rows,clause,build});

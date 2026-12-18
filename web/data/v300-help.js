@@ -19,8 +19,13 @@ const ROWS=Object.freeze([
 ].map(([topicId,field,from,to,reason])=>Object.freeze({topicId,field,from,to,reason})));
 function base(){return new Map(require('./v230-grammar-browser.js').topics.map(t=>[t.id,t]));}
 function rows(){const B=base();for(const r of ROWS){const t=B.get(r.topicId);if(!t||t[r.field].split(r.from).length!==2)throw new Error('Sentence not found once in '+r.topicId+' '+r.field);}return ROWS;}
-const CHANGED=Object.freeze({});
-const DISPOSITIONS=()=>({});
+// Owner decisions 2026-12-18 on V300-HELP-SHEET-001: both rows ACCEPT with correction; the replacements are the owner's
+// wording, applied verbatim (typical uses, not a before/after-confirmation rule).
+const CHANGED=Object.freeze({
+ 'HT000115:summaryEn':{kind:'REVISED',row:{to:'～はずがない means “there is no way ~.” Compare ～わけだ: はずだ expresses what the speaker reasonably expects to be true on the basis of information or assumptions (もう着いたはずです, “They should have arrived by now”). わけだ presents a conclusion that follows from a fact or reason, often explaining a known result (道が混んでいたから、遅れたわけです, “That\'s why they were late: the roads were congested”). These are typical uses, not a strict before-versus-after-confirmation rule.'},note:'#1: owner wording.'},
+ 'HT000115:summaryZhTW':{kind:'REVISED',row:{to:'「～はずがない」表示「不可能～」。比較「～わけだ」：「はずだ」是根據已有的資訊或合理的推測，判斷某件事應該是如此（もう着いたはずです：現在應該已經到了）；「わけだ」則是根據某個事實或理由得出結論，常用來解釋已知的結果，相當於「難怪～」「所以才～」（道が混んでいたから、遅れたわけです：因為路上塞車，所以才遲到）。這是兩者的典型用法，並不是以是否已確認為絕對界線。'},note:'#2: owner wording.'}});
+let DISP=null;
+const DISPOSITIONS=()=>DISP||(DISP=table.inSheetOrder(rows(),r=>r.topicId+':'+r.field,[['V300-HELP-SHEET-001',0,2]],CHANGED));
 const sheet=table.create({name:'help',schema:'V300-OWNER-HELP-DECISIONS-1',sheetPrefix:'V300-HELP-SHEET',store:path.join(__dirname,'v300-owner-help-decisions.json'),
  key:r=>r.topicId+':'+r.field,snap:r=>[r.from,r.to],rows,dispositions:DISPOSITIONS,
  columns:[['topic_id',r=>r.topicId],['field',r=>r.field],['current',r=>r.from.trim()],['proposed',r=>r.to.trim()],['claude_reason',r=>r.reason]]});

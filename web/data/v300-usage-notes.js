@@ -65,5 +65,7 @@ function prepare(){
 }
 // Owner-note dispositions (V300-USAGE-SHEET): v300-usage-note-revisions.js; empty until the sheet is returned.
 const REVISIONS=require('./v300-usage-note-revisions.js').REVISIONS;
-const api=pipeline.create({version:'V300',prepare,store:storeData,revisionTable:REVISIONS,masterEntries});
+// Notes whose wording Claude completed from an owner clarification stay hidden until confirmed (v300-usage-confirm.js).
+const api=pipeline.create({version:'V300',prepare,store:storeData,revisionTable:REVISIONS,masterEntries,
+ held:()=>require('./v300-usage-confirm.js').held()});
 module.exports=Object.freeze({...api,TYPES:pipeline.TYPES,DECISIONS:pipeline.DECISIONS,COLUMNS:pipeline.COLUMNS,snapshot:pipeline.snapshot,FIRST_ID,STORE,REVISIONS,SOURCES,prepare});

@@ -83,4 +83,27 @@ assert.strictEqual(ok.entries.length,25);assert.strictEqual(cx.effective({schema
 // Master, the Grammar Engine and the page are untouched.
 assert.strictEqual(M.entries.length,C.count);
 for(const f of ['grammar-engine.js','index.html','help-topics.js'])assert(!/v300/.test(fs.readFileSync(path.join(__dirname,'..','web',f),'utf8')),f);
-console.log('PASS: v3.00 sheets: 100 context items (25 per clause pattern, engine-built clauses), 2 Help rows, 35 usage notes from 131 pool notes; 6 sheets issued, nothing live');
+// Owner decisions 2026-12-18: all six sheets returned, every row ACCEPT with a note (137 rows).
+for(const t of [cx,help]){const h=t.history();assert(h.length&&h.every(e=>e.decision==='ACCEPT'&&e.ownerNote&&e.reviewDate==='2026-12-18'));}
+assert.strictEqual(cx.history().length,100);assert.strictEqual(help.history().length,2);
+const eff=cx.effective();assert.strictEqual(eff.length,100,'every context item decided and kept');
+assert.strictEqual(Object.keys(cx.CHANGED).length,25);
+const E=id=>eff.find(r=>r.id===id);
+// Corrections that change the words before the clause are rebuilt from the same word and form.
+assert.deepStrictEqual([E('C056-11').japanese,E('C056-11').reading,E('C056-11').masterId,E('C056-11').form],['値段はもう下がったはずです','ねだんはもうさがったはずです','V000810','PAST']);
+assert.deepStrictEqual([E('C065-17').japanese,E('C065-17').reading],['朝に強いわけではありません','あさにつよいわけではありません']);
+assert.strictEqual(E('C050-19').en,'It seems he did poorly on the test.');assert(/「本日休業」/.test(E('C057-22').ctxJa));
+for(const r of eff){assert(/[。？」]$/.test(r.ctxJa),r.id);if(r.patternId==='GP000057')assert(!/そうです/.test(r.ctxJa),r.id);
+ const v=byId.get(r.masterId),b=cx.build(r,new Map([[v.id,v]]));assert.strictEqual(b.japanese,r.japanese,r.id);assert.strictEqual(b.reading,r.reading,r.id);}
+assert(/N＋という＋わけではない/.test(cx.PROMPT_PATTERN.GP000065)&&!cx.PROMPT_PATTERN.GP000050);
+// Help: the owner's wording, verbatim.
+const rv=help.revisions();assert.strictEqual(rv.length,1);assert(/These are typical uses, not a strict before-versus-after-confirmation rule\.$/.test(rv[0].summaryEn));
+assert(/並不是以是否已確認為絕對界線。$/.test(rv[0].summaryZhTW)&&!/根據已有的根據/.test(rv[0].summaryZhTW));
+// Usage: 35 ACCEPT; 32 learner-facing; the three notes Claude completed wait on V300-USAGE-CONFIRM-SHEET-001.
+assert.strictEqual(store.decisions.length,35);assert.strictEqual(usage.accepted().length,32);
+const held=require('../web/data/v300-usage-confirm.js').held();assert.deepStrictEqual([...held].sort(),['UN000725','UN000734','UN000747']);
+const live=new Map(usage.accepted().map(n=>[n.usageId,n]));for(const id of held)assert(!live.has(id),id);
+assert(/sound length as well as intonation/.test(live.get('UN000741').en)&&/unopened/.test(live.get('UN000732').en)&&/起こす/.test(live.get('UN000744').en));
+assert.strictEqual(live.get('UN000755').en,rec('雷').en,'UN000755: Chinese only');assert(/雷電現象/.test(live.get('UN000755').zhTW));
+assert.strictEqual(read('V300-USAGE-CONFIRM-SHEET-001.csv').length-1,3);
+console.log('PASS: v3.00 sheets: 100 context items (25 per clause pattern, engine-built clauses), 2 Help rows, 35 usage notes from 131 pool notes; owner decisions imported (137 ACCEPT), 3 usage notes held for confirmation; nothing wired into the page yet');
