@@ -3876,3 +3876,24 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - **Waivers:** the three waivers (見慣れる, 澄ます, キャラ) apply. The owner restricted each to "the exact record/field/text … not a general waiver", so those rows carry `waiveExact` as well as `waiveScope` (v2.50 precedent). `tests/v300-selection.test.js` checks that a waiver stops holding once its wording changes.
 - **Result:** 145 effective entries, 0 blocked, none pending. They are ready for promotion from V006413, which needs owner authorization.
 - **Check:** `npm run test:ci` passes, 440/440.
+
+## v3.00 — F30-004 promotion: V006413–V006557 (owner authorization 2026-12-18)
+
+- **Owner:** asked "Do you authorize adding the 145 accepted words to Master as V006413–V006557?", the owner answered "Yes".
+- **Package:** `web/data/v300-promotion.js` (shared promotion pipeline; gates all pass, 145/145 ready).
+- **Promotion:** `scripts/v300-promote.js` was rehearsed on a scratch copy, then run once with `--authorized`. It wrote `web/data/n3-batch015-v300.js` and `n3-batch015-v300-examples.js` and wired them into `master-vocabulary.js` and `index.html`.
+- **Master:** 6,557 records (corpus `JE-MASTER-VOCABULARY-N3-6557`). The development expansion is v3.00.0 (V006413–V006557, 145); the previous expansion is v2.90.0. Existing IDs are untouched.
+- **Tests:**
+  - `tests/helpers/current-corpus.js` knows batch 015.
+  - Pins bound to the v2.90 corpus are kept for V000001–V006412 and guarded by `promotedV300`: `master-vocabulary`, `v190-n3-level-app` (+143 N3), `v280-promotion` and `v290-promotion`.
+  - New `tests/v300-promotion.test.js` (registered) checks:
+    - the batch is reproducible from the package;
+    - the owner corrections and confirmed spellings reach Master (龍巻, 釣銭, メモリカード; 然うしたら search-only);
+    - 何歳 is N5 and 自己紹介 N4;
+    - the 20 verbs conjugate;
+    - earlier words' mastery is unchanged.
+  - The default Planned Session fingerprint is re-pinned over 6,557 words. The v2.90 pin over 6,412 is kept, and no N3 pattern, including the v3.00 clause patterns, appears by default.
+- **Check:** `npm run test:ci` passes, 441/441.
+- **Next:**
+  - verb-limit rows for the 20 new verbs, which stay out of generated patterns until their rows are accepted;
+  - the 色とりどり attributive safeguard.
