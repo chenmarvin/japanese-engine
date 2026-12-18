@@ -62,7 +62,7 @@ assert.deepStrictEqual(b.status(),{rows:56,decided:56,pending:0,open:false});ass
 // 341 from the sheets; お世話になる (V005788) joins once V270-VERB-LIMITS-SHEET-001 is accepted (NONVOL, owner ～たい KEEP).
 const v270l=require('../web/data/v270-verb-limits.js').effective();
 // v2.90: +10 once V290-VERB-LIMITS-SHEET-001 is accepted (8 NONVOL, 閉じ込める HARMFUL, and かむ's BASE_EXCLUDE).
-const v290l=require('../web/data/v290-verb-limits.js').effective(),v300l=require('../web/data/v300-verb-limits.js').effective(),n290=(v290l?10:0)+(v300l?6:0); // v3.00: +6 NONVOL once V300-VERB-LIMITS-SHEET-001 is accepted
+const v290l=require('../web/data/v290-verb-limits.js').effective(),v300l=require('../web/data/v300-verb-limits.js').effective(),n290=(v290l?10:0)+(v300l?8:0); // v3.00: +6 NONVOL once V300-VERB-LIMITS-SHEET-001 is accepted, +2 owner base exclusions (澄ます, とかす)
 assert.strictEqual(Object.keys(live).length,(v270l?342:341)+n290);
 if(v290l){assert.deepStrictEqual(live.V006305,['GP000001','GP000002','GP000003','GP000004','GP000005','GP000006']);assert.deepStrictEqual(live.V006277,['GP000001','GP000003','GP000004','GP000006']);assert.deepStrictEqual(live.V006233,['GP000001','GP000003','GP000004','GP000005','GP000006']);}if(v270l)assert.deepStrictEqual(live.V005788,['GP000001','GP000004','GP000005','GP000006']);
 const lv=w=>live[b.verbs(cls).find(v=>v.japanese===w).id];
@@ -72,7 +72,7 @@ assert(!lv('なくす').includes('GP000005'),'なくしてはいけません kep
 // V270-BASE-SHEET-002 returned 2026-12-15: 18 ACCEPT, each note accepting the proposal as issued (10 KEEP, 8 EXCLUDE).
 assert.strictEqual(b.ADDITIONS.length,18);
 const s2=b.prepareSheet({number:3});assert.strictEqual(s2.rows.length,0,'no base-pattern row is open');
-assert.strictEqual(Object.values(live).reduce((n,x)=>n+x.length,0),(v270l?1625:1621)+(v290l?50:0)+(v300l?30:0),'1,631 sheet-001 pairs less the 10 accepted KEEP additions (+4 for お世話になる; +50 for the v2.90 verbs: 8 NONVOL × 5, 閉じ込める 4, かむ 6; +30 for the 6 v3.00 NONVOL verbs × 5)');
+assert.strictEqual(Object.values(live).reduce((n,x)=>n+x.length,0),(v270l?1625:1621)+(v290l?50:0)+(v300l?42:0),'1,631 sheet-001 pairs less the 10 accepted KEEP additions (+4 for お世話になる; +50 for the v2.90 verbs: 8 NONVOL × 5, 閉じ込める 4, かむ 6; +42 for the v3.00 verbs: 6 NONVOL × 5, 澄ます 6, とかす 6)');
 if(v300l)for(const id of ['V006424','V006468','V006482','V006488','V006510','V006527'])assert.deepStrictEqual(live[id],['GP000001','GP000003','GP000004','GP000005','GP000006'],id);
 for(const [w,id] of [['こだわる','GP000001'],['見逃す','GP000001'],['接する','GP000001'],['育つ','GP000003'],['儲かる','GP000003'],['接する','GP000003'],
  ['達する','GP000003'],['こぼす','GP000005'],['失う','GP000005'],['達する','GP000006']])assert(!lv(w).includes(id),'accepted KEEP '+w+' '+id);
@@ -89,7 +89,7 @@ assert(/roll or tumble/.test(b.ADDITIONS.find(r=>r[0]==='転がる')[3]));
  assert.strictEqual(h(inn.filter(v=>v.id<'V006145'),{}),'87b66f0cfa7485dc2c707a3378b2a75eb3b7c6ffa9a210be23213ba20a491e18');
  // v3.00: the 352-verb pin holds for the verbs before V006413; with the 6 v3.00 NONVOL verbs the table is re-pinned.
  if(v290l)assert.strictEqual(h(inn.filter(v=>v.id<'V006413'),{}),'b05a80c6d61f41cf5a4cc99094181f65beb5d67e1fba835b3f8e3dc404234b84'); // 352 verbs;
- if(v300l)assert.strictEqual(h(inn,{}),'9b4e1f86602484a9a72b3f4ce2d99e688d2c429281e49d8c9cd54fd6464d9aa0'); // 358 verbs earlier 342-verb pin above; was c24eb764… before お世話になる joined, b1c0cbdd… before the 10 V270-BASE-SHEET-002 KEEPs (2026-12-15)
+ if(v300l)assert.strictEqual(h(inn,{}),'74de879d3dcc1fedf99a455c3ae3b2c53c5b8cd413456792fed40fdf3426b1eb'); // 360 verbs (358 + 澄ます, とかす owner base exclusions) earlier 342-verb pin above; was c24eb764… before お世話になる joined, b1c0cbdd… before the 10 V270-BASE-SHEET-002 KEEPs (2026-12-15)
  assert.notStrictEqual(h(inn,{ignoreBaseClass:true}),h(inn,{}));
  // applyAll skips refused base drills instead of failing; progress keeps an earlier attempt on a drill no longer offered.
  const v=M.find(x=>x.japanese==='死ぬ');assert(!g.applyAll(v).some(r=>r.grammarPatternId==='GP000001'));

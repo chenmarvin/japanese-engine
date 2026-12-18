@@ -769,6 +769,9 @@
     'V006488':[1,3,4,5,6], // 挟まる
     'V006510':[1,3,4,5,6], // 上回る
     'V006527':[1,3,4,5,6], // 焦がす
+    // Owner decision 2026-12-18: 澄ます and とかす get no base drills (the drills cannot supply 耳を／髪を), as かむ.
+    'V006511':[1,2,3,4,5,6], // 澄ます
+    'V006540':[1,2,3,4,5,6], // とかす
   }).map(([id,ns])=>[id,Object.freeze(new Set(ns.map(n=>'GP'+String(n).padStart(6,'0'))))])));
   function apply(v,patternId,options){
     const p0=patternRegistry.getById(patternId);

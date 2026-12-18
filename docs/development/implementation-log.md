@@ -3956,3 +3956,14 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - The simile use (HT000109) and 行かない／行かないわけではない (HT000124) are already stated.
   - No new Help row is needed, and no Help ID changed (AC-F30-006-03).
 - **Still open, an owner decision:** whether 澄ます (V006511) and とかす (V006540) lose base drills GP000001–006, as かむ did.
+
+## v3.00 — 澄ます／とかす base drills excluded (owner decision 2026-12-18)
+
+- **Owner:** asked whether 澄ます and とかす keep base drills they cannot give an object (耳を／髪を; とかす reads the same as 溶かす), the owner chose "Exclude both".
+- **Change:**
+  - `v300-verb-limits.js` BASE_EXCLUDE and the engine's `BASE_CLASS_EXCLUDE` now hold GP000001–006 for V006511 and V006540, as かむ V006305 in v2.90.
+  - Morphology still forms both verbs.
+- **Tests:**
+  - `v270-base-patterns`: 360 verbs, 1,717 pairs. The earlier pins are kept and the table is re-pinned.
+  - `v300-verb-limits` checks the exclusion.
+- **Check:** `npm run test:ci` passes, 442/442. The default-session pins are unchanged.

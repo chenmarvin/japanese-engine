@@ -59,6 +59,9 @@ if(store.decisions.length){
  assert.deepStrictEqual([ap('逃す','GP000067'),ap('積み重ねる','GP000068'),ap('ゆする','GP000058'),ap('生き残る','GP000037')],['逃すたびに','積み重ねている最中に','ゆすっているうちに','生き残るために']);
  for(const [x,p] of [['上回る','GP000037'],['抱き合う','GP000067'],['ゆする','GP000068'],['助け合う','GP000058']])assert.throws(()=>ap(x,p),x+' '+p);
  // The accepted NONVOL class rule reaches the six NONVOL verbs' base drills.
+ // Owner decision 2026-12-18: 澄ます and とかす get no base drills (as かむ); Morphology still forms them.
+ for(const x of ['澄ます','とかす']){assert.deepStrictEqual(g.applyAll(verbs.find(v=>v.japanese===x)),[],x);assert.deepStrictEqual([...g.BASE_CLASS_EXCLUDE[id(x)]],['GP000001','GP000002','GP000003','GP000004','GP000005','GP000006'],x);}
+ assert(require('../web/conjugation-engine.js').generate(verbs.find(v=>v.japanese==='とかす')).some(f=>f.surface==='とかして'));
  for(const x of ['見慣れる','逃す','吹き飛ぶ','挟まる','上回る','焦がす'])assert.deepStrictEqual([...g.BASE_CLASS_EXCLUDE[id(x)]],['GP000001','GP000003','GP000004','GP000005','GP000006'],x);
 }
 // Synthetic: all 20 ACCEPTed without notes → effective rows in the engine's shape; import guards hold.

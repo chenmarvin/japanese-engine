@@ -90,7 +90,10 @@ const NOTE_DISPOSITIONS=Object.freeze(new Set(['見慣れる','抱き合う','�
 // Owner base-pattern KEEP overrides for these verbs (verb → base pattern IDs drilled despite the group rule).
 const BASE_KEEP=Object.freeze(new Map());
 // Owner base-pattern exclusions for a verb outside the class rules (Master ID → base pattern IDs), live once accepted.
-const BASE_EXCLUDE=Object.freeze(new Map());
+// Owner decision 2026-12-18 ("Exclude both"): 澄ます (耳を澄ます) and とかす (髪をとかす; same reading as 溶かす) get no base drills,
+// which cannot supply the object, as かむ (V006305) in v2.90.
+const BASE_EXCLUDE=Object.freeze(new Map([['V006511',Object.freeze(['GP000001','GP000002','GP000003','GP000004','GP000005','GP000006'])],
+ ['V006540',Object.freeze(['GP000001','GP000002','GP000003','GP000004','GP000005','GP000006'])]]));
 const KEIGO_DRILL_PROPOSAL=Object.freeze({});
 const OWNER_CONTEXT=Object.freeze([
  ['抱き合う',['tabiNi','saichuuNi']],['走り回る',['youNiSuru','deliberate','causativeRequest','tabiNi']],['読み返す',['youNiSuruNegative']],
