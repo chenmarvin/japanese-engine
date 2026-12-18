@@ -85,8 +85,8 @@ const localStorage={getItem:k=>storage.has(k)?storage.get(k):null,setItem:(k,v)=
 const context=vm.createContext({document,localStorage,Date,window:{scrollTo(){}}});context.globalThis=context;
 for(const [,src,inline] of html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g))
  vm.runInContext(src?fs.readFileSync(path.join(web,src.split('?')[0]),'utf8'):inline,context,{filename:src||'inline'});
-// The page's usage notes: the 32 accepted v3.00 notes after UN000720; the three held notes are absent.
-const N=context.JapaneseUsageNotes.notes;assert.strictEqual(Object.keys(N).length,752);for(const id of ['UN000725','UN000734','UN000747'])assert(!N[id],id);
+// The page's usage notes: the 35 accepted v3.00 notes after UN000720 (3 confirmed on V300-USAGE-CONFIRM-SHEET-001).
+const N=context.JapaneseUsageNotes.notes;assert.strictEqual(Object.keys(N).length,755);for(const id of ['UN000725','UN000734','UN000747'])assert(N[id],id);
 assert(/sound length as well as intonation/.test(N.UN000741.en));
 node('#practiceGrammar').onclick();
 const options=[...node('#practice').innerHTML.matchAll(/<option value="(GP\d{6})"/g)].map(m=>m[1]);
@@ -100,4 +100,4 @@ for(const id of V300){
  const last=saved.attempts.at(-1);assert.deepStrictEqual([last.grammarPatternId,last.correct],[id,true]);}
 for(const item of gi){const x=context.makeSessionExercise(item),v=byId.get(item.vocabularyId);
  assert.strictEqual(x.answer,g.apply(v,item.grammarPatternId,{variant:item.grammarVariant}).surface);assert.strictEqual(re.resolve(x,v).status,'applicable');}
-console.log('PASS: v3.00 generators: 100 context drills ('+V300.map(id=>id+' '+per[id]).join(', ')+'); '+gi.length+' allocated in the sample N3 session; default sessions unchanged; HT000115 and 32 usage notes live');
+console.log('PASS: v3.00 generators: 100 context drills ('+V300.map(id=>id+' '+per[id]).join(', ')+'); '+gi.length+' allocated in the sample N3 session; default sessions unchanged; HT000115 and 35 usage notes live');

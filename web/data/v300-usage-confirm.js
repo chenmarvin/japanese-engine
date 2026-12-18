@@ -18,7 +18,9 @@ function items(){
  return revisions.CONFIRM.map(id=>{
   const d=drafts.get(id),r=table.get(id);
   if(!d||!r||r[1]!=='TEXT_REVISED')throw new Error('Confirmation item without a draft or TEXT_REVISED row: '+id);
-  return {usageId:id,headword:d.headword,ownerNote:r[2].replace(/^.*?SHEET-\d{3}: /,''),draftZh:d.zhTW,draftEn:d.en,zhTW:r[3],en:r[4]};
+  // A row the owner accepted with a correction keeps the confirmed proposal here (snapshot); the live text is the owner's.
+  const c=(revisions.CONFIRMED_PROPOSAL||{})[id];
+  return {usageId:id,headword:d.headword,ownerNote:r[2].replace(/^.*?SHEET-\d{3}: /,''),draftZh:d.zhTW,draftEn:d.en,zhTW:c?c.zhTW:r[3],en:c?c.en:r[4]};
  });
 }
 const snapshot=i=>crypto.createHash('sha256').update(JSON.stringify([i.usageId,i.zhTW,i.en])).digest('hex');

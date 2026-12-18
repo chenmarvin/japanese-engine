@@ -3812,3 +3812,12 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - New `tests/v300-generators.test.js` (registered). Every item regenerates its accepted sentence and readings; it checks the refusals, prompts in both locales, the みたいです alternative, Rule Explanations, the live HT000115 text, N3-only allocation and session restore, and on the page: manual Practice for all four, recorded answers, session exercises, and 752 usage notes with the 3 held absent.
   - Updated for four more generative patterns: v210/v230/v250 practice-session and engine tests, v230 detection, v280/v290 generators. `tests/v300-sheets.test.js` now expects the patterns generative and the HT000115 text live, and checks that the page reads only the generated bundles.
 - **Check:** `npm run test:ci` passes, 439/439.
+
+## v3.00 — V300-USAGE-CONFIRM-SHEET-001 imported (owner 2026-12-18)
+
+- **Owner:** "The sheet is done." All 3 rows ACCEPT, imported with `scripts/v300-usage-confirm.js import` (dated 2026-12-18), which also rewrote `web/data/v300-usage-notes-browser.js`.
+  - UN000725 いつか (future and indefinite past uses) and UN000747 ご覧になる (the respected person's action; ご覧ください as the usual request): accepted as proposed. The owner's note on ご覧になる asks to keep the register safeguards for generated drills; the v2.90 KEIGO_DRILL_EXCLUDE row for ご覧になる is unchanged.
+  - UN000734 宅急便: accepted with a correction to the Chinese, applied verbatim (it avoids the categorical 才適合: 「在正式用語中，「宅急便」宜用於特指大和運輸的服務」). The English is kept as confirmed.
+- **New mechanism (first ACCEPT with a correction on a confirmation sheet):** `CONFIRMED_PROPOSAL` in `web/data/v300-usage-note-revisions.js` keeps the wording the owner confirmed on the sheet. `v300-usage-confirm.js` takes the snapshot from it, so the recorded ACCEPT still matches, while the live text is the owner's correction. Owner wording needs no further confirmation.
+- **Result:** no note held. All 35 usage notes UN000721–UN000755 are live (755 on the page). F30-005 is done.
+- **Tests:** `tests/v300-sheets.test.js` and `tests/v300-generators.test.js` updated. `npm run test:ci` passes, 439/439.

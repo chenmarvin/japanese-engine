@@ -102,10 +102,16 @@ assert(/N＋という＋わけではない/.test(cx.PROMPT_PATTERN.GP000065)&&!c
 const rv=help.revisions();assert.strictEqual(rv.length,1);assert(/These are typical uses, not a strict before-versus-after-confirmation rule\.$/.test(rv[0].summaryEn));
 assert(/並不是以是否已確認為絕對界線。$/.test(rv[0].summaryZhTW)&&!/根據已有的根據/.test(rv[0].summaryZhTW));
 // Usage: 35 ACCEPT; 32 learner-facing; the three notes Claude completed wait on V300-USAGE-CONFIRM-SHEET-001.
-assert.strictEqual(store.decisions.length,35);assert.strictEqual(usage.accepted().length,32);
-const held=require('../web/data/v300-usage-confirm.js').held();assert.deepStrictEqual([...held].sort(),['UN000725','UN000734','UN000747']);
-const live=new Map(usage.accepted().map(n=>[n.usageId,n]));for(const id of held)assert(!live.has(id),id);
+assert.strictEqual(store.decisions.length,35);assert.strictEqual(usage.accepted().length,35);
+const uc=require('../web/data/v300-usage-confirm.js'),held=uc.held();assert.deepStrictEqual([...held],[],'V300-USAGE-CONFIRM-SHEET-001: all 3 ACCEPT (2026-12-18)');
+assert(uc.history().length===3&&uc.history().every(e=>e.decision==='ACCEPT'&&e.ownerNote&&e.reviewDate==='2026-12-18'));
+const live=new Map(usage.accepted().map(n=>[n.usageId,n]));assert.strictEqual(live.size,35);
+// UN000734: accepted with the owner's Chinese correction (verbatim); the English is the confirmed proposal. The ACCEPT keeps
+// matching the proposal shown on the sheet (CONFIRMED_PROPOSAL).
+{const cp=require('../web/data/v300-usage-note-revisions.js').CONFIRMED_PROPOSAL.UN000734,n=live.get('UN000734');
+ assert(/在正式用語中，「宅急便」宜用於特指大和運輸的服務/.test(n.zhTW)&&!/才適合/.test(n.zhTW));assert.strictEqual(n.en,cp.en);assert(/才適合/.test(cp.zhTW));}
+assert(/過去/.test(live.get('UN000725').zhTW)&&/your own/.test(live.get('UN000747').en));
 assert(/sound length as well as intonation/.test(live.get('UN000741').en)&&/unopened/.test(live.get('UN000732').en)&&/起こす/.test(live.get('UN000744').en));
 assert.strictEqual(live.get('UN000755').en,rec('雷').en,'UN000755: Chinese only');assert(/雷電現象/.test(live.get('UN000755').zhTW));
 assert.strictEqual(read('V300-USAGE-CONFIRM-SHEET-001.csv').length-1,3);
-console.log('PASS: v3.00 sheets: 100 context items (25 per clause pattern, engine-built clauses), 2 Help rows, 35 usage notes from 131 pool notes; owner decisions imported (137 ACCEPT), 3 usage notes held for confirmation');
+console.log('PASS: v3.00 sheets: 100 context items (25 per clause pattern, engine-built clauses), 2 Help rows, 35 usage notes from 131 pool notes; owner decisions imported (137 ACCEPT, plus 3 on V300-USAGE-CONFIRM-SHEET-001); no note held');

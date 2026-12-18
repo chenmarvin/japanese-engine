@@ -26,8 +26,8 @@ const REVISIONS=Object.freeze([
   "「賞味期限」是「最佳食用期限」，指食品未開封並依標示方式保存時，可維持預期品質的期限。「消費期限」是「安全食用期限」，指食品未開封並依標示方式保存時，可安全食用的期限。超過賞味期限不代表食品一定不能吃，但也不能因此保證食用安全。",
   "賞味期限 is a best-before date, indicating how long an unopened food retains its expected quality when stored as instructed. 消費期限 is a use-by date, indicating how long an unopened food can be safely kept under the specified storage conditions. A best-before date passing does not by itself establish that food is unsafe; it is not a guarantee of safety either."],
  ['UN000733','NO_CHANGE',"Owner accepts on V300-USAGE-SHEET-001; the note confirms the draft.",null,null],
- ['UN000734','TEXT_REVISED',"Claude completion of the owner clarification on V300-USAGE-SHEET-001: 宅急便 is Yamato Transport's named service, not merely a former name; name Yamato when referring to its service; keep 宅配便 generic.",
-  "「宅配便」是一般說法，指把包裹送到府上的宅配服務。「宅急便」是大和運輸（ヤマト運輸）宅配服務的名稱（商標）。日常會話裡常有人用「宅急便」泛指宅配，但特指大和運輸的服務時才適合用「宅急便」；泛指宅配或提到其他公司時，一般用「宅配便」。",
+ ['UN000734','TEXT_REVISED',"Owner correction on V300-USAGE-CONFIRM-SHEET-001 applied verbatim to the Chinese (avoids the categorical 才適合; English kept as confirmed), after Claude completion of the owner clarification on V300-USAGE-SHEET-001: 宅急便 is Yamato Transport's named service, not merely a former name; name Yamato when referring to its service; keep 宅配便 generic.",
+  "「宅配便」是一般說法，指把包裹送到府上的宅配服務。「宅急便」是大和運輸（ヤマト運輸）宅配服務的名稱（商標）。日常會話裡有時會用「宅急便」泛指宅配，但在正式用語中，「宅急便」宜用於特指大和運輸的服務；泛指宅配或提到其他公司時，一般用「宅配便」。",
   "宅配便 is the general word for a home-delivery parcel service. 宅急便 is the name of Yamato Transport's delivery service (a trademark). In everyday speech people often use 宅急便 for home delivery in general, but it fits best when referring to Yamato's service; for home delivery in general, or for other companies, 宅配便 is usual."],
  ['UN000735','TEXT_REVISED',"Owner correction on V300-USAGE-SHEET-001 applied verbatim.",
   "「はがれる」是自動詞，表示原本貼著的東西脫落、剝落：「ポスターがはがれた」（海報脫落了），不強調是什麼原因造成的。「はがす」是他動詞，表示有人撕下、揭下：「シールをはがす」（撕下貼紙）。漢字可寫成「剥がれる」「剥がす」。",
@@ -70,4 +70,8 @@ const REVISIONS=Object.freeze([
   null]
 ].map(Object.freeze));
 const CONFIRM=Object.freeze(['UN000725','UN000734','UN000747']);
-module.exports=Object.freeze({REVISIONS,CONFIRM});
+// 2026-12-18: V300-USAGE-CONFIRM-SHEET-001 returned, all 3 ACCEPT. UN000734 was accepted with a correction to the Chinese,
+// applied verbatim above (the English is kept). CONFIRMED_PROPOSAL keeps the wording the owner confirmed on the sheet, so
+// the recorded ACCEPT still matches its snapshot; the owner's correction needs no further confirmation (owner wording).
+const CONFIRMED_PROPOSAL=Object.freeze({UN000734:Object.freeze({sheetId:'V300-USAGE-CONFIRM-SHEET-001',zhTW:"「宅配便」是一般說法，指把包裹送到府上的宅配服務。「宅急便」是大和運輸（ヤマト運輸）宅配服務的名稱（商標）。日常會話裡常有人用「宅急便」泛指宅配，但特指大和運輸的服務時才適合用「宅急便」；泛指宅配或提到其他公司時，一般用「宅配便」。",en:"宅配便 is the general word for a home-delivery parcel service. 宅急便 is the name of Yamato Transport's delivery service (a trademark). In everyday speech people often use 宅急便 for home delivery in general, but it fits best when referring to Yamato's service; for home delivery in general, or for other companies, 宅配便 is usual."})});
+module.exports=Object.freeze({REVISIONS,CONFIRM,CONFIRMED_PROPOSAL});
