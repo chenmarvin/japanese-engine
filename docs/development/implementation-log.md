@@ -3978,3 +3978,14 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Open:** AC-F30-007 (CI on `npm run test:ci`) needs the `workflow` scope.
 - **Next:** the merges (release PR and requirements PR #118), tag `v3.00.0` and the GitHub Release each need explicit owner approval.
 - **CI (added after the PR opened):** release PR #119 opened. CI run 50257311645 passes on `1911a46`; the serial suite step took 4 min 51 s. AC-R30-004-03 is met.
+
+## v3.00 — v3.00.0 released (2026-12-18)
+
+- **Owner approvals, 2026-12-18:**
+  - "Yes" to merging release PR #119;
+  - "Approve" to the annotated tag and the GitHub Release.
+- **Merge:** `319074c` (PR #119 → `main`; requirements PR #118 shows as merged, because its commits are included). CI run 50259589449 on `main` passes.
+- **Tag:** annotated `v3.00.0` on `319074c`.
+- **GitHub Release:** "Japanese Engine v3.00.0 — every N3 pattern drillable: clause-pattern drills and 145 spec2 words", from `docs/releases/v3.00.0.md` with the status set to Released.
+- **Docs:** README, roadmap, PROJECT_MEMORY and the release notes now describe v3.00.0 as released. This branch (`docs/v3.00.0-release-record`) needs owner approval to merge.
+- **Open:** CI on `npm run test:ci` (F30-007) needs the `workflow` scope. Fourteen early N5/N4 patterns have no generator.
