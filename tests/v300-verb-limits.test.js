@@ -37,6 +37,30 @@ if(!store.decisions.length){
  const cls=require('../web/data/v270-base-patterns.js').classes();
  assert(verbs.every(v=>!cls.has(v.id)),'draft groups do not reach the base table');
 }
+// Live (2026-12-18): V300-VERB-LIMITS-SHEET-001 returned, 20 ACCEPT with notes; groups as drafted; merged with the dispositions.
+if(store.decisions.length){
+ assert.deepStrictEqual(vl.status(),{listed:20,confirmed:20,pending:0,open:false});assert.strictEqual(store.decisions.length,20);
+ assert(store.decisions.every(d=>d.decision==='ACCEPT'&&d.ownerNote&&d.sheetId==='V300-VERB-LIMITS-SHEET-001'));
+ const E=vl.effective(),id=x=>verbs.find(v=>v.japanese===x).id;
+ assert(limits.v300Confirmed);for(const v of verbs)assert.deepStrictEqual({...limits.limits[v.id]},{...E[v.id]},v.japanese);
+ assert(/v230-verb-limits-browser\.js\?v=3000/.test(fs.readFileSync(path.join(root,'web','index.html'),'utf8')),'cache key bumped');
+ // Conditional ALLOWs ("only with … context; otherwise retain EXCLUDE for automatic drills") are CONTEXT: never generated.
+ const ctx=Object.fromEntries(verbs.map(v=>[v.japanese,Object.entries(E[v.id]).filter(([,x])=>x==='CONTEXT').map(([k])=>k)]).filter(([,l])=>l.length));
+ assert.deepStrictEqual(ctx,{'抱き合う':['tabiNi','saichuuNi'],'走り回る':['youNiSuru','deliberate','causativeRequest','tabiNi'],'読み返す':['youNiSuruNegative'],
+  '吹き飛ぶ':['youNiSuru','tabiNi'],'挟まる':['tabiNi'],'吐き出す':['youNiSuruNegative','tabiNi','saichuuNi','uchiNi'],'詰め込む':['youNiSuru','tabiNi','uchiNi'],
+  '上回る':['tameNi','youNiSuru','tabiNi'],'助け合う':['tameNi','youNiSuru','uchiNi'],'送り返す':['youNiSuruNegative','tabiNi','saichuuNi','uchiNi'],'ゆする':['youNiSuru','tabiNi','saichuuNi']});
+ // No flag of 抱き合う, 助け合う, 澄ます or とかす is generated; reason corrections are in the owner's words.
+ for(const x of ['抱き合う','助け合う','澄ます','とかす'])assert(!Object.values(E[id(x)]).includes('ALLOW'),x);
+ const reason=x=>rows.find(r=>r.verb===x).reason;
+ assert(/二人は抱き合うたびに安心した/.test(reason('抱き合う'))&&!/会うたびに/.test(reason('抱き合う')));
+ assert(/後でメールを読み返すために、下書きを保存した/.test(reason('読み返す')));assert(/聞き取られる is the V1 passive \(not the same form\)/.test(reason('聞き取る')));
+ // Generated and refused with the live table.
+ const ap=(x,p)=>g.apply(verbs.find(v=>v.japanese===x),p,{limits:limits.limits}).surface;
+ assert.deepStrictEqual([ap('逃す','GP000067'),ap('積み重ねる','GP000068'),ap('ゆする','GP000058'),ap('生き残る','GP000037')],['逃すたびに','積み重ねている最中に','ゆすっているうちに','生き残るために']);
+ for(const [x,p] of [['上回る','GP000037'],['抱き合う','GP000067'],['ゆする','GP000068'],['助け合う','GP000058']])assert.throws(()=>ap(x,p),x+' '+p);
+ // The accepted NONVOL class rule reaches the six NONVOL verbs' base drills.
+ for(const x of ['見慣れる','逃す','吹き飛ぶ','挟まる','上回る','焦がす'])assert.deepStrictEqual([...g.BASE_CLASS_EXCLUDE[id(x)]],['GP000001','GP000003','GP000004','GP000005','GP000006'],x);
+}
 // Synthetic: all 20 ACCEPTed without notes → effective rows in the engine's shape; import guards hold.
 const sheet=vl.prepareSheet({number:99,source:{schema:vl.SCHEMA,decisions:[]}});
 const csv=ratification.toCsv({...sheet,rows:sheet.rows.map(r=>({...r,owner_decision:'ACCEPT'}))},vl.COLUMNS);

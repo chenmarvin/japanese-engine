@@ -32,7 +32,7 @@ if(!store.decisions.length){
 if(store.decisions.length){
  assert.deepStrictEqual(vl.status(),{listed:3,confirmed:3,pending:0,open:false});
  assert(limits.v270Confirmed);for(const v of verbs)assert.deepStrictEqual({...limits.limits[v.id]},{...vl.effective()[v.id]},v.japanese);
- assert(/v230-verb-limits-browser\.js\?v=(2700|2900)/.test(fs.readFileSync(path.join(root,'web','index.html'),'utf8')),'cache key bumped');
+ assert(/v230-verb-limits-browser\.js\?v=(2700|2900|3000)/.test(fs.readFileSync(path.join(root,'web','index.html'),'utf8')),'cache key bumped');
  // The owner's correction to the お世話になる reason (a teaching filter, not impossibility) and its ～たい KEEP.
  const os=rows.find(r=>r.verb==='お世話になる');assert(/teaching filter, not a claim/.test(os.reason)&&/ことにする/.test(os.reason));
  assert.deepStrictEqual([...vl.BASE_KEEP.get('お世話になる')],['GP000003']);

@@ -762,6 +762,13 @@
     'V006289':[1,3,4,5,6], // 気がつく
     'V006305':[1,2,3,4,5,6], // かむ (鼻をかむ; base drills cannot supply 鼻を: BASE_EXCLUDE)
     'V006376':[1,3,4,5,6], // 目が覚める
+    // v3.00 (V300-VERB-LIMITS-SHEET-001, accepted 2026-12-18): the accepted NONVOL class rule for the v3.00 NONVOL verbs.
+    'V006424':[1,3,4,5,6], // 見慣れる
+    'V006468':[1,3,4,5,6], // 逃す
+    'V006482':[1,3,4,5,6], // 吹き飛ぶ
+    'V006488':[1,3,4,5,6], // 挟まる
+    'V006510':[1,3,4,5,6], // 上回る
+    'V006527':[1,3,4,5,6], // 焦がす
   }).map(([id,ns])=>[id,Object.freeze(new Set(ns.map(n=>'GP'+String(n).padStart(6,'0'))))])));
   function apply(v,patternId,options){
     const p0=patternRegistry.getById(patternId);

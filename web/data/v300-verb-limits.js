@@ -20,16 +20,16 @@ const GROUPS=Object.freeze({VOLITIONAL:'Controllable action.',NONVOL:'Not normal
  HARMFUL:'Harmful act: kept out of intention, request and trial items.'});
 const LIMITS=Object.freeze([
  ['見慣れる','NONVOL','E','E','E','E','E','E','E','E','Becoming used to the sight of something happens through repeated seeing; it is not an action. The natural uses are attributive (見慣れた景色, 見慣れない人), which these patterns do not drill, so every flag is excluded.'],
- ['抱き合う','VOLITIONAL','E','E','E','E','E','A','A','E','A reciprocal action that needs two people as the subject, which the generators cannot supply. 会うたびに抱き合う and 抱き合っている最中に are natural; ために, ようにする, the passive (no reciprocal passive) and trial items are not natural context-free drills.'],
+ ['抱き合う','VOLITIONAL','E','E','E','E','E','A','A','E','A reciprocal action that needs two people as the subject, which the generators cannot supply. With an explicit reciprocal subject, 二人は抱き合うたびに安心した／二人が抱き合っている最中に友人が現れた are natural; ために, ようにする, the passive (no reciprocal passive) and trial items are not natural context-free drills.'],
  ['見分ける','VOLITIONAL','A','A','E','E','A','E','E','E','A controllable judgement: 本物を見分けるために, 見分けるようにする and 見分けてみる are natural. 見分けないようにする is not a realistic intention; 見分けられる reads as the potential, so the passive is excluded; たびに, 最中に and ているうちに are not natural drills.'],
  ['積み重ねる','VOLITIONAL','A','A','A','A','A','A','A','A','A controllable action, literal or figurative: 経験を積み重ねるために, 積み重ねるようにする, 箱を積み重ねないようにする, 積み重ねられた本, 積み重ねてみる, 積み重ねるたびに, 積み重ねている最中に and 積み重ねているうちに are natural.'],
  ['走り回る','VOLITIONAL','A','E','A','E','E','E','A','A','A controllable action: 走り回るために広い公園へ行く, 廊下を走り回らないようにする, 走り回っている最中に and 走り回っているうちに are natural. 走り回るようにする, the passive and trial items are not natural context-free drills.'],
  ['逃す','NONVOL','E','E','A','E','E','A','E','E','Missing a chance is not something one sets out to do. チャンスを逃さないようにする and 逃すたびに後悔する are natural; the other patterns are not.'],
- ['読み返す','VOLITIONAL','A','A','E','A','A','A','A','A','A controllable action: 確認するために読み返す, 送る前に読み返すようにする, 読み返される, 読み返してみる, 読み返すたびに, 読み返している最中に and 読み返しているうちに are natural. 読み返さないようにする is not a realistic intention.'],
+ ['読み返す','VOLITIONAL','A','A','E','A','A','A','A','A','A controllable action: 後でメールを読み返すために、下書きを保存した, 送る前に読み返すようにする, 読み返される, 読み返してみる, 読み返すたびに, 読み返している最中に and 読み返しているうちに are natural. 読み返さないようにする is not a realistic intention.'],
  ['吹き飛ぶ','NONVOL','E','E','A','E','E','E','E','E','Being blown away is not controlled. 帽子が吹き飛ばないようにする is natural; the other patterns are not.'],
  ['挟まる','NONVOL','E','E','A','E','E','E','E','E','Getting caught is not controlled. ドアに挟まらないようにする is natural; the other patterns are not.'],
  ['吐き出す','VOLITIONAL','A','A','E','E','A','E','E','E','Breathing out or letting feelings out: ストレスを吐き出すために, 息をゆっくり吐き出すようにする and 吐き出してみる are natural. 吐き出さないようにする, the passive, たびに, 最中に and ているうちに are not natural context-free drills.'],
- ['聞き取る','VOLITIONAL','A','A','E','E','A','E','E','E','Listening to catch what is said: よく聞き取るために前に座る, 聞き取るようにする and 聞き取ってみる are natural. The potential 聞き取れる is the common form, so the passive is excluded; 聞き取らないようにする, たびに, 最中に and ているうちに are not natural drills.'],
+ ['聞き取る','VOLITIONAL','A','A','E','E','A','E','E','E','Listening to catch what is said: よく聞き取るために前に座る, 聞き取るようにする and 聞き取ってみる are natural. 聞き取れる is potential, whereas 聞き取られる is the V1 passive (not the same form); the passive is excluded because passive reception is a less natural default for this listening sense, not because the forms coincide; 聞き取らないようにする, たびに, 最中に and ているうちに are not natural drills.'],
  ['詰め込む','VOLITIONAL','A','E','A','A','A','E','A','E','A controllable action: 荷物を詰め込むために, 詰め込まないようにする, 満員電車に詰め込まれる, 詰め込んでみる and 詰め込んでいる最中に are natural. 詰め込むようにする, たびに and ているうちに are not natural drills.'],
  ['上回る','NONVOL','E','E','A','E','E','E','E','E','A comparison of amounts, not an action. 予算を上回らないようにする is natural; the other patterns are not.'],
  ['澄ます','VOLITIONAL','E','E','E','E','E','E','E','E','The common use is 耳を澄ます, which the generators cannot supply (as かむ needed 鼻を in v2.90); the other senses (水を澄ます, 澄ました顔) are not context-free drills either, so every flag is excluded. The plain forms stay in Morphology practice.'],
@@ -77,14 +77,26 @@ function history(source=storeData){
 function latest(source=storeData){const m=new Map();for(const e of history(source))m.set(e.masterId,e);return m;}
 // An ACCEPT with a note is binding: the row counts as confirmed only once NOTE_DISPOSITIONS records that the note confirms
 // it; a note asking for a change is applied through OWNER_REVISIONS / OWNER_CONTEXT / OWNER_GROUP, so the confirmed snapshot
-// stays on the sheet's values (as v2.50–v2.90). Empty until V300-VERB-LIMITS-SHEET-001 comes back.
-const NOTE_DISPOSITIONS=Object.freeze(new Set([]));
+// stays on the sheet's values (as v2.50–v2.90).
+// V300-VERB-LIMITS-SHEET-001 (2026-12-18): all 20 ACCEPT with notes; every group as drafted; no unconditional flag change.
+//   Notes that confirm the row (examples and clarifications only): 見慣れる, 見分ける, 積み重ねる, 逃す, 聞き取る, 澄ます, 生き残る,
+//     焦がす, とかす (澄ます and とかす: curated drills with 耳を／髪を are possible later; morphology stays on the right Master ID).
+//   "ALLOW only with … context; if the generator cannot ensure it, retain EXCLUDE for automatic drills" → CONTEXT (owner-reviewed
+//     examples only; the engine generates only ALLOW), as v2.90 OWNER_CONTEXT. The generators supply no reciprocal participants,
+//     so 抱き合う's drafted たびに／最中に and 助け合う's drafted ようにする are CONTEXT as the notes require.
+//   Reason corrections in the owner's words: 抱き合う (会うたびに drills 会う), 読み返す (ために example), 聞き取る (聞き取られる is not 聞き取れる).
+const NOTE_DISPOSITIONS=Object.freeze(new Set(['見慣れる','抱き合う','見分ける','積み重ねる','走り回る','逃す','読み返す','吹き飛ぶ','挟まる','吐き出す',
+ '聞き取る','詰め込む','上回る','澄ます','助け合う','生き残る','送り返す','焦がす','ゆする','とかす']));
 // Owner base-pattern KEEP overrides for these verbs (verb → base pattern IDs drilled despite the group rule).
 const BASE_KEEP=Object.freeze(new Map());
 // Owner base-pattern exclusions for a verb outside the class rules (Master ID → base pattern IDs), live once accepted.
 const BASE_EXCLUDE=Object.freeze(new Map());
 const KEIGO_DRILL_PROPOSAL=Object.freeze({});
-const OWNER_CONTEXT=Object.freeze([]);
+const OWNER_CONTEXT=Object.freeze([
+ ['抱き合う',['tabiNi','saichuuNi']],['走り回る',['youNiSuru','deliberate','causativeRequest','tabiNi']],['読み返す',['youNiSuruNegative']],
+ ['吹き飛ぶ',['youNiSuru','tabiNi']],['挟まる',['tabiNi']],['吐き出す',['youNiSuruNegative','tabiNi','saichuuNi','uchiNi']],
+ ['詰め込む',['youNiSuru','tabiNi','uchiNi']],['上回る',['tameNi','youNiSuru','tabiNi']],['助け合う',['tameNi','youNiSuru','uchiNi']],
+ ['送り返す',['youNiSuruNegative','tabiNi','saichuuNi','uchiNi']],['ゆする',['youNiSuru','tabiNi','saichuuNi']]].map(Object.freeze));
 const OWNER_REVISIONS=Object.freeze([]);
 const OWNER_GROUP=Object.freeze(new Map());
 const DISPOSED_SHEET='V300-VERB-LIMITS-SHEET-001';

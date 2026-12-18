@@ -3917,3 +3917,22 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - `tests/v180-grammar-patterns.test.js` allows only this refusal.
 - **Tests:** new `tests/v300-verb-limits.test.js` (registered). The synthetic ACCEPTs are built in memory only.
 - **Check:** `npm run test:ci` passes, 442/442. The v3.00 default-session pin is unchanged.
+
+## v3.00 — import V300-VERB-LIMITS-SHEET-001 (owner 2026-12-18)
+
+- **Owner:** "The sheet is done." All 20 rows are ACCEPT with notes. Every group is as drafted, and no note changes a flag unconditionally.
+- **Dispositions** (`web/data/v300-verb-limits.js`, as in v2.90):
+  - Notes that confirm the row: 見慣れる, 見分ける, 積み重ねる, 逃す, 聞き取る, 澄ます, 生き残る, 焦がす, とかす.
+  - Conditional ALLOWs ("only with … context; otherwise retain EXCLUDE for automatic drills") become CONTEXT, which is never generated. This applies to 抱き合う, 走り回る, 読み返す, 吹き飛ぶ, 挟まる, 吐き出す, 詰め込む, 上回る, 助け合う, 送り返す and ゆする.
+  - The generators supply no reciprocal participants, so 抱き合う's drafted たびに／最中に and 助け合う's drafted ようにする are CONTEXT, as their notes require.
+  - Reason corrections use the owner's words: 抱き合う, 読み返す and 聞き取る. Reasons are not part of the row snapshot.
+- **Merged:**
+  - `v230-verb-limits-browser.js` gains `v300Confirmed`; the cache key is now `?v=3000`.
+  - The engine's `BASE_CLASS_EXCLUDE` gains the NONVOL rule for 見慣れる, 逃す, 吹き飛ぶ, 挟まる, 上回る and 焦がす (GP000001/3/4/5/6).
+- **Tests:**
+  - `v270-base-patterns`: 358 verbs, 1,705 pairs. The 352-verb pin is kept and the new table is pinned.
+  - `v250-grammar-engine`: たびに, 最中に and ているうちに each +4.
+  - `v270-` and `v290-verb-limits` accept the new cache key.
+  - `v300-verb-limits` has a live section.
+- **Check:** `npm run test:ci` passes, 442/442. The default-session pins are unchanged.
+- **Guidance kept for later curated drills:** 耳を澄ます, 髪をとかす, deliberate 焦がす (cooking), and the owner's sample sentences in the notes.
