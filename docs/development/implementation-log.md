@@ -3723,3 +3723,16 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - GitHub Release "Japanese Engine v2.90.0 — N3 noun-form drills, hearsay and the last spec1 ∪ gai1 words", from `docs/releases/v2.90.0.md` with the released status line.
 - **This record:** README, roadmap, `PROJECT_MEMORY.md` and the release notes' status line describe v2.90.0 as released. It goes in a documentation-only PR, whose merge needs the owner's approval.
 - **Carries over:** AC-F29-007-02, CI on `npm run test:ci` (needs a token with the `workflow` scope).
+
+## v3.00 — requirements draft (2026-12-18)
+
+- **Owner:** "Draft the v3.00 requirements".
+- **Draft:** `docs/requirements/v3.00-requirements.md` on branch `feature/v3.00-requirements`, baseline main @ `6954a7a`.
+- **Theme:** every grammar pattern can be drilled.
+  - Owner-ratified context items (about 100, 20–30 per pattern) for the last four detection-only N3 patterns: GP000050 ようだ, 056 はずだ, 057 らしい and 065 わけではない. The clause is built by the conjugation, adjective or noun-copula engine.
+  - About 120 words from the 1,621 spec2 rows of Source006.
+  - Usage notes from the v2.90 owner notes (59 by the F28-006 screen, plus 21 recorded points and the ご覧ください guidance).
+  - Help contrasts for the four topics.
+  - The CI switch to `npm run test:ci`, carried over.
+- **Measurement behind OD-2:** detection over all 6,412 Core Examples finds GP000050 6 (some similes), 056 1, 057 0 and 065 1. That is too few to drill from tagged existing sentences.
+- **Owner decisions:** OD-1 to OD-7, with Claude's recommendations. The draft needs owner approval.
