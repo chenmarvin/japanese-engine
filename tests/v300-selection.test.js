@@ -55,7 +55,22 @@ for(let n=1;n<=4;n++){const sh=sheets.buildSheet(n),file=path.join(__dirname,'..
 assert.strictEqual(rows,145);
 // AC-04: the 20 new verbs get verb-limit rows after promotion (keyed by Master ID, as in v2.70–v2.90).
 assert.strictEqual(drafts.prepare().drafts.filter(d=>/^V[123]$/.test(d.pos)).length,20);
-// Nothing is effective before the owner's decisions.
+// V300-REVIEW-SHEET-001–004 returned 2026-12-18: all 145 ACCEPT with notes; 33 entries take the owner's wording as given;
+// 6 changes (3 check waivers for owner wording that quotes Japanese, 3 search-only spellings) wait on
+// V300-VOCAB-CONFIRM-SHEET-001 and apply only once confirmed.
 const eff=require('../web/data/v300-effective-entries.js').prepare();
-assert.strictEqual(sheets.readStore().decisions.length,0);assert.strictEqual(eff.accepted,0);
-console.log('PASS: v3.00 selection: all 1,619 spec2 candidates judged; 145 selected (9.0%); 145 drafts, 0 blocked, 4 review sheets issued; nothing learner-facing');
+assert.strictEqual(sheets.readStore().decisions.length,145);assert.ok(sheets.readStore().decisions.every(d=>d.decision==='ACCEPT'&&d.ownerNote&&d.reviewDate==='2026-12-18'));
+assert.strictEqual(eff.accepted,145);assert.strictEqual(eff.revisedByNote,33);assert.strictEqual(eff.checks.blocked,0);
+const notes=require('../web/data/v300-owner-note-revisions.js'),vc=require('../web/data/v300-confirm-sheets.js');
+assert.strictEqual(notes.CONFIRM.length,6);assert.strictEqual(vc.readStore().decisions.length,0);
+const byH=h=>eff.entries.find(x=>x.headword===h);
+assert.strictEqual(byH('手荷物').example.japanese,'この便では、手荷物は一つまで機内に持ち込めます。');
+assert.strictEqual(byH('横幅').example.kana,'この つくえは よこはばが ひゃくにじゅうセンチ あります。');
+assert.strictEqual(byH('氷点下').meanings['zh-TW'],'零下；低於冰點（氣溫）');assert.strictEqual(byH('母方').example['zh-TW'],'我外公住在九州。');
+assert.strictEqual(byH('後々').meanings.en,'later on; in the future; in due course');
+// Pending: the confirmation rows keep the draft until confirmed.
+assert.deepStrictEqual(byH('竜巻').pendingConfirmation,['V300-REVIEW-SHEET-001#34']);assert.strictEqual(byH('竜巻').searchSpelling,null);
+assert.ok(!/見慣れない/.test(byH('見慣れる').meanings.en));
+const t=R.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V300-VOCAB-CONFIRM-SHEET-001.csv'),'utf8')).filter(r=>r.length>1);
+assert.deepStrictEqual(t.slice(1).map(r=>r[2]),notes.CONFIRM.map(c=>c.ref));
+console.log('PASS: v3.00 selection: all 1,619 spec2 candidates judged; 145 selected (9.0%); 145 drafts; owner decisions imported (145 ACCEPT, 33 revised by note, 6 awaiting V300-VOCAB-CONFIRM-SHEET-001); nothing learner-facing');

@@ -3839,3 +3839,32 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - Promotion from V006413 (needs owner authorization).
   - Verb-limit rows for the 20 new verbs (after promotion, keyed by Master ID, as in v2.70–v2.90).
 - **Test:** `tests/v300-selection.test.js` (registered). `npm run test:ci` passes, 440/440.
+
+## v3.00 — V300-REVIEW-SHEET-001 to 004 imported (owner 2026-12-18)
+
+- **Owner:** "The sheets are done." All 145 rows are ACCEPT, each with a binding note. Imported with `scripts/v300-review-sheets.js import` (dated 2026-12-18).
+- **REVIEW** (`web/data/v300-owner-note-revisions.js`): 33 entries take the owner's replacement wording as given. Only the "; " or ". " that separates a value from the rest of the note is dropped. Notable changes:
+  - 手荷物 and 追加料金: examples tied to a specific flight or weight limit, rather than a universal rule.
+  - 錠剤 and 不健康: neutral examples with no dosing instruction or health claim.
+  - 横幅: 120センチ is read ひゃくにじゅうセンチ.
+  - 氷点下: 零下, not the ambiguous 零度以下.
+  - 母方: 我外公, since 母方の祖父 names the side.
+  - 昼飯: "traditionally masculine-sounding, but not restricted to men".
+  - 裏道: no longer equated with 捷徑.
+  - 後々: "far ahead" removed.
+- **CONFIRM:** V300-VOCAB-CONFIRM-SHEET-001 issued (6 rows):
+  - three check waivers for owner wording that quotes Japanese inside a translation (見慣れる, 澄ます, キャラ);
+  - 龍巻 as search-only (the note says "recognition/search only");
+  - 釣銭 and メモリカード proposed as search-only spellings (the notes say "if supported" and "if search support is desired").
+
+  An in-memory simulation (no decision store written) confirmed that all six apply with 0 blocked. None of the three spellings is a Master spelling.
+- **No change** where the notes confirm or clarify the draft:
+  - the 7 same-kana pairs stay separate entries, as the owner notes say identical reading is not identity;
+  - the kana headwords keep their kanji as the displayed alternate (たけのこ／筍, ゆする／揺する, とかす／梳かす, しろくま／白熊, かといって, いっそのこと);
+  - そうしたら keeps 然うしたら search-only;
+  - 何歳 stays N5 and 自己紹介 N4.
+- **For later:**
+  - **GUIDANCE (11 notes, for usage notes):** 逃す/逃がす, 吹き飛ぶ/吹き飛ばす, 焦がす/焦げる, 昼飯 versus 昼ご飯/昼食, 星占い versus 占星術, ホット and とかす versus their homophones, among others.
+  - **色とりどり:** a drill safeguard after promotion. The owner asks that attributive drills not force な (色とりどりの花 is the common form).
+  - **自体:** the owner notes that its suffix-like use after a noun should be documented.
+- **Check:** `npm run test:ci` passes, 440/440.
