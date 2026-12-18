@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v2.80.0 is the latest release; v2.90 is in development (sections below).
+Current status: v2.90.0 is the latest release (sections below).
 
 ### v1.50 integrated learning
 
@@ -344,13 +344,13 @@ Requirements baseline: `docs/requirements/v2.80-requirements.md` (approved 2026-
 - [x] R28-003 — Version identity 2.80.0 (2026-12-16).
 - [x] R28-004 — Release acceptance on `75d74599`; merged `75a59d6` (PR #113, after requirements PR #112), tag `v2.80.0`, GitHub Release 2026-12-16.
 
-## v2.90 — remaining noun-based N3 drills and the end of spec1 ∪ gai1 (in development)
+## v2.90 — remaining noun-based N3 drills and the end of spec1 ∪ gai1 (released 2026-12-17)
 
 Requirements baseline: `docs/requirements/v2.90-requirements.md` (approved 2026-12-17; the owner approved every recommendation, OD-1 to OD-7). Scope: PERIOD and CAUSE noun classes and generators for the Nの forms of GP000043, 055 and 066; hearsay そうだ (GP000051) inside the accepted Nによると frames; the remaining 1,340 spec1 ∪ gai1 candidates; usage notes from the v2.80 owner notes; a report-only note on the next vocabulary source; the CI switch to `npm run test:ci`.
 
 - [x] R29-001 — Requirements baseline approved (2026-12-17).
 - [x] R29-002 — Documentation alignment: README, roadmap, project memory describe v2.80.0 as released and v2.90 as current; draft release notes `docs/releases/v2.90.0.md` (2026-12-17).
-- [ ] F29-007 — Tooling: verifier on `feature/v2.90-*` (done 2026-12-17), CI on `npm run test:ci` (needs a token with the `workflow` scope), suite under 6 minutes.
+- [ ] F29-007 — Tooling: verifier on `feature/v2.90-*` (done); CI suite step 3 min 20 s (done); CI on `npm run test:ci` still open (needs a token with the `workflow` scope; carries over).
 - [x] F29-001 — PERIOD, FAVOURABLE_CAUSE and UNFAVOURABLE_CAUSE noun classes: 85 rows accepted (V290-NOUN-CLASS-SHEET-001 to 003, 2026-12-17).
 - [x] F29-002 — Generators for the Nの forms of GP000043, 055 and 066 (V290-GRAMMAR-SHEET-001 frames, V290-CONFIRM-SHEET-001 renderings; HT000078 revision live).
 - [x] F29-003 — Hearsay そうだ in the accepted Nによると frames (167 noun drills across the four patterns).
@@ -358,4 +358,4 @@ Requirements baseline: `docs/requirements/v2.90-requirements.md` (approved 2026-
 - [x] F29-005 — Usage notes from the v2.80 owner notes: UN000697–UN000720 (V290-USAGE-SHEET-001).
 - [x] F29-006 — Next vocabulary source: options note (`docs/studies/v290-vocabulary-source-options.md`, report only).
 - [x] R29-003 — Version identity 2.90.0 (owner approval 2026-12-17).
-- [ ] R29-004 — Release acceptance (release PR open; merges, tag and GitHub Release need owner approval).
+- [x] R29-004 — Release acceptance on `df15ade`; merged `d8940f9` (PR #116, after requirements PR #115), tag `v2.90.0`, GitHub Release 2026-12-17.
