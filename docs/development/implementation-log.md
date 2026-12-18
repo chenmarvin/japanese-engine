@@ -3744,3 +3744,32 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Documentation:** README, roadmap and `PROJECT_MEMORY.md` describe v2.90.0 as released and v3.00 as in development. Draft release notes are in `docs/releases/v3.00.0.md`.
 - **F30-007:** `scripts/v170-verify-local.js` accepts `feature/v3.00-*` (AC-F30-007-01). GitHub CI already runs on every PR into `main`, so the workflow needs no change. The `test:ci` switch still needs the `workflow` scope.
 - **Check:** `npm run test:ci` passes, 437/437 in 98 s.
+
+## v3.00 — context items, Help contrast and usage notes; six owner sheets issued (2026-12-18)
+
+- **F30-001, context items** (`web/data/v300-context-items.js`): 100 items, 25 per pattern, for GP000050 ようだ, 056 はずだ, 057 らしい and 065 わけではない.
+  - **What an item holds:** a context sentence (in Japanese, Traditional Chinese and English), the words before the clause, a Master word and a plain form. The forms are non-past, past, negative, past negative and ている.
+  - **How the clause is built:** it comes from the engine that owns the form: the Conjugation Engine (CF001/005/003/007, or CF009 + いる), the Adjective Engine, or the Noun-copula Engine for past and negative nouns. No form is hand-written.
+  - **Attachment:** a noun takes の before ようだ and はずだ, nothing before らしい, and という before わけではない (the usual form per HT000124). A na-adjective takes な, except before らしい, where it uses the stem. ようだ items also accept みたいです.
+  - **Coverage:** all five forms and all six parts of speech (V1, V2, V3, A-i, A-na, N) are used.
+  - **Drafting rules applied:** durations in digits; no そうです inside a らしい context; 祖父／祖母 kept side-neutral in the Chinese.
+  - **Words avoided:** 詰まらない (Master's spelling is the rarely-written kanji) and 辞める (not in Master).
+- **F30-006, Help** (`web/data/v300-help.js`):
+  - None of HT000109/115/116/124 says the pattern is "not generated".
+  - Three topics already state their contrast: the simile use (天使のようです), the 男らしい suffix, and 行かない vs 行かないわけではない.
+  - HT000115 gets one appended sentence per language contrasting はずだ with わけだ, worded as a tendency. わけだ is explained, not drilled.
+- **F30-005, usage notes** (`web/data/v300-usage-notes.js`, `v300-usage-note-drafts.js`, `scripts/v300-usage-notes.js`):
+  - **Pool:** 131 notes, by the F28-006 screen over the V290 review, vocabulary-confirmation, noun-class, frame, renderings and verb-limit stores, plus the 21 review notes matching the v2.90 GUIDANCE pattern.
+  - **Drafted:** 35 notes, UN000721–UN000755, citing 46 pool notes. The other 85 have recorded reasons: gloss, spelling, part of speech, conjugation, drill, rendering or Help.
+  - **Yield:** above the 15–25 estimate, because the GUIDANCE notes and the verb-limit sheet added teaching points. Examples: ご覧ください, かむ vs 噛む, 顔を出す.
+  - **Coverage check:** no existing note covered any drafted word.
+- **Sheets issued** (`scripts/v300-sheets.js issue`, `scripts/v300-usage-notes.js sheet`):
+  - V300-CONTEXT-SHEET-001 to 004 (25 rows each, one per pattern);
+  - V300-HELP-SHEET-001 (2 rows);
+  - V300-USAGE-SHEET-001 (35 rows).
+
+  The Help and usage drafts were regenerated once before issue, so that the sheets carry the final snapshots.
+- **Test:** `tests/v300-sheets.test.js` (registered).
+  - It rebuilds every clause independently from the engines, and pins the attachment rules, the pool counts and the sheet snapshots.
+  - It also checks that nothing is live: the Grammar Engine, Help and `index.html` are untouched, and the four patterns stay detection-only.
+- **Check:** `npm run test:ci` passes, 438/438.
