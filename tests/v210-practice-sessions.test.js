@@ -75,6 +75,7 @@ assert(gi.some(i=>GEN.includes(i.grammarPatternId)),'N3 patterns are allocated')
 for(const i of gi){const v=byId.get(i.vocabularyId);assert('grammarVariant' in i);
  if(GEN.includes(i.grammarPatternId)){assert(g.V210_VARIANTS[i.grammarPatternId].includes(i.grammarVariant));g.apply(v,i.grammarPatternId,{limits,variant:i.grammarVariant});
   assert(['V1','V2','V3'].includes(v.pos)||(i.grammarPatternId==='GP000047'&&['A-i','A-na'].includes(v.pos)),v.japanese);}
+ else if(g.V300_IDS.includes(i.grammarPatternId)){assert(g.V300_VARIANTS[i.grammarPatternId].includes(i.grammarVariant));assert.strictEqual(g.apply(v,i.grammarPatternId,{variant:i.grammarVariant}).frameId,i.grammarVariant);}// v3.00: context items
  else assert.strictEqual(i.grammarVariant,null);
  if(v.pos==='N')assert(!GEN.includes(i.grammarPatternId));}
 assert.deepStrictEqual(ps.restore(M,JSON.parse(JSON.stringify(on))),{...ps.restore(M,JSON.parse(JSON.stringify(on)))});
@@ -124,8 +125,8 @@ function loadBrowser(){
 const b=loadBrowser();
 b.node('#practiceGrammar').onclick();
 const options=[...b.node('#practice').innerHTML.matchAll(/<option value="(GP\d{6})"/g)].map(m=>m[1]);
-for(const id of GEN)assert(options.includes(id),'Practice offers '+id);for(const id of DET)assert.strictEqual(options.includes(id),g.V280_IDS.includes(id)||g.V290_IDS.includes(id),'Practice offers '+id+' only if v2.80 or v2.90 generates it');
-assert.strictEqual(options.length,12+9+10+5+4+g.V280_IDS.length+g.V290_IDS.length,'v2.20 adds ten generative N5/N4 patterns; v2.30 adds five N3 patterns; v2.50 four more');
+for(const id of GEN)assert(options.includes(id),'Practice offers '+id);for(const id of DET)assert.strictEqual(options.includes(id),g.V280_IDS.includes(id)||g.V290_IDS.includes(id)||g.V300_IDS.includes(id),'Practice offers '+id+' only if v2.80, v2.90 or v3.00 generates it');
+assert.strictEqual(options.length,12+9+10+5+4+g.V280_IDS.length+g.V290_IDS.length+g.V300_IDS.length,'v2.20 adds ten generative N5/N4 patterns; v2.30 adds five N3 patterns; v2.50 four more');
 for(const id of [...GEN,...g.V220_IDS]){
  b.node('#practiceGrammarPattern').value=id;b.node('#practiceGrammarPattern').onchange();
  const h=b.node('#practice').innerHTML;assert(h.includes('<span class="chip">'+id+'</span>'),id);

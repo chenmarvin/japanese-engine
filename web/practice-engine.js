@@ -29,16 +29,21 @@ function createGrammarRecall(vocabulary,grammar,patterns,patternId,locale='zh-TW
   const pattern=patterns.getById(patternId);if(!pattern)throw new Error('unknown grammar pattern');
   const generated=options?grammar.apply(vocabulary,patternId,options):grammar.apply(vocabulary,patternId),label=locale==='en'?pattern.labelEn:pattern.labelZhTW;
   // v2.20 F22-006: the generative N5/N4 patterns carry variants the same way.
-  const variants=(grammar.V210_VARIANTS&&grammar.V210_VARIANTS[patternId])||(grammar.V220_VARIANTS&&grammar.V220_VARIANTS[patternId])||(grammar.V230_VARIANTS&&grammar.V230_VARIANTS[patternId])||(grammar.V250_VARIANTS&&grammar.V250_VARIANTS[patternId])||(grammar.V280_IDS&&grammar.V280_IDS.includes(patternId)?grammar.V280_VARIANTS[patternId]:undefined)||(grammar.V290_IDS&&grammar.V290_IDS.includes(patternId)?grammar.V290_VARIANTS[patternId]:undefined),variant=options&&options.variant||null;
+  const variants=(grammar.V210_VARIANTS&&grammar.V210_VARIANTS[patternId])||(grammar.V220_VARIANTS&&grammar.V220_VARIANTS[patternId])||(grammar.V230_VARIANTS&&grammar.V230_VARIANTS[patternId])||(grammar.V250_VARIANTS&&grammar.V250_VARIANTS[patternId])||(grammar.V280_IDS&&grammar.V280_IDS.includes(patternId)?grammar.V280_VARIANTS[patternId]:undefined)||(grammar.V290_IDS&&grammar.V290_IDS.includes(patternId)?grammar.V290_VARIANTS[patternId]:undefined)||(grammar.V300_IDS&&grammar.V300_IDS.includes(patternId)?grammar.V300_VARIANTS[patternId]:undefined),variant=options&&options.variant||null;
   let hint=variants&&variants.length>1&&!V230_HINTS[patternId]&&!generated.frameId?' · '+VARIANT_LABELS[variant||'default'][locale==='en'?'en':'zh']:'';
   // v2.30 F23-003: ～てほしい and ～ところだ name the target shape of each variant; their answers are polite (～です).
   if(V230_HINTS[patternId]){const x=V230_HINTS[patternId][variant||'default'];if(!x)throw new Error('Unsupported variant '+variant+' for '+patternId);hint=' · '+x[locale==='en'?'en':'zh'];}
   if(V250_HINTS[patternId])hint=' · '+V250_HINTS[patternId][locale==='en'?'en':'zh'];
   // v2.80 F28-004 (AC-F28-004-04): the frame names the target shape, with its accepted translation.
   if(generated.frameId)hint=' · '+generated.hintJa+'（'+(locale==='en'?generated.translationEn:generated.translationZhTW)+'）';
+  // v3.00 F30-002 (AC-F30-002-03; owner notes on V300-CONTEXT-SHEET-001/003): a context item shows its situation, the target
+  // shape and the accepted meaning; the prompt names the pattern being practised (GP000065 with the owner's pattern line), and
+  // みたいです is accepted for ようだ items.
+  if(generated.contextItem)hint=' · '+generated.contextJa+' → '+generated.hintJa+'（'+(locale==='en'?generated.translationEn:generated.translationZhTW)+'）';
+  const patternText=generated.contextItem&&generated.promptPattern?generated.promptPattern:pattern.patternJa,alternates=generated.contextItem?generated.alternates:[];
   // v2.20 owner correction (GP000016-answerForms): ～てくれる／～てくれます names the form asked for.
   if(patternId==='GP000017')hint=' · '+(options&&options.polite?(locale==='en'?'polite form (～てくれます)':'丁寧形（～てくれます）'):(locale==='en'?'plain form (～てくれる)':'普通形（～てくれる）'));
-  return Object.freeze({type:'grammar-recall',vocabularyId:vocabulary.id,grammarPatternId:pattern.id,inputFormId:generated.inputFormId||null,...(variants?{grammarVariant:variant}:{}),prompt:`${vocabulary.japanese} → ${pattern.patternJa} · ${label}${hint}`,answer:generated.surface,acceptedAnswers:Object.freeze([...new Set([generated.surface,generated.reading].filter(Boolean))])});
+  return Object.freeze({type:'grammar-recall',vocabularyId:vocabulary.id,grammarPatternId:pattern.id,inputFormId:generated.inputFormId||null,...(variants?{grammarVariant:variant}:{}),prompt:`${vocabulary.japanese} → ${patternText} · ${label}${hint}`,answer:generated.surface,acceptedAnswers:Object.freeze([...new Set([generated.surface,generated.reading,...alternates].filter(Boolean))])});
 }
 function check(exercise,response){if(!exercise||!Array.isArray(exercise.acceptedAnswers))throw new Error('invalid exercise');const actual=normalize(response);return Object.freeze({correct:exercise.acceptedAnswers.some(x=>normalize(x)===actual),expected:exercise.answer,response:String(response??'')});}
 return Object.freeze({normalize,createVocabularyRecall,createMorphologyRecall,createGrammarRecall,check});

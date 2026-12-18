@@ -3795,3 +3795,20 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - Result: 32 notes accepted.
 - **Not live yet:** the generators, Help and usage notes are not wired into the page. That comes with F30-002/003.
 - **Test:** `tests/v300-sheets.test.js` now pins the imported state.
+
+## v3.00 — F30-002/003/006: clause-pattern generators wired (2026-12-18)
+
+- **Bundles:** `scripts/v300-sheets.js browser` writes `web/data/v300-clause-patterns-browser.js` (the 100 accepted items, with endings, noun particles, Help topics and the owner's GP000065 pattern line) and `web/data/v300-help-browser.js` (the accepted HT000115 rows). `scripts/v300-usage-notes.js browser` writes `web/data/v300-usage-notes-browser.js` (32 notes; the 3 held notes are left out).
+- **Grammar Engine** (`web/grammar-engine.js`, `V300_IDS`, `V300_VARIANTS`, `V300_HELP`, `applyV300`):
+  - The variant is the item ID. A word with no accepted item is refused.
+  - The clause is rebuilt from controlled output only: CF001/003/005/007, CF009 + いる for ている, Adjective Engine forms, or the noun with its particle (の for ようだ／はずだ, none for らしい, という for わけではない). The full sentence must equal the accepted one, or the drill is refused.
+  - The result carries the context, the shape hint (前文～ようです), both translations, the pattern line for GP000065 and, for ようだ, the みたいです alternative.
+  - The items are not part of `applyAll`, the default outputs.
+- **Practice** (`web/practice-engine.js`): a context item's prompt shows the situation, the shape and the meaning, and names the target pattern, as the owner notes asked. みたいです and its reading are accepted for GP000050.
+- **Wiring:** Rule Explanations (the pattern's Help topic HT000109/115/116/124), Planned Sessions (N3 option only), app.js (manual Practice choices and session exercises), help-topics.js (the HT000115 revision) and index.html (three bundles after their v2.90 counterparts; the existing cache keys are kept, as in v2.90).
+- **Registry:** `generation` for GP000050/056/057/065 changes from detection-only to generative. No pattern is marked detection-only now.
+  - Note for AC-F30-002-05: 14 early N5/N4 patterns (GP000007–010, 012, 013, 018–020, 027, 028, 032–034) never had a `generation` field or a generator. They are recognised in sentences only. `tests/v300-generators.test.js` lists them so the gap stays visible. All N3 patterns have a generator.
+- **Tests:**
+  - New `tests/v300-generators.test.js` (registered). Every item regenerates its accepted sentence and readings; it checks the refusals, prompts in both locales, the みたいです alternative, Rule Explanations, the live HT000115 text, N3-only allocation and session restore, and on the page: manual Practice for all four, recorded answers, session exercises, and 752 usage notes with the 3 held absent.
+  - Updated for four more generative patterns: v210/v230/v250 practice-session and engine tests, v230 detection, v280/v290 generators. `tests/v300-sheets.test.js` now expects the patterns generative and the HT000115 text live, and checks that the page reads only the generated bundles.
+- **Check:** `npm run test:ci` passes, 439/439.

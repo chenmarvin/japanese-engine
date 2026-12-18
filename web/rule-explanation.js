@@ -83,9 +83,10 @@
     // variant) from the accepted v2.80 tables; the explanation is the pattern's existing Help topic (HT000076, 077, 112, 113,
     // 118, 119).
     // v2.90 F29-002/003: GP000043, 051, 055 and 066 the same way (Help topics HT000078, 110, 114, 125).
-    const v290=grammar.V290_IDS&&grammar.V290_IDS.includes(exercise.grammarPatternId);
-    if(v290||(grammar.V280_IDS&&grammar.V280_IDS.includes(exercise.grammarPatternId))){
-      const id=exercise.grammarPatternId,variant=exercise.grammarVariant||null,VAR=v290?grammar.V290_VARIANTS:grammar.V280_VARIANTS,HELP=v290?grammar.V290_HELP:grammar.V280_HELP;
+    // v3.00 F30-002: GP000050, 056, 057 and 065 the same way; the variant is the context item (Help topics HT000109, 115, 116, 124).
+    const v290=grammar.V290_IDS&&grammar.V290_IDS.includes(exercise.grammarPatternId),v300=grammar.V300_IDS&&grammar.V300_IDS.includes(exercise.grammarPatternId);
+    if(v300||v290||(grammar.V280_IDS&&grammar.V280_IDS.includes(exercise.grammarPatternId))){
+      const id=exercise.grammarPatternId,variant=exercise.grammarVariant||null,VAR=v300?grammar.V300_VARIANTS:v290?grammar.V290_VARIANTS:grammar.V280_VARIANTS,HELP=v300?grammar.V300_HELP:v290?grammar.V290_HELP:grammar.V280_HELP;
       if(!vocabulary||!vocabulary.id||exercise.vocabularyId!==vocabulary.id||typeof exercise.answer!=='string')return unavailable();
       if(variant!==null&&!(VAR[id]||[]).includes(variant))return unavailable();
       let generated;

@@ -367,11 +367,11 @@ Requirements baseline: `docs/requirements/v3.00-requirements.md` (approved 2026-
 - [x] R30-001 — Requirements baseline approved (2026-12-18).
 - [x] R30-002 — Documentation alignment: README, roadmap, project memory describe v2.90.0 as released and v3.00 as current; draft release notes `docs/releases/v3.00.0.md` (2026-12-18).
 - [ ] F30-007 — Tooling: verifier on `feature/v3.00-*` (done 2026-12-18), CI on `npm run test:ci` (needs a token with the `workflow` scope), suite under 6 minutes.
-- [ ] F30-001 — Context items for the clause patterns (V300-CONTEXT-SHEET, one per pattern).
-- [ ] F30-002 — Generators for GP000050, 056, 057 and 065 (V300-CONFIRM-SHEET renderings).
-- [ ] F30-003 — The new patterns in Practice, Rule Explanations and the N3 option; default sessions unchanged.
+- [x] F30-001 — Context items for the clause patterns (V300-CONTEXT-SHEET-001 to 004, 100 items, owner ACCEPT 2026-12-18).
+- [x] F30-002 — Generators for GP000050, 056, 057 and 065 from the accepted items (no V300-CONFIRM-SHEET needed: every rendering change was owner wording).
+- [x] F30-003 — The new patterns in Practice, Rule Explanations and the N3 option; default sessions unchanged (`tests/v300-generators.test.js`).
 - [ ] F30-004 — Everyday vocabulary from the spec2 rows (promotion needs owner authorization).
-- [ ] F30-005 — Usage notes from the v2.90 owner notes.
-- [ ] F30-006 — Help contrasts for HT000109, 115, 116 and 124 (V300-HELP-SHEET-001).
+- [ ] F30-005 — Usage notes from the v2.90 owner notes (32 live from UN000721; 3 await V300-USAGE-CONFIRM-SHEET-001).
+- [ ] F30-006 — Help contrasts for HT000109, 115, 116 and 124 (V300-HELP-SHEET-001; the HT000115 はずだ／わけだ contrast is live).
 - [ ] R30-003 — Version identity 3.00.0 (needs owner approval).
 - [ ] R30-004 — Release acceptance.

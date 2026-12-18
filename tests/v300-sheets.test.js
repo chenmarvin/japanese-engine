@@ -11,7 +11,7 @@ const byId=new Map(M.entries.map(e=>[e.id,e]));
 // F30-001: 25 items per pattern (AC-F30-001-03), each a released Master word in a form its engine produces.
 const items=cx.rows();assert.strictEqual(items.length,100);
 const P=['GP000050','GP000056','GP000057','GP000065'];
-for(const p of P){assert.strictEqual(items.filter(r=>r.patternId===p).length,25,p);assert.strictEqual(gp.getById(p).generation,'detection-only',p+' stays detection-only until F30-002');}
+for(const p of P){assert.strictEqual(items.filter(r=>r.patternId===p).length,25,p);assert.strictEqual(gp.getById(p).generation,'generative',p+' is generated from the accepted items (F30-002, tests/v300-generators.test.js)');}
 assert.strictEqual(new Set(items.map(r=>r.id)).size,100);
 for(const r of items){
  const v=byId.get(r.masterId);assert(v&&v.id<='V006412',r.id);assert(cx.FORMS.includes(r.form),r.id);
@@ -45,7 +45,7 @@ assert.deepStrictEqual(help.rows().map(r=>r.topicId+':'+r.field),['HT000115:summ
 for(const r of help.rows()){assert(r.to.startsWith(r.from),r.field);assert(/わけだ/.test(r.to));}
 const H=require('../web/help-topics.js').topics,topic=id=>H.find(t=>t.id===id);
 assert(/天使のようです/.test(topic('HT000109').summaryEn)&&/男らしい/.test(topic('HT000116').summaryEn)&&/行かないわけではない/.test(topic('HT000124').summaryEn));
-assert(!/わけだ/.test(topic('HT000115').summaryEn),'not live before the owner accepts it');
+assert(/わけだ/.test(topic('HT000115').summaryEn),'live once accepted (F30-006, with the GP000056 generator)');
 // F30-005: the pool is the F28-006 screen over the v2.90 sheets plus the GUIDANCE review notes; every note is accounted for.
 const p=usage.prepare();
 assert.deepStrictEqual([p.guidanceNotes,p.covered,p.notDrafted,p.undrafted,p.records.length],[131,46,85,0,35]);
@@ -80,9 +80,11 @@ const s=cx.prepareSheet({number:99,source:cx.empty(),size:25,part:0});
 assert.throws(()=>cx.importSheet(cx.toCsv({...s,rows:s.rows.map(r=>({...r,owner_decision:'REVISE'}))}),{reviewDate:'2026-12-18',source:cx.empty()}),/REVISE needs owner_note/);
 const ok=cx.importSheet(cx.toCsv({...s,rows:s.rows.map(r=>({...r,owner_decision:'ACCEPT'}))}),{reviewDate:'2026-12-18',source:cx.empty()});
 assert.strictEqual(ok.entries.length,25);assert.strictEqual(cx.effective({schema:cx.SCHEMA,decisions:ok.entries}),null,'null until every row is decided');
-// Master, the Grammar Engine and the page are untouched.
+// Master is untouched (promotion is F30-004). The Grammar Engine, page and Help read only the generated bundles, never the
+// sheet modules or decision stores (wiring: tests/v300-generators.test.js).
 assert.strictEqual(M.entries.length,C.count);
-for(const f of ['grammar-engine.js','index.html','help-topics.js'])assert(!/v300/.test(fs.readFileSync(path.join(__dirname,'..','web',f),'utf8')),f);
+for(const f of ['grammar-engine.js','index.html','help-topics.js']){const src=fs.readFileSync(path.join(__dirname,'..','web',f),'utf8');
+ assert(!/v300-(context-items|help|usage-notes|owner-[a-z-]+)\.js(on)?['"?]/.test(src),f);assert(/v300-[a-z-]+-browser\.js/.test(src),f);}
 // Owner decisions 2026-12-18: all six sheets returned, every row ACCEPT with a note (137 rows).
 for(const t of [cx,help]){const h=t.history();assert(h.length&&h.every(e=>e.decision==='ACCEPT'&&e.ownerNote&&e.reviewDate==='2026-12-18'));}
 assert.strictEqual(cx.history().length,100);assert.strictEqual(help.history().length,2);
@@ -106,4 +108,4 @@ const live=new Map(usage.accepted().map(n=>[n.usageId,n]));for(const id of held)
 assert(/sound length as well as intonation/.test(live.get('UN000741').en)&&/unopened/.test(live.get('UN000732').en)&&/起こす/.test(live.get('UN000744').en));
 assert.strictEqual(live.get('UN000755').en,rec('雷').en,'UN000755: Chinese only');assert(/雷電現象/.test(live.get('UN000755').zhTW));
 assert.strictEqual(read('V300-USAGE-CONFIRM-SHEET-001.csv').length-1,3);
-console.log('PASS: v3.00 sheets: 100 context items (25 per clause pattern, engine-built clauses), 2 Help rows, 35 usage notes from 131 pool notes; owner decisions imported (137 ACCEPT), 3 usage notes held for confirmation; nothing wired into the page yet');
+console.log('PASS: v3.00 sheets: 100 context items (25 per clause pattern, engine-built clauses), 2 Help rows, 35 usage notes from 131 pool notes; owner decisions imported (137 ACCEPT), 3 usage notes held for confirmation');

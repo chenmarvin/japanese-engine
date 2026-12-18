@@ -11,7 +11,7 @@ const v230=gp.patterns.slice(48);
 assert.deepStrictEqual(v230.map(p=>p.key),deferred.map(c=>c.key));
 assert.deepStrictEqual(v230.map(p=>p.id),Array.from({length:20},(_,i)=>'GP'+String(49+i).padStart(6,'0')));
 assert.strictEqual(gp.patterns.length,68);
-for(const p of v230){assert.strictEqual(p.jlpt,'N3');assert.strictEqual(p.curriculumLevel,'N3-provisional');assert.strictEqual(p.generation,['saseteKudasai','zuNi','taBakari','teHoshii','tokoroDa','uchiNi','baHodo','tabiNi','saichuuNi'].includes(p.key)||require('../web/grammar-engine.js').V280_IDS.includes(p.id)||require('../web/grammar-engine.js').V290_IDS.includes(p.id)?'generative':'detection-only');assert(p.labelZhTW&&p.labelEn&&p.patternJa);}
+for(const p of v230){assert.strictEqual(p.jlpt,'N3');assert.strictEqual(p.curriculumLevel,'N3-provisional');assert.strictEqual(p.generation,['saseteKudasai','zuNi','taBakari','teHoshii','tokoroDa','uchiNi','baHodo','tabiNi','saichuuNi'].includes(p.key)||require('../web/grammar-engine.js').V280_IDS.includes(p.id)||require('../web/grammar-engine.js').V290_IDS.includes(p.id)||require('../web/grammar-engine.js').V300_IDS.includes(p.id)?'generative':'detection-only');assert(p.labelZhTW&&p.labelEn&&p.patternJa);}
 // v2.80 F28-004 changes only the generation field of GP000041/042 (detection-only → generative); the pin is unchanged.
 // v2.90 F29-002 does the same for GP000043.
 const V280G=[...require('../web/grammar-engine.js').V280_IDS,...require('../web/grammar-engine.js').V290_IDS],asBefore=gp.patterns.slice(0,48).map(p=>V280G.includes(p.id)?(assert.strictEqual(p.generation,'generative',p.id),{...p,generation:'detection-only'}):p);
