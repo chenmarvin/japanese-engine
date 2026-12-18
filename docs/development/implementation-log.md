@@ -3967,3 +3967,13 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - `v270-base-patterns`: 360 verbs, 1,717 pairs. The earlier pins are kept and the table is re-pinned.
   - `v300-verb-limits` checks the exclusion.
 - **Check:** `npm run test:ci` passes, 442/442. The default-session pins are unchanged.
+
+## v3.00 — R30-004 release acceptance (2026-12-18)
+
+- **Owner approval:** "Approve" to R30-004 release acceptance and opening the release PR (no merge).
+- **Release candidate:** `3f888a7` (version 3.00.0).
+- **`npm test` (serial):** 442 commands, all pass, 5 min 11 s locally. **`npm run test:ci`:** 442/442.
+- **Local verifier:** `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at 3f888a74cbf659ea0ca7f14c948be8eb203c0b45").
+- **Release notes:** `docs/releases/v3.00.0.md` is complete. Its overview states the limit: no pattern is detection-only and every N3 pattern has a generator, but 14 early N5/N4 patterns have none.
+- **Open:** AC-F30-007 (CI on `npm run test:ci`) needs the `workflow` scope.
+- **Next:** the merges (release PR and requirements PR #118), tag `v3.00.0` and the GitHub Release each need explicit owner approval.
