@@ -3946,3 +3946,13 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Check:** `npm run test:ci` passes.
 - **Still needed, each with its own approval:** R30-004 release acceptance, the merges (PR #118 and the release PR), the tag and the GitHub Release.
 - **Still open:** F30-006 Help contrasts (HT000109/116/124) and F30-007 CI on `test:ci`.
+
+## v3.00 — F30-006 closed (check, 2026-12-18)
+
+- **Status:** V300-HELP-SHEET-001 was accepted 2026-12-18 and the HT000115 contrast is live. The roadmap box had stayed open, so it is ticked now.
+- **Re-check:** HT000109, HT000116 and HT000124 were checked against the 100 accepted drill items (AC-F30-006-01/02).
+  - None says the pattern is not generated, or describes only detection.
+  - The noun items read as inferences in their contexts: 留守のようです, 風邪らしい, 休みらしい, 病気というわけではない. They do not read as the 男らしい suffix, which HT000116 already sets apart.
+  - The simile use (HT000109) and 行かない／行かないわけではない (HT000124) are already stated.
+  - No new Help row is needed, and no Help ID changed (AC-F30-006-03).
+- **Still open, an owner decision:** whether 澄ます (V006511) and とかす (V006540) lose base drills GP000001–006, as かむ did.
