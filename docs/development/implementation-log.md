@@ -3821,3 +3821,21 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **New mechanism (first ACCEPT with a correction on a confirmation sheet):** `CONFIRMED_PROPOSAL` in `web/data/v300-usage-note-revisions.js` keeps the wording the owner confirmed on the sheet. `v300-usage-confirm.js` takes the snapshot from it, so the recorded ACCEPT still matches, while the live text is the owner's correction. Owner wording needs no further confirmation.
 - **Result:** no note held. All 35 usage notes UN000721–UN000755 are live (755 on the page). F30-005 is done.
 - **Tests:** `tests/v300-sheets.test.js` and `tests/v300-generators.test.js` updated. `npm run test:ci` passes, 439/439.
+
+## v3.00 — F30-004: spec2 vocabulary judged, drafted and issued (2026-12-18)
+
+- **Candidates** (`web/data/v300-selection.js`): the 1,621 unused Source006 rows that carry spec2 but neither spec1 nor gai1 (the v2.90 study's count), in Source006 order. Re-screened against Master V000001–V006412 (spelling, same JMdict entry, kana-written word), which removes 2 (憎い V000455, 幼子 V001778) and leaves 1,619. No earlier owner decision store names any pick as a headword.
+- **Judgement:** Claude (Opus 5.5) judged all 1,619 in order with the v2.20 codes (OD-5 a, no cap).
+  - **Selected:** 145 (9.0%), against the F29-006 estimate of about 124 (95% range 71–209). Levels: N3 143, N4 1 (自己紹介), N5 1 (何歳).
+  - **Skipped:** H 1,401, X 29, C 24, D 9, P 4, J 4, N 2, M 1 (お葬式 = 葬式).
+  - School-grammar terms were judged like other words: 主語, 母音 and 部首 are selected.
+  - All 12 rows the v2.60 study coded as selectable are selected.
+  - 7 picks marked "usually kana" take their kana headword (OD-3/OD-6): たけのこ, ゆする, とかす, しろくま, かといって, いっそのこと, そうしたら. Only 然うしたら is kept as a search-only spelling.
+- **Drafts** (`web/data/v300-entry-drafts.js`, `v300-drafts.js`): 145 complete entries, AI-drafted with the owner's drafting rules (Taiwan terms; "usually" rather than absolute claims; durations and counts in digits; register marked; kinship words that do not assume a side; hearsay kept apart from appearance).
+  - Shared v1.90 checks: 0 blocked. Six first drafts had kana inside a translation; they were reworded before issue.
+  - Informational flags shown on the sheets: SAME_KANA_MASTER 7 (線香/専攻, 糖分/当分, 厳禁/現金, 街灯/該当, 澄ます/済ます, ホット/ほっと, とかす/溶かす); BASIC_LEVEL_GAP 2.
+- **Review sheets** (`web/data/v300-review-sheets.js`, `scripts/v300-review-sheets.js`, the shared v2.20–v2.90 pipeline): V300-REVIEW-SHEET-001 to 004 (40/40/40/25 rows) issued. Owner notes, the confirmation sheets (V300-VOCAB-CONFIRM-SHEET-NNN) and effective entries use the same code as v2.90; their stores are empty.
+- **Not yet:**
+  - Promotion from V006413 (needs owner authorization).
+  - Verb-limit rows for the 20 new verbs (after promotion, keyed by Master ID, as in v2.70–v2.90).
+- **Test:** `tests/v300-selection.test.js` (registered). `npm run test:ci` passes, 440/440.
