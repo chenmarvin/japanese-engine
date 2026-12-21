@@ -4009,3 +4009,4 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - None of the 17 Help topics for these patterns says that a pattern is only recognised.
 - **Default sessions:** these are N5/N4 patterns, so OD-3 decides whether they join the default rotation (the v2.20 OD-5 precedent).
 - **Owner decisions:** OD-1 to OD-7 with Claude's recommendations. The draft needs owner approval.
+- **Approved 2026-12-21:** the owner answered "Yes": every recommendation, OD-1 to OD-7.
