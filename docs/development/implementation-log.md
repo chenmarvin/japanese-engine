@@ -3989,3 +3989,23 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **GitHub Release:** "Japanese Engine v3.00.0 — every N3 pattern drillable: clause-pattern drills and 145 spec2 words", from `docs/releases/v3.00.0.md` with the status set to Released.
 - **Docs:** README, roadmap, PROJECT_MEMORY and the release notes now describe v3.00.0 as released. This branch (`docs/v3.00.0-release-record`) needs owner approval to merge.
 - **Open:** CI on `npm run test:ci` (F30-007) needs the `workflow` scope. Fourteen early N5/N4 patterns have no generator.
+
+## v3.10 — requirements draft (2026-12-21)
+
+- **Owner:** "continue the implementation", after v3.00.0 was released and published on GitHub Pages.
+- **Draft:** `docs/requirements/v3.10-requirements.md` on branch `feature/v3.10-requirements`, baseline main @ `5e4c16f`.
+- **Theme:** every grammar pattern has a generator. The 14 early N5/N4 patterns without one are split by method:
+  - engine-built under an owner rule table: GP000007, 008, 009, 018, 019, 028;
+  - owner noun lists: GP000012, 020, 027;
+  - context items as in v3.00: GP000010, 013, 032, 033, 034.
+- **Other scope:**
+  - about 190 words from the 3,241 news1-only rows of Source006, which uses it up;
+  - usage notes from the 311 v3.00 owner notes;
+  - Help contrasts;
+  - the CI switch, carried over;
+  - the Pages site updated at release, with owner approval.
+- **Measurements behind the draft:**
+  - Detection over all 6,557 Core Examples finds the 14 patterns 1–26 times each, five of them only once.
+  - None of the 17 Help topics for these patterns says that a pattern is only recognised.
+- **Default sessions:** these are N5/N4 patterns, so OD-3 decides whether they join the default rotation (the v2.20 OD-5 precedent).
+- **Owner decisions:** OD-1 to OD-7 with Claude's recommendations. The draft needs owner approval.
