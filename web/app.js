@@ -74,7 +74,9 @@ function renderList(){
       v.meanings['zh-TW'],
       v.meanings.en,
       ...alternateSpellings(v).map(a=>a.spelling),
-      ...(v.searchSpellings||[])
+      ...(v.searchSpellings||[]),
+      // v3.10: owner-accepted search-only readings (data/v310-search-readings.js).
+      ...(((globalThis.JapaneseV310SearchReadings||{byMaster:{}}).byMaster[v.id])||[]).map(r=>r.reading)
     ].some(x=>normalizeSearchText(x).includes(q))
   );
 

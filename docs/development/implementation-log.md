@@ -4134,3 +4134,23 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - The same row proposes a search-only reading, ゆうべ, for V004465. It would change a v2.20 Master record, so it is not applied before the owner accepts it.
 - **Import incident:** the first import attempt wrote the 25 owner decisions to the store, then stopped because the dispositions were missing. The store was checked against the sheet (every row, decision, note and date matches), kept, and the browser file was rendered afterwards.
 - **Tests:** `tests/v300-generators.test.js` now counts the page's usage notes as 755 plus the live v3.10 notes. `npm run test:ci`: 445/445.
+
+## v3.10 — V310-USAGE-CONFIRM-SHEET-001 returned; F31-006 closed (2026-12-21)
+
+- **UN000780 (昨夜): ACCEPT.** The owner accepted the wording as proposed and approved ゆうべ as a search-only reading for V004465. Their conditions: keep 昨夜 and さくや, no merge, and no change to the display reading or drill answers. All 25 notes UN000756–UN000780 are live.
+- **How the search reading is applied:** V004465 is a promoted v2.20 record, so the reading goes in a new overlay,  (global ), which the vocabulary search in  reads. The Master record and the pinned batch are unchanged.
+- **Check:** in the real page (headless Chrome), searching ゆうべ returns 昨夜.
+- **Tests:** 
+> japanese-engine@3.00.0 test:ci
+> node scripts/run-tests.js
+
+[50/445] node tests/v170-reading-conflict-pending.test.js 1.9s
+[100/445] node tests/n4-source-remainder-003.test.js 0.1s
+[150/445] node tests/v180-adjective-conjugation.test.js 0.7s
+[200/445] node tests/n5-batch021.test.js 0.1s
+[250/445] node tests/n5-candidate-review-017.test.js 0.2s
+[300/445] node tests/sentence-learning-evidence.test.js 0.3s
+[350/445] node tests/v260-keigo.test.js 16.6s
+[400/445] node tests/v160-rule-explanation-grammar-teiru.test.js 0.2s
+
+445/445 registered commands passed with 8 jobs in 140s; slowest: 45.3s v170-ai-editorial-packet.test.js, 32.0s v170-ai-review-bundle.test.js, 21.5s v310-generators.test.js, 21.5s v170-practice-batches-interaction.test.js, 19.7s v170-ai-editorial-assessment-integration.test.js: 445/445. No V310 sheet is open.

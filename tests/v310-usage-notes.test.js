@@ -43,15 +43,17 @@ assert.strictEqual(rev.REVISIONS.filter(r=>r[1]==='TEXT_REVISED'&&!rev.CONFIRM.i
 // UN000780 (昨夜): wording Claude completed from a clarification stays hidden until V310-USAGE-CONFIRM-SHEET-001 is accepted.
 const uc=require('../web/data/v310-usage-confirm.js');
 assert.deepStrictEqual(rev.CONFIRM,['UN000780']);
-if(!uc.history().length){
- assert.deepStrictEqual([...uc.held()],['UN000780']);assert(!live.has('UN000780'));assert.strictEqual(live.size,24);
- const c=ratification.parseCsv(fs.readFileSync(path.join(root,'docs/reviews/owner-sheets/V310-USAGE-CONFIRM-SHEET-001.csv'),'utf8'));
- assert.deepStrictEqual(c[0],[...uc.COLUMNS]);assert.strictEqual(c.length,2);assert.strictEqual(c[1][2],'UN000780');
- assert(c[1][uc.COLUMNS.indexOf('change')].includes('search-only alternate reading'));
- // The ゆうべ search reading is only proposed: nothing in Master changes before the owner accepts it.
- assert(!JSON.stringify(require('../web/data/master-vocabulary.js').entries.find(v=>v.id==='V004465')).includes('ゆうべ'));
-}
+// 2026-12-21: V310-USAGE-CONFIRM-SHEET-001 returned, ACCEPT: the wording as proposed and ゆうべ as a search-only reading.
+assert.deepStrictEqual(uc.history().map(e=>[e.usageId,e.decision]),[['UN000780','ACCEPT']]);
+assert.deepStrictEqual([...uc.held()],[]);assert.strictEqual(live.size,25);
+{const r=rev.REVISIONS.find(x=>x[0]==='UN000780');assert.strictEqual(live.get('UN000780').zhTW,r[3]);assert.strictEqual(live.get('UN000780').en,r[4]);}
+// The search reading is an overlay: the Master record (headword 昨夜, reading さくや) is unchanged and nothing is merged.
+const sr=require('../web/data/v310-search-readings.js'),M=require('../web/data/master-vocabulary.js').entries,yesterday=M.find(v=>v.id==='V004465');
+assert.deepStrictEqual(sr.byMaster,{V004465:[{reading:'ゆうべ',ownerDecision:'V310-USAGE-CONFIRM-SHEET-001#1'}]});
+assert.deepStrictEqual([yesterday.japanese,yesterday.kana],['昨夜','さくや']);assert(!JSON.stringify(yesterday).includes('ゆうべ'));
+assert.strictEqual(M.filter(v=>v.kana==='ゆうべ').length,0);
+{const app=fs.readFileSync(path.join(root,'web/app.js'),'utf8');assert(app.includes('JapaneseV310SearchReadings'));}
 const b=require('../web/data/v310-usage-notes-browser.js').notes;
 assert.deepStrictEqual(Object.keys(b).sort(),[...live.keys()].sort(),'the browser file holds exactly the live notes');
-assert(fs.readFileSync(path.join(root,'web/index.html'),'utf8').includes('<script src="data/v300-usage-notes-browser.js?v=3000"></script><script src="data/v310-usage-notes-browser.js?v=3100"></script>'));
-console.log('PASS: v3.10 usage notes: 25 drafts (UN000756–UN000780) from 76 v3.00 pool notes (36 drafted, 40 with reasons); V310-USAGE-SHEET-001 returned (25 ACCEPT; 11 owner rewrites), 24 live; UN000780 awaits V310-USAGE-CONFIRM-SHEET-001');
+assert(fs.readFileSync(path.join(root,'web/index.html'),'utf8').includes('<script src="data/v300-usage-notes-browser.js?v=3000"></script><script src="data/v310-usage-notes-browser.js?v=3100"></script><script src="data/v310-search-readings.js?v=3100"></script>'));
+console.log('PASS: v3.10 usage notes: 25 drafts (UN000756–UN000780) from 76 v3.00 pool notes (36 drafted, 40 with reasons); V310-USAGE-SHEET-001 returned (25 ACCEPT; 11 owner rewrites), UN000780 confirmed on V310-USAGE-CONFIRM-SHEET-001; 25 live; ゆうべ finds 昨夜');

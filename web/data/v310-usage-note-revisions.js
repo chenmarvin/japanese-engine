@@ -61,5 +61,7 @@ const REVISIONS=Object.freeze([
 const CONFIRM=Object.freeze(['UN000780']);
 // Proposals that ride on a confirmation row but change something other than the note text.
 const CONFIRM_EXTRA=Object.freeze({UN000780:'Also proposed: searching ゆうべ finds 昨夜 (V004465) as a search-only alternate reading. The reading stays さくや; no entries are merged.'});
+// 2026-12-21: V310-USAGE-CONFIRM-SHEET-001 returned, ACCEPT: the UN000780 wording as proposed, and ゆうべ as a search-only
+// reading for V004465 (data/v310-search-readings.js; headword 昨夜 and reading さくや kept, no merge, drill answers unchanged).
 const CONFIRMED_PROPOSAL=Object.freeze({});
 module.exports=Object.freeze({REVISIONS,CONFIRM,CONFIRM_EXTRA,CONFIRMED_PROPOSAL});

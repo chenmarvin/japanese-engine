@@ -1,4 +1,16 @@
 {
   "schema": "V310-OWNER-USAGE-CONFIRM-DECISIONS-1",
-  "decisions": []
+  "decisions": [
+    {
+      "sheetId": "V310-USAGE-CONFIRM-SHEET-001",
+      "sheetRow": 1,
+      "usageId": "UN000780",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-21",
+      "snapshot": "5536e94064c5a09699c64e2e77ca7df2247bbf17900927d5734c8fa7d03d0d10",
+      "ownerNote": "Accept; Approve both proposed usage explanations as written. 昨夜 can be read さくや or ゆうべ; the bilingual distinction in register is accurate and does not restrict さくや to writing. Approve ゆうべ as a search-only alternate reading for V004465. Retain 昨夜 as the display headword and さくや as its primary reading. Keep any existing ゆうべ entry and its own identity/readings unchanged; no identity merge and no automatic change to the display reading or drill answers."
+    }
+  ]
 }
