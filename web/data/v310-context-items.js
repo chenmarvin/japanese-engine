@@ -175,14 +175,65 @@ function rows(){
  }));
  return cache;
 }
-// Owner dispositions for V310-CONTEXT-SHEET-001 to 005; empty until the sheets come back.
-const CHANGED=Object.freeze({});
+// Owner decisions 2026-12-21 on V310-CONTEXT-SHEET-001 to 005: all 100 ACCEPT, each with a note. Where the note corrects a
+// field, the owner's wording is applied as given (binding notes); a changed sentence is rebuilt from the engines and must
+// equal the owner's sentence_ja and sentence_kana (tests/v310-sheets.test.js). The other notes confirm the item.
+const C=(ctxJa,ctxEn,ctxZh)=>({ctxJa,ctxEn,ctxZh});
+const CHANGED_ROWS={
+ V310C006:[{en:'I waited 30 minutes for the bus at the bus stop, but it did not come.'},'#6'],
+ V310C013:[{postJa:'、試合は予定どおりあります',postKana:'、しあいはよていどおりあります',en:'It is raining outside, but the match is going ahead as planned.'},'#13'],
+ V310C027:[{reason:'Negative + んですか asks why someone responsible has not turned off the lights; depending on tone it can sound critical, rather than necessarily being a mild suggestion.'},'#7'],
+ V310C032:[{en:'Why has today\'s meeting been called off?'},'#12'],
+ V310C035:[{...C('同僚が部屋で泣いています。','My colleague is crying in the room.','同事正在房間裡哭。'),zh:'你為什麼在哭呢？'},'#15'],
+ V310C043:[{zh:'不能只因為輸了一次比賽，就認為非放棄不可。'},'#3'],
+ V310C045:[{preJa:'店が',preKana:'みせが',postJa:'、料理がおいしいとは限りません',postKana:'、りょうりがおいしいとはかぎりません',en:'Just because a restaurant is famous does not mean its food is delicious.',zh:'餐廳有名，並不代表料理一定好吃。'},'#5'],
+ V310C047:[{...C('忙しくても、友だちの誕生日をちゃんと覚えている人もいます。','Some people remember their friends\' birthdays even when they are busy.','有些人即使很忙，也會記得朋友的生日。'),postJa:'、友だちの誕生日を忘れるとは限りません',postKana:'、ともだちのたんじょうびをわすれるとはかぎりません',en:'Just because someone is busy does not mean they will forget a friend\'s birthday.',zh:'並不是很忙，就一定會忘記朋友的生日。'},'#7'],
+ V310C064:[{preJa:'あの店はどうしていつも人が',preKana:'あのみせはどうしていつもひとが',zh:'真好奇那家店為什麼總是那麼多人。'},'#4'],
+ V310C065:[{preJa:'駅まで歩いてどのくらい',preKana:'えきまであるいてどのくらい',en:'Please tell me how long it takes to walk to the station.',zh:'請告訴我走路到車站要多久。'},'#5'],
+ V310C068:[C('友だちが急に怒って、私と話さなくなりました。','My friend suddenly got angry and stopped talking to me.','朋友突然生氣了，不再跟我說話。'),'#8'],
+ V310C070:[{ctxZh:'因為我有食物過敏的問題，所以很在意這道菜用了哪些食材。',en:'I asked the staff what was in this dish.'},'#10'],
+ V310C076:[{en:'I asked a friend which shop has lower prices.'},'#16'],
+ V310C077:[{preJa:'あの二人がどこで初めて',preKana:'あのふたりがどこではじめて',en:'Do you know where those two first met?',zh:'你知道那兩個人第一次是在哪裡見面的嗎？'},'#17'],
+ V310C080:[{ctxJa:'静かな喫茶店で友だちと話したいです。',ctxZh:'我想在安靜的咖啡廳和朋友聊天。',preJa:'どの喫茶店がいちばん',preKana:'どのきっさてんがいちばん',zh:'我查了哪一家咖啡廳最安靜。'},'#20'],
+ V310C081:[{...C('会社まで急いで、会議が始まる直前に着きました。','I hurried to the office and arrived just before the meeting began.','我趕到公司，在會議開始前一刻抵達。'),preJa:'会議に',preKana:'かいぎに',en:'I was almost late for the meeting.',zh:'我差一點就開會遲到了。'},'#1'],
+ V310C082:[C('雨の日に、駅の階段で足が滑りそうになりましたが、手すりにつかまって滑らずにすみました。','On a rainy day I nearly slipped on the station stairs, but caught the handrail and avoided slipping.','下雨天在車站的樓梯上差點滑倒，還好抓住扶手，沒有滑倒。'),'#2'],
+ V310C083:[C('財布をいすの上に置いたまま店を出ようとしたとき、店の人が声をかけてくれました。','Just as I was about to leave the shop with my wallet still on the chair, a staff member called out to me.','我把錢包留在椅子上，正要離開店裡時，店員叫住了我。'),'#3'],
+ V310C084:[{...C('机の上の紙をまとめて捨てようとしたとき、その中に宿題のプリントがあることに気がつきました。','Just as I was about to throw away the papers on my desk, I noticed my homework worksheet among them.','我正要把桌上的紙張一起丟掉時，發現其中有一張作業單。'),zh:'我差一點就把作業單丟掉了。'},'#4'],
+ V310C089:[{...C('店のケーキが残り1個になりましたが、売り切れる前に追加のケーキが届きました。','The shop had only one cake left, but more cakes arrived before it sold out.','店裡的蛋糕只剩1個，還好賣完之前又送來了新一批蛋糕。'),en:'The cakes nearly sold out.'},'#9'],
+ V310C090:[{ctxZh:'我好不容易趕上了末班公車。'},'#10'],
+ V310C092:[C('大事なファイルを間違って削除しようとしましたが、確認画面で気がつきました。','I was about to delete an important file by mistake, but noticed at the confirmation screen.','我差點誤刪重要檔案，還好在確認畫面發現了。'),'#12'],
+ V310C095:[C('料理中、砂糖の代わりに塩を入れようとしましたが、入れる前に気がつきました。','While cooking I was about to add salt instead of sugar, but noticed before adding it.','做菜時，我差點把鹽當成糖加進去，還好加之前就發現了。'),'#15'],
+ V310C096:[{preJa:'マラソンの完走を',preKana:'マラソンのかんそうを',en:'I almost gave up on finishing the marathon.',zh:'我差一點就放棄跑完這場馬拉松了。'},'#16'],
+ V310C099:[C('熱いお茶の入ったカップが大きく傾きましたが、すぐに立て直しました。','The cup of hot tea tipped sharply, but I quickly set it upright again.','裝著熱茶的杯子大幅傾斜，我馬上把它扶正了。'),'#19']};
+// The owner's sentence for each rebuilt item (sentence_ja, sentence_kana), checked against the engine build.
+const OWNER_SENTENCE=Object.freeze({
+ V310C013:['外は雨が降っているけれども、試合は予定どおりあります','そとはあめがふっているけれども、しあいはよていどおりあります'],
+ V310C045:['店が有名だからといって、料理がおいしいとは限りません','みせがゆうめいだからといって、りょうりがおいしいとはかぎりません'],
+ V310C047:['忙しいからといって、友だちの誕生日を忘れるとは限りません','いそがしいからといって、ともだちのたんじょうびをわすれるとはかぎりません'],
+ V310C064:['あの店はどうしていつも人が多いのか、不思議です','あのみせはどうしていつもひとがおおいのか、ふしぎです'],
+ V310C065:['駅まで歩いてどのくらいかかるのか、教えてください','えきまであるいてどのくらいかかるのか、おしえてください'],
+ V310C077:['あの二人がどこで初めて会ったのか、知っていますか','あのふたりがどこではじめてあったのか、しっていますか'],
+ V310C080:['どの喫茶店がいちばん静かなのか、調べました','どのきっさてんがいちばんしずかなのか、しらべました'],
+ V310C081:['もう少しで会議に遅れるところでした','もうすこしでかいぎにおくれるところでした'],
+ V310C096:['もう少しでマラソンの完走を諦めるところでした','もうすこしでマラソンのかんそうをあきらめるところでした']});
+// The drill names its target (owner, V310-CONTEXT-SHEET-001#1, 002#1, 003#1, 004#1, 005#1): が／けど, ても, か alone and
+// あと少しで are also natural but are not the answer here. GP000013 asks the person concerned with どうして～んですか (002#1).
+// The prompt lines for GP000013 and GP000034 differ from the registry labels, so they go on V310-CONFIRM-SHEET-001 first.
+const PROMPT_TARGET=Object.freeze({GP000010:'けれども',GP000013:'どうして～んですか',GP000032:'からといって',GP000033:'のか',GP000034:'もう少しで～ところでした'});
+const SHEET_OF={GP000010:'V310-CONTEXT-SHEET-001',GP000013:'V310-CONTEXT-SHEET-002',GP000032:'V310-CONTEXT-SHEET-003',GP000033:'V310-CONTEXT-SHEET-004',GP000034:'V310-CONTEXT-SHEET-005'};
+const CHANGED=Object.freeze(CHANGED_ROWS);
 let DISP=null;
-const DISPOSITIONS=()=>DISP||(DISP=Object.freeze({}));
+function DISPOSITIONS(){
+ if(DISP)return DISP;const all=rows(),changed={};
+ for(const [id,[ch,ref]] of Object.entries(CHANGED_ROWS)){const r=all.find(x=>x.id===id);if(!r)throw new Error('No item '+id);
+  const b=build({...r,...ch});if(OWNER_SENTENCE[id]&&(b.japanese!==OWNER_SENTENCE[id][0]||b.reading!==OWNER_SENTENCE[id][1]))throw new Error(id+' does not rebuild to the owner\'s sentence');
+  changed[id]={kind:'REVISED',row:{...ch,japanese:b.japanese,reading:b.reading},note:SHEET_OF[r.patternId]+ref+': owner wording applied as given.'};}
+ return DISP=table.inSheetOrder(all,r=>r.id,[0,1,2,3,4].map(i=>['V310-CONTEXT-SHEET-00'+(i+1),i*20,20]),changed);
+}
 const sheet=table.create({name:'context',schema:'V310-OWNER-CONTEXT-DECISIONS-1',sheetPrefix:'V310-CONTEXT-SHEET',store:path.join(__dirname,'v310-owner-context-decisions.json'),
  key:r=>r.id,snap:r=>[r.patternId,r.ctxJa,r.ctxEn,r.ctxZh,r.preJa,r.preKana,r.masterId,r.form,r.postJa,r.postKana,r.en,r.zh],rows,dispositions:DISPOSITIONS,
  columns:[['item_id',r=>r.id],['pattern_id',r=>r.patternId],['pattern',r=>require('../grammar-patterns.js').getById(r.patternId).patternJa],['help_topic',r=>PATTERN_HELP[r.patternId]],
   ['context_ja',r=>r.ctxJa],['context_en',r=>r.ctxEn],['context_zh_tw',r=>r.ctxZh],
   ['target_word',r=>r.headword+'【'+r.kana+'】 '+r.masterId+' '+r.pos],['form',r=>FORM_LABEL[r.form]],
   ['sentence_ja',r=>r.japanese],['sentence_kana',r=>r.reading],['en',r=>r.en],['zh_tw',r=>r.zh],['claude_reason',r=>r.reason]]});
-module.exports=Object.freeze({...sheet,ITEMS,FORMS,SHAPE,PATTERN_HELP,CHANGED,DISPOSITIONS,drafter,rows,clause,build});
+module.exports=Object.freeze({...sheet,ITEMS,FORMS,SHAPE,PATTERN_HELP,CHANGED,OWNER_SENTENCE,PROMPT_TARGET,DISPOSITIONS,drafter,rows,clause,build});

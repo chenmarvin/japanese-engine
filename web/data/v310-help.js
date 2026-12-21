@@ -32,10 +32,17 @@ const ROWS=Object.freeze([
 ].map(([topicId,field,from,add,reason])=>Object.freeze({topicId,field,from,to:from+add,reason})));
 function base(){return new Map(require('../help-topics.js').topics.map(t=>[t.id,t]));}
 function rows(){const B=base();for(const r of ROWS){const t=B.get(r.topicId);if(!t||t[r.field].split(r.from).length!==2)throw new Error('Sentence not found once in '+r.topicId+' '+r.field);}return ROWS;}
-// Owner dispositions for V310-HELP-SHEET-001; empty until the sheet comes back.
-const CHANGED=Object.freeze({});
+// Owner decisions 2026-12-21 on V310-HELP-SHEET-001: all 6 ACCEPT. Row 1 is accepted as drafted; rows 2–6 are the owner's
+// wording, applied verbatim (不再～ added; a degree "mentioned, demonstrated or expected in context"; なかなか食べない as a
+// delay, possibly reluctance, not necessarily a refusal).
+const CHANGED=Object.freeze({
+ 'HT000018:summaryZhTW':{kind:'REVISED',row:{to:'兩者常形成時間／完成狀態的對比。另外兩種組合意思不同：「もう＋否定」通常表示「已經不～了」或「不再～」（もう行きません：我不會再去了）；「まだ＋肯定」表示「還在～」「仍然～」（まだ雨が降っています：還在下雨）。'},note:'#2: owner wording.'},
+ 'HT000084:summaryEn':{kind:'REVISED',row:{to:'not every affirmative use of あまり becomes あまりに. Compare そんなに～ない, “not that ~,” which usually refers to a degree mentioned, demonstrated or expected in context (see そんなに～ない), and なかなか～ない, which usually says that something does not happen as readily as expected (see なかなか～ない).'},note:'#3: owner wording.'},
+ 'HT000084:summaryZhTW':{kind:'REVISED',row:{to:'不是所有接肯定句的「あまり」都會變成「あまりに」。比較「そんなに～ない」（沒有那麼～），通常指前面提到、情境中顯示或預期的程度（參看「そんなに～ない」）；「なかなか～ない」（遲遲不～、不容易～），通常表示事情不像預期那麼容易實現（參看「なかなか～ない」）。'},note:'#4: owner wording.'},
+ 'HT000095:summaryEn':{kind:'REVISED',row:{to:'With a positive predicate, なかなか means “quite ~” or “rather ~” (なかなかおいしい). Compare あまり～ない, a low degree or frequency (あまり食べない, “doesn\'t eat much / often”), and そんなに～ない, not to the degree in question. なかなか食べない usually means “doesn\'t readily start eating” or “does not start eating for some time despite the expectation”; it may imply reluctance, but does not necessarily mean deliberately refusing to eat.'},note:'#5: owner wording.'},
+ 'HT000095:summaryZhTW':{kind:'REVISED',row:{to:'注意「なかなか」接肯定句時，意思是「相當～」「挺～的」（なかなかおいしい）。比較「あまり～ない」（程度或頻率不高：あまり食べない「吃得不多／不常吃」）和「そんなに～ない」（沒有到那種程度）。「なかなか食べない」通常表示「到了該吃的時候卻遲遲沒吃」或「不容易開始吃」，有時可表示不情願，但不一定是刻意拒絕。'},note:'#6: owner wording.'}});
 let DISP=null;
-const DISPOSITIONS=()=>DISP||(DISP=Object.freeze({}));
+const DISPOSITIONS=()=>DISP||(DISP=table.inSheetOrder(rows(),r=>r.topicId+':'+r.field,[['V310-HELP-SHEET-001',0,6]],CHANGED));
 const sheet=table.create({name:'help',schema:'V310-OWNER-HELP-DECISIONS-1',sheetPrefix:'V310-HELP-SHEET',store:path.join(__dirname,'v310-owner-help-decisions.json'),
  key:r=>r.topicId+':'+r.field,snap:r=>[r.from,r.to],rows,dispositions:DISPOSITIONS,
  columns:[['topic_id',r=>r.topicId],['field',r=>r.field],['current',r=>r.from.trim()],['proposed',r=>r.to.trim()],['claude_reason',r=>r.reason]]});

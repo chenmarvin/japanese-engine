@@ -50,10 +50,25 @@ function sentence(n){
 }
 let cache=null;
 function rows(){return cache||(cache=Object.freeze(NOUNS.map(n=>Object.freeze({...n,...sentence(n),enNoun:n.en,zhNoun:n.zh}))));}
-// Owner dispositions for V310-NOUN-SHEET-001; empty until the sheet comes back.
-const CHANGED=Object.freeze({});
+// Owner decisions 2026-12-21 on V310-NOUN-SHEET-001: all 87 ACCEPT, each with a note. Nine notes correct a rendering; the
+// owner's sentences are applied as given (binding notes). ボランティア takes its own verb: ～として活動しています (#81), so
+// the drill does not imply paid work. The other notes confirm the row (パン and ナイフ keep their source kana readings).
+const CHANGED=Object.freeze({
+ V310N004:[{en:'Excuse me, may I have some black tea?'},'#4'],
+ V310N008:[{en:'Excuse me, may I have some cake?'},'#8'],
+ V310N022:[{en:'Excuse me, may I have a table knife?',zh:'不好意思，請給我餐刀。'},'#22'],
+ V310N049:[{en:'Let\'s talk about the Japanese language.'},'#49'],
+ V310N051:[{en:'Let\'s talk about habits.'},'#51'],
+ V310N064:[{en:'I work as a company employee.',zh:'我以公司職員的身分工作。'},'#64'],
+ V310N068:[{zh:'我以公司總裁的身分工作。'},'#68'],
+ V310N072:[{zh:'我以部門主管的身分工作。'},'#72'],
+ V310N081:[{japanese:'ボランティアとして活動しています',reading:'ボランティアとしてかつどうしています',en:'I do volunteer work.',zh:'我以志工的身分服務。'},'#81']});
 let DISP=null;
-const DISPOSITIONS=()=>DISP||(DISP=Object.freeze({}));
+function DISPOSITIONS(){
+ if(DISP)return DISP;const changed={};
+ for(const [id,[row,ref]] of Object.entries(CHANGED))changed[id]={kind:'REVISED',row,note:'V310-NOUN-SHEET-001'+ref+': owner wording applied as given.'};
+ return DISP=table.inSheetOrder(rows(),r=>r.id,[['V310-NOUN-SHEET-001',0,87]],changed);
+}
 const sheet=table.create({name:'noun',schema:'V310-OWNER-NOUN-DECISIONS-1',sheetPrefix:'V310-NOUN-SHEET',store:path.join(__dirname,'v310-owner-noun-decisions.json'),
  key:r=>r.id,snap:r=>[r.patternId,r.masterId,r.enNoun,r.zhNoun,...FRAME[r.patternId]],rows,dispositions:DISPOSITIONS,
  columns:[['noun_id',r=>r.id],['pattern_id',r=>r.patternId],['pattern',r=>require('../grammar-patterns.js').getById(r.patternId).patternJa],['help_topic',r=>PATTERN_HELP[r.patternId]],

@@ -9,7 +9,8 @@
 const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..'),dir=path.join(root,'docs','reviews','owner-sheets');
 const TABLES=Object.freeze({'V310-RULE-SHEET':require('../web/data/v310-rules.js'),'V310-NOUN-SHEET':require('../web/data/v310-noun-lists.js'),
- 'V310-CONTEXT-SHEET':require('../web/data/v310-context-items.js'),'V310-HELP-SHEET':require('../web/data/v310-help.js')});
+ 'V310-CONTEXT-SHEET':require('../web/data/v310-context-items.js'),'V310-HELP-SHEET':require('../web/data/v310-help.js'),
+ 'V310-CONFIRM-SHEET':require('../web/data/v310-confirm.js')});
 const SPLIT=Object.freeze({'V310-CONTEXT-SHEET':20});
 const readStore=t=>fs.existsSync(t.STORE)?JSON.parse(fs.readFileSync(t.STORE,'utf8')):t.empty();
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}

@@ -114,9 +114,33 @@ function pick(r,list,n){const out=[];for(const v of list){if(out.length>=n)break
  const b=build(v,r.patternId);if(!(b instanceof Error))out.push(b.surface);}return out;}
 function rows(){return RULES;}
 // Owner dispositions for V310-RULE-SHEET-001; empty until the sheet comes back.
-const CHANGED=Object.freeze({});
+// Owner decisions 2026-12-21 on V310-RULE-SHEET-001: all 40 ACCEPT, each with a note. The notes are binding:
+// - The level row is a pedagogical filter for these six bare drills only, not for Master or the curated noun and context items (#1).
+// - Every EXCLUDE and exception is a context-free generator policy, not a grammar ban (#2–#40); curated items may use them.
+// - #10, #15: できる may join もう／まだ in its "be ready / be done" sense if the entry supports it; otherwise it stays out
+//   of the generic pool and a curated completion item is added. Master V000593 gives only "can; be able to", so できる stays
+//   excepted and the curated pair (もうできました／まだできていません) goes on V310-CONFIRM-SHEET-001.
+// - #26: なかなか bare drills keep only verbs with a delayed or expected-action reading; frequency verbs that read as "rarely"
+//   (the owner's example 見る) are excepted. 見る is applied now; the further verbs Claude identifies go on
+//   V310-CONFIRM-SHEET-001 and join the list once accepted.
+// - #27: the owner's exception list, applied as given.
+// - #40: noun + だと思います stays a core pattern in Help, validation and curated items; only the bare noun drill is excluded.
+const CHANGED=Object.freeze({
+ 'GP000008:NONVOL':{except:['ある','要る','違う','異なる','見える','聞こえる','知る','死ぬ','できる'],
+  reason:'Events that can be already over: もう終わりました, もう始まりました, もう分かりました. Excepted in bare drills (owner #10, not grammar bans): the listed states, 知る, 死ぬ; できる because its Master entry gives only the ability sense, so a curated completion item is used instead.'},
+ 'GP000009:NONVOL':{except:['ある','要る','違う','異なる','見える','聞こえる','死ぬ','知る','できる'],
+  reason:'Events that have not happened yet: まだ始まっていません, まだ届いていません. Excepted in bare drills (owner #15): the listed states, 死ぬ, 知る (まだ知りません is the normal learner model, though まだ知っていません is not impossible in every context); できる because its Master entry gives only the ability sense, so a curated pair is used instead.'},
+ 'GP000019:VOLITIONAL':{except:['いる','見る'],
+  reason:'A delayed or expected action that does not happen readily: なかなか寝ない, なかなか来ない, なかなか決めない. Excepted: いる, and verbs whose bare なかなか～ない reads as "rarely" (owner #26: 見る; further verbs on V310-CONFIRM-SHEET-001).'},
+ 'GP000019:NONVOL':{except:['ある','要る','違う','異なる','死ぬ','知る','遅れる','怒る','疲れる','困る','心配する','驚く','喜ぶ'],
+  reason:'Expected events or results that do not come readily: なかなか終わらない, なかなか治らない, なかなか晴れない, なかなか分からない. Excepted as conservative bare-drill defaults (owner #27): ある (なかなかない means "rare"), 要る, 違う, 異なる, 死ぬ, 知る, and verbs that would read as reliability or low propensity (遅れる, 怒る, 疲れる, 困る, 心配する, 驚く, 喜ぶ).'}});
+const SHEET_ROW=Object.freeze({'GP000008:NONVOL':10,'GP000009:NONVOL':15,'GP000019:VOLITIONAL':26,'GP000019:NONVOL':27});
 let DISP=null;
-const DISPOSITIONS=()=>DISP||(DISP=Object.freeze({}));
+function DISPOSITIONS(){
+ if(DISP)return DISP;const changed={};
+ for(const [k,row] of Object.entries(CHANGED))changed[k]={kind:'REVISED',row,note:'V310-RULE-SHEET-001#'+SHEET_ROW[k]+': owner correction applied.'};
+ return DISP=table.inSheetOrder(rows(),r=>r.key,[['V310-RULE-SHEET-001',0,40]],changed);
+}
 const sheet=table.create({name:'rule',schema:'V310-OWNER-RULE-DECISIONS-1',sheetPrefix:'V310-RULE-SHEET',store:path.join(__dirname,'v310-owner-rule-decisions.json'),
  key:r=>r.key,snap:r=>[r.decision,r.except.join('、'),r.reason],rows,dispositions:DISPOSITIONS,
  columns:[['pattern_id',r=>r.patternId],['pattern',r=>r.patternId==='ALL'?'all six patterns':require('../grammar-patterns.js').getById(r.patternId).patternJa],['help_topic',r=>HELP[r.patternId]||''],

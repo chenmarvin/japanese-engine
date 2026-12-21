@@ -60,13 +60,36 @@ assert.deepStrictEqual(help.rows().map(r=>r.topicId+':'+r.field),['HT000018:summ
 for(const r of help.rows())assert(r.to.startsWith(r.from)&&r.to.length>r.from.length,r.topicId);
 const H=require('../web/help-topics.js'),T=id=>H.getById(id);
 assert(/と思っている/.test(T('HT000101').summaryEn)&&/あまり/.test(T('HT000094').summaryEn)&&/ませんでした/.test(T('HT000086').summaryEn)&&/てください/.test(T('HT000089').summaryEn));
-// Issued sheets carry the live snapshots; nothing is decided yet.
+// Issued sheets carry the live snapshots.
 const dir=path.join(__dirname,'..','docs','reviews','owner-sheets'),read=f=>R.parseCsv(fs.readFileSync(path.join(dir,f),'utf8')).filter(c=>c.length>1);
-const sheets={'V310-RULE-SHEET-001.csv':[rules,40,'ALL'],'V310-NOUN-SHEET-001.csv':[nouns,87,'V310N001'],'V310-HELP-SHEET-001.csv':[help,6,'HT000018']};
+const sheets={'V310-CONFIRM-SHEET-001.csv':[require('../web/data/v310-confirm.js'),5,'V310F001'],'V310-RULE-SHEET-001.csv':[rules,40,'ALL'],'V310-NOUN-SHEET-001.csv':[nouns,87,'V310N001'],'V310-HELP-SHEET-001.csv':[help,6,'HT000018']};
 for(let i=1;i<=5;i++)sheets['V310-CONTEXT-SHEET-00'+i+'.csv']=[cx,20,'V310C'+String(i*20-19).padStart(3,'0')];
 for(const [file,[t,n,first]] of Object.entries(sheets)){const c=read(file);assert.strictEqual(c[0].join(','),t.COLUMNS.join(','),file);assert.strictEqual(c.length-1,n,file);assert.strictEqual(c[1][2],first,file);
  const live=new Set(t.rows().map(r=>'sha256:'+t.snapshot(r)));for(const row of c.slice(1))assert(live.has(row[t.COLUMNS.indexOf('snapshot')]),file+' row '+row[1]);}
-for(const t of [rules,nouns,cx,help])if(!t.history().length){assert.strictEqual(t.status().decided,0);assert.strictEqual(t.effective(),null);}
+// Owner decisions 2026-12-21: all 233 rows ACCEPT with notes; every note has a disposition, and corrections are applied verbatim.
+for(const [t,n] of [[rules,40],[nouns,87],[cx,100],[help,6]])assert.deepStrictEqual(t.status(),{rows:n,decided:n,pending:0,kept:n,dropped:0});
+const er=rules.effective(),rule=k=>er.find(r=>r.key===k);
+assert.deepStrictEqual(rule('GP000019:NONVOL').except,['ある','要る','違う','異なる','死ぬ','知る','遅れる','怒る','疲れる','困る','心配する','驚く','喜ぶ']);
+for(const r of er)for(const w of r.except)assert(M.entries.some(v=>v.japanese===w&&rules.groupOf(v)===r.group),r.key+' except '+w);
+const ob=(w,id)=>rules.build(byWord(w),id,er);
+for(const [w,id] of [['できる','GP000008'],['できる','GP000009'],['見る','GP000019'],['遅れる','GP000019'],['怒る','GP000019']])assert(ob(w,id) instanceof Error,w+' '+id);
+assert.deepStrictEqual([ob('終わる','GP000019').surface,ob('食べる','GP000019').surface,ob('終わる','GP000008').surface],['なかなか終わらない','なかなか食べない','もう終わりました']);
+const en=nouns.effective(),nb=id=>en.find(r=>r.id===id);
+assert.deepStrictEqual([nb('V310N081').japanese,nb('V310N081').reading,nb('V310N081').en],['ボランティアとして活動しています','ボランティアとしてかつどうしています','I do volunteer work.']);
+assert.deepStrictEqual([nb('V310N004').en,nb('V310N068').zh,nb('V310N072').zh],['Excuse me, may I have some black tea?','我以公司總裁的身分工作。','我以部門主管的身分工作。']);
+const ec=cx.effective(),cb=id=>ec.find(r=>r.id===id);
+for(const [id,[ja,kana]] of Object.entries(cx.OWNER_SENTENCE))assert.deepStrictEqual([cb(id).japanese,cb(id).reading],[ja,kana],id+' owner sentence');
+assert.strictEqual(cb('V310C035').ctxJa,'同僚が部屋で泣いています。');assert.strictEqual(cb('V310C090').ctxZh,'我好不容易趕上了末班公車。');
+assert.strictEqual(Object.keys(cx.CHANGED).length,25,'24 corrections + the C027 reason revision');
+assert.deepStrictEqual(Object.keys(cx.PROMPT_TARGET),Object.keys(cx.SHAPE));
+const hr=help.revisions();assert.deepStrictEqual(hr.map(r=>r.id),['HT000018','HT000084','HT000095']);
+assert(/不再～/.test(hr[0].summaryZhTW)&&/demonstrated or expected in context/.test(hr[1].summaryEn)&&/does not necessarily mean deliberately refusing/.test(hr[2].summaryEn));
+assert(/They form a useful completion-state contrast\. The other two combinations/.test(hr[0].summaryEn),'row 1 accepted as drafted');
+// V310-CONFIRM-SHEET-001: what Claude completed from the notes waits for the owner.
+const cf=require('../web/data/v310-confirm.js');
+assert.deepStrictEqual(cf.rows().map(r=>r.kind),['CURATED_ITEM','CURATED_ITEM','RULE_EXCEPTIONS','PROMPT_LINE','PROMPT_LINE']);
+for(const w of cf.RARITY)assert(M.entries.some(v=>v.japanese===w&&rules.groupOf(v)==='VOLITIONAL'&&['N5','N4'].includes(v.jlpt))&&!(ob(w,'GP000019') instanceof Error),w+' is in the なかなか pool until confirmed');
+if(!cf.history().length){assert.strictEqual(cf.status().decided,0);assert.strictEqual(cf.effective(),null);}
 // Import rules through the real importer, on a simulated sheet (stores untouched).
 const s=cx.prepareSheet({number:99,source:cx.empty(),size:20,part:0});
 assert.throws(()=>cx.importSheet(cx.toCsv({...s,rows:s.rows.map(r=>({...r,owner_decision:'REVISE'}))}),{reviewDate:'2026-12-21',source:cx.empty()}),/REVISE needs owner_note/);

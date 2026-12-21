@@ -4043,3 +4043,22 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Sheets issued:** V310-RULE-SHEET-001 (40 rows), V310-NOUN-SHEET-001 (87), V310-CONTEXT-SHEET-001 to 005 (20 each) and V310-HELP-SHEET-001 (6).
 - **Tests:** `tests/v310-sheets.test.js` rebuilds every output from the engines and covers the refusals. It also checks that the issued sheets carry live snapshots, and it simulates imports without touching the stores. `npm run test:ci`: 443/443.
 - **Next:** the owner returns the sheets. Then the F31-006 usage sheet, and the F31-005 news1 selection.
+
+## v3.10 — first sheets imported; V310-CONFIRM-SHEET-001 issued (2026-12-21)
+
+- **Owner:** "The sheets are done." All 233 rows on the 8 sheets came back ACCEPT, each with a note. They are imported into `web/data/v310-owner-{rule,noun,context,help}-decisions.json`.
+- **Dispositions (binding notes; owner wording applied verbatim):**
+  - **Rules:** 4 corrections.
+    - #10 and #15: できる is allowed only in its "ready" sense. Master V000593 gives only the ability sense, so it stays excepted and a curated pair is drafted, per the note's fallback.
+    - #26: なかなか drops verbs that read as "rarely"; 見る is applied now.
+    - #27: the owner's 13-verb exception list.
+  - **Rules, wider notes:** the other notes say exclusions are generator policy, not grammar bans. The level row applies only to the six bare drills. Noun + だと思います stays core.
+  - **Nouns:** 9 corrections, including ボランティアとして活動しています.
+  - **Context items:** 25 revised (24 corrections plus a reason revision for C027). Each changed sentence is rebuilt from the engines and checked against the owner's sentence_ja and sentence_kana.
+  - **Prompt targets:** the drill names its target (`PROMPT_TARGET`).
+  - **Help:** 5 owner rewrites; row 1 accepted as drafted.
+- **V310-CONFIRM-SHEET-001 (5 rows, `web/data/v310-confirm.js`):**
+  - the curated できる pair: 晩ご飯はもうできました／まだできていません, from CF006 and CF009 + いません;
+  - 16 further なかなか rarity verbs;
+  - the GP000013 and GP000034 prompt lines.
+- **Tests:** `tests/v310-sheets.test.js` checks the effective tables. `npm run test:ci`: 443/443.
