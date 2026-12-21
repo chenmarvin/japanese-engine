@@ -63,8 +63,9 @@ function prepare(){
   undrafted:0,notDraftedReasons:reasons,records,unresolvedPartners});
  return cache;
 }
-// Owner-note dispositions (V310-USAGE-SHEET): v310-usage-note-revisions.js; empty until the sheet is returned.
+// Owner-note dispositions (V310-USAGE-SHEET-001, returned 2026-12-21): v310-usage-note-revisions.js.
 const REVISIONS=require('./v310-usage-note-revisions.js').REVISIONS;
-// No confirmation sheet yet: a note whose wording Claude completes from an owner clarification is added to a held set then.
-const api=pipeline.create({version:'V310',prepare,store:storeData,revisionTable:REVISIONS,masterEntries,held:()=>new Set()});
+// Notes whose wording Claude completed from an owner clarification stay hidden until confirmed (v310-usage-confirm.js).
+const api=pipeline.create({version:'V310',prepare,store:storeData,revisionTable:REVISIONS,masterEntries,
+ held:()=>require('./v310-usage-confirm.js').held()});
 module.exports=Object.freeze({...api,TYPES:pipeline.TYPES,DECISIONS:pipeline.DECISIONS,COLUMNS:pipeline.COLUMNS,snapshot:pipeline.snapshot,FIRST_ID,STORE,REVISIONS,SOURCES,prepare});

@@ -388,7 +388,7 @@ Requirements baseline: `docs/requirements/v3.10-requirements.md` (approved 2026-
 - [x] F31-003 — Context-item generators for GP000010, 013, 032, 033, 034 (V310-CONTEXT-SHEET-001 to 005: 100 items, all ACCEPT 2026-12-21; 25 rows revised with owner wording; prompt lines confirmed on V310-CONFIRM-SHEET-001).
 - [x] F31-004 — The new drills in default Planned Sessions: new pin `72295ab3…` in `tests/v310-generators.test.js`; the earlier pins reproduce unchanged with `{withoutV310:true}` (2026-12-21).
 - [ ] F31-005 — Everyday vocabulary from the news1-only rows (promotion needs owner authorization).
-- [ ] F31-006 — Usage notes from the v3.00 owner notes. V310-USAGE-SHEET-001 issued 2026-12-21 (UN000756–UN000780, 25 drafts from 76 pool notes); awaiting the owner.
+- [ ] F31-006 — Usage notes from the v3.00 owner notes. V310-USAGE-SHEET-001 issued and returned 2026-12-21 (all 25 ACCEPT, 11 owner rewrites, 24 live); UN000780 awaits V310-USAGE-CONFIRM-SHEET-001.
 - [x] F31-007 — Help contrasts (V310-HELP-SHEET-001: 6 rows ACCEPT 2026-12-21; 5 owner rewrites; live with the generators).
 - [ ] R31-003 — Version identity 3.10.0 (needs owner approval).
 - [ ] R31-004 — Release acceptance.

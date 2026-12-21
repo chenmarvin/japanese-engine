@@ -4122,3 +4122,15 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - No draft is for a word that already has a usage note.
 - **Sheet:** V310-USAGE-SHEET-001 (25 rows) is issued (`scripts/v310-usage-notes.js`, same actions as v3.00). Until the owner ACCEPTs, the browser file `web/data/v310-usage-notes-browser.js` is empty; it is loaded after the v3.00 file.
 - **Tests:** new `tests/v310-usage-notes.test.js`. The all-ACCEPT return is simulated in memory only; nothing is written to the decision store. `npm run test:ci`: 445/445.
+
+## v3.10 — V310-USAGE-SHEET-001 returned; V310-USAGE-CONFIRM-SHEET-001 issued (2026-12-21)
+
+- **Returned:** all 25 rows ACCEPT, each with a note. Dispositions are recorded in `web/data/v310-usage-note-revisions.js`.
+  - 11 corrections give replacement text, applied verbatim. The test checks that each text appears word for word in the owner's note.
+  - 13 notes confirm the draft.
+  - 24 notes are live in `v310-usage-notes-browser.js`.
+- **UN000780 (昨夜)** is a clarification: さくや is also used in formal speech, and ゆうべ should be recognized as an alternate reading without merging entries.
+  - Claude completed the wording, so the note is held until the owner accepts it on V310-USAGE-CONFIRM-SHEET-001 (`scripts/v310-usage-confirm.js`, cloned from v3.00).
+  - The same row proposes a search-only reading, ゆうべ, for V004465. It would change a v2.20 Master record, so it is not applied before the owner accepts it.
+- **Import incident:** the first import attempt wrote the 25 owner decisions to the store, then stopped because the dispositions were missing. The store was checked against the sheet (every row, decision, note and date matches), kept, and the browser file was rendered afterwards.
+- **Tests:** `tests/v300-generators.test.js` now counts the page's usage notes as 755 plus the live v3.10 notes. `npm run test:ci`: 445/445.
