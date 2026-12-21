@@ -44,6 +44,12 @@ function createGrammarRecall(vocabulary,grammar,patterns,patternId,locale='zh-TW
   // v3.10 (owner, V310-CONFIRM-SHEET-001#4): GP000013 adds the owner's instruction (ask why with どうして～んですか; ask the person
   // directly about their own action).
   if(generated.contextItem&&generated.instructionEn)hint+=' · '+(locale==='en'?generated.instructionEn:generated.instructionZhTW);
+  // v3.10: the engine-built drills name the form asked for, as GP000017 does (the accepted V310-RULE-SHEET shapes).
+  const V310_FORM={GP000007:['丁寧形','polite form'],GP000008:['丁寧形（～ました）','polite form (～ました)'],GP000009:['丁寧形（～ていません）','polite form (～ていません)'],
+   GP000018:['普通形（～ない）','plain form (～ない)'],GP000019:['普通形（～ない）','plain form (～ない)'],GP000028:['丁寧形（～と思います）','polite form (～と思います)']};
+  if(V310_FORM[patternId]&&!generated.frameId){const f=V310_FORM[patternId];let x=locale==='en'?f[1]:f[0];
+   if(patternId==='GP000007')x+=vocabulary.pos==='A-i'?(locale==='en'?' (～くないです)':'（～くないです）'):vocabulary.pos==='A-na'?(locale==='en'?' (～ではありません)':'（～ではありません）'):(locale==='en'?' (～ません)':'（～ません）');
+   hint+=' · '+x;}
   // v2.20 owner correction (GP000016-answerForms): ～てくれる／～てくれます names the form asked for.
   if(patternId==='GP000017')hint=' · '+(options&&options.polite?(locale==='en'?'polite form (～てくれます)':'丁寧形（～てくれます）'):(locale==='en'?'plain form (～てくれる)':'普通形（～てくれる）'));
   return Object.freeze({type:'grammar-recall',vocabularyId:vocabulary.id,grammarPatternId:pattern.id,inputFormId:generated.inputFormId||null,...(variants?{grammarVariant:variant}:{}),prompt:`${vocabulary.japanese} → ${patternText} · ${label}${hint}`,answer:generated.surface,acceptedAnswers:Object.freeze([...new Set([generated.surface,generated.reading,...alternates].filter(Boolean))])});

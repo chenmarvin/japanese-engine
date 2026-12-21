@@ -4105,3 +4105,8 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - new `tests/v310-generators.test.js`: a full sweep of every allowed word and every item, plus refusals, prompts, Rule Explanations, Help, the pin, and the data file being current;
   - updated tests: practice-engine, v160, v180, v210/v220/v230 sessions, v250/v280/v290 counts (54 → 68), and the promotion pins (`withoutV310`).
   - `npm run test:ci`: 444/444.
+- **Browser check (headless Chrome, real page):**
+  - all 14 patterns load, and Practice offers 68 patterns;
+  - the GP000013 instruction and the noun and context hints render;
+  - the HT000095 contrast is live.
+  - The check found that prompts did not name the answer form: GP000028 asks for ～と思います, and そんなに／なかなか ask for plain ～ない. The engine-built drills now name the form, as GP000017 does. The local verifier passed at `30c26f1`.

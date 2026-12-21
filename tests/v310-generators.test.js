@@ -44,7 +44,9 @@ assert.throws(()=>g.apply(w('食べる'),'GP000012'),/accepted noun list/);asser
 assert.throws(()=>g.apply(w('水'),'GP000012',{variant:'V310N002'}),/not on the accepted noun list/);assert.throws(()=>g.apply(w('水'),'GP000012',{variant:'X'}),/Unsupported variant/);
 // Practice: the prompt names the pattern, the frame or situation, and for GP000013 the owner's instruction.
 const q=(x,id,o,l='zh-TW')=>pe.createGrammarRecall(w(x),g,gp,id,l,o);
-assert.strictEqual(q('食べる','GP000008',{variant:null}).prompt,'食べる → もう～ました · 已經～了');
+assert.strictEqual(q('食べる','GP000008',{variant:null}).prompt,'食べる → もう～ました · 已經～了 · 丁寧形（～ました）');
+// The engine-built drills name the form asked for (plain ～ない for そんなに／なかなか, polite ～と思います).
+assert(q('寝る','GP000019').prompt.endsWith('普通形（～ない）')&&q('食べる','GP000028',null,'en').prompt.endsWith('polite form (～と思います)')&&q('静か','GP000007').prompt.endsWith('（～ではありません）'));
 assert(q('水','GP000012',{variant:'V310N001'},'en').prompt.includes('すみません、～をください（Excuse me, may I have some water?）'));
 const q13=q('中止','GP000013',{variant:'V310C032'},'en');assert(q13.prompt.includes('→ どうして～んですか')&&q13.prompt.includes('ask that person directly'));
 assert(q('遅れる','GP000034',{variant:'V310C081'}).prompt.includes('→ もう少しで～ところでした'));
