@@ -4138,7 +4138,7 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 ## v3.10 — V310-USAGE-CONFIRM-SHEET-001 returned; F31-006 closed (2026-12-21)
 
 - **UN000780 (昨夜): ACCEPT.** The owner accepted the wording as proposed and approved ゆうべ as a search-only reading for V004465. Their conditions: keep 昨夜 and さくや, no merge, and no change to the display reading or drill answers. All 25 notes UN000756–UN000780 are live.
-- **How the search reading is applied:** V004465 is a promoted v2.20 record, so the reading goes in a new overlay,  (global ), which the vocabulary search in  reads. The Master record and the pinned batch are unchanged.
+- **How the search reading is applied:** V004465 is a promoted v2.20 record, so the reading goes in a new overlay, `web/data/v310-search-readings.js` (global `JapaneseV310SearchReadings`), which the vocabulary search in `app.js` reads. The Master record and the pinned batch are unchanged.
 - **Check:** in the real page (headless Chrome), searching ゆうべ returns 昨夜.
 - **Tests:** 
 > japanese-engine@3.00.0 test:ci
