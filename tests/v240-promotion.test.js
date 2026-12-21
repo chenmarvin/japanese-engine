@@ -88,11 +88,12 @@ const fp=crypto.createHash('sha256');let fromV240=0;
 for(let t=0;t<300;t++){
  const ids=[];while(ids.length<10){const v=all[Math.floor(rnd()*all.length)];if(!ids.includes(v.id))ids.push(v.id);}
  const attempts=[];const k=Math.floor(rnd()*60);for(let i=0;i<k;i++){const ty=types[Math.floor(rnd()*3)];attempts.push({sequence:i+1,type:ty,vocabularyId:ids[Math.floor(rnd()*10)],grammarPatternId:ty==='grammar-recall'?gps[Math.floor(rnd()*gps.length)]:null,correct:rnd()<.6,day:Math.floor(rnd()*20)});}
- const a=planned.create(all,{mode:['mastery','accuracy','maintain'][t%3],vocabularyIds:ids},{attempts});
+ const a=planned.create(all,{mode:['mastery','accuracy','maintain'][t%3],vocabularyIds:ids},{attempts},null,{withoutV310:true});
  assert(a.items.every(i=>!g.V210_IDS.includes(i.grammarPatternId)&&!g.V230_IDS.includes(i.grammarPatternId)),'no N3 pattern by default');
  fromV240+=a.items.filter(i=>i.vocabularyId>='V004501').length;fp.update(JSON.stringify(a));
 }
 assert(fromV240>0,'default sessions include v2.40 words');
+// v3.10 F31-004 (AC-F31-004-01): the earlier pin is kept; {withoutV310:true} leaves out only the v3.10 default patterns.
 const digest=fp.digest('hex');if(process.env.PRINT_FP)console.log(digest);
 assert.strictEqual(digest,'dc3c3a09f5c6709ea4b1bd327f8d0b5727e31b6336478172d52c726ea9e4ff96','default Planned Sessions (v2.40, 5,250 words)');
 // The N3 (provisional) filter lists the 698 new N3 words.

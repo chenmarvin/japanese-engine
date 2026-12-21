@@ -84,8 +84,10 @@ for(const item of session.items.filter(i=>i.mode==='grammar')){
  const v=pick.find(x=>x.id===item.vocabularyId);
  // v2.20 F22-006 (OD-5): verbs and adjectives may also get the generative N5/N4 patterns they take.
  const v220=g.V220_IDS.includes(item.grammarPatternId);
- if(['V1','V2','V3'].includes(v.pos))assert(g.GENERATIVE_IDS.includes(item.grammarPatternId)||v220,v.japanese+' verb keeps the original six (or a v2.20 pattern)');
+ if(['V1','V2','V3'].includes(v.pos))assert(g.GENERATIVE_IDS.includes(item.grammarPatternId)||v220||g.V310_IDS.includes(item.grammarPatternId),v.japanese+' verb keeps the original six (or a v2.20 pattern)');
  else if(v220)assert(g.apply(v,item.grammarPatternId,{limits:require('../web/data/v210-verb-limits.js').effective(),variant:item.grammarVariant}).surface);
+ // v3.10 F31-004 (OD-3 a): adjectives and nouns may also get the v3.10 N5/N4 generators they take.
+ else if(g.V310_IDS.includes(item.grammarPatternId))assert(g.apply(v,item.grammarPatternId,{variant:item.grammarVariant}).surface);
  else{assert(nominal.includes(item.grammarPatternId),v.japanese+' uses a v1.80 pattern');assert(g.apply(v,item.grammarPatternId).surface);}
 }
 assert(session.items.some(i=>i.mode==='grammar'&&nominal.includes(i.grammarPatternId)),'adjective or noun grammar items are allocated');

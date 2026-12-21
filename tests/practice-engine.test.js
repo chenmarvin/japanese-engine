@@ -11,7 +11,8 @@ const mq=practice.createMorphologyRecall(verb,morphology,'CF009');assert.strictE
 const adjective={id:'VTEST02',japanese:'高い',kana:'たかい',pos:'A-i',baseForm:'高い'};const aq=practice.createMorphologyRecall(adjective,morphology,'plainPresentNegative');assert.strictEqual(aq.answer,'高くない');assert(practice.check(aq,'高くない').correct);
 const noun={id:'VTEST03',japanese:'学生',kana:'がくせい',pos:'N',baseForm:'学生'};const nq=practice.createMorphologyRecall(noun,morphology,'politePastAffirmative');assert.strictEqual(nq.answer,'学生でした');
 const gq=practice.createGrammarRecall(verb,grammar,patterns,'GP000001');assert.strictEqual(gq.type,'grammar-recall');assert.strictEqual(gq.grammarPatternId,'GP000001');assert.strictEqual(gq.inputFormId,'CF009');assert.strictEqual(gq.answer,'食べてください');assert(practice.check(gq,'食べてください').correct);
-assert.throws(()=>practice.createGrammarRecall(verb,grammar,patterns,'GP000013'),/detection-only/);
+// v3.10: GP000013 is generated from accepted context items only; a word without one is refused.
+assert.throws(()=>practice.createGrammarRecall(verb,grammar,patterns,'GP000013'),/no accepted context item/);
 assert.throws(()=>practice.createMorphologyRecall({id:'X',japanese:'でも',pos:'CONJ'},morphology,'CF009'),/not available/);
 assert.throws(()=>practice.createVocabularyRecall(v,s,{...l,sentenceId:'S000002'}),/traceability/);
 console.log('PASS: Practice Engine vocabulary, morphology, and grammar recall are deterministic, answer-checkable, and traceable to controlled Engine records');

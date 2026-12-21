@@ -13,7 +13,7 @@ const rs=rules.rows();assert.strictEqual(rs.length,40);assert.strictEqual(new Se
 assert.strictEqual(rs[0].key,'ALL:LEVEL');
 for(const r of rs.slice(1)){assert(rules.IDS.includes(r.patternId)&&rules.GROUPS.includes(r.group),r.key);assert(['ALLOW','EXCLUDE'].includes(r.decision),r.key);assert(r.reason.length>30,r.key);
  for(const w of r.except)assert(M.entries.some(v=>v.japanese===w&&rules.groupOf(v)===r.group),r.key+' except '+w);}
-for(const id of rules.IDS)assert.notStrictEqual(gp.getById(id).generation,'generative',id+' is generated only after the sheet is accepted');
+for(const id of rules.IDS)assert(require('../web/grammar-engine.js').V310_IDS.includes(id),id+' is generated (v3.10)');
 // Outputs come from the engines: rebuild them independently.
 const out=(w,id)=>rules.build(byWord(w),id);
 assert.deepStrictEqual(['GP000007','GP000008','GP000009','GP000018','GP000019','GP000028'].map(id=>out('食べる',id).surface),

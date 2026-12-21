@@ -36,7 +36,8 @@ for(const locale of ['zh-TW','en','bi']){
  vm.runInContext('renderPractice()',context);
  const markup=get('#practice').innerHTML;
  for(const id of ids)assert(markup.includes('value="'+id+'"'),locale+'/'+id);
- assert(!markup.includes('value="GP000007"'));
+ // v3.10 F31-001: GP000007 あまり～ません has a generator and is offered too.
+ assert(markup.includes('value="GP000007"'));
  for(const id of ids){
   get('#practiceGrammarPattern').value=id;
   get('#practiceGrammarPattern').onchange();
@@ -53,7 +54,8 @@ for(const locale of ['zh-TW','en','bi']){
 }
 assert.strictEqual(attempts,18);
 assert.strictEqual(ruleCalls,18);
-get('#practiceGrammarPattern').value='GP000007';
+// v3.10: every registry pattern has a generator, so an unknown ID stands for the unsupported selection.
+get('#practiceGrammarPattern').value='GP000099';
 assert.throws(()=>get('#practiceGrammarPattern').onchange(),/Unsupported grammar pattern selection/);
 assert.strictEqual(context.practiceGrammarPatternId,'GP000006');
 assert(source.includes("JapanesePracticeRuleExplanationUI.render(document.querySelector('#practiceRuleExplanation')"));

@@ -30,7 +30,8 @@ const ROWS=Object.freeze([
   '比較「あまり～ない」（程度或頻率不高：あまり食べない「不太吃」）和「そんなに～ない」（沒有到那種程度）：「なかなか食べない」通常表示「遲遲不肯吃」。',
   'Same contrast in Traditional Chinese.']
 ].map(([topicId,field,from,add,reason])=>Object.freeze({topicId,field,from,to:from+add,reason})));
-function base(){return new Map(require('../help-topics.js').topics.map(t=>[t.id,t]));}
+// The topic text before any accepted revision (help-topics.js applies the v3.10 revisions once they are accepted).
+function base(){const H=require('../help-topics.js');return new Map(H.topics.map(t=>[t.id,H.preRevision[t.id]?{...t,...H.preRevision[t.id]}:t]));}
 function rows(){const B=base();for(const r of ROWS){const t=B.get(r.topicId);if(!t||t[r.field].split(r.from).length!==2)throw new Error('Sentence not found once in '+r.topicId+' '+r.field);}return ROWS;}
 // Owner decisions 2026-12-21 on V310-HELP-SHEET-001: all 6 ACCEPT. Row 1 is accepted as drafted; rows 2–6 are the owner's
 // wording, applied verbatim (不再～ added; a degree "mentioned, demonstrated or expected in context"; なかなか食べない as a

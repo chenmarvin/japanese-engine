@@ -83,11 +83,12 @@ const n3=[...g.V210_IDS,...g.V230_IDS,...g.V250_IDS,'GP000041','GP000042','GP000
 for(let k=0;k<300;k++){
  const ids=[];while(ids.length<10){const v=all[Math.floor(rnd()*all.length)];if(!ids.includes(v.id))ids.push(v.id);}
  const attempts=[];const n=Math.floor(rnd()*60);for(let i=0;i<n;i++){const ty=types[Math.floor(rnd()*3)];attempts.push({sequence:i+1,type:ty,vocabularyId:ids[Math.floor(rnd()*10)],grammarPatternId:ty==='grammar-recall'?gps[Math.floor(rnd()*gps.length)]:null,correct:rnd()<.6,day:Math.floor(rnd()*20)});}
- const a=planned.create(all,{mode:['mastery','accuracy','maintain'][k%3],vocabularyIds:ids},{attempts});
+ const a=planned.create(all,{mode:['mastery','accuracy','maintain'][k%3],vocabularyIds:ids},{attempts},null,{withoutV310:true});
  assert(a.items.every(i=>!n3.includes(i.grammarPatternId)),'no N3 pattern by default');
  fromV290+=a.items.filter(i=>i.vocabularyId>='V006145').length;fp.update(JSON.stringify(a));
 }
 assert(fromV290>0,'default sessions include v2.90 words');
+// v3.10 F31-004 (AC-F31-004-01): the earlier pin is kept; {withoutV310:true} leaves out only the v3.10 default patterns.
 const digest=fp.digest('hex');if(process.env.PRINT_FP)console.log(digest);
 assert.strictEqual(digest,'d5de8849e04ff5f4d54b0c8869164472a9b5c991a85ab79fbf4ee51b83abd81d','default Planned Sessions (v2.90, 6,412 words)');
 console.log('PASS: v2.90 promotion: 268 words V006145–V006412 in Master (6,412); 54 revised to owner wording, 38 confirmed; 24 verbs conjugate; default-session fingerprint re-pinned');

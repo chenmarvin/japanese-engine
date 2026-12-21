@@ -4079,3 +4079,29 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - generator wiring (F31-001 to 003) and default sessions (F31-004);
   - the F31-006 usage sheet;
   - the F31-005 news1 selection.
+
+## v3.10 — generators live: F31-001/002/003/004/007 (2026-12-21)
+
+- **Data:** `node scripts/v310-sheets.js browser` writes two files from the accepted sheets:
+  - `web/data/v310-generators-browser.js` holds:
+    - for each rule-based pattern, the Master IDs the accepted rule table allows (computed from `generatorRules()`, so the browser needs no verb-class tables);
+    - the curated できる pair;
+    - the 87 noun items and the 100 context items;
+    - the links, prompt lines and the GP000013 instruction.
+  - `web/data/v310-help-browser.js` holds the HT000018, HT000084 and HT000095 contrasts.
+- **Grammar Engine:** `applyV310`.
+  - Every sentence is rebuilt from Conjugation or Adjective Engine output and must equal the accepted sentence, or the drill is refused.
+  - Exports: `V310_IDS`, `V310_VARIANTS` and `V310_HELP`.
+  - All 68 registry patterns now have a generator. The registry entries are unchanged, so the pinned GP000001–048 hash stays valid.
+- **Reading fix:** a ～と思います reading kept the kanji (しずかだと思います). Fixed in the engine and in `v310-rules.js`. The rule-sheet snapshot does not include readings, so the accepted decisions are unaffected.
+- **Practice and Rule Explanations:** both handle the v3.10 patterns, with frame and context hints and the owner's GP000013 instruction.
+- **Help:** the three contrasts are live. `v310-help.js` now reads the text from before the revision (`preRevision`).
+- **Planned Sessions (OD-3 a):** the 14 patterns join the default rotation.
+  - The new default pin is `72295ab3…`.
+  - The earlier pins (v2.20, v2.40, v2.50, v2.70, v2.80, v2.90, v3.00) are kept: with `{withoutV310:true}` they reproduce unchanged, which shows that nothing else in sessions changed.
+  - Selection prefers unpractised patterns, so v3.10 patterns appear as earlier ones gain attempts. In fresh random sessions the lowest IDs come first, as with v2.20.
+- **Page:** `index.html` loads both data files, with cache keys `?v=3100` on the changed scripts.
+- **Tests:**
+  - new `tests/v310-generators.test.js`: a full sweep of every allowed word and every item, plus refusals, prompts, Rule Explanations, Help, the pin, and the data file being current;
+  - updated tests: practice-engine, v160, v180, v210/v220/v230 sessions, v250/v280/v290 counts (54 → 68), and the promotion pins (`withoutV310`).
+  - `npm run test:ci`: 444/444.

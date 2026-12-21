@@ -99,13 +99,15 @@ function build(v,patternId,rules=RULES){
  const s=SHAPE[patternId];let f,suffix;
  if(/^V[123]$/.test(v.pos)){f=require('../conjugation-engine.js').generate(v).find(x=>x.id===s.verb[0]);suffix=s.verb[1];
   if(!f||f.applicability==='not-applicable'||f.applicability==='restricted')return new Error(s.verb[0]+' unavailable for '+v.japanese);}
- else if(v.pos==='N'){if(!s.noun)return new Error(patternId+' takes no noun');return {surface:v.japanese+s.noun,reading:v.kana+s.noun,inputFormId:null};}
+ else if(v.pos==='N'){if(!s.noun)return new Error(patternId+' takes no noun');return {surface:v.japanese+s.noun,reading:v.kana+SUFFIX_KANA[s.noun],inputFormId:null};}
  else{if(!s.adj)return new Error(patternId+' takes no adjective');f=require('../adjective-engine.js').generate(v).find(x=>x.key===s.adj[0]);suffix=s.adj[1];
   }
  const read=f.reading==null?f.surface:f.reading;
- return {surface:s.prefix+f.surface+suffix,reading:(s.prefix?PREFIX_KANA[s.prefix]:'')+read+suffix,inputFormId:f.id||f.formDefinitionId||null};
+ return {surface:s.prefix+f.surface+suffix,reading:(s.prefix?PREFIX_KANA[s.prefix]:'')+read+SUFFIX_KANA[suffix],inputFormId:f.id||f.formDefinitionId||null};
 }
 const PREFIX_KANA=Object.freeze({'あまり':'あまり','もう':'もう','まだ':'まだ','そんなに':'そんなに','なかなか':'なかなか'});
+// Suffix readings: と思います is written with a kanji, so the reading spells it in kana.
+const SUFFIX_KANA=Object.freeze({'':'','いません':'いません','と思います':'とおもいます','だと思います':'だとおもいます'});
 // Sample outputs per row for the owner to judge: three from the most basic Master words of the group (lowest IDs) and two
 // from the N4 words, so a rule is not judged on the easiest words only. The LEVEL row shows N3 words it keeps out.
 function samples(r){if(r.key==='ALL:LEVEL')return master().filter(v=>v.jlpt==='N3'&&groupOf(v)==='VOLITIONAL').slice(0,3).map(v=>v.japanese+' (N3, not drilled)');
