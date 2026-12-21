@@ -26,9 +26,12 @@ function issue(){
  }
  return out;
 }
+// The table a sheet belongs to, from the sheet_id of its first data row. Other cells may name other sheets (a confirmation
+// row's source is V310-RULE-SHEET-001#10), so the whole text is not searched.
+function tableFor(text){const first=(text.split(/\r?\n/)[1]||'').split(',')[0];return Object.keys(TABLES).find(p=>new RegExp('^'+p+'-\\d{3}$').test(first))||null;}
 function importFile(args){
  const file=args[0];if(!file)throw new Error('Sheet CSV path required');
- const text=fs.readFileSync(file,'utf8'),prefix=Object.keys(TABLES).find(p=>text.includes(p+'-'));if(!prefix)throw new Error('Not a V310 table sheet');
+ const text=fs.readFileSync(file,'utf8'),prefix=tableFor(text);if(!prefix)throw new Error('Not a V310 table sheet');
  const t=TABLES[prefix],store=readStore(t),i=args.indexOf('--date'),res=t.importSheet(text,{reviewDate:i<0?today():args[i+1],source:store});
  const nextStore={...store,decisions:[...store.decisions,...res.entries]};t.history(nextStore);fs.writeFileSync(t.STORE,JSON.stringify(nextStore,null,2)+'\n');
  return {sheetId:res.sheetId,rows:res.rows,recorded:res.entries.length,leftPending:res.pending,status:t.status(nextStore)};
@@ -42,4 +45,4 @@ if(require.main===module){
   else{console.error('Usage: node scripts/v310-sheets.js status | issue | import FILE [--date YYYY-MM-DD]');process.exitCode=2;}
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
-module.exports=Object.freeze({issue,importFile,TABLES});
+module.exports=Object.freeze({issue,importFile,tableFor,TABLES});

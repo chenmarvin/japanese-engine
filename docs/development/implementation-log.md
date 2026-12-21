@@ -4062,3 +4062,20 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - 16 further なかなか rarity verbs;
   - the GP000013 and GP000034 prompt lines.
 - **Tests:** `tests/v310-sheets.test.js` checks the effective tables. `npm run test:ci`: 443/443.
+
+## v3.10 — V310-CONFIRM-SHEET-001 imported (2026-12-21)
+
+- **Owner:** "The sheet is done." All 5 rows ACCEPT:
+  - #1: English corrected to "Dinner is ready now.";
+  - #3: all 16 なかなか rarity verbs approved, for GP000019 only. Per the note, 買う is also left out of the bare pool, which cannot make an expected purchase clear;
+  - #4: the owner's wording for the GP000013 instruction;
+  - #2 and #5: accepted as drafted.
+- **Code:**
+  - `v310-rules.generatorRules()` merges the confirmed exceptions into GP000019:VOLITIONAL.
+  - `v310-confirm.accepted()` gives the curated できる pair and the two prompt lines.
+- **Fix:** `scripts/v310-sheets.js` chose the table by searching the whole sheet text, so the confirmation sheet, whose source column names V310-RULE-SHEET-001, was refused as a rule sheet. It now uses the first row's sheet_id (`tableFor`, tested). The refused attempt wrote nothing.
+- **Tests:** `npm run test:ci`: 443/443. No V310 sheet is open.
+- **Next:**
+  - generator wiring (F31-001 to 003) and default sessions (F31-004);
+  - the F31-006 usage sheet;
+  - the F31-005 news1 selection.

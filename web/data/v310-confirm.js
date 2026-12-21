@@ -30,10 +30,29 @@ function rows(){
  if(ROWS[0].proposed!=='晩ご飯はもう'+g.find(f=>f.id==='CF006').surface||ROWS[1].proposed!=='晩ご飯はまだ'+g.find(f=>f.id==='CF009').surface+'いません')throw new Error('Curated できる items must use engine forms');
  return ROWS;
 }
-const CHANGED=Object.freeze({});
+// Owner decisions 2026-12-21 on V310-CONFIRM-SHEET-001: all 5 ACCEPT. Corrections applied as given:
+// - #1: en "Dinner is ready now."; the generic できる exclusion stays (the engine cannot select the completion sense).
+// - #3: all 16 verbs approved, plus 見る and the earlier exceptions, for GP000019 only. 買う may read as low frequency, so per
+//   the note ("use it only if the expected purchase is clear, or omit it from the bare pool") it is left out of the bare pool,
+//   which has no context to make the purchase expected.
+// - #4: the owner's instruction wording; なんですか after non-past nouns and な-adjectives is accepted (the item build adds な).
+// - #2, #5: accepted as drafted (あと少しで stays valid in Help and the registry; not an accepted answer when もう少しで is fixed).
+const CHANGED=Object.freeze({
+ V310F001:{kind:'REVISED',row:{en:'Dinner is ready now.'},note:'V310-CONFIRM-SHEET-001#1: owner wording.'},
+ V310F003:{kind:'REVISED',row:{proposed:[...RARITY,'買う'].join('、')},note:'V310-CONFIRM-SHEET-001#3: approved; 買う left out of the bare pool per the note.'},
+ V310F004:{kind:'REVISED',row:{en:'Ask why, using どうして～んですか. If the question is about someone’s action, ask that person directly.',zh:'請用「どうして～んですか」詢問原因；如果是問某人的行為，就直接問當事人。'},note:'V310-CONFIRM-SHEET-001#4: owner wording.'},
+ V310F002:{kind:'KEEP',note:'V310-CONFIRM-SHEET-001#2: accepted as drafted.'},
+ V310F005:{kind:'KEEP',note:'V310-CONFIRM-SHEET-001#5: accepted as drafted.'}});
 let DISP=null;
-const DISPOSITIONS=()=>DISP||(DISP=Object.freeze({}));
+const DISPOSITIONS=()=>DISP||(DISP=table.inSheetOrder(rows(),r=>r.id,[['V310-CONFIRM-SHEET-001',0,5]],CHANGED));
+// The confirmed なかなか exceptions for GP000019 VOLITIONAL bare drills ([] until accepted).
+function nakanakaExcept(source){const e=sheet.effective(source);if(!e)return [];return e.find(r=>r.id==='V310F003').proposed.split('、');}
+// The confirmed curated completion items and prompt lines (null until accepted).
+function accepted(source){const e=sheet.effective(source);if(!e)return null;const by=id=>e.find(r=>r.id===id);
+ return {curated:['V310F001','V310F002'].map(id=>({id,patternId:by(id).patternId,japanese:by(id).proposed,reading:by(id).kana,en:by(id).en,zh:by(id).zh})),
+  promptLine:{GP000013:{target:by('V310F004').proposed,en:by('V310F004').en,zh:by('V310F004').zh},GP000034:{target:by('V310F005').proposed,en:by('V310F005').en,zh:by('V310F005').zh}},
+  nakanakaExcept:nakanakaExcept(source)};}
 const sheet=table.create({name:'confirm',schema:'V310-OWNER-CONFIRM-DECISIONS-1',sheetPrefix:'V310-CONFIRM-SHEET',store:path.join(__dirname,'v310-owner-confirm-decisions.json'),
  key:r=>r.id,snap:r=>[r.source,r.kind,r.patternId,r.proposed,r.kana,r.en,r.zh],rows,dispositions:DISPOSITIONS,
  columns:[['confirm_id',r=>r.id],['source',r=>r.source],['kind',r=>r.kind],['pattern_id',r=>r.patternId],['proposed',r=>r.proposed],['kana',r=>r.kana],['en',r=>r.en],['zh_tw',r=>r.zh],['claude_reason',r=>r.reason]]});
-module.exports=Object.freeze({...sheet,ROWS,RARITY,CHANGED,DISPOSITIONS,drafter,rows});
+module.exports=Object.freeze({...sheet,ROWS,RARITY,CHANGED,DISPOSITIONS,drafter,rows,nakanakaExcept,accepted});

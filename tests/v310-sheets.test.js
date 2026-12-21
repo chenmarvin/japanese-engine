@@ -88,11 +88,24 @@ assert(/They form a useful completion-state contrast\. The other two combination
 // V310-CONFIRM-SHEET-001: what Claude completed from the notes waits for the owner.
 const cf=require('../web/data/v310-confirm.js');
 assert.deepStrictEqual(cf.rows().map(r=>r.kind),['CURATED_ITEM','CURATED_ITEM','RULE_EXCEPTIONS','PROMPT_LINE','PROMPT_LINE']);
-for(const w of cf.RARITY)assert(M.entries.some(v=>v.japanese===w&&rules.groupOf(v)==='VOLITIONAL'&&['N5','N4'].includes(v.jlpt))&&!(ob(w,'GP000019') instanceof Error),w+' is in the なかなか pool until confirmed');
-if(!cf.history().length){assert.strictEqual(cf.status().decided,0);assert.strictEqual(cf.effective(),null);}
+for(const w of cf.RARITY)assert(M.entries.some(v=>v.japanese===w&&rules.groupOf(v)==='VOLITIONAL'&&['N5','N4'].includes(v.jlpt)),w);
+// Owner decisions 2026-12-21: all 5 ACCEPT; #1 and #4 owner wording; #3 approved, 買う left out of the bare pool per the note.
+assert.deepStrictEqual(cf.status(),{rows:5,decided:5,pending:0,kept:5,dropped:0});
+const acc5=cf.accepted();
+assert.deepStrictEqual(acc5.curated.map(c=>[c.patternId,c.japanese,c.en]),[['GP000008','晩ご飯はもうできました','Dinner is ready now.'],['GP000009','晩ご飯はまだできていません','Dinner isn\'t ready yet.']]);
+assert.strictEqual(acc5.promptLine.GP000013.target,'どうして～んですか');assert(/ask that person directly/.test(acc5.promptLine.GP000013.en));
+assert.strictEqual(acc5.promptLine.GP000034.target,'もう少しで～ところでした');
+const gr=rules.generatorRules(),gb=(w,id)=>rules.build(byWord(w),id,gr);
+for(const w of [...cf.RARITY,'買う','見る'])assert(gb(w,'GP000019') instanceof Error,w+' not in the bare なかなか pool');
+for(const w of ['寝る','来る','食べる'])assert(!(gb(w,'GP000019') instanceof Error),w+' keeps its delay reading');
+for(const w of ['会う','買う'])assert(!(gb(w,'GP000008') instanceof Error),w+': the なかなか exceptions apply to GP000019 only');
+assert(gb('できる','GP000008') instanceof Error,'generic できる exclusion stays');
 // Import rules through the real importer, on a simulated sheet (stores untouched).
 const s=cx.prepareSheet({number:99,source:cx.empty(),size:20,part:0});
 assert.throws(()=>cx.importSheet(cx.toCsv({...s,rows:s.rows.map(r=>({...r,owner_decision:'REVISE'}))}),{reviewDate:'2026-12-21',source:cx.empty()}),/REVISE needs owner_note/);
 const acc=cx.importSheet(cx.toCsv({...s,rows:s.rows.map(r=>({...r,owner_decision:'ACCEPT'}))}),{reviewDate:'2026-12-21',source:cx.empty()});
 assert.strictEqual(acc.entries.length,20);assert.strictEqual(cx.effective({...cx.empty(),decisions:acc.entries}),null,'null until all 100 are decided');
+// The importer picks the table from the sheet_id, not from other cells (the confirmation sheet names V310-RULE-SHEET-001).
+const sh=require('../scripts/v310-sheets.js');
+for(const f of Object.keys(sheets))assert.strictEqual(sh.tableFor(fs.readFileSync(path.join(dir,f),'utf8')),f.replace(/-\d{3}\.csv$/,''),f);
 console.log('v3.10 sheets: rules '+rs.length+', nouns '+ns.length+', context items '+items.length+', Help rows '+help.rows().length);

@@ -383,9 +383,9 @@ Requirements baseline: `docs/requirements/v3.10-requirements.md` (approved 2026-
 - [x] R31-001 — Requirements baseline approved (2026-12-21).
 - [x] R31-002 — Documentation alignment: README, roadmap, project memory describe v3.00.0 as released and v3.10 as current; draft release notes `docs/releases/v3.10.0.md` (2026-12-21).
 - [ ] F31-008 — Tooling: verifier on `feature/v3.10-*` (done 2026-12-21), CI on `npm run test:ci` (needs a token with the `workflow` scope), the Pages site at release (owner approval).
-- [ ] F31-001 — Engine-built generators for GP000007, 008, 009, 018, 019, 028 (V310-RULE-SHEET-001: 40 rows, all ACCEPT with notes 2026-12-21; 4 corrections applied; V310-CONFIRM-SHEET-001 open).
+- [ ] F31-001 — Engine-built generators for GP000007, 008, 009, 018, 019, 028 (V310-RULE-SHEET-001: 40 rows, all ACCEPT with notes 2026-12-21; 4 corrections applied; V310-CONFIRM-SHEET-001 accepted 2026-12-21).
 - [ ] F31-002 — Noun-list generators for GP000012, 020, 027 (V310-NOUN-SHEET-001: 87 nouns, all ACCEPT 2026-12-21; 9 renderings corrected).
-- [ ] F31-003 — Context-item generators for GP000010, 013, 032, 033, 034 (V310-CONTEXT-SHEET-001 to 005: 100 items, all ACCEPT 2026-12-21; 25 rows revised with owner wording; prompt lines on V310-CONFIRM-SHEET-001).
+- [ ] F31-003 — Context-item generators for GP000010, 013, 032, 033, 034 (V310-CONTEXT-SHEET-001 to 005: 100 items, all ACCEPT 2026-12-21; 25 rows revised with owner wording; prompt lines confirmed on V310-CONFIRM-SHEET-001).
 - [ ] F31-004 — The new drills in default Planned Sessions (fingerprints re-pinned, earlier pins kept).
 - [ ] F31-005 — Everyday vocabulary from the news1-only rows (promotion needs owner authorization).
 - [ ] F31-006 — Usage notes from the v3.00 owner notes.

@@ -145,4 +145,8 @@ const sheet=table.create({name:'rule',schema:'V310-OWNER-RULE-DECISIONS-1',sheet
  key:r=>r.key,snap:r=>[r.decision,r.except.join('、'),r.reason],rows,dispositions:DISPOSITIONS,
  columns:[['pattern_id',r=>r.patternId],['pattern',r=>r.patternId==='ALL'?'all six patterns':require('../grammar-patterns.js').getById(r.patternId).patternJa],['help_topic',r=>HELP[r.patternId]||''],
   ['word_group',r=>r.group],['decision',r=>r.decision],['except',r=>r.except.join('、')],['samples',r=>samples(r).join('、')],['claude_reason',r=>r.reason]]});
-module.exports=Object.freeze({...sheet,IDS,HELP,GROUPS,SHAPE,RULES,NO_OBJECT,PREFIX_KANA,CHANGED,DISPOSITIONS,drafter,rows,groupOf,ruleFor,levelOn,build,samples});
+// The table the generators use: the owner-accepted rows, with the なかなか exceptions confirmed on V310-CONFIRM-SHEET-001#3
+// added to GP000019:VOLITIONAL (GP000019 only). null until both are accepted.
+function generatorRules(){const e=sheet.effective(),add=require('./v310-confirm.js').nakanakaExcept();if(!e||!add.length)return null;
+ return Object.freeze(e.map(r=>r.key==='GP000019:VOLITIONAL'?Object.freeze({...r,except:[...new Set([...r.except,...add])]}):r));}
+module.exports=Object.freeze({...sheet,generatorRules,IDS,HELP,GROUPS,SHAPE,RULES,NO_OBJECT,PREFIX_KANA,CHANGED,DISPOSITIONS,drafter,rows,groupOf,ruleFor,levelOn,build,samples});
