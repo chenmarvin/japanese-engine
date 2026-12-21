@@ -4010,3 +4010,9 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Default sessions:** these are N5/N4 patterns, so OD-3 decides whether they join the default rotation (the v2.20 OD-5 precedent).
 - **Owner decisions:** OD-1 to OD-7 with Claude's recommendations. The draft needs owner approval.
 - **Approved 2026-12-21:** the owner answered "Yes": every recommendation, OD-1 to OD-7.
+
+## v3.10 — R31-002 documentation alignment; verifier accepts feature/v3.10-* (2026-12-21)
+
+- **Branch:** work branch `feature/v3.10-generators`, from the approved requirements branch (PR #121).
+- **Verifier:** `scripts/v170-verify-local.js` accepts `feature/v3.10-*` (AC-F31-008-01).
+- **Docs:** README, roadmap and `PROJECT_MEMORY.md` describe v3.00.0 as released and v3.10 as in development. Draft release notes are in `docs/releases/v3.10.0.md`.
