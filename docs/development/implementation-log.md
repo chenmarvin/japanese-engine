@@ -4110,3 +4110,15 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - the GP000013 instruction and the noun and context hints render;
   - the HT000095 contrast is live.
   - The check found that prompts did not name the answer form: GP000028 asks for ～と思います, and そんなに／なかなか ask for plain ～ない. The engine-built drills now name the form, as GP000017 does. The local verifier passed at `30c26f1`.
+
+## v3.10 — F31-006 usage-note sheet issued (2026-12-21)
+
+- **Pool:** the F28-006 screen run over the v3.00 owner notes, as v3.00 did over v2.90. Sources: the review, vocabulary-confirmation, context-item and verb-limit sheets. The Help and usage sheets are left out, because their notes are about text that was already published. 76 notes pass.
+  - **36 notes are drafted, in 25 notes UN000756–UN000780** (`web/data/v310-usage-note-drafts.js`). They include the points the requirement names: 自体 used as a suffix, 逃す／逃がす, 焦がす／焦げる, and the verb-limit cautions (とかす needs 髪を, 澄ます needs 耳を, ゆする is not 強請る, 聞き取れる vs 聞き取られる, 見分けられる often potential). Also: 釣り銭／お釣り／小銭, the 昼飯 register, 朝に強い, and the 昨夜 readings.
+  - **40 notes carry a recorded reason** (GLOSS, SPELLING, CONTEXT, DRILL, or HELP when HT000116 or HT000124 already explains the point).
+- **Drafts:**
+  - They quote the entries' accepted example sentences where those show the point.
+  - Every partner word they list links to exactly one Master entry. A partner that is not in Master (吹き飛ばす, 玄米, 靴職人) is named in the text only.
+  - No draft is for a word that already has a usage note.
+- **Sheet:** V310-USAGE-SHEET-001 (25 rows) is issued (`scripts/v310-usage-notes.js`, same actions as v3.00). Until the owner ACCEPTs, the browser file `web/data/v310-usage-notes-browser.js` is empty; it is loaded after the v3.00 file.
+- **Tests:** new `tests/v310-usage-notes.test.js`. The all-ACCEPT return is simulated in memory only; nothing is written to the decision store. `npm run test:ci`: 445/445.
