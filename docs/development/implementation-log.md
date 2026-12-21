@@ -4016,3 +4016,30 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Branch:** work branch `feature/v3.10-generators`, from the approved requirements branch (PR #121).
 - **Verifier:** `scripts/v170-verify-local.js` accepts `feature/v3.10-*` (AC-F31-008-01).
 - **Docs:** README, roadmap and `PROJECT_MEMORY.md` describe v3.00.0 as released and v3.10 as in development. Draft release notes are in `docs/releases/v3.10.0.md`.
+
+## v3.10 — delivery step 2: rule, noun, context and Help sheets issued (2026-12-21)
+
+- **Modules (drafted by Claude, nothing live):**
+  - `web/data/v310-rules.js` (F31-001): 40 rows. One level row says the six N5/N4 patterns use N5 and N4 words only. The other 39 rows are pattern × word group (VOLITIONAL, NONVOL, RELATIONAL, HARMFUL, HONORIFIC, i-adjective, な-adjective, noun) → ALLOW or EXCLUDE, with exceptions and a reason. Each row shows 5 real outputs from the engines.
+  - Checking those samples found and fixed:
+    - the doubled だ in な-adjective + と思う (静かだだと思います);
+    - an exception (覚える) that was not in its group;
+    - unnatural items, removed by exceptions: もう知りました, もう死にました, まだ知っていません, なかなか知らない, 知ると思います.
+  - Once refused, N3 words would have produced bare drills that need an object (あまり務めません, もう見送りました). That is why the level row exists.
+  - `web/data/v310-noun-lists.js` (F31-002): one frame per pattern, each noun checked against Master:
+    - GP000012 すみません、～をください: 30 nouns;
+    - GP000020 ～について話しましょう: 30 nouns;
+    - GP000027 ～として働いています: 27 nouns. Few jobs are N5/N4, so N3 job names are added.
+    - 薬 is left out, as a health item.
+  - `web/data/v310-context-items.js` (F31-003): 20 items per pattern, built like v3.00's: head + words before + engine-built clause + link + words after.
+    - Links: けれども, どうして～んですか, からといって, のか and もう少しで～ところでした. な-adjectives and nouns take the だ／な form.
+    - からといって items end in とは限りません or わけではありません, so they make no absolute claim.
+    - もう少しで items use the dictionary form, as HT000107 says.
+  - `web/data/v310-help.js` (F31-007): all 17 topics were checked. Only three lack the contrast their drill relies on, so three sentences are appended:
+    - HT000018: もう + negative, まだ + affirmative;
+    - HT000084: あまり／そんなに／なかなか;
+    - HT000095: なかなか vs あまり／そんなに.
+- **Tooling:** `scripts/v310-sheets.js` (status | issue | import).
+- **Sheets issued:** V310-RULE-SHEET-001 (40 rows), V310-NOUN-SHEET-001 (87), V310-CONTEXT-SHEET-001 to 005 (20 each) and V310-HELP-SHEET-001 (6).
+- **Tests:** `tests/v310-sheets.test.js` rebuilds every output from the engines and covers the refusals. It also checks that the issued sheets carry live snapshots, and it simulates imports without touching the stores. `npm run test:ci`: 443/443.
+- **Next:** the owner returns the sheets. Then the F31-006 usage sheet, and the F31-005 news1 selection.
