@@ -4154,3 +4154,16 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 [400/445] node tests/v160-rule-explanation-grammar-teiru.test.js 0.2s
 
 445/445 registered commands passed with 8 jobs in 140s; slowest: 45.3s v170-ai-editorial-packet.test.js, 32.0s v170-ai-review-bundle.test.js, 21.5s v310-generators.test.js, 21.5s v170-practice-batches-interaction.test.js, 19.7s v170-ai-editorial-assessment-integration.test.js: 445/445. No V310 sheet is open.
+
+## v3.10 — F31-005 candidates and selection (2026-12-22)
+
+- **Candidates** (`web/data/v310-candidates.js`): 3,241 news1-only rows of Source006 (news1 without spec1, spec2, gai1 or news2), re-screened against Master V000001–V006557.
+  - 6 rows are already Master words.
+  - The rule pre-screen covers 83 rows: 13 NUMERAL, 25 COMPOUND, and 45 under the new NEWS rule (～者, ～案, ～化, ～省, ～庁, ～相).
+  - 3,152 rows remain to judge.
+- **Selection** (`web/data/v310-selection.js`): Claude judged all 3,152 rows in order with the v2.70–v3.00 codes and scanned the 83 screened rows. 人気者, 説明書 and 婚約者 were caught by the COMPOUND rule and are rescued.
+  - 287 words are selected (8.9%): N3 285, plus two N4 gaps, 春休み and 自動販売機. 3 take a kana headword (かろうじて, まるごと, わりこみ). No search-only spellings.
+  - C is applied strictly (64 rows, such as 坂道, 星空, 北口 and 国語辞典). The first pass picked 371; the strict C/H pass brought it to 287, inside the requirement's 123–288 range.
+  - 通信販売 is coded X as a variant of the selected 通販.
+- **Not done yet:** entry drafts and review sheets come next. Promotion from V006558 needs the owner's authorization.
+- **Tests:** `tests/v310-vocabulary.test.js`.
