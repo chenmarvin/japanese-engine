@@ -390,5 +390,5 @@ Requirements baseline: `docs/requirements/v3.10-requirements.md` (approved 2026-
 - [x] F31-005 — Everyday vocabulary from the news1-only rows. 2026-12-22: 286 selected from 3,241 rows; V310-REVIEW-SHEET-001 to 008 issued and returned (all 286 ACCEPT, 81 corrections); V310-VOCAB-CONFIRM-SHEET-001 accepted (5 rows); promoted with owner authorization as V006558–V006843 (Master 6,843). V310-VERB-LIMITS-SHEET-001 (14 new verbs) issued and returned 2026-12-22: all ACCEPT with notes, conditional ALLOWs held as CONTEXT.
 - [x] F31-006 — Usage notes from the v3.00 owner notes: UN000756–UN000780 all live (V310-USAGE-SHEET-001 and V310-USAGE-CONFIRM-SHEET-001 accepted 2026-12-21; 11 owner rewrites); ゆうべ is a search-only reading for 昨夜.
 - [x] F31-007 — Help contrasts (V310-HELP-SHEET-001: 6 rows ACCEPT 2026-12-21; 5 owner rewrites; live with the generators).
-- [ ] R31-003 — Version identity 3.10.0 (needs owner approval).
+- [x] R31-003 — Version identity 3.10.0 (owner approval 2026-12-22): `package.json`, the three page labels, `tests/v310-version-identity.test.js`.
 - [ ] R31-004 — Release acceptance.

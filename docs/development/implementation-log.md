@@ -4265,3 +4265,15 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - Cache-key patterns updated in the v2.70–v3.00 verb-limit tests.
   - `tests/v310-verb-limits.test.js` gained a returned-sheet branch.
   - `npm run test:ci`: 448/448.
+
+## v3.10 — version identity 3.10.0 (2026-12-22)
+
+- **Owner:** asked "Do you approve changing the package version to 3.10.0?", the owner answered "Approve".
+- **Changed:**
+  - `package.json` is 3.10.0.
+  - The three page labels in `web/index.html` (title, header, footer) read v3.10.0.
+  - `tests/v300-version-identity.test.js` was renamed with history to `tests/v310-version-identity.test.js` and pins 3.10.0; the serial `test` chain names it.
+  - The v3.00 test is listed in `docs/development/retired-tests.md`.
+  - R31-003 is marked done in the requirements and roadmap; the release notes record the version.
+- **Release notes:** `docs/releases/v3.10.0.md` was filled in the commit before this one and is still marked draft.
+- **Next:** release acceptance (R31-004) and the release PR, which need approval, as do the merges, tag, GitHub Release and Pages update.
