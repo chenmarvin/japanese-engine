@@ -4233,3 +4233,13 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - `tests/v180-grammar-patterns.test.js`: its historical ranking (the v1.80 examples only) never excluded the v2.80–v3.00 example files. The ranking did not change until the v3.10 batch was added. All later example files are now excluded.
   - `npm run test:ci`: 447/447.
 - **Next:** verb-limit rows for the 14 new verbs (振り回す, 手渡す, 打ち切る, 振り込む, 薄れる, 膨らます, 休まる, 出遅れる, 書き込む, 報われる, 積み込む, 結びつく, 投げ出す, 飛び交う).
+
+## v3.10 — V310-VERB-LIMITS-SHEET-001 issued (2026-12-22)
+
+- **Rows:** `web/data/v310-verb-limits.js` (cloned from v3.00) holds 14 rows for the verbs promoted in v3.10: VOLITIONAL 8, NONVOL 6. Drafted by Claude with conservative flags: a pattern that needs context the generators cannot supply is EXCLUDE, following the v3.00 owner notes.
+  - Every flag is excluded for 休まる, 報われる and 飛び交う, which need a subject such as 心, 努力 or うわさ.
+  - The passive is allowed where it is the usual use: 振り回される, 打ち切られる, 振り込まれる, 投げ出される.
+- **Runner:** `scripts/v310-verb-limits.js` (status, sheet, import). The sheet is `docs/reviews/owner-sheets/V310-VERB-LIMITS-SHEET-001.csv`.
+- **Wiring:** `web/data/v270-base-patterns.js` (groups, BASE_KEEP, BASE_EXCLUDE) and `scripts/v230-verb-limits.js` (browser table, `v310Confirmed`) take the rows only once every row is accepted. The browser limits file is unchanged.
+- **Until then:** the Grammar Engine refuses the 14 verbs for the limited patterns (verbs after V003750 without a row).
+- **Tests:** new `tests/v310-verb-limits.test.js`, registered after the promotion test. Its synthetic decisions are built in memory, never written to a store. `npm run test:ci`: 448/448.
