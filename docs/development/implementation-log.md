@@ -4243,3 +4243,25 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Wiring:** `web/data/v270-base-patterns.js` (groups, BASE_KEEP, BASE_EXCLUDE) and `scripts/v230-verb-limits.js` (browser table, `v310Confirmed`) take the rows only once every row is accepted. The browser limits file is unchanged.
 - **Until then:** the Grammar Engine refuses the 14 verbs for the limited patterns (verbs after V003750 without a row).
 - **Tests:** new `tests/v310-verb-limits.test.js`, registered after the promotion test. Its synthetic decisions are built in memory, never written to a store. `npm run test:ci`: 448/448.
+
+## v3.10 — V310-VERB-LIMITS-SHEET-001 returned (2026-12-22)
+
+- **Returned:** all 14 ACCEPT with notes; every group as drafted (VOLITIONAL 8, NONVOL 6); no unconditional flag change.
+- **Notes that confirm the row:** 振り回す, 薄れる, 休まる, 報われる, 結びつく, 投げ出す, 飛び交う. The curated contexts they mention are not generated.
+- **CONTEXT:** each "ALLOW only with … context; otherwise retain EXCLUDE for automatic generation" is CONTEXT (`OWNER_CONTEXT`, as in v3.00), which the engine never generates:
+  - 手渡す and 打ち切る: ないようにする;
+  - 振り込む: the trial group;
+  - 膨らます: ために, ようにする, passive, たびに, うちに;
+  - 出遅れる: たびに;
+  - 書き込む: たびに, うちに;
+  - 積み込む: ないようにする, たびに, うちに.
+- **Rationale:** clauses the owner called too broad are replaced with the owner's words (手渡す, 薄れる, 出遅れる, 結びつく, 書き込む). The rationale is not in the row snapshot and is not shown to learners.
+- **Live:**
+  - `web/data/v230-verb-limits-browser.js` was regenerated (`v310Confirmed`), with cache key `?v=3100`.
+  - The 6 NONVOL verbs joined the engine's `BASE_CLASS_EXCLUDE` (GP000001, 003–006).
+  - Newly generated: たびに for 振り込む; 最中に for 膨らます, 書き込む and 積み込む.
+- **Tests:**
+  - Counts updated in `tests/v250-grammar-engine.test.js` and `tests/v270-base-patterns.test.js`. The 360-verb base-table pin is kept for verbs before V006558, and a 366-verb pin is added.
+  - Cache-key patterns updated in the v2.70–v3.00 verb-limit tests.
+  - `tests/v310-verb-limits.test.js` gained a returned-sheet branch.
+  - `npm run test:ci`: 448/448.

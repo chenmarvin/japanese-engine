@@ -838,6 +838,12 @@
     // Owner decision 2026-12-18: 澄ます and とかす get no base drills (the drills cannot supply 耳を／髪を), as かむ.
     'V006511':[1,2,3,4,5,6], // 澄ます
     'V006540':[1,2,3,4,5,6], // とかす
+    'V006645':[1,3,4,5,6], // 薄れる (NONVOL, V310-VERB-LIMITS-SHEET-001)
+    'V006688':[1,3,4,5,6], // 休まる (NONVOL, V310-VERB-LIMITS-SHEET-001)
+    'V006695':[1,3,4,5,6], // 出遅れる (NONVOL, V310-VERB-LIMITS-SHEET-001)
+    'V006714':[1,3,4,5,6], // 報われる (NONVOL, V310-VERB-LIMITS-SHEET-001)
+    'V006780':[1,3,4,5,6], // 結びつく (NONVOL, V310-VERB-LIMITS-SHEET-001)
+    'V006797':[1,3,4,5,6], // 飛び交う (NONVOL, V310-VERB-LIMITS-SHEET-001)
   }).map(([id,ns])=>[id,Object.freeze(new Set(ns.map(n=>'GP'+String(n).padStart(6,'0'))))])));
   function apply(v,patternId,options){
     const p0=patternRegistry.getById(patternId);

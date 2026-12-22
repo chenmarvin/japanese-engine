@@ -42,7 +42,7 @@ if(store.decisions.length){
  assert(store.decisions.every(d=>d.decision==='ACCEPT'&&d.ownerNote&&d.sheetId==='V290-VERB-LIMITS-SHEET-001'));
  const E=vl.effective(),id=w=>verbs.find(v=>v.japanese===w).id;
  assert(limits.v290Confirmed);for(const v of verbs)assert.deepStrictEqual({...limits.limits[v.id]},{...E[v.id]},v.japanese);
- assert(/v230-verb-limits-browser\.js\?v=(2900|3000)/.test(fs.readFileSync(path.join(root,'web','index.html'),'utf8')),'cache key bumped');
+ assert(/v230-verb-limits-browser\.js\?v=(2900|3000|3100)/.test(fs.readFileSync(path.join(root,'web','index.html'),'utf8')),'cache key bumped');
  // Conditional ALLOWs ("if context cannot be guaranteed, retain EXCLUDE for automatic drills") are CONTEXT: never generated.
  const ctx=Object.fromEntries(verbs.map(v=>[v.japanese,Object.entries(E[v.id]).filter(([,x])=>x==='CONTEXT').map(([k])=>k)]).filter(([,l])=>l.length));
  assert.deepStrictEqual(ctx,{'うまくいく':['youNiSuru'],'手に入る':['youNiSuru'],'手に入れる':['passive'],'なじむ':['tameNi','youNiSuru'],'はがれる':['youNiSuru'],

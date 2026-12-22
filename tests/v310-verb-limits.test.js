@@ -31,10 +31,34 @@ if(!store.decisions.length){
  for(const c of t.slice(1))assert.strictEqual(c[vl.COLUMNS.indexOf('snapshot')],'sha256:'+vl.snapshot(rows.find(r=>r.masterId===c[2])));
  // Not merged: no limits row, so every limited pattern refuses them; the base-pattern table does not list them.
  assert(!limits.v310Confirmed);
- for(const v of verbs){assert(!limits.limits[v.id]);
+ for(const v of verbs){assert(!limits.limits[v.id]);assert(!g.BASE_CLASS_EXCLUDE[v.id]);
   for(const id of ['GP000037','GP000049',...g.V250_IDS])assert.throws(()=>g.apply(v,id,{limits:limits.limits}),/verb-limit review|listed/,v.japanese+' '+id);}
  const cls=require('../web/data/v270-base-patterns.js').classes();
  assert(verbs.every(v=>!cls.has(v.id)),'draft groups do not reach the base table');
+}
+// Live (2026-12-22): V310-VERB-LIMITS-SHEET-001 returned, 14 ACCEPT with notes; groups as drafted; merged with the dispositions.
+if(store.decisions.length){
+ assert.deepStrictEqual(vl.status(),{listed:14,confirmed:14,pending:0,open:false});assert.strictEqual(store.decisions.length,14);
+ assert(store.decisions.every(d=>d.decision==='ACCEPT'&&d.ownerNote&&d.sheetId==='V310-VERB-LIMITS-SHEET-001'));
+ const E=vl.effective(),id=x=>verbs.find(v=>v.japanese===x).id;
+ assert(limits.v310Confirmed);for(const v of verbs)assert.deepStrictEqual({...limits.limits[v.id]},{...E[v.id]},v.japanese);
+ assert(/v230-verb-limits-browser\.js\?v=3100/.test(fs.readFileSync(path.join(root,'web','index.html'),'utf8')),'cache key bumped');
+ // Conditional ALLOWs ("ALLOW only with … context; otherwise retain EXCLUDE for automatic generation") are CONTEXT: never generated.
+ const ctx=Object.fromEntries(verbs.map(v=>[v.japanese,Object.entries(E[v.id]).filter(([,x])=>x==='CONTEXT').map(([k])=>k)]).filter(([,l])=>l.length));
+ assert.deepStrictEqual(ctx,{'手渡す':['youNiSuruNegative'],'打ち切る':['youNiSuruNegative'],'振り込む':['deliberate','causativeRequest'],
+  '膨らます':['tameNi','youNiSuru','passive','tabiNi','uchiNi'],'出遅れる':['tabiNi'],'書き込む':['tabiNi','uchiNi'],'積み込む':['youNiSuruNegative','tabiNi','uchiNi']});
+ // Reason clauses the owner called too broad are replaced with the owner's words.
+ const reason=x=>rows.find(r=>r.verb===x).reason;
+ assert(!/realistic intention/.test(reason('手渡す'))&&/書類を本人以外には手渡さないようにする/.test(reason('手渡す')));
+ for(const x of ['薄れる','出遅れる','結びつく'])assert(!/has no passive/.test(reason(x))&&/intransitive/.test(reason(x)),x);
+ assert(/掲示板に書き込むたびに通知が届く/.test(reason('書き込む')));
+ // Generated and refused with the live table.
+ const ap=(x,p)=>g.apply(verbs.find(v=>v.japanese===x),p,{limits:limits.limits}).surface;
+ assert.deepStrictEqual([ap('振り込む','GP000067'),ap('書き込む','GP000068'),ap('手渡す','GP000037'),ap('膨らます','GP000068')],['振り込むたびに','書き込んでいる最中に','手渡すために','膨らましている最中に']);
+ for(const [x,p] of [['膨らます','GP000037'],['書き込む','GP000067'],['積み込む','GP000058'],['休まる','GP000037'],['振り回す','GP000067']])assert.throws(()=>ap(x,p),x+' '+p);
+ // The accepted NONVOL class rule reaches the six NONVOL verbs' base drills; Morphology still forms every verb.
+ for(const x of ['薄れる','休まる','出遅れる','報われる','結びつく','飛び交う'])assert.deepStrictEqual([...g.BASE_CLASS_EXCLUDE[id(x)]],['GP000001','GP000003','GP000004','GP000005','GP000006'],x);
+ assert(require('../web/conjugation-engine.js').generate(verbs.find(v=>v.japanese==='報われる')).some(f=>f.surface==='報われて'));
 }
 // Synthetic: all 14 ACCEPTed without notes → effective rows in the engine's shape; import guards hold.
 const sheet=vl.prepareSheet({number:99,source:{schema:vl.SCHEMA,decisions:[]}});
@@ -43,7 +67,8 @@ const imp=vl.importSheet(csv,{reviewDate:'2026-12-22',source:{schema:vl.SCHEMA,d
 const acc={schema:vl.SCHEMA,decisions:imp.entries};
 const eff=vl.effective(acc);assert.deepStrictEqual(Object.keys(eff),rows.map(r=>r.masterId));
 const fk=verbs.find(v=>v.japanese==='振り込む').id;
-assert.deepStrictEqual(eff[fk],{tameNi:'ALLOW',youNiSuru:'ALLOW',youNiSuruNegative:'ALLOW',passive:'ALLOW',deliberate:'EXCLUDE',causativeRequest:'EXCLUDE',tabiNi:'ALLOW',saichuuNi:'EXCLUDE',uchiNi:'EXCLUDE'});
+// The owner's CONTEXT dispositions apply to any accepted table (振り込む: the trial group only with a money-transfer context).
+assert.deepStrictEqual(eff[fk],{tameNi:'ALLOW',youNiSuru:'ALLOW',youNiSuruNegative:'ALLOW',passive:'ALLOW',deliberate:'CONTEXT',causativeRequest:'CONTEXT',tabiNi:'ALLOW',saichuuNi:'EXCLUDE',uchiNi:'EXCLUDE'});
 assert.throws(()=>vl.importSheet(csv.replace(/,ACCEPT,/,',ok,'),{reviewDate:'2026-12-22',source:{schema:vl.SCHEMA,decisions:[]}}),/ambiguous/);
 assert.throws(()=>vl.importSheet(csv,{reviewDate:'2026-12-22',source:acc}),/already imported/);
 assert.throws(()=>vl.importSheet(csv.replace('V310-VERB-LIMITS-SHEET-099','V300-VERB-LIMITS-SHEET-099'),{reviewDate:'2026-12-22',source:{schema:vl.SCHEMA,decisions:[]}}),/Not a V310/);
