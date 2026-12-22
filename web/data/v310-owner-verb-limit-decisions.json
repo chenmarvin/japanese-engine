@@ -1,0 +1,159 @@
+{
+  "schema": "V310-OWNER-VERB-LIMIT-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V310-VERB-LIMITS-SHEET-001",
+      "sheetRow": 1,
+      "masterId": "V006562",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22",
+      "snapshot": "449e013342f931317db2569cfea1e2061c28f99c03efe47a24ecb1ec2e617f83",
+      "ownerNote": "Accept with clarification; keep VOLITIONAL, nai_you_ni_suru=ALLOW and passive=ALLOW. 傘を振り回さないようにする and 人に振り回される are natural. tabi_ni and saichuu_ni are possible in curated ongoing/repeated physical-action contexts (子どもが傘を振り回すたびに周りの人がよけた／旗を振り回している最中に風が強くなった). Retain the proposed exclusions for generic generation; do not describe them as grammatical impossibilities. Distinguish literal swinging from the figurative sense of causing someone trouble or controlling them."
+    },
+    {
+      "sheetId": "V310-VERB-LIMITS-SHEET-001",
+      "sheetRow": 2,
+      "masterId": "V006612",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22",
+      "snapshot": "aca54c2818c8ccf58070d4c161678f06268248801b7d17a9464cf1088dd12cbf",
+      "ownerNote": "Accept with correction; nai_you_ni_suru: ALLOW only in a context-validated restriction on recipients or delivery method, e.g. 書類を本人以外には手渡さないようにする. The claim that negative intention is unrealistic is too broad. Keep VOLITIONAL and all other proposed flags; 直接手渡すようにする and 卒業証書を手渡された are natural. 手渡すたびに緊張する can be natural with repeated delivery context, but retain temporal EXCLUDE defaults for generic drilling. If the generator cannot provide a clear recipient or restriction, retain nai_you_ni_suru EXCLUDE for generic generation."
+    },
+    {
+      "sheetId": "V310-VERB-LIMITS-SHEET-001",
+      "sheetRow": 3,
+      "masterId": "V006616",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22",
+      "snapshot": "56b2221373d8c160b07d3d15debe53c3b541c7451ae0b444e92e437bfb9321f9",
+      "ownerNote": "Accept with correction; nai_you_ni_suru: ALLOW only in a curated prevention context, e.g. 予算の都合だけで調査を打ち切らないようにする. Keep VOLITIONAL, passive=ALLOW (番組が打ち切られた), and the remaining proposed defaults. 打ち切ることにする and 打ち切るために are possible with suitable context; retain deliberate EXCLUDE for a grouped drill if it cannot distinguish an intentional decision from the less natural generic trial form 打ち切ってみる. Do not state that excluded patterns are inherently ungrammatical. If a suitable prevention context is unavailable, retain nai_you_ni_suru EXCLUDE for automatic generation."
+    },
+    {
+      "sheetId": "V310-VERB-LIMITS-SHEET-001",
+      "sheetRow": 4,
+      "masterId": "V006638",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22",
+      "snapshot": "9965f4c8a791a6b2f0f2b3e49918f1b55fca9a5cc20b2b6437016b6e46d67a4f",
+      "ownerNote": "Accept with correction; deliberate: ALLOW for context-validated money-transfer examples (代金を銀行口座に振り込むことにする／新しい振込方法で少額を振り込んでみる). Keep VOLITIONAL and all other proposed flags. 振り込んでいる最中にエラーが出た is possible with an explicitly ongoing transaction, but retain temporal EXCLUDE defaults other than the approved tabi_ni. Confirm a money-transfer sense and clear object/destination, not a generic action; retain deliberate EXCLUDE if the generator cannot guarantee suitable context."
+    },
+    {
+      "sheetId": "V310-VERB-LIMITS-SHEET-001",
+      "sheetRow": 5,
+      "masterId": "V006645",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22",
+      "snapshot": "ad111f196ea181dc6189a4e909433e4ae205f4e29f147b6fff36cc643c1c14bb",
+      "ownerNote": "Accept with clarification; keep NONVOL and all proposed flags. 記憶が薄れないようにする is natural prevention of a gradual outcome. 例えば、記憶が薄れないように日記を読み返す. 薄れる is intransitive, so EXCLUDE the ordinary direct-passive drill rather than claiming that no passive-related construction is possible in any context. A temporary state may support a curated temporal expression, but the default temporal exclusions are appropriate for this gradual-change predicate."
+    },
+    {
+      "sheetId": "V310-VERB-LIMITS-SHEET-001",
+      "sheetRow": 6,
+      "masterId": "V006646",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22",
+      "snapshot": "1e2ace82c1752c565f9de799bad27c5c63691246b00ea1a25fc37a54d4e5f537",
+      "ownerNote": "Accept with correction; tame_ni: ALLOW, you_ni_suru: ALLOW, tabi_ni: ALLOW, uchi_ni: ALLOW only when an explicit inflation object and suitable context are supplied (風船を膨らますために空気入れを使う／空気入れで風船を膨らますようにする／風船を膨らますたびに頬が痛くなる／風船を膨らましているうちに頬が痛くなった). 膨らます is a transitive godan verb; 膨らまされる is a valid direct passive, e.g. 風船はスタッフによって一つずつ膨らまされた, so passive may be ALLOW with a clear patient and agent, but keep EXCLUDE for generic generation if this cannot be ensured. Keep VOLITIONAL, deliberate and saichuu_ni ALLOW, and nai_you_ni_suru EXCLUDE as a conservative default (まだ風船を膨らまさないようにする is possible in context). Keep newly proposed ALLOW flags EXCLUDE for automatic drills without the required context. Distinguish 膨らます from the separate common 膨らませる."
+    },
+    {
+      "sheetId": "V310-VERB-LIMITS-SHEET-001",
+      "sheetRow": 7,
+      "masterId": "V006688",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22",
+      "snapshot": "0e9ec0fe2e07b7982a42b5505a386461a0be1cf9a6df72166d08cdf483861561",
+      "ownerNote": "Accept; keep NONVOL and all eight EXCLUDE flags for context-free drills. 心が休まる／気が休まらない are natural; affirmative arranged-result examples can be possible with an explicit subject (家で少しでも気が休まるようにする). The exclusions reflect the generator's subject/context limitations, not a universal grammatical prohibition. Keep the verb in morphology practice and teach the common collocations."
+    },
+    {
+      "sheetId": "V310-VERB-LIMITS-SHEET-001",
+      "sheetRow": 8,
+      "masterId": "V006695",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22",
+      "snapshot": "56909281260826917d75b146f1cf055e7d3800b129e5a6706ba7734cdb46a9c3",
+      "ownerNote": "Accept with correction; keep NONVOL and nai_you_ni_suru=ALLOW (出遅れないように早めに準備する／出遅れないようにする). tabi_ni: ALLOW only in an explicit repeated missed-start context, e.g. 出遅れるたびに悔しい思いをする; otherwise retain EXCLUDE for automatic generation. The other defaults remain appropriate for the unintended outcome. Direct passive is not a normal drill for this intransitive verb; do not claim all indirect passive or honorific contexts are impossible."
+    },
+    {
+      "sheetId": "V310-VERB-LIMITS-SHEET-001",
+      "sheetRow": 9,
+      "masterId": "V006696",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22",
+      "snapshot": "59e937e6d852450c8ad99a5a86fc6c16923ad4b0031ee3a272fafd891fc08f0b",
+      "ownerNote": "Accept with correction; tabi_ni: ALLOW and uchi_ni: ALLOW when a repeatable writing task or sustained writing context is explicit (掲示板に書き込むたびに通知が届く／日記に出来事を書き込んでいるうちに気持ちが落ち着いた). Keep VOLITIONAL and all other proposed flags. The original categorical temporal exclusion is too broad; if the generator cannot ensure these contexts, keep those two flags EXCLUDE for generic drills. Distinguish writing in a notebook from posting online and use an appropriate object/location."
+    },
+    {
+      "sheetId": "V310-VERB-LIMITS-SHEET-001",
+      "sheetRow": 10,
+      "masterId": "V006714",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22",
+      "snapshot": "fe8326170bb41506afb77eb0b97274c383d0db045ff68875bb258ec599af3fbb",
+      "ownerNote": "Accept; retain NONVOL and all eight EXCLUDE flags as context-free defaults. 報われる is lexicalized as the passive of 報いる in the common sense of effort being rewarded (努力が報われる／努力が報われなかった). Do not generate a second ordinary passive. 努力が報われるようにする is possible when someone arranges conditions but needs the explicit subject and agent, so the default exclusions remain prudent. Keep plain-form morphology practice."
+    },
+    {
+      "sheetId": "V310-VERB-LIMITS-SHEET-001",
+      "sheetRow": 11,
+      "masterId": "V006729",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22",
+      "snapshot": "93c101a0e1abeca0a0fef89dd581110d01b7fccb4e4f5d51d9fbc0d62175bf4e",
+      "ownerNote": "Accept with correction; nai_you_ni_suru: ALLOW, tabi_ni: ALLOW, uchi_ni: ALLOW only in context-validated prompts (規定以上の荷物をトラックに積み込まないようにする／荷物を積み込むたびに個数を確認する／荷物を積み込んでいるうちに日が暮れた). Keep VOLITIONAL and all other proposed flags, including passive with a clear patient (荷物がトラックに積み込まれた). Retain the three original EXCLUDE values for generic automatic generation if the loading context cannot be guaranteed; they are not grammatical bans."
+    },
+    {
+      "sheetId": "V310-VERB-LIMITS-SHEET-001",
+      "sheetRow": 12,
+      "masterId": "V006780",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22",
+      "snapshot": "14ed1019518b9858b43c1268154db1dc0881411899e01d5eb91bac54e6e48851",
+      "ownerNote": "Accept with clarification; keep NONVOL, nai_you_ni_suru=ALLOW (事故に結びつかないようにする), and all other default exclusions. Affirmative arranged-result ようにする can be contextual (日々の練習が成果に結びつくようにする), but requires explicit cause/result and arranging agent; do not allow a generic prompt without them. 結びつく is intransitive; ordinary direct-passive EXCLUDE does not imply every contextual indirect passive or honorific is impossible. Distinguish transitive 結びつける."
+    },
+    {
+      "sheetId": "V310-VERB-LIMITS-SHEET-001",
+      "sheetRow": 13,
+      "masterId": "V006796",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22",
+      "snapshot": "ea8118b81bc3f23f04e75d2d1413c7bde94bab55f7939d97a8419d7ec338ca84",
+      "ownerNote": "Accept with clarification; keep VOLITIONAL, nai_you_ni_suru and passive ALLOW. 途中で仕事を投げ出さないようにする and 車から投げ出された are natural in their respective senses. tabi_ni can be used in a curated repeated-abandonment context (仕事を途中で投げ出すたびに後悔する); retain EXCLUDE for generic generation. Other excluded forms are conservative pedagogical choices rather than grammatical bans; keep the physical ejection and figurative abandonment senses distinct."
+    },
+    {
+      "sheetId": "V310-VERB-LIMITS-SHEET-001",
+      "sheetRow": 14,
+      "masterId": "V006797",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22",
+      "snapshot": "5dc147cb04ae95e5df862b13d2d1708bfb71487a2cb0737b6fa8a9143c71982e",
+      "ownerNote": "Accept; retain NONVOL for the usual non-agentive flying-about or circulating-rumour sense (うわさが飛び交う／意見が飛び交う). All eight EXCLUDE defaults are appropriate when the generator cannot supply a suitable multiple-entity subject or sustained situation. Curated examples such as うわさが飛び交っているうちに何が事実か分からなくなった are possible; this does not warrant generic uchi_ni ALLOW. The verb may describe intentional movement in certain animal/person contexts, but the default classification fits its common use here. Keep morphology practice."
+    }
+  ]
+}

@@ -55,8 +55,9 @@ const fingerprint=crypto.createHash('sha256');
 for(let t=0;t<300;t++){
  const ids=[];while(ids.length<10){const v=M[Math.floor(rnd()*M.length)];if(!ids.includes(v.id))ids.push(v.id);}
  const attempts=[];const k=Math.floor(rnd()*60);for(let i=0;i<k;i++){const ty=types[Math.floor(rnd()*3)];attempts.push({sequence:i+1,type:ty,vocabularyId:ids[Math.floor(rnd()*10)],grammarPatternId:ty==='grammar-recall'?gps[Math.floor(rnd()*gps.length)]:null,correct:rnd()<.6,day:Math.floor(rnd()*20)});}
- const plan={mode:['mastery','accuracy','maintain'][t%3],vocabularyIds:ids},a=ps.create(M,plan,{attempts});
- assert.deepStrictEqual(ps.create(M,plan,{attempts},null,{n3Grammar:false}),a);assert(!('n3Grammar' in a));
+ // v3.10 F31-004 (AC-F31-004-01): the v2.20 pin is kept; {withoutV310:true} leaves out only the v3.10 default patterns.
+ const plan={mode:['mastery','accuracy','maintain'][t%3],vocabularyIds:ids},a=ps.create(M,plan,{attempts},null,{withoutV310:true});
+ assert.deepStrictEqual(ps.create(M,plan,{attempts},null,{n3Grammar:false,withoutV310:true}),a);assert(!('n3Grammar' in a));
  // v2.20 (OD-5): default sessions may carry the generative N5/N4 patterns (with a variant); never an N3 pattern.
  assert(a.items.every(i=>(!('grammarVariant' in i)||g.V220_IDS.includes(i.grammarPatternId))&&!GEN.includes(i.grammarPatternId)));
  assert.deepStrictEqual(ps.restore(M,JSON.parse(JSON.stringify(a))).items,a.items);
@@ -126,7 +127,7 @@ const b=loadBrowser();
 b.node('#practiceGrammar').onclick();
 const options=[...b.node('#practice').innerHTML.matchAll(/<option value="(GP\d{6})"/g)].map(m=>m[1]);
 for(const id of GEN)assert(options.includes(id),'Practice offers '+id);for(const id of DET)assert.strictEqual(options.includes(id),g.V280_IDS.includes(id)||g.V290_IDS.includes(id)||g.V300_IDS.includes(id),'Practice offers '+id+' only if v2.80, v2.90 or v3.00 generates it');
-assert.strictEqual(options.length,12+9+10+5+4+g.V280_IDS.length+g.V290_IDS.length+g.V300_IDS.length,'v2.20 adds ten generative N5/N4 patterns; v2.30 adds five N3 patterns; v2.50 four more');
+assert.strictEqual(options.length,12+9+10+5+4+g.V280_IDS.length+g.V290_IDS.length+g.V300_IDS.length+g.V310_IDS.length,'v2.20 adds ten generative N5/N4 patterns; v2.30 adds five N3 patterns; v2.50 four more; v3.10 fourteen N5/N4');
 for(const id of [...GEN,...g.V220_IDS]){
  b.node('#practiceGrammarPattern').value=id;b.node('#practiceGrammarPattern').onchange();
  const h=b.node('#practice').innerHTML;assert(h.includes('<span class="chip">'+id+'</span>'),id);

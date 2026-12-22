@@ -82,6 +82,8 @@ const s=ps.create(M,{mode:'mastery',vocabularyIds:sample});
 const gi=s.items.filter(i=>i.mode==='grammar');assert(gi.some(i=>V220.includes(i.grammarPatternId)),'v2.20 patterns allocated by default');
 for(const i of gi){const v=byId.get(i.vocabularyId);
  if(V220.includes(i.grammarPatternId)){assert(g.V220_VARIANTS[i.grammarPatternId].includes(i.grammarVariant));g.apply(v,i.grammarPatternId,{limits,variant:i.grammarVariant});}
+ // v3.10 F31-004 (OD-3 a): the v3.10 N5/N4 generators also join default sessions, with a variant the word takes.
+ else if(g.V310_IDS.includes(i.grammarPatternId)){assert(g.V310_VARIANTS[i.grammarPatternId].includes(i.grammarVariant));g.apply(v,i.grammarPatternId,{variant:i.grammarVariant});}
  else assert(!('grammarVariant' in i));
  if(v.pos==='N')assert(!V220.includes(i.grammarPatternId));}
 assert.deepStrictEqual(ps.restore(M,JSON.parse(JSON.stringify(s))).items,s.items);

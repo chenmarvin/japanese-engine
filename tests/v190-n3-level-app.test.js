@@ -18,7 +18,7 @@ assert(app.includes("(j==='all'||v.jlpt===j||(j==='N3P'&&v.curriculumLevel==='N3
 const master=require('../web/data/master-vocabulary.js').entries;
 const filter=j=>master.filter(v=>j==='all'||v.jlpt===j||(j==='N3P'&&v.curriculumLevel==='N3-provisional'));
 if(C.promotedV190){
- assert.strictEqual(filter('N3P').length,79+923+(C.promotedV200?713:0)+(C.promotedV220?665:0)+(C.promotedV240?698:0)+(C.promotedV250?436:0)+(C.promotedV260?4:0)+(C.promotedV270?235:0)+(C.promotedV280?149:0)+(C.promotedV290?245:0)+(C.promotedV300?143:0),'v1.70 N3-tier words, v1.90, v2.00, v2.20, v2.40, v2.50, v2.60, v2.70, v2.80, v2.90 and v3.00 N3 words');
+ assert.strictEqual(filter('N3P').length,79+923+(C.promotedV200?713:0)+(C.promotedV220?665:0)+(C.promotedV240?698:0)+(C.promotedV250?436:0)+(C.promotedV260?4:0)+(C.promotedV270?235:0)+(C.promotedV280?149:0)+(C.promotedV290?245:0)+(C.promotedV300?143:0)+(C.promotedV310?284:0),'v1.70 N3-tier words, v1.90, v2.00, v2.20, v2.40, v2.50, v2.60, v2.70, v2.80, v2.90, v3.00 and v3.10 N3 words');
  assert(master.filter(e=>/gap-provisional/.test(e.curriculumLevel||'')).every(e=>filter(e.jlpt).includes(e)),'gap words appear under their N5/N4 filter');
  assert.strictEqual(filter('N5').length+filter('N4').length+master.filter(e=>e.jlpt==='N3').length,master.length);
 }else assert.strictEqual(filter('N3P').length,79);

@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v3.00.0 is the latest release (2026-12-18).
+Current status: v3.00.0 is the latest release (2026-12-18); v3.10 is in development (section below).
 
 ### v1.50 integrated learning
 
@@ -375,3 +375,20 @@ Requirements baseline: `docs/requirements/v3.00-requirements.md` (approved 2026-
 - [x] F30-006 — Help contrasts for HT000109, 115, 116 and 124 (V300-HELP-SHEET-001 accepted 2026-12-18; the HT000115 はずだ／わけだ contrast is live; HT000109, 116 and 124 already state their contrasts, re-checked against the drill items 2026-12-18).
 - [x] R30-003 — Version identity 3.00.0 (owner approval 2026-12-18).
 - [x] R30-004 — Release acceptance on `3f888a7`; merged `319074c` (PR #119, with requirements PR #118), tag `v3.00.0`, GitHub Release 2026-12-18.
+
+## v3.10 — every grammar pattern has a generator (in development)
+
+Requirements baseline: `docs/requirements/v3.10-requirements.md` (approved 2026-12-21; the owner approved every recommendation, OD-1 to OD-7). Scope: generators for the 14 N5/N4 patterns that have none, by three methods; the 3,241 news1-only rows of Source006; usage notes from the v3.00 owner notes; Help contrasts; CI on `test:ci`; the Pages site at release.
+
+- [x] R31-001 — Requirements baseline approved (2026-12-21).
+- [x] R31-002 — Documentation alignment: README, roadmap, project memory describe v3.00.0 as released and v3.10 as current; draft release notes `docs/releases/v3.10.0.md` (2026-12-21).
+- [ ] F31-008 — Tooling: verifier on `feature/v3.10-*` (done 2026-12-21), CI on `npm run test:ci` (needs a token with the `workflow` scope), the Pages site at release (owner approval).
+- [x] F31-001 — Engine-built generators for GP000007, 008, 009, 018, 019, 028 (V310-RULE-SHEET-001: 40 rows, all ACCEPT with notes 2026-12-21; 4 corrections applied; V310-CONFIRM-SHEET-001 accepted 2026-12-21).
+- [x] F31-002 — Noun-list generators for GP000012, 020, 027 (V310-NOUN-SHEET-001: 87 nouns, all ACCEPT 2026-12-21; 9 renderings corrected).
+- [x] F31-003 — Context-item generators for GP000010, 013, 032, 033, 034 (V310-CONTEXT-SHEET-001 to 005: 100 items, all ACCEPT 2026-12-21; 25 rows revised with owner wording; prompt lines confirmed on V310-CONFIRM-SHEET-001).
+- [x] F31-004 — The new drills in default Planned Sessions: new pin `72295ab3…` in `tests/v310-generators.test.js`; the earlier pins reproduce unchanged with `{withoutV310:true}` (2026-12-21).
+- [x] F31-005 — Everyday vocabulary from the news1-only rows. 2026-12-22: 286 selected from 3,241 rows; V310-REVIEW-SHEET-001 to 008 issued and returned (all 286 ACCEPT, 81 corrections); V310-VOCAB-CONFIRM-SHEET-001 accepted (5 rows); promoted with owner authorization as V006558–V006843 (Master 6,843). V310-VERB-LIMITS-SHEET-001 (14 new verbs) issued and returned 2026-12-22: all ACCEPT with notes, conditional ALLOWs held as CONTEXT.
+- [x] F31-006 — Usage notes from the v3.00 owner notes: UN000756–UN000780 all live (V310-USAGE-SHEET-001 and V310-USAGE-CONFIRM-SHEET-001 accepted 2026-12-21; 11 owner rewrites); ゆうべ is a search-only reading for 昨夜.
+- [x] F31-007 — Help contrasts (V310-HELP-SHEET-001: 6 rows ACCEPT 2026-12-21; 5 owner rewrites; live with the generators).
+- [x] R31-003 — Version identity 3.10.0 (owner approval 2026-12-22): `package.json`, the three page labels, `tests/v310-version-identity.test.js`.
+- [x] R31-004 — Release acceptance (owner approval 2026-12-22): serial `npm test` 448/448 and the local verifier (15 stages) pass on `4544687`; release PR #122 open; CI run 50980219548 passes.

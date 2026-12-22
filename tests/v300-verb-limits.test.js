@@ -43,7 +43,7 @@ if(store.decisions.length){
  assert(store.decisions.every(d=>d.decision==='ACCEPT'&&d.ownerNote&&d.sheetId==='V300-VERB-LIMITS-SHEET-001'));
  const E=vl.effective(),id=x=>verbs.find(v=>v.japanese===x).id;
  assert(limits.v300Confirmed);for(const v of verbs)assert.deepStrictEqual({...limits.limits[v.id]},{...E[v.id]},v.japanese);
- assert(/v230-verb-limits-browser\.js\?v=3000/.test(fs.readFileSync(path.join(root,'web','index.html'),'utf8')),'cache key bumped');
+ assert(/v230-verb-limits-browser\.js\?v=(3000|3100)/.test(fs.readFileSync(path.join(root,'web','index.html'),'utf8')),'cache key bumped');
  // Conditional ALLOWs ("only with … context; otherwise retain EXCLUDE for automatic drills") are CONTEXT: never generated.
  const ctx=Object.fromEntries(verbs.map(v=>[v.japanese,Object.entries(E[v.id]).filter(([,x])=>x==='CONTEXT').map(([k])=>k)]).filter(([,l])=>l.length));
  assert.deepStrictEqual(ctx,{'抱き合う':['tabiNi','saichuuNi'],'走り回る':['youNiSuru','deliberate','causativeRequest','tabiNi'],'読み返す':['youNiSuruNegative'],

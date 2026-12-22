@@ -14,8 +14,9 @@ const s=(x,id,o)=>g.apply(w(x),id,o).surface,rd=(x,id,o)=>g.apply(w(x),id,o).rea
 assert.deepStrictEqual([...g.V180_IDS].sort(),['GP000014','GP000021','GP000024','GP000025','GP000035','GP000036']);
 // Selection rule: these six are the most-used patterns in the 2,000 Core Examples that had no generator yet.
 const html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8');
-// The selection was made over the 2,000 Core Examples of v1.80; later (v1.90, v2.00, v2.20, v2.40, v2.50, v2.60, v2.70) example files are excluded.
-const files=[...html.matchAll(/src="(data\/[^"?]*(?:examples|core-examples-coverage)[^"?]*\.js)/g)].map(m=>m[1]).filter(f=>!/v190|v200|v220|v240|v250|v260|v270/.test(f));
+// The selection was made over the 2,000 Core Examples of v1.80; later (v1.90 to v3.10) example files are excluded
+// (v2.80–v3.00 were missing from this list; the ranking did not change until the v3.10 batch was added).
+const files=[...html.matchAll(/src="(data\/[^"?]*(?:examples|core-examples-coverage)[^"?]*\.js)/g)].map(m=>m[1]).filter(f=>!/v190|v200|v220|v240|v250|v260|v270|v280|v290|v300|v310/.test(f));
 const counts={};
 for(const f of files)for(const x of require('../web/'+f).sentences)for(const p of se.detectGrammarPatterns(x.japanese))counts[p.id]=(counts[p.id]||0)+1;
 const ranked=Object.entries(counts).filter(([id])=>!g.GENERATIVE_IDS.includes(id)).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)).slice(0,6).map(([id])=>id).sort();
@@ -84,8 +85,10 @@ for(const item of session.items.filter(i=>i.mode==='grammar')){
  const v=pick.find(x=>x.id===item.vocabularyId);
  // v2.20 F22-006 (OD-5): verbs and adjectives may also get the generative N5/N4 patterns they take.
  const v220=g.V220_IDS.includes(item.grammarPatternId);
- if(['V1','V2','V3'].includes(v.pos))assert(g.GENERATIVE_IDS.includes(item.grammarPatternId)||v220,v.japanese+' verb keeps the original six (or a v2.20 pattern)');
+ if(['V1','V2','V3'].includes(v.pos))assert(g.GENERATIVE_IDS.includes(item.grammarPatternId)||v220||g.V310_IDS.includes(item.grammarPatternId),v.japanese+' verb keeps the original six (or a v2.20 pattern)');
  else if(v220)assert(g.apply(v,item.grammarPatternId,{limits:require('../web/data/v210-verb-limits.js').effective(),variant:item.grammarVariant}).surface);
+ // v3.10 F31-004 (OD-3 a): adjectives and nouns may also get the v3.10 N5/N4 generators they take.
+ else if(g.V310_IDS.includes(item.grammarPatternId))assert(g.apply(v,item.grammarPatternId,{variant:item.grammarVariant}).surface);
  else{assert(nominal.includes(item.grammarPatternId),v.japanese+' uses a v1.80 pattern');assert(g.apply(v,item.grammarPatternId).surface);}
 }
 assert(session.items.some(i=>i.mode==='grammar'&&nominal.includes(i.grammarPatternId)),'adjective or noun grammar items are allocated');
