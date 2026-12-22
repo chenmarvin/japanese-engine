@@ -1,0 +1,60 @@
+{
+  "schema": "V310-OWNER-CONFIRM-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V310-CONFIRM-SHEET-001",
+      "sheetRow": 1,
+      "key": "V310F001",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-21",
+      "snapshot": "f0977bcafc9f69eb8cfb3c14ffc072cab6f3f5cc0fa228eb3137dbe3d2b6c32a",
+      "ownerNote": "Accept with correction; en: Dinner is ready now. The original English is understandable but “already ready” is repetitive. Retain 晩ご飯はもうできました, the kana, and 晚餐已經做好了。 This is an explicitly curated completion/readiness sense of できる, not a generic ability drill. Retain the generic exclusion for V000593 unless the engine can select the completion sense."
+    },
+    {
+      "sheetId": "V310-CONFIRM-SHEET-001",
+      "sheetRow": 2,
+      "key": "V310F002",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-21",
+      "snapshot": "d9f4e48e4e2afb647d0e2eb9e5e32428a6c964a7cf5073eec43e326dae925595",
+      "ownerNote": "Accept; 晩ご飯はまだできていません is natural, the kana and English/Traditional Chinese match, and the pair with もうできました clearly contrasts completed and not-yet-completed states. Keep this curated item separate from the ability-only generic entry, consistent with row 1."
+    },
+    {
+      "sheetId": "V310-CONFIRM-SHEET-001",
+      "sheetRow": 3,
+      "key": "V310F003",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-21",
+      "snapshot": "1437eb6beb0ad98fde349e38626c8a9b3702336ba0060ec9d3e8555a514092c7",
+      "ownerNote": "Accept with clarification; Approve all 16 proposed additional bare-drill exclusions and retain 見る and the existing exclusions. These verbs are not ungrammatical with なかなか～ない; allow curated contexts that establish delayed or difficult expected action. Do not treat the remaining verbs as automatically safe: なかなか買わない may also be a low-frequency reading, so use it only if the expected purchase is clear, or omit it from the bare pool. Keep 寝る、来る、食べる where the intended delayed-action reading is clear. Apply the exception only to GP000019, not the vocabulary master or other patterns."
+    },
+    {
+      "sheetId": "V310-CONFIRM-SHEET-001",
+      "sheetRow": 4,
+      "key": "V310F004",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-21",
+      "snapshot": "8ce5bde833547ddab0dc9d7397a4d34bc0396da7a24c0512556e8be0eac9487f",
+      "ownerNote": "Accept with correction; en: Ask why, using どうして～んですか. If the question is about someone’s action, ask that person directly.; zh_tw: 請用「どうして～んですか」詢問原因；如果是問某人的行為，就直接問當事人。 The original instruction does not fit questions about a shop, clock, meeting or other non-person referent. Keep the proposed target and registry label unchanged. Accept なんですか after present affirmative nouns and na-adjectives; んですか is the schematic pattern, not a literal suffix without the required な. These prompts target the specified form, not the only natural way to ask why."
+    },
+    {
+      "sheetId": "V310-CONFIRM-SHEET-001",
+      "sheetRow": 5,
+      "key": "V310F005",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-21",
+      "snapshot": "7da2709671aebc33af4bf4b80f1b2dd7fd90aaedccc4a7168119f14190cb612d",
+      "ownerNote": "Accept; The fixed starter and ending もう少しで～ところでした correctly constrain the exercise to an avoided near-miss. Keep あと少しで as a grammatically valid alternative in Help and the pattern registry, but do not require accepting it when the prompt specifically fixes もう少しで. The context must establish that the near-miss event did not occur."
+    }
+  ]
+}

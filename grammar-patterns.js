@@ -55,6 +55,10 @@
   {id:'GP000046',key:'kotoNiNaru',patternJa:'Vる／Vない＋ことになる',labelZhTW:'決定將～／結果就會～',labelEn:'it has been decided that ~ / it turns out that ~',jlpt:'N3',curriculumLevel:'N3-provisional',category:'external-decision',inputType:'clause-pattern',inputFormId:'CF001',attachmentRule:'plain-nonpast-verb|plain-negative-verb+ことになる',politeness:'plain-or-polite',generation:'generative'},
   {id:'GP000047',key:'souDaAppearance',patternJa:'Vます語幹／い形容詞のいを除いた形／な形容詞語幹＋そうだ（様態）',labelZhTW:'看起來好像～／快要～了',labelEn:'look like ~ / seem about to ~',jlpt:'N3',curriculumLevel:'N3-provisional',category:'appearance',inputType:'stem-pattern',inputFormId:'CF002',attachmentRule:'masu-stem|i-adjective-stem|na-adjective-stem+そうだ (いい→よさそう, ない→なさそう)',politeness:'plain-or-polite',generation:'generative'},
   {id:'GP000048',key:'youNiNaru',patternJa:'Vる／Vない（可能形を含む）＋ようになる',labelZhTW:'變得（能）～／開始會～',labelEn:'come to (be able to) ~; reach the point where ~',jlpt:'N3',curriculumLevel:'N3-provisional',category:'change-of-ability-or-habit',inputType:'clause-pattern',inputFormId:'CF010',attachmentRule:'plain-nonpast-verb|potential-verb|plain-negative-verb+ようになる',politeness:'plain-or-polite',generation:'generative'},
+  // v3.10 F31-001/002/003 (V310 sheets, owner ACCEPT 2026-12-21): the 14 early N5/N4 patterns GP000007–010, 012, 013, 018–020,
+  // 027, 028 and 032–034 had no generator; they are now generated from the accepted rule table, noun lists and context items
+  // (web/grammar-engine.js V310_IDS). Their registry entries are unchanged (no generation flag, like the v2.20 N5/N4 patterns),
+  // so the pinned GP000001–048 registry stays the same. Every registry pattern now has a generator.
   // v3.00 F30-002 (V300-CONTEXT-SHEET-001 to 004, owner ACCEPT 2026-12-18): GP000050 ようだ／みたいだ, GP000056 はずだ, GP000057
   // らしい and GP000065 わけではない are generated from the accepted context items (web/grammar-engine.js V300_IDS), one Master word
   // in one plain form inside a short situation; other uses stay recognised in sentences only. After v3.00 no pattern is

@@ -97,6 +97,8 @@ function classes(extra){
  {const v=require('./v290-verb-limits.js');if(v.effective())for(const r of v.rows())m.set(r.masterId,v.OWNER_GROUP.get(r.verb)||r.group);}
  // v3.00 verbs (V300-VERB-LIMITS-SHEET) likewise, only once every row is accepted.
  {const v=require('./v300-verb-limits.js');if(v.effective())for(const r of v.rows())m.set(r.masterId,v.OWNER_GROUP.get(r.verb)||r.group);}
+ // v3.10 verbs (V310-VERB-LIMITS-SHEET) likewise, only once every row is accepted.
+ {const v=require('./v310-verb-limits.js');if(v.effective())for(const r of v.rows())m.set(r.masterId,v.OWNER_GROUP.get(r.verb)||r.group);}
  for(const [id,g] of Object.entries(extra||{}))m.set(id,typeof g==='string'?g:g.group);
  return m;
 }
@@ -200,11 +202,13 @@ function effective(source,extra){
   {const vl=require('./v270-verb-limits.js');if(vl.effective())for(const id of vl.BASE_KEEP.get(v.japanese)||[])if(v.id>=vl.FIRST)s.delete(id);}
   {const vl=require('./v290-verb-limits.js');if(vl.effective())for(const id of vl.BASE_KEEP.get(v.japanese)||[])if(v.id>=vl.FIRST)s.delete(id);}
   {const vl=require('./v300-verb-limits.js');if(vl.effective())for(const id of vl.BASE_KEEP.get(v.japanese)||[])if(v.id>=vl.FIRST)s.delete(id);}
+  {const vl=require('./v310-verb-limits.js');if(vl.effective())for(const id of vl.BASE_KEEP.get(v.japanese)||[])if(v.id>=vl.FIRST)s.delete(id);}
   if(s.size)out[v.id]=[...s].sort();}
  // v2.90 owner base exclusions outside the class rules (V290-VERB-LIMITS-SHEET-001: かむ V006305, the 鼻をかむ sense, whose
  // base drills cannot supply 鼻を), live once that sheet is accepted.
  {const vl=require('./v290-verb-limits.js');if(vl.effective())for(const [id,ids] of vl.BASE_EXCLUDE)out[id]=[...new Set([...(out[id]||[]),...ids])].sort();}
  {const vl=require('./v300-verb-limits.js');if(vl.effective())for(const [id,ids] of vl.BASE_EXCLUDE)out[id]=[...new Set([...(out[id]||[]),...ids])].sort();}
+ {const vl=require('./v310-verb-limits.js');if(vl.effective())for(const [id,ids] of vl.BASE_EXCLUDE)out[id]=[...new Set([...(out[id]||[]),...ids])].sort();}
  return freeze(out);
 }
 function prepareSheet({number=1,source}={}){

@@ -15,7 +15,9 @@
   const v290=typeof module==='object'&&module.exports?require('./data/v290-help-browser.js'):root.JapaneseV290HelpRevisions;
   // v3.00 F30-006: the accepted HT000115 はずだ／わけだ contrast (V300-HELP-SHEET-001), live with the GP000056 generator.
   const v300=typeof module==='object'&&module.exports?require('./data/v300-help-browser.js'):root.JapaneseV300HelpRevisions;
-  const api=factory(v210&&Array.isArray(v210.topics)?v210.topics:[],v220&&Array.isArray(v220.topics)?v220.topics:[],v230&&Array.isArray(v230.topics)?v230.topics:[],[...(v260&&Array.isArray(v260.revisions)?v260.revisions:[]),...(v270&&Array.isArray(v270.revisions)?v270.revisions:[]),...(v280&&Array.isArray(v280.revisions)?v280.revisions:[]),...(v290&&Array.isArray(v290.revisions)?v290.revisions:[]),...(v300&&Array.isArray(v300.revisions)?v300.revisions:[])]);
+  // v3.10 F31-007: the accepted HT000018, HT000084 and HT000095 contrasts (V310-HELP-SHEET-001), live with the v3.10 generators.
+  const v310=typeof module==='object'&&module.exports?require('./data/v310-help-browser.js'):root.JapaneseV310HelpRevisions;
+  const api=factory(v210&&Array.isArray(v210.topics)?v210.topics:[],v220&&Array.isArray(v220.topics)?v220.topics:[],v230&&Array.isArray(v230.topics)?v230.topics:[],[...(v260&&Array.isArray(v260.revisions)?v260.revisions:[]),...(v270&&Array.isArray(v270.revisions)?v270.revisions:[]),...(v280&&Array.isArray(v280.revisions)?v280.revisions:[]),...(v290&&Array.isArray(v290.revisions)?v290.revisions:[]),...(v300&&Array.isArray(v300.revisions)?v300.revisions:[]),...(v310&&Array.isArray(v310.revisions)?v310.revisions:[])]);
   if(typeof module==='object'&&module.exports) module.exports=api;
   root.JapaneseHelpTopics=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(v210Topics,v220Topics,v230Topics,v260Revisions){
