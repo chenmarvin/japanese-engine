@@ -4319,3 +4319,32 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **R32-002:** README, roadmap and `PROJECT_MEMORY.md` describe v3.10.0 as released and v3.20 as in development.
 - **F32-006:** `scripts/v170-verify-local.js` accepts `feature/v3.20-*` branches. CI on `npm run test:ci` still needs the `workflow` scope.
 - **Next:** draft the F32-001 clause items, the F32-002 pair items and the F32-004 Help rows, issued together.
+
+## v3.20 — F32-001/002/004 drafted; six owner sheets issued (2026-12-22)
+
+- **F32-001:** `web/data/v320-context-items.js` has 60 clause items, 20 for each pattern:
+  - GP000043: Vている, with 間に (12 items) or 間 (8 items);
+  - GP000055: a plain form + おかげで, including one ironic item;
+  - GP000066: a plain form + せいで.
+
+  The clause comes from the v3.10 `clause()` engine path; the reading uses kana for the link (あいだ／あいだに). The items are on `V320-CONTEXT-SHEET-001` to `003`, one sheet per pattern.
+- **F32-002:** `web/data/v320-pair-items.js` has one item for each of the 72 CONTEXT pairs (`OWNER_CONTEXT` in the v2.90, v3.00 and v3.10 verb limits: 27 + 30 + 15).
+  - The verb form comes from the Conjugation Engine. Each flag maps to one pattern:
+    - tameNi: GP000037; youNiSuru and youNiSuruNegative: GP000045; passive: GP000038 (て or past);
+    - deliberate: GP000016 てみる or GP000029 ことにする, whichever the owner's example uses;
+    - causativeRequest: GP000049; tabiNi: GP000067; saichuuNi: GP000068; uchiNi: GP000058.
+  - Sentence sources:
+    - 65 are the owner's verb-limit examples, verbatim. The test checks that each sentence occurs in the stored owner note.
+    - 3 complete an owner phrase (the かむ たびに, 最中に and うちに fragments).
+    - 4 are drafted by Claude: the causative requests, for which no note gives an example. Claude recommends REJECT for 思いやる.
+  - Every cell stays CONTEXT; the test checks this.
+  - The items are on `V320-PAIR-SHEET-001` and `002` (36 each).
+- **F32-004:** All three topics already state the contrasts the drills rely on:
+  - HT000078: 間 vs 間に;
+  - HT000114: おかげで, its ironic use, and ～せいで;
+  - HT000125: せいで vs おかげで.
+
+  The two `V320-HELP-SHEET-001` rows replace HT000078's last two sentences (en and zh), which say the clause forms are not drilled.
+- **Tooling:** `scripts/v320-sheets.js` (status | issue | import) and `tests/v320-sheets.test.js`, registered in the serial chain. Nothing is wired into the engine, Help or Practice before the sheets are accepted; the test checks this.
+- **Tests:** `npm run test:ci`: 449/449 pass.
+- **Next:** the owner returns the six sheets. Then the F32-003 usage sheet.
