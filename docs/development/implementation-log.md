@@ -4182,3 +4182,19 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - The effective-entry and confirmation modules are added when the sheets are returned.
   - Promotion from V006558 and verb-limit rows for the 14 new verbs (振り回す, 手渡す, 打ち切る, 振り込む, 薄れる, 膨らます, 休まる, 出遅れる, 書き込む, 報われる, 積み込む, 結びつく, 投げ出す, 飛び交う) need owner decisions after review.
 - **Tests:** `tests/v310-vocabulary.test.js` covers drafts and sheets. `npm run test:ci`: 446/446.
+
+## v3.10 — V310-REVIEW-SHEET-001 to 008 returned; V310-VOCAB-CONFIRM-SHEET-001 issued (2026-12-22)
+
+- **Returned:** all 286 rows ACCEPT, each with a note: 83 corrections, 19 clarifications, 184 plain accepts.
+- **Corrections:** the field corrections are parsed by their labels (meaning_en, meaning_zh_tw, example_ja, example_kana, example_en, example_zh_tw). Each value is applied as given; only the separator between a value and the owner's commentary is dropped, plus the final full stop of a meaning, as in v3.00.
+  - A check confirms that every value appears word for word in the owner's note.
+  - 81 corrections are in `web/data/v310-owner-note-revisions.js` REVIEW.
+- **Confirmation sheet:** V310-VOCAB-CONFIRM-SHEET-001 (5 rows), via `v310-confirm-sheets.js`. Its rows:
+  - 一覧 (the owner's wording quotes 一覧する, so it needs an exact-wording waiver, the v3.00 precedent);
+  - わりこみ → headword 割り込み, with alternate spelling わりこみ and the new example (the owner's values; a headword change is a display change);
+  - 手頃 and 手強い as search-only spellings;
+  - wording Claude completed for 兄ちゃん (familiar, not polite to strangers).
+- **Teaching points:** 5 notes are recorded as GUIDANCE for later usage notes: 今ひとつ, 背筋, 寒気, 鉢植え／盆栽, 兄ちゃん. The 入れ墨／タトゥー clarification is kept with them.
+- **Effective entries:** `web/data/v310-effective-entries.js` gives 286 accepted, 81 revised by note, 0 blocked.
+- **Tests:** `npm run test:ci`: 446/446.
+- **Next:** after the confirmation sheet, promotion from V006558 (needs authorization) and verb-limit rows for the 14 new verbs.

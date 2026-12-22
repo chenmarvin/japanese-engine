@@ -29,5 +29,20 @@ assert(!sel.selected.some(p=>p.headword==='手取り'));assert(dp.drafts.find(d=
 const fs=require('fs'),path=require('path'),rat=require('../web/data/v170-owner-ratification.js'),sheets=require('../web/data/v310-review-sheets.js');
 const ids=[];for(let n=1;n<=8;n++){const t=rat.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs/reviews/owner-sheets/V310-REVIEW-SHEET-00'+n+'.csv'),'utf8'));
  assert.strictEqual(t.length-1,n<8?40:6);const h=t[0].indexOf('headword');for(const c of t.slice(1))ids.push(c[h]);}
-assert.deepStrictEqual(ids,dp.drafts.map(d=>d.headword));assert.strictEqual(sheets.readStore().decisions.length,0);
-console.log('PASS: v3.10 vocabulary: 3,241 news1-only rows, 3,152 judged, 83 screened (45 by the NEWS rule), 286 selected (3 rescued), 286 drafts (0 blocked), 8 review sheets issued');
+assert.deepStrictEqual(ids,dp.drafts.map(d=>d.headword));
+// 2026-12-22: all 8 sheets returned, 286 ACCEPT with notes. The 81 field corrections in REVIEW are the owner's text as given.
+const store=sheets.readStore();assert.strictEqual(store.decisions.length,286);assert(store.decisions.every(e=>e.decision==='ACCEPT'&&e.ownerNote));
+const notes=require('../web/data/v310-owner-note-revisions.js'),byRef=new Map(store.decisions.map(e=>[e.sheetId+'#'+e.sheetRow,e.ownerNote]));
+assert.strictEqual(Object.keys(notes.REVIEW).length,81);
+for(const [ref,f] of Object.entries(notes.REVIEW))for(const v of Object.values(f))assert(byRef.get(ref).includes(v),'owner wording as given: '+ref);
+const eff=require('../web/data/v310-effective-entries.js').prepare();
+assert.deepStrictEqual([eff.accepted,eff.revisedByNote,eff.checks.blocked],[286,81,0]);
+for(const [ref,f] of Object.entries(notes.REVIEW)){const d=eff.entries.find(x=>'V310-REVIEW-SHEET-00'+Math.ceil(x.order/40)+'#'+((x.order-1)%40+1)===ref);
+ if(f.exZh)assert.strictEqual(d.example['zh-TW'],f.exZh,ref);if(f.en)assert.strictEqual(d.meanings.en,f.en,ref);}
+// Changes Claude interpreted, and the 一覧 waiver, wait for V310-VOCAB-CONFIRM-SHEET-001 (5 rows).
+assert.deepStrictEqual(notes.CONFIRM.map(c=>c.ref.replace('V310-REVIEW-SHEET-','')),['005#1','006#12','002#39','007#19','008#3']);
+const cs=require('../web/data/v310-confirm-sheets.js');
+if(!cs.readStore().decisions.length){assert.strictEqual(eff.confirmPending.length,5);
+ const w=eff.entries.find(x=>x.kana==='わりこみ');assert.strictEqual(w.headword,'わりこみ','the headword change waits for confirmation');}
+
+console.log('PASS: v3.10 vocabulary: 3,241 news1-only rows, 3,152 judged, 83 screened (45 by the NEWS rule), 286 selected (3 rescued), 286 drafts (0 blocked), 8 review sheets returned (286 ACCEPT, 81 owner corrections), 5 changes on V310-VOCAB-CONFIRM-SHEET-001');
