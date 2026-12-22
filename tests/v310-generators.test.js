@@ -63,10 +63,10 @@ for(const id of g.V310_IDS){const [x,variant]=sampleFor(id),opt=variant?{variant
 assert(/不再～/.test(help.getById('HT000018').summaryZhTW)&&/demonstrated or expected in context/.test(help.getById('HT000084').summaryEn)&&/deliberately refusing/.test(help.getById('HT000095').summaryEn));
 // F31-004 (OD-3 a): default Planned Sessions draw the v3.10 patterns for every learner, with a variant the word takes, and
 // restore to the same items. Same 300 random plans and histories as the earlier pins (which stay reproducible with
-// {withoutV310:true}), over all 6,557 words; the new default is pinned here. No N3 pattern appears by default.
-let seed=7;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;
+// {withoutV310:true}); the new default is pinned over 6,557 words and, after promotion, over all 6,843. No N3 pattern appears by default.
 const types=['vocabulary-recall','morphology-recall','grammar-recall'],gps=['GP000001','GP000002','GP000003','GP000004','GP000005','GP000006','GP000021','GP000024','GP000025','GP000035','GP000036','GP000037','GP000040'];
-const n3=[...g.V210_IDS,...g.V230_IDS,...g.V250_IDS,...g.V280_IDS,...g.V290_IDS,...g.V300_IDS],fp=crypto.createHash('sha256');const seen=new Set();
+const n3=[...g.V210_IDS,...g.V230_IDS,...g.V250_IDS,...g.V280_IDS,...g.V290_IDS,...g.V300_IDS];
+const pin=all=>{let seed=7;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;const fp=crypto.createHash('sha256'),seen=new Set();
 for(let k=0;k<300;k++){
  const ids=[];while(ids.length<10){const v=all[Math.floor(rnd()*all.length)];if(!ids.includes(v.id))ids.push(v.id);}
  const attempts=[];const n=Math.floor(rnd()*60);for(let i=0;i<n;i++){const ty=types[Math.floor(rnd()*3)];attempts.push({sequence:i+1,type:ty,vocabularyId:ids[Math.floor(rnd()*10)],grammarPatternId:ty==='grammar-recall'?gps[Math.floor(rnd()*gps.length)]:null,correct:rnd()<.6,day:Math.floor(rnd()*20)});}
@@ -77,6 +77,10 @@ for(let k=0;k<300;k++){
  if(k<30)assert.deepStrictEqual(ps.restore(all,JSON.parse(JSON.stringify(a))).items,a.items);
  fp.update(JSON.stringify(a));
 }
+return {digest:fp.digest('hex'),seen};};
+// Pinned over V000001–V006557 (the v3.10 default before the v3.10 words were promoted) and over all 6,843 words.
+const before=pin(all.filter(v=>v.id<='V006557')),full=pin(all),{seen}=full;
+assert.strictEqual(before.digest,'72295ab39033a3472a0dfd531794766cd5404b00a442348223b39cb553189546','default Planned Sessions (v3.10, 6,557 words)');
 assert(seen.size>=3,'v3.10 patterns allocated by default: '+[...seen].join());
 // Selection prefers patterns the learner has not practised: once a verb's other patterns have attempts, an unseen v3.10
 // pattern is chosen (here もう～ました, the only pattern without attempts).
@@ -84,8 +88,8 @@ assert(seen.size>=3,'v3.10 patterns allocated by default: '+[...seen].join());
  const hist=pool.map((id,i)=>({sequence:i+1,type:'grammar-recall',vocabularyId:v.id,grammarPatternId:id,correct:true,day:1}));
  const s=ps.create(all,{mode:'mastery',vocabularyIds:[v.id,'V000001','V000002']},{attempts:hist}),gi=s.items.filter(i=>i.mode==='grammar');
  assert(gi.length&&gi.every(i=>i.grammarPatternId==='GP000008'),JSON.stringify(gi));}
-const digest=fp.digest('hex');if(process.env.PRINT_FP)console.log(digest);
-assert.strictEqual(digest,'72295ab39033a3472a0dfd531794766cd5404b00a442348223b39cb553189546','default Planned Sessions (v3.10, 6,557 words)');
+const digest=full.digest;if(process.env.PRINT_FP)console.log(digest);
+assert.strictEqual(digest,'c731c412b85de1ea63a44121b2843291361a9104bc9cabf394d517c1ca2839d5','default Planned Sessions (v3.10, 6,843 words)');
 // Recorded progress is untouched: a session built over earlier attempts still counts them for their pattern.
 const att=[{sequence:1,type:'grammar-recall',vocabularyId:'V000001',grammarPatternId:'GP000001',correct:true,day:1}];
 assert.doesNotThrow(()=>ps.create(all,{mode:'mastery',vocabularyIds:['V000001','V000002']},{attempts:att}));

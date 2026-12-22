@@ -4213,3 +4213,23 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - The test checks that the two stores stay separate.
 - **Tests:** `npm run test:ci`: 446/446.
 - **Note:** this entry was first committed with its file names missing and test output pasted in, because the shell ran its backticks (an unquoted heredoc again). It was repaired in the next commit.
+
+## v3.10 — promotion V006558–V006843 (2026-12-22)
+
+- **Authorization:** asked "Do you authorize promoting the 286 accepted v3.10 words into Master as V006558 to V006843?", the owner answered "Yes".
+- **Package:** `web/data/v310-promotion.js` (gates shared with v2.40–v3.00 through `promotion-pipeline.js`): 286 ready, 0 blocked; N3 284, N4 2 (春休み, 自動販売機, N4-gap-provisional).
+- **Run:** `scripts/v310-promote.js` was rehearsed on a copy in the scratchpad, then run once with `--authorized`.
+  - It wrote `web/data/n3-batch016-v310.js` and `web/data/n3-batch016-v310-examples.js`, and wired them into `master-vocabulary.js` and `index.html`.
+  - Master is now 6,843 (`JE-MASTER-VOCABULARY-N3-6843`); `developmentExpansion` is v3.10.0 and `previousExpansion` is v3.00.0.
+  - While cloning, the script's output file names first still pointed at the v3.00 batch. This was caught before any run.
+- **Confirmed changes in Master:** 割り込み (also written わりこみ), search-only 手頃 and 手強い, the 一覧 and 兄ちゃん wording.
+- **Tests:**
+  - `tests/helpers/current-corpus.js` knows the v3.10 batch.
+  - The v2.90 and v3.00 promotion tests are bound to their own ranges.
+  - The master-vocabulary and N3-filter counts are updated.
+  - `tests/v310-vocabulary.test.js` screens against Master up to V006557.
+  - New `tests/v310-promotion.test.js`, registered after the vocabulary test.
+  - `tests/v310-generators.test.js` keeps the default-session pin over 6,557 words and adds a pin over all 6,843 (`c731c412…`).
+  - `tests/v180-grammar-patterns.test.js`: its historical ranking (the v1.80 examples only) never excluded the v2.80–v3.00 example files. The ranking did not change until the v3.10 batch was added. All later example files are now excluded.
+  - `npm run test:ci`: 447/447.
+- **Next:** verb-limit rows for the 14 new verbs (振り回す, 手渡す, 打ち切る, 振り込む, 薄れる, 膨らます, 休まる, 出遅れる, 書き込む, 報われる, 積み込む, 結びつく, 投げ出す, 飛び交う).

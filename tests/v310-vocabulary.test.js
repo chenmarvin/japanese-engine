@@ -2,7 +2,7 @@
 // v3.10 F31-005 — news1-only everyday words: candidates, pre-screen and selection (AC-F31-005-01..02).
 const assert=require('assert');
 const cand=require('../web/data/v310-candidates.js').prepare(),sel=require('../web/data/v310-selection.js').prepare();
-const M=require('../web/data/master-vocabulary.js').entries;
+const M=require('../web/data/master-vocabulary.js').entries.filter(e=>e.id<='V006557'); // Master before the v3.10 words
 // All 3,241 news1-only rows are accounted for: 6 are Master words, 83 are screened by rule, 3,152 are judged.
 assert.deepStrictEqual(cand.counts,{group:3241,masterSpelling:2,masterEntry:4,masterKanaWritten:0,numeral:13,function:0,fragment:0,compound:25,news:45,candidates:3152});
 assert(cand.candidates.every(c=>c.priority.includes('news1')&&!c.priority.some(p=>/^(spec1|spec2|gai1|news2)$/.test(p))));
