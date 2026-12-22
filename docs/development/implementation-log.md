@@ -4167,3 +4167,18 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - 通信販売 is coded X as a variant of the selected 通販.
 - **Not done yet:** entry drafts and review sheets come next. Promotion from V006558 needs the owner's authorization.
 - **Tests:** `tests/v310-vocabulary.test.js`.
+
+## v3.10 — F31-005 drafts and V310-REVIEW-SHEET-001 to 008 issued (2026-12-22)
+
+- **Selection correction:** 手取り is recoded H. The Source006 row is 手取り read てとり, a sumo term for a skilled wrestler, not てどり "take-home pay". The draft check caught this because the reading did not match the drafted てどり. 286 words are now selected (N3 284, N4 2).
+- **Drafts:** `web/data/v310-entry-drafts.js` holds 286 complete entries by Claude: part of speech, both meanings, and an example with its reading and both translations. They follow the owner's v2.20–v3.00 drafting corrections.
+  - 婚約者 is glossed "fiancé(e)", so it does not assume a gender.
+  - Japanese inside four glosses (有給, 喫茶, 注意報, 通販) was removed, so no waiver is needed.
+- **Checks:** the shared v1.90 checks (`web/data/v310-drafts.js`) block 0 entries. 10 flags are informational:
+  - 6 words share a reading with a Master word;
+  - 妖精 and 陽性 share a reading;
+  - 春休み and 自動販売機 are basic-level gaps.
+- **Sheets:** V310-REVIEW-SHEET-001 to 008 are issued (40 rows each; the last has 6), from `web/data/v310-review-sheets.js` and `scripts/v310-review-sheets.js`.
+  - The effective-entry and confirmation modules are added when the sheets are returned.
+  - Promotion from V006558 and verb-limit rows for the 14 new verbs (振り回す, 手渡す, 打ち切る, 振り込む, 薄れる, 膨らます, 休まる, 出遅れる, 書き込む, 報われる, 積み込む, 結びつく, 投げ出す, 飛び交う) need owner decisions after review.
+- **Tests:** `tests/v310-vocabulary.test.js` covers drafts and sheets. `npm run test:ci`: 446/446.

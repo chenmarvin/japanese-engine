@@ -12,7 +12,8 @@
 // already has (坂道, 星空, 北口, 国語辞典, 平均点) and -さ／-声 derivatives are not selected, as in v3.00 (食べ過ぎる, 日本刀).
 // news1 marks newspaper frequency, so most rows are journalese, institutional or technical (H/J by default); the rows
 // selected are words of ordinary life that happen to be frequent in news text. 通信販売 is left as a variant (X) of the
-// selected 通販. Levels and codes are AI judgements for the owner to confirm on the review sheets. Nothing here is
+// selected 通販. 手取り is H: the Source006 row is the sumo reading てとり (a skilled wrestler), not てどり
+// "take-home pay". Levels and codes are AI judgements for the owner to confirm on the review sheets. Nothing here is
 // learner-facing; promotion from V006558 needs the owner's authorization (AC-F31-005-03).
 const SCHEMA='V310-SELECTION-1',LAST_MASTER='V006557',SOURCE_ROWS=3241;
 const REASONS=require('./v270-selection.js').REASONS;
@@ -35,7 +36,7 @@ const JUDGEMENTS=Object.freeze([
  ["1311580","紙袋","S3"],["1323110","車検","H"],["1327830","手書き","S3"],["1328210","手渡す","S3"],["1348440","小説家","C"],["1355440","乗務員","H"],
  ["1365870","辛うじて","S3"],["1370370","図鑑","S3"],["1404810","足腰","S3"],["1408720","打ち切る","S3"],["1422030","遅延","S3"],["1444120","吐き気","S3"],
  ["1444650","渡り鳥","S3"],["1477450","発酵","S3"],["1536650","夜勤","S3"],["1585290","老舗","S3"],["1614150","完売","S3"],["1624810","風味","S3"],
- ["1654110","社会科","S3"],["1698800","手取り","S3"],["1948590","量販店","H"],["2773910","今ひとつ","S3"],["1002640","お返し","S3"],["1152280","悪天候","C"],
+ ["1654110","社会科","S3"],["1698800","手取り","H"],["1948590","量販店","H"],["2773910","今ひとつ","S3"],["1002640","お返し","S3"],["1152280","悪天候","C"],
  ["1153700","安らぎ","S3"],["1194900","花粉症","S3"],["1200990","改装","S3"],["1230340","給油","S3"],["1244760","駆け込み","S3"],["1281720","行き先","S3"],
  ["1282900","降水量","C"],["1302940","山小屋","C"],["1303090","山道","S3"],["1315830","持病","S3"],["1320990","実験室","C"],["1327660","手ごろ","S3"],
  ["1341110","春先","C"],["1342240","順に","S3"],["1361210","振り込む","S3"],["1361760","新曲","C"],["1390040","川沿い","C"],["1405860","続編","S3"],

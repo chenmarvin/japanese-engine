@@ -11,10 +11,23 @@ assert(cand.prescreened.filter(c=>c.rule==='NEWS').every(c=>/[者案化省庁相
 assert.deepStrictEqual(sel.selected.filter(p=>p.rescuedFrom).map(p=>[p.headword,p.rescuedFrom]),[['人気者','COMPOUND'],['説明書','COMPOUND'],['婚約者','COMPOUND']]);
 // Every judged row has a code; every S row is selected; nothing selected is already a Master word.
 assert.strictEqual(sel.judgedCount,3152);assert.strictEqual(sel.selectedCount+sel.skipped.length,3152+3);
-assert.strictEqual(sel.selectedCount,287);assert(sel.selectedCount>=123&&sel.selectedCount<=288,'within the requirement range');
-assert.deepStrictEqual(sel.levels,{N3:285,N4:2});
+assert.strictEqual(sel.selectedCount,286);assert(sel.selectedCount>=123&&sel.selectedCount<=288,'within the requirement range');
+assert.deepStrictEqual(sel.levels,{N3:284,N4:2});
 const spell=new Set(M.flatMap(e=>[e.japanese,...(e.alsoWritten||[]),...(e.searchSpellings||[])]));
 for(const p of sel.selected)assert(!spell.has(p.headword)&&!spell.has(p.sourceSpelling),p.headword);
 assert(sel.selected.every(p=>!p.searchSpelling)&&sel.selected.filter(p=>p.headwordRule==='KANA_HEADWORD_OD3').every(p=>p.alternateSpelling));
 assert(!sel.promotionAllowed&&!sel.learnerFacing&&!sel.reviewPerformed);
-console.log('PASS: v3.10 vocabulary: 3,241 news1-only rows, 3,152 judged, 83 screened (45 by the NEWS rule), 287 selected (3 rescued)');
+// Drafts: one complete entry per selected word, AI-drafted, none blocked by the shared v1.90 checks.
+const drafts=require('../web/data/v310-drafts.js'),dp=drafts.prepare(),dc=drafts.checks();
+assert.strictEqual(dp.draftedCount,286);assert.strictEqual(dc.blocked,0);
+assert.deepStrictEqual(dc.counts,{SAME_KANA_MASTER:6,BASIC_LEVEL_GAP:2,SAME_KANA_NEW:2});
+for(const d of dp.drafts){assert(d.aiDrafted&&d.drafter.model==='claude-opus-5-5',d.headword);if(d.pos==='N')assert(d.example.japanese.includes(d.headword),'example uses the headword: '+d.headword);
+ assert(!/[぀-ヿ一-鿿]/.test(d.meanings.en),'no Japanese in the English gloss: '+d.headword);}
+// 手取り (Source006 row read てとり, a sumo term) is not selected; partner words avoid assuming a gender (婚約者).
+assert(!sel.selected.some(p=>p.headword==='手取り'));assert(dp.drafts.find(d=>d.headword==='婚約者').meanings.en.startsWith('fiancé(e)'));
+// Review sheets: 8 sheets of 40 (the last holds 6) in selection order; no decisions before the owner returns them.
+const fs=require('fs'),path=require('path'),rat=require('../web/data/v170-owner-ratification.js'),sheets=require('../web/data/v310-review-sheets.js');
+const ids=[];for(let n=1;n<=8;n++){const t=rat.parseCsv(fs.readFileSync(path.join(__dirname,'..','docs/reviews/owner-sheets/V310-REVIEW-SHEET-00'+n+'.csv'),'utf8'));
+ assert.strictEqual(t.length-1,n<8?40:6);const h=t[0].indexOf('headword');for(const c of t.slice(1))ids.push(c[h]);}
+assert.deepStrictEqual(ids,dp.drafts.map(d=>d.headword));assert.strictEqual(sheets.readStore().decisions.length,0);
+console.log('PASS: v3.10 vocabulary: 3,241 news1-only rows, 3,152 judged, 83 screened (45 by the NEWS rule), 286 selected (3 rescued), 286 drafts (0 blocked), 8 review sheets issued');
