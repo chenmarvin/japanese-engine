@@ -4311,3 +4311,11 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - The Pages build finished, and https://chenmarvin.github.io/japanese-engine/ serves "Japanese Engine v3.10.0" and the batch 016 vocabulary file.
   - The first push (`aaa9068`) lacked the attribution line. It was replaced with `--force-with-lease` by `f85f2ec`, which has the same tree.
 - **Still open:** CI on `npm run test:ci` (`workflow` scope).
+
+## v3.20 — requirements approved; documentation alignment; verifier accepts feature/v3.20-* (2026-12-22)
+
+- **Owner:** "Yes" to `docs/requirements/v3.20-requirements.md` with every recommendation, OD-1 to OD-6 (draft PR #125).
+- **Work branch:** `feature/v3.20-context-drills`, created from the requirements branch.
+- **R32-002:** README, roadmap and `PROJECT_MEMORY.md` describe v3.10.0 as released and v3.20 as in development.
+- **F32-006:** `scripts/v170-verify-local.js` accepts `feature/v3.20-*` branches. CI on `npm run test:ci` still needs the `workflow` scope.
+- **Next:** draft the F32-001 clause items, the F32-002 pair items and the F32-004 Help rows, issued together.

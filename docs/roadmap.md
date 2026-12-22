@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v3.10.0 is the latest release (2026-12-22).
+Current status: v3.10.0 is the latest release (2026-12-22); v3.20 is in development (section below).
 
 ### v1.50 integrated learning
 
@@ -392,3 +392,18 @@ Requirements baseline: `docs/requirements/v3.10-requirements.md` (approved 2026-
 - [x] F31-007 — Help contrasts (V310-HELP-SHEET-001: 6 rows ACCEPT 2026-12-21; 5 owner rewrites; live with the generators).
 - [x] R31-003 — Version identity 3.10.0 (owner approval 2026-12-22): `package.json`, the three page labels, `tests/v310-version-identity.test.js`.
 - [x] R31-004 — Release acceptance (owner approval 2026-12-22): serial `npm test` 448/448 and the local verifier (15 stages) pass on `4544687`; CI run 50980219548 passes; merged `f558eb3` (PR #122, with requirements PR #121), tag `v3.10.0`, GitHub Release 2026-12-22.
+
+## v3.20 — drills in context (in development)
+
+Requirements: `docs/requirements/v3.20-requirements.md` (approved 2026-12-22, all recommendations, OD-1 to OD-6).
+
+- [x] R32-001 — Requirements baseline approved (2026-12-22).
+- [x] R32-002 — Documentation alignment: README, roadmap and project memory describe v3.10.0 as released and v3.20 as current (2026-12-22).
+- [ ] F32-001 — Clause-form drills for GP000043, 055 and 066 (60 context items).
+- [ ] F32-002 — Context items for the 72 CONTEXT verb-pattern pairs from v2.90–v3.10.
+- [ ] F32-003 — Usage notes from the v3.10 owner notes.
+- [ ] F32-004 — Help contrasts 間／間に and おかげで／せいで.
+- [x] F32-005 — Vocabulary: none in v3.20 (OD-5 a; Source006 is used up).
+- [ ] F32-006 — Tooling: verifier on `feature/v3.20-*` (done 2026-12-22), CI on `npm run test:ci` (needs the `workflow` scope), the Pages site at release (owner approval).
+- [ ] R32-003 — Version identity 3.20.0 (needs owner approval).
+- [ ] R32-004 — Release acceptance.
