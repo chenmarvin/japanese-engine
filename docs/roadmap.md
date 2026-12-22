@@ -387,7 +387,7 @@ Requirements baseline: `docs/requirements/v3.10-requirements.md` (approved 2026-
 - [x] F31-002 — Noun-list generators for GP000012, 020, 027 (V310-NOUN-SHEET-001: 87 nouns, all ACCEPT 2026-12-21; 9 renderings corrected).
 - [x] F31-003 — Context-item generators for GP000010, 013, 032, 033, 034 (V310-CONTEXT-SHEET-001 to 005: 100 items, all ACCEPT 2026-12-21; 25 rows revised with owner wording; prompt lines confirmed on V310-CONFIRM-SHEET-001).
 - [x] F31-004 — The new drills in default Planned Sessions: new pin `72295ab3…` in `tests/v310-generators.test.js`; the earlier pins reproduce unchanged with `{withoutV310:true}` (2026-12-21).
-- [ ] F31-005 — Everyday vocabulary from the news1-only rows (promotion needs owner authorization). 2026-12-22: 286 selected from 3,241 rows; V310-REVIEW-SHEET-001 to 008 issued and returned (all 286 ACCEPT, 81 corrections); V310-VOCAB-CONFIRM-SHEET-001 (5 rows) awaiting the owner.
+- [ ] F31-005 — Everyday vocabulary from the news1-only rows (promotion needs owner authorization). 2026-12-22: 286 selected from 3,241 rows; V310-REVIEW-SHEET-001 to 008 issued and returned (all 286 ACCEPT, 81 corrections); V310-VOCAB-CONFIRM-SHEET-001 accepted (5 rows); promotion awaits owner authorization.
 - [x] F31-006 — Usage notes from the v3.00 owner notes: UN000756–UN000780 all live (V310-USAGE-SHEET-001 and V310-USAGE-CONFIRM-SHEET-001 accepted 2026-12-21; 11 owner rewrites); ゆうべ is a search-only reading for 昨夜.
 - [x] F31-007 — Help contrasts (V310-HELP-SHEET-001: 6 rows ACCEPT 2026-12-21; 5 owner rewrites; live with the generators).
 - [ ] R31-003 — Version identity 3.10.0 (needs owner approval).

@@ -9,6 +9,8 @@
 // meaning, as in v3.00). The headword change for わりこみ, and the clarifications that need Claude's interpretation (search
 // spellings 手頃 and 手強い, the 兄ちゃん register), go on V310-VOCAB-CONFIRM-SHEET-001, as do corrections that quote
 // Japanese inside a translation (a check waiver). The other notes confirm the draft or clarify without asking for a change.
+// 2026-12-22: V310-VOCAB-CONFIRM-SHEET-001 returned, all 5 ACCEPT as proposed; the 一覧 waiver holds only for the exact
+// wording ("Approve the stated translation-check exception only for this exact wording"), hence waiveExact.
 const SCHEMA='V310-OWNER-NOTE-REVISIONS-1';
 const R=(sheet,row)=>'V310-REVIEW-SHEET-00'+sheet+'#'+row;
 const F=Object.freeze;

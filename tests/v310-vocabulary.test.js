@@ -42,7 +42,14 @@ for(const [ref,f] of Object.entries(notes.REVIEW)){const d=eff.entries.find(x=>'
 // Changes Claude interpreted, and the 一覧 waiver, wait for V310-VOCAB-CONFIRM-SHEET-001 (5 rows).
 assert.deepStrictEqual(notes.CONFIRM.map(c=>c.ref.replace('V310-REVIEW-SHEET-','')),['005#1','006#12','002#39','007#19','008#3']);
 const cs=require('../web/data/v310-confirm-sheets.js');
-if(!cs.readStore().decisions.length){assert.strictEqual(eff.confirmPending.length,5);
- const w=eff.entries.find(x=>x.kana==='わりこみ');assert.strictEqual(w.headword,'わりこみ','the headword change waits for confirmation');}
+// 2026-12-22: V310-VOCAB-CONFIRM-SHEET-001 returned, all 5 ACCEPT; every change applies.
+assert.deepStrictEqual(cs.readStore().decisions.map(e=>e.sheetId+' '+e.decision),Array(5).fill('V310-VOCAB-CONFIRM-SHEET-001 ACCEPT'));{const done=new Set(cs.readStore().decisions.map(e=>e.sourceRef));assert(eff.confirmPending.every(r=>done.has(r)),'nothing awaits confirmation');}
+// The vocabulary confirmations have their own store; v310-owner-confirm-decisions.json keeps the 5 generator rows (V310-CONFIRM-SHEET-001).
+assert(cs.storePath().endsWith('v310-owner-vocab-confirm-decisions.json'));
+assert.deepStrictEqual([...new Set(require('../web/data/v310-owner-confirm-decisions.json').decisions.map(e=>e.sheetId))],['V310-CONFIRM-SHEET-001']);
+{const k=x=>eff.entries.find(e=>e.kana===x);
+ assert.deepStrictEqual([k('わりこみ').headword,k('わりこみ').alternateSpelling,k('わりこみ').example.japanese],['割り込み','わりこみ','列に割り込みをしないでください。']);
+ assert.deepStrictEqual([k('てごろ').headword,k('てごろ').searchSpelling,k('てごわい').headword,k('てごわい').searchSpelling],['手ごろ','手頃','手ごわい','手強い']);
+ assert(k('いちらん').meanings.en.includes('(一覧する)')&&k('にいちゃん').meanings.en.includes('not a polite way to address strangers'));}
 
-console.log('PASS: v3.10 vocabulary: 3,241 news1-only rows, 3,152 judged, 83 screened (45 by the NEWS rule), 286 selected (3 rescued), 286 drafts (0 blocked), 8 review sheets returned (286 ACCEPT, 81 owner corrections), 5 changes on V310-VOCAB-CONFIRM-SHEET-001');
+console.log('PASS: v3.10 vocabulary: 3,241 news1-only rows, 3,152 judged, 83 screened (45 by the NEWS rule), 286 selected (3 rescued), 286 drafts (0 blocked), 8 review sheets returned (286 ACCEPT, 81 owner corrections), V310-VOCAB-CONFIRM-SHEET-001 accepted (5 changes)');

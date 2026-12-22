@@ -1,0 +1,60 @@
+{
+  "schema": "V310-VOCAB-OWNER-CONFIRM-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V310-VOCAB-CONFIRM-SHEET-001",
+      "sheetRow": 1,
+      "sourceRef": "V310-REVIEW-SHEET-005#1",
+      "kind": "WORDING",
+      "decision": "ACCEPT",
+      "ownerNote": "Accept; retain the exact proposed bilingual meanings. 一覧 is commonly a list/table/overview; 一覧する means looking through or surveying something. The Japanese usage cue inside the glosses is intentional. Approve the stated translation-check exception only for this exact wording.",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22"
+    },
+    {
+      "sheetId": "V310-VOCAB-CONFIRM-SHEET-001",
+      "sheetRow": 2,
+      "sourceRef": "V310-REVIEW-SHEET-006#12",
+      "kind": "HEADWORD",
+      "decision": "ACCEPT",
+      "ownerNote": "Accept; display 割り込み, retain わりこみ as the alternate/search spelling and unchanged reading. 列に割り込みをしないでください。 is natural; the existing kana and both translations remain correct.",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22"
+    },
+    {
+      "sheetId": "V310-VOCAB-CONFIRM-SHEET-001",
+      "sheetRow": 3,
+      "sourceRef": "V310-REVIEW-SHEET-002#39",
+      "kind": "DISPLAY",
+      "decision": "ACCEPT",
+      "ownerNote": "Accept; keep 手ごろ as the displayed headword and add 手頃 for recognition/search only. Both use the reading てごろ; no separate vocabulary identity.",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22"
+    },
+    {
+      "sheetId": "V310-VOCAB-CONFIRM-SHEET-001",
+      "sheetRow": 4,
+      "sourceRef": "V310-REVIEW-SHEET-007#19",
+      "kind": "DISPLAY",
+      "decision": "ACCEPT",
+      "ownerNote": "Accept; keep 手ごわい as the displayed headword and add 手強い for recognition/search only. Both use the reading てごわい; no separate vocabulary identity.",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22"
+    },
+    {
+      "sheetId": "V310-VOCAB-CONFIRM-SHEET-001",
+      "sheetRow": 5,
+      "sourceRef": "V310-REVIEW-SHEET-008#3",
+      "kind": "WORDING",
+      "decision": "ACCEPT",
+      "ownerNote": "Accept; both revised glosses are appropriate. 兄ちゃん is casual and familiar when referring to or addressing an older brother or young man; it is not a generally polite form of address for strangers. Retain the original headword, reading and example.",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22"
+    }
+  ]
+}
