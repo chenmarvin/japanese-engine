@@ -4277,3 +4277,13 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - R31-003 is marked done in the requirements and roadmap; the release notes record the version.
 - **Release notes:** `docs/releases/v3.10.0.md` was filled in the commit before this one and is still marked draft.
 - **Next:** release acceptance (R31-004) and the release PR, which need approval, as do the merges, tag, GitHub Release and Pages update.
+
+## v3.10 — R31-004 release acceptance (2026-12-22)
+
+- **Owner approval:** "Yes" to R31-004 release acceptance and opening the release PR (no merge).
+- **Release candidate:** `4544687` (version 3.10.0).
+- **`npm test` (serial):** 448 commands, all pass, 7 min 28 s locally. **`npm run test:ci`:** 448/448.
+- **Local verifier:** `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at 454468760c16266a75c0e7b5d1dcf1c99db3e00a").
+- **Release notes:** `docs/releases/v3.10.0.md` is complete except the GitHub CI line, and is still marked draft.
+- **Open:** AC-F31-008 (CI on `npm run test:ci`) needs the `workflow` scope.
+- **Next:** the merges (the release PR, and requirements PR #121), tag `v3.10.0`, the GitHub Release and the Pages update each need explicit owner approval.
