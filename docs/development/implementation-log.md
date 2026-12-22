@@ -4207,21 +4207,9 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - 手頃 and 手強い are search-only spellings.
   - 兄ちゃん takes the register wording.
 - **Effective entries:** 286, 0 blocked, nothing awaiting confirmation.
-- **Store collision, fixed:** the vocabulary confirm module was cloned from v3.00 with the store name , which in v3.10 already holds V310-CONFIRM-SHEET-001 (the generator confirmations). The import appended the 5 vocabulary decisions to that file.
+- **Store collision, fixed:** the vocabulary confirm module was cloned from v3.00 with the store name `v310-owner-confirm-decisions.json`, which in v3.10 already holds V310-CONFIRM-SHEET-001 (the generator confirmations). The import appended the 5 vocabulary decisions to that file.
   - The file was restored from git, so it is unchanged.
-  - The 5 decisions moved to their own store, , with schema .
+  - The 5 decisions moved to their own store, `v310-owner-vocab-confirm-decisions.json`, with schema `V310-VOCAB-OWNER-CONFIRM-DECISIONS-1`.
   - The test checks that the two stores stay separate.
-- **Tests:** 
-> japanese-engine@3.00.0 test:ci
-> node scripts/run-tests.js
-
-[50/446] node tests/v170-ai-review-bundle.test.js 21.3s
-[100/446] node tests/n4-review-003.test.js 0.1s
-[150/446] node tests/v180-adjective-conjugation.test.js 0.5s
-[200/446] node tests/n5-candidates-012.test.js 0.4s
-[250/446] node tests/n5-candidate-review-018.test.js 0.1s
-[300/446] node tests/browser-v100-n4-learning-integration.test.js 6.3s
-[350/446] node tests/v270-promotion.test.js 7.3s
-[400/446] node tests/v160-rule-explanation-grammar-teiru.test.js 0.2s
-
-446/446 registered commands passed with 8 jobs in 127s; slowest: 30.2s v170-ai-editorial-packet.test.js, 23.4s v210-practice-sessions.test.js, 21.3s v170-ai-review-bundle.test.js, 20.7s v310-generators.test.js, 16.6s v220-promotion.test.js: 446/446.
+- **Tests:** `npm run test:ci`: 446/446.
+- **Note:** this entry was first committed with its file names missing and test output pasted in, because the shell ran its backticks (an unquoted heredoc again). It was repaired in the next commit.
