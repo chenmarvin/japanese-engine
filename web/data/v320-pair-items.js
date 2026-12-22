@@ -145,11 +145,41 @@ function rows(){
 // What the owner's note must contain verbatim: the whole sentence (OWNER) or the sentence up to the link (OWNER_FRAGMENT).
 function ownerText(r){return r.source==='OWNER'?r.japanese:r.source==='OWNER_FRAGMENT'?r.preJa+r.target:null;}
 const SOURCE_LABEL=Object.freeze({OWNER:'owner example (verbatim)',OWNER_FRAGMENT:'owner phrase, completed by Claude',CLAUDE:'drafted by Claude (no owner example)'});
-const CHANGED=Object.freeze({});
+// Owner decisions 2026-12-22 on V320-PAIR-SHEET-001 and 002: 71 ACCEPT and 1 REJECT (V320P014 思いやる causative request:
+// the cell stays CONTEXT and is not drilled), each with a note. Corrections are applied as given (binding notes); a changed
+// sentence is rebuilt from the Conjugation Engine and must equal the owner's sentence_ja and sentence_kana. Notes "with
+// clarification" (P001, P004, P007, P008, P064) confirm the item as a curated one; the other notes confirm it as drafted.
+const C=(ctxJa,ctxEn,ctxZh)=>({ctxJa,ctxEn,ctxZh});
+const CHANGED_ROWS={
+ V320P009:[{ctxEn:'I will put name labels on the boxes.',ctxZh:'我要在箱子上貼姓名標籤。'},'001#9'],
+ V320P021:[C('鼻がつまることがよくあります。','My nose often gets blocked.','我常常鼻塞。'),'001#21'],
+ V320P037:[{preJa:'紙がコピー機のローラーに',preKana:'かみがコピーきのローラーに',en:'Every time paper gets caught in the copier\'s rollers, work stops.',zh:'每次紙張夾在影印機的滾輪裡，工作就會停下來。'},'002#1'],
+ V320P039:[{zh:'天氣寒冷時，每次吐氣都看得見白霧。'},'002#3'],
+ V320P042:[C('引っ越しで使う段ボール箱の数を、できるだけ減らしたいです。','I want to keep the number of moving boxes to a minimum.','我想盡量減少搬家使用的紙箱數量。'),'002#6'],
+ V320P043:[{zh:'每多塞一些衣服，行李箱就會變得更重。'},'002#7'],
+ V320P047:[C('毎週、走り幅跳びの練習で跳んだ距離を記録していました。','Every week I recorded my jump distance during long-jump training.','我每週練習跳遠時都會記錄跳出的距離。'),'002#11'],
+ V320P063:[{zh:'我會盡量用打氣筒幫氣球充氣。'},'002#27'],
+ V320P066:[{zh:'吹氣球吹著吹著，臉頰就開始痛了。'},'002#30'],
+ V320P067:[{ctxZh:'每逢特賣日，我總是很晚才到店裡。'},'002#31'],
+ V320P068:[{en:'Every time we post on the message board, a notification arrives.',zh:'每次我們在留言板上發文，就會收到通知。'},'002#32'],
+ V320P070:[{preJa:'規定の積載量を超えて荷物をトラックに',preKana:'きていのせきさいりょうをこえてにもつをトラックに',en:'We make sure not to load goods onto the truck beyond the permitted load limit.',zh:'注意裝上卡車的貨物不要超過規定的載重上限。'},'002#34']};
+const OWNER_SENTENCE=Object.freeze({
+ V320P037:['紙がコピー機のローラーに挟まるたびに、作業が止まる','かみがコピーきのローラーにはさまるたびに、さぎょうがとまる'],
+ V320P070:['規定の積載量を超えて荷物をトラックに積み込まないようにする','きていのせきさいりょうをこえてにもつをトラックにつみこまないようにする']});
+const CHANGED=Object.freeze(CHANGED_ROWS);
+let DISP=null;
+function DISPOSITIONS(){
+ if(DISP)return DISP;const all=rows(),changed={};
+ for(const [id,[ch,ref]] of Object.entries(CHANGED_ROWS)){const r=all.find(x=>x.id===id);if(!r)throw new Error('No item '+id);
+  const b=build({...r,...ch});if(OWNER_SENTENCE[id]&&(b.japanese!==OWNER_SENTENCE[id][0]||b.reading!==OWNER_SENTENCE[id][1]))throw new Error(id+' does not rebuild to the owner\'s sentence');
+  if(!OWNER_SENTENCE[id]&&b.japanese!==r.japanese)throw new Error(id+': sentence changed without an owner sentence');
+  changed[id]={kind:'REVISED',row:{...ch,japanese:b.japanese,reading:b.reading},note:'V320-PAIR-SHEET-'+ref+': owner wording applied as given.'};}
+ return DISP=table.inSheetOrder(all,r=>r.id,[['V320-PAIR-SHEET-001',0,36],['V320-PAIR-SHEET-002',36,36]],changed);
+}
 const sheet=table.create({name:'pair',schema:'V320-OWNER-PAIR-DECISIONS-1',sheetPrefix:'V320-PAIR-SHEET',store:path.join(__dirname,'v320-owner-pair-decisions.json'),
- key:r=>r.id,snap:r=>[r.masterId,r.flag,r.variant,r.source,r.ctxJa,r.ctxEn,r.ctxZh,r.preJa,r.preKana,r.postJa,r.postKana,r.en,r.zh],rows,dispositions:{},
+ key:r=>r.id,snap:r=>[r.masterId,r.flag,r.variant,r.source,r.ctxJa,r.ctxEn,r.ctxZh,r.preJa,r.preKana,r.postJa,r.postKana,r.en,r.zh],rows,dispositions:DISPOSITIONS,
  columns:[['item_id',r=>r.id],['limits_table',r=>r.table],['verb',r=>r.headword+'【'+r.kana+'】 '+r.masterId],['context_flag',r=>r.flag],
   ['pattern_id',r=>r.patternId],['pattern',r=>require('../grammar-patterns.js').getById(r.patternId).patternJa],['sentence_source',r=>SOURCE_LABEL[r.source]],
   ['context_ja',r=>r.ctxJa],['context_en',r=>r.ctxEn],['context_zh_tw',r=>r.ctxZh],['target',r=>r.target],
   ['sentence_ja',r=>r.japanese],['sentence_kana',r=>r.reading],['en',r=>r.en],['zh_tw',r=>r.zh],['claude_reason',r=>r.reason]]});
-module.exports=Object.freeze({...sheet,ITEMS,KIND,SOURCES,CHANGED,drafter,pairs,rows,build,ownerText});
+module.exports=Object.freeze({...sheet,ITEMS,KIND,SOURCES,CHANGED,OWNER_SENTENCE,DISPOSITIONS,drafter,pairs,rows,build,ownerText});

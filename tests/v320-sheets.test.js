@@ -72,6 +72,22 @@ const res=cx.importSheet(csv,{reviewDate:'2026-12-22',source:cx.empty()});assert
 assert.strictEqual(cx.status({schema:cx.SCHEMA,decisions:res.entries}).decided,20);
 const ap=px.prepareSheet({number:1,source:px.empty(),size:36,part:0});assert.strictEqual(ap.rows.length,36);
 assert.strictEqual(sheets.tableFor(px.toCsv(ap)),'V320-PAIR-SHEET');
+// Owner decisions 2026-12-22: every row decided; each correction is the owner's wording, found verbatim in the row's note.
+const store=t=>JSON.parse(fs.readFileSync(t.STORE,'utf8'));
+for(const [t,n,kept] of [[cx,60,60],[px,72,71],[help,2,2]])assert.deepStrictEqual(t.status(store(t)),{rows:n,decided:n,pending:0,kept,dropped:n-kept});
+const eff=px.effective(store(px));assert(!eff.some(r=>r.id==='V320P014'),'思いやる causative request rejected: not drilled');
+assert.strictEqual(require('../web/data/v230-verb-limits-browser.js').limits.V006322.causativeRequest,'CONTEXT','and its cell stays CONTEXT');
+for(const t of [cx,px]){const notes=new Map(store(t).decisions.map(d=>[d.key,d.ownerNote])),e=new Map(t.effective(store(t)).map(r=>[r.id,r]));
+ for(const [id,[ch]] of Object.entries(t.CHANGED)){const note=notes.get(id);
+  for(const [k,v] of Object.entries(ch))if(!/^pre/.test(k))assert(note.includes(v),id+' '+k+' verbatim from the note');
+  if(t.OWNER_SENTENCE[id]){assert(note.includes(t.OWNER_SENTENCE[id][0])&&note.includes(t.OWNER_SENTENCE[id][1]),id+' owner sentence');
+   assert.strictEqual(e.get(id).japanese,t.OWNER_SENTENCE[id][0]);assert.strictEqual(e.get(id).reading,t.OWNER_SENTENCE[id][1]);}
+  else assert.strictEqual(e.get(id).japanese,t.rows().find(r=>r.id===id).japanese,id+' sentence unchanged');}}
+assert.deepStrictEqual(Object.keys(cx.CHANGED).length+Object.keys(px.CHANGED).length,21);
+assert.deepStrictEqual([...cx.IRONIC],['V320C040']);assert(cx.effective(store(cx)).find(r=>r.id==='V320C040').en.endsWith('(sarcastic)'));
+const hn=new Map(store(help).decisions.map(d=>[d.key,d.ownerNote])),hr=help.revisions(store(help));
+assert.strictEqual(hr.length,1);assert(hn.get('HT000078:summaryZhTW').includes(hr[0].summaryZhTW.slice(hr[0].summaryZhTW.indexOf('自動練習會'))),'Help zh verbatim');
+assert(hr[0].summaryEn.includes('Practice and the N3 setting also drill Vている間に and Vている間'));
 // The engine does not yet read any of this (wired after acceptance).
 assert(!/v320/i.test(fs.readFileSync(path.join(__dirname,'..','web','grammar-engine.js'),'utf8')),'not wired before acceptance');
 console.log('v3.20 sheets: 60 clause items, 72 pair items, 2 Help rows');

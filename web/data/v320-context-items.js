@@ -103,12 +103,39 @@ function rows(){
 }
 // The drill names its target: the pattern and, for GP000043, which link (間に or 間) the sentence takes.
 const SHEET_OF=Object.freeze({GP000043:'V320-CONTEXT-SHEET-001',GP000055:'V320-CONTEXT-SHEET-002',GP000066:'V320-CONTEXT-SHEET-003'});
-// Owner dispositions are added here once the sheets are returned (binding notes); until then every noted row stays open.
-const CHANGED=Object.freeze({});
+// Owner decisions 2026-12-22 on V320-CONTEXT-SHEET-001 to 003: all 60 ACCEPT, each with a note. Where the note corrects a
+// field, the owner's wording is applied as given (binding notes); a changed sentence is rebuilt from the engines and must
+// equal the owner's sentence_ja and sentence_kana. The other notes confirm the item.
+const C=(ctxJa,ctxEn,ctxZh)=>({ctxJa,ctxEn,ctxZh});
+const CHANGED_ROWS={
+ V320C018:[C('二年間、日本で働きました。','I worked in Japan for two years.','我在日本工作了兩年。'),'001#18'],
+ V320C023:[{...C('今朝は5時に目覚まし時計が鳴るようにセットしていました。','I had set my alarm to go off at five this morning.','我把鬧鐘設定在今天早上五點響。'),zh:'多虧早起，我趕上了首班電車。'},'002#3'],
+ V320C028:[{zh:'多虧提早訂到座位，我能在靠前的位置觀賞。'},'002#8'],
+ V320C032:[{preJa:'このかばんが',preKana:'このかばんが'},'002#12'],
+ V320C035:[{ctxZh:'考試前一個月，我和朋友經常去圖書館。'},'002#15'],
+ V320C040:[{en:'Thanks to my younger brother talking so loudly, the baby woke up again. (sarcastic)',zh:'拜弟弟大聲說話所賜，寶寶又醒了。（反諷）'},'002#20'],
+ V320C044:[{zh:'因為房間空間太小，放不下大書桌。'},'003#4'],
+ V320C054:[C('電気をつけないで、本を読もうとしています。','I am trying to read without turning on the light.','我正試著不開燈看書。'),'003#14'],
+ V320C060:[C('テストの最後の問題の答えを、時間ぎりぎりで書きました。','I wrote the answer to the last question on the test with barely any time left.','考試最後一題，我在時間快到時才寫下答案。'),'003#20']};
+// The owner's sentence for each rebuilt item (sentence_ja, sentence_kana), checked against the engine build.
+const OWNER_SENTENCE=Object.freeze({V320C032:['このかばんが軽いおかげで、一日中持って歩いても疲れません','このかばんがかるいおかげで、いちにちじゅうもってあるいてもつかれません']});
+// Ironic おかげで is labelled as an exception wherever it is drilled; せいで is the ordinary choice for an unwanted outcome,
+// not an interchangeable answer (owner, V320-CONTEXT-SHEET-002#20).
+const IRONIC=Object.freeze(['V320C040']);
+const CHANGED=Object.freeze(CHANGED_ROWS);
+let DISP=null;
+function DISPOSITIONS(){
+ if(DISP)return DISP;const all=rows(),changed={};
+ for(const [id,[ch,ref]] of Object.entries(CHANGED_ROWS)){const r=all.find(x=>x.id===id);if(!r)throw new Error('No item '+id);
+  const b=build({...r,...ch});if(OWNER_SENTENCE[id]&&(b.japanese!==OWNER_SENTENCE[id][0]||b.reading!==OWNER_SENTENCE[id][1]))throw new Error(id+' does not rebuild to the owner\'s sentence');
+  if(!OWNER_SENTENCE[id]&&b.japanese!==r.japanese)throw new Error(id+': sentence changed without an owner sentence');
+  changed[id]={kind:'REVISED',row:{...ch,japanese:b.japanese,reading:b.reading},note:'V320-CONTEXT-SHEET-'+ref+': owner wording applied as given.'};}
+ return DISP=table.inSheetOrder(all,r=>r.id,[0,1,2].map(i=>['V320-CONTEXT-SHEET-00'+(i+1),i*20,20]),changed);
+}
 const sheet=table.create({name:'context',schema:'V320-OWNER-CONTEXT-DECISIONS-1',sheetPrefix:'V320-CONTEXT-SHEET',store:path.join(__dirname,'v320-owner-context-decisions.json'),
- key:r=>r.id,snap:r=>[r.patternId,r.ctxJa,r.ctxEn,r.ctxZh,r.preJa,r.preKana,r.masterId,r.form,r.link,r.postJa,r.postKana,r.en,r.zh],rows,dispositions:{},
+ key:r=>r.id,snap:r=>[r.patternId,r.ctxJa,r.ctxEn,r.ctxZh,r.preJa,r.preKana,r.masterId,r.form,r.link,r.postJa,r.postKana,r.en,r.zh],rows,dispositions:DISPOSITIONS,
  columns:[['item_id',r=>r.id],['pattern_id',r=>r.patternId],['pattern',r=>require('../grammar-patterns.js').getById(r.patternId).patternJa],['help_topic',r=>PATTERN_HELP[r.patternId]],
   ['context_ja',r=>r.ctxJa],['context_en',r=>r.ctxEn],['context_zh_tw',r=>r.ctxZh],
   ['target_word',r=>r.headword+'【'+r.kana+'】 '+r.masterId+' '+r.pos],['form',r=>FORM_LABEL[r.form]+' + '+(r.pos==='A-na'&&r.form==='NONPAST'?'な':'')+r.link],
   ['sentence_ja',r=>r.japanese],['sentence_kana',r=>r.reading],['en',r=>r.en],['zh_tw',r=>r.zh],['claude_reason',r=>r.reason]]});
-module.exports=Object.freeze({...sheet,ITEMS,FORMS,LINKS,LINK_KANA,FORM_LABEL,PATTERN_HELP,SHEET_OF,CHANGED,drafter,rows,build});
+module.exports=Object.freeze({...sheet,ITEMS,FORMS,LINKS,LINK_KANA,FORM_LABEL,PATTERN_HELP,SHEET_OF,CHANGED,OWNER_SENTENCE,IRONIC,DISPOSITIONS,drafter,rows,build});

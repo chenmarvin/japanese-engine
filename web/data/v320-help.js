@@ -22,12 +22,18 @@ const ROWS=Object.freeze([
 // The topic text as currently served (with any earlier accepted revisions).
 function base(){const H=require('../help-topics.js');return new Map(H.topics.map(t=>[t.id,t]));}
 function rows(){const B=base();for(const r of ROWS){const t=B.get(r.topicId);if(!t||t[r.field].split(r.from).length!==2)throw new Error('Text not found once in '+r.topicId+' '+r.field);}return ROWS;}
-const CHANGED=Object.freeze({});
+// Owner decisions 2026-12-22 on V320-HELP-SHEET-001: both ACCEPT. Row 1 (English) is accepted as drafted; row 2 is the
+// owner's Traditional Chinese, applied verbatim. Both are published only together with the accepted clause items and the
+// verified Practice / N3 integration (owner, rows 1 and 2): revisions() feeds Help only once the items are wired.
+const CHANGED=Object.freeze({
+ 'HT000078:summaryZhTW':{kind:'REVISED',row:{to:'自動練習會從經核對的期間名詞清單產生名詞用法（Nの間に、Nの間）的練習（例如：夏休みの間に本を三冊読みました）。練習與 N3 設定也會使用經核對的例句練習「Vている間に」和「Vている間」（例如：私が出かけている間に、友だちから電話がありました）；其他子句用法（例如適用情境下的 Vる間／間に）只在句子中辨識，不另外練習。'},note:'#2: owner wording.'}});
+let DISP=null;
+const DISPOSITIONS=()=>DISP||(DISP=table.inSheetOrder(rows(),r=>r.topicId+':'+r.field,[['V320-HELP-SHEET-001',0,2]],CHANGED));
 const sheet=table.create({name:'help',schema:'V320-OWNER-HELP-DECISIONS-1',sheetPrefix:'V320-HELP-SHEET',store:path.join(__dirname,'v320-owner-help-decisions.json'),
- key:r=>r.topicId+':'+r.field,snap:r=>[r.from,r.to],rows,dispositions:{},
+ key:r=>r.topicId+':'+r.field,snap:r=>[r.from,r.to],rows,dispositions:DISPOSITIONS,
  columns:[['topic_id',r=>r.topicId],['field',r=>r.field],['current',r=>r.from],['proposed',r=>r.to],['claude_reason',r=>r.reason]]});
 // Accepted revisions as whole summaries [{id, summaryEn, summaryZhTW}]; [] until accepted.
 function revisions(source){const eff=sheet.effective(source);if(!eff)return [];const B=base(),out=new Map();
  for(const r of eff){const t=out.get(r.topicId)||{id:r.topicId,summaryEn:B.get(r.topicId).summaryEn,summaryZhTW:B.get(r.topicId).summaryZhTW};t[r.field]=t[r.field].replace(r.from,r.to);out.set(r.topicId,t);}
  return [...out.values()];}
-module.exports=Object.freeze({...sheet,ROWS,CHANGED,drafter,rows,revisions});
+module.exports=Object.freeze({...sheet,ROWS,CHANGED,DISPOSITIONS,drafter,rows,revisions});

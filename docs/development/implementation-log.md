@@ -4348,3 +4348,18 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Tooling:** `scripts/v320-sheets.js` (status | issue | import) and `tests/v320-sheets.test.js`, registered in the serial chain. Nothing is wired into the engine, Help or Practice before the sheets are accepted; the test checks this.
 - **Tests:** `npm run test:ci`: 449/449 pass.
 - **Next:** the owner returns the six sheets. Then the F32-003 usage sheet.
+
+## v3.20 — V320 context, pair and Help sheets returned and imported (2026-12-22)
+
+- **Owner:** all six sheets were returned. 133 ACCEPT and 1 REJECT, each with a note. Imported with `scripts/v320-sheets.js import`.
+- **Clause items (60 ACCEPT):** 9 rows corrected in the owner's wording (`CHANGED_ROWS` in `v320-context-items.js`).
+  - The corrections are to context lines and zh/en renderings.
+  - V320C032 is rebuilt as このかばんが軽いおかげで… and equals the owner's sentence.
+  - V320C040 carries the owner's "(sarcastic)" and "（反諷）" labels. `IRONIC` records it, so the drill labels ironic おかげで as an exception, not as interchangeable with せいで.
+- **Pair items (71 ACCEPT, 1 REJECT):**
+  - V320P014 (the 思いやる causative request) is rejected. That cell stays CONTEXT and is not drilled.
+  - 12 rows were corrected. V320P037 (コピー機のローラーに挟まる) and V320P070 (規定の積載量を超えて) are rebuilt and equal the owner's sentences.
+  - The "with clarification" notes confirm curated use only.
+- **Help (2 ACCEPT):** row 2 takes the owner's zh text verbatim. Owner condition: publish only together with the accepted items and verified Practice/N3 integration.
+- **Checks:** the test checks every corrected field verbatim against the stored note. No Claude-completed wording, so no confirmation sheet is needed.
+- **Next:** the F32-003 usage sheet; then wiring into Practice, Rule Explanations and the N3 setting (with the Help revision).
