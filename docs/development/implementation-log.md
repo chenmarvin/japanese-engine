@@ -4301,3 +4301,13 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Still open:**
   - the Pages update to v3.10.0 (owner approval);
   - CI on `npm run test:ci` (`workflow` scope).
+
+## v3.10 — docs record merged; GitHub Pages updated to v3.10.0 (2026-12-22)
+
+- **Owner approval:** "Yes" to merging docs PR #123 and updating the GitHub Pages site to v3.10.0.
+- **Docs PR #123:** merged as `8253b3f` (CI run 50994951553 passed on its head).
+- **Pages:** gh-pages is now `f85f2ec`, a snapshot of `git archive v3.10.0:web` plus `.nojekyll`, on top of the v3.00.0 snapshot.
+  - The file list was checked against `v3.10.0:web`.
+  - The Pages build finished, and https://chenmarvin.github.io/japanese-engine/ serves "Japanese Engine v3.10.0" and the batch 016 vocabulary file.
+  - The first push (`aaa9068`) lacked the attribution line. It was replaced with `--force-with-lease` by `f85f2ec`, which has the same tree.
+- **Still open:** CI on `npm run test:ci` (`workflow` scope).
