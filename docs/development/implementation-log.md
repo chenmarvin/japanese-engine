@@ -4363,3 +4363,22 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Help (2 ACCEPT):** row 2 takes the owner's zh text verbatim. Owner condition: publish only together with the accepted items and verified Practice/N3 integration.
 - **Checks:** the test checks every corrected field verbatim against the stored note. No Claude-completed wording, so no confirmation sheet is needed.
 - **Next:** the F32-003 usage sheet; then wiring into Practice, Rule Explanations and the N3 setting (with the Help revision).
+
+## v3.20 — F32-003 usage notes drafted; V320-USAGE-SHEET-001 issued (2026-12-22)
+
+- **Pool:** the F28-006 screen over the v3.10 owner notes found 97 notes. The screen covers these sheets: vocabulary review, vocabulary confirmation, context, verb-limit, noun, rule and generator confirmation. The Help, usage and usage-confirmation sheets are left out, as in v3.10.
+- **Drafts:** 30 drafts (UN000781–UN000810, `web/data/v320-usage-note-drafts.js`) cover 32 pool notes. They include:
+  - the five guidance notes (今ひとつ, 背筋, 寒気, 鉢植え／盆栽, 兄ちゃん);
+  - 入れ墨／タトゥー;
+  - the verb-limit collocations 心が休まる, 努力が報われる and うわさが飛び交う;
+  - contrasts such as 鳴き声／泣き声, 健診／検診, 習う／練習する and チケット／切符.
+- **Recorded reasons (65):**
+  - RULE: 22;
+  - CONTEXT: 30;
+  - DRILL: 5;
+  - IDENTITY (same-reading words kept apart): 3;
+  - GLOSS: 3;
+  - SPELLING: 2.
+- **Files:** `web/data/v320-usage-notes.js`, `scripts/v320-usage-notes.js` and `tests/v320-usage-notes.test.js`, which checks for no gendered pronouns, no "most common" rankings and no notes on words that already have one.
+- **Tests:** 450/450 pass.
+- **Next:** the owner returns V320-USAGE-SHEET-001. Wiring into Practice, Rule Explanations and the N3 setting (clause and pair items and the Help revision) can proceed meanwhile.
