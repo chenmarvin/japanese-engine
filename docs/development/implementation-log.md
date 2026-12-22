@@ -4287,3 +4287,4 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Release notes:** `docs/releases/v3.10.0.md` is complete except the GitHub CI line, and is still marked draft.
 - **Open:** AC-F31-008 (CI on `npm run test:ci`) needs the `workflow` scope.
 - **Next:** the merges (the release PR, and requirements PR #121), tag `v3.10.0`, the GitHub Release and the Pages update each need explicit owner approval.
+- **CI (added after the PR opened):** release PR #122 opened. CI run 50980219548 passes on `fbf1e29`; the serial suite step took 5 min 45 s. AC-R31-004 is met.

@@ -391,4 +391,4 @@ Requirements baseline: `docs/requirements/v3.10-requirements.md` (approved 2026-
 - [x] F31-006 — Usage notes from the v3.00 owner notes: UN000756–UN000780 all live (V310-USAGE-SHEET-001 and V310-USAGE-CONFIRM-SHEET-001 accepted 2026-12-21; 11 owner rewrites); ゆうべ is a search-only reading for 昨夜.
 - [x] F31-007 — Help contrasts (V310-HELP-SHEET-001: 6 rows ACCEPT 2026-12-21; 5 owner rewrites; live with the generators).
 - [x] R31-003 — Version identity 3.10.0 (owner approval 2026-12-22): `package.json`, the three page labels, `tests/v310-version-identity.test.js`.
-- [ ] R31-004 — Release acceptance (owner approval 2026-12-22): serial `npm test` 448/448 and the local verifier (15 stages) pass on `4544687`; the release PR is open; GitHub CI pending.
+- [x] R31-004 — Release acceptance (owner approval 2026-12-22): serial `npm test` 448/448 and the local verifier (15 stages) pass on `4544687`; release PR #122 open; CI run 50980219548 passes.
