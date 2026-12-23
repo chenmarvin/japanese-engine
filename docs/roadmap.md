@@ -406,4 +406,4 @@ Requirements: `docs/requirements/v3.20-requirements.md` (approved 2026-12-22, al
 - [x] F32-005 — Vocabulary: none in v3.20 (OD-5 a; Source006 is used up).
 - [ ] F32-006 — Tooling: verifier on `feature/v3.20-*` (done 2026-12-22), CI on `npm run test:ci` (needs the `workflow` scope), the Pages site at release (owner approval).
 - [x] R32-003 — Version identity 3.20.0 (owner approval 2026-12-23): `package.json`, the three page labels, `tests/v320-version-identity.test.js`.
-- [ ] R32-004 — Release acceptance: serial `npm test` 451/451 and the local verifier 15/15 on `19611e7` (2026-12-23); release PR open; GitHub CI pending.
+- [ ] R32-004 — Release acceptance: serial `npm test` 451/451 and the local verifier 15/15 on `19611e7` (2026-12-23); release PR #126, CI run 51289702057 green.
