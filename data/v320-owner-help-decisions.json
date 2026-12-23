@@ -1,0 +1,27 @@
+{
+  "schema": "V320-OWNER-HELP-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V320-HELP-SHEET-001",
+      "sheetRow": 1,
+      "key": "HT000078:summaryEn",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22",
+      "snapshot": "7b22366b60066331f2fb5eb65125cd5c4d109875a243b098e143523f9496af37",
+      "ownerNote": "Accept; the wording appropriately distinguishes noun-generated examples from checked Vている clause examples. Publish only with the corresponding reviewed V320 clause items and actual Practice/N3 integration; the sheet alone does not verify deployment. Preserve the contrast between duration 間 and an event/change within the interval 間に."
+    },
+    {
+      "sheetId": "V320-HELP-SHEET-001",
+      "sheetRow": 2,
+      "key": "HT000078:summaryZhTW",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-22",
+      "snapshot": "073365fb02f7cdf74480e8573e6be88a4116e5a2575cb34b3d24fb14bb02e228",
+      "ownerNote": "Accept with correction; proposed: 自動練習會從經核對的期間名詞清單產生名詞用法（Nの間に、Nの間）的練習（例如：夏休みの間に本を三冊読みました）。練習與 N3 設定也會使用經核對的例句練習「Vている間に」和「Vている間」（例如：私が出かけている間に、友だちから電話がありました）；其他子句用法（例如適用情境下的 Vる間／間に）只在句子中辨識，不另外練習。 Align the Traditional Chinese with the English and make explicit that the generated output is practice items. Publish after Practice/N3 integration is verified."
+    }
+  ]
+}
