@@ -4425,3 +4425,10 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Open:** CI on `npm run test:ci` needs the `workflow` scope.
 - **Next:** the merges (the release PR, and requirements PR #125), tag `v3.20.0`, the GitHub Release and the Pages update each need explicit owner approval.
 - **GitHub CI (2026-12-23):** release PR #126, run 51289702057 passes on `d75d6d8` (full regression, Node 22, 7 min 4 s).
+
+## v3.20.0 released (2026-12-23)
+
+- **Merge (owner approval 2026-12-23):** release PR #126 merged as `2f233be`; requirements PR #125 was marked merged with it. Main CI run 51292317170 passes.
+- **Tag and Release (owner approval 2026-12-23):** annotated tag `v3.20.0` on `2f233be`; GitHub Release "Japanese Engine v3.20.0 — drills in context: 60 clause items, 71 CONTEXT pair items and 30 usage notes", body from `docs/releases/v3.20.0.md`.
+- **Docs:** README, roadmap, `PROJECT_MEMORY.md` and the release notes now describe v3.20.0 as released.
+- **Open:** GitHub Pages still serves v3.10.0 (update needs owner approval); CI on `npm run test:ci` needs the `workflow` scope.
