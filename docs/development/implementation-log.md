@@ -4414,3 +4414,13 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - Owner approval 2026-12-23 ("Yes"): `package.json` 3.20.0; page title, header and footer read v3.20.0; `tests/v320-version-identity.test.js` replaces `tests/v310-version-identity.test.js` (listed in `docs/development/retired-tests.md`). R32-003 done.
 - Draft release notes `docs/releases/v3.20.0.md` (AC-R32-002-02): counts from the generated browser data and decision stores; verification limited to what has run.
 - `npm run test:ci` 451/451. Next: R32-004 release acceptance (serial `npm test`, verifier, release PR CI), which needs owner approval.
+
+## v3.20 — R32-004 release acceptance (2026-12-23)
+
+- **Owner approval:** "Yes" to R32-004 release acceptance and opening the release PR (no merge).
+- **Release candidate:** `19611e7` (version 3.20.0).
+- **`npm test` (serial):** 451 commands, all pass, 6 min 47 s locally. **`npm run test:ci`:** 451/451.
+- **Local verifier:** `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at 19611e7d6c159416869fbbdede104ac86ad94a84").
+- **Release notes:** `docs/releases/v3.20.0.md` complete except the GitHub CI line; still marked draft.
+- **Open:** CI on `npm run test:ci` needs the `workflow` scope.
+- **Next:** the merges (the release PR, and requirements PR #125), tag `v3.20.0`, the GitHub Release and the Pages update each need explicit owner approval.
