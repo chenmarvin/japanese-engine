@@ -17,7 +17,10 @@
   const v300=typeof module==='object'&&module.exports?require('./data/v300-help-browser.js'):root.JapaneseV300HelpRevisions;
   // v3.10 F31-007: the accepted HT000018, HT000084 and HT000095 contrasts (V310-HELP-SHEET-001), live with the v3.10 generators.
   const v310=typeof module==='object'&&module.exports?require('./data/v310-help-browser.js'):root.JapaneseV310HelpRevisions;
-  const api=factory(v210&&Array.isArray(v210.topics)?v210.topics:[],v220&&Array.isArray(v220.topics)?v220.topics:[],v230&&Array.isArray(v230.topics)?v230.topics:[],[...(v260&&Array.isArray(v260.revisions)?v260.revisions:[]),...(v270&&Array.isArray(v270.revisions)?v270.revisions:[]),...(v280&&Array.isArray(v280.revisions)?v280.revisions:[]),...(v290&&Array.isArray(v290.revisions)?v290.revisions:[]),...(v300&&Array.isArray(v300.revisions)?v300.revisions:[]),...(v310&&Array.isArray(v310.revisions)?v310.revisions:[])]);
+  // v3.20 F32-004: the accepted HT000078 revision (V320-HELP-SHEET-001), live with the v3.20 clause items it describes. It is
+  // listed first, so it takes the place of the v2.90 revision of the same topic.
+  const v320=typeof module==='object'&&module.exports?require('./data/v320-help-browser.js'):root.JapaneseV320HelpRevisions;
+  const api=factory(v210&&Array.isArray(v210.topics)?v210.topics:[],v220&&Array.isArray(v220.topics)?v220.topics:[],v230&&Array.isArray(v230.topics)?v230.topics:[],[...(v320&&Array.isArray(v320.revisions)?v320.revisions:[]),...(v260&&Array.isArray(v260.revisions)?v260.revisions:[]),...(v270&&Array.isArray(v270.revisions)?v270.revisions:[]),...(v280&&Array.isArray(v280.revisions)?v280.revisions:[]),...(v290&&Array.isArray(v290.revisions)?v290.revisions:[]),...(v300&&Array.isArray(v300.revisions)?v300.revisions:[]),...(v310&&Array.isArray(v310.revisions)?v310.revisions:[])]);
   if(typeof module==='object'&&module.exports) module.exports=api;
   root.JapaneseHelpTopics=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(v210Topics,v220Topics,v230Topics,v260Revisions){

@@ -14,6 +14,24 @@
     return Object.freeze({status:'unavailable',references:Object.freeze({cfIds:EMPTY,gpIds:EMPTY,spIds:EMPTY,epIds:EMPTY,htIds:EMPTY}),explanation:Object.freeze({zhTW:'',en:''})});
   }
   function resolveGrammar(exercise,vocabulary){
+    // v3.20 F32-001/002 (checked first, since its patterns also have earlier generators): an exercise built from an accepted v3.20 item (its variant is the item ID). The answer must equal the
+    // Grammar Engine's output for that item; the explanation is the pattern's Help topic (web/data/v320-generators-browser.js).
+    if(grammar.V320_VARIANTS&&typeof exercise.grammarVariant==='string'&&(grammar.V320_VARIANTS[exercise.grammarPatternId]||[]).includes(exercise.grammarVariant)){
+      const id=exercise.grammarPatternId,variant=exercise.grammarVariant;
+      if(!vocabulary||!vocabulary.id||exercise.vocabularyId!==vocabulary.id||typeof exercise.answer!=='string')return unavailable();
+      let generated;
+      try{generated=grammar.apply(vocabulary,id,{variant});}catch(_){return unavailable();}
+      if(!generated||generated.grammarPatternId!==id||generated.sourceVocabularyId!==vocabulary.id||
+         generated.surface!==exercise.answer||(exercise.inputFormId||null)!==(generated.inputFormId||null))return unavailable();
+      const topic=help.getTopicsForGrammar(id).find(t=>t.id===grammar.V320_HELP[id]);
+      if(!topic)return unavailable();
+      const input=generated.inputFormId;
+      return Object.freeze({
+        status:'applicable',
+        references:Object.freeze({cfIds:Object.freeze(input&&/^CF/.test(input)?[input]:[]),gpIds:Object.freeze([id]),spIds:EMPTY,epIds:EMPTY,htIds:Object.freeze([topic.id])}),
+        explanation:Object.freeze({zhTW:topic.summaryZhTW,en:topic.summaryEn})
+      });
+    }
     // v1.80 F8-004: the six data-selected patterns (GP000014/021/024/025/035/036). The answer must equal the
     // controlled generator's output; the explanation is the pattern's Help topic, plus the adjective-form topic
     // when the input is an adjective form.

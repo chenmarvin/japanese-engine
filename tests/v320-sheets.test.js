@@ -88,6 +88,5 @@ assert.deepStrictEqual([...cx.IRONIC],['V320C040']);assert(cx.effective(store(cx
 const hn=new Map(store(help).decisions.map(d=>[d.key,d.ownerNote])),hr=help.revisions(store(help));
 assert.strictEqual(hr.length,1);assert(hn.get('HT000078:summaryZhTW').includes(hr[0].summaryZhTW.slice(hr[0].summaryZhTW.indexOf('自動練習會'))),'Help zh verbatim');
 assert(hr[0].summaryEn.includes('Practice and the N3 setting also drill Vている間に and Vている間'));
-// The engine does not yet read any of this (wired after acceptance).
-assert(!/v320/i.test(fs.readFileSync(path.join(__dirname,'..','web','grammar-engine.js'),'utf8')),'not wired before acceptance');
+// Wiring into the engine, Practice, Rule Explanations, the N3 setting and Help: tests/v320-generators.test.js.
 console.log('v3.20 sheets: 60 clause items, 72 pair items, 2 Help rows');

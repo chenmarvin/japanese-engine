@@ -399,10 +399,10 @@ Requirements: `docs/requirements/v3.20-requirements.md` (approved 2026-12-22, al
 
 - [x] R32-001 — Requirements baseline approved (2026-12-22).
 - [x] R32-002 — Documentation alignment: README, roadmap and project memory describe v3.10.0 as released and v3.20 as current (2026-12-22).
-- [ ] F32-001 — Clause-form drills for GP000043, 055 and 066 (60 context items). Drafted; `V320-CONTEXT-SHEET-001`–`003` issued 2026-12-22. Returned 2026-12-22 and imported (all accepted); wiring pending.
-- [ ] F32-002 — Context items for the 72 CONTEXT verb-pattern pairs from v2.90–v3.10. Drafted (65 owner sentences verbatim); `V320-PAIR-SHEET-001`–`002` issued 2026-12-22. Returned 2026-12-22 and imported (all accepted, V320P014 rejected); wiring pending.
+- [ ] F32-001 — Clause-form drills for GP000043, 055 and 066 (60 context items). Drafted; `V320-CONTEXT-SHEET-001`–`003` issued 2026-12-22. Returned 2026-12-22 and imported (all accepted). Wired 2026-12-23 (manual Practice, Rule Explanations, N3 setting): 59 items live; V320C040 waits for its ironic label on `V320-CONFIRM-SHEET-001` (issued 2026-12-23).
+- [x] F32-002 — Context items for the 72 CONTEXT verb-pattern pairs from v2.90–v3.10. Drafted (65 owner sentences verbatim); `V320-PAIR-SHEET-001`–`002` issued 2026-12-22. Returned 2026-12-22 and imported (all accepted, V320P014 rejected); wired 2026-12-23: the 71 items are drilled in manual Practice, Rule Explanations and the N3 setting; each cell stays CONTEXT (the bare verb is still refused).
 - [x] F32-003 — Usage notes from the v3.10 owner notes. 30 drafts (UN000781–UN000810) from 97 pool notes; `V320-USAGE-SHEET-001` returned 2026-12-23, all accepted (11 owner rewrites); 30 notes live.
-- [ ] F32-004 — Help contrasts 間／間に and おかげで／せいで. The contrasts are already present; HT000078's "not drilled" sentences are revised on `V320-HELP-SHEET-001` (issued 2026-12-22).
+- [x] F32-004 — Help contrasts 間／間に and おかげで／せいで. The contrasts are already present; HT000078's "not drilled" sentences are revised on `V320-HELP-SHEET-001` (issued 2026-12-22, accepted); the revision is live since 2026-12-23, with the clause items it describes.
 - [x] F32-005 — Vocabulary: none in v3.20 (OD-5 a; Source006 is used up).
 - [ ] F32-006 — Tooling: verifier on `feature/v3.20-*` (done 2026-12-22), CI on `npm run test:ci` (needs the `workflow` scope), the Pages site at release (owner approval).
 - [ ] R32-003 — Version identity 3.20.0 (needs owner approval).

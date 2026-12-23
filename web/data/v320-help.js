@@ -21,7 +21,11 @@ const ROWS=Object.freeze([
 ].map(([topicId,field,from,to,reason])=>Object.freeze({topicId,field,from,to,reason})));
 // The topic text as currently served (with any earlier accepted revisions).
 function base(){const H=require('../help-topics.js');return new Map(H.topics.map(t=>[t.id,t]));}
-function rows(){const B=base();for(const r of ROWS){const t=B.get(r.topicId);if(!t||t[r.field].split(r.from).length!==2)throw new Error('Text not found once in '+r.topicId+' '+r.field);}return ROWS;}
+// Once the accepted revision is live (help-topics.js), the served text holds the proposed or owner text instead.
+function rows(){const B=base(),live=new Set(Object.values(CHANGED).map(c=>c.row.to));
+ for(const r of ROWS){const t=B.get(r.topicId),n=x=>t?t[r.field].split(x).length-1:0;
+  if(!t||!(n(r.from)===1||n(r.to)===1||[...live].some(x=>n(x)===1)))throw new Error('Text not found once in '+r.topicId+' '+r.field);}
+ return ROWS;}
 // Owner decisions 2026-12-22 on V320-HELP-SHEET-001: both ACCEPT. Row 1 (English) is accepted as drafted; row 2 is the
 // owner's Traditional Chinese, applied verbatim. Both are published only together with the accepted clause items and the
 // verified Practice / N3 integration (owner, rows 1 and 2): revisions() feeds Help only once the items are wired.
