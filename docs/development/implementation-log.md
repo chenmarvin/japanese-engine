@@ -4402,3 +4402,9 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - Help: the accepted HT000078 revision is live (listed before the v2.90 revision of the same topic). Cache keys of changed scripts bumped to `v=3200`.
 - V320C040 (ironic おかげで): the owner note asks for an exception label; the label wording is Claude's, so it is on `V320-CONFIRM-SHEET-001` (`web/data/v320-confirm.js`) and the item is held (not drilled) until accepted. Practice shows an accepted label after the hint.
 - Tests: new `tests/v320-generators.test.js` (every item rebuilt, refusals, CONTEXT cells, Rule Explanations, Help, N3/default sessions, page order); `v290-generators` (HT000078 now serves the v3.20 text), `v310-generators` (cache-key-agnostic order check) and `v320-sheets` (wiring guard removed) updated. `npm run test:ci` 451/451.
+
+## v3.20 — V320-CONFIRM-SHEET-001 returned; V320C040 live with its label (2026-12-23)
+
+- Owner: ACCEPT with correction. `proposed_label_en` kept; `proposed_label_zh_tw` replaced verbatim by the owner's text (`v320-confirm.js` `OWNER_ZH`, REVISED disposition), which avoids suggesting that the result itself is mocked. Owner context: せいで is natural for the same adverse outcome without sarcasm but is not the target of this labelled item.
+- Imported (`v320-owner-confirm-decisions.json`); browser data regenerated: nothing held; 131 items drillable (60 clause, 71 pair). Practice shows the label after the hint.
+- `tests/v320-generators.test.js` checks the label against the draft (English) and the returned sheet (zh, verbatim). `npm run test:ci` 451/451. No V320 sheet open.

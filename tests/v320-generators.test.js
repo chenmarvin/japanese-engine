@@ -32,7 +32,11 @@ for(const [id,it] of [...Object.entries(T.clauses),...Object.entries(T.pairs)]){
 }
 {const id='V320P001',it=T.pairs[id],bad={...T,pairs:{...T.pairs,[id]:{...it,japanese:it.japanese+'。'}}};
  assert.throws(()=>g.apply(byId.get(it.masterId),it.patternId,{variant:id,v320Tables:bad}),/does not match/);}
-if(labelled){const r=g.apply(byId.get(T.clauses.V320C040.masterId),'GP000055',{variant:'V320C040'});assert(r.instructionEn&&r.instructionZhTW);}
+// Accepted 2026-12-23: the English label as drafted, the owner's Traditional Chinese verbatim (from the returned sheet).
+assert(labelled,'V320-CONFIRM-SHEET-001 accepted');
+{const r=g.apply(byId.get(T.clauses.V320C040.masterId),'GP000055',{variant:'V320C040'}),csv=fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V320-CONFIRM-SHEET-001.csv'),'utf8');
+ assert.strictEqual(r.instructionEn,C.ROWS[0].en);assert.strictEqual(r.instructionZhTW,C.OWNER_ZH);assert(csv.includes(C.OWNER_ZH),'owner zh verbatim');
+}
 // A CONTEXT pair cell is still CONTEXT: the bare verb is refused under the owner-confirmed limits, item or not. For the
 // ～ないようにする cell (youNiSuruNegative) only the negative variant is CONTEXT; the affirmative cell keeps its own limit.
 for(const it of Object.values(T.pairs)){const variant=it.flag==='youNiSuruNegative'?'negative':undefined;

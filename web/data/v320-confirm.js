@@ -12,7 +12,10 @@ const ROWS=Object.freeze([Object.freeze({id:'V320F001',itemId:'V320C040',source:
  zh:'反諷的「おかげで」（例外用法）：這裡的「おかげで」是用來諷刺不好的結果。表示不好的結果一般用「せいで」，但本題的答案是「おかげで」。',
  reason:'Carries out the owner note: the drill names ironic おかげで as an exception and states that せいで is not the expected answer here. Shown with the item\'s hint, after the context and the owner\'s translation.'})]);
 const rows=()=>ROWS;
-const CHANGED=Object.freeze({});
+// Owner decision 2026-12-23 on V320-CONFIRM-SHEET-001: ACCEPT with correction. The English label is kept as drafted; the
+// Traditional Chinese label is the owner's, applied verbatim (it avoids suggesting that the result itself is mocked).
+const OWNER_ZH='反諷的「おかげで」（例外用法）：這裡以反諷的語氣使用「おかげで」，表達對不好的結果的不滿。描述不好的結果時，通常使用「せいで」，但本題練習的是反諷的「おかげで」，因此答案是「おかげで」。';
+const CHANGED=Object.freeze({V320F001:{kind:'REVISED',row:Object.freeze({...ROWS[0],zh:OWNER_ZH}),note:'Owner correction (V320-CONFIRM-SHEET-001#1): proposed_label_zh_tw replaced verbatim; proposed_label_en unchanged.'}});
 let DISP=null;
 const DISPOSITIONS=()=>DISP||(DISP=table.inSheetOrder(rows(),r=>r.id,[['V320-CONFIRM-SHEET-001',0,1]],CHANGED));
 const sheet=table.create({name:'confirm',schema:'V320-OWNER-CONFIRM-DECISIONS-1',sheetPrefix:'V320-CONFIRM-SHEET',store:path.join(__dirname,'v320-owner-confirm-decisions.json'),
@@ -21,4 +24,4 @@ const sheet=table.create({name:'confirm',schema:'V320-OWNER-CONFIRM-DECISIONS-1'
 // The accepted labels by item ID ({} until accepted), and the items held back until then.
 function labels(source){const eff=sheet.effective(source);return eff?Object.fromEntries(eff.map(r=>[r.itemId,{en:r.en,zh:r.zh}])):{};}
 function held(source){const l=labels(source);return ROWS.map(r=>r.itemId).filter(id=>!l[id]);}
-module.exports=Object.freeze({...sheet,ROWS,CHANGED,DISPOSITIONS,drafter,rows,labels,held});
+module.exports=Object.freeze({...sheet,ROWS,CHANGED,OWNER_ZH,DISPOSITIONS,drafter,rows,labels,held});
