@@ -64,7 +64,7 @@ function prepare(){
   undrafted:0,notDraftedReasons:reasons,records,unresolvedPartners});
  return cache;
 }
-// Owner-note dispositions are added here once V320-USAGE-SHEET-001 is returned (binding notes).
-const REVISIONS=Object.freeze([]);
+// Owner-note dispositions (V320-USAGE-SHEET-001, returned 2026-12-23): v320-usage-note-revisions.js.
+const REVISIONS=require('./v320-usage-note-revisions.js').REVISIONS;
 const api=pipeline.create({version:'V320',prepare,store:storeData,revisionTable:REVISIONS,masterEntries,held:()=>new Set()});
 module.exports=Object.freeze({...api,TYPES:pipeline.TYPES,DECISIONS:pipeline.DECISIONS,COLUMNS:pipeline.COLUMNS,snapshot:pipeline.snapshot,FIRST_ID,STORE,REVISIONS,SOURCES,prepare});

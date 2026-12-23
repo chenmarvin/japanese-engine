@@ -33,3 +33,19 @@ for(const c of t.slice(1))assert.strictEqual(c[usage.COLUMNS.indexOf('snapshot')
 const store=JSON.parse(fs.readFileSync(usage.STORE,'utf8'));
 if(!store.decisions.length)assert.strictEqual(usage.accepted().length,0,'nothing live before the owner decides');
 console.log('PASS: v3.20 usage notes: 30 drafts (UN000781–UN000810) from 97 v3.10 pool notes (32 drafted, 65 with reasons); V320-USAGE-SHEET-001 issued');
+// 2026-12-23: V320-USAGE-SHEET-001 returned, all 30 ACCEPT with notes; 11 corrections applied verbatim, 19 confirm the draft.
+{
+ const rev=require('../web/data/v320-usage-note-revisions.js').REVISIONS,st=JSON.parse(fs.readFileSync(usage.STORE,'utf8'));
+ assert.strictEqual(st.decisions.length,30);assert(st.decisions.every(e=>e.decision==='ACCEPT'&&e.ownerNote));
+ assert.deepStrictEqual(rev.map(r=>r[0]),p.records.map(r=>r.usageId),'every owner note has a disposition');
+ const note=Object.fromEntries(st.decisions.map(e=>[e.usageId,e.ownerNote])),live=new Map(usage.accepted().map(n=>[n.usageId,n])),draft=new Map(p.records.map(r=>[r.usageId,r]));
+ for(const [id,kind,,zh,en] of rev){const n=live.get(id);assert(n,id);
+  assert.strictEqual(n.zhTW,zh||draft.get(id).zhTW,id);assert.strictEqual(n.en,en||draft.get(id).en,id);
+  if(kind==='TEXT_REVISED'){assert(zh||en,id);for(const x of [zh,en])if(x)assert(note[id].includes(x),'verbatim '+id);}
+  else assert.strictEqual(kind,'NO_CHANGE');}
+ assert.strictEqual(rev.filter(r=>r[1]==='TEXT_REVISED').length,11);assert.strictEqual(live.size,30);
+ const b=require('../web/data/v320-usage-notes-browser.js').notes;
+ assert.deepStrictEqual(Object.keys(b).sort(),[...live.keys()].sort(),'the browser file holds exactly the live notes');
+ assert(fs.readFileSync(path.join(root,'web/index.html'),'utf8').includes('<script src="data/v310-search-readings.js?v=3100"></script><script src="data/v320-usage-notes-browser.js?v=3200"></script>'));
+ console.log('PASS: V320-USAGE-SHEET-001 returned: 30 ACCEPT, 11 owner rewrites applied verbatim; 30 notes live');
+}

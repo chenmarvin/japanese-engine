@@ -4382,3 +4382,14 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Files:** `web/data/v320-usage-notes.js`, `scripts/v320-usage-notes.js` and `tests/v320-usage-notes.test.js`, which checks for no gendered pronouns, no "most common" rankings and no notes on words that already have one.
 - **Tests:** 450/450 pass.
 - **Next:** the owner returns V320-USAGE-SHEET-001. Wiring into Practice, Rule Explanations and the N3 setting (clause and pair items and the Help revision) can proceed meanwhile.
+
+## v3.20 — V320-USAGE-SHEET-001 returned; 30 usage notes live (2026-12-23)
+
+- **Owner decisions:** all 30 ACCEPT, each with a note, imported with `scripts/v320-usage-notes.js import`.
+- **Corrections:** 11 give replacement text, applied verbatim in `web/data/v320-usage-note-revisions.js`:
+  - both texts for UN000785, 790, 793, 803, 804, 807, 809 and 810;
+  - the Chinese for UN000781, 786 and 796.
+- **Other notes:** the remaining 19 confirm or clarify the draft without asking for a change. No Claude-completed wording, so no confirmation sheet is needed.
+- **App:** `web/data/v320-usage-notes-browser.js` is loaded after `v310-search-readings.js` in `web/index.html` (`?v=3200`). The app now has 810 usage notes. The count in `tests/v300-generators.test.js` includes the v3.20 file.
+- **Tests:** 450/450 pass.
+- **Next:** wiring the accepted clause and pair items into Practice, Rule Explanations and the N3 setting, with the HT000078 revision published together with them. Default sessions stay unchanged.
