@@ -404,6 +404,6 @@ Requirements: `docs/requirements/v3.20-requirements.md` (approved 2026-12-22, al
 - [x] F32-003 — Usage notes from the v3.10 owner notes. 30 drafts (UN000781–UN000810) from 97 pool notes; `V320-USAGE-SHEET-001` returned 2026-12-23, all accepted (11 owner rewrites); 30 notes live.
 - [x] F32-004 — Help contrasts 間／間に and おかげで／せいで. The contrasts are already present; HT000078's "not drilled" sentences are revised on `V320-HELP-SHEET-001` (issued 2026-12-22, accepted); the revision is live since 2026-12-23, with the clause items it describes.
 - [x] F32-005 — Vocabulary: none in v3.20 (OD-5 a; Source006 is used up).
-- [ ] F32-006 — Tooling: verifier on `feature/v3.20-*` (done 2026-12-22), CI on `npm run test:ci` (needs the `workflow` scope), the Pages site at release (owner approval; still v3.10.0 at the v3.20.0 release).
+- [ ] F32-006 — Tooling: verifier on `feature/v3.20-*` (done 2026-12-22), CI on `npm run test:ci` (needs the `workflow` scope), the Pages site at release (owner approval 2026-12-23: gh-pages `3e64079` serves `web/` at v3.20.0).
 - [x] R32-003 — Version identity 3.20.0 (owner approval 2026-12-23): `package.json`, the three page labels, `tests/v320-version-identity.test.js`.
 - [x] R32-004 — Release acceptance (owner approval 2026-12-23): serial `npm test` 451/451 and the local verifier (15 stages) pass on `19611e7`; CI run 51289702057 passes; merged `2f233be` (PR #126, with requirements PR #125), tag `v3.20.0`, GitHub Release 2026-12-23.
