@@ -95,5 +95,5 @@ const att=[{sequence:1,type:'grammar-recall',vocabularyId:'V000001',grammarPatte
 assert.doesNotThrow(()=>ps.create(all,{mode:'mastery',vocabularyIds:['V000001','V000002']},{attempts:att}));
 // The page loads the data before the engines that read it.
 const html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8');
-assert(html.indexOf('data/v310-generators-browser.js?v=3100')<html.indexOf('grammar-engine.js?v=3100')&&html.indexOf('data/v310-help-browser.js?v=3100')<html.indexOf('help-topics.js?v=3100'));
+assert(html.indexOf('data/v310-generators-browser.js?v=3100')<html.indexOf('grammar-engine.js?v=')&&html.indexOf('data/v310-help-browser.js?v=3100')<html.indexOf('help-topics.js?v='));
 console.log('v3.10 generators: '+g.V310_IDS.length+' patterns; rule words '+JSON.stringify(counts)+'; default sessions draw '+seen.size+' of them');

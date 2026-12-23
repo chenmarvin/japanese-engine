@@ -4311,3 +4311,117 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - The Pages build finished, and https://chenmarvin.github.io/japanese-engine/ serves "Japanese Engine v3.10.0" and the batch 016 vocabulary file.
   - The first push (`aaa9068`) lacked the attribution line. It was replaced with `--force-with-lease` by `f85f2ec`, which has the same tree.
 - **Still open:** CI on `npm run test:ci` (`workflow` scope).
+
+## v3.20 — requirements approved; documentation alignment; verifier accepts feature/v3.20-* (2026-12-22)
+
+- **Owner:** "Yes" to `docs/requirements/v3.20-requirements.md` with every recommendation, OD-1 to OD-6 (draft PR #125).
+- **Work branch:** `feature/v3.20-context-drills`, created from the requirements branch.
+- **R32-002:** README, roadmap and `PROJECT_MEMORY.md` describe v3.10.0 as released and v3.20 as in development.
+- **F32-006:** `scripts/v170-verify-local.js` accepts `feature/v3.20-*` branches. CI on `npm run test:ci` still needs the `workflow` scope.
+- **Next:** draft the F32-001 clause items, the F32-002 pair items and the F32-004 Help rows, issued together.
+
+## v3.20 — F32-001/002/004 drafted; six owner sheets issued (2026-12-22)
+
+- **F32-001:** `web/data/v320-context-items.js` has 60 clause items, 20 for each pattern:
+  - GP000043: Vている, with 間に (12 items) or 間 (8 items);
+  - GP000055: a plain form + おかげで, including one ironic item;
+  - GP000066: a plain form + せいで.
+
+  The clause comes from the v3.10 `clause()` engine path; the reading uses kana for the link (あいだ／あいだに). The items are on `V320-CONTEXT-SHEET-001` to `003`, one sheet per pattern.
+- **F32-002:** `web/data/v320-pair-items.js` has one item for each of the 72 CONTEXT pairs (`OWNER_CONTEXT` in the v2.90, v3.00 and v3.10 verb limits: 27 + 30 + 15).
+  - The verb form comes from the Conjugation Engine. Each flag maps to one pattern:
+    - tameNi: GP000037; youNiSuru and youNiSuruNegative: GP000045; passive: GP000038 (て or past);
+    - deliberate: GP000016 てみる or GP000029 ことにする, whichever the owner's example uses;
+    - causativeRequest: GP000049; tabiNi: GP000067; saichuuNi: GP000068; uchiNi: GP000058.
+  - Sentence sources:
+    - 65 are the owner's verb-limit examples, verbatim. The test checks that each sentence occurs in the stored owner note.
+    - 3 complete an owner phrase (the かむ たびに, 最中に and うちに fragments).
+    - 4 are drafted by Claude: the causative requests, for which no note gives an example. Claude recommends REJECT for 思いやる.
+  - Every cell stays CONTEXT; the test checks this.
+  - The items are on `V320-PAIR-SHEET-001` and `002` (36 each).
+- **F32-004:** All three topics already state the contrasts the drills rely on:
+  - HT000078: 間 vs 間に;
+  - HT000114: おかげで, its ironic use, and ～せいで;
+  - HT000125: せいで vs おかげで.
+
+  The two `V320-HELP-SHEET-001` rows replace HT000078's last two sentences (en and zh), which say the clause forms are not drilled.
+- **Tooling:** `scripts/v320-sheets.js` (status | issue | import) and `tests/v320-sheets.test.js`, registered in the serial chain. Nothing is wired into the engine, Help or Practice before the sheets are accepted; the test checks this.
+- **Tests:** `npm run test:ci`: 449/449 pass.
+- **Next:** the owner returns the six sheets. Then the F32-003 usage sheet.
+
+## v3.20 — V320 context, pair and Help sheets returned and imported (2026-12-22)
+
+- **Owner:** all six sheets were returned. 133 ACCEPT and 1 REJECT, each with a note. Imported with `scripts/v320-sheets.js import`.
+- **Clause items (60 ACCEPT):** 9 rows corrected in the owner's wording (`CHANGED_ROWS` in `v320-context-items.js`).
+  - The corrections are to context lines and zh/en renderings.
+  - V320C032 is rebuilt as このかばんが軽いおかげで… and equals the owner's sentence.
+  - V320C040 carries the owner's "(sarcastic)" and "（反諷）" labels. `IRONIC` records it, so the drill labels ironic おかげで as an exception, not as interchangeable with せいで.
+- **Pair items (71 ACCEPT, 1 REJECT):**
+  - V320P014 (the 思いやる causative request) is rejected. That cell stays CONTEXT and is not drilled.
+  - 12 rows were corrected. V320P037 (コピー機のローラーに挟まる) and V320P070 (規定の積載量を超えて) are rebuilt and equal the owner's sentences.
+  - The "with clarification" notes confirm curated use only.
+- **Help (2 ACCEPT):** row 2 takes the owner's zh text verbatim. Owner condition: publish only together with the accepted items and verified Practice/N3 integration.
+- **Checks:** the test checks every corrected field verbatim against the stored note. No Claude-completed wording, so no confirmation sheet is needed.
+- **Next:** the F32-003 usage sheet; then wiring into Practice, Rule Explanations and the N3 setting (with the Help revision).
+
+## v3.20 — F32-003 usage notes drafted; V320-USAGE-SHEET-001 issued (2026-12-22)
+
+- **Pool:** the F28-006 screen over the v3.10 owner notes found 97 notes. The screen covers these sheets: vocabulary review, vocabulary confirmation, context, verb-limit, noun, rule and generator confirmation. The Help, usage and usage-confirmation sheets are left out, as in v3.10.
+- **Drafts:** 30 drafts (UN000781–UN000810, `web/data/v320-usage-note-drafts.js`) cover 32 pool notes. They include:
+  - the five guidance notes (今ひとつ, 背筋, 寒気, 鉢植え／盆栽, 兄ちゃん);
+  - 入れ墨／タトゥー;
+  - the verb-limit collocations 心が休まる, 努力が報われる and うわさが飛び交う;
+  - contrasts such as 鳴き声／泣き声, 健診／検診, 習う／練習する and チケット／切符.
+- **Recorded reasons (65):**
+  - RULE: 22;
+  - CONTEXT: 30;
+  - DRILL: 5;
+  - IDENTITY (same-reading words kept apart): 3;
+  - GLOSS: 3;
+  - SPELLING: 2.
+- **Files:** `web/data/v320-usage-notes.js`, `scripts/v320-usage-notes.js` and `tests/v320-usage-notes.test.js`, which checks for no gendered pronouns, no "most common" rankings and no notes on words that already have one.
+- **Tests:** 450/450 pass.
+- **Next:** the owner returns V320-USAGE-SHEET-001. Wiring into Practice, Rule Explanations and the N3 setting (clause and pair items and the Help revision) can proceed meanwhile.
+
+## v3.20 — V320-USAGE-SHEET-001 returned; 30 usage notes live (2026-12-23)
+
+- **Owner decisions:** all 30 ACCEPT, each with a note, imported with `scripts/v320-usage-notes.js import`.
+- **Corrections:** 11 give replacement text, applied verbatim in `web/data/v320-usage-note-revisions.js`:
+  - both texts for UN000785, 790, 793, 803, 804, 807, 809 and 810;
+  - the Chinese for UN000781, 786 and 796.
+- **Other notes:** the remaining 19 confirm or clarify the draft without asking for a change. No Claude-completed wording, so no confirmation sheet is needed.
+- **App:** `web/data/v320-usage-notes-browser.js` is loaded after `v310-search-readings.js` in `web/index.html` (`?v=3200`). The app now has 810 usage notes. The count in `tests/v300-generators.test.js` includes the v3.20 file.
+- **Tests:** 450/450 pass.
+- **Next:** wiring the accepted clause and pair items into Practice, Rule Explanations and the N3 setting, with the HT000078 revision published together with them. Default sessions stay unchanged.
+
+## v3.20 — Clause and pair items wired; V320-CONFIRM-SHEET-001 issued (2026-12-23)
+
+- `scripts/v320-sheets.js browser` writes `web/data/v320-generators-browser.js` (accepted clause and pair items, Help topic per pattern, Master IDs per pattern, held items, accepted labels) and `web/data/v320-help-browser.js` (HT000078 revision).
+- Grammar Engine (`applyV320`): an accepted item is drilled only through its own variant ID (`V320C001`–`060`, `V320P001`–`072`), checked before any other path. The clause is rebuilt by the Conjugation/Adjective Engine (`v300Clause`), the pair by the controlled CF plus its tail; the sentence and reading must equal the accepted item, or the item is refused. Exports `V320_IDS`, `V320_VARIANTS`, `V320_WORDS`, `V320_HELP`. Paths without a V320 variant are unchanged: a CONTEXT pair cell is still refused from the bare verb (for GP000045 only the `negative` variant is CONTEXT for the five ～ないようにする items).
+- Practice (`app.js`): a pattern's items are offered for the words they belong to. Rule Explanations: an item exercise resolves to the pattern's Help topic (checked first, since GP000037/045 etc. also have earlier generators). Planned sessions: with N3 grammar on, a word's items join its pattern's variant rotation; `{withoutV320:true}` rebuilds the earlier N3 sessions; default sessions unchanged (v3.10 digest still passes).
+- Help: the accepted HT000078 revision is live (listed before the v2.90 revision of the same topic). Cache keys of changed scripts bumped to `v=3200`.
+- V320C040 (ironic おかげで): the owner note asks for an exception label; the label wording is Claude's, so it is on `V320-CONFIRM-SHEET-001` (`web/data/v320-confirm.js`) and the item is held (not drilled) until accepted. Practice shows an accepted label after the hint.
+- Tests: new `tests/v320-generators.test.js` (every item rebuilt, refusals, CONTEXT cells, Rule Explanations, Help, N3/default sessions, page order); `v290-generators` (HT000078 now serves the v3.20 text), `v310-generators` (cache-key-agnostic order check) and `v320-sheets` (wiring guard removed) updated. `npm run test:ci` 451/451.
+
+## v3.20 — V320-CONFIRM-SHEET-001 returned; V320C040 live with its label (2026-12-23)
+
+- Owner: ACCEPT with correction. `proposed_label_en` kept; `proposed_label_zh_tw` replaced verbatim by the owner's text (`v320-confirm.js` `OWNER_ZH`, REVISED disposition), which avoids suggesting that the result itself is mocked. Owner context: せいで is natural for the same adverse outcome without sarcasm but is not the target of this labelled item.
+- Imported (`v320-owner-confirm-decisions.json`); browser data regenerated: nothing held; 131 items drillable (60 clause, 71 pair). Practice shows the label after the hint.
+- `tests/v320-generators.test.js` checks the label against the draft (English) and the returned sheet (zh, verbatim). `npm run test:ci` 451/451. No V320 sheet open.
+
+## v3.20 — Version identity 3.20.0; release-notes draft (2026-12-23)
+
+- Owner approval 2026-12-23 ("Yes"): `package.json` 3.20.0; page title, header and footer read v3.20.0; `tests/v320-version-identity.test.js` replaces `tests/v310-version-identity.test.js` (listed in `docs/development/retired-tests.md`). R32-003 done.
+- Draft release notes `docs/releases/v3.20.0.md` (AC-R32-002-02): counts from the generated browser data and decision stores; verification limited to what has run.
+- `npm run test:ci` 451/451. Next: R32-004 release acceptance (serial `npm test`, verifier, release PR CI), which needs owner approval.
+
+## v3.20 — R32-004 release acceptance (2026-12-23)
+
+- **Owner approval:** "Yes" to R32-004 release acceptance and opening the release PR (no merge).
+- **Release candidate:** `19611e7` (version 3.20.0).
+- **`npm test` (serial):** 451 commands, all pass, 6 min 47 s locally. **`npm run test:ci`:** 451/451.
+- **Local verifier:** `CHROME_BIN=<Playwright chromium headless shell 1234> node scripts/v170-verify-local.js` passes all 15 stages ("PASS: local verification at 19611e7d6c159416869fbbdede104ac86ad94a84").
+- **Release notes:** `docs/releases/v3.20.0.md` complete except the GitHub CI line; still marked draft.
+- **Open:** CI on `npm run test:ci` needs the `workflow` scope.
+- **Next:** the merges (the release PR, and requirements PR #125), tag `v3.20.0`, the GitHub Release and the Pages update each need explicit owner approval.
+- **GitHub CI (2026-12-23):** release PR #126, run 51289702057 passes on `d75d6d8` (full regression, Node 22, 7 min 4 s).

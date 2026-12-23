@@ -17,7 +17,10 @@ assert.strictEqual(sheets.helpText(),fs.readFileSync(sheets.HELP_FILE,'utf8'),'v
 assert.strictEqual(T.accepted,true);
 // HT000078 (V290-HELP-SHEET-001, accepted): the live topic now describes the noun drills and no longer says it is not generated.
 {const acc=require('../web/data/v290-help.js').effective();assert(acc&&acc.length===2);
- for(const r of acc){const t=help.getById(r.topicId)[r.field];assert(t.includes(r.to.trim()),r.field);assert(!t.includes(r.from.trim()),r.field);}
+ // v3.20 (V320-HELP-SHEET-001, accepted) replaces the topic's last sentences again; the v3.20 text is then what is served.
+ for(const r of acc){const t=help.getById(r.topicId)[r.field],v320=require('../web/data/v320-help-browser.js').revisions.find(x=>x.id===r.topicId);
+  if(v320){assert.strictEqual(t,v320[r.field],r.field);assert(!t.includes(r.from.trim()),r.field);continue;}
+  assert(t.includes(r.to.trim()),r.field);assert(!t.includes(r.from.trim()),r.field);}
  assert(!/not generated for practice/.test(help.getById('HT000078').summaryEn));}
 assert.deepStrictEqual([...g.V290_IDS],V290);assert.deepStrictEqual({...g.V290_HELP},HT);
 assert.deepStrictEqual(Object.fromEntries(V290.map(id=>[id,[...g.V290_VARIANTS[id]]])),

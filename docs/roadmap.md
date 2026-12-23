@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v3.10.0 is the latest release (2026-12-22).
+Current status: v3.10.0 is the latest release (2026-12-22); v3.20 is in development (section below).
 
 ### v1.50 integrated learning
 
@@ -392,3 +392,18 @@ Requirements baseline: `docs/requirements/v3.10-requirements.md` (approved 2026-
 - [x] F31-007 — Help contrasts (V310-HELP-SHEET-001: 6 rows ACCEPT 2026-12-21; 5 owner rewrites; live with the generators).
 - [x] R31-003 — Version identity 3.10.0 (owner approval 2026-12-22): `package.json`, the three page labels, `tests/v310-version-identity.test.js`.
 - [x] R31-004 — Release acceptance (owner approval 2026-12-22): serial `npm test` 448/448 and the local verifier (15 stages) pass on `4544687`; CI run 50980219548 passes; merged `f558eb3` (PR #122, with requirements PR #121), tag `v3.10.0`, GitHub Release 2026-12-22.
+
+## v3.20 — drills in context (in development)
+
+Requirements: `docs/requirements/v3.20-requirements.md` (approved 2026-12-22, all recommendations, OD-1 to OD-6).
+
+- [x] R32-001 — Requirements baseline approved (2026-12-22).
+- [x] R32-002 — Documentation alignment: README, roadmap and project memory describe v3.10.0 as released and v3.20 as current (2026-12-22).
+- [x] F32-001 — Clause-form drills for GP000043, 055 and 066 (60 context items). Drafted; `V320-CONTEXT-SHEET-001`–`003` issued 2026-12-22. Returned 2026-12-22 and imported (all accepted). Wired 2026-12-23 (manual Practice, Rule Explanations, N3 setting): all 60 live; V320C040 shows its ironic label (`V320-CONFIRM-SHEET-001` accepted 2026-12-23, owner zh verbatim).
+- [x] F32-002 — Context items for the 72 CONTEXT verb-pattern pairs from v2.90–v3.10. Drafted (65 owner sentences verbatim); `V320-PAIR-SHEET-001`–`002` issued 2026-12-22. Returned 2026-12-22 and imported (all accepted, V320P014 rejected); wired 2026-12-23: the 71 items are drilled in manual Practice, Rule Explanations and the N3 setting; each cell stays CONTEXT (the bare verb is still refused).
+- [x] F32-003 — Usage notes from the v3.10 owner notes. 30 drafts (UN000781–UN000810) from 97 pool notes; `V320-USAGE-SHEET-001` returned 2026-12-23, all accepted (11 owner rewrites); 30 notes live.
+- [x] F32-004 — Help contrasts 間／間に and おかげで／せいで. The contrasts are already present; HT000078's "not drilled" sentences are revised on `V320-HELP-SHEET-001` (issued 2026-12-22, accepted); the revision is live since 2026-12-23, with the clause items it describes.
+- [x] F32-005 — Vocabulary: none in v3.20 (OD-5 a; Source006 is used up).
+- [ ] F32-006 — Tooling: verifier on `feature/v3.20-*` (done 2026-12-22), CI on `npm run test:ci` (needs the `workflow` scope), the Pages site at release (owner approval).
+- [x] R32-003 — Version identity 3.20.0 (owner approval 2026-12-23): `package.json`, the three page labels, `tests/v320-version-identity.test.js`.
+- [ ] R32-004 — Release acceptance: serial `npm test` 451/451 and the local verifier 15/15 on `19611e7` (2026-12-23); release PR #126, CI run 51289702057 green.
