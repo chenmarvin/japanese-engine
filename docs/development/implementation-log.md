@@ -4432,3 +4432,5 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Tag and Release (owner approval 2026-12-23):** annotated tag `v3.20.0` on `2f233be`; GitHub Release "Japanese Engine v3.20.0 — drills in context: 60 clause items, 71 CONTEXT pair items and 30 usage notes", body from `docs/releases/v3.20.0.md`.
 - **Docs:** README, roadmap, `PROJECT_MEMORY.md` and the release notes now describe v3.20.0 as released.
 - **Open:** GitHub Pages still serves v3.10.0 (update needs owner approval); CI on `npm run test:ci` needs the `workflow` scope.
+- **Docs PR #127** merged 2026-12-23 (`e31306f`, owner approval).
+- **GitHub Pages (owner approval 2026-12-23):** gh-pages `3e64079` is `web/` at tag `v3.20.0` (`.nojekyll` kept); the Pages build succeeded and the site title reads "Japanese Engine v3.20.0". v3.20 is closed apart from the CI switch (`workflow` scope).
