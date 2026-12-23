@@ -405,5 +405,5 @@ Requirements: `docs/requirements/v3.20-requirements.md` (approved 2026-12-22, al
 - [x] F32-004 — Help contrasts 間／間に and おかげで／せいで. The contrasts are already present; HT000078's "not drilled" sentences are revised on `V320-HELP-SHEET-001` (issued 2026-12-22, accepted); the revision is live since 2026-12-23, with the clause items it describes.
 - [x] F32-005 — Vocabulary: none in v3.20 (OD-5 a; Source006 is used up).
 - [ ] F32-006 — Tooling: verifier on `feature/v3.20-*` (done 2026-12-22), CI on `npm run test:ci` (needs the `workflow` scope), the Pages site at release (owner approval).
-- [ ] R32-003 — Version identity 3.20.0 (needs owner approval).
+- [x] R32-003 — Version identity 3.20.0 (owner approval 2026-12-23): `package.json`, the three page labels, `tests/v320-version-identity.test.js`.
 - [ ] R32-004 — Release acceptance.

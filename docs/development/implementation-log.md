@@ -4408,3 +4408,9 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - Owner: ACCEPT with correction. `proposed_label_en` kept; `proposed_label_zh_tw` replaced verbatim by the owner's text (`v320-confirm.js` `OWNER_ZH`, REVISED disposition), which avoids suggesting that the result itself is mocked. Owner context: せいで is natural for the same adverse outcome without sarcasm but is not the target of this labelled item.
 - Imported (`v320-owner-confirm-decisions.json`); browser data regenerated: nothing held; 131 items drillable (60 clause, 71 pair). Practice shows the label after the hint.
 - `tests/v320-generators.test.js` checks the label against the draft (English) and the returned sheet (zh, verbatim). `npm run test:ci` 451/451. No V320 sheet open.
+
+## v3.20 — Version identity 3.20.0; release-notes draft (2026-12-23)
+
+- Owner approval 2026-12-23 ("Yes"): `package.json` 3.20.0; page title, header and footer read v3.20.0; `tests/v320-version-identity.test.js` replaces `tests/v310-version-identity.test.js` (listed in `docs/development/retired-tests.md`). R32-003 done.
+- Draft release notes `docs/releases/v3.20.0.md` (AC-R32-002-02): counts from the generated browser data and decision stores; verification limited to what has run.
+- `npm run test:ci` 451/451. Next: R32-004 release acceptance (serial `npm test`, verifier, release PR CI), which needs owner approval.
