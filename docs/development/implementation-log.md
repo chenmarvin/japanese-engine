@@ -4441,3 +4441,15 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Docs:** README, roadmap and `PROJECT_MEMORY.md` describe v3.20.0 as released and v3.30 as in development (R33-002).
 - **Verifier:** `scripts/v170-verify-local.js` accepts `feature/v3.30-*` (AC-F33-006-01).
 - **Work branch:** `feature/v3.30-context-items`, from requirements PR #129.
+
+## v3.30 — F33-001 pair items and F33-002 usage notes drafted; five sheets issued; F33-003 Help check (2026-12-24)
+
+- **F33-001:** `web/data/v330-pair-items.js`, one item for each of the 160 CONTEXT cells in the v2.10 (102), v2.30 (8) and v2.40 (50) verb limits, in table order (V330P001–V330P160). Sentences are built with the v3.20 pair builder (`v320-pair-items.js` `build()`, Conjugation Engine forms). Sources:
+  - OWNER 136: the owner's example in the verb-limit note, verbatim;
+  - OWNER_FRAGMENT 8: the owner's phrase up to ために, completed by Claude;
+  - CLAUDE 16: no usable owner sentence for that pattern. The reason names any owner example the draft was adapted from (for example 品質にこだわるようにしている, 別の回線につながらないように設定する), and the owner's sense instructions (nonviolent 倒す, benign 突っ込む, harmless 崩す, intentional 逃がす and 生む).
+  - By pattern: ようにする 115, the passive 24, ために 14, てみる 5, ことにする 1, させてください 1. The 間に合わせる causative request is flagged as one the owner may reject.
+  - Issued as `V330-PAIR-SHEET-001`–`004` (40 rows each) with `scripts/v330-sheets.js`.
+- **F33-002:** `web/data/v330-usage-notes.js` (pipeline as v3.20) over the v3.20 context, pair and confirmation notes (Help and usage notes left out): 36 pool notes, 6 drafts (UN000811 狭い, 812 通う, 813 聞こえる, 814 見える, 815 以上, 816 なかなか) covering 7 notes, 29 with recorded reasons. Examples reuse the accepted v3.20 items. Issued as `V330-USAGE-SHEET-001` (`scripts/v330-usage-notes.js`).
+- **F33-003:** the six topics already state what the items rely on; no sheet (`docs/reviews/v330-help-check.md`).
+- **Tests:** `tests/v330-sheets.test.js` (independent rebuild of every item, owner text verbatim, kana readings, coverage of all 232 live CONTEXT cells with the v3.20 items, each cell still CONTEXT and refused from the bare verb, not wired) and `tests/v330-usage-notes.test.js`. `npm run test:ci` 453/453.

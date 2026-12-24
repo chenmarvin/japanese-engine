@@ -399,9 +399,9 @@ Requirements: `docs/requirements/v3.30-requirements.md` (approved 2026-12-24, al
 
 - [x] R33-001 — Requirements baseline approved (2026-12-24).
 - [x] R33-002 — Documentation alignment: README, roadmap and project memory describe v3.20.0 as released and v3.30 as current (2026-12-24).
-- [ ] F33-001 — Context items for the 160 older CONTEXT cells (v2.10–v2.40 verb-limit tables).
-- [ ] F33-002 — Usage notes from the v3.20 owner notes.
-- [ ] F33-003 — Help check for HT000072, 073, 080, 092, 102 and 108 (a sheet only if a revision is proposed).
+- [ ] F33-001 — Context items for the 160 older CONTEXT cells (v2.10–v2.40 verb-limit tables). Drafted 2026-12-24 (136 owner sentences verbatim, 8 owner phrases completed, 16 Claude drafts); `V330-PAIR-SHEET-001`–`004` issued.
+- [ ] F33-002 — Usage notes from the v3.20 owner notes. 6 drafts (UN000811–UN000816) from 36 pool notes; `V330-USAGE-SHEET-001` issued 2026-12-24.
+- [x] F33-003 — Help check for HT000072, 073, 080, 092, 102 and 108: done 2026-12-24, no revision needed, so no sheet (`docs/reviews/v330-help-check.md`).
 - [x] F33-004 — Access: context items keep the v3.20 access (OD-4 a).
 - [x] F33-005 — Vocabulary: none in v3.30 (OD-5 a; Source006 is used up).
 - [ ] F33-006 — Tooling: verifier on `feature/v3.30-*` (done 2026-12-24), CI on `npm run test:ci` (needs the `workflow` scope), the Pages site at release (owner approval).
