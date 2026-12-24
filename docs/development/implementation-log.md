@@ -4463,3 +4463,9 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - The Grammar Engine merges the 159 V330Pnnn items into the v3.20 item path, so manual Practice, Rule Explanations and the N3 setting use them unchanged. `V320_VARIANTS`/`V320_WORDS`/`V320_HELP` list both releases' items, and `V330_ITEM_IDS` lists the v3.30 ones.
   - N3 sessions draw them; `{withoutV330:true}` rebuilds the v3.20 N3 sessions. Default sessions are unchanged (pins pass). CONTEXT cells are still refused from the bare verb. Cache keys bumped for the engine and sessions (`v=3300`).
 - **Tests:** new `tests/v330-generators.test.js`; returned-sheet checks in `v330-sheets` and `v330-usage-notes`; the usage-note total in `v300-generators` and a cache-key check in `v320-generators` updated. `npm run test:ci` 454/454.
+
+## v3.30 — Version identity 3.30.0; release-notes draft (2026-12-24)
+
+- Owner approval 2026-12-24 ("Yes"): `package.json` 3.30.0; the page title, header and footer read v3.30.0; `tests/v330-version-identity.test.js` replaces `tests/v320-version-identity.test.js` (listed in `docs/development/retired-tests.md`). R33-003 done.
+- Draft release notes `docs/releases/v3.30.0.md` (AC-R33-002-02): counts from the decision stores and the generated browser data; verification limited to what has run.
+- `npm run test:ci` 454/454. Next: R33-004 release acceptance, which needs owner approval.
