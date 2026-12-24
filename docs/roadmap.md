@@ -350,7 +350,7 @@ Requirements baseline: `docs/requirements/v2.90-requirements.md` (approved 2026-
 
 - [x] R29-001 — Requirements baseline approved (2026-12-17).
 - [x] R29-002 — Documentation alignment: README, roadmap, project memory describe v2.80.0 as released and v2.90 as current; draft release notes `docs/releases/v2.90.0.md` (2026-12-17).
-- [ ] F29-007 — Tooling: verifier on `feature/v2.90-*` (done); CI suite step 3 min 20 s (done); CI on `npm run test:ci` still open (needs a token with the `workflow` scope; carries over).
+- [x] F29-007 — Tooling: verifier on `feature/v2.90-*` (done); CI suite step 3 min 20 s (done); CI on `npm run test:ci` still open (needs a token with the `workflow` scope; carries over). CI on `npm run test:ci` done 2026-12-24 (PR #133, `d18ba2f`).
 - [x] F29-001 — PERIOD, FAVOURABLE_CAUSE and UNFAVOURABLE_CAUSE noun classes: 85 rows accepted (V290-NOUN-CLASS-SHEET-001 to 003, 2026-12-17).
 - [x] F29-002 — Generators for the Nの forms of GP000043, 055 and 066 (V290-GRAMMAR-SHEET-001 frames, V290-CONFIRM-SHEET-001 renderings; HT000078 revision live).
 - [x] F29-003 — Hearsay そうだ in the accepted Nによると frames (167 noun drills across the four patterns).
@@ -366,7 +366,7 @@ Requirements baseline: `docs/requirements/v3.00-requirements.md` (approved 2026-
 
 - [x] R30-001 — Requirements baseline approved (2026-12-18).
 - [x] R30-002 — Documentation alignment: README, roadmap, project memory describe v2.90.0 as released and v3.00 as current; draft release notes `docs/releases/v3.00.0.md` (2026-12-18).
-- [ ] F30-007 — Tooling: verifier on `feature/v3.00-*` (done 2026-12-18), CI on `npm run test:ci` (needs a token with the `workflow` scope), suite under 6 minutes.
+- [x] F30-007 — Tooling: verifier on `feature/v3.00-*` (done 2026-12-18), CI on `npm run test:ci` (needs a token with the `workflow` scope), suite under 6 minutes. CI on `npm run test:ci` done 2026-12-24 (PR #133, `d18ba2f`).
 - [x] F30-001 — Context items for the clause patterns (V300-CONTEXT-SHEET-001 to 004, 100 items, owner ACCEPT 2026-12-18).
 - [x] F30-002 — Generators for GP000050, 056, 057 and 065 from the accepted items (no V300-CONFIRM-SHEET needed: every rendering change was owner wording).
 - [x] F30-003 — The new patterns in Practice, Rule Explanations and the N3 option; default sessions unchanged (`tests/v300-generators.test.js`).
@@ -382,7 +382,7 @@ Requirements baseline: `docs/requirements/v3.10-requirements.md` (approved 2026-
 
 - [x] R31-001 — Requirements baseline approved (2026-12-21).
 - [x] R31-002 — Documentation alignment: README, roadmap, project memory describe v3.00.0 as released and v3.10 as current; draft release notes `docs/releases/v3.10.0.md` (2026-12-21).
-- [ ] F31-008 — Tooling: verifier on `feature/v3.10-*` (done 2026-12-21), CI on `npm run test:ci` (needs a token with the `workflow` scope), the Pages site at release (done 2026-12-22 with owner approval: gh-pages = `web/` at `v3.10.0`, `f85f2ec`).
+- [x] F31-008 — Tooling: verifier on `feature/v3.10-*` (done 2026-12-21), CI on `npm run test:ci` (needs a token with the `workflow` scope), the Pages site at release (done 2026-12-22 with owner approval: gh-pages = `web/` at `v3.10.0`, `f85f2ec`). CI on `npm run test:ci` done 2026-12-24 (PR #133, `d18ba2f`).
 - [x] F31-001 — Engine-built generators for GP000007, 008, 009, 018, 019, 028 (V310-RULE-SHEET-001: 40 rows, all ACCEPT with notes 2026-12-21; 4 corrections applied; V310-CONFIRM-SHEET-001 accepted 2026-12-21).
 - [x] F31-002 — Noun-list generators for GP000012, 020, 027 (V310-NOUN-SHEET-001: 87 nouns, all ACCEPT 2026-12-21; 9 renderings corrected).
 - [x] F31-003 — Context-item generators for GP000010, 013, 032, 033, 034 (V310-CONTEXT-SHEET-001 to 005: 100 items, all ACCEPT 2026-12-21; 25 rows revised with owner wording; prompt lines confirmed on V310-CONFIRM-SHEET-001).
@@ -404,7 +404,7 @@ Requirements: `docs/requirements/v3.30-requirements.md` (approved 2026-12-24, al
 - [x] F33-003 — Help check for HT000072, 073, 080, 092, 102 and 108: done 2026-12-24, no revision needed, so no sheet (`docs/reviews/v330-help-check.md`).
 - [x] F33-004 — Access: context items keep the v3.20 access (OD-4 a).
 - [x] F33-005 — Vocabulary: none in v3.30 (OD-5 a; Source006 is used up).
-- [x] F33-006 — Tooling: verifier on `feature/v3.30-*` (done 2026-12-24); the Pages site serves `web/` at `v3.30.0` (gh-pages `88ff8be`, owner approval 2026-12-24). Still open: CI on `npm run test:ci` (needs the `workflow` scope).
+- [x] F33-006 — Tooling: verifier on `feature/v3.30-*` (done 2026-12-24); the Pages site serves `web/` at `v3.30.0` (gh-pages `88ff8be`, owner approval 2026-12-24). CI on `npm run test:ci` done 2026-12-24 (PR #133, `d18ba2f`).
 - [x] R33-003 — Version identity 3.30.0 (owner approval 2026-12-24): `package.json`, the three page labels, `tests/v330-version-identity.test.js`.
 - [x] R33-004 — Release acceptance: serial `npm test` 454/454 and the local verifier 15/15 on `4189b3d` (2026-12-24); release PR #130, CI run 51489012627 green. Merged `8c18b9e` (main CI 51504854936), tag `v3.30.0`, GitHub Release 2026-12-24.
 
@@ -419,6 +419,6 @@ Requirements: `docs/requirements/v3.20-requirements.md` (approved 2026-12-22, al
 - [x] F32-003 — Usage notes from the v3.10 owner notes. 30 drafts (UN000781–UN000810) from 97 pool notes; `V320-USAGE-SHEET-001` returned 2026-12-23, all accepted (11 owner rewrites); 30 notes live.
 - [x] F32-004 — Help contrasts 間／間に and おかげで／せいで. The contrasts are already present; HT000078's "not drilled" sentences are revised on `V320-HELP-SHEET-001` (issued 2026-12-22, accepted); the revision is live since 2026-12-23, with the clause items it describes.
 - [x] F32-005 — Vocabulary: none in v3.20 (OD-5 a; Source006 is used up).
-- [ ] F32-006 — Tooling: verifier on `feature/v3.20-*` (done 2026-12-22), CI on `npm run test:ci` (needs the `workflow` scope), the Pages site at release (owner approval 2026-12-23: gh-pages `3e64079` serves `web/` at v3.20.0).
+- [x] F32-006 — Tooling: verifier on `feature/v3.20-*` (done 2026-12-22), CI on `npm run test:ci` (needs the `workflow` scope), the Pages site at release (owner approval 2026-12-23: gh-pages `3e64079` serves `web/` at v3.20.0). CI on `npm run test:ci` done 2026-12-24 (PR #133, `d18ba2f`).
 - [x] R32-003 — Version identity 3.20.0 (owner approval 2026-12-23): `package.json`, the three page labels, `tests/v320-version-identity.test.js`.
 - [x] R32-004 — Release acceptance (owner approval 2026-12-23): serial `npm test` 451/451 and the local verifier (15 stages) pass on `19611e7`; CI run 51289702057 passes; merged `2f233be` (PR #126, with requirements PR #125), tag `v3.20.0`, GitHub Release 2026-12-23.
