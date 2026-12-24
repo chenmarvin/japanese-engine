@@ -4479,3 +4479,4 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Release notes:** `docs/releases/v3.30.0.md` complete except the GitHub CI line; still marked draft.
 - **Open:** CI on `npm run test:ci` needs the `workflow` scope.
 - **Next:** the merges (the release PR, and requirements PR #129), tag `v3.30.0`, the GitHub Release and the Pages update each need explicit owner approval.
+- **GitHub CI (2026-12-24):** release PR #130, run 51489012627 passes on `ebaedb09` (full regression, Node 22, 7 min 8 s).
