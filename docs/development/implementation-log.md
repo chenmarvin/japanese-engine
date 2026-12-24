@@ -4453,3 +4453,13 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **F33-002:** `web/data/v330-usage-notes.js` (pipeline as v3.20) over the v3.20 context, pair and confirmation notes (Help and usage notes left out): 36 pool notes, 6 drafts (UN000811 狭い, 812 通う, 813 聞こえる, 814 見える, 815 以上, 816 なかなか) covering 7 notes, 29 with recorded reasons. Examples reuse the accepted v3.20 items. Issued as `V330-USAGE-SHEET-001` (`scripts/v330-usage-notes.js`).
 - **F33-003:** the six topics already state what the items rely on; no sheet (`docs/reviews/v330-help-check.md`).
 - **Tests:** `tests/v330-sheets.test.js` (independent rebuild of every item, owner text verbatim, kana readings, coverage of all 232 live CONTEXT cells with the v3.20 items, each cell still CONTEXT and refused from the bare verb, not wired) and `tests/v330-usage-notes.test.js`. `npm run test:ci` 453/453.
+
+## v3.30 — V330 sheets returned; pair items and usage notes live (2026-12-24)
+
+- **Pair sheets:** V330-PAIR-SHEET-001 to 004 returned, every row with a note: 159 ACCEPT, V330P110 REJECT (間に合わせる causative request; the cell stays CONTEXT with no item). 38 corrections applied as given (`CHANGED_ROWS`, values copied from the notes and checked verbatim). Seven of them rewrite the sentence (P022, P024, P099, P112, P138, P140, P145); each is rebuilt from the Conjugation Engine and must equal the owner's sentence_ja and sentence_kana (`OWNER_SENTENCE`). The rest correct context lines and translations. Notes on P025 and P143 accept them as neutral illustrations.
+- **Usage sheet:** V330-USAGE-SHEET-001 returned, 6 ACCEPT. UN000812's English is the owner's text, verbatim ("I regularly went"); the other five confirm the draft. `v330-usage-notes-browser.js` loads after the v3.20 notes; 816 usage notes in all.
+- **Wiring:**
+  - `scripts/v330-sheets.js browser` writes `web/data/v330-generators-browser.js`.
+  - The Grammar Engine merges the 159 V330Pnnn items into the v3.20 item path, so manual Practice, Rule Explanations and the N3 setting use them unchanged. `V320_VARIANTS`/`V320_WORDS`/`V320_HELP` list both releases' items, and `V330_ITEM_IDS` lists the v3.30 ones.
+  - N3 sessions draw them; `{withoutV330:true}` rebuilds the v3.20 N3 sessions. Default sessions are unchanged (pins pass). CONTEXT cells are still refused from the bare verb. Cache keys bumped for the engine and sessions (`v=3300`).
+- **Tests:** new `tests/v330-generators.test.js`; returned-sheet checks in `v330-sheets` and `v330-usage-notes`; the usage-note total in `v300-generators` and a cache-key check in `v320-generators` updated. `npm run test:ci` 454/454.

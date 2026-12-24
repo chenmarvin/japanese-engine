@@ -204,14 +204,72 @@ function rows(){
 }
 const ownerText=v320.ownerText;
 const SOURCE_LABEL=Object.freeze({OWNER:'owner example (verbatim)',OWNER_FRAGMENT:'owner phrase, completed by Claude',CLAUDE:'drafted by Claude (no owner sentence)'});
-// Owner decisions: none yet (sheets V330-PAIR-SHEET-001 to 004, 40 rows each).
-const CHANGED=Object.freeze({});
+// Owner decisions 2026-12-24 on V330-PAIR-SHEET-001 to 004: 159 ACCEPT and 1 REJECT (V330P110 間に合わせる causative request:
+// the cell stays CONTEXT and is not drilled), each with a note. 38 corrections are applied as given (binding notes): the
+// field values below are copied from the notes (tests/v330-sheets.test.js checks each occurs verbatim in its note). A changed
+// sentence (7 rows) is rebuilt from the Conjugation Engine and must equal the owner's sentence_ja and sentence_kana. The other
+// notes confirm the item as drafted (P025 and P143 as neutral illustrations, as the owner noted).
+const CHANGED_ROWS={
+ V330P002:[{"ctxJa":"球根を庭に植える時期を考えています。","ctxZh":"我在考慮什麼時候把球根種在庭院裡。","zh":"設法讓花在春天開花。"},"001#2"],
+ V330P006:[{"zh":"確保填寫的數量與實際數量一致。"},"001#6"],
+ V330P015:[{"en":"Take steps so the wound heals."},"001#15"],
+ V330P016:[{"zh":"設法讓飲料在冰箱裡冰得夠涼。"},"001#16"],
+ V330P022:[{"en":"Make sure the present isn't found.","zh":"注意不要讓禮物被發現。","preJa":"プレゼントが","postJa":"","preKana":"プレゼントが","postKana":""},"001#22"],
+ V330P024:[{"ctxJa":"日差しの強い日は、長袖の服を着ます。","ctxEn":"On sunny days with strong sunlight, I wear long sleeves.","ctxZh":"陽光強烈的日子，我會穿長袖衣服。","en":"Make sure my skin doesn't get sunburned.","zh":"注意不要讓皮膚曬傷。","preJa":"肌が","postJa":"","preKana":"はだが","postKana":""},"001#24"],
+ V330P027:[{"zh":"設法把水煮開。"},"001#27"],
+ V330P036:[{"zh":"避免房間裡煙霧瀰漫。"},"001#36"],
+ V330P040:[{"en":"Make the photo look visually appealing.","zh":"讓照片看起來更亮眼。"},"001#40"],
+ V330P043:[{"ctxJa":"明日は朝五時に起きなければならないので、目覚ましをセットします。","ctxEn":"I have to get up at five tomorrow morning, so I'll set an alarm.","ctxZh":"明天早上我必須五點起床，所以我會設定鬧鐘。"},"002#3"],
+ V330P054:[{"zh":"設法讓洗好的衣服晾乾。"},"002#14"],
+ V330P061:[{"zh":"設法不讓鉛筆滾動。"},"002#21"],
+ V330P063:[{"zh":"設法去除污漬。"},"002#23"],
+ V330P071:[{"zh":"設法讓大家更關心這個議題。"},"002#31"],
+ V330P078:[{"ctxZh":"我正在為朋友準備慶祝活動。"},"002#38"],
+ V330P081:[{"ctxZh":"下雪前，我會把院子裡的樹支撐好。"},"003#1"],
+ V330P090:[{"ctxZh":"我每天確認會員註冊人數。"},"003#10"],
+ V330P094:[{"en":"To interact with people, I chose a customer-service job.","zh":"為了能與人接觸，我選擇了需要接待顧客的工作。"},"003#14"],
+ V330P099:[{"en":"Make sure the manual is useful to first-time users.","zh":"讓說明書對初次使用的人有幫助。","preJa":"説明書が初めて使う人の","postJa":"","preKana":"せつめいしょがはじめてつかうひとの","postKana":""},"003#19"],
+ V330P112:[{"en":"In bowling, make a point of knocking down the remaining pins.","zh":"打保齡球時，要設法確實擊倒剩下的球瓶。","preJa":"ボウリングでは、残ったピンを確実に","postJa":"","preKana":"ボウリングでは、のこったピンをかくじつに","postKana":""},"003#32"],
+ V330P119:[{"zh":"兩個零件用黏著劑黏在一起了。"},"003#39"],
+ V330P122:[{"ctxJa":"町に大きな工場ができて、人々の暮らしが変わりました。","ctxEn":"A large factory opened in the town, and people's lives changed.","ctxZh":"鎮上新設了一座大型工廠，居民的生活也改變了。","zh":"人們之間的連結因這項變化而減弱了。"},"004#2"],
+ V330P125:[{"ctxZh":"棒球隊有新成員加入。","zh":"新加入的隊員在嚴格的訓練中受到磨練。"},"004#5"],
+ V330P127:[{"zh":"有人把球沿著地板滾了過去。"},"004#7"],
+ V330P130:[{"zh":"約定兌現了。"},"004#10"],
+ V330P132:[{"en":"The other person changed the subject on me.","zh":"對方把話題岔開了。"},"004#12"],
+ V330P133:[{"en":"Someone let go of my hand.","zh":"對方放開了我的手。"},"004#13"],
+ V330P138:[{"ctxJa":"寒いとすぐに手が冷えます。","ctxEn":"My hands get cold quickly in cold weather.","ctxZh":"天氣一冷，我的手就很容易變冷。","en":"To stick my hands in my pockets, I put my things in a backpack.","zh":"為了能把手插進口袋，我把東西裝進後背包。","preJa":"手をポケットに","postJa":"、荷物をリュックに入れた","preKana":"てをポケットに","postKana":"、にもつをリュックにいれた"},"004#18"],
+ V330P140:[{"en":"Try sticking my hand deep into the bag.","zh":"試著把手伸進包包的最裡面。","preJa":"かばんの奥まで手を","postJa":"","preKana":"かばんのおくまでてを","postKana":""},"004#20"],
+ V330P141:[{"zh":"為了把一千日圓的紙鈔換成零錢而買東西。"},"004#21"],
+ V330P142:[{"ctxZh":"在旅遊地的店家不太方便使用大面額紙鈔。","zh":"旅行前，記得把一萬日圓的紙鈔換成小面額的鈔票或零錢。"},"004#22"],
+ V330P144:[{"ctxJa":"包みを開けた人がいたようです。","ctxEn":"It looks like someone opened the package.","ctxZh":"好像有人打開過這個包裹。","zh":"繩結被解開了。"},"004#24"],
+ V330P145:[{"en":"Make it so the knot comes undone with just a light pull.","zh":"讓繩結只要輕輕一拉就能解開。","preJa":"軽く引くだけで結び目が","postJa":"","preKana":"かるくひくだけでむすびめが","postKana":""},"004#25"],
+ V330P148:[{"ctxJa":"このシチューの肉はとても柔らかいです。","ctxEn":"The meat in this stew is very tender.","ctxZh":"這道燉菜裡的肉非常軟嫩。"},"004#28"],
+ V330P150:[{"zh":"為了放生抓到的魚，我走到水邊。"},"004#30"],
+ V330P151:[{"zh":"釣到小魚時，要記得立刻放回河裡。"},"004#31"],
+ V330P158:[{"zh":"一戶親切的人家收留了這位旅人過夜。"},"004#38"],
+ V330P159:[{"ctxZh":"考試前，候考室播放著輕柔的音樂。"},"004#39"]};
+const OWNER_SENTENCE=Object.freeze({
+ V330P022:["プレゼントが見つからないようにする","プレゼントがみつからないようにする"],
+ V330P024:["肌が焼けないようにする","はだがやけないようにする"],
+ V330P099:["説明書が初めて使う人の役に立つようにする","せつめいしょがはじめてつかうひとのやくにたつようにする"],
+ V330P112:["ボウリングでは、残ったピンを確実に倒すようにする","ボウリングでは、のこったピンをかくじつにたおすようにする"],
+ V330P138:["手をポケットに突っ込むために、荷物をリュックに入れた","てをポケットにつっこむために、にもつをリュックにいれた"],
+ V330P140:["かばんの奥まで手を突っ込んでみる","かばんのおくまでてをつっこんでみる"],
+ V330P145:["軽く引くだけで結び目が解けるようにする","かるくひくだけでむすびめがとけるようにする"]});
+const CHANGED=Object.freeze(CHANGED_ROWS);
 let DISP=null;
-function DISPOSITIONS(){return DISP||(DISP=table.inSheetOrder(rows(),r=>r.id,[1,2,3,4].map(n=>['V330-PAIR-SHEET-00'+n,(n-1)*40,40]),CHANGED));}
+function DISPOSITIONS(){
+ if(DISP)return DISP;const all=rows(),changed={};
+ for(const [id,[ch,ref]] of Object.entries(CHANGED_ROWS)){const r=all.find(x=>x.id===id);if(!r)throw new Error('No item '+id);
+  const b=build({...r,...ch});if(OWNER_SENTENCE[id]&&(b.japanese!==OWNER_SENTENCE[id][0]||b.reading!==OWNER_SENTENCE[id][1]))throw new Error(id+' does not rebuild to the owner\'s sentence');
+  if(!OWNER_SENTENCE[id]&&b.japanese!==r.japanese)throw new Error(id+': sentence changed without an owner sentence');
+  changed[id]={kind:'REVISED',row:{...ch,japanese:b.japanese,reading:b.reading},note:'V330-PAIR-SHEET-'+ref+': owner wording applied as given.'};}
+ return DISP=table.inSheetOrder(all,r=>r.id,[1,2,3,4].map(n=>['V330-PAIR-SHEET-00'+n,(n-1)*40,40]),changed);
+}
 const sheet=table.create({name:'pair',schema:'V330-OWNER-PAIR-DECISIONS-1',sheetPrefix:'V330-PAIR-SHEET',store:path.join(__dirname,'v330-owner-pair-decisions.json'),
  key:r=>r.id,snap:r=>[r.masterId,r.flag,r.variant,r.source,r.ctxJa,r.ctxEn,r.ctxZh,r.preJa,r.preKana,r.postJa,r.postKana,r.en,r.zh],rows,dispositions:DISPOSITIONS,
  columns:[['item_id',r=>r.id],['limits_table',r=>r.table],['verb',r=>r.headword+'【'+r.kana+'】 '+r.masterId],['context_flag',r=>r.flag],
   ['pattern_id',r=>r.patternId],['pattern',r=>require('../grammar-patterns.js').getById(r.patternId).patternJa],['sentence_source',r=>SOURCE_LABEL[r.source]],
   ['context_ja',r=>r.ctxJa],['context_en',r=>r.ctxEn],['context_zh_tw',r=>r.ctxZh],['target',r=>r.target],
   ['sentence_ja',r=>r.japanese],['sentence_kana',r=>r.reading],['en',r=>r.en],['zh_tw',r=>r.zh],['claude_reason',r=>r.reason]]});
-module.exports=Object.freeze({...sheet,ITEMS,SOURCES,CHANGED,DISPOSITIONS,drafter,pairs,rows,build,ownerText});
+module.exports=Object.freeze({...sheet,ITEMS,SOURCES,CHANGED,OWNER_SENTENCE,DISPOSITIONS,drafter,pairs,rows,build,ownerText});

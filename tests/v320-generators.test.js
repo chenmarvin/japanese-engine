@@ -69,6 +69,6 @@ assert(drawn>0,'N3 sessions draw v3.20 items');
 // Practice: the page offers a pattern's items for the words they belong to, and loads the data before the engines.
 const app=fs.readFileSync(path.join(__dirname,'..','web','app.js'),'utf8'),html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8');
 assert(/V320_VARIANTS/.test(app)&&/V320_WORDS/.test(app));
-assert(html.indexOf('data/v320-generators-browser.js?v=3200')>0&&html.indexOf('data/v320-generators-browser.js?v=3200')<html.indexOf('grammar-engine.js?v=3200'));
+assert(html.indexOf('data/v320-generators-browser.js?v=3200')>0&&html.indexOf('data/v320-generators-browser.js?v=3200')<html.indexOf('grammar-engine.js?v='));
 assert(html.indexOf('data/v320-help-browser.js?v=3200')>0&&html.indexOf('data/v320-help-browser.js?v=3200')<html.indexOf('help-topics.js?v=3200'));
 console.log('PASS: v3.20 generators: '+n+' items drillable ('+T.held.length+' held), '+g.V320_IDS.length+' patterns; '+drawn+' allocated in the sample N3 sessions');

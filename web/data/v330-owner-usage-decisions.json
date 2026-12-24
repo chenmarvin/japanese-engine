@@ -1,4 +1,77 @@
 {
   "schema": "V330-OWNER-USAGE-DECISIONS-1",
-  "decisions": []
+  "decisions": [
+    {
+      "sheetId": "V330-USAGE-SHEET-001",
+      "sheetRow": 1,
+      "usageId": "UN000811",
+      "masterId": "V000401",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-24",
+      "snapshot": "f6c7da14ef2b64958bc2b0a8d98efad4ae67883e9de5c04ed276f80bf270dbd3",
+      "ownerNote": "Accept; Owner note correctly incorporated; 狭い refers to insufficient room/space here, not necessarily narrow shape."
+    },
+    {
+      "sheetId": "V330-USAGE-SHEET-001",
+      "sheetRow": 2,
+      "usageId": "UN000812",
+      "masterId": "V000732",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-24",
+      "snapshot": "87e981334c51e0a89ff37cfc25d10734bc8a0ca0704252132e3bdbfc6e56c2a0",
+      "ownerNote": "Accept with correction; usage_en: 通う means going to the same place regularly or repeatedly, such as a school, a workplace or a library; it does not necessarily mean every single day: 試験の前の一か月、友だちと図書館に通いました (for a month before the exam, I regularly went to the library with a friend). Explicitly retains repetition in the example translation, as the owner note requires."
+    },
+    {
+      "sheetId": "V330-USAGE-SHEET-001",
+      "sheetRow": 3,
+      "usageId": "UN000813",
+      "masterId": "V000745",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-24",
+      "snapshot": "76eed10f2ef7555be31dc5e0ab8fcbbb43b223a3ae8614a7557c43608e0c2474",
+      "ownerNote": "Accept; Owner note correctly incorporated; distinguish spontaneous audibility 聞こえる from deliberate listening 聞く. The negative past applies during the listening period."
+    },
+    {
+      "sheetId": "V330-USAGE-SHEET-001",
+      "sheetRow": 4,
+      "usageId": "UN000814",
+      "masterId": "V001095",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-24",
+      "snapshot": "3719957723b01477449d971204248dd84453c0db65b97af40cf6803d5b9b4dda",
+      "ownerNote": "Accept; Owner note correctly incorporated; 見える expresses visibility, unlike deliberate 見る; よかった is correct."
+    },
+    {
+      "sheetId": "V330-USAGE-SHEET-001",
+      "sheetRow": 5,
+      "usageId": "UN000815",
+      "masterId": "V000633",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-24",
+      "snapshot": "5ebd5cd807c7ffb98a4c284f68adebbe40028487fb1917481765085399484f22",
+      "ownerNote": "Accept; Owner note correctly incorporated; 以上 includes equality, and 超える expresses strictly exceeding the limit."
+    },
+    {
+      "sheetId": "V330-USAGE-SHEET-001",
+      "sheetRow": 6,
+      "usageId": "UN000816",
+      "masterId": "V000999",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewerId": "PROJECT_OWNER",
+      "reviewDate": "2026-12-24",
+      "snapshot": "d1d416b57f64689ec5ac7cbcdbbc0910f474c724c8b2a5821f13bccc7225dd83",
+      "ownerNote": "Accept; Owner notes correctly incorporated; なかなか with a negative expresses difficulty/delay, not necessarily total failure."
+    }
+  ]
 }

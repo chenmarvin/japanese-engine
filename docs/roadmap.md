@@ -399,8 +399,8 @@ Requirements: `docs/requirements/v3.30-requirements.md` (approved 2026-12-24, al
 
 - [x] R33-001 — Requirements baseline approved (2026-12-24).
 - [x] R33-002 — Documentation alignment: README, roadmap and project memory describe v3.20.0 as released and v3.30 as current (2026-12-24).
-- [ ] F33-001 — Context items for the 160 older CONTEXT cells (v2.10–v2.40 verb-limit tables). Drafted 2026-12-24 (136 owner sentences verbatim, 8 owner phrases completed, 16 Claude drafts); `V330-PAIR-SHEET-001`–`004` issued.
-- [ ] F33-002 — Usage notes from the v3.20 owner notes. 6 drafts (UN000811–UN000816) from 36 pool notes; `V330-USAGE-SHEET-001` issued 2026-12-24.
+- [x] F33-001 — Context items for the 160 older CONTEXT cells (v2.10–v2.40 verb-limit tables). Drafted 2026-12-24 (136 owner sentences verbatim, 8 owner phrases completed, 16 Claude drafts); `V330-PAIR-SHEET-001`–`004` returned 2026-12-24: 159 ACCEPT (38 owner corrections), V330P110 REJECT (stays CONTEXT). Wired 2026-12-24: 159 items in manual Practice, Rule Explanations and the N3 setting.
+- [x] F33-002 — Usage notes from the v3.20 owner notes. 6 drafts (UN000811–UN000816) from 36 pool notes; `V330-USAGE-SHEET-001` returned 2026-12-24, all accepted (UN000812 in the owner's wording); 6 notes live.
 - [x] F33-003 — Help check for HT000072, 073, 080, 092, 102 and 108: done 2026-12-24, no revision needed, so no sheet (`docs/reviews/v330-help-check.md`).
 - [x] F33-004 — Access: context items keep the v3.20 access (OD-4 a).
 - [x] F33-005 — Vocabulary: none in v3.30 (OD-5 a; Source006 is used up).

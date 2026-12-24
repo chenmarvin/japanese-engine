@@ -37,6 +37,16 @@ assert.deepStrictEqual(Object.fromEntries(px.SOURCES.map(s=>[s,ps.filter(r=>r.so
 const sheet=px.prepareSheet({number:1,source:px.empty(),size:40,part:0});assert.strictEqual(sheet.rows.length,40);assert.strictEqual(sheet.rows[0].item_id,'V330P001');
 for(const n of [1,2,3,4]){const csv=fs.readFileSync(path.join(__dirname,'..','docs','reviews','owner-sheets','V330-PAIR-SHEET-00'+n+'.csv'),'utf8');
  assert.strictEqual(csv.trim().split(/\r?\n/).length,41,'sheet '+n);}
-// Not wired before acceptance.
-assert(!/v330/i.test(fs.readFileSync(path.join(__dirname,'..','web','grammar-engine.js'),'utf8')),'not wired before acceptance');
+// Wiring into the engine, Practice, Rule Explanations and the N3 setting: tests/v330-generators.test.js.
 console.log('PASS: v3.30 sheets: 160 pair items (OWNER 136, OWNER_FRAGMENT 8, CLAUDE 16), 4 sheets');
+// 2026-12-24: the four sheets returned: 159 ACCEPT, V330P110 REJECT, every row with a note; 38 corrections applied verbatim.
+{const st=JSON.parse(fs.readFileSync(px.STORE,'utf8')).decisions;assert.strictEqual(st.length,160);assert(st.every(d=>d.ownerNote));
+ assert.deepStrictEqual(st.filter(d=>d.decision==='REJECT').map(d=>d.key),['V330P110']);
+ const note=Object.fromEntries(st.map(d=>[d.key,d.ownerNote])),eff=px.effective();assert.strictEqual(eff.length,159);
+ assert.strictEqual(Object.keys(px.CHANGED).length,38);assert.strictEqual(Object.keys(px.OWNER_SENTENCE).length,7);
+ for(const [id,[ch]] of Object.entries(px.CHANGED)){const r=eff.find(x=>x.id===id);assert(/^Accept with correction/.test(note[id]),id);
+  for(const k of ['ctxJa','ctxEn','ctxZh','en','zh'])if(ch[k]!==undefined){assert.strictEqual(r[k],ch[k],id+' '+k);assert(note[id].includes(ch[k]),id+' '+k+' verbatim');}
+  if(px.OWNER_SENTENCE[id]){assert.strictEqual(r.japanese,px.OWNER_SENTENCE[id][0],id);assert.strictEqual(r.reading,px.OWNER_SENTENCE[id][1],id);
+   assert(note[id].includes('sentence_ja: '+r.japanese)&&note[id].includes('sentence_kana: '+r.reading),id+' sentence verbatim');}}
+ for(const [id,n] of Object.entries(note))if(/^Accept with correction/.test(n))assert(px.CHANGED[id],id+' correction applied');
+ console.log('PASS: V330 pair sheets returned: 159 ACCEPT, V330P110 REJECT; 38 corrections (7 sentences) applied verbatim');}
