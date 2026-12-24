@@ -124,7 +124,7 @@ An unchecked roadmap item is not considered implemented merely because its desig
 
 The original unchecked milestones above are retained as the
 historical v0.1 planning baseline, not a current completion audit.
-Current status: v3.20.0 is the latest release (2026-12-23).
+Current status: v3.20.0 is the latest release (2026-12-23); v3.30 is in development (section below).
 
 ### v1.50 integrated learning
 
@@ -392,6 +392,21 @@ Requirements baseline: `docs/requirements/v3.10-requirements.md` (approved 2026-
 - [x] F31-007 — Help contrasts (V310-HELP-SHEET-001: 6 rows ACCEPT 2026-12-21; 5 owner rewrites; live with the generators).
 - [x] R31-003 — Version identity 3.10.0 (owner approval 2026-12-22): `package.json`, the three page labels, `tests/v310-version-identity.test.js`.
 - [x] R31-004 — Release acceptance (owner approval 2026-12-22): serial `npm test` 448/448 and the local verifier (15 stages) pass on `4544687`; CI run 50980219548 passes; merged `f558eb3` (PR #122, with requirements PR #121), tag `v3.10.0`, GitHub Release 2026-12-22.
+
+## v3.30 — context drills, completed (in development)
+
+Requirements: `docs/requirements/v3.30-requirements.md` (approved 2026-12-24, all recommendations, OD-1 to OD-6).
+
+- [x] R33-001 — Requirements baseline approved (2026-12-24).
+- [x] R33-002 — Documentation alignment: README, roadmap and project memory describe v3.20.0 as released and v3.30 as current (2026-12-24).
+- [ ] F33-001 — Context items for the 160 older CONTEXT cells (v2.10–v2.40 verb-limit tables).
+- [ ] F33-002 — Usage notes from the v3.20 owner notes.
+- [ ] F33-003 — Help check for HT000072, 073, 080, 092, 102 and 108 (a sheet only if a revision is proposed).
+- [x] F33-004 — Access: context items keep the v3.20 access (OD-4 a).
+- [x] F33-005 — Vocabulary: none in v3.30 (OD-5 a; Source006 is used up).
+- [ ] F33-006 — Tooling: verifier on `feature/v3.30-*` (done 2026-12-24), CI on `npm run test:ci` (needs the `workflow` scope), the Pages site at release (owner approval).
+- [ ] R33-003 — Version identity 3.30.0 (needs owner approval).
+- [ ] R33-004 — Release acceptance.
 
 ## v3.20 — drills in context (released 2026-12-23)
 

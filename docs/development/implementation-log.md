@@ -4434,3 +4434,10 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Open:** GitHub Pages still serves v3.10.0 (update needs owner approval); CI on `npm run test:ci` needs the `workflow` scope.
 - **Docs PR #127** merged 2026-12-23 (`e31306f`, owner approval).
 - **GitHub Pages (owner approval 2026-12-23):** gh-pages `3e64079` is `web/` at tag `v3.20.0` (`.nojekyll` kept); the Pages build succeeded and the site title reads "Japanese Engine v3.20.0". v3.20 is closed apart from the CI switch (`workflow` scope).
+
+## v3.30 — Requirements approved; documentation alignment (2026-12-24)
+
+- **Owner approval 2026-12-24 ("Approve"):** `docs/requirements/v3.30-requirements.md`, every recommendation OD-1 to OD-6: items for all 160 older CONTEXT cells; usage notes from the v3.20 owner notes; Help check of six topics (sheet only if needed); access unchanged; no vocabulary; Pages at release with approval.
+- **Docs:** README, roadmap and `PROJECT_MEMORY.md` describe v3.20.0 as released and v3.30 as in development (R33-002).
+- **Verifier:** `scripts/v170-verify-local.js` accepts `feature/v3.30-*` (AC-F33-006-01).
+- **Work branch:** `feature/v3.30-context-items`, from requirements PR #129.
