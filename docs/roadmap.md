@@ -404,7 +404,7 @@ Requirements: `docs/requirements/v3.30-requirements.md` (approved 2026-12-24, al
 - [x] F33-003 — Help check for HT000072, 073, 080, 092, 102 and 108: done 2026-12-24, no revision needed, so no sheet (`docs/reviews/v330-help-check.md`).
 - [x] F33-004 — Access: context items keep the v3.20 access (OD-4 a).
 - [x] F33-005 — Vocabulary: none in v3.30 (OD-5 a; Source006 is used up).
-- [ ] F33-006 — Tooling: verifier on `feature/v3.30-*` (done 2026-12-24), CI on `npm run test:ci` (needs the `workflow` scope), the Pages site at release (owner approval).
+- [x] F33-006 — Tooling: verifier on `feature/v3.30-*` (done 2026-12-24); the Pages site serves `web/` at `v3.30.0` (gh-pages `88ff8be`, owner approval 2026-12-24). Still open: CI on `npm run test:ci` (needs the `workflow` scope).
 - [x] R33-003 — Version identity 3.30.0 (owner approval 2026-12-24): `package.json`, the three page labels, `tests/v330-version-identity.test.js`.
 - [x] R33-004 — Release acceptance: serial `npm test` 454/454 and the local verifier 15/15 on `4189b3d` (2026-12-24); release PR #130, CI run 51489012627 green. Merged `8c18b9e` (main CI 51504854936), tag `v3.30.0`, GitHub Release 2026-12-24.
 

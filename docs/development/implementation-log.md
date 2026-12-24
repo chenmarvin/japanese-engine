@@ -4489,3 +4489,9 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Open:**
   - the Pages update to v3.30.0 (owner approval);
   - CI on `npm run test:ci` (needs the `workflow` scope).
+
+## v3.30 — Docs merged; Pages at v3.30.0 (2026-12-24)
+
+- **Owner "Yes" (2026-12-24):** docs PR #131 merged as `c4aa03c`, after its CI run 51511437169 passed.
+- **GitHub Pages:** `gh-pages` now holds `web/` as of tag `v3.30.0` (`.nojekyll` kept): commit `88ff8be`, build "built". The live site's title reads "Japanese Engine v3.30.0".
+- **v3.30 is closed.** CI on `npm run test:ci` still needs the `workflow` scope (`! gh auth refresh -h github.com -s workflow`).
