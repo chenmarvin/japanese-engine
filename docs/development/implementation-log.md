@@ -4502,3 +4502,21 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Why it waited:** pushing a workflow edit needs a token with the `workflow` scope. The owner ran `gh auth refresh -h github.com -s workflow` on 2026-12-24.
 - **Unchanged:** the serial `npm test` stays in `package.json` for local release acceptance.
 - **Merged 2026-12-24 (owner "Yes"):** PR #133 as `d18ba2f`. Main CI on `d18ba2f` passes. Its CI run 51531239156 used `npm run test:ci`: 454/454 with 4 jobs in 174 s, job 4 min 5 s. The roadmap's tooling items F29-007, F30-007, F31-008, F32-006 and F33-006 now record the switch as done.
+
+## v3.40 — Requirements draft (2026-12-24)
+
+- **Trigger:** the owner said "continue" after v3.30 closed.
+- **Draft:** `docs/requirements/v3.40-requirements.md`. Theme: practising in context.
+- **Measured on `main` @ 6675d00** (scratch scripts, not committed):
+  - in one full pass of manual pattern practice (6,842 Next presses), the v3.20 and v3.30 items make up 0.3%–7.6% of drills, by pattern;
+  - for GP000045, 101 of 141 accepted items appear and 40 never do (15 v3.20, 25 v3.30), 29 of them on words with two items, because of the fixed variant rotation;
+  - every item of the other 11 patterns appears at least once;
+  - progress attempts carry no context-item ID.
+- **Proposed** OD-1 to OD-6:
+  - a Context drills choice in manual Practice covering all 390 items;
+  - every item reachable in pattern practice;
+  - item-level progress;
+  - usage notes from the v3.30 owner notes;
+  - no vocabulary;
+  - Pages at release.
+- **Awaiting the owner's approval.**
