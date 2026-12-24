@@ -7,11 +7,12 @@
     typeof module==='object'&&module.exports?require('./data/v290-noun-patterns-browser.js'):root.JapaneseV290NounPatterns,
     typeof module==='object'&&module.exports?require('./data/v300-clause-patterns-browser.js'):root.JapaneseV300ClausePatterns,
     typeof module==='object'&&module.exports?require('./data/v310-generators-browser.js'):root.JapaneseV310Generators,
-    typeof module==='object'&&module.exports?require('./data/v320-generators-browser.js'):root.JapaneseV320Generators
+    typeof module==='object'&&module.exports?require('./data/v320-generators-browser.js'):root.JapaneseV320Generators,
+    typeof module==='object'&&module.exports?require('./data/v330-generators-browser.js'):root.JapaneseV330Generators
   );
   if(typeof module==='object'&&module.exports) module.exports=api;
   root.JapaneseGrammarEngine=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(patternRegistry,conjugationEngine,adjectiveEngine,v280Tables,v290Tables,v300Tables,v310Tables,v320Tables){
+})(typeof globalThis!=='undefined'?globalThis:this,function(patternRegistry,conjugationEngine,adjectiveEngine,v280Tables,v290Tables,v300Tables,v310Tables,v320Tables,v330Tables){
   if(!patternRegistry||!conjugationEngine) throw new Error('Grammar Engine requires grammar patterns and Conjugation Engine');
   const VERB_POS=new Set(['V1','V2','V3']);
   const GENERATIVE_IDS=new Set(['GP000001','GP000002','GP000003','GP000004','GP000005','GP000006']);
@@ -417,14 +418,17 @@
   // verb-pattern pairs). Every other path is unchanged: a CONTEXT cell is still refused from the bare verb, and the generic
   // filters do not apply to a curated item. The sentence is rebuilt from the engines and must equal the accepted item.
   // Items whose owner-requested label is not yet accepted (V320-CONFIRM-SHEET) are held back.
-  const V320=v320Tables&&v320Tables.accepted?v320Tables:null;
+  // v3.30 F33-001 (V330-PAIR-SHEET-001 to 004, owner decisions 2026-12-24; web/data/v330-generators-browser.js): the accepted
+  // items for the older CONTEXT cells join the same path as V330Pnnn variants. The V320_* exports list both releases' items.
+  const V330=v330Tables&&v330Tables.accepted?v330Tables:null;
+  const V320=v320Tables&&v320Tables.accepted?(V330?{...v320Tables,pairs:{...v320Tables.pairs,...V330.pairs},help:{...V330.help,...v320Tables.help}}:v320Tables):null;
   const v320Item=(t,id)=>(t.clauses&&t.clauses[id])||(t.pairs&&t.pairs[id])||null;
   const V320_ITEM_IDS=Object.freeze(V320?[...Object.keys(V320.clauses),...Object.keys(V320.pairs)].filter(k=>!(V320.held||[]).includes(k)):[]);
   const V320_IDS=Object.freeze([...new Set(V320_ITEM_IDS.map(k=>v320Item(V320,k).patternId))].sort());
   const V320_VARIANTS=Object.freeze(Object.fromEntries(V320_IDS.map(id=>[id,Object.freeze(V320_ITEM_IDS.filter(k=>v320Item(V320,k).patternId===id))])));
   const V320_WORDS=Object.freeze(Object.fromEntries(V320_IDS.map(id=>[id,Object.freeze([...new Set(V320_VARIANTS[id].map(k=>v320Item(V320,k).masterId))].sort())])));
   const V320_HELP=Object.freeze(V320?Object.fromEntries(V320_IDS.map(id=>[id,V320.help[id]])):{});
-  const isV320Variant=options=>!!(options&&typeof options.variant==='string'&&/^V320[CP]\d{3}$/.test(options.variant));
+  const isV320Variant=options=>!!(options&&typeof options.variant==='string'&&/^V3(20[CP]|30P)\d{3}$/.test(options.variant));
   function applyV320(v,p,options,tables){
     const t=tables||V320;if(!t||!t.accepted)throw new Error(p.id+' needs the owner-accepted v3.20 items');
     if(!v||!v.id)throw new Error('Grammar pattern requires vocabulary');
@@ -911,5 +915,6 @@
     const ids=new Set([...GENERATIVE_IDS,...(options&&options.includeV180?V180_IDS:[]),...(options&&options.includeV210?V210_IDS:[]),...(options&&options.includeV220?V220_IDS:[]),...(options&&options.includeV230?V230_IDS:[]),...(options&&options.includeV250?V250_IDS:[])]);
     return patternRegistry.patterns.filter(p=>ids.has(p.id)).map(p=>{try{return apply(v,p.id,options);}catch(e){if(e.keigoDrill||e.baseClassDrill||V180_IDS.has(p.id)||V210_IDS.has(p.id)||V220_IDS.has(p.id)||V230_IDS.has(p.id)||V250_IDS.has(p.id))return null;throw e;}}).filter(Boolean);
   }
-  return Object.freeze({V320_IDS,V320_VARIANTS,V320_WORDS,V320_HELP,V310_IDS:Object.freeze(V310?[...V310_IDS]:[]),V310_VARIANTS,V310_HELP,V280_IDS:Object.freeze(V280?[...V280_IDS]:[]),V280_VARIANTS,V280_HELP,V290_IDS:Object.freeze(V290?[...V290_IDS]:[]),V290_VARIANTS,V290_HELP,V300_IDS:Object.freeze(V300?[...V300_IDS]:[]),V300_VARIANTS,V300_HELP,NO_NA_TOKI,BASE_CLASS_EXCLUDE:Object.freeze(Object.fromEntries(Object.entries(BASE_CLASS_EXCLUDE).map(([id,s])=>[id,Object.freeze([...s].sort())]))),KEIGO_DRILL_EXCLUDE:Object.freeze(Object.fromEntries(Object.entries(KEIGO_DRILL_EXCLUDE).map(([w,s])=>[w,Object.freeze([...s].sort())]))),V250_IDS:Object.freeze([...V250_IDS]),V250_VARIANTS,V250_BA_HODO:Object.freeze([...V250_BA_HODO]),V230_IDS:Object.freeze([...V230_IDS]),V230_VARIANTS,V230_INSTANT:Object.freeze([...V230_INSTANT]),apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS,V220_IDS:Object.freeze([...V220_IDS]),V220_VARIANTS,V220_STATIVE_SKIP:Object.freeze([...STATIVE_SKIP]),V220_NONCONTROL:Object.freeze([...NONCONTROL]),V220_HARMFUL:Object.freeze([...HARMFUL]),V220_TRIAL_SKIP:Object.freeze([...TRIAL_SKIP]),V220_KEIGO_SKIP:Object.freeze([...KEIGO_SKIP])});
+  const V330_ITEM_IDS=Object.freeze(V330?Object.keys(V330.pairs):[]);
+  return Object.freeze({V330_ITEM_IDS,V320_IDS,V320_VARIANTS,V320_WORDS,V320_HELP,V310_IDS:Object.freeze(V310?[...V310_IDS]:[]),V310_VARIANTS,V310_HELP,V280_IDS:Object.freeze(V280?[...V280_IDS]:[]),V280_VARIANTS,V280_HELP,V290_IDS:Object.freeze(V290?[...V290_IDS]:[]),V290_VARIANTS,V290_HELP,V300_IDS:Object.freeze(V300?[...V300_IDS]:[]),V300_VARIANTS,V300_HELP,NO_NA_TOKI,BASE_CLASS_EXCLUDE:Object.freeze(Object.fromEntries(Object.entries(BASE_CLASS_EXCLUDE).map(([id,s])=>[id,Object.freeze([...s].sort())]))),KEIGO_DRILL_EXCLUDE:Object.freeze(Object.fromEntries(Object.entries(KEIGO_DRILL_EXCLUDE).map(([w,s])=>[w,Object.freeze([...s].sort())]))),V250_IDS:Object.freeze([...V250_IDS]),V250_VARIANTS,V250_BA_HODO:Object.freeze([...V250_BA_HODO]),V230_IDS:Object.freeze([...V230_IDS]),V230_VARIANTS,V230_INSTANT:Object.freeze([...V230_INSTANT]),apply,applyAll,GENERATIVE_IDS:Object.freeze([...GENERATIVE_IDS]),V180_IDS:Object.freeze([...V180_IDS]),V210_IDS:Object.freeze([...V210_IDS]),V210_DETECTION_ONLY:Object.freeze([...V210_DETECTION_ONLY]),V210_VARIANTS,V220_IDS:Object.freeze([...V220_IDS]),V220_VARIANTS,V220_STATIVE_SKIP:Object.freeze([...STATIVE_SKIP]),V220_NONCONTROL:Object.freeze([...NONCONTROL]),V220_HARMFUL:Object.freeze([...HARMFUL]),V220_TRIAL_SKIP:Object.freeze([...TRIAL_SKIP]),V220_KEIGO_SKIP:Object.freeze([...KEIGO_SKIP])});
 });
