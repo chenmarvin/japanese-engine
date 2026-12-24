@@ -393,6 +393,21 @@ Requirements baseline: `docs/requirements/v3.10-requirements.md` (approved 2026-
 - [x] R31-003 — Version identity 3.10.0 (owner approval 2026-12-22): `package.json`, the three page labels, `tests/v310-version-identity.test.js`.
 - [x] R31-004 — Release acceptance (owner approval 2026-12-22): serial `npm test` 448/448 and the local verifier (15 stages) pass on `4544687`; CI run 50980219548 passes; merged `f558eb3` (PR #122, with requirements PR #121), tag `v3.10.0`, GitHub Release 2026-12-22.
 
+## v3.40 — practising in context (in development)
+
+Requirements: `docs/requirements/v3.40-requirements.md` (approved 2026-12-24, all recommendations, OD-1 to OD-6).
+
+- [x] R34-001 — Requirements baseline approved (2026-12-24).
+- [ ] R34-002 — Documentation alignment and draft release notes.
+- [ ] F34-001 — Context drills in manual Practice (390 items; labels on V340-UI-SHEET-001).
+- [ ] F34-002 — Every accepted item reachable in pattern practice (40 GP000045 items currently never shown).
+- [ ] F34-003 — Item-level progress for context drills.
+- [ ] F34-004 — Usage notes from the v3.30 owner notes (V340-USAGE-SHEET-001).
+- [x] F34-005 — Vocabulary: none (OD-5 a; Source006 used up).
+- [ ] F34-006 — Tooling: verifier on `feature/v3.40-*` (done 2026-12-24); the Pages site at release (owner approval).
+- [ ] R34-003 — Version identity 3.40.0 (needs owner approval).
+- [ ] R34-004 — Release acceptance.
+
 ## v3.30 — context drills, completed (released 2026-12-24)
 
 Requirements: `docs/requirements/v3.30-requirements.md` (approved 2026-12-24, all recommendations, OD-1 to OD-6).

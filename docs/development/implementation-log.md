@@ -4520,3 +4520,10 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
   - no vocabulary;
   - Pages at release.
 - **Awaiting the owner's approval.**
+
+## v3.40 — Requirements approved (2026-12-24)
+
+- **Owner approval:** "Approve", 2026-12-24, with every recommendation (OD-1 to OD-6).
+- **Branch:** `feature/v3.40-context-practice`, from `feature/v3.40-requirements` (draft PR #135).
+- **Verifier:** accepts `feature/v3.40-*` branches (AC-F34-006-01).
+- **Docs:** README, roadmap and `PROJECT_MEMORY.md` describe v3.40 as in development.
