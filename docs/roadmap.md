@@ -406,7 +406,7 @@ Requirements: `docs/requirements/v3.30-requirements.md` (approved 2026-12-24, al
 - [x] F33-005 — Vocabulary: none in v3.30 (OD-5 a; Source006 is used up).
 - [ ] F33-006 — Tooling: verifier on `feature/v3.30-*` (done 2026-12-24), CI on `npm run test:ci` (needs the `workflow` scope), the Pages site at release (owner approval).
 - [x] R33-003 — Version identity 3.30.0 (owner approval 2026-12-24): `package.json`, the three page labels, `tests/v330-version-identity.test.js`.
-- [ ] R33-004 — Release acceptance.
+- [ ] R33-004 — Release acceptance: serial `npm test` 454/454 and the local verifier 15/15 on `4189b3d` (2026-12-24); release PR open; GitHub CI pending.
 
 ## v3.20 — drills in context (released 2026-12-23)
 
