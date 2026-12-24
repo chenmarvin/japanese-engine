@@ -57,6 +57,8 @@ An item counts as implemented only after its acceptance criteria and applicable 
 
 **Latest release: v3.20.0 (2026-12-23).** Master Vocabulary: 6,843 controlled records (`JE-MASTER-VOCABULARY-N3-6843`; V001600 is withdrawn from learning, so the app offers 6,842), each with one primary Core Example in Japanese, Traditional Chinese and English. v3.20 adds drills in context: 60 owner-ratified clause items for 間に／間, おかげで and せいで, and 71 items for verb-pattern pairs the owner allowed only with a supplied context. They appear in Practice, Rule Explanations and the N3 setting; default study sessions are unchanged. It also adds 30 usage notes and revises the 間／間に Help topic. No new vocabulary. Release notes: `docs/releases/v3.20.0.md`. Third-party data notices: `NOTICE.md`.
 
+**In development: v3.30** (branch `feature/v3.30-context-items`; requirements `docs/requirements/v3.30-requirements.md`, approved 2026-12-24). v3.30 gives the 160 older verb-pattern pairs the owner allowed only with a supplied context their own owner-ratified context items, adds usage notes from the v3.20 owner notes and checks the related Help topics. No new vocabulary. Not yet released.
+
 **Previous release: v3.10.0 (2026-12-22)** — drills for the 14 early N5/N4 patterns, so every grammar pattern has a generator; 286 everyday words, 25 usage notes and three Help contrasts (Master 6,843); release notes `docs/releases/v3.10.0.md`.
 
 **Previous release: v3.00.0 (2026-12-18)** — drills for ようだ／みたいだ, はずだ, らしい and わけではない; 145 everyday words and 35 usage notes (Master 6,557); release notes `docs/releases/v3.00.0.md`.
