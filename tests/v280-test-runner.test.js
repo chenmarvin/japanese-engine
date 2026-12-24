@@ -9,9 +9,8 @@ for(const c of cmds){assert(/^node tests\/[\w.-]+\.js$/.test(c),c);assert(fs.exi
 assert.strictEqual(new Set(cmds).size,cmds.length,'no command registered twice');
 assert(cmds.includes('node tests/v280-test-runner.test.js'));
 const ci=fs.readFileSync(path.join(root,'.github','workflows','ci.yml'),'utf8');
-// The CI step switches to `npm run test:ci` once the workflow edit can be pushed (it needs a token with the workflow scope);
-// until then CI runs the same registry serially through `npm test`.
-assert(/name: Run complete test suite\n(?:\s*#.*\n)?\s*run: npm (?:run test:ci|test)\n/.test(ci),'CI runs the registered suite');
+// CI runs the registered suite through the parallel runner (`npm run test:ci`).
+assert(/name: Run complete test suite\n\s*run: npm run test:ci\n/.test(ci),'CI runs the registered suite with npm run test:ci');
 const runner=fs.readFileSync(path.join(root,'scripts','run-tests.js'),'utf8');
 assert(runner.includes("require(path.join(root,'package.json')).scripts.test.split(' && ')"),'runner reads the registry');
 console.log('v2.80 test runner: '+cmds.length+' registered commands, run in parallel on CI');
