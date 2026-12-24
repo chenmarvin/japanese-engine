@@ -4501,3 +4501,4 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **What:** `.github/workflows/ci.yml` now runs the registered suite through the parallel runner (`npm run test:ci`) instead of the serial `npm test`. `tests/v280-test-runner.test.js` now requires that step. This closes the tooling item carried since v2.80.
 - **Why it waited:** pushing a workflow edit needs a token with the `workflow` scope. The owner ran `gh auth refresh -h github.com -s workflow` on 2026-12-24.
 - **Unchanged:** the serial `npm test` stays in `package.json` for local release acceptance.
+- **Merged 2026-12-24 (owner "Yes"):** PR #133 as `d18ba2f`. Main CI on `d18ba2f` passes. Its CI run 51531239156 used `npm run test:ci`: 454/454 with 4 jobs in 174 s, job 4 min 5 s. The roadmap's tooling items F29-007, F30-007, F31-008, F32-006 and F33-006 now record the switch as done.
