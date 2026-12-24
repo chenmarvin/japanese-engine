@@ -4495,3 +4495,9 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Owner "Yes" (2026-12-24):** docs PR #131 merged as `c4aa03c`, after its CI run 51511437169 passed.
 - **GitHub Pages:** `gh-pages` now holds `web/` as of tag `v3.30.0` (`.nojekyll` kept): commit `88ff8be`, build "built". The live site's title reads "Japanese Engine v3.30.0".
 - **v3.30 is closed.** CI on `npm run test:ci` still needs the `workflow` scope (`! gh auth refresh -h github.com -s workflow`).
+
+## CI on `npm run test:ci` (2026-12-24)
+
+- **What:** `.github/workflows/ci.yml` now runs the registered suite through the parallel runner (`npm run test:ci`) instead of the serial `npm test`. `tests/v280-test-runner.test.js` now requires that step. This closes the tooling item carried since v2.80.
+- **Why it waited:** pushing a workflow edit needs a token with the `workflow` scope. The owner ran `gh auth refresh -h github.com -s workflow` on 2026-12-24.
+- **Unchanged:** the serial `npm test` stays in `package.json` for local release acceptance.
