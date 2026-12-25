@@ -71,5 +71,6 @@
 .us-page{flex-wrap:nowrap;gap:8px}
 .us-page .us-btn{flex:1 1 0;padding:9px 6px;line-height:1.35}
 .us-page .us-btn[data-act=back],.us-page .us-btn[data-act=forward]{flex:0 0 66px}
-.us-page .us-btn[data-act=back]:only-child,.us-page .us-btn[data-act=back]+.us-btn[data-act=forward]{flex:1 1 0}
+.us-page .us-btn[data-act=back]+.us-btn[data-act=forward]{flex:1 1 0}
+@media(max-width:480px){.us-page{gap:6px}.us-page .us-btn{padding:9px 3px}.us-page .us-btn[data-act=back],.us-page .us-btn[data-act=forward]{flex-basis:58px}}
 .us-part{display:inline-block}
