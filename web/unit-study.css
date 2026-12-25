@@ -68,3 +68,8 @@
 .us-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
 .us-nav .us-btn{font-size:.88rem;background:transparent}
 .us-look{background:#f7f8fa;border-style:dashed}
+.us-page{flex-wrap:nowrap;gap:8px}
+.us-page .us-btn{flex:1 1 0;padding:9px 6px;line-height:1.35}
+.us-page .us-btn[data-act=back],.us-page .us-btn[data-act=forward]{flex:0 0 66px}
+.us-page .us-btn[data-act=back]:only-child,.us-page .us-btn[data-act=back]+.us-btn[data-act=forward]{flex:1 1 0}
+.us-part{display:inline-block}

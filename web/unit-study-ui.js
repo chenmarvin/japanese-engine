@@ -97,7 +97,7 @@ function changeToKnown(){
   run.queue[k]={t:'known',id};
   if(next){run.queue=run.queue.map((c,i)=>i>run.i&&c.id===id?{...c,id:next}:c);run.queue.splice(run.i+1,0,{t:'learn',id:next});}
   else run.queue=run.queue.filter((c,i)=>i<=run.i||c.id!==id);
-  run.undo=null;save();render();
+  run.undo=null;save();
 }
 // From an earlier page: "I know it" becomes "not yet". The word joins this session's tests.
 function changeToLearn(){
@@ -108,7 +108,7 @@ function changeToLearn(){
   let at=run.queue.findIndex((c,i)=>i>run.i&&c.t==='quiz');
   if(at<0)at=Math.min(run.queue.length,run.i+3);
   run.queue.splice(at,0,{t:'quiz',id});run.queue.push({t:'final',id});
-  run.undo=null;save();run.look=null;render();
+  run.undo=null;save();
 }
 function undo(){
   if(!run||!run.undo)return;const u=run.undo;
@@ -141,18 +141,34 @@ function look(step){
   run.look=to<0?null:to;render();
 }
 const topHtml=(status,back)=>`<div class="us-top">${button('back','← '+T('上一張','Back'),'us-back',back?'':'disabled')}<span class="muted" aria-live="polite">${status}</span>${button('home',T('結束','Stop'))}</div>`;
+// One row on every new-word page, new or revisited: back, the two choices, forward. The current choice is the dark one.
+// Forward without choosing keeps the word in the lesson, the same as "not yet".
+const part=x=>`<span class="us-part">${x}</span>`;
+function pageRow(back,choice){
+  const learn=choice==='learn';
+  return `<div class="us-actions us-page">${button('back','←<br>'+T('上一張','Back'),'',back?'':'disabled')}${choice?button('known',part(T('已經會了','I know it'))+`<small>${part(T('今天不學，','Skip today, '))}${part(T(E.KNOWN_CHECK_DAYS+' 天後確認','check in '+E.KNOWN_CHECK_DAYS+' days'))}</small>`,learn?'':'primary',`aria-pressed="${!learn}"`)+button('next',part(T('還不會，','Not yet, '))+part(T('我要學','teach me'))+`<small>${T('等一下會考你','You will be tested soon')}</small>`,learn?'primary':'',`aria-pressed="${learn}"`):''}${button('forward','→<br>'+T('下一張','Next'),choice?'':'primary')}</div>`;
+}
+const pageTop=status=>`<div class="us-top"><span class="muted" aria-live="polite">${status}</span>${button('home',T('結束','Stop'))}</div>`;
+const ask=()=>`<p class="us-ask">${T('這個字你會嗎？','Do you know this word?')}</p>`;
+function lookChoice(c){const w=state.words[c.id];return c.t==='learn'&&!w?'learn':c.t==='known'&&w&&w.k?'known':'';}
 function lookHtml(){
-  const cards=E.lookBack(run.queue,run.i),c=run.queue[cards[run.look]],v=byId.get(c.id),w=state.words[c.id];
-  const change=c.t==='learn'&&!w?button('toknown',T('改成：已經會了','Change to: I know it')):c.t==='known'&&w&&w.k?button('tolearn',T('改成：還不會','Change to: Not yet')):'';
-  return topHtml(T('回頭看','Looking back'),run.look+1<cards.length)+`<div class="panel us-card us-look">${chips(v)}${full(v)}</div><div class="us-actions">${change}${button('forward',T('下一張','Forward')+' →','primary')}</div>${run.look?`<div class="us-nav">${button('return',T('直接回到目前的卡片','Return to the current card'))}</div>`:''}`;
+  const cards=E.lookBack(run.queue,run.i),c=run.queue[cards[run.look]],v=byId.get(c.id),choice=lookChoice(c);
+  return pageTop(T('回頭看','Looking back'))+`<div class="panel us-card us-look">${chips(v)}${full(v)}</div>${choice?ask():''}${pageRow(run.look+1<cards.length,choice)}${run.look?`<div class="us-nav">${button('return',T('直接回到目前的卡片','Return to the current card'))}</div>`:''}`;
+}
+// Every choice moves one page forward; on an earlier page it first changes the choice if it is a different one.
+function choose(want){
+  if(run.look===null)return want==='known'?known():acts.forward();
+  const c=run.queue[E.lookBack(run.queue,run.i)[run.look]],to=run.look-1;
+  if(lookChoice(c)!==want)(want==='known'?changeToKnown:changeToLearn)();
+  run.look=to<0||card().t!=='learn'?null:to;render();
 }
 const navHtml=()=>card().t==='learn'?'':`<div class="us-nav">${button('undo','↺ '+T('取消上個答案','Undo last answer'),'',run.undo?'':'disabled')}</div>`;
 function sessionHtml(){return run.look===null?cardHtml()+navHtml():lookHtml();}
 function cardHtml(){
   const c=card(),v=byId.get(c.id),left=run.queue.length-run.i;
   const kind={review:T('複習','Review'),learn:T('新單字','New word'),quiz:T('剛學的，想得起來嗎？','Just learned: recall it'),final:T('本節最後檢查','End-of-session check'),retest:T('今天早上的新單字','This morning\'s new word'),retry:T('再試一次','Try again')}[c.t];
-  const top=topHtml(`${kind} · ${T('還有','')} ${left} ${T('張','left')}`,E.lookBack(run.queue,run.i).length>0);
-  if(c.t==='learn')return top+`<div class="panel us-card">${chips(v)}${full(v)}</div><p class="us-ask">${T('這個字你會嗎？','Do you know this word?')}</p><div class="us-actions">${button('known',T('已經會了','I know it')+`<small>${T('今天不學，'+E.KNOWN_CHECK_DAYS+' 天後確認','Skip today, check in '+E.KNOWN_CHECK_DAYS+' days')}</small>`)}${button('next',T('還不會，我要學','Not yet, teach me')+`<small>${T('等一下會考你','You will be tested soon')}</small>`,'primary')}</div>`;
+  const status=`${kind} · ${T('還有','')} ${left} ${T('張','left')}`,top=topHtml(status,E.lookBack(run.queue,run.i).length>0);
+  if(c.t==='learn')return pageTop(status)+`<div class="panel us-card">${chips(v)}${full(v)}</div>${ask()}${pageRow(E.lookBack(run.queue,run.i).length>0,'learn')}`;
   const toJa=direction(c)==='zh-ja';
   const hint=run.hint?`<p class="us-kana" lang="ja">${esc(v.kana.slice(0,1))}${'○'.repeat(Math.max(0,[...v.kana].length-1))}</p>`:'';
   const front=toJa?`<p class="us-prompt">${esc(mean(v))}</p>${hint}`:`<p class="us-word" lang="ja">${esc(headword(v))}</p>`;
@@ -272,7 +288,7 @@ function render(){
 const go=s=>{screen=s;run=null;notice='';restoreText=null;state=load();render();save();scrollTo(0,0);};
 const acts={
   start:b=>{notice='';start(b.dataset.part);scrollTo(0,0);},home:()=>go('home'),units:()=>go('units'),settings:()=>go('settings'),guide:()=>document.querySelector('.tabs button[data-view="guide"]').click(),
-  next:()=>{run.undo=null;advance();},known,undo,back:()=>look(1),toknown:changeToKnown,tolearn:changeToLearn,forward:()=>look(-1),return:()=>{run.look=null;render();},hint:()=>{run.hint=true;const i=root.querySelector('#usType');if(i)run.typed=i.value;render();},
+  next:()=>choose('learn'),known:()=>choose('known'),undo,back:()=>look(1),forward:()=>{if(run.look!==null)return look(-1);if(card().t==='learn'){run.undo=null;advance();}},return:()=>{run.look=null;render();},hint:()=>{run.hint=true;const i=root.querySelector('#usType');if(i)run.typed=i.value;render();},
   show:()=>{run.shown=true;render();},check,giveup:()=>{run.shown=true;run.typed='—';run.result='wrong';render();},
   again:()=>answer('again'),slow:()=>answer('slow'),good:()=>answer('good'),
   say:b=>{const v=byId.get(b.dataset.id);speak(v.kana);},sayex:b=>speak(exampleOf.get(b.dataset.id).japanese,state.settings.sentenceRate),
@@ -299,7 +315,8 @@ document.addEventListener('keydown',e=>{
   if(e.target.id==='usType'){if(e.key==='Enter'){e.preventDefault();check();}return;}
   if(/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName))return;
   if(e.key==='ArrowLeft'){e.preventDefault();return look(1);}
-  if(run.look!==null){if(e.key==='ArrowRight'){e.preventDefault();look(-1);}return;}
+  if(e.key==='ArrowRight'){e.preventDefault();return acts.forward();}
+  if(run.look!==null)return;
   const c=card(),key={'1':'again','2':'slow','3':'good'}[e.key];
   if(run.shown&&key){if(key==='slow'&&(c.t!=='review'||run.result==='wrong'))return;e.preventDefault();acts[key]();}
 });
