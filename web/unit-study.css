@@ -30,7 +30,7 @@
 .us-example .ja{font-size:1.15rem}
 .us-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .us-actions .us-btn{flex:1 1 30%}
-.us-actions small{display:block;font-weight:400;opacity:.85}
+.us-actions small{display:block;font-weight:400;font-size:.68rem;line-height:1.35;margin-top:2px}
 .us-again{border-color:#c58a86}
 .us-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .us-type{width:100%;max-width:420px;border:1px solid #ccd2d9;border-radius:9px;padding:12px;font-size:1.2rem;text-align:center}

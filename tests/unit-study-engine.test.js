@@ -44,6 +44,8 @@ const withScore=(r,c)=>{const s=E.empty();s.log[99]={r,c,n:0};return s;};
 // Stored data survives a round trip; damaged data falls back safely.
 {const s=E.empty();E.openDay(s,cat,5);E.learn(s,V(1),5);assert.deepStrictEqual(E.normalize(JSON.parse(JSON.stringify(s))),JSON.parse(JSON.stringify(s)));
  for(const bad of [null,7,{},{version:9},{version:1,words:{x:1,V000001:{s:99,d:1}},plan:{day:1}}])assert.deepStrictEqual(Object.keys(E.normalize(bad).words),[]);}
+// Example sentence speed: older stored speeds move to the slower ones, anything unknown to the default.
+for(const [a,b] of [[.65,.55],[.5,.45],['0.8',.75],['1',1],[.55,.55],['x',.55],[undefined,.55]])assert.strictEqual(E.normalize({version:1,settings:{sentenceRate:a}}).settings.sentenceRate,b);
 // The study day turns over at 04:00 local time.
 assert.strictEqual(E.dayOf(new Date(2026,11,26,3,59)),E.dayOf(new Date(2026,11,25,12)));
 assert.strictEqual(E.dayOf(new Date(2026,11,26,4,1)),E.dayOf(new Date(2026,11,25,12))+1);

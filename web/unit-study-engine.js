@@ -26,7 +26,9 @@ const PACE=Object.freeze({
   maxPauseDays:2,
   settleDays:5        // after a lower pace, give it this long before pausing again
 });
-const DEFAULTS=Object.freeze({target:15,auto:true,maxDaily:200,mode:'flash',direction:'zh-ja',kataHint:true,maxTarget:20,sentenceRate:.65});
+const DEFAULTS=Object.freeze({target:15,auto:true,maxDaily:200,mode:'flash',direction:'zh-ja',kataHint:true,maxTarget:20,sentenceRate:.55});
+// Speeds offered for example sentences; the second row maps the first test version's speeds to the slower ones.
+const SENTENCE_RATES=Object.freeze([.45,.55,.75,1]),OLD_RATES=Object.freeze({.5:.45,.65:.55,.8:.75});
 
 // ---------- dates: local calendar day, turning over at 04:00 so late-night study counts for the day before ----------
 function dayOf(date){
@@ -70,7 +72,8 @@ function normalize(raw){
   s.mode=s.mode==='type'?'type':'flash';
   s.direction=['zh-ja','ja-zh','mix'].includes(s.direction)?s.direction:'zh-ja';
   s.kataHint=s.kataHint!==false;
-  s.sentenceRate=Math.max(.4,Math.min(1,Number(s.sentenceRate)||DEFAULTS.sentenceRate));
+  s.sentenceRate=OLD_RATES[Number(s.sentenceRate)]||Number(s.sentenceRate);
+  if(!SENTENCE_RATES.includes(s.sentenceRate))s.sentenceRate=DEFAULTS.sentenceRate;
   const plan=raw.plan&&Number.isInteger(raw.plan.day)&&['reviews','newAm','newPm','learned'].every(k=>Array.isArray(raw.plan[k]))?raw.plan:null;
   return {version:VERSION,settings:s,words,log:raw.log&&typeof raw.log==='object'?raw.log:{},
     pace:{since:Number.isInteger(raw.pace&&raw.pace.since)?raw.pace.since:null,paused:(raw.pace&&raw.pace.paused)|0,lowered:(raw.pace&&raw.pace.lowered)|0},plan};

@@ -188,7 +188,7 @@ function settingsHtml(){
   ${sel('maxDaily',T('每天總量上限（複習加新單字）','Daily limit (reviews plus new words)'),[60,90,120,150,200,250,300].map(n=>[n,n]))}
   ${sel('mode',T('作答方式','How to answer'),[['flash',T('看答案後自己評分','Reveal, then grade myself')],['type',T('輸入日文','Type the Japanese')]])}
   ${sel('direction',T('題目方向','Card direction'),[['zh-ja',T('中文 → 日文','Meaning → Japanese')],['ja-zh',T('日文 → 中文','Japanese → meaning')],['mix',T('混合','Mixed')]])}
-  ${sel('sentenceRate',T('例句朗讀速度','Example sentence speed'),[[.5,T('很慢','Very slow')],[.65,T('慢','Slow')],[.8,T('稍慢','A little slow')],[1,T('正常','Normal')]])}
+  ${sel('sentenceRate',T('例句朗讀速度','Example sentence speed'),[[.45,T('很慢','Very slow')],[.55,T('慢','Slow')],[.75,T('稍慢','A little slow')],[1,T('正常','Normal')]])}
   ${check('kataHint',T('片假名旁顯示平假名','Show hiragana for katakana'))}
   </div><p class="muted">${T('每天的新單字從明天開始變更；今天已排好的不變。','A new daily number starts tomorrow; today\'s plan stays as it is.')}</p></div>
   <div class="panel us-panel us-backup"><h2>${T('備份','Backup')}</h2><p>${T('進度只存在這個瀏覽器。備份包含單元學習，以及這個 App 原有的練習進度。','Progress is stored only in this browser. A backup holds unit study and the app\'s existing practice progress.')}</p>
