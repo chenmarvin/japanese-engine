@@ -185,6 +185,34 @@ function sessionWork(state,part){
     retest:p.learned.filter(id=>p.newAm.includes(id)&&!(p.retested||[]).includes(id))};
 }
 
+// ---------- extra practice ----------
+// Today's difficult words (missed or slow). Practising them again is free: it never touches the score or a review date.
+function noteHard(state,id){const p=state.plan;if(!Array.isArray(p.hard))p.hard=[];if(!p.hard.includes(id))p.hard.push(id);}
+function hardWords(state){const p=state.plan;return Array.isArray(p.hard)?p.hard.filter(id=>state.words[id]&&!(state.words[id].k&&!state.words[id].a)):[];}
+// Extra new words once the day's work is finished: once a day until there is a score, twice with a good one.
+const EXTRA=Object.freeze({words:5,maxPerDay:2,maxBeforeScore:1,minRate:.85});
+function sessionSize(state,part){const w=sessionWork(state,part);return w.reviews.length+w.fresh.length+w.retest.length;}
+function extraOffer(state,catalog){
+  const p=state.plan,used=p.extra|0,sc=score(state,p.day),scored=sc.answers>=PACE.minAnswers;
+  const tomorrow=dueIds(state,p.day+1,catalog.unitOf).length+EXTRA.words+state.settings.target;
+  const reason=sessionSize(state,'am')||sessionSize(state,'pm')?'unfinished':!nextNew(state,catalog,1).length?'none':
+    scored&&sc.rate<EXTRA.minRate?'score':used>=(scored?EXTRA.maxPerDay:EXTRA.maxBeforeScore)?'limit':tomorrow>state.settings.maxDaily?'load':null;
+  return {ok:reason===null,reason,used,rate:sc.rate};
+}
+// Adds the words to the evening, so stopping part-way keeps the rest there.
+function addExtra(state,catalog){
+  if(!extraOffer(state,catalog).ok)return [];
+  const p=state.plan,ids=nextNew(state,catalog,EXTRA.words);
+  p.newPm.push(...ids);p.extra=(p.extra|0)+1;
+  return ids;
+}
+// The evening retest needs a gap after the morning's new words to be worth doing.
+const RETEST_GAP_HOURS=3;
+function retestTooSoon(state,now){
+  const at=Number(state.plan.amAt)||0;
+  return sessionWork(state,'pm').retest.length>0&&at>0&&now>=at&&now-at<RETEST_GAP_HOURS*3600000;
+}
+
 // Cards the learner may look back at, newest first, one per word. Looking back must not give away an answer, so it leaves out
 // the word on screen, words not yet tested after their first look, and words that return within the next few cards.
 const LOOK_AHEAD=5;
@@ -221,5 +249,5 @@ function unitStatus(state,unit){
 }
 
 return Object.freeze({VERSION,UNIT_SIZE,OFFSETS,STEPS,LEVELS,PACE,DEFAULTS,KNOWN_CHECK_DAYS,dayOf,isMorning,levelOf,buildUnits,empty,normalize,clampTarget,
-  learn,markKnown,unmarkKnown,review,isDone,dueIds,score,decidePace,openDay,nextNew,replaceKnown,sessionWork,lookBack,overview,unitStatus});
+  learn,markKnown,unmarkKnown,review,isDone,dueIds,score,decidePace,openDay,nextNew,replaceKnown,sessionWork,EXTRA,RETEST_GAP_HOURS,noteHard,hardWords,extraOffer,addExtra,retestTooSoon,lookBack,overview,unitStatus});
 });

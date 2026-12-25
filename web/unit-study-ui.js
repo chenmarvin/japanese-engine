@@ -47,14 +47,16 @@ const full=v=>`<p class="us-word" lang="ja">${esc(headword(v))}</p>${reading(v)}
 // retry (a missed card again; never counts).
 function start(part){
   E.openDay(state,catalog,today());save();
-  const w=E.sessionWork(state,part),queue=[...shuffle([...w.reviews.map(id=>({t:'review',id})),...w.retest.map(id=>({t:'retest',id}))])];
+  if(part==='extra'){E.addExtra(state,catalog);save();part='pm';}
+  const hard=part==='hard',w=hard?{reviews:[],retest:[],fresh:[]}:E.sessionWork(state,part);
+  const queue=hard?shuffle(E.hardWords(state)).map(id=>({t:'extra',id})):[...shuffle([...w.reviews.map(id=>({t:'review',id})),...w.retest.map(id=>({t:'retest',id}))])];
   for(let i=0;i<w.fresh.length;i+=5){
     const g=w.fresh.slice(i,i+5);
     queue.push(...g.map(id=>({t:'learn',id})),...shuffle(g).map(id=>({t:'quiz',id})));
   }
   queue.push(...shuffle(w.fresh).map(id=>({t:'final',id})));
   if(!queue.length)return;
-  run={part,queue,i:0,shown:false,hint:false,typed:'',result:null,msg:'',r:0,c:0,learned:0,undo:null,look:null,dirs:{}};
+  run={part,queue,i:0,shown:false,hint:false,typed:'',result:null,msg:'',r:0,c:0,learned:0,x:0,xc:0,undo:null,look:null,dirs:{}};
   screen='session';render();
 }
 const card=()=>run.queue[run.i];
@@ -64,7 +66,7 @@ function direction(c){
   return run.dirs[c.id+c.t]||(run.dirs[c.id+c.t]=Math.random()<.5?'zh-ja':'ja-zh');
 }
 const typing=c=>state.settings.mode==='type'&&c.t!=='learn'&&direction(c)==='zh-ja';
-function snapshot(){run.undo={state:JSON.stringify(state),queue:run.queue.slice(),i:run.i,r:run.r,c:run.c,learned:run.learned};}
+function snapshot(){run.undo={state:JSON.stringify(state),queue:run.queue.slice(),i:run.i,r:run.r,c:run.c,x:run.x,xc:run.xc,learned:run.learned};}
 function advance(){run.i++;Object.assign(run,{look:null,shown:false,hint:false,typed:'',result:null,msg:''});if(run.i>=run.queue.length){screen='done';}render();}
 function answer(grade){
   const c=card();
@@ -74,6 +76,9 @@ function answer(grade){
   if(c.t==='review'){E.review(state,c.id,grade,day);run.r++;if(grade!=='again')run.c++;}
   else if(c.t==='quiz'||(c.t==='retry'&&c.from==='quiz')){if(grade!=='again'&&!state.words[c.id]){E.learn(state,c.id,day);run.learned++;}}
   else if(c.t==='retest'){(state.plan.retested||(state.plan.retested=[])).push(c.id);}
+  else if(c.t==='extra'){run.x++;if(grade!=='again')run.xc++;}
+  if(grade!=='good'&&run.part!=='hard')E.noteHard(state,c.id);
+  if(run.part==='am')state.plan.amAt=Date.now();
   if(grade==='again')run.queue.splice(Math.min(run.queue.length,run.i+5),0,{t:'retry',id:c.id,from:c.from||c.t});
   save();advance();
 }
@@ -112,7 +117,7 @@ function changeToLearn(){
 }
 function undo(){
   if(!run||!run.undo)return;const u=run.undo;
-  state=E.normalize(JSON.parse(u.state));Object.assign(run,{queue:u.queue,i:u.i,r:u.r,c:u.c,learned:u.learned,undo:null,look:null,shown:false,hint:false,typed:'',result:null,msg:''});
+  state=E.normalize(JSON.parse(u.state));Object.assign(run,{queue:u.queue,i:u.i,r:u.r,c:u.c,x:u.x,xc:u.xc,learned:u.learned,undo:null,look:null,shown:false,hint:false,typed:'',result:null,msg:''});
   screen='session';save();render();
 }
 let sameMeaning=null;
@@ -166,7 +171,7 @@ const navHtml=()=>card().t==='learn'?'':`<div class="us-nav">${button('undo','�
 function sessionHtml(){return run.look===null?cardHtml()+navHtml():lookHtml();}
 function cardHtml(){
   const c=card(),v=byId.get(c.id),left=run.queue.length-run.i;
-  const kind={review:T('複習','Review'),learn:T('新單字','New word'),quiz:T('剛學的，想得起來嗎？','Just learned: recall it'),final:T('本節最後檢查','End-of-session check'),retest:T('今天早上的新單字','This morning\'s new word'),retry:T('再試一次','Try again')}[c.t];
+  const kind={review:T('複習','Review'),learn:T('新單字','New word'),quiz:T('剛學的，想得起來嗎？','Just learned: recall it'),final:T('本節最後檢查','End-of-session check'),retest:T('今天早上的新單字','This morning\'s new word'),retry:T('再試一次','Try again'),extra:T('難字練習，不計分','Extra practice, not scored')}[c.t];
   const status=`${kind} · ${T('還有','')} ${left} ${T('張','left')}`,top=topHtml(status,E.lookBack(run.queue,run.i).length>0);
   if(c.t==='learn')return pageTop(status)+`<div class="panel us-card">${chips(v)}${full(v)}</div>${ask()}${pageRow(E.lookBack(run.queue,run.i).length>0,'learn')}`;
   const toJa=direction(c)==='zh-ja';
@@ -185,11 +190,23 @@ function cardHtml(){
   return top+`<div class="panel us-card">${chips(v)}${msg}${full(v)}</div><div class="us-actions">${acts}</div>`;
 }
 function doneHtml(){
+  const n=E.hardWords(state).length,again=n?button('start',T('再練習今天的難字','Practise today\'s difficult words')+` (${n})`,'','data-part="hard"'):'';
+  if(run.part==='hard')return `<div class="panel us-card"><p class="us-big">${T('難字練習完成','Extra practice finished')}</p><p>${T('第一次就記得','Remembered first time')}: ${run.xc} / ${run.x}</p><p class="muted">${T('這些答案不影響正確率和複習日期。','These answers do not change your score or review dates.')}</p></div><div class="us-actions">${again}${button('home',T('回到總覽','Back to overview'),'primary')}</div>`;
   const rate=run.r?Math.round(run.c/run.r*100)+'%':'—';
-  return `<div class="panel us-card"><p class="us-big">${T('這一節完成了','Session finished')}</p><p>${T('複習','Reviews')}: ${run.r} · ${T('記得','remembered')}: ${rate}</p><p>${T('新學的單字','New words learned')}: ${run.learned}</p>${run.part==='am'?`<p class="muted">${T('晚上再回來：會再考一次今天早上的新單字。','Come back this evening: this morning\'s new words are tested once more.')}</p>`:''}</div><div class="us-actions">${button('undo','↺ '+T('取消上個答案','Undo last answer'),'',run.undo?'':'disabled')}${button('home',T('回到總覽','Back to overview'),'primary')}</div>`;
+  return `<div class="panel us-card"><p class="us-big">${T('這一節完成了','Session finished')}</p><p>${T('複習','Reviews')}: ${run.r} · ${T('記得','remembered')}: ${rate}</p><p>${T('新學的單字','New words learned')}: ${run.learned}</p>${run.part==='am'?`<p class="muted">${T('晚上再回來：會再考一次今天早上的新單字。','Come back this evening: this morning\'s new words are tested once more.')}</p>`:''}</div><div class="us-actions">${button('undo','↺ '+T('取消上個答案','Undo last answer'),'',run.undo?'':'disabled')}${again}${button('home',T('回到總覽','Back to overview'),'primary')}</div>`;
 }
 
 // ---------- overview ----------
+let soon=false;
+function extraHtml(){
+  const n=E.hardWords(state).length,o=E.extraOffer(state,catalog),rate=o.rate===null?'':Math.round(o.rate*100)+'%';
+  if(!n&&(o.reason==='unfinished'||o.reason==='none'))return '';
+  const why={limit:T('今天的額外新單字已經學完了，明天再繼續。','You have used today\'s extra new words. Carry on tomorrow.'),
+    score:T(`最近的複習正確率是 ${rate}，達到 85% 才能多學新單字。先把學過的記牢。`,`Your recent review score is ${rate}. Extra new words open at 85%, so make the ones you have stick first.`),
+    load:T('明天的複習已經很多，今天先不要再加新單字。','Tomorrow already has many reviews, so no extra new words today.')}[o.reason];
+  return `<div class="panel us-panel"><h2>${T('想多練習？','Want more practice?')}</h2><div class="us-row">${n?button('start',T('再練習今天的難字','Practise today\'s difficult words')+` (${n})`,'','data-part="hard"'):''}${o.ok?button('start',T('多學 '+E.EXTRA.words+' 個新單字','Learn '+E.EXTRA.words+' more new words'),'','data-part="extra"'):''}</div>${n?`<p class="muted">${T('難字練習不影響正確率和複習日期，想練幾次都可以。','Practising difficult words does not change your score or review dates. Do it as often as you like.')}</p>`:''}${o.ok?`<p class="muted">${T('每多學一個新單字，之後最多會有 8 次複習。','Each extra word brings up to 8 reviews later.')}</p>`:''}${why?`<p class="muted">${why}</p>`:''}</div>`;
+}
+const soonHtml=()=>`<div class="panel us-panel" role="alert"><h2>${T('要不要晚一點再做？','Do this a little later?')}</h2><p>${T(`早上的新單字才學不到 ${E.RETEST_GAP_HOURS} 小時。隔久一點再考，記憶效果更好。`,`You learned this morning's words less than ${E.RETEST_GAP_HOURS} hours ago. A longer gap before the retest helps you remember them.`)}</p><div class="us-row">${button('later',T('晚一點再做','Later'),'primary')}${button('startnow',T('還是現在開始','Start now anyway'))}</div></div>`;
 function reasonText(p){
   const n=p.newAm.length+p.newPm.length,rate=p.rate===null?'':Math.round(p.rate*100)+'%';
   return {
@@ -216,7 +233,7 @@ function homeHtml(){
   +(notice?`<div class="panel us-panel" role="status">${notice}</div>`:'')
   +(o.started?'':`<div class="panel us-panel"><h2>${T('第一次使用？','New here?')}</h2><p>${T('先花兩分鐘看使用說明，了解每天怎麼做最有效。','Take two minutes to read how to use the app and what to do each day.')}</p>${button('guide',T('看使用說明','Read how to use it'))}</div>`)
   +`<div class="panel us-panel"><p style="margin:0">${reasonText(p)}</p></div>
-  <div class="us-sessions">${box('am',T('早上','Morning'),am,morning)}${box('pm',T('晚上','Evening'),pm,!morning)}</div>
+  ${soon?soonHtml():''}<div class="us-sessions">${box('am',T('早上','Morning'),am,morning)}${box('pm',T('晚上','Evening'),pm,!morning)}</div>${extraHtml()}
   <div class="panel us-panel"><h2>${T('未來 7 天到期的複習','Reviews due in the next 7 days')}</h2><div class="us-week">${o.forecast.map((n,i)=>`<div><small>${i?names[(wd+i)%7]:T('今天','Today')}</small><strong>${n}</strong></div>`).join('')}</div></div>
   <div class="panel us-panel"><h2>${T('學過的單字','Words started')}: ${o.started} / ${o.total}</h2><div class="us-levels">${E.LEVELS.map(l=>{const x=o.levels[l];return `<div class="us-level"><strong>${l}</strong><div class="us-bar"><span style="width:${(x.started/x.total*100).toFixed(2)}%"></span></div><span>${x.started} / ${x.total}</span></div>`;}).join('')}</div>
   <p class="muted">${T('其中已知','Marked as known')}: ${o.known} · ${T('記得 60 天以上','Remembered for 60+ days')}: ${o.strong} · ${T('全部複習完成','All reviews finished')}: ${o.done}</p>
@@ -285,9 +302,9 @@ function render(){
   root.innerHTML=screen==='session'?sessionHtml():screen==='done'?doneHtml():screen==='units'?unitsHtml():screen==='settings'?settingsHtml():homeHtml();
   if(screen==='session'){const f=root.querySelector('#usType')||root.querySelector('.us-actions .primary');if(f)f.focus({preventScroll:true});}
 }
-const go=s=>{screen=s;run=null;notice='';restoreText=null;state=load();render();save();scrollTo(0,0);};
+const go=s=>{soon=false;screen=s;run=null;notice='';restoreText=null;state=load();render();save();scrollTo(0,0);};
 const acts={
-  start:b=>{notice='';start(b.dataset.part);scrollTo(0,0);},home:()=>go('home'),units:()=>go('units'),settings:()=>go('settings'),guide:()=>document.querySelector('.tabs button[data-view="guide"]').click(),
+  start:b=>{notice='';if(b.dataset.part==='pm'&&E.retestTooSoon(state,Date.now())){soon=true;render();const w=root.querySelector('[role=alert]');if(w)w.scrollIntoView({block:'nearest'});return;}soon=false;start(b.dataset.part);scrollTo(0,0);},startnow:()=>{soon=false;start('pm');scrollTo(0,0);},later:()=>{soon=false;render();},home:()=>go('home'),units:()=>go('units'),settings:()=>go('settings'),guide:()=>document.querySelector('.tabs button[data-view="guide"]').click(),
   next:()=>choose('learn'),known:()=>choose('known'),undo,back:()=>look(1),forward:()=>{if(run.look!==null)return look(-1);if(card().t==='learn'){run.undo=null;advance();}},return:()=>{run.look=null;render();},hint:()=>{run.hint=true;const i=root.querySelector('#usType');if(i)run.typed=i.value;render();},
   show:()=>{run.shown=true;render();},check,giveup:()=>{run.shown=true;run.typed='—';run.result='wrong';render();},
   again:()=>answer('again'),slow:()=>answer('slow'),good:()=>answer('good'),

@@ -50,6 +50,15 @@ for(const [a,b] of [[.65,.55],[.5,.45],['0.8',.75],['1',1],[.55,.55],['x',.55],[
 {const q=[...'abc'].map(id=>({t:'learn',id})).concat([...'bca'].map(id=>({t:'quiz',id})),[...'defgh'].map(id=>({t:'review',id})),[...'abc'].map(id=>({t:'final',id})));
  const see=i=>E.lookBack(q,i).map(k=>q[k].id).join('');
  assert.deepStrictEqual([see(0),see(2),see(3),see(5),see(6),see(8)],['','ba','','cb','cb','ed']);}
+// Extra practice: difficult words change nothing; extra new words need a finished day, a good score and a light tomorrow.
+{const s=E.empty();E.openDay(s,cat,50);assert.strictEqual(E.extraOffer(s,cat).reason,'unfinished');assert.deepStrictEqual(E.addExtra(s,cat),[]);
+ const finish=()=>{[...s.plan.newAm,...s.plan.newPm].forEach(id=>E.learn(s,id,50));s.plan.retested=s.plan.newAm.slice();};finish();
+ E.noteHard(s,V(1));E.noteHard(s,V(1));E.noteHard(s,V(400));assert.deepStrictEqual(E.hardWords(s),[V(1)]);
+ assert.deepStrictEqual(E.addExtra(s,cat),[16,17,18,19,20].map(V));assert.strictEqual(E.sessionWork(s,'pm').fresh.length,5);finish();
+ assert.strictEqual(E.extraOffer(s,cat).reason,'limit');s.log[49]={r:100,c:90,n:0};assert.strictEqual(E.addExtra(s,cat).length,5);finish();
+ assert.strictEqual(E.extraOffer(s,cat).reason,'limit');s.plan.extra=0;s.log[49].c=84;assert.strictEqual(E.extraOffer(s,cat).reason,'score');
+ s.log[49].c=90;s.settings.maxDaily=40;assert.strictEqual(E.extraOffer(s,cat).reason,'load');
+ s.plan.retested=[];s.plan.amAt=1e12;assert(E.retestTooSoon(s,1e12+2.9*36e5));assert(!E.retestTooSoon(s,1e12+3*36e5));}
 // The study day turns over at 04:00 local time.
 assert.strictEqual(E.dayOf(new Date(2026,11,26,3,59)),E.dayOf(new Date(2026,11,25,12)));
 assert.strictEqual(E.dayOf(new Date(2026,11,26,4,1)),E.dayOf(new Date(2026,11,25,12))+1);
