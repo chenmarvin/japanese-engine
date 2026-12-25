@@ -114,7 +114,7 @@ function sessionHtml(){
   const c=card(),v=byId.get(c.id),left=run.queue.length-run.i;
   const kind={review:T('複習','Review'),learn:T('新單字','New word'),quiz:T('剛學的，想得起來嗎？','Just learned: recall it'),final:T('本節最後檢查','End-of-session check'),retest:T('今天早上的新單字','This morning\'s new word'),retry:T('再試一次','Try again')}[c.t];
   const top=`<div class="us-top">${button('home',T('結束','Stop'))}<span class="muted" aria-live="polite">${kind} · ${T('還有','')} ${left} ${T('張','left')}</span>${button('undo',T('上一題','Undo'),'',run.undo?'':'disabled')}</div>`;
-  if(c.t==='learn')return top+`<div class="panel us-card">${chips(v)}${full(v)}</div><div class="us-actions">${button('known',T('我已經會了','I already know this'))}${button('next',T('下一個','Next'),'primary')}</div>`;
+  if(c.t==='learn')return top+`<div class="panel us-card">${chips(v)}${full(v)}</div><p class="us-ask">${T('這個字你會嗎？','Do you know this word?')}</p><div class="us-actions">${button('known',T('已經會了','I know it')+`<small>${T('今天不學，'+E.KNOWN_CHECK_DAYS+' 天後確認','Skip today, check in '+E.KNOWN_CHECK_DAYS+' days')}</small>`)}${button('next',T('還不會，我要學','Not yet, teach me')+`<small>${T('等一下會考你','You will be tested soon')}</small>`,'primary')}</div>`;
   const toJa=direction(c)==='zh-ja';
   const hint=run.hint?`<p class="us-kana" lang="ja">${esc(v.kana.slice(0,1))}${'○'.repeat(Math.max(0,[...v.kana].length-1))}</p>`:'';
   const front=toJa?`<p class="us-prompt">${esc(mean(v))}</p>${hint}`:`<p class="us-word" lang="ja">${esc(headword(v))}</p>`;
@@ -122,7 +122,7 @@ function sessionHtml(){
     if(typing(c))return top+`<div class="panel us-card">${chips(v)}${front}<label class="muted" for="usType">${T('輸入日文（漢字或假名）','Type the Japanese (kanji or kana)')}</label><input id="usType" class="us-type" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(run.typed)}"><p class="us-msg" role="status">${run.msg}</p></div><div class="us-actions">${button('hint',T('提示','Hint'))}${button('giveup',T('不知道','I don\'t know'))}${button('check',T('檢查','Check'),'primary')}</div>`;
     return top+`<div class="panel us-card">${chips(v)}${front}</div><div class="us-actions">${toJa?button('hint',T('提示','Hint')):''}${button('show',T('看答案','Show answer'),'primary')}</div>`;
   }
-  const gap=g=>{const w=state.words[c.id];if(c.t!=='review'||!w)return '';const s=g==='again'?0:g==='slow'?w.s:w.s+1;return `<small>${s>=E.STEPS.length?T('完成','finished'):T(E.STEPS[s]+' 天後',E.STEPS[s]+(E.STEPS[s]===1?' day':' days'))}</small>`;};
+  const gap=g=>{const w=state.words[c.id];if(c.t!=='review'||!w)return `<small>${g==='again'?T('等一下再考一次','Tested again soon'):T('繼續','Continue')}</small>`;const s=g==='again'?0:g==='slow'?w.s:w.s+1;return `<small>${s>=E.STEPS.length?T('完成','finished'):T(E.STEPS[s]+' 天後',E.STEPS[s]+(E.STEPS[s]===1?' day':' days'))}</small>`;};
   const msg=run.result==='right'?`<p class="us-msg ok" role="status">${T('答對了','Correct')}</p>`:run.result==='wrong'?`<p class="us-msg no" role="status">${T('你的答案','Your answer')}: ${esc(run.typed)}</p>`:'';
   const graded=c.t==='review';
   let acts;

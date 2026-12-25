@@ -63,3 +63,5 @@
 .ug-table th,.ug-table td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid #e4e7eb}
 .ug-table thead th{color:#53606e;font-size:.88rem}
 .ug-table tbody th{min-width:5.5rem}
+.us-ask{text-align:center;font-weight:700;margin:14px 0 0}
+.us-top>.us-btn{flex-shrink:0;white-space:nowrap}

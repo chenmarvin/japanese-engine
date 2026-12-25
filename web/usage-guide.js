@@ -19,7 +19,7 @@ function render(){
   root.innerHTML=
   section('start',H('快速開始','Quick start'),list('ol',[
     G('打開「單元」，按現在這個時段的「開始」。','Open Units and press Start on the session marked "now".'),
-    G('看新單字：讀出聲音，聽發音，看例句。','Look at each new word: say it aloud, play the sound and read the example.'),
+    G('看新單字：讀出聲音，聽發音，看例句。還不熟就按「還不會，我要學」，等一下會考你。','Look at each new word: say it aloud, play the sound and read the example. If it is new to you, press "Not yet, teach me" and you will be tested on it soon.'),
     G('出現中文時，先自己說出日文，再按「看答案」。','When you see a meaning, say the Japanese first, then press Show answer.'),
     G('誠實選「忘了」、「想很久」或「記得」。App 會依此安排下次複習。','Choose Forgot, Slow or Got it honestly. The app uses this to plan the next review.'),
     G('晚上再回來做第二節，隔天重複。','Come back in the evening for the second session, then repeat the next day.')
@@ -48,7 +48,8 @@ function render(){
   ])+`<p>${G(`前 ${P.minAnswers} 次複習之前不會調整。目前設定是每天 ${s.target} 個。`,`Nothing changes until you have answered ${P.minAnswers} reviews. Your setting is now ${s.target} a day.`)}</p>`
    :`<p>${G(`你已關閉自動調整，所以固定每天 ${s.target} 個。`,`Automatic adjustment is off, so you get ${s.target} a day.`)}</p>`)
   +section('known',H('已經會的單字','Words you already know'),list('ul',[
-    G('學習時按「我已經會了」，App 會換下一個新單字給你。','While learning, press "I already know this" and the app gives you the next new word instead.'),
+    G('新單字出現時按「已經會了」，今天就不學這個字，App 會換另一個新單字給你。','When a new word appears, press "I know it" to skip it today; the app gives you another new word instead.'),
+    G('猶豫的話，選「還不會，我要學」。漢字看得懂但讀不出來，也算還不會。','If you hesitate, choose "Not yet, teach me". Understanding the kanji without knowing the reading also counts as not yet.'),
     G('也可以在「單元列表」先標記單字或整個單元，這樣開始得更快。','Or open All units and mark words, or a whole unit, before you start. This is the fastest way to skip the basics.'),
     G(`標記的單字在 ${E.KNOWN_CHECK_DAYS} 天後會確認一次。只標記讀音和意思都確定的字。`,`Each marked word is checked after ${E.KNOWN_CHECK_DAYS} days. Mark only words whose reading and meaning you are sure of.`)
   ]))
