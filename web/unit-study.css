@@ -65,6 +65,6 @@
 .ug-table tbody th{min-width:5.5rem}
 .us-ask{text-align:center;font-weight:700;margin:14px 0 0}
 .us-top>.us-btn{flex-shrink:0;white-space:nowrap}
-.us-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.us-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
 .us-nav .us-btn{font-size:.88rem;background:transparent}
 .us-look{background:#f7f8fa;border-style:dashed}

@@ -77,15 +77,38 @@ function answer(grade){
   if(grade==='again')run.queue.splice(Math.min(run.queue.length,run.i+5),0,{t:'retry',id:c.id,from:c.from||c.t});
   save();advance();
 }
+// The choice on a new-word page is not an answer: it can be changed by going back to that page, so there is nothing to undo.
 function known(){
-  const id=card().id;snapshot();
+  const id=card().id;
   E.markKnown(state,id,state.plan.day);
   const next=E.replaceKnown(state,catalog,id);
-  if(next){run.queue=run.queue.map((c,i)=>i>=run.i&&c.id===id?{...c,id:next}:c);}
+  if(next)run.queue=run.queue.map((c,i)=>i>=run.i&&c.id===id?{...c,id:next}:c);
   else run.queue=run.queue.filter((c,i)=>i<run.i||c.id!==id);
+  run.queue.splice(run.i,0,{t:'known',id});run.i++;run.undo=null;
   save();
   if(run.i>=run.queue.length)screen='done';
   render();
+}
+// From an earlier page: "not yet" becomes "I know it". Its tests go to the next new word, which is shown next.
+function changeToKnown(){
+  const k=E.lookBack(run.queue,run.i)[run.look],id=run.queue[k].id;
+  E.markKnown(state,id,state.plan.day);
+  const next=E.replaceKnown(state,catalog,id);
+  run.queue[k]={t:'known',id};
+  if(next){run.queue=run.queue.map((c,i)=>i>run.i&&c.id===id?{...c,id:next}:c);run.queue.splice(run.i+1,0,{t:'learn',id:next});}
+  else run.queue=run.queue.filter((c,i)=>i<=run.i||c.id!==id);
+  run.undo=null;save();render();
+}
+// From an earlier page: "I know it" becomes "not yet". The word joins this session's tests.
+function changeToLearn(){
+  const k=E.lookBack(run.queue,run.i)[run.look],id=run.queue[k].id;
+  E.unmarkKnown(state,id);
+  (run.part==='am'?state.plan.newAm:state.plan.newPm).push(id);
+  run.queue[k]={t:'learn',id};
+  let at=run.queue.findIndex((c,i)=>i>run.i&&c.t==='quiz');
+  if(at<0)at=Math.min(run.queue.length,run.i+3);
+  run.queue.splice(at,0,{t:'quiz',id});run.queue.push({t:'final',id});
+  run.undo=null;save();run.look=null;render();
 }
 function undo(){
   if(!run||!run.undo)return;const u=run.undo;
@@ -117,16 +140,18 @@ function look(step){
   if(to>=n)return;
   run.look=to<0?null:to;render();
 }
+const topHtml=(status,back)=>`<div class="us-top">${button('back','← '+T('上一張','Back'),'us-back',back?'':'disabled')}<span class="muted" aria-live="polite">${status}</span>${button('home',T('結束','Stop'))}</div>`;
 function lookHtml(){
-  const cards=E.lookBack(run.queue,run.i),v=byId.get(run.queue[cards[run.look]].id);
-  return `<div class="us-top">${button('home',T('結束','Stop'))}<span class="muted" aria-live="polite">${T('回頭看，不影響評分','Looking back: your answers do not change')}</span></div><div class="panel us-card us-look">${chips(v)}${full(v)}</div><div class="us-actions">${button('back','← '+T('上一張','Back'),'',run.look+1<cards.length?'':'disabled')}${button('forward',T('下一張','Forward')+' →','',run.look?'':'disabled')}${button('return',T('回到目前的卡片','Return to current card'),'primary')}</div>`;
+  const cards=E.lookBack(run.queue,run.i),c=run.queue[cards[run.look]],v=byId.get(c.id),w=state.words[c.id];
+  const change=c.t==='learn'&&!w?button('toknown',T('改成：已經會了','Change to: I know it')):c.t==='known'&&w&&w.k?button('tolearn',T('改成：還不會','Change to: Not yet')):'';
+  return topHtml(T('回頭看','Looking back'),run.look+1<cards.length)+`<div class="panel us-card us-look">${chips(v)}${full(v)}</div><div class="us-actions">${change}${button('forward',T('下一張','Forward')+' →','primary')}</div>${run.look?`<div class="us-nav">${button('return',T('直接回到目前的卡片','Return to the current card'))}</div>`:''}`;
 }
-const navHtml=()=>`<div class="us-nav">${button('back','← '+T('上一張','Back'),'',E.lookBack(run.queue,run.i).length?'':'disabled')}${button('undo','↺ '+T('取消上個答案','Undo last answer'),'',run.undo?'':'disabled')}</div>`;
+const navHtml=()=>card().t==='learn'?'':`<div class="us-nav">${button('undo','↺ '+T('取消上個答案','Undo last answer'),'',run.undo?'':'disabled')}</div>`;
 function sessionHtml(){return run.look===null?cardHtml()+navHtml():lookHtml();}
 function cardHtml(){
   const c=card(),v=byId.get(c.id),left=run.queue.length-run.i;
   const kind={review:T('複習','Review'),learn:T('新單字','New word'),quiz:T('剛學的，想得起來嗎？','Just learned: recall it'),final:T('本節最後檢查','End-of-session check'),retest:T('今天早上的新單字','This morning\'s new word'),retry:T('再試一次','Try again')}[c.t];
-  const top=`<div class="us-top">${button('home',T('結束','Stop'))}<span class="muted" aria-live="polite">${kind} · ${T('還有','')} ${left} ${T('張','left')}</span></div>`;
+  const top=topHtml(`${kind} · ${T('還有','')} ${left} ${T('張','left')}`,E.lookBack(run.queue,run.i).length>0);
   if(c.t==='learn')return top+`<div class="panel us-card">${chips(v)}${full(v)}</div><p class="us-ask">${T('這個字你會嗎？','Do you know this word?')}</p><div class="us-actions">${button('known',T('已經會了','I know it')+`<small>${T('今天不學，'+E.KNOWN_CHECK_DAYS+' 天後確認','Skip today, check in '+E.KNOWN_CHECK_DAYS+' days')}</small>`)}${button('next',T('還不會，我要學','Not yet, teach me')+`<small>${T('等一下會考你','You will be tested soon')}</small>`,'primary')}</div>`;
   const toJa=direction(c)==='zh-ja';
   const hint=run.hint?`<p class="us-kana" lang="ja">${esc(v.kana.slice(0,1))}${'○'.repeat(Math.max(0,[...v.kana].length-1))}</p>`:'';
@@ -247,7 +272,7 @@ function render(){
 const go=s=>{screen=s;run=null;notice='';restoreText=null;state=load();render();save();scrollTo(0,0);};
 const acts={
   start:b=>{notice='';start(b.dataset.part);scrollTo(0,0);},home:()=>go('home'),units:()=>go('units'),settings:()=>go('settings'),guide:()=>document.querySelector('.tabs button[data-view="guide"]').click(),
-  next:()=>{snapshot();advance();},known,undo,back:()=>look(1),forward:()=>look(-1),return:()=>{run.look=null;render();},hint:()=>{run.hint=true;const i=root.querySelector('#usType');if(i)run.typed=i.value;render();},
+  next:()=>{run.undo=null;advance();},known,undo,back:()=>look(1),toknown:changeToKnown,tolearn:changeToLearn,forward:()=>look(-1),return:()=>{run.look=null;render();},hint:()=>{run.hint=true;const i=root.querySelector('#usType');if(i)run.typed=i.value;render();},
   show:()=>{run.shown=true;render();},check,giveup:()=>{run.shown=true;run.typed='—';run.result='wrong';render();},
   again:()=>answer('again'),slow:()=>answer('slow'),good:()=>answer('good'),
   say:b=>{const v=byId.get(b.dataset.id);speak(v.kana);},sayex:b=>speak(exampleOf.get(b.dataset.id).japanese,state.settings.sentenceRate),

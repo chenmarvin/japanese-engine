@@ -37,8 +37,8 @@ function render(){
     [H('想很久','Slow'),G('答對了，但超過約 5 秒，或不太確定。','Right, but it took more than about 5 seconds or you were unsure.'),G('同樣的間隔再一次。','The same gap once more.')],
     [H('記得','Got it'),G('很快就答對，讀音也正確。','Right and quick, including the reading.'),G('進到下一個較長的間隔。','The next, longer gap.')]
   ])+`<p>${G('不確定時選「想很久」。評分太寬鬆，單字會太晚回來，反而容易忘記。','If in doubt, choose Slow. Grading too kindly brings words back too late, and you forget them.')}</p>`
-   +`<p>${G('新單字和晚上的再考只有「忘了」和「記得」。按錯了可以用「取消上個答案」重做那一題。','New words and the evening retest have only Forgot and Got it. Pressed the wrong one? "Undo last answer" lets you redo that card.')}</p>`
-   +`<p>${G('想再看前面的單字，按「上一張」。這只是回頭看，不會改變評分。馬上要考的單字會跳過，以免先看到答案。','To see earlier words again, press Back. It is only for looking and changes no answers. Words you are about to be tested on are skipped, so you do not see the answer first.')}</p>`)
+   +`<p>${G('考新單字時只有「忘了」和「記得」。按錯了可以用「取消上個答案」重做那一題。','Tests of new words have only Forgot and Got it. Pressed the wrong one? "Undo last answer" lets you redo that card.')}</p>`
+   +`<p>${G('想再看前面的單字，按左上角的「上一張」。學新單字時可以隨意來回看，也可以改變「已經會了」或「還不會」的選擇。考試時，馬上要考的單字會跳過，以免先看到答案。','To see earlier words again, press Back at the top left. While learning new words you can go back and forth freely, and change your choice of "I know it" or "Not yet". During a test, words you are about to be tested on are skipped, so you do not see the answer first.')}</p>`)
   +section('gaps',H('單字什麼時候會回來','When words come back'),
     `<p>${G(`一直答對的單字，會在學習後第 ${gaps} 天複習，之後就完成了。`,`A word you keep getting right is reviewed ${gaps} days after you learned it. Then it is finished.`)}</p><p>${G('每個單字各自計算。忘了一個字，不會影響同單元的其他字。','Each word has its own dates. Missing one word does not affect the rest of its unit.')}</p>`)
   +section('pace',H('為什麼新單字的數量會變','Why the number of new words changes'),s.auto?table([H('你的情況','Your situation'),H('新單字','New words')],[
