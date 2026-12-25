@@ -54,7 +54,7 @@ function start(part){
   }
   queue.push(...shuffle(w.fresh).map(id=>({t:'final',id})));
   if(!queue.length)return;
-  run={part,queue,i:0,shown:false,hint:false,typed:'',result:null,msg:'',r:0,c:0,learned:0,undo:null,dirs:{}};
+  run={part,queue,i:0,shown:false,hint:false,typed:'',result:null,msg:'',r:0,c:0,learned:0,undo:null,look:null,dirs:{}};
   screen='session';render();
 }
 const card=()=>run.queue[run.i];
@@ -65,7 +65,7 @@ function direction(c){
 }
 const typing=c=>state.settings.mode==='type'&&c.t!=='learn'&&direction(c)==='zh-ja';
 function snapshot(){run.undo={state:JSON.stringify(state),queue:run.queue.slice(),i:run.i,r:run.r,c:run.c,learned:run.learned};}
-function advance(){run.i++;Object.assign(run,{shown:false,hint:false,typed:'',result:null,msg:''});if(run.i>=run.queue.length){screen='done';}render();}
+function advance(){run.i++;Object.assign(run,{look:null,shown:false,hint:false,typed:'',result:null,msg:''});if(run.i>=run.queue.length){screen='done';}render();}
 function answer(grade){
   const c=card();
   // The day can turn over (04:00) in the middle of a session: the session keeps its own day.
@@ -89,7 +89,7 @@ function known(){
 }
 function undo(){
   if(!run||!run.undo)return;const u=run.undo;
-  state=E.normalize(JSON.parse(u.state));Object.assign(run,{queue:u.queue,i:u.i,r:u.r,c:u.c,learned:u.learned,undo:null,shown:false,hint:false,typed:'',result:null,msg:''});
+  state=E.normalize(JSON.parse(u.state));Object.assign(run,{queue:u.queue,i:u.i,r:u.r,c:u.c,learned:u.learned,undo:null,look:null,shown:false,hint:false,typed:'',result:null,msg:''});
   screen='session';save();render();
 }
 let sameMeaning=null;
@@ -110,10 +110,23 @@ function check(){
   }
   run.shown=true;render();
 }
-function sessionHtml(){
+// Looking back only shows earlier cards again; it never changes an answer or a date.
+function look(step){
+  const n=E.lookBack(run.queue,run.i).length,input=root.querySelector('#usType');if(input)run.typed=input.value;
+  const to=(run.look===null?-1:run.look)+step;
+  if(to>=n)return;
+  run.look=to<0?null:to;render();
+}
+function lookHtml(){
+  const cards=E.lookBack(run.queue,run.i),v=byId.get(run.queue[cards[run.look]].id);
+  return `<div class="us-top">${button('home',T('結束','Stop'))}<span class="muted" aria-live="polite">${T('回頭看，不影響評分','Looking back: your answers do not change')}</span></div><div class="panel us-card us-look">${chips(v)}${full(v)}</div><div class="us-actions">${button('back','← '+T('上一張','Back'),'',run.look+1<cards.length?'':'disabled')}${button('forward',T('下一張','Forward')+' →','',run.look?'':'disabled')}${button('return',T('回到目前的卡片','Return to current card'),'primary')}</div>`;
+}
+const navHtml=()=>`<div class="us-nav">${button('back','← '+T('上一張','Back'),'',E.lookBack(run.queue,run.i).length?'':'disabled')}${button('undo','↺ '+T('取消上個答案','Undo last answer'),'',run.undo?'':'disabled')}</div>`;
+function sessionHtml(){return run.look===null?cardHtml()+navHtml():lookHtml();}
+function cardHtml(){
   const c=card(),v=byId.get(c.id),left=run.queue.length-run.i;
   const kind={review:T('複習','Review'),learn:T('新單字','New word'),quiz:T('剛學的，想得起來嗎？','Just learned: recall it'),final:T('本節最後檢查','End-of-session check'),retest:T('今天早上的新單字','This morning\'s new word'),retry:T('再試一次','Try again')}[c.t];
-  const top=`<div class="us-top">${button('home',T('結束','Stop'))}<span class="muted" aria-live="polite">${kind} · ${T('還有','')} ${left} ${T('張','left')}</span>${button('undo',T('上一題','Undo'),'',run.undo?'':'disabled')}</div>`;
+  const top=`<div class="us-top">${button('home',T('結束','Stop'))}<span class="muted" aria-live="polite">${kind} · ${T('還有','')} ${left} ${T('張','left')}</span></div>`;
   if(c.t==='learn')return top+`<div class="panel us-card">${chips(v)}${full(v)}</div><p class="us-ask">${T('這個字你會嗎？','Do you know this word?')}</p><div class="us-actions">${button('known',T('已經會了','I know it')+`<small>${T('今天不學，'+E.KNOWN_CHECK_DAYS+' 天後確認','Skip today, check in '+E.KNOWN_CHECK_DAYS+' days')}</small>`)}${button('next',T('還不會，我要學','Not yet, teach me')+`<small>${T('等一下會考你','You will be tested soon')}</small>`,'primary')}</div>`;
   const toJa=direction(c)==='zh-ja';
   const hint=run.hint?`<p class="us-kana" lang="ja">${esc(v.kana.slice(0,1))}${'○'.repeat(Math.max(0,[...v.kana].length-1))}</p>`:'';
@@ -132,7 +145,7 @@ function sessionHtml(){
 }
 function doneHtml(){
   const rate=run.r?Math.round(run.c/run.r*100)+'%':'—';
-  return `<div class="panel us-card"><p class="us-big">${T('這一節完成了','Session finished')}</p><p>${T('複習','Reviews')}: ${run.r} · ${T('記得','remembered')}: ${rate}</p><p>${T('新學的單字','New words learned')}: ${run.learned}</p>${run.part==='am'?`<p class="muted">${T('晚上再回來：會再考一次今天早上的新單字。','Come back this evening: this morning\'s new words are tested once more.')}</p>`:''}</div><div class="us-actions">${button('undo',T('上一題','Undo'),'',run.undo?'':'disabled')}${button('home',T('回到總覽','Back to overview'),'primary')}</div>`;
+  return `<div class="panel us-card"><p class="us-big">${T('這一節完成了','Session finished')}</p><p>${T('複習','Reviews')}: ${run.r} · ${T('記得','remembered')}: ${rate}</p><p>${T('新學的單字','New words learned')}: ${run.learned}</p>${run.part==='am'?`<p class="muted">${T('晚上再回來：會再考一次今天早上的新單字。','Come back this evening: this morning\'s new words are tested once more.')}</p>`:''}</div><div class="us-actions">${button('undo','↺ '+T('取消上個答案','Undo last answer'),'',run.undo?'':'disabled')}${button('home',T('回到總覽','Back to overview'),'primary')}</div>`;
 }
 
 // ---------- overview ----------
@@ -234,7 +247,7 @@ function render(){
 const go=s=>{screen=s;run=null;notice='';restoreText=null;state=load();render();save();scrollTo(0,0);};
 const acts={
   start:b=>{notice='';start(b.dataset.part);scrollTo(0,0);},home:()=>go('home'),units:()=>go('units'),settings:()=>go('settings'),guide:()=>document.querySelector('.tabs button[data-view="guide"]').click(),
-  next:()=>{snapshot();advance();},known,undo,hint:()=>{run.hint=true;const i=root.querySelector('#usType');if(i)run.typed=i.value;render();},
+  next:()=>{snapshot();advance();},known,undo,back:()=>look(1),forward:()=>look(-1),return:()=>{run.look=null;render();},hint:()=>{run.hint=true;const i=root.querySelector('#usType');if(i)run.typed=i.value;render();},
   show:()=>{run.shown=true;render();},check,giveup:()=>{run.shown=true;run.typed='—';run.result='wrong';render();},
   again:()=>answer('again'),slow:()=>answer('slow'),good:()=>answer('good'),
   say:b=>{const v=byId.get(b.dataset.id);speak(v.kana);},sayex:b=>speak(exampleOf.get(b.dataset.id).japanese,state.settings.sentenceRate),
@@ -260,6 +273,8 @@ document.addEventListener('keydown',e=>{
   if(screen!=='session'||!run||document.querySelector('#unitsView').hidden||e.isComposing||e.keyCode===229||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.target.id==='usType'){if(e.key==='Enter'){e.preventDefault();check();}return;}
   if(/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName))return;
+  if(e.key==='ArrowLeft'){e.preventDefault();return look(1);}
+  if(run.look!==null){if(e.key==='ArrowRight'){e.preventDefault();look(-1);}return;}
   const c=card(),key={'1':'again','2':'slow','3':'good'}[e.key];
   if(run.shown&&key){if(key==='slow'&&(c.t!=='review'||run.result==='wrong'))return;e.preventDefault();acts[key]();}
 });

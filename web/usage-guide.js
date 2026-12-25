@@ -37,7 +37,8 @@ function render(){
     [H('想很久','Slow'),G('答對了，但超過約 5 秒，或不太確定。','Right, but it took more than about 5 seconds or you were unsure.'),G('同樣的間隔再一次。','The same gap once more.')],
     [H('記得','Got it'),G('很快就答對，讀音也正確。','Right and quick, including the reading.'),G('進到下一個較長的間隔。','The next, longer gap.')]
   ])+`<p>${G('不確定時選「想很久」。評分太寬鬆，單字會太晚回來，反而容易忘記。','If in doubt, choose Slow. Grading too kindly brings words back too late, and you forget them.')}</p>`
-   +`<p>${G('新單字和晚上的再考只有「忘了」和「記得」。按錯了可以用「上一題」取消最後一個答案。','New words and the evening retest have only Forgot and Got it. Pressed the wrong one? Undo takes back your last answer.')}</p>`)
+   +`<p>${G('新單字和晚上的再考只有「忘了」和「記得」。按錯了可以用「取消上個答案」重做那一題。','New words and the evening retest have only Forgot and Got it. Pressed the wrong one? "Undo last answer" lets you redo that card.')}</p>`
+   +`<p>${G('想再看前面的單字，按「上一張」。這只是回頭看，不會改變評分。馬上要考的單字會跳過，以免先看到答案。','To see earlier words again, press Back. It is only for looking and changes no answers. Words you are about to be tested on are skipped, so you do not see the answer first.')}</p>`)
   +section('gaps',H('單字什麼時候會回來','When words come back'),
     `<p>${G(`一直答對的單字，會在學習後第 ${gaps} 天複習，之後就完成了。`,`A word you keep getting right is reviewed ${gaps} days after you learned it. Then it is finished.`)}</p><p>${G('每個單字各自計算。忘了一個字，不會影響同單元的其他字。','Each word has its own dates. Missing one word does not affect the rest of its unit.')}</p>`)
   +section('pace',H('為什麼新單字的數量會變','Why the number of new words changes'),s.auto?table([H('你的情況','Your situation'),H('新單字','New words')],[
@@ -62,7 +63,7 @@ function render(){
     G('「題目方向」選「混合」：同時練習看懂和說出來。','Card direction, Mixed: practises both understanding and producing the word.'),
     G('「片假名旁顯示平假名」：熟悉片假名後可以關閉。','Show hiragana for katakana: turn it off once katakana is easy for you.'),
     G('「例句朗讀速度」：預設是慢；聽習慣後可以逐步調快。','Example sentence speed: slow by default. Raise it step by step as your listening improves.'),
-    G('電腦鍵盤：Enter 按下深色按鈕；看到答案後，1 是忘了，2 是想很久，3 是記得。','Keyboard: Enter presses the dark button. Once the answer is showing, 1 is Forgot, 2 is Slow and 3 is Got it.')
+    G('電腦鍵盤：Enter 按下深色按鈕；看到答案後，1 是忘了，2 是想很久，3 是記得。向左鍵是上一張。','Keyboard: Enter presses the dark button. Once the answer is showing, 1 is Forgot, 2 is Slow and 3 is Got it. The left arrow goes back.')
   ]))
   +section('backup',H('保護你的進度','Keep your progress safe'),`<p><strong>${G('進度只存在這台裝置的這個瀏覽器。清除瀏覽資料會刪除進度，換裝置也不會自動同步。','Progress is stored only in this browser on this device. Clearing browsing data deletes it, and it does not sync to other devices.')}</strong></p>`+list('ul',[
     G('每週一次：「單元」→「設定與備份」→「下載備份」。','Once a week: Units, then Settings and backup, then Download backup.'),

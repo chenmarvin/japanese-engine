@@ -46,6 +46,10 @@ const withScore=(r,c)=>{const s=E.empty();s.log[99]={r,c,n:0};return s;};
  for(const bad of [null,7,{},{version:9},{version:1,words:{x:1,V000001:{s:99,d:1}},plan:{day:1}}])assert.deepStrictEqual(Object.keys(E.normalize(bad).words),[]);}
 // Example sentence speed: older stored speeds move to the slower ones, anything unknown to the default.
 for(const [a,b] of [[.65,.55],[.5,.45],['0.8',.75],['1',1],[.55,.55],['x',.55],[undefined,.55]])assert.strictEqual(E.normalize({version:1,settings:{sentenceRate:a}}).settings.sentenceRate,b);
+// Looking back: free while learning; in a test it hides the current word, untested words and words that return soon.
+{const q=[...'abc'].map(id=>({t:'learn',id})).concat([...'bca'].map(id=>({t:'quiz',id})),[...'defgh'].map(id=>({t:'review',id})),[...'abc'].map(id=>({t:'final',id})));
+ const see=i=>E.lookBack(q,i).map(k=>q[k].id).join('');
+ assert.deepStrictEqual([see(0),see(2),see(3),see(5),see(6),see(8)],['','ba','','cb','cb','ed']);}
 // The study day turns over at 04:00 local time.
 assert.strictEqual(E.dayOf(new Date(2026,11,26,3,59)),E.dayOf(new Date(2026,11,25,12)));
 assert.strictEqual(E.dayOf(new Date(2026,11,26,4,1)),E.dayOf(new Date(2026,11,25,12))+1);

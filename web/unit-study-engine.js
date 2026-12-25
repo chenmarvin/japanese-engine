@@ -185,6 +185,16 @@ function sessionWork(state,part){
     retest:p.learned.filter(id=>p.newAm.includes(id)&&!(p.retested||[]).includes(id))};
 }
 
+// Cards the learner may look back at, newest first, one per word. Looking back must not give away an answer, so it leaves out
+// the word on screen, words not yet tested after their first look, and words that return within the next few cards.
+const LOOK_AHEAD=5;
+function lookBack(queue,i){
+  const now=queue[i],out=[],seen=new Set([now.id]);
+  if(now.t!=='learn')queue.slice(i+1).forEach((c,k)=>{if(k<LOOK_AHEAD||c.t==='quiz'||(c.t==='retry'&&c.from==='quiz'))seen.add(c.id);});
+  for(let k=i-1;k>=0;k--)if(!seen.has(queue[k].id)){seen.add(queue[k].id);out.push(k);}
+  return out;
+}
+
 // ---------- overview ----------
 function overview(state,catalog,day){
   const levels={};
@@ -211,5 +221,5 @@ function unitStatus(state,unit){
 }
 
 return Object.freeze({VERSION,UNIT_SIZE,OFFSETS,STEPS,LEVELS,PACE,DEFAULTS,KNOWN_CHECK_DAYS,dayOf,isMorning,levelOf,buildUnits,empty,normalize,clampTarget,
-  learn,markKnown,unmarkKnown,review,isDone,dueIds,score,decidePace,openDay,nextNew,replaceKnown,sessionWork,overview,unitStatus});
+  learn,markKnown,unmarkKnown,review,isDone,dueIds,score,decidePace,openDay,nextNew,replaceKnown,sessionWork,lookBack,overview,unitStatus});
 });
