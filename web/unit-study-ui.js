@@ -160,13 +160,14 @@ function homeHtml(){
   const when=n=>{const d=new Date((p.day+Math.ceil(n/target))*86400000);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');};
   return (saveFailed?`<div class="panel us-panel" role="alert">${T('瀏覽器無法儲存進度，請先不要在這裡學習。','This browser is not saving progress. Do not study here yet.')}</div>`:'')
   +(notice?`<div class="panel us-panel" role="status">${notice}</div>`:'')
+  +(o.started?'':`<div class="panel us-panel"><h2>${T('第一次使用？','New here?')}</h2><p>${T('先花兩分鐘看使用說明，了解每天怎麼做最有效。','Take two minutes to read how to use the app and what to do each day.')}</p>${button('guide',T('看使用說明','Read how to use it'))}</div>`)
   +`<div class="panel us-panel"><p style="margin:0">${reasonText(p)}</p></div>
   <div class="us-sessions">${box('am',T('早上','Morning'),am,morning)}${box('pm',T('晚上','Evening'),pm,!morning)}</div>
   <div class="panel us-panel"><h2>${T('未來 7 天到期的複習','Reviews due in the next 7 days')}</h2><div class="us-week">${o.forecast.map((n,i)=>`<div><small>${i?names[(wd+i)%7]:T('今天','Today')}</small><strong>${n}</strong></div>`).join('')}</div></div>
   <div class="panel us-panel"><h2>${T('學過的單字','Words started')}: ${o.started} / ${o.total}</h2><div class="us-levels">${E.LEVELS.map(l=>{const x=o.levels[l];return `<div class="us-level"><strong>${l}</strong><div class="us-bar"><span style="width:${(x.started/x.total*100).toFixed(2)}%"></span></div><span>${x.started} / ${x.total}</span></div>`;}).join('')}</div>
   <p class="muted">${T('其中已知','Marked as known')}: ${o.known} · ${T('記得 60 天以上','Remembered for 60+ days')}: ${o.strong} · ${T('全部複習完成','All reviews finished')}: ${o.done}</p>
   <p>${basic>0?`${T('以每天 '+target+' 個計算，N5 和 N4 約在','At '+target+' a day you would have started all N5 and N4 words by about')} <strong>${when(basic)}</strong>${T(' 學完一輪；',' and ')}`:''}${T('全部單字約在','all words by about')} <strong>${when(o.unseen)}</strong>${T('。','.')}</p></div>
-  <div class="us-row">${button('units',T('單元列表','All units'))}${button('settings',T('設定與備份','Settings and backup'))}</div>`;
+  <div class="us-row">${button('units',T('單元列表','All units'))}${button('settings',T('設定與備份','Settings and backup'))}${o.started?button('guide',T('使用說明','How to use')):''}</div>`;
 }
 function unitsHtml(){
   const list=catalog.units.filter(u=>u.level===openLevel),u=openUnit&&catalog.units[openUnit-1];
@@ -231,7 +232,7 @@ function render(){
 }
 const go=s=>{screen=s;run=null;notice='';restoreText=null;state=load();render();save();scrollTo(0,0);};
 const acts={
-  start:b=>{notice='';start(b.dataset.part);scrollTo(0,0);},home:()=>go('home'),units:()=>go('units'),settings:()=>go('settings'),
+  start:b=>{notice='';start(b.dataset.part);scrollTo(0,0);},home:()=>go('home'),units:()=>go('units'),settings:()=>go('settings'),guide:()=>document.querySelector('.tabs button[data-view="guide"]').click(),
   next:()=>{snapshot();advance();},known,undo,hint:()=>{run.hint=true;const i=root.querySelector('#usType');if(i)run.typed=i.value;render();},
   show:()=>{run.shown=true;render();},check,giveup:()=>{run.shown=true;run.typed='—';run.result='wrong';render();},
   again:()=>answer('again'),slow:()=>answer('slow'),good:()=>answer('good'),

@@ -4508,4 +4508,5 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **What:** a Units / 單元 tab on the local branch `feature/unit-study-test`: units of 10 (N5, N4, N3; each word in one unit), reviews 1, 3, 7, 14, 30, 60, 120 and 240 days after learning, morning and evening sessions with an evening retest, an adaptive number of new words (starts at 15), "I know it" marking, and backup/restore.
 - **Files:** `web/unit-study-engine.js` (pure scheduling), `web/unit-study-ui.js`, `web/unit-study.css`, `tests/unit-study-engine.test.js`, `scripts/build-test-page.js` (one self-contained HTML file for trying a branch).
 - **Storage:** its own key, `japanese-engine-unit-study-v1`. The existing Practice, Learn and Progress data, scheduling and Master Vocabulary are unchanged.
+- **Guide:** `web/usage-guide.js`, a How to use / 使用說明 tab in the three display languages; its figures come from the engine and the learner's settings.
 - **Open:** owner trial; version, merge, tag and Pages update each need owner approval.
