@@ -27,7 +27,7 @@ addEventListener('storage',e=>{if(e.key===STUDY_KEY&&!run){state=load();if(!docu
 // ---------- helpers ----------
 const button=(act,label,cls='',attrs='')=>`<button type="button" class="us-btn ${cls}" data-act="${act}" ${attrs}>${label}</button>`;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-function speak(text){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.9;speechSynthesis.speak(u);}catch(_){}}
+function speak(text,rate=.9){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=rate;speechSynthesis.speak(u);}catch(_){}}
 const canSpeak=typeof speechSynthesis!=='undefined';
 function reading(v){
   const h=headword(v),kata=state.settings.kataHint&&/[\u30A1-\u30F6]/.test(v.kana)?hira(v.kana):'';
@@ -188,6 +188,7 @@ function settingsHtml(){
   ${sel('maxDaily',T('每天總量上限（複習加新單字）','Daily limit (reviews plus new words)'),[60,90,120,150,200,250,300].map(n=>[n,n]))}
   ${sel('mode',T('作答方式','How to answer'),[['flash',T('看答案後自己評分','Reveal, then grade myself')],['type',T('輸入日文','Type the Japanese')]])}
   ${sel('direction',T('題目方向','Card direction'),[['zh-ja',T('中文 → 日文','Meaning → Japanese')],['ja-zh',T('日文 → 中文','Japanese → meaning')],['mix',T('混合','Mixed')]])}
+  ${sel('sentenceRate',T('例句朗讀速度','Example sentence speed'),[[.5,T('很慢','Very slow')],[.65,T('慢','Slow')],[.8,T('稍慢','A little slow')],[1,T('正常','Normal')]])}
   ${check('kataHint',T('片假名旁顯示平假名','Show hiragana for katakana'))}
   </div><p class="muted">${T('每天的新單字從明天開始變更；今天已排好的不變。','A new daily number starts tomorrow; today\'s plan stays as it is.')}</p></div>
   <div class="panel us-panel us-backup"><h2>${T('備份','Backup')}</h2><p>${T('進度只存在這個瀏覽器。備份包含單元學習，以及這個 App 原有的練習進度。','Progress is stored only in this browser. A backup holds unit study and the app\'s existing practice progress.')}</p>
@@ -236,7 +237,7 @@ const acts={
   next:()=>{snapshot();advance();},known,undo,hint:()=>{run.hint=true;const i=root.querySelector('#usType');if(i)run.typed=i.value;render();},
   show:()=>{run.shown=true;render();},check,giveup:()=>{run.shown=true;run.typed='—';run.result='wrong';render();},
   again:()=>answer('again'),slow:()=>answer('slow'),good:()=>answer('good'),
-  say:b=>{const v=byId.get(b.dataset.id);speak(v.kana);},sayex:b=>speak(exampleOf.get(b.dataset.id).japanese),
+  say:b=>{const v=byId.get(b.dataset.id);speak(v.kana);},sayex:b=>speak(exampleOf.get(b.dataset.id).japanese,state.settings.sentenceRate),
   level:b=>{openLevel=b.dataset.level;openUnit=null;render();},
   unit:b=>{openUnit=Number(b.dataset.n);render();root.querySelector('#usUnit').scrollIntoView({block:'nearest'});},
   mark:b=>{E.markKnown(state,b.dataset.id,today());E.replaceKnown(state,catalog,b.dataset.id);save();render();},

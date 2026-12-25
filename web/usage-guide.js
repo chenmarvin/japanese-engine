@@ -60,6 +60,7 @@ function render(){
     G('「輸入日文」：比較慢，但能看出讀音是否真的記得。適合用電腦學習時。','Type the Japanese: slower, but it shows whether you really know the reading. Best on a computer.'),
     G('「題目方向」選「混合」：同時練習看懂和說出來。','Card direction, Mixed: practises both understanding and producing the word.'),
     G('「片假名旁顯示平假名」：熟悉片假名後可以關閉。','Show hiragana for katakana: turn it off once katakana is easy for you.'),
+    G('「例句朗讀速度」：預設是慢；聽習慣後可以逐步調快。','Example sentence speed: slow by default. Raise it step by step as your listening improves.'),
     G('電腦鍵盤：Enter 按下深色按鈕；看到答案後，1 是忘了，2 是想很久，3 是記得。','Keyboard: Enter presses the dark button. Once the answer is showing, 1 is Forgot, 2 is Slow and 3 is Got it.')
   ]))
   +section('backup',H('保護你的進度','Keep your progress safe'),`<p><strong>${G('進度只存在這台裝置的這個瀏覽器。清除瀏覽資料會刪除進度，換裝置也不會自動同步。','Progress is stored only in this browser on this device. Clearing browsing data deletes it, and it does not sync to other devices.')}</strong></p>`+list('ul',[
