@@ -4511,5 +4511,6 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Kanji beside kana:** `web/data/unit-kanji-forms.js`, JMdict spellings for words kept in kana; used only in Units, Master Vocabulary unchanged, owner review pending.
 - **Extra practice:** today's difficult words (never changes score or dates), 5 extra new words after a finished day (needs an 85% score and a light next day), and a reminder when the evening starts within 3 hours of the morning.
 - **Guide:** `web/usage-guide.js`, a How to use / 使用說明 tab in the three display languages; its figures come from the engine and the learner's settings.
-- **Merge:** requested by the owner on 2026-12-26. Package version and page labels stay at v3.30.0.
-- **Open:** owner review of the added kanji forms; version, tag, GitHub Release and Pages update each need owner approval.
+- **Merge:** requested by the owner on 2026-12-26. Merged as `dfbc388` (PR #136); PR and main CI pass.
+- **Version 3.40.0 (owner approval 2026-12-26, "Approve"):** `package.json`, the three page labels and `tests/v340-version-identity.test.js` (replaces the v3.30 test, listed in `docs/development/retired-tests.md`). The same approval covers the GitHub Pages update.
+- **Open:** owner review of the added kanji forms; tag `v3.40.0` and the GitHub Release need owner approval.
