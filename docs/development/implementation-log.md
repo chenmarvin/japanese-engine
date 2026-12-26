@@ -4644,3 +4644,9 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 
 - On `2453cb9`: local verifier 15/15 (serial suite included); CI run 51921116310 passes, 464/464.
 - Release PR #140. Merge, tag, GitHub Release and the Pages update need owner approval.
+
+## v3.50.1 released (2026-12-26)
+
+- **Merge (owner "approve"):** PR #140 as `8511c50`, after CI passed on `b282b1e`. Main CI run 51922331937 passes, 464/464.
+- **Tag, release and Pages (owner "approve"):** annotated tag `v3.50.1` on `8511c50`; GitHub Release published with `docs/releases/v3.50.1.md`; `gh-pages` `dafa43b` holds `web/` at the tag plus `.nojekyll`. The live page shows v3.50.1; the page and the eight other files checked are identical to the tag.
+- No owner sheet is open.
