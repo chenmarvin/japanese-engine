@@ -11,6 +11,7 @@ The JMdict files are the property of the Electronic Dictionary Research and Deve
 - `web/data/v190-source-snapshot-006.js` (Source006, records SHA-256 `ca60f107…6473ea`);
 - `web/data/v170-risk-jmdict-evidence.json`;
 - the candidate, selection and draft modules that read those snapshots;
+- `web/data/unit-kanji-forms.js` (kanji spellings shown in Units);
 - the Master Vocabulary entries whose `sourceRef` names Source005 or Source006.
 
 That JMdict-derived material is distributed under CC BY-SA 4.0. Learning content written for this project (glosses, Traditional Chinese and English translations, Core Examples, usage notes and Help topics) has been edited and ratified by the project owner.
