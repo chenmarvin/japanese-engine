@@ -25,7 +25,24 @@
   ['V003631','en','bean; pea; soybean','bean; legume (including peas and soybeans)','V260-HEADWORD-SHEET-003#27'],
   ['V003631','zh-TW','豆子','豆子；豆類','V260-HEADWORD-SHEET-003#27'],
   // F26-005 (AC-F26-005-01): accepted on the correction sheet.
-  ['V005017','zh-TW','麻煩；費事','麻煩；費事；（將棋、圍棋等的）步數','V260-CORRECTION-SHEET-001#1']
+  ['V005017','zh-TW','麻煩；費事','麻煩；費事；（將棋、圍棋等的）步數','V260-CORRECTION-SHEET-001#1'],
+  // Owner notes on the Units kanji review (2026-12-26), verbatim.
+  ['V000530','zh-TW','叔叔；伯伯；中年男性','伯父；叔叔；舅舅；姑丈；姨丈（依親屬關係而異）；中年男性','UNIT-KANJI-SHEET-001#2'],
+  ['V000532','zh-TW','阿姨；伯母；中年女性','姑姑；阿姨；伯母；嬸嬸；舅媽（依親屬關係而異）；中年女性','UNIT-KANJI-SHEET-001#1'],
+  ['V000636','en','receive (humble)','to receive; to eat or drink (humble)','UNIT-KANJI-SHEET-002#34'],
+  ['V001048','en','awful','awful; terrible; severe; cruel; excessive','UNIT-KANJI-SHEET-002#60'],
+  ['V001080','en','extent','extent; degree; approximately; about','UNIT-KANJI-SHEET-002#62'],
+  ['V001081','en','mostly','almost; nearly; mostly; for the most part','UNIT-KANJI-SHEET-002#63'],
+  ['V004932','en','as expected; after all; also','as expected; after all; still; all the same','UNIT-KANJI-SHEET-002#87'],
+  ['V005069','en','forever; for as long as one likes','forever; indefinitely; for as long as something continues','UNIT-KANJI-SHEET-002#89'],
+  ['V005482','en','as it is; unchanged; right away','as it is; unchanged; without alteration; directly (without an intervening step)','UNIT-KANJI-SHEET-001#53'],
+  ['V005589','en','moreover; furthermore; and yet','moreover; furthermore; what\'s more; on top of that','UNIT-KANJI-SHEET-001#57'],
+  ['V005648','en','to trip; to stumble; to fail','to trip; to stumble; to run into difficulty; to suffer a setback','UNIT-KANJI-SHEET-002#132'],
+  ['V005707','en','going to the trouble of; expressly; on purpose','specially; expressly; to go to the trouble of doing something','UNIT-KANJI-SHEET-002#149'],
+  ['V005735','zh-TW','撞上；碰撞；朝……投擲（使其撞上）','使……撞上；把……撞向；朝……投擲（使其碰撞）','UNIT-KANJI-SHEET-001#88'],
+  ['V006205','en','dolphin (written 海豚)','dolphin','UNIT-KANJI-SHEET-002#159'],
+  ['V006284','en','owl (written 梟)','owl','UNIT-KANJI-SHEET-002#168'],
+  ['V006292','en','garlic (written 大蒜)','garlic','UNIT-KANJI-SHEET-002#169']
  ];
  const rows=Object.freeze(ROWS.map(([masterId,lang,from,to,ref])=>Object.freeze({masterId,lang,from,to,ref})));
  const byId={};for(const r of rows)(byId[r.masterId]=byId[r.masterId]||[]).push(r);

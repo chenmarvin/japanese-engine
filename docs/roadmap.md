@@ -412,7 +412,8 @@ Requirements: `docs/requirements/v3.50-requirements.md` (approved 2026-12-24, al
 
 - [x] Units and How to use tabs merged (PR #136, `dfbc388`).
 - [x] Version identity 3.40.0 (owner approval 2026-12-26).
-- [ ] Owner review of `web/data/unit-kanji-forms.js`: `UNIT-KANJI-SHEET-001` (forms to change or remove) and `-002` (forms to keep) issued 2026-12-26.
+- [x] Owner review of `web/data/unit-kanji-forms.js`: `UNIT-KANJI-SHEET-001` and `-002` returned 2026-12-26, 270 ACCEPT; by the notes 106 kept, 3 changed, 161 removed; 16 meaning corrections. On branch `feature/v3.50-unit-kanji-review`, not released.
+- [ ] `UNIT-KANJI-CONFIRM-SHEET-001`: 9 short usage hints worded by Claude from the owner's notes (issued 2026-12-26).
 - [x] Tag `v3.40.0` on `0926d46` (PR #137) and GitHub Release (2026-12-26).
 
 ## v3.30 — context drills, completed (released 2026-12-24)
