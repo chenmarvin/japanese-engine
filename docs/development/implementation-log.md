@@ -4570,3 +4570,13 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Guide:** the How to use tab's Practice row mentions Context drills; the text is on the sheet.
 - **Sheet:** `V350-UI-SHEET-001` issued (8 rows; `scripts/v350-ui-sheet.js`), with four screenshots in `docs/reviews/owner-sheets/V350-UI-SHEET-001/`.
 - **Tests:** `tests/v350-context-drills.test.js`, and `tests/v350-context-drills-browser.test.js` in real Chrome at phone width in the three display languages. `tests/v330-generators.test.js` no longer pins the engine script's cache number.
+
+## v3.50 — F35-004: usage notes drafted; V350-USAGE-SHEET-001 issued (2026-12-26)
+
+- **Owner:** "Yes" to preparing the usage-note sheet, 2026-12-26.
+- **Pool:** all 166 v3.30 owner notes (160 pair, 6 usage). The F28-006 keyword screen was not used, because AC-F35-004-01 asks for every note.
+- **Drafts:** 9 notes from 16 owner notes: UN000817 ばれる (見つかる), 818 焼ける (焦げる), 819 温まる (the spelling 暖まる), 820 接する (触れる), 821 生む, 822 崩す, 823 傷, 824 映える, 825 解ける (ほどく). Each uses accepted v3.30 example sentences.
+- **Not drafted, with reasons:** 107 standard confirmations, 18 translation corrections, 10 sentence or context points, 6 notes on text already live, 6 grammar points, 2 already covered by UN000685 こだわる, 1 rejected item.
+- **Grammar points:** listed in `docs/reviews/v350-grammar-points.md` for a later Help check.
+- **Sheet:** `V350-USAGE-SHEET-001` (9 rows). Nothing is learner-facing before the owner accepts it. `V350-UI-SHEET-001` is also open.
+- **Tests:** `tests/v350-usage-notes.test.js`.
