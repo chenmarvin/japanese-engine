@@ -405,7 +405,7 @@ Requirements: `docs/requirements/v3.50-requirements.md` (approved 2026-12-24, al
 - [x] F35-004 — Usage notes from the v3.30 owner notes. 9 drafts (UN000817–UN000825) from all 166 notes; `V350-USAGE-SHEET-001` returned 2026-12-26, 9 ACCEPT (4 owner rewrites); 9 notes live. Grammar points for a later Help check: `docs/reviews/v350-grammar-points.md`.
 - [x] F35-005 — Vocabulary: none (OD-5 a; Source006 used up).
 - [ ] F35-006 — Tooling: verifier on `feature/v3.50-*` (done 2026-12-26); the Pages site at release (owner approval).
-- [ ] R35-003 — Version identity 3.50.0 (needs owner approval).
+- [x] R35-003 — Version identity 3.50.0 (owner approval 2026-12-26): `package.json`, the three page labels, `tests/v350-version-identity.test.js`.
 - [ ] R35-004 — Release acceptance.
 
 ## v3.40 — unit study (released 2026-12-26)

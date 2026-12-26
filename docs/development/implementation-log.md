@@ -4588,3 +4588,9 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **`V350-USAGE-SHEET-001`:** 9 ACCEPT. UN000818, 821, 824 and 825 carry the owner's texts verbatim; the other five notes confirm the drafts. 9 notes live, 825 in total.
 - **Release notes:** drafted, `docs/releases/v3.50.0.md`.
 - **No V350 sheet is open.** The version change to 3.50.0 needs the owner's approval.
+
+## v3.50 — Version identity 3.50.0 (2026-12-26)
+
+- **Owner approval:** "Yes", 2026-12-26, for the version change only.
+- **Changed:** `package.json`, the three page labels, and `tests/v350-version-identity.test.js`, which replaces the v3.40 test (listed in `docs/development/retired-tests.md`).
+- **Still needs approval:** release acceptance (R35-004), merge, tag, GitHub Release and the Pages update.
