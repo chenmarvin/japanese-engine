@@ -4634,3 +4634,8 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **ただ:** the owner corrected Claude's draft, which wrongly limited 只 to "free of charge".
 - **Data:** `web/data/unit-kanji-label-decisions.json`; `scripts/unit-kanji-review.js build` puts the accepted texts in `web/data/unit-kanji-forms.js`.
 - No UNIT-KANJI sheet is open. Not released.
+
+## v3.50.1 — Version identity (2026-12-26)
+
+- **Owner approval:** "approve", 2026-12-26, for version 3.50.1, the release checks and the release PR without merging.
+- **Changed:** `package.json`, the three page labels, the version test (renamed to `v3501-`), release notes `docs/releases/v3.50.1.md`.

@@ -408,6 +408,12 @@ Requirements: `docs/requirements/v3.50-requirements.md` (approved 2026-12-24, al
 - [x] R35-003 — Version identity 3.50.0 (owner approval 2026-12-26): `package.json`, the three page labels, `tests/v350-version-identity.test.js`.
 - [x] R35-004 — Release acceptance (owner approval 2026-12-26): local verifier 15/15 and CI run 51914105880 (463/463) pass on `b6bfb99`; merged `a27ff40` (PR #138), tag `v3.50.0`, GitHub Release 2026-12-26.
 
+## v3.50.1 — kanji forms review (release candidate)
+
+- [x] Kanji forms, usage hints and 16 meaning corrections from the three UNIT-KANJI sheets (see v3.40 below).
+- [x] Version identity 3.50.1 (owner approval 2026-12-26): `package.json`, the three page labels, `tests/v3501-version-identity.test.js`.
+- [ ] Release acceptance (owner approval 2026-12-26). Merge, tag, GitHub Release and Pages need owner approval.
+
 ## v3.40 — unit study (released 2026-12-26)
 
 - [x] Units and How to use tabs merged (PR #136, `dfbc388`).
