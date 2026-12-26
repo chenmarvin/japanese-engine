@@ -4616,3 +4616,31 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Merge (owner "Yes"):** PR #138 as `a27ff40`, after CI run 51915211923 passed on `4bd8426`. Main CI run 51915575060 passes, 463/463.
 - **Tag, release and Pages (owner "approve"):** annotated tag `v3.50.0` on `a27ff40`; GitHub Release published with `docs/releases/v3.50.0.md`; `gh-pages` `340e889` holds `web/` at the tag plus `.nojekyll`. The live page shows v3.50.0, and the page and the eight other files checked are identical to the tag.
 - **Still open:** the kanji forms review, on `UNIT-KANJI-SHEET-001` and `-002`; the live site shows the current forms until it is done.
+
+## Unit study — kanji forms review applied (2026-12-26)
+
+- **Returned:** `UNIT-KANJI-SHEET-001` and `-002`, 270 ACCEPT, every row with a note. The notes are binding: on sheet 002, 69 of Claude's 176 KEEP recommendations became REMOVE and one became CHANGE (あんこ: 餡子).
+- **Result:** 106 forms kept, 3 changed (叔父さん／伯父さん, 叔母さん／伯母さん, 餡子), 161 removed; 109 forms remain. Decisions: `web/data/unit-kanji-decisions.json`. `scripts/unit-kanji-review.js build` generates `web/data/unit-kanji-forms.js` from them.
+- **Typed answers:** either spelling of a "／" pair is accepted. A removed form is no longer accepted.
+- **Usage hints:** the notes limit nine forms to part of the word's meaning (for example 叔母さん for relatives only). A short hint says so on cards that already show the meaning, never on the question. The wording is Claude's; it is on `UNIT-KANJI-CONFIRM-SHEET-001`.
+- **Meanings:** the notes correct 16 meanings. They are applied verbatim in `web/data/v260-master-corrections.js` (the v2.60 rule: an explicit owner note on another sheet authorizes a correction), so every tab shows them. Released Master records are unchanged.
+- **Other notes** describe ordinary usage (kana is usual, other readings) and need no change; the How to use tab already says the kanji is mainly for recognition.
+- **Tests:** `tests/unit-kanji-review.test.js` checks decisions, generated data, the meanings and seven typed cards in real Chrome. Local suite 464/464.
+- **Not released:** no version, merge or site change; these need owner approval.
+
+## Unit study — usage hints confirmed (2026-12-26)
+
+- **Returned:** `UNIT-KANJI-CONFIRM-SHEET-001`, 9 ACCEPT. Five notes rewrite the hint (おじさん, おばさん, ただ, クラブ in English only, おばあちゃん); the owner's texts are used verbatim.
+- **ただ:** the owner corrected Claude's draft, which wrongly limited 只 to "free of charge".
+- **Data:** `web/data/unit-kanji-label-decisions.json`; `scripts/unit-kanji-review.js build` puts the accepted texts in `web/data/unit-kanji-forms.js`.
+- No UNIT-KANJI sheet is open. Not released.
+
+## v3.50.1 — Version identity (2026-12-26)
+
+- **Owner approval:** "approve", 2026-12-26, for version 3.50.1, the release checks and the release PR without merging.
+- **Changed:** `package.json`, the three page labels, the version test (renamed to `v3501-`), release notes `docs/releases/v3.50.1.md`.
+
+## v3.50.1 — Release acceptance (2026-12-26)
+
+- On `2453cb9`: local verifier 15/15 (serial suite included); CI run 51921116310 passes, 464/464.
+- Release PR #140. Merge, tag, GitHub Release and the Pages update need owner approval.

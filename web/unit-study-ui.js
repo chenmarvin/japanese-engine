@@ -30,7 +30,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 function speak(text,rate=.9){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=rate;speechSynthesis.speak(u);}catch(_){}}
 const canSpeak=typeof speechSynthesis!=='undefined';
 // Every word shows its kanji and its kana. A word normally written in kana gets its kanji on a second line, or a note that it has none.
-const HAS_KANJI=/[\u4E00-\u9FFF々]/,extraKanji=globalThis.JapaneseUnitKanjiForms||{};
+const HAS_KANJI=/[\u4E00-\u9FFF々]/,extraKanji=globalThis.JapaneseUnitKanjiForms||{},kanjiSense=globalThis.JapaneseUnitKanjiSense||{};
 function kanjiOf(v){
   if(HAS_KANJI.test(headword(v)))return '';
   return extraKanji[v.id]||[v.japanese,...alternateSpellings(v).map(a=>a.spelling)].find(x=>HAS_KANJI.test(x))||'';
@@ -40,6 +40,8 @@ function kanjiLine(v,cls){
   const k=kanjiOf(v);
   return k?`<span class="${cls}"><span class="us-tag">${T('漢字','Kanji')}</span> <span lang="ja">${esc(k)}</span></span>`:`<span class="us-nokanji">${T('沒有常用的漢字寫法','No common kanji form')}</span>`;
 }
+// Some kanji forms fit only part of the word's meaning. Shown only on cards that already show the meaning.
+function senseLine(v){const s=kanjiSense[v.id];return s&&kanjiOf(v)?`<p class="us-nokanji">${esc(T(s[0],s[1]))}</p>`:'';}
 function reading(v){
   const h=headword(v),kata=state.settings.kataHint&&/[\u30A1-\u30F6]/.test(v.kana)?hira(v.kana):'';
   return (h===v.kana?'':`<p class="us-kana" lang="ja">${esc(v.kana)}</p>`)+(kata?`<p class="us-kana" lang="ja">${esc(kata)}</p>`:'')+(HAS_KANJI.test(h)?'':`<p>${kanjiLine(v,'us-kanji')}</p>`);
@@ -51,7 +53,7 @@ function example(v){
 }
 const sound=(v,withSentence)=>!canSpeak?'':`<div class="us-row" style="justify-content:center">${button('say','🔊 '+T('單字','Word'),'','data-id="'+v.id+'"')}${withSentence&&exampleOf.has(v.id)?button('sayex','🔊 '+T('例句','Sentence'),'','data-id="'+v.id+'"'):''}</div>`;
 const chips=v=>`<div class="chips" style="justify-content:center;margin:0"><span class="chip">${T('單元','Unit')} ${catalog.unitOf[v.id]}</span><span class="chip">${E.levelOf(v)}</span><span class="chip">${esc(posLabel(posOf(v)))}</span></div>`;
-const full=v=>`<p class="us-word" lang="ja">${esc(headword(v))}</p>${reading(v)}<p class="muted">${esc(v.romaji)}</p><p class="us-big">${esc(mean(v))}</p>${sound(v,true)}${example(v)}`;
+const full=v=>`<p class="us-word" lang="ja">${esc(headword(v))}</p>${reading(v)}${senseLine(v)}<p class="muted">${esc(v.romaji)}</p><p class="us-big">${esc(mean(v))}</p>${sound(v,true)}${example(v)}`;
 
 // ---------- session ----------
 // Cards: review (counts for the schedule), learn (first look), quiz and final (same-session recall), retest (evening),
@@ -149,7 +151,7 @@ function otherWord(v,text){
 function check(){
   const input=root.querySelector('#usType');run.typed=input?input.value:run.typed;
   const v=byId.get(card().id),text=norm(run.typed);if(!text)return;
-  if([v.japanese,v.kana,headword(v),kanjiOf(v),...alternateSpellings(v).map(a=>a.spelling)].some(a=>a&&norm(a)===text))run.result='right';
+  if([v.japanese,v.kana,headword(v),...kanjiOf(v).split('／'),...alternateSpellings(v).map(a=>a.spelling)].some(a=>a&&norm(a)===text))run.result='right';
   else{
     const other=otherWord(v,text);
     if(other){run.msg=T('這個字意思也對，但這題要的是另一個字，再試一次。','That word has the same meaning, but this card wants a different one. Try again.');run.hint=true;return render();}

@@ -408,11 +408,19 @@ Requirements: `docs/requirements/v3.50-requirements.md` (approved 2026-12-24, al
 - [x] R35-003 — Version identity 3.50.0 (owner approval 2026-12-26): `package.json`, the three page labels, `tests/v350-version-identity.test.js`.
 - [x] R35-004 — Release acceptance (owner approval 2026-12-26): local verifier 15/15 and CI run 51914105880 (463/463) pass on `b6bfb99`; merged `a27ff40` (PR #138), tag `v3.50.0`, GitHub Release 2026-12-26.
 
+## v3.50.1 — kanji forms review (release candidate)
+
+- [x] Kanji forms, usage hints and 16 meaning corrections from the three UNIT-KANJI sheets (see v3.40 below).
+- [x] Version identity 3.50.1 (owner approval 2026-12-26): `package.json`, the three page labels, `tests/v3501-version-identity.test.js`.
+- [x] Release acceptance (owner approval 2026-12-26): local verifier 15/15 and CI run 51921116310 (464/464) pass on `2453cb9`; release PR #140.
+- [ ] Merge, tag, GitHub Release and Pages need owner approval.
+
 ## v3.40 — unit study (released 2026-12-26)
 
 - [x] Units and How to use tabs merged (PR #136, `dfbc388`).
 - [x] Version identity 3.40.0 (owner approval 2026-12-26).
-- [ ] Owner review of `web/data/unit-kanji-forms.js`: `UNIT-KANJI-SHEET-001` (forms to change or remove) and `-002` (forms to keep) issued 2026-12-26.
+- [x] Owner review of `web/data/unit-kanji-forms.js`: `UNIT-KANJI-SHEET-001` and `-002` returned 2026-12-26, 270 ACCEPT; by the notes 106 kept, 3 changed, 161 removed; 16 meaning corrections. On branch `feature/v3.50-unit-kanji-review`, not released.
+- [x] `UNIT-KANJI-CONFIRM-SHEET-001`: 9 usage hints, returned 2026-12-26, 9 ACCEPT (5 owner rewrites), applied.
 - [x] Tag `v3.40.0` on `0926d46` (PR #137) and GitHub Release (2026-12-26).
 
 ## v3.30 — context drills, completed (released 2026-12-24)

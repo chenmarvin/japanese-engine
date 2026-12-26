@@ -17,7 +17,7 @@ const expected = 'v' + pkg.version;
 const escaped = escapeRegex(expected);
 
 assert(
-  pkg.version === '3.50.0',
+  pkg.version === '3.50.1',
   'Unapproved version identity: ' + pkg.version
 );
 

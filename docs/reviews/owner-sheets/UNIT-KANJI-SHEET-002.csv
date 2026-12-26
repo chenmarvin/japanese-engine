@@ -1,177 +1,177 @@
 ﻿sheet_id,row,master_id,jlpt,word,pos,meaning_zh_tw,meaning_en,current_kanji,recommendation,suggested_kanji,reason,owner_decision,owner_note
-UNIT-KANJI-SHEET-002,1,V000077,N5,よく,ADV,常常；很好地,often; well,良く,KEEP,,"良く fits ""well""; for ""often"" kana is usual.",,
-UNIT-KANJI-SHEET-002,2,V000152,N5,いる,V2,有；在（有生命）,exist; be (animate),居る,KEEP,,"For existing, kana is usual; 居る is mainly for recognition.",,
-UNIT-KANJI-SHEET-002,3,V000203,N5,あげる,V2,給；舉起,give; raise,上げる,KEEP,,"For giving, kana is usual; 上げる is also ""raise"".",,
-UNIT-KANJI-SHEET-002,4,V000266,N5,いい,A-i,好的,good,良い,KEEP,,良い is often read よい; it is shown here for いい.,,
-UNIT-KANJI-SHEET-002,5,V000925,N4,だいぶ,ADV,相當地,considerably,大分,KEEP,,"大分 is also read おおいた, the place name.",,
-UNIT-KANJI-SHEET-002,6,V000964,N4,つもり,N,打算；意圖,intention,積もり,KEEP,,Kana is usual; 積もり is mainly for recognition.,,
-UNIT-KANJI-SHEET-002,7,V001651,N4,みんな,N,大家；所有人,everyone; all,皆,KEEP,,皆 is also read みな.,,
-UNIT-KANJI-SHEET-002,8,V003845,N3,ただ,ADV,只；僅僅（另：ただで 免費）,only; just; merely (also ただで: free of charge),只,KEEP,,"只 is seen mostly for ""free of charge"".",,
-UNIT-KANJI-SHEET-002,9,V004627,N3,どく,V1,讓開；躲開,to step aside; to get out of the way,退く,KEEP,,退く is also read しりぞく.,,
-UNIT-KANJI-SHEET-002,10,V005270,N3,ほくろ,N,痣；黑痣,mole (on the skin); beauty mark,黒子,KEEP,,黒子 is also read くろこ.,,
-UNIT-KANJI-SHEET-002,11,V005647,N3,かかと,N,腳跟,heel,踵,KEEP,,踵 is also read きびす.,,
-UNIT-KANJI-SHEET-002,12,V006230,N3,しょうがない,A-i,沒辦法；只好如此（口語）,it can't be helped; there's nothing one can do (casual); helpless or hopeless (depending on context),仕様がない,KEEP,,仕様がない is also read しようがない.,,
-UNIT-KANJI-SHEET-002,13,V006287,N4,など,EXP,等等；之類,and so on; and the like; such as (after a list or an example),等,KEEP,,等 is also read とう.,,
-UNIT-KANJI-SHEET-002,14,V006305,N3,かむ,V1,擤（鼻涕）,to blow (one's nose),擤む,KEEP,,Useful to tell it apart from 噛む (bite).,,
-UNIT-KANJI-SHEET-002,15,V000065,N5,おいしい,A-i,好吃的；美味的,delicious; tasty,美味しい,KEEP,,,,
-UNIT-KANJI-SHEET-002,16,V000074,N5,きれい,A-na,漂亮的；乾淨的,beautiful; clean,綺麗,KEEP,,,,
-UNIT-KANJI-SHEET-002,17,V000079,N5,あまり,ADV,不太；不怎麼（常與否定搭配）,not very; not much (often with negative),余り,KEEP,,,,
-UNIT-KANJI-SHEET-002,18,V000083,N5,すぐ,ADV,馬上；立刻,immediately; soon,直ぐ,KEEP,,,,
-UNIT-KANJI-SHEET-002,19,V000085,N5,たくさん,ADV,很多；大量,a lot; many,沢山,KEEP,,,,
-UNIT-KANJI-SHEET-002,20,V000094,N5,ありがとうございます,EXP,謝謝,thank you,有難うございます,KEEP,,,,
-UNIT-KANJI-SHEET-002,21,V000096,N5,ごめんなさい,EXP,對不起,I am sorry,御免なさい,KEEP,,,,
-UNIT-KANJI-SHEET-002,22,V000098,N5,いただきます,EXP,我要開動了（用餐前）,said before eating,頂きます,KEEP,,,,
-UNIT-KANJI-SHEET-002,23,V000279,N5,まっすぐ,ADV,筆直地；一直,straight; directly,真っ直ぐ,KEEP,,,,
-UNIT-KANJI-SHEET-002,24,V000514,N5,よい,A-i,好；良好,good,良い,KEEP,,,,
-UNIT-KANJI-SHEET-002,25,V000516,N5,いかが,ADV,如何；怎麼樣（禮貌）,how; how about (polite),如何,KEEP,,,,
-UNIT-KANJI-SHEET-002,26,V000542,N5,かぶる,V1,戴（帽子等）,to wear; to put on one's head,被る,KEEP,,,,
-UNIT-KANJI-SHEET-002,27,V000574,N5,すぐに,ADV,立刻；馬上,immediately; soon,直ぐに,KEEP,,,,
-UNIT-KANJI-SHEET-002,28,V000582,N5,たて,N,直向；縱向,vertical; lengthwise,縦,KEEP,,,,
-UNIT-KANJI-SHEET-002,29,V000585,N5,だんだん,ADV,逐漸,gradually,段々,KEEP,,,,
-UNIT-KANJI-SHEET-002,30,V000590,N5,ちょうど,ADV,正好；恰好,exactly; just,丁度,KEEP,,,,
-UNIT-KANJI-SHEET-002,31,V000593,N5,できる,V2,能；會,can; be able to,出来る,KEEP,,,,
-UNIT-KANJI-SHEET-002,32,V000599,N5,どこ,N,哪裡,where,何処,KEEP,,,,
-UNIT-KANJI-SHEET-002,33,V000603,N4,あいさつする,V3,打招呼；問候,greet,挨拶する,KEEP,,,,
-UNIT-KANJI-SHEET-002,34,V000636,N4,いただく,V1,領受；吃喝（謙讓語）,receive (humble),頂く,KEEP,,,,
-UNIT-KANJI-SHEET-002,35,V000650,N4,うそ,N,謊話；假的,lie; falsehood,嘘,KEEP,,,,
-UNIT-KANJI-SHEET-002,36,V000651,N4,うち,N,裡面；之內,inside; within,内,KEEP,,,,
-UNIT-KANJI-SHEET-002,37,V000660,N4,うれしい,A-i,高興；開心,glad; happy,嬉しい,KEEP,,,,
-UNIT-KANJI-SHEET-002,38,V000669,N4,おいでになる,V1,在；來；去（尊敬語）,be; come; go (honorific),お出でになる,KEEP,,,,
-UNIT-KANJI-SHEET-002,39,V000672,N4,おかげ,N,多虧；托福,thanks to; owing to,お陰,KEEP,,,,
-UNIT-KANJI-SHEET-002,40,V000673,N4,おかしい,A-i,奇怪；好笑,strange; funny,可笑しい,KEEP,,,,
-UNIT-KANJI-SHEET-002,41,V000769,N4,くださる,V1,給（尊敬語）,give (honorific),下さる,KEEP,,,,
-UNIT-KANJI-SHEET-002,42,V000782,N4,けがする,V3,受傷,get injured,怪我する,KEEP,,,,
-UNIT-KANJI-SHEET-002,43,V000788,N4,けんかする,V3,吵架,quarrel,喧嘩する,KEEP,,,,
-UNIT-KANJI-SHEET-002,44,V000874,N4,ずいぶん,ADV,相當；非常,extremely; considerably,随分,KEEP,,,,
-UNIT-KANJI-SHEET-002,45,V000881,N4,すごい,A-i,厲害的；驚人的,terrific; amazing,凄い,KEEP,,,,
-UNIT-KANJI-SHEET-002,46,V000889,N4,すばらしい,A-i,極好的；精彩的,wonderful,素晴らしい,KEEP,,,,
-UNIT-KANJI-SHEET-002,47,V000902,N4,ぜひ,ADV,務必；一定,by all means,是非,KEEP,,,,
-UNIT-KANJI-SHEET-002,48,V000923,N4,たいてい,ADV,通常,usually,大抵,KEEP,,,,
-UNIT-KANJI-SHEET-002,49,V000940,N4,たまに,ADV,偶爾,occasionally,偶に,KEEP,,,,
-UNIT-KANJI-SHEET-002,50,V000942,N4,だめ,A-na,不行；不好,no good,駄目,KEEP,,,,
-UNIT-KANJI-SHEET-002,51,V000970,N4,できるだけ,ADV,盡可能,as much as possible,出来るだけ,KEEP,,,,
-UNIT-KANJI-SHEET-002,52,V000999,N4,なかなか,ADV,相當；不容易,considerably; not easily,中々,KEEP,,,,
-UNIT-KANJI-SHEET-002,53,V001004,N4,ぬれる,V2,變濕；被淋濕,get wet,濡れる,KEEP,,,,
-UNIT-KANJI-SHEET-002,54,V001005,N4,ねだん,N,價格；價錢,price,値段,KEEP,,,,
-UNIT-KANJI-SHEET-002,55,V001007,N4,ねっしん,A-na,熱心的；熱情的,enthusiastic,熱心,KEEP,,,,
-UNIT-KANJI-SHEET-002,56,V001012,N4,のど,N,喉嚨,throat,喉,KEEP,,,,
-UNIT-KANJI-SHEET-002,57,V001021,N4,はず,N,應該；理應,expectation; should,筈,KEEP,,,,
-UNIT-KANJI-SHEET-002,58,V001040,N4,ひげ,N,鬍子,beard,髭,KEEP,,,,
-UNIT-KANJI-SHEET-002,59,V001045,N4,びっくりする,V3,嚇一跳；吃驚,be surprised,吃驚する,KEEP,,,,
-UNIT-KANJI-SHEET-002,60,V001048,N4,ひどい,A-i,過分的；嚴重的；糟糕的；惡劣的,awful,酷い,KEEP,,,,
-UNIT-KANJI-SHEET-002,61,V001061,N4,ぶどう,N,葡萄,grapes,葡萄,KEEP,,,,
-UNIT-KANJI-SHEET-002,62,V001080,N4,ほど,N,程度；約……；……左右,extent,程,KEEP,,,,
-UNIT-KANJI-SHEET-002,63,V001081,N4,ほとんど,ADV,幾乎；大部分,mostly,殆ど,KEEP,,,,
-UNIT-KANJI-SHEET-002,64,V001082,N4,ほめる,V2,稱讚；誇獎,praise,褒める,KEEP,,,,
-UNIT-KANJI-SHEET-002,65,V001086,N4,まじめ,A-na,認真的；正經的,serious,真面目,KEEP,,,,
-UNIT-KANJI-SHEET-002,66,V001087,N4,まず,ADV,首先,first of all,先ず,KEEP,,,,
-UNIT-KANJI-SHEET-002,67,V001088,N4,または,CONJ,或者；或是,or; otherwise,又は,KEEP,,,,
-UNIT-KANJI-SHEET-002,68,V001113,N4,もうすぐ,ADV,馬上；快要,soon,もう直ぐ,KEEP,,,,
-UNIT-KANJI-SHEET-002,69,V001115,N4,もちろん,ADV,當然,of course,勿論,KEEP,,,,
-UNIT-KANJI-SHEET-002,70,V001119,N4,もらう,V1,收到；得到,receive,貰う,KEEP,,,,
-UNIT-KANJI-SHEET-002,71,V001128,N4,やはり,ADV,果然；還是；仍然,as expected,矢張り,KEEP,,,,
-UNIT-KANJI-SHEET-002,72,V001674,N4,もたれる,V2,倚靠；靠著,to lean against,凭れる,KEEP,,,,
-UNIT-KANJI-SHEET-002,73,V002015,N3,むしろ,ADV,反而；倒不如；與其……不如……,rather; instead,寧ろ,KEEP,,,,
-UNIT-KANJI-SHEET-002,74,V002611,N3,きっかけ,N,契機；起因,chance; opportunity; trigger,切っ掛け,KEEP,,,,
-UNIT-KANJI-SHEET-002,75,V004405,N5,ページ,N,頁,page,頁,KEEP,,,,
-UNIT-KANJI-SHEET-002,76,V004426,N4,ボタン,N,鈕扣；按鈕,button,釦,KEEP,,,,
-UNIT-KANJI-SHEET-002,77,V004514,N4,ラーメン,N,拉麵,ramen (Chinese-style noodles in soup),拉麺,KEEP,,,,
-UNIT-KANJI-SHEET-002,78,V004550,N3,レモン,N,檸檬,lemon,檸檬,KEEP,,,,
-UNIT-KANJI-SHEET-002,79,V004596,N4,なるほど,ADV,原來如此；的確,I see; indeed; that makes sense,成る程,KEEP,,,,
-UNIT-KANJI-SHEET-002,80,V004634,N3,いじめ,N,霸凌；欺負,bullying,苛め,KEEP,,,,
-UNIT-KANJI-SHEET-002,81,V004637,N3,あんこ,N,豆沙餡；紅豆餡,sweet bean paste,餡こ,KEEP,,,,
-UNIT-KANJI-SHEET-002,82,V004690,N3,かしこまりました,EXP,好的，明白了（謙讓語）,"certainly; understood (humble, said to a customer or superior)",畏まりました,KEEP,,,,
-UNIT-KANJI-SHEET-002,83,V004825,N3,ついでに,ADV,順便,while one is at it; on the way,序でに,KEEP,,,,
-UNIT-KANJI-SHEET-002,84,V004848,N3,どろどろ,A-na,泥濘；黏稠,muddy; thick and sticky,泥々,KEEP,,,,
-UNIT-KANJI-SHEET-002,85,V004853,N3,なぜなら,CONJ,因為；原因是,because; the reason is,何故なら,KEEP,,,,
-UNIT-KANJI-SHEET-002,86,V004927,N3,もてなし,N,款待；招待,hospitality; reception (of guests),持て成し,KEEP,,,,
-UNIT-KANJI-SHEET-002,87,V004932,N3,やっぱり,ADV,果然；還是,as expected; after all; also,矢っ張り,KEEP,,,,
-UNIT-KANJI-SHEET-002,88,V004950,N3,よだれ,N,口水,drool; saliva,涎,KEEP,,,,
-UNIT-KANJI-SHEET-002,89,V005069,N3,いつまでも,ADV,永遠；一直,forever; for as long as one likes,何時までも,KEEP,,,,
-UNIT-KANJI-SHEET-002,90,V005070,N4,どこか,ADV,某處；總覺得,somewhere; somehow,何処か,KEEP,,,,
-UNIT-KANJI-SHEET-002,91,V005161,N3,とうもろこし,N,玉米,corn; maize,玉蜀黍,KEEP,,,,
-UNIT-KANJI-SHEET-002,92,V005188,N3,なんて,ADV,多麼；居然；…之類的,how (very); what (a); such things as,何て,KEEP,,,,
-UNIT-KANJI-SHEET-002,93,V005211,N3,めくる,V1,翻（頁）,to turn over (pages); to flip,捲る,KEEP,,,,
-UNIT-KANJI-SHEET-002,94,V005218,N3,みっともない,A-i,難看；丟臉,shameful; unseemly; disgraceful,見っともない,KEEP,,,,
-UNIT-KANJI-SHEET-002,95,V005230,N3,あぐら,N,盤腿坐,sitting cross-legged,胡座,KEEP,,,,
-UNIT-KANJI-SHEET-002,96,V005238,N3,くれぐれも,ADV,千萬；務必,sincerely; earnestly; (please) be sure to,呉々も,KEEP,,,,
-UNIT-KANJI-SHEET-002,97,V005245,N5,おめでとう,EXP,恭喜,congratulations,お目出度う,KEEP,,,,
-UNIT-KANJI-SHEET-002,98,V005247,N3,ごまかす,V1,敷衍；掩飾；矇混,to deceive; to cover up; to fudge,誤魔化す,KEEP,,,,
-UNIT-KANJI-SHEET-002,99,V005273,N3,たちまち,ADV,轉眼間；立刻；忽然,instantly; in no time; suddenly,忽ち,KEEP,,,,
-UNIT-KANJI-SHEET-002,100,V005299,N3,わさび,N,山葵；（日式）芥末,wasabi; Japanese horseradish,山葵,KEEP,,,,
-UNIT-KANJI-SHEET-002,101,V005304,N4,しまう,V1,收起來；結束；（作補助動詞）…完、（不小心）…了,"to put away; to finish; (after the te-form) to end up doing, to do completely",仕舞う,KEEP,,,,
-UNIT-KANJI-SHEET-002,102,V005314,N3,もてなす,V1,款待；招待,to entertain (guests); to treat; to welcome,持て成す,KEEP,,,,
-UNIT-KANJI-SHEET-002,103,V005336,N3,わかめ,N,海帶芽,wakame (an edible seaweed),若布,KEEP,,,,
-UNIT-KANJI-SHEET-002,104,V005363,N3,でたらめ,A-na,胡說八道；胡來；荒唐,nonsense; random; irresponsible (of talk or actions),出鱈目,KEEP,,,,
-UNIT-KANJI-SHEET-002,105,V005370,N3,いわゆる,Prenoun,所謂的,so-called; what is called,所謂,KEEP,,,,
-UNIT-KANJI-SHEET-002,106,V005376,N5,りんご,N,蘋果,apple,林檎,KEEP,,,,
-UNIT-KANJI-SHEET-002,107,V005437,N3,なるべく,ADV,盡量；盡可能,as much as possible; if possible,成るべく,KEEP,,,,
-UNIT-KANJI-SHEET-002,108,V005443,N3,あいにく,ADV,不巧；偏偏,unfortunately; unluckily,生憎,KEEP,,,,
-UNIT-KANJI-SHEET-002,109,V005495,N3,わざと,ADV,故意,on purpose; deliberately,態と,KEEP,,,,
-UNIT-KANJI-SHEET-002,110,V005513,N3,たんす,N,衣櫃；五斗櫃,chest of drawers; wardrobe,箪笥,KEEP,,,,
-UNIT-KANJI-SHEET-002,111,V005514,N3,うちわ,N,團扇；圓扇,"uchiwa (round, flat fan)",団扇,KEEP,,,,
-UNIT-KANJI-SHEET-002,112,V005555,N3,まとめる,V2,匯集；整理；總結,to collect; to put together; to summarize; to settle,纏める,KEEP,,,,
-UNIT-KANJI-SHEET-002,113,V005558,N3,とにかく,ADV,總之；無論如何,anyway; in any case; at any rate,兎に角,KEEP,,,,
-UNIT-KANJI-SHEET-002,114,V005567,N3,ねぎ,N,蔥,green onion; Welsh onion,葱,KEEP,,,,
-UNIT-KANJI-SHEET-002,115,V005599,N3,およそ,ADV,大約；大概,about; roughly; approximately,凡そ,KEEP,,,,
-UNIT-KANJI-SHEET-002,116,V005606,N3,めちゃくちゃ,A-na,亂七八糟；荒唐；（口語）超級,a mess; absurd; (colloquial) extremely,滅茶苦茶,KEEP,,,,
-UNIT-KANJI-SHEET-002,117,V005611,N4,ただいま,Expression,我回來了；（副詞）現在、目前；馬上,"I'm home; (adverb) now, at present; immediately",只今,KEEP,,,,
-UNIT-KANJI-SHEET-002,118,V005622,N3,さすが,ADV,不愧是；果然,as expected; just as one would expect; indeed,流石,KEEP,,,,
-UNIT-KANJI-SHEET-002,119,V005627,N3,こぼす,V1,灑出；弄灑；發牢騷,to spill; to drop; to complain,零す,KEEP,,,,
-UNIT-KANJI-SHEET-002,120,V005628,N3,こぼれる,V2,灑出；溢出；（眼淚）流下,to spill; to overflow; to fall (of tears),零れる,KEEP,,,,
-UNIT-KANJI-SHEET-002,121,V005629,N3,ろうそく,N,蠟燭,candle,蝋燭,KEEP,,,,
-UNIT-KANJI-SHEET-002,122,V005630,N3,つぶやく,V1,嘀咕；喃喃自語,to mutter; to murmur,呟く,KEEP,,,,
-UNIT-KANJI-SHEET-002,123,V005632,N3,ささやく,V1,低聲說；耳語,to whisper,囁く,KEEP,,,,
-UNIT-KANJI-SHEET-002,124,V005633,N3,ほこり,N,灰塵,dust,埃,KEEP,,,,
-UNIT-KANJI-SHEET-002,125,V005636,N3,ほうき,N,掃把,broom,箒,KEEP,,,,
-UNIT-KANJI-SHEET-002,126,V005637,N3,からかう,V1,捉弄；取笑,to tease; to make fun of,揶揄う,KEEP,,,,
-UNIT-KANJI-SHEET-002,127,V005639,N3,ずるい,A-i,狡猾；不公平,unfair; sly; cunning,狡い,KEEP,,,,
-UNIT-KANJI-SHEET-002,128,V005640,N3,しびれる,V2,麻；麻痺；（口語）被迷住,to go numb; to be paralyzed; (colloquial) to be thrilled,痺れる,KEEP,,,,
-UNIT-KANJI-SHEET-002,129,V005642,N3,めまい,N,頭暈；暈眩,dizziness; vertigo,目眩,KEEP,,,,
-UNIT-KANJI-SHEET-002,130,V005643,N3,くじ,N,抽籤；籤,lottery; lot; raffle,籤,KEEP,,,,
-UNIT-KANJI-SHEET-002,131,V005644,N3,へそ,N,肚臍,navel; belly button,臍,KEEP,,,,
-UNIT-KANJI-SHEET-002,132,V005648,N3,つまずく,V1,絆倒；受挫,to trip; to stumble; to fail,躓く,KEEP,,,,
-UNIT-KANJI-SHEET-002,133,V005649,N4,はさみ,N,剪刀,scissors,鋏,KEEP,,,,
-UNIT-KANJI-SHEET-002,134,V005652,N4,うどん,N,烏龍麵,udon (thick wheat noodles),饂飩,KEEP,,,,
-UNIT-KANJI-SHEET-002,135,V005654,N3,かび,N,黴菌；黴,mold; mildew,黴,KEEP,,,,
-UNIT-KANJI-SHEET-002,136,V005655,N3,いびき,N,打鼾；鼾聲,snoring,鼾,KEEP,,,,
-UNIT-KANJI-SHEET-002,137,V005656,N4,なぜ,ADV,為什麼,why,何故,KEEP,,,,
-UNIT-KANJI-SHEET-002,138,V005657,N4,いつでも,ADV,隨時；無論何時,anytime; always; whenever,何時でも,KEEP,,,,
-UNIT-KANJI-SHEET-002,139,V005660,N3,かつて,ADV,曾經；以前,once; formerly; (with a negative) never before,嘗て,KEEP,,,,
-UNIT-KANJI-SHEET-002,140,V005663,N3,かぼちゃ,N,南瓜,pumpkin; squash,南瓜,KEEP,,,,
-UNIT-KANJI-SHEET-002,141,V005668,N3,とんぼ,N,蜻蜓,dragonfly,蜻蛉,KEEP,,,,
-UNIT-KANJI-SHEET-002,142,V005671,N3,あるいは,CONJ,或者；或許,or; perhaps; possibly,或いは,KEEP,,,,
-UNIT-KANJI-SHEET-002,143,V005673,N3,いよいよ,ADV,終於；越來越,at last; finally; more and more,愈々,KEEP,,,,
-UNIT-KANJI-SHEET-002,144,V005674,N3,いらいら,ADV,焦躁；煩躁,irritated; on edge; (as a verb) to get irritated,苛々,KEEP,,,,
-UNIT-KANJI-SHEET-002,145,V005675,N4,おやつ,N,點心；零食,snack (between meals),お八つ,KEEP,,,,
-UNIT-KANJI-SHEET-002,146,V005680,N4,かなり,ADV,相當；頗,fairly; considerably; quite,可成り,KEEP,,,,
-UNIT-KANJI-SHEET-002,147,V005683,N4,きゅうり,N,小黃瓜,cucumber,胡瓜,KEEP,,,,
-UNIT-KANJI-SHEET-002,148,V005691,N3,たまたま,ADV,碰巧；偶然,by chance; happen to; occasionally,偶々,KEEP,,,,
-UNIT-KANJI-SHEET-002,149,V005707,N3,わざわざ,ADV,特地；專程,going to the trouble of; expressly; on purpose,態々,KEEP,,,,
-UNIT-KANJI-SHEET-002,150,V005709,N3,めでたい,A-i,可喜可賀；吉祥,happy; auspicious; worthy of celebration,目出度い,KEEP,,,,
-UNIT-KANJI-SHEET-002,151,V005715,N3,なぜか,ADV,不知為何；不知怎麼地,somehow; for some reason,何故か,KEEP,,,,
-UNIT-KANJI-SHEET-002,152,V005721,N3,まとまる,V1,集中；統一；談妥；成形,to be collected; to be settled; to come together; to take shape,纏まる,KEEP,,,,
-UNIT-KANJI-SHEET-002,153,V005731,N3,よし,Expression,好；好吧,all right; OK; good (showing resolve or approval),良し,KEEP,,,,
-UNIT-KANJI-SHEET-002,154,V005861,N3,クラブ,N,社團；俱樂部；夜店；高爾夫球桿,club (group or activity); nightclub; golf club,倶楽部,KEEP,,,,
-UNIT-KANJI-SHEET-002,155,V006158,N3,リス,N,松鼠,squirrel,栗鼠,KEEP,,,,
-UNIT-KANJI-SHEET-002,156,V006194,N3,ちなみに,CONJ,順帶一提；附帶說一下,by the way; incidentally (adding related information),因みに,KEEP,,,,
-UNIT-KANJI-SHEET-002,157,V006198,N3,かき,N,牡蠣；蚵仔,oyster (written 牡蠣),牡蠣,KEEP,,,,
-UNIT-KANJI-SHEET-002,158,V006200,N3,なんだかんだ,ADV,這樣那樣；種種事情；說來說去（口語）,one thing and another; this and that; after all is said and done,何だかんだ,KEEP,,,,
-UNIT-KANJI-SHEET-002,159,V006205,N3,イルカ,N,海豚,dolphin (written 海豚),海豚,KEEP,,,,
-UNIT-KANJI-SHEET-002,160,V006207,N3,たんぽぽ,N,蒲公英,dandelion,蒲公英,KEEP,,,,
-UNIT-KANJI-SHEET-002,161,V006214,N4,びっくり,ADV,嚇一跳；吃驚,surprised; startled,吃驚,KEEP,,,,
-UNIT-KANJI-SHEET-002,162,V006218,N3,くるみ,N,核桃,walnut (written 胡桃),胡桃,KEEP,,,,
-UNIT-KANJI-SHEET-002,163,V006219,N3,ごま,N,芝麻,sesame; sesame seeds (written 胡麻),胡麻,KEEP,,,,
-UNIT-KANJI-SHEET-002,164,V006226,N3,いまいち,ADV,差一點；不太好；還不夠（口語）,not quite; not very good; so-so (casual),今一,KEEP,,,,
-UNIT-KANJI-SHEET-002,165,V006229,N3,さば,N,鯖魚,mackerel (written 鯖),鯖,KEEP,,,,
-UNIT-KANJI-SHEET-002,166,V006249,N3,しょうが,N,薑；生薑,ginger (written 生姜),生姜,KEEP,,,,
-UNIT-KANJI-SHEET-002,167,V006263,N3,しいたけ,N,香菇,shiitake mushroom (written 椎茸),椎茸,KEEP,,,,
-UNIT-KANJI-SHEET-002,168,V006284,N3,ふくろう,N,貓頭鷹,owl (written 梟),梟,KEEP,,,,
-UNIT-KANJI-SHEET-002,169,V006292,N3,にんにく,N,大蒜；蒜頭,garlic (written 大蒜),大蒜,KEEP,,,,
-UNIT-KANJI-SHEET-002,170,V006299,N4,ございます,Expression,有；在（あります的鄭重說法）；でございます才是「是」的鄭重說法。,to be present; to exist; there is/are; to have (polite equivalent of あります); でございます is the polite copula.,御座います,KEEP,,,,
-UNIT-KANJI-SHEET-002,171,V006313,N3,やりがい,N,值得做；成就感；意義,sense of worth; something worth doing; satisfaction (from one's work),やり甲斐,KEEP,,,,
-UNIT-KANJI-SHEET-002,172,V006336,N3,おなじみ,N,熟悉的；眾所周知的；常客,familiar; well-known; regular (customer),お馴染み,KEEP,,,,
-UNIT-KANJI-SHEET-002,173,V006338,N4,おばあちゃん,N,奶奶；外婆；阿嬤（親暱稱呼）；老太太,grandma; granny (familiar); old lady,お祖母ちゃん,KEEP,,,,
-UNIT-KANJI-SHEET-002,174,V006367,N3,おもてなし,N,款待；招待；殷勤待客,hospitality; entertaining (guests); service,お持て成し,KEEP,,,,
-UNIT-KANJI-SHEET-002,175,V006368,N3,おせち,N,年菜（日本傳統新年料理，裝在多層盒中）,"osechi (traditional Japanese New Year food, packed in tiered boxes)",お節,KEEP,,,,
-UNIT-KANJI-SHEET-002,176,V006409,N4,ありがとうございました,Expression,謝謝您；非常感謝（鄭重；對已經完成的事表示感謝）,thank you (very much) (polite; for something that has been done or has ended),有難うございました,KEEP,,,,
+UNIT-KANJI-SHEET-002,1,V000077,N5,よく,ADV,常常；很好地,often; well,良く,KEEP,,"良く fits ""well""; for ""often"" kana is usual.",ACCEPT,Accept; KEEP 良く for the well sense (e.g. 良くできた). Write よく for frequency ('often'); kana remains suitable for both.
+UNIT-KANJI-SHEET-002,2,V000152,N5,いる,V2,有；在（有生命）,exist; be (animate),居る,KEEP,,"For existing, kana is usual; 居る is mainly for recognition.",ACCEPT,"Accept; KEEP 居る as a recognition spelling for the lexical animate existential verb, not as a requirement for auxiliary ～ている, which is written in kana."
+UNIT-KANJI-SHEET-002,3,V000203,N5,あげる,V2,給；舉起,give; raise,上げる,KEEP,,"For giving, kana is usual; 上げる is also ""raise"".",ACCEPT,"Accept; KEEP 上げる for raising and relevant transfer senses; when あげる means giving to another person, kana is natural, especially ～てあげる."
+UNIT-KANJI-SHEET-002,4,V000266,N5,いい,A-i,好的,good,良い,KEEP,,良い is often read よい; it is shown here for いい.,ACCEPT,"Accept; KEEP 良い as a common alternative spelling, with explicit reading いい in this entry and よい in the separate entry. The inflected forms use よ-."
+UNIT-KANJI-SHEET-002,5,V000925,N4,だいぶ,ADV,相當地,considerably,大分,KEEP,,"大分 is also read おおいた, the place name.",ACCEPT,"Accept; KEEP 大分 as a recognition spelling of だいぶ; distinguish 大分（おおいた）, the place name. Kana is a clear primary spelling."
+UNIT-KANJI-SHEET-002,6,V000964,N4,つもり,N,打算；意圖,intention,積もり,REMOVE,,Kana is usual; 積もり is mainly for recognition.,ACCEPT,"Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 積もり is a legitimate but uncommon spelling for the intention expression; use つもり, especially ～つもり. Retain the existing headword つもり."
+UNIT-KANJI-SHEET-002,7,V001651,N4,みんな,N,大家；所有人,everyone; all,皆,KEEP,,皆 is also read みな.,ACCEPT,"Accept; KEEP 皆 as a useful modern recognition form, noting it also reads みな; みんな remains the clear learner headword."
+UNIT-KANJI-SHEET-002,8,V003845,N3,ただ,ADV,只；僅僅（另：ただで 免費）,only; just; merely (also ただで: free of charge),只,KEEP,,"只 is seen mostly for ""free of charge"".",ACCEPT,"Accept; KEEP 只 as an optional recognition form, especially the free-of-charge sense; use ただ in ordinary writing. Do not imply 只 covers every sense of ただ."
+UNIT-KANJI-SHEET-002,9,V004627,N3,どく,V1,讓開；躲開,to step aside; to get out of the way,退く,REMOVE,,退く is also read しりぞく.,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 退く is ambiguous with しりぞく and the conversational verb is usually どく; kana is a clearer learner form. Retain the existing headword どく.
+UNIT-KANJI-SHEET-002,10,V005270,N3,ほくろ,N,痣；黑痣,mole (on the skin); beauty mark,黒子,REMOVE,,黒子 is also read くろこ.,ACCEPT,"Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 黒子 can also be read くろこ (stagehand); ほくろ is normally written in kana, so remove the ambiguous variant. Retain the existing headword ほくろ."
+UNIT-KANJI-SHEET-002,11,V005647,N3,かかと,N,腳跟,heel,踵,KEEP,,踵 is also read きびす.,ACCEPT,Accept; KEEP 踵 as a useful optional recognition spelling for the heel; かかと is the ordinary learner spelling. Note alternate reading きびす.
+UNIT-KANJI-SHEET-002,12,V006230,N3,しょうがない,A-i,沒辦法；只好如此（口語）,it can't be helped; there's nothing one can do (casual); helpless or hopeless (depending on context),仕様がない,REMOVE,,仕様がない is also read しようがない.,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 仕様がない normally represents しようがない; しょうがない is its contracted colloquial form and is best taught in kana. Retain the existing headword しょうがない.
+UNIT-KANJI-SHEET-002,13,V006287,N4,など,EXP,等等；之類,and so on; and the like; such as (after a list or an example),等,KEEP,,等 is also read とう.,ACCEPT,Accept; KEEP 等 as a commonly encountered written variant in lists; distinguish など from the Sino-Japanese reading とう.
+UNIT-KANJI-SHEET-002,14,V006305,N3,かむ,V1,擤（鼻涕）,to blow (one's nose),擤む,REMOVE,,Useful to tell it apart from 噛む (bite).,ACCEPT,"Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 擤む is legitimate but exceptionally uncommon; teach 鼻をかむ to disambiguate it from 噛む (bite), rather than requiring 擤. Retain the existing headword かむ."
+UNIT-KANJI-SHEET-002,15,V000065,N5,おいしい,A-i,好吃的；美味的,delicious; tasty,美味しい,KEEP,,,ACCEPT,Accept; KEEP 美味しい as a useful modern recognition spelling of おいしい. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,16,V000074,N5,きれい,A-na,漂亮的；乾淨的,beautiful; clean,綺麗,KEEP,,,ACCEPT,Accept; KEEP 綺麗 as a useful modern recognition spelling of きれい. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,17,V000079,N5,あまり,ADV,不太；不怎麼（常與否定搭配）,not very; not much (often with negative),余り,KEEP,,,ACCEPT,Accept; KEEP 余り for recognition; the adverb in the negative construction あまり～ない is usually kana. 余り as a noun can also mean a remainder.
+UNIT-KANJI-SHEET-002,18,V000083,N5,すぐ,ADV,馬上；立刻,immediately; soon,直ぐ,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 直ぐ is a valid but considerably less useful written variant than すぐ; teach the kana form. Retain the existing headword すぐ.
+UNIT-KANJI-SHEET-002,19,V000085,N5,たくさん,ADV,很多；大量,a lot; many,沢山,KEEP,,,ACCEPT,Accept; KEEP 沢山 for reading recognition; たくさん is equally natural and usually easier for learners.
+UNIT-KANJI-SHEET-002,20,V000094,N5,ありがとうございます,EXP,謝謝,thank you,有難うございます,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). This fixed greeting is conventionally written ありがとうございます; 有難うございます is recognizable but not needed as a basic learner spelling. Retain the existing headword ありがとうございます.
+UNIT-KANJI-SHEET-002,21,V000096,N5,ごめんなさい,EXP,對不起,I am sorry,御免なさい,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). ごめんなさい is the conventional modern spelling of the apology; 御免なさい is unnecessary for beginners. Retain the existing headword ごめんなさい.
+UNIT-KANJI-SHEET-002,22,V000098,N5,いただきます,EXP,我要開動了（用餐前）,said before eating,頂きます,REMOVE,,,ACCEPT,"Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). The conventional pre-meal expression is いただきます. Teach the kanji 頂く for the lexical verb separately, not as a required spelling of this fixed expression. Retain the existing headword いただきます."
+UNIT-KANJI-SHEET-002,23,V000279,N5,まっすぐ,ADV,筆直地；一直,straight; directly,真っ直ぐ,KEEP,,,ACCEPT,Accept; KEEP 真っ直ぐ as a useful modern recognition spelling of まっすぐ. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,24,V000514,N5,よい,A-i,好；良好,good,良い,KEEP,,,ACCEPT,"Accept; KEEP 良い for よい. The variant いい and forms よかった, よくない are related; do not require a single reading for 良い."
+UNIT-KANJI-SHEET-002,25,V000516,N5,いかが,ADV,如何；怎麼樣（禮貌）,how; how about (polite),如何,REMOVE,,,ACCEPT,"Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 如何 has multiple readings (いかが, いかん, etc.); polite いかが is normally written in kana. Retain the existing headword いかが."
+UNIT-KANJI-SHEET-002,26,V000542,N5,かぶる,V1,戴（帽子等）,to wear; to put on one's head,被る,KEEP,,,ACCEPT,Accept; KEEP 被る as a useful recognition spelling of かぶる for putting on a hat or other headwear; in this entry keep the intended reading.
+UNIT-KANJI-SHEET-002,27,V000574,N5,すぐに,ADV,立刻；馬上,immediately; soon,直ぐに,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). The standard learner spelling is すぐに; 直ぐに is a less useful optional spelling. Retain the existing headword すぐに.
+UNIT-KANJI-SHEET-002,28,V000582,N5,たて,N,直向；縱向,vertical; lengthwise,縦,KEEP,,,ACCEPT,Accept; KEEP 縦 as a useful modern recognition spelling of たて. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,29,V000585,N5,だんだん,ADV,逐漸,gradually,段々,KEEP,,,ACCEPT,Accept; KEEP 段々 as a useful modern recognition spelling of だんだん. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,30,V000590,N5,ちょうど,ADV,正好；恰好,exactly; just,丁度,KEEP,,,ACCEPT,Accept; KEEP 丁度 as a useful modern recognition spelling of ちょうど. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,31,V000593,N5,できる,V2,能；會,can; be able to,出来る,KEEP,,,ACCEPT,"Accept; KEEP 出来る as a common recognition spelling. できる is also common, especially in grammatical ability expressions."
+UNIT-KANJI-SHEET-002,32,V000599,N5,どこ,N,哪裡,where,何処,REMOVE,,,ACCEPT,"Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 何処 is valid but modern beginner-facing question words normally use kana. Use どこ, consistent with the other demonstratives. Retain the existing headword どこ."
+UNIT-KANJI-SHEET-002,33,V000603,N4,あいさつする,V3,打招呼；問候,greet,挨拶する,KEEP,,,ACCEPT,Accept; KEEP 挨拶する as a useful modern recognition spelling of あいさつする. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,34,V000636,N4,いただく,V1,領受；吃喝（謙讓語）,receive (humble),頂く,KEEP,,,ACCEPT,Accept with correction; KEEP 頂く as a common lexical spelling; meaning_en: to receive; to eat or drink (humble). The current English omits the eating/drinking senses already listed in Chinese. Auxiliary ～ていただく is normally written in kana.
+UNIT-KANJI-SHEET-002,35,V000650,N4,うそ,N,謊話；假的,lie; falsehood,嘘,KEEP,,,ACCEPT,Accept; KEEP 嘘 as a useful modern recognition spelling of うそ. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,36,V000651,N4,うち,N,裡面；之內,inside; within,内,KEEP,,,ACCEPT,Accept; KEEP 内 as a useful modern recognition spelling of うち. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,37,V000660,N4,うれしい,A-i,高興；開心,glad; happy,嬉しい,KEEP,,,ACCEPT,Accept; KEEP 嬉しい as a useful modern recognition spelling of うれしい. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,38,V000669,N4,おいでになる,V1,在；來；去（尊敬語）,be; come; go (honorific),お出でになる,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). お出でになる is a valid but uncommon written variant; use おいでになる for the honorific expression. Retain the existing headword おいでになる.
+UNIT-KANJI-SHEET-002,39,V000672,N4,おかげ,N,多虧；托福,thanks to; owing to,お陰,KEEP,,,ACCEPT,Accept; KEEP お陰 as a recognition variant. おかげ / おかげで are natural as learner spellings.
+UNIT-KANJI-SHEET-002,40,V000673,N4,おかしい,A-i,奇怪；好笑,strange; funny,可笑しい,KEEP,,,ACCEPT,"Accept; KEEP 可笑しい especially for funny/laughable; kana おかしい is natural for strange, suspicious or abnormal as well."
+UNIT-KANJI-SHEET-002,41,V000769,N4,くださる,V1,給（尊敬語）,give (honorific),下さる,KEEP,,,ACCEPT,Accept; KEEP 下さる for lexical honorific giving; auxiliary ～てくださる is normally written in kana.
+UNIT-KANJI-SHEET-002,42,V000782,N4,けがする,V3,受傷,get injured,怪我する,KEEP,,,ACCEPT,Accept; KEEP 怪我する as a useful modern recognition spelling of けがする. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,43,V000788,N4,けんかする,V3,吵架,quarrel,喧嘩する,KEEP,,,ACCEPT,Accept; KEEP 喧嘩する as a useful modern recognition spelling of けんかする. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,44,V000874,N4,ずいぶん,ADV,相當；非常,extremely; considerably,随分,KEEP,,,ACCEPT,Accept; KEEP 随分 as an established written form; ずいぶん is also natural.
+UNIT-KANJI-SHEET-002,45,V000881,N4,すごい,A-i,厲害的；驚人的,terrific; amazing,凄い,KEEP,,,ACCEPT,Accept; KEEP 凄い as a familiar recognition form; すごい is natural in learner-facing materials.
+UNIT-KANJI-SHEET-002,46,V000889,N4,すばらしい,A-i,極好的；精彩的,wonderful,素晴らしい,KEEP,,,ACCEPT,Accept; KEEP 素晴らしい as a useful modern recognition spelling of すばらしい. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,47,V000902,N4,ぜひ,ADV,務必；一定,by all means,是非,KEEP,,,ACCEPT,"Accept; KEEP 是非 for recognition, noting the distinct noun ぜひ meaning right and wrong in other contexts; the adverb is often written ぜひ."
+UNIT-KANJI-SHEET-002,48,V000923,N4,たいてい,ADV,通常,usually,大抵,KEEP,,,ACCEPT,Accept; KEEP 大抵 as a useful modern recognition spelling of たいてい. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,49,V000940,N4,たまに,ADV,偶爾,occasionally,偶に,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 偶に is a legitimate but less common way to write たまに. Kana is the natural learner spelling. Retain the existing headword たまに.
+UNIT-KANJI-SHEET-002,50,V000942,N4,だめ,A-na,不行；不好,no good,駄目,KEEP,,,ACCEPT,Accept; KEEP 駄目 as a useful modern recognition spelling of だめ. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,51,V000970,N4,できるだけ,ADV,盡可能,as much as possible,出来るだけ,KEEP,,,ACCEPT,Accept; KEEP 出来るだけ as a useful modern recognition spelling of できるだけ. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,52,V000999,N4,なかなか,ADV,相當；不容易,considerably; not easily,中々,KEEP,,,ACCEPT,"Accept; KEEP 中々 as a recognition spelling. なかなか is usual in learner texts; with a negative it means not easily or not readily, not necessarily never."
+UNIT-KANJI-SHEET-002,53,V001004,N4,ぬれる,V2,變濕；被淋濕,get wet,濡れる,KEEP,,,ACCEPT,Accept; KEEP 濡れる as a useful modern recognition spelling of ぬれる. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,54,V001005,N4,ねだん,N,價格；價錢,price,値段,KEEP,,,ACCEPT,Accept; KEEP 値段 as a useful modern recognition spelling of ねだん. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,55,V001007,N4,ねっしん,A-na,熱心的；熱情的,enthusiastic,熱心,KEEP,,,ACCEPT,Accept; KEEP 熱心 as a useful modern recognition spelling of ねっしん. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,56,V001012,N4,のど,N,喉嚨,throat,喉,KEEP,,,ACCEPT,Accept; KEEP 喉 as a useful modern recognition spelling of のど. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,57,V001021,N4,はず,N,應該；理應,expectation; should,筈,KEEP,,,ACCEPT,Accept; KEEP 筈 as a recognition form found in print; ～はず is the normal learner grammar spelling.
+UNIT-KANJI-SHEET-002,58,V001040,N4,ひげ,N,鬍子,beard,髭,KEEP,,,ACCEPT,Accept; KEEP 髭 as a useful modern recognition spelling of ひげ. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,59,V001045,N4,びっくりする,V3,嚇一跳；吃驚,be surprised,吃驚する,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). びっくりする is normally written in kana; 吃驚する is an uncommon ateji spelling and can mislead readers. Retain the existing headword びっくりする.
+UNIT-KANJI-SHEET-002,60,V001048,N4,ひどい,A-i,過分的；嚴重的；糟糕的；惡劣的,awful,酷い,KEEP,,,ACCEPT,Accept with correction; KEEP 酷い as a recognition spelling; meaning_en: awful; terrible; severe; cruel; excessive. The original English covers only part of the supplied Chinese senses.
+UNIT-KANJI-SHEET-002,61,V001061,N4,ぶどう,N,葡萄,grapes,葡萄,KEEP,,,ACCEPT,Accept; KEEP 葡萄 as a useful modern recognition spelling of ぶどう. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,62,V001080,N4,ほど,N,程度；約……；……左右,extent,程,KEEP,,,ACCEPT,"Accept with correction; KEEP 程 as a recognition form, especially in written degree/extent expressions; meaning_en: extent; degree; approximately; about. Use ほど for the common grammatical forms."
+UNIT-KANJI-SHEET-002,63,V001081,N4,ほとんど,ADV,幾乎；大部分,mostly,殆ど,KEEP,,,ACCEPT,Accept with correction; KEEP 殆ど as a written recognition variant; meaning_en: almost; nearly; mostly; for the most part. Retain kana in learner examples.
+UNIT-KANJI-SHEET-002,64,V001082,N4,ほめる,V2,稱讚；誇獎,praise,褒める,KEEP,,,ACCEPT,Accept; KEEP 褒める as a useful modern recognition spelling of ほめる. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,65,V001086,N4,まじめ,A-na,認真的；正經的,serious,真面目,KEEP,,,ACCEPT,Accept; KEEP 真面目 as a useful modern recognition spelling of まじめ. Retain the existing learner headword; the reading and bilingual meanings are suitable.
+UNIT-KANJI-SHEET-002,66,V001087,N4,まず,ADV,首先,first of all,先ず,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 先ず is valid but modern usage normally favors まず; use kana for this connective adverb. Retain the existing headword まず.
+UNIT-KANJI-SHEET-002,67,V001088,N4,または,CONJ,或者；或是,or; otherwise,又は,KEEP,,,ACCEPT,"Accept; KEEP 又は, an established formal written conjunction; または is equally suitable in learner-facing text."
+UNIT-KANJI-SHEET-002,68,V001113,N4,もうすぐ,ADV,馬上；快要,soon,もう直ぐ,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). もうすぐ is normally written in kana; もう直ぐ is unnecessary as a learner form. Retain the existing headword もうすぐ.
+UNIT-KANJI-SHEET-002,69,V001115,N4,もちろん,ADV,當然,of course,勿論,KEEP,,,ACCEPT,Accept; KEEP 勿論 as a recognizable written form; もちろん is the natural default for learner examples.
+UNIT-KANJI-SHEET-002,70,V001119,N4,もらう,V1,收到；得到,receive,貰う,KEEP,,,ACCEPT,Accept; KEEP 貰う as a recognition variant; もらう is appropriate in everyday learner texts and auxiliary ～てもらう.
+UNIT-KANJI-SHEET-002,71,V001128,N4,やはり,ADV,果然；還是；仍然,as expected,矢張り,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 矢張り is a legitimate but uncommon spelling. Use やはり. Retain the existing headword やはり.
+UNIT-KANJI-SHEET-002,72,V001674,N4,もたれる,V2,倚靠；靠著,to lean against,凭れる,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 凭れる is a valid but unusually written kanji; learners will normally encounter もたれる. Retain the existing headword もたれる.
+UNIT-KANJI-SHEET-002,73,V002015,N3,むしろ,ADV,反而；倒不如；與其……不如……,rather; instead,寧ろ,REMOVE,,,ACCEPT,"Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 寧ろ is a legitimate spelling but modern instructional Japanese normally uses むしろ, consistent with the owner's earlier kana preference. Retain the existing headword むしろ."
+UNIT-KANJI-SHEET-002,74,V002611,N3,きっかけ,N,契機；起因,chance; opportunity; trigger,切っ掛け,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 切っ掛け is a legitimate but uncommon spelling. Teach きっかけ in kana. Retain the existing headword きっかけ.
+UNIT-KANJI-SHEET-002,75,V004405,N5,ページ,N,頁,page,頁,KEEP,,,ACCEPT,Accept; KEEP 頁 as a useful printed page notation (e.g. 3頁); ページ is the normal headword and spoken reading in ordinary contexts.
+UNIT-KANJI-SHEET-002,76,V004426,N4,ボタン,N,鈕扣；按鈕,button,釦,REMOVE,,,ACCEPT,"Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 釦 is an uncommon kanji representation of the loanword; the ordinary modern form is ボタン, including both clothing and control buttons. Retain the existing headword ボタン."
+UNIT-KANJI-SHEET-002,77,V004514,N4,ラーメン,N,拉麵,ramen (Chinese-style noodles in soup),拉麺,KEEP,,,ACCEPT,Accept; KEEP 拉麺 as an optional recognition form sometimes found in restaurant signage; ラーメン is overwhelmingly the ordinary modern headword.
+UNIT-KANJI-SHEET-002,78,V004550,N3,レモン,N,檸檬,lemon,檸檬,KEEP,,,ACCEPT,Accept; KEEP 檸檬 for optional recognition in product names and written text; レモン is the ordinary form and this difficult kanji is not a required writing target.
+UNIT-KANJI-SHEET-002,79,V004596,N4,なるほど,ADV,原來如此；的確,I see; indeed; that makes sense,成る程,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 成る程 is legitimate but not needed for the common response なるほど. Retain the existing headword なるほど.
+UNIT-KANJI-SHEET-002,80,V004634,N3,いじめ,N,霸凌；欺負,bullying,苛め,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 苛め is a valid written variant but modern discussion of bullying generally uses いじめ; teach kana. Retain the existing headword いじめ.
+UNIT-KANJI-SHEET-002,81,V004637,N3,あんこ,N,豆沙餡；紅豆餡,sweet bean paste,餡こ,CHANGE,餡子,,ACCEPT,Accept with correction; recommendation: CHANGE; suggested_kanji: 餡子. 餡子 is an established full-kanji recognition spelling for あんこ; keep あんこ as the ordinary learner form. The mixed 餡こ is possible but less useful as the kanji reference. Original recommendation: KEEP.
+UNIT-KANJI-SHEET-002,82,V004690,N3,かしこまりました,EXP,好的，明白了（謙讓語）,"certainly; understood (humble, said to a customer or superior)",畏まりました,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). かしこまりました is the natural modern customer-service expression. 畏まりました is unnecessarily difficult and uncommon at this level. Retain the existing headword かしこまりました.
+UNIT-KANJI-SHEET-002,83,V004825,N3,ついでに,ADV,順便,while one is at it; on the way,序でに,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). ついでに normally appears in kana. 序でに is an uncommon written variant. Retain the existing headword ついでに.
+UNIT-KANJI-SHEET-002,84,V004848,N3,どろどろ,A-na,泥濘；黏稠,muddy; thick and sticky,泥々,REMOVE,,,ACCEPT,"Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 泥々 overemphasizes literal mud; どろどろ also describes other thick, sticky mixtures. Use kana. Retain the existing headword どろどろ."
+UNIT-KANJI-SHEET-002,85,V004853,N3,なぜなら,CONJ,因為；原因是,because; the reason is,何故なら,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). なぜなら is normally written in kana as a conjunction; the separate word 何故 may be learned as a recognition variant. Retain the existing headword なぜなら.
+UNIT-KANJI-SHEET-002,86,V004927,N3,もてなし,N,款待；招待,hospitality; reception (of guests),持て成し,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 持て成し is a rare form; もてなし is natural in current Japanese. Retain the existing headword もてなし.
+UNIT-KANJI-SHEET-002,87,V004932,N3,やっぱり,ADV,果然；還是,as expected; after all; also,矢っ張り,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 矢っ張り is uncommon. Teach the colloquial adverb やっぱり in kana. meaning_en: as expected; after all; still; all the same. Retain the existing headword やっぱり.
+UNIT-KANJI-SHEET-002,88,V004950,N3,よだれ,N,口水,drool; saliva,涎,KEEP,,,ACCEPT,Accept; KEEP 涎 only as an optional written recognition form; よだれ is the normal learner headword. In this context it means drool/saliva.
+UNIT-KANJI-SHEET-002,89,V005069,N3,いつまでも,ADV,永遠；一直,forever; for as long as one likes,何時までも,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 何時までも is valid but いつまでも is the usual modern learner form; 何時 can also be read なんじ. meaning_en: forever; indefinitely; for as long as something continues. Retain the existing headword いつまでも.
+UNIT-KANJI-SHEET-002,90,V005070,N4,どこか,ADV,某處；總覺得,somewhere; somehow,何処か,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 何処か is valid but the modern question-word compound is usually written どこか. Retain the existing headword どこか.
+UNIT-KANJI-SHEET-002,91,V005161,N3,とうもろこし,N,玉米,corn; maize,玉蜀黍,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 玉蜀黍 is an unusually difficult traditional spelling; とうもろこし or トウモロコシ is normal on modern food labels. Retain the existing headword とうもろこし.
+UNIT-KANJI-SHEET-002,92,V005188,N3,なんて,ADV,多麼；居然；…之類的,how (very); what (a); such things as,何て,REMOVE,,,ACCEPT,"Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). なんて is usually kana, particularly as a particle; 何て applies mainly to some exclamatory uses and is not suitable for all senses. Retain the existing headword なんて."
+UNIT-KANJI-SHEET-002,93,V005211,N3,めくる,V1,翻（頁）,to turn over (pages); to flip,捲る,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 捲る is a valid but uncommon spelling for turning pages and can carry different readings/usages; めくる is the natural learner form. Retain the existing headword めくる.
+UNIT-KANJI-SHEET-002,94,V005218,N3,みっともない,A-i,難看；丟臉,shameful; unseemly; disgraceful,見っともない,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 見っともない is unusual in modern writing; teach みっともない. Retain the existing headword みっともない.
+UNIT-KANJI-SHEET-002,95,V005230,N3,あぐら,N,盤腿坐,sitting cross-legged,胡座,KEEP,,,ACCEPT,Accept; KEEP 胡座 as a legitimate recognition spelling for sitting cross-legged. あぐら is the natural learner spelling; 胡坐 is another variant.
+UNIT-KANJI-SHEET-002,96,V005238,N3,くれぐれも,ADV,千萬；務必,sincerely; earnestly; (please) be sure to,呉々も,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 呉々も is a legitimate but uncommon written form; くれぐれも is standard for learners. Retain the existing headword くれぐれも.
+UNIT-KANJI-SHEET-002,97,V005245,N5,おめでとう,EXP,恭喜,congratulations,お目出度う,REMOVE,,,ACCEPT,"Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). おめでとう is the conventional greeting spelling. お目出度う is a traditional ateji form, not necessary at N5. Retain the existing headword おめでとう."
+UNIT-KANJI-SHEET-002,98,V005247,N3,ごまかす,V1,敷衍；掩飾；矇混,to deceive; to cover up; to fudge,誤魔化す,KEEP,,,ACCEPT,Accept; KEEP 誤魔化す as a familiar recognition spelling; ごまかす is also natural.
+UNIT-KANJI-SHEET-002,99,V005273,N3,たちまち,ADV,轉眼間；立刻；忽然,instantly; in no time; suddenly,忽ち,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 忽ち is a legitimate but uncommon spelling; write たちまち. Retain the existing headword たちまち.
+UNIT-KANJI-SHEET-002,100,V005299,N3,わさび,N,山葵；（日式）芥末,wasabi; Japanese horseradish,山葵,KEEP,,,ACCEPT,Accept; KEEP 山葵 as optional recognition useful in menus and product names. わさび / ワサビ remain natural.
+UNIT-KANJI-SHEET-002,101,V005304,N4,しまう,V1,收起來；結束；（作補助動詞）…完、（不小心）…了,"to put away; to finish; (after the te-form) to end up doing, to do completely",仕舞う,KEEP,,,ACCEPT,Accept; KEEP 仕舞う for the lexical meanings of putting away or finishing; auxiliary ～てしまう is conventionally kana and must not be forced into kanji.
+UNIT-KANJI-SHEET-002,102,V005314,N3,もてなす,V1,款待；招待,to entertain (guests); to treat; to welcome,持て成す,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 持て成す is uncommon; もてなす is the natural modern spelling. Retain the existing headword もてなす.
+UNIT-KANJI-SHEET-002,103,V005336,N3,わかめ,N,海帶芽,wakame (an edible seaweed),若布,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 若布 is a rare spelling; わかめ or ワカメ is standard for the edible seaweed. Retain the existing headword わかめ.
+UNIT-KANJI-SHEET-002,104,V005363,N3,でたらめ,A-na,胡說八道；胡來；荒唐,nonsense; random; irresponsible (of talk or actions),出鱈目,KEEP,,,ACCEPT,Accept; KEEP 出鱈目 as an established written form; でたらめ is also normal.
+UNIT-KANJI-SHEET-002,105,V005370,N3,いわゆる,Prenoun,所謂的,so-called; what is called,所謂,KEEP,,,ACCEPT,Accept; KEEP 所謂 as a formal written recognition form; use いわゆる as the modern learner default.
+UNIT-KANJI-SHEET-002,106,V005376,N5,りんご,N,蘋果,apple,林檎,KEEP,,,ACCEPT,Accept; KEEP 林檎 as a recognizable food/fruit spelling; りんご / リンゴ are natural modern forms.
+UNIT-KANJI-SHEET-002,107,V005437,N3,なるべく,ADV,盡量；盡可能,as much as possible; if possible,成るべく,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 成るべく is uncommon; use なるべく for this adverb. Retain the existing headword なるべく.
+UNIT-KANJI-SHEET-002,108,V005443,N3,あいにく,ADV,不巧；偏偏,unfortunately; unluckily,生憎,KEEP,,,ACCEPT,Accept; KEEP 生憎 as a legitimate written recognition spelling; あいにく is the easier everyday form.
+UNIT-KANJI-SHEET-002,109,V005495,N3,わざと,ADV,故意,on purpose; deliberately,態と,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 態と is a legitimate but uncommon spelling; teach わざと. Retain the existing headword わざと.
+UNIT-KANJI-SHEET-002,110,V005513,N3,たんす,N,衣櫃；五斗櫃,chest of drawers; wardrobe,箪笥,KEEP,,,ACCEPT,"Accept; KEEP 箪笥 as an optional recognition form for traditional furniture, not a mandatory kanji-writing target."
+UNIT-KANJI-SHEET-002,111,V005514,N3,うちわ,N,團扇；圓扇,"uchiwa (round, flat fan)",団扇,KEEP,,,ACCEPT,Accept; KEEP 団扇 as a useful recognition spelling for the traditional round fan; use うちわ in learner examples.
+UNIT-KANJI-SHEET-002,112,V005555,N3,まとめる,V2,匯集；整理；總結,to collect; to put together; to summarize; to settle,纏める,KEEP,,,ACCEPT,Accept; KEEP 纏める for optional reading recognition in written Japanese; まとめる is the ordinary learner form.
+UNIT-KANJI-SHEET-002,113,V005558,N3,とにかく,ADV,總之；無論如何,anyway; in any case; at any rate,兎に角,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 兎に角 is traditional ateji; modern learner Japanese uses とにかく. Retain the existing headword とにかく.
+UNIT-KANJI-SHEET-002,114,V005567,N3,ねぎ,N,蔥,green onion; Welsh onion,葱,KEEP,,,ACCEPT,Accept; KEEP 葱 for recognition in food labels and menus; ねぎ / ネギ remain natural.
+UNIT-KANJI-SHEET-002,115,V005599,N3,およそ,ADV,大約；大概,about; roughly; approximately,凡そ,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 凡そ is a valid but uncommon spelling; use およそ for approximate quantities. Retain the existing headword およそ.
+UNIT-KANJI-SHEET-002,116,V005606,N3,めちゃくちゃ,A-na,亂七八糟；荒唐；（口語）超級,a mess; absurd; (colloquial) extremely,滅茶苦茶,KEEP,,,ACCEPT,Accept; KEEP 滅茶苦茶 as a recognizable written variant; めちゃくちゃ is natural in casual and learner-facing usage.
+UNIT-KANJI-SHEET-002,117,V005611,N4,ただいま,Expression,我回來了；（副詞）現在、目前；馬上,"I'm home; (adverb) now, at present; immediately",只今,KEEP,,,ACCEPT,"Accept; KEEP 只今 for optional recognition in signs and announcements, meaning now/at present. The homecoming greeting is normally ただいま in kana."
+UNIT-KANJI-SHEET-002,118,V005622,N3,さすが,ADV,不愧是；果然,as expected; just as one would expect; indeed,流石,KEEP,,,ACCEPT,Accept; KEEP 流石 as a widely recognizable written form; さすが is a natural default.
+UNIT-KANJI-SHEET-002,119,V005627,N3,こぼす,V1,灑出；弄灑；發牢騷,to spill; to drop; to complain,零す,KEEP,,,ACCEPT,Accept; KEEP 零す as an optional written recognition form; こぼす is natural in learner-facing material.
+UNIT-KANJI-SHEET-002,120,V005628,N3,こぼれる,V2,灑出；溢出；（眼淚）流下,to spill; to overflow; to fall (of tears),零れる,KEEP,,,ACCEPT,Accept; KEEP 零れる as an optional written recognition form; こぼれる is the natural learner form. Distinguish intransitive こぼれる from transitive こぼす.
+UNIT-KANJI-SHEET-002,121,V005629,N3,ろうそく,N,蠟燭,candle,蝋燭,KEEP,,,ACCEPT,Accept; KEEP 蝋燭 as a written recognition spelling; ろうそく / ロウソク are normal in daily Japanese.
+UNIT-KANJI-SHEET-002,122,V005630,N3,つぶやく,V1,嘀咕；喃喃自語,to mutter; to murmur,呟く,KEEP,,,ACCEPT,"Accept; KEEP 呟く as a useful written recognition form, especially in stories and posts; つぶやく is also natural."
+UNIT-KANJI-SHEET-002,123,V005632,N3,ささやく,V1,低聲說；耳語,to whisper,囁く,KEEP,,,ACCEPT,Accept; KEEP 囁く as a useful written recognition form in narrative Japanese; ささやく is appropriate in learner examples.
+UNIT-KANJI-SHEET-002,124,V005633,N3,ほこり,N,灰塵,dust,埃,KEEP,,,ACCEPT,Accept; KEEP 埃 as a written recognition spelling for dust. ほこり is also normal; distinguish 誇り (pride).
+UNIT-KANJI-SHEET-002,125,V005636,N3,ほうき,N,掃把,broom,箒,KEEP,,,ACCEPT,Accept; KEEP 箒 as an optional recognition spelling for a broom; ほうき is the usual learner form.
+UNIT-KANJI-SHEET-002,126,V005637,N3,からかう,V1,捉弄；取笑,to tease; to make fun of,揶揄う,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 揶揄う is a rare written form; 揶揄 is generally read やゆ. Teach からかう. Retain the existing headword からかう.
+UNIT-KANJI-SHEET-002,127,V005639,N3,ずるい,A-i,狡猾；不公平,unfair; sly; cunning,狡い,KEEP,,,ACCEPT,Accept; KEEP 狡い only for optional reading recognition; ずるい is the ordinary modern learner form.
+UNIT-KANJI-SHEET-002,128,V005640,N3,しびれる,V2,麻；麻痺；（口語）被迷住,to go numb; to be paralyzed; (colloquial) to be thrilled,痺れる,KEEP,,,ACCEPT,Accept; KEEP 痺れる as an optional written recognition form for numbness and figurative excitement; しびれる is natural.
+UNIT-KANJI-SHEET-002,129,V005642,N3,めまい,N,頭暈；暈眩,dizziness; vertigo,目眩,KEEP,,,ACCEPT,"Accept; KEEP 目眩 as a valid written recognition form; 眩暈 is also used, but めまい is the everyday learner spelling."
+UNIT-KANJI-SHEET-002,130,V005643,N3,くじ,N,抽籤；籤,lottery; lot; raffle,籤,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 籤 is uncommon in daily Japanese; the normal forms include くじ and 宝くじ. Retain the existing headword くじ.
+UNIT-KANJI-SHEET-002,131,V005644,N3,へそ,N,肚臍,navel; belly button,臍,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 臍 is a legitimate but uncommon spelling of へそ; use kana for everyday vocabulary. Retain the existing headword へそ.
+UNIT-KANJI-SHEET-002,132,V005648,N3,つまずく,V1,絆倒；受挫,to trip; to stumble; to fail,躓く,KEEP,,,ACCEPT,Accept with correction; KEEP 躓く as optional recognition; meaning_en: to trip; to stumble; to run into difficulty; to suffer a setback. The broad gloss 'to fail' may incorrectly imply complete failure.
+UNIT-KANJI-SHEET-002,133,V005649,N4,はさみ,N,剪刀,scissors,鋏,KEEP,,,ACCEPT,Accept; KEEP 鋏 as an optional recognition form in tool contexts; はさみ / ハサミ are usual.
+UNIT-KANJI-SHEET-002,134,V005652,N4,うどん,N,烏龍麵,udon (thick wheat noodles),饂飩,REMOVE,,,ACCEPT,"Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 饂飩 is a traditional spelling and much less common than うどん, including on most menus. Retain the existing headword うどん."
+UNIT-KANJI-SHEET-002,135,V005654,N3,かび,N,黴菌；黴,mold; mildew,黴,KEEP,,,ACCEPT,Accept; KEEP 黴 only as an optional recognition form; modern everyday Japanese uses かび / カビ.
+UNIT-KANJI-SHEET-002,136,V005655,N3,いびき,N,打鼾；鼾聲,snoring,鼾,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 鼾 is an uncommon kanji form; いびき is the usual modern learner spelling. Retain the existing headword いびき.
+UNIT-KANJI-SHEET-002,137,V005656,N4,なぜ,ADV,為什麼,why,何故,KEEP,,,ACCEPT,Accept; KEEP 何故 as a recognizable written form; なぜ is the usual learner spelling.
+UNIT-KANJI-SHEET-002,138,V005657,N4,いつでも,ADV,隨時；無論何時,anytime; always; whenever,何時でも,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 何時でも is uncommon and 何時 can be read なんじ; teach いつでも in kana. Retain the existing headword いつでも.
+UNIT-KANJI-SHEET-002,139,V005660,N3,かつて,ADV,曾經；以前,once; formerly; (with a negative) never before,嘗て,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 嘗て is a legitimate but uncommon literary spelling; teach かつて. Retain the existing headword かつて.
+UNIT-KANJI-SHEET-002,140,V005663,N3,かぼちゃ,N,南瓜,pumpkin; squash,南瓜,KEEP,,,ACCEPT,Accept; KEEP 南瓜 as a useful optional food-label recognition form; かぼちゃ / カボチャ are common.
+UNIT-KANJI-SHEET-002,141,V005668,N3,とんぼ,N,蜻蜓,dragonfly,蜻蛉,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 蜻蛉 is uncommon and can be read とんぼ or かげろう; use とんぼ or トンボ for the dragonfly. Retain the existing headword とんぼ.
+UNIT-KANJI-SHEET-002,142,V005671,N3,あるいは,CONJ,或者；或許,or; perhaps; possibly,或いは,KEEP,,,ACCEPT,Accept; KEEP 或いは as an established written variant; あるいは is the normal learner form.
+UNIT-KANJI-SHEET-002,143,V005673,N3,いよいよ,ADV,終於；越來越,at last; finally; more and more,愈々,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 愈々 is a rare written form; modern instructional Japanese uses いよいよ. Retain the existing headword いよいよ.
+UNIT-KANJI-SHEET-002,144,V005674,N3,いらいら,ADV,焦躁；煩躁,irritated; on edge; (as a verb) to get irritated,苛々,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 苛々 is a valid but uncommon form; teach いらいら / イライラ. Retain the existing headword いらいら.
+UNIT-KANJI-SHEET-002,145,V005675,N4,おやつ,N,點心；零食,snack (between meals),お八つ,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). お八つ is an older written form; the usual learner spelling is おやつ. Retain the existing headword おやつ.
+UNIT-KANJI-SHEET-002,146,V005680,N4,かなり,ADV,相當；頗,fairly; considerably; quite,可成り,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 可成り is uncommon; teach かなり. Retain the existing headword かなり.
+UNIT-KANJI-SHEET-002,147,V005683,N4,きゅうり,N,小黃瓜,cucumber,胡瓜,KEEP,,,ACCEPT,Accept; KEEP 胡瓜 as useful menu and food-label recognition; きゅうり / キュウリ are natural.
+UNIT-KANJI-SHEET-002,148,V005691,N3,たまたま,ADV,碰巧；偶然,by chance; happen to; occasionally,偶々,KEEP,,,ACCEPT,Accept; KEEP 偶々 as a valid written recognition variant; たまたま is a natural learner headword.
+UNIT-KANJI-SHEET-002,149,V005707,N3,わざわざ,ADV,特地；專程,going to the trouble of; expressly; on purpose,態々,REMOVE,,,ACCEPT,"Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 態々 is a rare written form; use わざわざ. meaning_en: specially; expressly; to go to the trouble of doing something. The key nuance is the extra effort, not merely doing something intentionally. Retain the existing headword わざわざ."
+UNIT-KANJI-SHEET-002,150,V005709,N3,めでたい,A-i,可喜可賀；吉祥,happy; auspicious; worthy of celebration,目出度い,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 目出度い is a traditional written variant; teach めでたい in kana. Retain the existing headword めでたい.
+UNIT-KANJI-SHEET-002,151,V005715,N3,なぜか,ADV,不知為何；不知怎麼地,somehow; for some reason,何故か,KEEP,,,ACCEPT,Accept; KEEP 何故か as recognition of the same form 何故; なぜか is the normal learner spelling.
+UNIT-KANJI-SHEET-002,152,V005721,N3,まとまる,V1,集中；統一；談妥；成形,to be collected; to be settled; to come together; to take shape,纏まる,KEEP,,,ACCEPT,"Accept; KEEP 纏まる for optional recognition, consistent with 纏める; まとまる is the ordinary learner form."
+UNIT-KANJI-SHEET-002,153,V005731,N3,よし,Expression,好；好吧,all right; OK; good (showing resolve or approval),良し,KEEP,,,ACCEPT,Accept; KEEP 良し for recognition of the approval/resolution expression; よし is the usual interjection in learner texts.
+UNIT-KANJI-SHEET-002,154,V005861,N3,クラブ,N,社團；俱樂部；夜店；高爾夫球桿,club (group or activity); nightclub; golf club,倶楽部,KEEP,,,ACCEPT,Accept; KEEP 倶楽部 for recognition especially in proper names and organizations. クラブ is the normal spelling for all listed senses; do not use 倶楽部 for a golf club.
+UNIT-KANJI-SHEET-002,155,V006158,N3,リス,N,松鼠,squirrel,栗鼠,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 栗鼠 is an uncommon traditional spelling; リス is the standard modern animal name. Retain the existing headword リス.
+UNIT-KANJI-SHEET-002,156,V006194,N3,ちなみに,CONJ,順帶一提；附帶說一下,by the way; incidentally (adding related information),因みに,KEEP,,,ACCEPT,Accept; KEEP 因みに as an established written recognition form; ちなみに is natural as a connective.
+UNIT-KANJI-SHEET-002,157,V006198,N3,かき,N,牡蠣；蚵仔,oyster (written 牡蠣),牡蠣,KEEP,,,ACCEPT,Accept; KEEP 牡蠣 as a useful menu and food-label spelling; かき / カキ are also normal. Distinguish 柿 (persimmon).
+UNIT-KANJI-SHEET-002,158,V006200,N3,なんだかんだ,ADV,這樣那樣；種種事情；說來說去（口語）,one thing and another; this and that; after all is said and done,何だかんだ,KEEP,,,ACCEPT,Accept; KEEP 何だかんだ as a recognizable mixed written form; なんだかんだ is natural in casual context.
+UNIT-KANJI-SHEET-002,159,V006205,N3,イルカ,N,海豚,dolphin (written 海豚),海豚,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 海豚 is a legitimate but uncommon traditional spelling; イルカ is the ordinary modern form. The English gloss should not imply the removed form is mandatory. meaning_en: dolphin. Retain the existing headword イルカ.
+UNIT-KANJI-SHEET-002,160,V006207,N3,たんぽぽ,N,蒲公英,dandelion,蒲公英,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 蒲公英 is a difficult and uncommon traditional spelling; たんぽぽ or タンポポ is the ordinary modern learner form. Retain the existing headword たんぽぽ.
+UNIT-KANJI-SHEET-002,161,V006214,N4,びっくり,ADV,嚇一跳；吃驚,surprised; startled,吃驚,REMOVE,,,ACCEPT,"Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 吃驚 is an uncommon ateji spelling. Use びっくり, consistent with びっくりする. Retain the existing headword びっくり."
+UNIT-KANJI-SHEET-002,162,V006218,N3,くるみ,N,核桃,walnut (written 胡桃),胡桃,KEEP,,,ACCEPT,Accept; KEEP 胡桃 as optional food-label recognition; くるみ / クルミ are common.
+UNIT-KANJI-SHEET-002,163,V006219,N3,ごま,N,芝麻,sesame; sesame seeds (written 胡麻),胡麻,KEEP,,,ACCEPT,Accept; KEEP 胡麻 as a useful food-label spelling; ごま / ゴマ are common.
+UNIT-KANJI-SHEET-002,164,V006226,N3,いまいち,ADV,差一點；不太好；還不夠（口語）,not quite; not very good; so-so (casual),今一,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 今一 is uncommon as the standalone colloquial adverb; いまいち or イマイチ is normal. 今一つ is a related expression. The existing gloss is acceptable. Retain the existing headword いまいち.
+UNIT-KANJI-SHEET-002,165,V006229,N3,さば,N,鯖魚,mackerel (written 鯖),鯖,KEEP,,,ACCEPT,Accept; KEEP 鯖 as a useful recognition spelling in menus and fish labels; さば / サバ are also normal.
+UNIT-KANJI-SHEET-002,166,V006249,N3,しょうが,N,薑；生薑,ginger (written 生姜),生姜,KEEP,,,ACCEPT,Accept; KEEP 生姜 as a common food-label spelling; しょうが / ショウガ are also common.
+UNIT-KANJI-SHEET-002,167,V006263,N3,しいたけ,N,香菇,shiitake mushroom (written 椎茸),椎茸,KEEP,,,ACCEPT,Accept; KEEP 椎茸 as useful recognition in menus and food labels; しいたけ / シイタケ are also common.
+UNIT-KANJI-SHEET-002,168,V006284,N3,ふくろう,N,貓頭鷹,owl (written 梟),梟,REMOVE,,,ACCEPT,"Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 梟 is a legitimate literary spelling, but ふくろう or フクロウ is the usual modern form; do not require this character at N3. meaning_en: owl. Retain the existing headword ふくろう."
+UNIT-KANJI-SHEET-002,169,V006292,N3,にんにく,N,大蒜；蒜頭,garlic (written 大蒜),大蒜,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 大蒜 is a relatively uncommon traditional spelling; にんにく or ニンニク is normal on food labels. meaning_en: garlic. Retain the existing headword にんにく.
+UNIT-KANJI-SHEET-002,170,V006299,N4,ございます,Expression,有；在（あります的鄭重說法）；でございます才是「是」的鄭重說法。,to be present; to exist; there is/are; to have (polite equivalent of あります); でございます is the polite copula.,御座います,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). 御座います is an old-fashioned spelling of the very common polite expression; teach ございます in kana. Retain the existing headword ございます.
+UNIT-KANJI-SHEET-002,171,V006313,N3,やりがい,N,值得做；成就感；意義,sense of worth; something worth doing; satisfaction (from one's work),やり甲斐,KEEP,,,ACCEPT,Accept; KEEP やり甲斐 as a valid written recognition variant. やりがい is natural and common in modern writing.
+UNIT-KANJI-SHEET-002,172,V006336,N3,おなじみ,N,熟悉的；眾所周知的；常客,familiar; well-known; regular (customer),お馴染み,KEEP,,,ACCEPT,Accept; KEEP お馴染み as a familiar written variant; おなじみ is also natural.
+UNIT-KANJI-SHEET-002,173,V006338,N4,おばあちゃん,N,奶奶；外婆；阿嬤（親暱稱呼）；老太太,grandma; granny (familiar); old lady,お祖母ちゃん,KEEP,,,ACCEPT,Accept; KEEP お祖母ちゃん for the grandmother sense; おばあちゃん is the usual form for the familiar address and general elderly-woman sense. Avoid applying the family kanji indiscriminately.
+UNIT-KANJI-SHEET-002,174,V006367,N3,おもてなし,N,款待；招待；殷勤待客,hospitality; entertaining (guests); service,お持て成し,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). お持て成し is a rare form; the established modern hospitality expression is おもてなし. Retain the existing headword おもてなし.
+UNIT-KANJI-SHEET-002,175,V006368,N3,おせち,N,年菜（日本傳統新年料理，裝在多層盒中）,"osechi (traditional Japanese New Year food, packed in tiered boxes)",お節,KEEP,,,ACCEPT,"Accept; KEEP お節 for recognition, especially お節料理; おせち / おせち料理 are common."
+UNIT-KANJI-SHEET-002,176,V006409,N4,ありがとうございました,Expression,謝謝您；非常感謝（鄭重；對已經完成的事表示感謝）,thank you (very much) (polite; for something that has been done or has ended),有難うございました,REMOVE,,,ACCEPT,Accept with correction; original recommendation: KEEP; recommendation: REMOVE; suggested_kanji: (empty). ありがとうございました is the normal modern polite formula. 有難うございました is a possible but unnecessary kanji spelling. Retain the existing headword ありがとうございました.
