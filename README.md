@@ -55,7 +55,9 @@ An item counts as implemented only after its acceptance criteria and applicable 
 
 ## Status
 
-**Latest release: v3.50.0 (2026-12-26).** Practising in context: a Context drills choice in Practice with the 390 owner-accepted context items, once each per round, with item-level progress; every accepted item is now reachable in Grammar practice; 9 usage notes. No new vocabulary. Release notes: `docs/releases/v3.50.0.md`.
+**Latest release: v3.50.1 (2026-12-26).** Owner review of the kanji forms in Units: 109 of 270 forms remain, with 9 usage hints; 16 corrected meanings. Release notes: `docs/releases/v3.50.1.md`.
+
+**Previous release: v3.50.0 (2026-12-26).** Practising in context: a Context drills choice in Practice with the 390 owner-accepted context items, once each per round, with item-level progress; every accepted item is now reachable in Grammar practice; 9 usage notes. No new vocabulary. Release notes: `docs/releases/v3.50.0.md`.
 
 **Previous release: v3.40.0 (2026-12-26).** Unit study: a Units / 單元 tab with units of 10 words, spaced reviews, morning and evening sessions, an adaptive number of new words, and kanji shown beside kana, plus a How to use / 使用說明 tab. Release notes: `docs/releases/v3.40.0.md`.
 
