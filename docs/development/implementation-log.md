@@ -4610,3 +4610,9 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Basis:** Units labels these forms as mainly for recognition. The recommendations are Claude's judgement of current usage and readings, not a corpus count.
 - **Effect of a removal:** Units shows "No common kanji form" for the word and no longer accepts that kanji as a typed answer. Master Vocabulary is not affected.
 - **Nothing is changed yet.** This review is not part of v3.50.
+
+## v3.50.0 released (2026-12-26)
+
+- **Merge (owner "Yes"):** PR #138 as `a27ff40`, after CI run 51915211923 passed on `4bd8426`. Main CI run 51915575060 passes, 463/463.
+- **Tag, release and Pages (owner "approve"):** annotated tag `v3.50.0` on `a27ff40`; GitHub Release published with `docs/releases/v3.50.0.md`; `gh-pages` `340e889` holds `web/` at the tag plus `.nojekyll`. The live page shows v3.50.0, and the page and the eight other files checked are identical to the tag.
+- **Still open:** the kanji forms review, on `UNIT-KANJI-SHEET-001` and `-002`; the live site shows the current forms until it is done.

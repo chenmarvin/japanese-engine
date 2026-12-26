@@ -55,11 +55,11 @@ An item counts as implemented only after its acceptance criteria and applicable 
 
 ## Status
 
-**Latest release: v3.40.0 (2026-12-26).** Unit study: a Units / 單元 tab with units of 10 words, spaced reviews, morning and evening sessions, an adaptive number of new words, and kanji shown beside kana, plus a How to use / 使用說明 tab. Release notes: `docs/releases/v3.40.0.md`.
+**Latest release: v3.50.0 (2026-12-26).** Practising in context: a Context drills choice in Practice with the 390 owner-accepted context items, once each per round, with item-level progress; every accepted item is now reachable in Grammar practice; 9 usage notes. No new vocabulary. Release notes: `docs/releases/v3.50.0.md`.
+
+**Previous release: v3.40.0 (2026-12-26).** Unit study: a Units / 單元 tab with units of 10 words, spaced reviews, morning and evening sessions, an adaptive number of new words, and kanji shown beside kana, plus a How to use / 使用說明 tab. Release notes: `docs/releases/v3.40.0.md`.
 
 **Previous release: v3.30.0 (2026-12-24).** Master Vocabulary: 6,843 controlled records (`JE-MASTER-VOCABULARY-N3-6843`; V001600 is withdrawn from learning, so the app offers 6,842), each with one primary Core Example in Japanese, Traditional Chinese and English. v3.30 completes the context drills: 159 owner-ratified items for the older verb-pattern pairs the owner allowed only with a supplied context, so every such pair now has an accepted item or a recorded owner rejection. They appear in Practice, Rule Explanations and the N3 setting; default study sessions are unchanged. It also adds 6 usage notes. No new vocabulary. Release notes: `docs/releases/v3.30.0.md`. Third-party data notices: `NOTICE.md`.
-
-**In development: v3.50** (branch `feature/v3.50-context-practice`; requirements `docs/requirements/v3.50-requirements.md`, approved 2026-12-24). v3.50 adds a Context drills choice to manual Practice for the 390 owner-ratified context items, makes every accepted item reachable in pattern practice, records which item an answer used, and adds usage notes from the v3.30 owner notes. No new vocabulary. Not yet released.
 
 **Previous release: v3.20.0 (2026-12-23)** — drills in context: 60 clause items for 間に／間, おかげで and せいで, 71 CONTEXT pair items, 30 usage notes and the 間／間に Help revision; release notes `docs/releases/v3.20.0.md`.
 

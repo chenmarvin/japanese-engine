@@ -393,7 +393,7 @@ Requirements baseline: `docs/requirements/v3.10-requirements.md` (approved 2026-
 - [x] R31-003 — Version identity 3.10.0 (owner approval 2026-12-22): `package.json`, the three page labels, `tests/v310-version-identity.test.js`.
 - [x] R31-004 — Release acceptance (owner approval 2026-12-22): serial `npm test` 448/448 and the local verifier (15 stages) pass on `4544687`; CI run 50980219548 passes; merged `f558eb3` (PR #122, with requirements PR #121), tag `v3.10.0`, GitHub Release 2026-12-22.
 
-## v3.50 — practising in context (in development)
+## v3.50 — practising in context (released 2026-12-26)
 
 Requirements: `docs/requirements/v3.50-requirements.md` (approved 2026-12-24, all recommendations, OD-1 to OD-6; renumbered from v3.40 on 2026-12-26).
 
@@ -404,9 +404,9 @@ Requirements: `docs/requirements/v3.50-requirements.md` (approved 2026-12-24, al
 - [x] F35-003 — Item-level progress for context drills (2026-12-26): optional `contextItemId` on attempts, and the "Practised X of N" line.
 - [x] F35-004 — Usage notes from the v3.30 owner notes. 9 drafts (UN000817–UN000825) from all 166 notes; `V350-USAGE-SHEET-001` returned 2026-12-26, 9 ACCEPT (4 owner rewrites); 9 notes live. Grammar points for a later Help check: `docs/reviews/v350-grammar-points.md`.
 - [x] F35-005 — Vocabulary: none (OD-5 a; Source006 used up).
-- [ ] F35-006 — Tooling: verifier on `feature/v3.50-*` (done 2026-12-26); the Pages site at release (owner approval).
+- [x] F35-006 — Tooling: verifier on `feature/v3.50-*` (done 2026-12-26); the Pages site serves `web/` at `v3.50.0` (gh-pages `340e889`, owner approval 2026-12-26).
 - [x] R35-003 — Version identity 3.50.0 (owner approval 2026-12-26): `package.json`, the three page labels, `tests/v350-version-identity.test.js`.
-- [ ] R35-004 — Release acceptance (owner approval 2026-12-26): local verifier 15/15 and CI run 51914105880 (463/463) pass on `b6bfb99`; release PR #138. Merge, tag and GitHub Release need owner approval.
+- [x] R35-004 — Release acceptance (owner approval 2026-12-26): local verifier 15/15 and CI run 51914105880 (463/463) pass on `b6bfb99`; merged `a27ff40` (PR #138), tag `v3.50.0`, GitHub Release 2026-12-26.
 
 ## v3.40 — unit study (released 2026-12-26)
 
