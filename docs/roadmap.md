@@ -399,9 +399,9 @@ Requirements: `docs/requirements/v3.50-requirements.md` (approved 2026-12-24, al
 
 - [x] R35-001 — Requirements baseline approved (2026-12-24).
 - [ ] R35-002 — Documentation alignment and draft release notes.
-- [ ] F35-001 — Context drills in manual Practice (390 items; labels on V350-UI-SHEET-001).
+- [ ] F35-001 — Context drills in manual Practice (390 items). Built and tested 2026-12-26; the labels await the owner on `V350-UI-SHEET-001` (issued 2026-12-26).
 - [x] F35-002 — Every accepted item reachable in pattern practice (2026-12-26): 42 items that were never shown (40 GP000045, 2 GP000065) follow their word as extra questions; ordinary drills unchanged for all 68 patterns.
-- [ ] F35-003 — Item-level progress for context drills.
+- [x] F35-003 — Item-level progress for context drills (2026-12-26): optional `contextItemId` on attempts, and the "Practised X of N" line.
 - [ ] F35-004 — Usage notes from the v3.30 owner notes (V350-USAGE-SHEET-001).
 - [x] F35-005 — Vocabulary: none (OD-5 a; Source006 used up).
 - [ ] F35-006 — Tooling: verifier on `feature/v3.50-*` (done 2026-12-26); the Pages site at release (owner approval).

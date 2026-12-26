@@ -52,7 +52,9 @@ function createGrammarRecall(vocabulary,grammar,patterns,patternId,locale='zh-TW
    hint+=' · '+x;}
   // v2.20 owner correction (GP000016-answerForms): ～てくれる／～てくれます names the form asked for.
   if(patternId==='GP000017')hint=' · '+(options&&options.polite?(locale==='en'?'polite form (～てくれます)':'丁寧形（～てくれます）'):(locale==='en'?'plain form (～てくれる)':'普通形（～てくれる）'));
-  return Object.freeze({type:'grammar-recall',vocabularyId:vocabulary.id,grammarPatternId:pattern.id,inputFormId:generated.inputFormId||null,...(variants?{grammarVariant:variant}:{}),prompt:`${vocabulary.japanese} → ${patternText} · ${label}${hint}`,answer:generated.surface,acceptedAnswers:Object.freeze([...new Set([generated.surface,generated.reading,...alternates].filter(Boolean))])});
+  // v3.50 F35-003: name the accepted context item, so progress can record it.
+  const contextItem=generated.contextItem&&(grammar.CONTEXT_ITEMS||[]).find(x=>x.id===variant&&x.patternId===pattern.id);
+  return Object.freeze({type:'grammar-recall',vocabularyId:vocabulary.id,grammarPatternId:pattern.id,inputFormId:generated.inputFormId||null,...(variants?{grammarVariant:variant}:{}),...(contextItem?{contextItemId:contextItem.id}:{}),prompt:`${vocabulary.japanese} → ${patternText} · ${label}${hint}`,answer:generated.surface,acceptedAnswers:Object.freeze([...new Set([generated.surface,generated.reading,...alternates].filter(Boolean))])});
 }
 function check(exercise,response){if(!exercise||!Array.isArray(exercise.acceptedAnswers))throw new Error('invalid exercise');const actual=normalize(response);return Object.freeze({correct:exercise.acceptedAnswers.some(x=>normalize(x)===actual),expected:exercise.answer,response:String(response??'')});}
 return Object.freeze({normalize,createVocabularyRecall,createMorphologyRecall,createGrammarRecall,check});

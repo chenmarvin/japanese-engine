@@ -4559,3 +4559,14 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Change:** after a word's last turn, Next shows its items that the pass has not shown, then moves on (`practiceRotation`, `practiceMissedItems` and `practiceExtra` in `web/app.js`). A full pass is 40 questions longer for GP000045 and 2 longer for GP000065.
 - **Unchanged:** every ordinary drill keeps its order and content, for words with and without items. All 68 patterns are byte-identical to the recorded pass. Planned Sessions do not use this code.
 - **Tests:** `tests/v350-item-reach-1` and `-2` (all 390 items, plus the page's Next and Check buttons) and `tests/v350-ordinary-practice-1` to `-3` (the 52 patterns without items), with the recorded hashes in `tests/fixtures/v350-ordinary-practice-pass.json`.
+
+## v3.50 — F35-001 and F35-003: Context drills and item progress (2026-12-26)
+
+- **Owner:** "Yes" to building both on the v3.50 branch, 2026-12-26.
+- **Context drills:** a fourth choice in manual Practice, for all 390 accepted items or one of 16 patterns. `web/context-drills.js` holds the practice sets, the round order, the counts and the interface text; `CONTEXT_ITEMS` in the Grammar Engine lists the items. Each drill still goes through its own variant ID.
+- **Round:** each item once, in a fixed order, patterns spread evenly, never the same word twice in a row. A round opens at the first item not practised yet, because a 390-question round that always reopened at question 1 would rarely be finished. This is on the sheet for the owner.
+- **Progress:** an attempt records `contextItemId` when the drill is one of the 390 items, also in Grammar practice and in N3 sessions. Older attempts have no ID, load unchanged and are not counted. Summary, analytics, weakness and mastery outputs are the same with and without the field (test).
+- **Layout fix:** long pattern names made the pattern selector wider than a phone screen (1,484 px on a 390 px phone, also in v3.40.0's Grammar choice). `web/styles.css` now limits it to the page width.
+- **Guide:** the How to use tab's Practice row mentions Context drills; the text is on the sheet.
+- **Sheet:** `V350-UI-SHEET-001` issued (8 rows; `scripts/v350-ui-sheet.js`), with four screenshots in `docs/reviews/owner-sheets/V350-UI-SHEET-001/`.
+- **Tests:** `tests/v350-context-drills.test.js`, and `tests/v350-context-drills-browser.test.js` in real Chrome at phone width in the three display languages. `tests/v330-generators.test.js` no longer pins the engine script's cache number.
