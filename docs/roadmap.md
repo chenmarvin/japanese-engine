@@ -393,6 +393,28 @@ Requirements baseline: `docs/requirements/v3.10-requirements.md` (approved 2026-
 - [x] R31-003 — Version identity 3.10.0 (owner approval 2026-12-22): `package.json`, the three page labels, `tests/v310-version-identity.test.js`.
 - [x] R31-004 — Release acceptance (owner approval 2026-12-22): serial `npm test` 448/448 and the local verifier (15 stages) pass on `4544687`; CI run 50980219548 passes; merged `f558eb3` (PR #122, with requirements PR #121), tag `v3.10.0`, GitHub Release 2026-12-22.
 
+## v3.50 — practising in context (in development)
+
+Requirements: `docs/requirements/v3.50-requirements.md` (approved 2026-12-24, all recommendations, OD-1 to OD-6; renumbered from v3.40 on 2026-12-26).
+
+- [x] R35-001 — Requirements baseline approved (2026-12-24).
+- [ ] R35-002 — Documentation alignment and draft release notes.
+- [ ] F35-001 — Context drills in manual Practice (390 items; labels on V350-UI-SHEET-001).
+- [ ] F35-002 — Every accepted item reachable in pattern practice (40 GP000045 items currently never shown).
+- [ ] F35-003 — Item-level progress for context drills.
+- [ ] F35-004 — Usage notes from the v3.30 owner notes (V350-USAGE-SHEET-001).
+- [x] F35-005 — Vocabulary: none (OD-5 a; Source006 used up).
+- [ ] F35-006 — Tooling: verifier on `feature/v3.50-*` (done 2026-12-26); the Pages site at release (owner approval).
+- [ ] R35-003 — Version identity 3.50.0 (needs owner approval).
+- [ ] R35-004 — Release acceptance.
+
+## v3.40 — unit study (released 2026-12-26)
+
+- [x] Units and How to use tabs merged (PR #136, `dfbc388`).
+- [x] Version identity 3.40.0 (owner approval 2026-12-26).
+- [ ] Owner review of `web/data/unit-kanji-forms.js`.
+- [x] Tag `v3.40.0` on `0926d46` (PR #137) and GitHub Release (2026-12-26).
+
 ## v3.30 — context drills, completed (released 2026-12-24)
 
 Requirements: `docs/requirements/v3.30-requirements.md` (approved 2026-12-24, all recommendations, OD-1 to OD-6).
@@ -422,10 +444,3 @@ Requirements: `docs/requirements/v3.20-requirements.md` (approved 2026-12-22, al
 - [x] F32-006 — Tooling: verifier on `feature/v3.20-*` (done 2026-12-22), CI on `npm run test:ci` (needs the `workflow` scope), the Pages site at release (owner approval 2026-12-23: gh-pages `3e64079` serves `web/` at v3.20.0). CI on `npm run test:ci` done 2026-12-24 (PR #133, `d18ba2f`).
 - [x] R32-003 — Version identity 3.20.0 (owner approval 2026-12-23): `package.json`, the three page labels, `tests/v320-version-identity.test.js`.
 - [x] R32-004 — Release acceptance (owner approval 2026-12-23): serial `npm test` 451/451 and the local verifier (15 stages) pass on `19611e7`; CI run 51289702057 passes; merged `2f233be` (PR #126, with requirements PR #125), tag `v3.20.0`, GitHub Release 2026-12-23.
-
-## v3.40 — Unit study (2026-12-26)
-
-- [x] Units and How to use tabs merged (PR #136, `dfbc388`).
-- [x] Version identity 3.40.0 (owner approval 2026-12-26).
-- [ ] Owner review of `web/data/unit-kanji-forms.js`.
-- [ ] Tag `v3.40.0` and GitHub Release (owner approval).

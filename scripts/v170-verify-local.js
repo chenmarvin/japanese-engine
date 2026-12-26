@@ -88,8 +88,8 @@ function main() {
     summary.sourceCommit = run('git', ['rev-parse', 'HEAD']);
     summary.branch = run('git', ['branch', '--show-current']);
     // v1.70 development branch, or a v1.80 / v1.90 / v2.00 / v2.10 feature branch (F9-006 2026-12-04; v2.00 AC-F20-007-01,
-    // 2026-12-05; v2.10 AC-F21-007-01, 2026-12-07; v3.00 AC-F30-007-01, 2026-12-18; v3.10 AC-F31-008-01, 2026-12-21; v3.30 AC-F33-006-01, 2026-12-24; v3.20 AC-F32-006-01, 2026-12-22).
-    if (!/^feature\/(v1\.(70-integrated-learning|[89]0-[a-z0-9-]+)|v2\.[0-9]0-[a-z0-9-]+|v3\.[0-3]0-[a-z0-9-]+)$/.test(summary.branch)) throw new Error('Expected feature/v1.70-integrated-learning or a feature/v1.80-* / v1.90-* / v2.00-* / v2.10-* / v2.20-* / v2.30-* / v2.40-* / v2.50-* / v2.60-* / v2.70-* / v2.80-* / v2.90-* / v3.00-* / v3.10-* / v3.20-* / v3.30-* branch');
+    // 2026-12-05; v2.10 AC-F21-007-01, 2026-12-07; v3.00 AC-F30-007-01, 2026-12-18; v3.10 AC-F31-008-01, 2026-12-21; v3.30 AC-F33-006-01, 2026-12-24; v3.40 AC-F34-006-01, 2026-12-24; v3.50 AC-F35-006-01, 2026-12-26; v3.20 AC-F32-006-01, 2026-12-22).
+    if (!/^feature\/(v1\.(70-integrated-learning|[89]0-[a-z0-9-]+)|v2\.[0-9]0-[a-z0-9-]+|v3\.[0-5]0-[a-z0-9-]+)$/.test(summary.branch)) throw new Error('Expected feature/v1.70-integrated-learning or a feature/v1.80-* / v1.90-* / v2.00-* / v2.10-* / v2.20-* / v2.30-* / v2.40-* / v2.50-* / v2.60-* / v2.70-* / v2.80-* / v2.90-* / v3.00-* / v3.10-* / v3.20-* / v3.30-* / v3.40-* / v3.50-* branch');
     if (run('git', ['status', '--porcelain', '--untracked-files=all'])) throw new Error('Clean working tree required; commit or preserve existing work before running');
     env.V170_REVIEW_SOURCE_COMMIT = summary.sourceCommit;
     fs.mkdirSync(path.join(directory, 'review-output'));

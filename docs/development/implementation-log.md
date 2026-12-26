@@ -4503,7 +4503,32 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Unchanged:** the serial `npm test` stays in `package.json` for local release acceptance.
 - **Merged 2026-12-24 (owner "Yes"):** PR #133 as `d18ba2f`. Main CI on `d18ba2f` passes. Its CI run 51531239156 used `npm run test:ci`: 454/454 with 4 jobs in 174 s, job 4 min 5 s. The roadmap's tooling items F29-007, F30-007, F31-008, F32-006 and F33-006 now record the switch as done.
 
-## Unit study (2026-12-25 to 2026-12-26, for `main`, not released)
+## v3.40 — Requirements draft (2026-12-24)
+
+- **Trigger:** the owner said "continue" after v3.30 closed.
+- **Draft:** `docs/requirements/v3.40-requirements.md`. Theme: practising in context.
+- **Measured on `main` @ 6675d00** (scratch scripts, not committed):
+  - in one full pass of manual pattern practice (6,842 Next presses), the v3.20 and v3.30 items make up 0.3%–7.6% of drills, by pattern;
+  - for GP000045, 101 of 141 accepted items appear and 40 never do (15 v3.20, 25 v3.30), 29 of them on words with two items, because of the fixed variant rotation;
+  - every item of the other 11 patterns appears at least once;
+  - progress attempts carry no context-item ID.
+- **Proposed** OD-1 to OD-6:
+  - a Context drills choice in manual Practice covering all 390 items;
+  - every item reachable in pattern practice;
+  - item-level progress;
+  - usage notes from the v3.30 owner notes;
+  - no vocabulary;
+  - Pages at release.
+- **Awaiting the owner's approval.**
+
+## v3.40 — Requirements approved (2026-12-24)
+
+- **Owner approval:** "Approve", 2026-12-24, with every recommendation (OD-1 to OD-6).
+- **Branch:** `feature/v3.40-context-practice`, from `feature/v3.40-requirements` (draft PR #135).
+- **Verifier:** accepts `feature/v3.40-*` branches (AC-F34-006-01).
+- **Docs:** README, roadmap and `PROJECT_MEMORY.md` describe v3.40 as in development.
+
+## Unit study (2026-12-25 to 2026-12-26, released as v3.40.0)
 
 - **What:** a Units / 單元 tab on the branch `feature/unit-study`: units of 10 (N5, N4, N3; each word in one unit), reviews 1, 3, 7, 14, 30, 60, 120 and 240 days after learning, morning and evening sessions with an evening retest, an adaptive number of new words (starts at 15), "I know it" marking, and backup/restore.
 - **Files:** `web/unit-study-engine.js` (pure scheduling), `web/unit-study-ui.js`, `web/unit-study.css`, `tests/unit-study-engine.test.js`, `scripts/build-test-page.js` (one self-contained HTML file for trying a branch).
@@ -4513,4 +4538,15 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Guide:** `web/usage-guide.js`, a How to use / 使用說明 tab in the three display languages; its figures come from the engine and the learner's settings.
 - **Merge:** requested by the owner on 2026-12-26. Merged as `dfbc388` (PR #136); PR and main CI pass.
 - **Version 3.40.0 (owner approval 2026-12-26, "Approve"):** `package.json`, the three page labels and `tests/v340-version-identity.test.js` (replaces the v3.30 test, listed in `docs/development/retired-tests.md`). The same approval covers the GitHub Pages update.
-- **Open:** owner review of the added kanji forms; tag `v3.40.0` and the GitHub Release need owner approval.
+- **Released 2026-12-26:** version PR #137 merged as `0926d46` (main CI run 51895984918 passes), annotated tag `v3.40.0` on that commit, GitHub Release published. `gh-pages` `05db6f0` serves `web/` at v3.40.0.
+- **Open:** owner review of the added kanji forms.
+
+## v3.50 — Context practice renumbered from v3.40 (2026-12-26)
+
+- **Why:** v3.40.0 was released with the unit study feature while the approved "practising in context" requirements still used that number.
+- **Owner:** "Yes, renumber to v3.50 and update the docs", 2026-12-26. Scope and OD-1 to OD-6 are unchanged.
+- **Requirements:** `docs/requirements/v3.40-requirements.md` is now `docs/requirements/v3.50-requirements.md`. F34-nnn, R34-nnn and V340-* sheets became F35-nnn, R35-nnn and V350-*. The two v3.40 requirements entries above keep the old names as history.
+- **Branch:** `feature/v3.50-context-practice`, from `feature/v3.40-context-practice` with `main` @ `0926d46` merged in. The draft PR stays #135.
+- **Verifier:** accepts `feature/v3.50-*` branches (AC-F35-006-01).
+- **Docs:** README, roadmap, `PROJECT_MEMORY.md` and the v3.40.0 release notes record v3.40.0 as released.
+- **State:** no v3.50 feature code yet.
