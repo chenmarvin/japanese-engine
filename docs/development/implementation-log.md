@@ -4594,3 +4594,19 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Owner approval:** "Yes", 2026-12-26, for the version change only.
 - **Changed:** `package.json`, the three page labels, and `tests/v350-version-identity.test.js`, which replaces the v3.40 test (listed in `docs/development/retired-tests.md`).
 - **Still needs approval:** release acceptance (R35-004), merge, tag, GitHub Release and the Pages update.
+
+## v3.50 — Release acceptance (2026-12-26)
+
+- **Owner approval:** "Yes", 2026-12-26, for release acceptance and the release PR, without merging.
+- **First round, on `1973b2f`:** local verifier 15/15; CI run 51913013977 failed 1 of 463. The new Chrome test deleted its temporary profile while Chrome's helper processes were still writing (ENOTEMPTY).
+- **Fix, `b6bfb99`:** `tests/helpers/chrome-page.js` uses the shared shutdown helper and waits for all Chrome processes; a cleanup problem no longer hides a failed check. No app change.
+- **Second round, on `b6bfb99`:** local verifier 15/15 (serial suite included); CI run 51914105880 passes, 463/463.
+- **PR:** #138. Merge, tag, GitHub Release and the Pages update need owner approval.
+
+## Unit study — kanji forms review sheets issued (2026-12-26)
+
+- **Owner request:** "make the kanji forms review sheet", 2026-12-26.
+- **Sheets:** all 270 forms in `web/data/unit-kanji-forms.js`, once each. `UNIT-KANJI-SHEET-001` has 94 forms Claude recommends changing (2) or removing (92), grouped by reason; `UNIT-KANJI-SHEET-002` has 176 forms to keep, those with a remark first.
+- **Basis:** Units labels these forms as mainly for recognition. The recommendations are Claude's judgement of current usage and readings, not a corpus count.
+- **Effect of a removal:** Units shows "No common kanji form" for the word and no longer accepts that kanji as a typed answer. Master Vocabulary is not affected.
+- **Nothing is changed yet.** This review is not part of v3.50.

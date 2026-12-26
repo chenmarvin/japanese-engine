@@ -406,13 +406,13 @@ Requirements: `docs/requirements/v3.50-requirements.md` (approved 2026-12-24, al
 - [x] F35-005 — Vocabulary: none (OD-5 a; Source006 used up).
 - [ ] F35-006 — Tooling: verifier on `feature/v3.50-*` (done 2026-12-26); the Pages site at release (owner approval).
 - [x] R35-003 — Version identity 3.50.0 (owner approval 2026-12-26): `package.json`, the three page labels, `tests/v350-version-identity.test.js`.
-- [ ] R35-004 — Release acceptance.
+- [ ] R35-004 — Release acceptance (owner approval 2026-12-26): local verifier 15/15 and CI run 51914105880 (463/463) pass on `b6bfb99`; release PR #138. Merge, tag and GitHub Release need owner approval.
 
 ## v3.40 — unit study (released 2026-12-26)
 
 - [x] Units and How to use tabs merged (PR #136, `dfbc388`).
 - [x] Version identity 3.40.0 (owner approval 2026-12-26).
-- [ ] Owner review of `web/data/unit-kanji-forms.js`.
+- [ ] Owner review of `web/data/unit-kanji-forms.js`: `UNIT-KANJI-SHEET-001` (forms to change or remove) and `-002` (forms to keep) issued 2026-12-26.
 - [x] Tag `v3.40.0` on `0926d46` (PR #137) and GitHub Release (2026-12-26).
 
 ## v3.30 — context drills, completed (released 2026-12-24)
