@@ -422,3 +422,10 @@ Requirements: `docs/requirements/v3.20-requirements.md` (approved 2026-12-22, al
 - [x] F32-006 — Tooling: verifier on `feature/v3.20-*` (done 2026-12-22), CI on `npm run test:ci` (needs the `workflow` scope), the Pages site at release (owner approval 2026-12-23: gh-pages `3e64079` serves `web/` at v3.20.0). CI on `npm run test:ci` done 2026-12-24 (PR #133, `d18ba2f`).
 - [x] R32-003 — Version identity 3.20.0 (owner approval 2026-12-23): `package.json`, the three page labels, `tests/v320-version-identity.test.js`.
 - [x] R32-004 — Release acceptance (owner approval 2026-12-23): serial `npm test` 451/451 and the local verifier (15 stages) pass on `19611e7`; CI run 51289702057 passes; merged `2f233be` (PR #126, with requirements PR #125), tag `v3.20.0`, GitHub Release 2026-12-23.
+
+## v3.40 — Unit study (2026-12-26)
+
+- [x] Units and How to use tabs merged (PR #136, `dfbc388`).
+- [x] Version identity 3.40.0 (owner approval 2026-12-26).
+- [ ] Owner review of `web/data/unit-kanji-forms.js`.
+- [ ] Tag `v3.40.0` and GitHub Release (owner approval).
