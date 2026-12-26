@@ -4550,3 +4550,12 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Verifier:** accepts `feature/v3.50-*` branches (AC-F35-006-01).
 - **Docs:** README, roadmap, `PROJECT_MEMORY.md` and the v3.40.0 release notes record v3.40.0 as released.
 - **State:** no v3.50 feature code yet.
+- **Merged 2026-12-26 (owner "Yes"):** PR #135 as `a8ed8ff`; its CI run 51905333481 passes.
+
+## v3.50 — F35-002: every accepted item reachable in pattern practice (2026-12-26)
+
+- **Measured first:** one full pass (6,842 questions) for each of the 68 patterns in manual Practice, on `web/app.js` at `a8ed8ff`. 42 of the 390 accepted items were never shown: 40 on GP000045, as the requirements say, and 2 v3.00 items on GP000065, which the requirements had not counted.
+- **Cause:** most words get one turn per pass, so a word with two items could not show both.
+- **Change:** after a word's last turn, Next shows its items that the pass has not shown, then moves on (`practiceRotation`, `practiceMissedItems` and `practiceExtra` in `web/app.js`). A full pass is 40 questions longer for GP000045 and 2 longer for GP000065.
+- **Unchanged:** every ordinary drill keeps its order and content, for words with and without items. All 68 patterns are byte-identical to the recorded pass. Planned Sessions do not use this code.
+- **Tests:** `tests/v350-item-reach-1` and `-2` (all 390 items, plus the page's Next and Check buttons) and `tests/v350-ordinary-practice-1` to `-3` (the 52 patterns without items), with the recorded hashes in `tests/fixtures/v350-ordinary-practice-pass.json`.
