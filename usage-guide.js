@@ -81,7 +81,7 @@ function render(){
   +section('tabs',H('其他分頁','The other tabs'),table([H('分頁','Tab'),H('用途','Use it to')],[
     ['Vocabulary',G('查單字；點一下看例句和變化形。','Look up a word; open it for examples and its forms.')],
     ['Help / Reference',G('查文法和變化規則。','Read about grammar and conjugation rules.')],
-    ['Practice',G('練習動詞、形容詞變化和文法，配合單元學習最有幫助。','Practise verb and adjective forms and grammar. A good addition to Units.')],
+    ['Practice',G('練習動詞與形容詞的變化及文法；「情境練習」透過具體情境練習文法句型。搭配單元學習效果更佳。','Practise verb and adjective forms and grammar. Use Context drills to practise grammar patterns in specific situations. These exercises work best alongside the Units.')],
     ['Learn',G('10 題的單字、變化和文法混合練習。','Do a mixed set of 10 on vocabulary, forms and grammar.')],
     ['Progress',G('只顯示 Practice 和 Learn 的紀錄。單元學習的進度在「單元」。','See results from Practice and Learn only. Unit progress is shown in Units.')],
     ['Draft Preview',G('尚未核准的草稿單字，平常學習可以略過。','Draft words not yet approved. Skip this for normal study.')]
