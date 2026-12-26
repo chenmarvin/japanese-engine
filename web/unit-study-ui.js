@@ -29,9 +29,20 @@ const button=(act,label,cls='',attrs='')=>`<button type="button" class="us-btn $
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 function speak(text,rate=.9){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=rate;speechSynthesis.speak(u);}catch(_){}}
 const canSpeak=typeof speechSynthesis!=='undefined';
+// Every word shows its kanji and its kana. A word normally written in kana gets its kanji on a second line, or a note that it has none.
+const HAS_KANJI=/[\u4E00-\u9FFF々]/,extraKanji=globalThis.JapaneseUnitKanjiForms||{};
+function kanjiOf(v){
+  if(HAS_KANJI.test(headword(v)))return '';
+  return extraKanji[v.id]||[v.japanese,...alternateSpellings(v).map(a=>a.spelling)].find(x=>HAS_KANJI.test(x))||'';
+}
+function kanjiLine(v,cls){
+  if(HAS_KANJI.test(headword(v)))return '';
+  const k=kanjiOf(v);
+  return k?`<span class="${cls}"><span class="us-tag">${T('漢字','Kanji')}</span> <span lang="ja">${esc(k)}</span></span>`:`<span class="us-nokanji">${T('沒有常用的漢字寫法','No common kanji form')}</span>`;
+}
 function reading(v){
   const h=headword(v),kata=state.settings.kataHint&&/[\u30A1-\u30F6]/.test(v.kana)?hira(v.kana):'';
-  return (h===v.kana?'':`<p class="us-kana" lang="ja">${esc(v.kana)}</p>`)+(kata?`<p class="us-kana" lang="ja">${esc(kata)}</p>`:'');
+  return (h===v.kana?'':`<p class="us-kana" lang="ja">${esc(v.kana)}</p>`)+(kata?`<p class="us-kana" lang="ja">${esc(kata)}</p>`:'')+(HAS_KANJI.test(h)?'':`<p>${kanjiLine(v,'us-kanji')}</p>`);
 }
 function example(v){
   const s=exampleOf.get(v.id);if(!s)return '';
@@ -138,7 +149,7 @@ function otherWord(v,text){
 function check(){
   const input=root.querySelector('#usType');run.typed=input?input.value:run.typed;
   const v=byId.get(card().id),text=norm(run.typed);if(!text)return;
-  if([v.japanese,v.kana,headword(v),...alternateSpellings(v).map(a=>a.spelling)].some(a=>norm(a)===text))run.result='right';
+  if([v.japanese,v.kana,headword(v),kanjiOf(v),...alternateSpellings(v).map(a=>a.spelling)].some(a=>a&&norm(a)===text))run.result='right';
   else{
     const other=otherWord(v,text);
     if(other){run.msg=T('這個字意思也對，但這題要的是另一個字，再試一次。','That word has the same meaning, but this card wants a different one. Try again.');run.hint=true;return render();}
@@ -255,7 +266,7 @@ function unitsHtml(){
   const names={new:T('未開始','not started'),started:T('已開始','started'),learning:T('學習中','learning'),strong:T('熟練','strong')};
   return `<div class="us-top">${button('home',T('回到總覽','Back'))}<div class="us-row">${E.LEVELS.map(l=>button('level',l,l===openLevel?'primary':'',`data-level="${l}" aria-pressed="${l===openLevel}"`)).join('')}</div></div>`
   +(u?`<div class="panel us-panel" id="usUnit"><h2>${T('單元','Unit')} ${u.number} · ${u.level}</h2><table class="us-words">${u.ids.map(id=>{const v=byId.get(id),w=state.words[id];const st=!w?button('mark',T('我會','I know it'),'',`data-id="${id}" aria-label="${esc(headword(v))}: ${T('我會','I know it')}"`):w.k?button('unmark',T('取消「我會」','Undo known'),'',`data-id="${id}"`):`<span class="muted">${E.isDone(w)?T('完成','Finished'):w.d<=today()?T('今天複習','Due today'):T((w.d-today())+' 天後複習','Review in '+(w.d-today())+' d')}</span>`;
-    return `<tr><td lang="ja"><span class="jp">${esc(headword(v))}</span>${headword(v)===v.kana?'':`<br><span class="muted">${esc(v.kana)}</span>`}</td><td>${esc(mean(v))}</td><td style="text-align:right">${st}</td></tr>`;}).join('')}</table>
+    return `<tr><td lang="ja"><span class="jp">${esc(headword(v))}</span>${headword(v)===v.kana?'':`<br><span class="muted">${esc(v.kana)}</span>`}${HAS_KANJI.test(headword(v))?'':'<br>'+kanjiLine(v,'us-kanji-small')}</td><td>${esc(mean(v))}</td><td style="text-align:right">${st}</td></tr>`;}).join('')}</table>
     ${u.ids.some(id=>!state.words[id])?`<div class="us-row" style="margin-top:12px">${button('markall',T('這個單元我都會','I know this whole unit'))}</div>`:''}</div>`:`<p class="muted">${T('點一個單元看裡面的單字。已經會的單字可以先標記，30 天後會再確認一次。','Open a unit to see its words. Mark the ones you already know; each is checked once more after 30 days.')}</p>`)
   +`<div class="panel us-unitgrid">${list.map(x=>{const st=E.unitStatus(state,x);return `<button type="button" class="us-unit ${st}" data-act="unit" data-n="${x.number}" aria-pressed="${openUnit===x.number}" aria-label="${T('單元','Unit')} ${x.number}: ${names[st]}">${x.number}</button>`;}).join('')}</div>`;
 }

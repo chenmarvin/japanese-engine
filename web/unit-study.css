@@ -74,3 +74,9 @@
 .us-page .us-btn[data-act=back]+.us-btn[data-act=forward]{flex:1 1 0}
 @media(max-width:480px){.us-page{gap:6px}.us-page .us-btn{padding:9px 3px}.us-page .us-btn[data-act=back],.us-page .us-btn[data-act=forward]{flex-basis:58px}}
 .us-part{display:inline-block}
+.us-kanji{font-size:1.45rem;font-weight:700}
+.us-kanji-small{font-size:1rem}
+.us-tag{font-size:.7rem;font-weight:400;color:#46525e;background:#eef1f4;border-radius:5px;padding:2px 5px;vertical-align:middle}
+.us-nokanji{font-size:.78rem;color:#5d6873}
+.us-words td:first-child{width:42%}
+.us-kanji-small>span:last-child{display:inline-block}

@@ -32,6 +32,11 @@ function render(){
     G('時間不夠時，先做複習。每一節都從複習開始，所以做到一半停下來也沒關係，已作答的都會保存。','Short of time? Do the reviews first. Every session starts with them, so you can stop part-way; the answers you gave are saved.'),
     G('下午 2 點前算早上。每天在凌晨 4 點換日，所以深夜學習仍算前一天。','Morning lasts until 2 pm. The study day changes at 4 am, so late-night study counts for the day before.')
   ]))
+  +section('kanji',H('漢字和假名','Kanji and kana'),list('ul',[
+    G('每個單字都會同時顯示漢字和假名。','Every word shows its kanji and its kana.'),
+    G('大字是日本人平常的寫法。如果大字是假名，下面標示「漢字」的寫法主要供你認識，自己寫的時候用假名就好。','The large text is the usual spelling. When that is kana, the form marked Kanji is mainly for recognition; write the word in kana yourself.'),
+    G('擬聲詞、多數外來語等沒有常用漢字的字，會註明「沒有常用的漢字寫法」。','Words without one, such as sound words and most loanwords, say "No common kanji form".')
+  ]))
   +section('grade',H('三個評分按鈕','The three answer buttons'),table([H('按鈕','Button'),H('什麼時候按','When to press it'),H('下次複習','Next review')],[
     [H('忘了','Forgot'),G('想不起來，或說錯了。','You could not recall it, or you were wrong.'),G('明天，並從頭開始間隔。','Tomorrow, and the gaps start again.')],
     [H('想很久','Slow'),G('答對了，但超過約 5 秒，或不太確定。','Right, but it took more than about 5 seconds or you were unsure.'),G('同樣的間隔再一次。','The same gap once more.')],
