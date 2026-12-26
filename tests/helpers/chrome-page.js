@@ -1,13 +1,16 @@
 'use strict';
 // Opens web/index.html in real headless Chrome (required: a missing Chrome is a failure, never a skip) with a fresh profile.
 const fs=require('fs'),os=require('os'),path=require('path'),{spawn,spawnSync}=require('child_process'),{pathToFileURL}=require('url');
+const observeBrowserShutdown=require('./v170-browser-process-cleanup.js');
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 module.exports=async function(body,{width=1000,height=760,mobile=false}={}){
  const bin=(process.env.CHROME_BIN?[process.env.CHROME_BIN]:['google-chrome','chromium','chromium-browser']).find(b=>spawnSync(b,['--version']).status===0);
  if(!bin)throw new Error('Chrome/Chromium is required; set CHROME_BIN');
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'v350-chrome-'));let socket=null,errors=[];
- const child=spawn(bin,['--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run','--hide-scrollbars','--remote-debugging-port=0','--user-data-dir='+dir,'about:blank'],{stdio:'ignore'});
- const closed=new Promise(r=>child.on('close',r));
+ const child=spawn(bin,['--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run','--hide-scrollbars','--remote-debugging-port=0','--user-data-dir='+dir,'about:blank'],{stdio:['ignore','ignore','pipe']});
+ // Chrome's helper processes share this pipe, so the child's "close" event comes only after all of them have ended; until then
+ // they may still write to the profile.
+ child.stderr.resume();const shutdown=observeBrowserShutdown(child,{timeoutMs:10000});let result,failure=null;
  try{
   const portFile=path.join(dir,'DevToolsActivePort');let port=null;
   for(let i=0;i<300&&!port;i++){try{port=Number(fs.readFileSync(portFile,'utf8').split('\n')[0])}catch(_){}if(!port)await delay(50);}
@@ -24,6 +27,9 @@ module.exports=async function(body,{width=1000,height=760,mobile=false}={}){
    for(let i=0;i<300;i++){if(await run("location.protocol==='file:'&&document.readyState==='complete'"))return;await delay(50);}throw new Error('The page did not load');};
   await open();
   const shot=async file=>fs.writeFileSync(file,Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
-  const result=await body({run,open,shot});if(errors.length)throw new Error('Page errors:\n'+errors.join('\n'));return result;
- }finally{if(socket)socket.close();child.kill();await Promise.race([closed,delay(5000)]);fs.rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100});}
+  result=await body({run,open,shot});if(errors.length)throw new Error('Page errors:\n'+errors.join('\n'));
+ }catch(e){failure=e;}
+ // A cleanup problem never hides a failed check.
+ try{if(socket)socket.close();await shutdown();fs.rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100});}catch(e){if(!failure)failure=e;else console.error('Chrome cleanup also failed:',e);}
+ if(failure)throw failure;return result;
 };
