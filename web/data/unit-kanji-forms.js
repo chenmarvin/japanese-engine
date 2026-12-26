@@ -22,15 +22,15 @@ globalThis.JapaneseUnitKanjiForms=Object.freeze({
   V006249:'生姜',V006263:'椎茸',V006287:'等',V006313:'やり甲斐',V006336:'お馴染み',V006338:'お祖母ちゃん',
   V006368:'お節'
 });
-// Forms that fit only part of the word's meaning: [zh-TW, en].
+// How the form is used, where it does not fit every meaning; accepted on UNIT-KANJI-CONFIRM-SHEET-001 (2026-12-26): [zh-TW, en].
 globalThis.JapaneseUnitKanjiSense=Object.freeze({
   V000077:['用於「很好地」；「常常」寫假名','for "well"; "often" is written in kana'],
   V000203:['用於「舉起」；「給」通常寫假名','for "raise"; "give" is usually written in kana'],
-  V000530:['僅用於親屬；泛指中年男性時寫假名','only for relatives; a middle-aged man in general is written in kana'],
-  V000532:['僅用於親屬；泛指中年女性時寫假名','only for relatives; a middle-aged woman in general is written in kana'],
-  V003845:['主要用於「免費」；其他意思寫假名','mainly for "free of charge"; other meanings are written in kana'],
+  V000530:['僅用於叔伯、舅舅等親屬稱謂（含姻親）；泛指中年男性時，通常寫成「おじさん」。','For an uncle (including by marriage); use おじさん in kana when referring to a middle-aged man in general.'],
+  V000532:['僅用於姑姑、阿姨等親屬稱謂（含姻親）；泛指中年女性時，通常寫成「おばさん」。','For an aunt (including by marriage); use おばさん in kana when referring to a middle-aged woman in general.'],
+  V003845:['「只」可表示「免費」或「只、僅僅」；日常用法通常寫成「ただ」，表示免費時也常寫成「タダ」。','只 can mean \'free of charge\' or \'only; merely\'. ただ is the usual spelling in everyday usage; タダ is also common for \'free of charge\'.'],
   V005304:['用於「收起來、結束」；「～てしまう」寫假名','for "put away" and "finish"; ～てしまう is written in kana'],
   V005611:['用於「現在」；「我回來了」寫假名','for "now"; "I\'m home" is written in kana'],
-  V005861:['主要用於團體、組織的名稱；不用於高爾夫球桿','mainly in names of clubs and organizations; not for a golf club'],
-  V006338:['用於祖母；泛指老太太時寫假名','for a grandmother; an old lady in general is written in kana']
+  V005861:['主要用於團體、組織的名稱；不用於高爾夫球桿','Mainly used in the names of clubs and organizations; not for the golf club used to hit a ball.'],
+  V006338:['用於祖母的親暱稱呼；泛指或稱呼年長女性時，通常寫成「おばあちゃん」。','For an affectionate reference to one\'s grandmother; when referring to or addressing an elderly woman in general, use おばあちゃん in kana.']
 });

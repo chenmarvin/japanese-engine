@@ -16,8 +16,14 @@ assert.strictEqual(rows.length,16);assert.deepStrictEqual(rows.map(r=>r.masterId
 for(const r of rows){const x=d.find(y=>y.masterId===r.masterId);assert.strictEqual(r.ref,x.sheetId+'#'+x.sheetRow);
  assert(x.ownerNote.includes('meaning_'+(r.lang==='en'?'en':'zh_tw')+': '+r.to+'.'),r.ref+' is the owner\'s text');
  assert.strictEqual(corr.apply(master.get(r.masterId)).meanings[r.lang],r.to);}
+// The usage hints: the owner's answers, with five rewrites, are what the page gets.
+const answers=JSON.parse(fs.readFileSync(s.LABEL_STORE,'utf8')).decisions,labels=s.labels();
+assert.deepStrictEqual(answers,s.readConfirm());assert.deepStrictEqual({...globalThis.JapaneseUnitKanjiSense},labels);
+assert.deepStrictEqual(answers.filter(x=>x.text.join()!==x.draft.join()).map(x=>x.sheetRow),[3,4,5,8,9]);
+assert.strictEqual(labels.V000532[0],'僅用於姑姑、阿姨等親屬稱謂（含姻親）；泛指中年女性時，通常寫成「おばさん」。');
+assert.strictEqual(labels.V005861[0],'主要用於團體、組織的名稱；不用於高爾夫球桿');
 // On real cards: words marked hard today are practised by typing the Japanese for the meaning.
-const TYPED=[['V000532','伯母さん','right'],['V000532','叔母さん','right'],['V000532','叔母さん／伯母さん','wrong'],['V000574','直ぐに','wrong'],['V000574','すぐに','right'],['V004637','餡子','right'],['V005304','仕舞う','right']];
+const TYPED=[['V000532','伯母さん','right'],['V000532','叔母さん','right'],['V000532','叔母さん／伯母さん','wrong'],['V000574','直ぐに','wrong'],['V000574','すぐに','right'],['V004637','餡子','right'],['V005304','仕舞う','right'],['V003845','只','right']];
 (async()=>{
  const removed=d.filter(x=>x.action==='REMOVE').map(x=>x.masterId);
  const page=await chrome(async({run,open})=>{
@@ -35,9 +41,9 @@ const TYPED=[['V000532','伯母さん','right'],['V000532','叔母さん','right
     return {result:m.classList.contains('ok')?'right':'wrong',kanji:k?k.textContent:'',asked,after:card.textContent};})()`));}
   return {first,cards};});
  assert.deepStrictEqual(page.first,{forms:109,meaning:'garlic',none:[]});
- page.cards.forEach((c,i)=>{const [id,text,want]=TYPED[i],label=s.LABELS[id],name=id+' '+text;
+ page.cards.forEach((c,i)=>{const [id,text,want]=TYPED[i],label=labels[id],name=id+' '+text;
   assert.strictEqual(c.result,want,name);assert.strictEqual(c.kanji,forms[id]||'',name);
   if(!forms[id])assert(c.after.includes('沒有常用的漢字寫法'),name);
   if(label)for(const t of label){assert(!c.asked.includes(t),name+': the question must not show the hint');assert(c.after.includes(t),name+': the answer shows the hint');}});
- console.log('PASS: Units kanji review: 270 decisions (106 keep, 3 change, 161 remove), 9 sense labels, 16 meaning corrections, 7 typed cards');
+ console.log('PASS: Units kanji review: 270 decisions (106 keep, 3 change, 161 remove), 9 usage hints, 16 meaning corrections, 8 typed cards');
 })().catch(e=>{console.error(e);process.exitCode=1;});

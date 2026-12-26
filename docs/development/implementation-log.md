@@ -4627,3 +4627,10 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Other notes** describe ordinary usage (kana is usual, other readings) and need no change; the How to use tab already says the kanji is mainly for recognition.
 - **Tests:** `tests/unit-kanji-review.test.js` checks decisions, generated data, the meanings and seven typed cards in real Chrome. Local suite 464/464.
 - **Not released:** no version, merge or site change; these need owner approval.
+
+## Unit study — usage hints confirmed (2026-12-26)
+
+- **Returned:** `UNIT-KANJI-CONFIRM-SHEET-001`, 9 ACCEPT. Five notes rewrite the hint (おじさん, おばさん, ただ, クラブ in English only, おばあちゃん); the owner's texts are used verbatim.
+- **ただ:** the owner corrected Claude's draft, which wrongly limited 只 to "free of charge".
+- **Data:** `web/data/unit-kanji-label-decisions.json`; `scripts/unit-kanji-review.js build` puts the accepted texts in `web/data/unit-kanji-forms.js`.
+- No UNIT-KANJI sheet is open. Not released.
