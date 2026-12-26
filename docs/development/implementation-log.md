@@ -4550,3 +4550,63 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Verifier:** accepts `feature/v3.50-*` branches (AC-F35-006-01).
 - **Docs:** README, roadmap, `PROJECT_MEMORY.md` and the v3.40.0 release notes record v3.40.0 as released.
 - **State:** no v3.50 feature code yet.
+- **Merged 2026-12-26 (owner "Yes"):** PR #135 as `a8ed8ff`; its CI run 51905333481 passes.
+
+## v3.50 — F35-002: every accepted item reachable in pattern practice (2026-12-26)
+
+- **Measured first:** one full pass (6,842 questions) for each of the 68 patterns in manual Practice, on `web/app.js` at `a8ed8ff`. 42 of the 390 accepted items were never shown: 40 on GP000045, as the requirements say, and 2 v3.00 items on GP000065, which the requirements had not counted.
+- **Cause:** most words get one turn per pass, so a word with two items could not show both.
+- **Change:** after a word's last turn, Next shows its items that the pass has not shown, then moves on (`practiceRotation`, `practiceMissedItems` and `practiceExtra` in `web/app.js`). A full pass is 40 questions longer for GP000045 and 2 longer for GP000065.
+- **Unchanged:** every ordinary drill keeps its order and content, for words with and without items. All 68 patterns are byte-identical to the recorded pass. Planned Sessions do not use this code.
+- **Tests:** `tests/v350-item-reach-1` and `-2` (all 390 items, plus the page's Next and Check buttons) and `tests/v350-ordinary-practice-1` to `-3` (the 52 patterns without items), with the recorded hashes in `tests/fixtures/v350-ordinary-practice-pass.json`.
+
+## v3.50 — F35-001 and F35-003: Context drills and item progress (2026-12-26)
+
+- **Owner:** "Yes" to building both on the v3.50 branch, 2026-12-26.
+- **Context drills:** a fourth choice in manual Practice, for all 390 accepted items or one of 16 patterns. `web/context-drills.js` holds the practice sets, the round order, the counts and the interface text; `CONTEXT_ITEMS` in the Grammar Engine lists the items. Each drill still goes through its own variant ID.
+- **Round:** each item once, in a fixed order, patterns spread evenly, never the same word twice in a row. A round opens at the first item not practised yet, because a 390-question round that always reopened at question 1 would rarely be finished. This is on the sheet for the owner.
+- **Progress:** an attempt records `contextItemId` when the drill is one of the 390 items, also in Grammar practice and in N3 sessions. Older attempts have no ID, load unchanged and are not counted. Summary, analytics, weakness and mastery outputs are the same with and without the field (test).
+- **Layout fix:** long pattern names made the pattern selector wider than a phone screen (1,484 px on a 390 px phone, also in v3.40.0's Grammar choice). `web/styles.css` now limits it to the page width.
+- **Guide:** the How to use tab's Practice row mentions Context drills; the text is on the sheet.
+- **Sheet:** `V350-UI-SHEET-001` issued (8 rows; `scripts/v350-ui-sheet.js`), with four screenshots in `docs/reviews/owner-sheets/V350-UI-SHEET-001/`.
+- **Tests:** `tests/v350-context-drills.test.js`, and `tests/v350-context-drills-browser.test.js` in real Chrome at phone width in the three display languages. `tests/v330-generators.test.js` no longer pins the engine script's cache number.
+
+## v3.50 — F35-004: usage notes drafted; V350-USAGE-SHEET-001 issued (2026-12-26)
+
+- **Owner:** "Yes" to preparing the usage-note sheet, 2026-12-26.
+- **Pool:** all 166 v3.30 owner notes (160 pair, 6 usage). The F28-006 keyword screen was not used, because AC-F35-004-01 asks for every note.
+- **Drafts:** 9 notes from 16 owner notes: UN000817 ばれる (見つかる), 818 焼ける (焦げる), 819 温まる (the spelling 暖まる), 820 接する (触れる), 821 生む, 822 崩す, 823 傷, 824 映える, 825 解ける (ほどく). Each uses accepted v3.30 example sentences.
+- **Not drafted, with reasons:** 107 standard confirmations, 18 translation corrections, 10 sentence or context points, 6 notes on text already live, 6 grammar points, 2 already covered by UN000685 こだわる, 1 rejected item.
+- **Grammar points:** listed in `docs/reviews/v350-grammar-points.md` for a later Help check.
+- **Sheet:** `V350-USAGE-SHEET-001` (9 rows). Nothing is learner-facing before the owner accepts it. `V350-UI-SHEET-001` is also open.
+- **Tests:** `tests/v350-usage-notes.test.js`.
+
+## v3.50 — Both V350 sheets returned and applied (2026-12-26)
+
+- **`V350-UI-SHEET-001`:** 8 ACCEPT. The owner's texts for the note, the progress line and the guide row are applied verbatim; the bilingual count shows as in Chinese. Decisions: `web/data/v350-owner-ui-decisions.json`.
+- **Row 8, rounds:** the owner asked for the current round to be kept apart from the cumulative counts. The first build opened every visit at question 1 once all items had been practised. The current round is now read from the recorded attempts: a visit opens at the first question not answered in it, Next skips those already answered in it, and a finished round starts again at question 1. A wrong answer counts as answered, a retry of the round's last question does not open the next round, and a question passed over comes back before the round ends. If question 1 is the last one answered, the next round continues with question 2, so the same question is not shown twice in a row; question 1 comes later in that round.
+- **`V350-USAGE-SHEET-001`:** 9 ACCEPT. UN000818, 821, 824 and 825 carry the owner's texts verbatim; the other five notes confirm the drafts. 9 notes live, 825 in total.
+- **Release notes:** drafted, `docs/releases/v3.50.0.md`.
+- **No V350 sheet is open.** The version change to 3.50.0 needs the owner's approval.
+
+## v3.50 — Version identity 3.50.0 (2026-12-26)
+
+- **Owner approval:** "Yes", 2026-12-26, for the version change only.
+- **Changed:** `package.json`, the three page labels, and `tests/v350-version-identity.test.js`, which replaces the v3.40 test (listed in `docs/development/retired-tests.md`).
+- **Still needs approval:** release acceptance (R35-004), merge, tag, GitHub Release and the Pages update.
+
+## v3.50 — Release acceptance (2026-12-26)
+
+- **Owner approval:** "Yes", 2026-12-26, for release acceptance and the release PR, without merging.
+- **First round, on `1973b2f`:** local verifier 15/15; CI run 51913013977 failed 1 of 463. The new Chrome test deleted its temporary profile while Chrome's helper processes were still writing (ENOTEMPTY).
+- **Fix, `b6bfb99`:** `tests/helpers/chrome-page.js` uses the shared shutdown helper and waits for all Chrome processes; a cleanup problem no longer hides a failed check. No app change.
+- **Second round, on `b6bfb99`:** local verifier 15/15 (serial suite included); CI run 51914105880 passes, 463/463.
+- **PR:** #138. Merge, tag, GitHub Release and the Pages update need owner approval.
+
+## Unit study — kanji forms review sheets issued (2026-12-26)
+
+- **Owner request:** "make the kanji forms review sheet", 2026-12-26.
+- **Sheets:** all 270 forms in `web/data/unit-kanji-forms.js`, once each. `UNIT-KANJI-SHEET-001` has 94 forms Claude recommends changing (2) or removing (92), grouped by reason; `UNIT-KANJI-SHEET-002` has 176 forms to keep, those with a remark first.
+- **Basis:** Units labels these forms as mainly for recognition. The recommendations are Claude's judgement of current usage and readings, not a corpus count.
+- **Effect of a removal:** Units shows "No common kanji form" for the word and no longer accepts that kanji as a typed answer. Master Vocabulary is not affected.
+- **Nothing is changed yet.** This review is not part of v3.50.

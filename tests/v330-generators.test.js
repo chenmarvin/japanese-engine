@@ -40,6 +40,6 @@ for(let k=0;k<words.length;k+=6){const ids=[...words.slice(k,k+6),'V000001','V00
 assert(drawn>0,'N3 sessions draw v3.30 items');
 // The page loads the data before the engine, and the accepted usage notes after the v3.20 notes.
 const html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8');
-assert(html.indexOf('data/v330-generators-browser.js?v=3300')>0&&html.indexOf('data/v330-generators-browser.js?v=3300')<html.indexOf('grammar-engine.js?v=3300'));
+assert(html.indexOf('data/v330-generators-browser.js?v=3300')>0&&html.indexOf('data/v330-generators-browser.js?v=3300')<html.indexOf('grammar-engine.js?v='));
 assert(html.includes('<script src="data/v320-usage-notes-browser.js?v=3200"></script><script src="data/v330-usage-notes-browser.js?v=3300"></script>'));
 console.log('PASS: v3.30 generators: 159 items drillable, V330P110 refused; '+drawn+' allocated in the sample N3 sessions; default sessions unchanged');

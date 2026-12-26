@@ -1,0 +1,77 @@
+{
+  "schema": "V350-OWNER-UI-DECISIONS-1",
+  "decisions": [
+    {
+      "sheetId": "V350-UI-SHEET-001",
+      "sheetRow": 1,
+      "itemId": "choice",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewDate": "2026-12-26",
+      "ownerNote": "Accept; clear and concise bilingual label for context-based practice."
+    },
+    {
+      "sheetId": "V350-UI-SHEET-001",
+      "sheetRow": 2,
+      "itemId": "scope",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewDate": "2026-12-26",
+      "ownerNote": "Accept; 練習範圍 and Practice set are natural selector labels for choosing the set of questions to practise."
+    },
+    {
+      "sheetId": "V350-UI-SHEET-001",
+      "sheetRow": 3,
+      "itemId": "all",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewDate": "2026-12-26",
+      "ownerNote": "Accept; accurate label for the option covering all 390 questions across the grammar patterns. Compute the actual count dynamically if the set size changes."
+    },
+    {
+      "sheetId": "V350-UI-SHEET-001",
+      "sheetRow": 4,
+      "itemId": "count",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewDate": "2026-12-26",
+      "ownerNote": "Accept with correction; bilingual: （141 題）. This is the intended displayed count in bilingual mode; do not display the literal placeholder '(as in Chinese)'. The numeric value is an example and should reflect the actual number of questions in each set."
+    },
+    {
+      "sheetId": "V350-UI-SHEET-001",
+      "sheetRow": 5,
+      "itemId": "note",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewDate": "2026-12-26",
+      "ownerNote": "Accept with correction; zh_tw: 每題都附有情境說明，每輪每題只出現一次。; en: Each question includes a situational context and appears exactly once per round.; bilingual: 每題都附有情境說明，每輪每題只出現一次。 / Each question includes a situational context and appears exactly once per round. More concise and precise about the per-round guarantee."
+    },
+    {
+      "sheetId": "V350-UI-SHEET-001",
+      "sheetRow": 6,
+      "itemId": "progress",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewDate": "2026-12-26",
+      "ownerNote": "Accept with correction; zh_tw: 已練習 37／141 題 · 30 題最近一次作答正確; en: Practised 37 of 141 · 30 correct on their latest attempt; bilingual: 已練習 37／141 題 · 30 題最近一次作答正確 / Practised 37 of 141 · 30 correct on their latest attempt. The second count refers to questions whose individual most recent attempt was correct, not to a single latest answer. Keep all three counts dynamic."
+    },
+    {
+      "sheetId": "V350-UI-SHEET-001",
+      "sheetRow": 7,
+      "itemId": "guide-practice",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewDate": "2026-12-26",
+      "ownerNote": "Accept with correction; zh_tw: 練習動詞與形容詞的變化及文法；「情境練習」透過具體情境練習文法句型。搭配單元學習效果更佳。; en: Practise verb and adjective forms and grammar. Use Context drills to practise grammar patterns in specific situations. These exercises work best alongside the Units.; bilingual: 練習動詞與形容詞的變化及文法；「情境練習」透過具體情境練習文法句型。搭配單元學習效果更佳。 / Practise verb and adjective forms and grammar. Use Context drills to practise grammar patterns in specific situations. These exercises work best alongside the Units. Keep the existing Context drills and Units feature names; avoid the awkward subject-verb construction in the original."
+    },
+    {
+      "sheetId": "V350-UI-SHEET-001",
+      "sheetRow": 8,
+      "itemId": "round-start",
+      "decision": "ACCEPT",
+      "reviewerType": "OWNER",
+      "reviewDate": "2026-12-26",
+      "ownerNote": "Accept with clarification; each selected practice set has a fixed order within a round. On entry, resume at the first question not yet practised in the current round; after all questions have been practised in that round, start a new round at question 1. Keep cumulative practice statistics separate from current-round completion so returning during a later round still resumes correctly. This is an interpretation of the stated once-per-round requirement. No on-screen bilingual text is required."
+    }
+  ]
+}

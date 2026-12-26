@@ -398,21 +398,21 @@ Requirements baseline: `docs/requirements/v3.10-requirements.md` (approved 2026-
 Requirements: `docs/requirements/v3.50-requirements.md` (approved 2026-12-24, all recommendations, OD-1 to OD-6; renumbered from v3.40 on 2026-12-26).
 
 - [x] R35-001 — Requirements baseline approved (2026-12-24).
-- [ ] R35-002 — Documentation alignment and draft release notes.
-- [ ] F35-001 — Context drills in manual Practice (390 items; labels on V350-UI-SHEET-001).
-- [ ] F35-002 — Every accepted item reachable in pattern practice (40 GP000045 items currently never shown).
-- [ ] F35-003 — Item-level progress for context drills.
-- [ ] F35-004 — Usage notes from the v3.30 owner notes (V350-USAGE-SHEET-001).
+- [x] R35-002 — Documentation alignment and draft release notes (`docs/releases/v3.50.0.md`, 2026-12-26).
+- [x] F35-001 — Context drills in manual Practice (390 items). Built 2026-12-26; `V350-UI-SHEET-001` returned the same day, 8 ACCEPT, corrections applied, rounds resume.
+- [x] F35-002 — Every accepted item reachable in pattern practice (2026-12-26): 42 items that were never shown (40 GP000045, 2 GP000065) follow their word as extra questions; ordinary drills unchanged for all 68 patterns.
+- [x] F35-003 — Item-level progress for context drills (2026-12-26): optional `contextItemId` on attempts, and the "Practised X of N" line.
+- [x] F35-004 — Usage notes from the v3.30 owner notes. 9 drafts (UN000817–UN000825) from all 166 notes; `V350-USAGE-SHEET-001` returned 2026-12-26, 9 ACCEPT (4 owner rewrites); 9 notes live. Grammar points for a later Help check: `docs/reviews/v350-grammar-points.md`.
 - [x] F35-005 — Vocabulary: none (OD-5 a; Source006 used up).
 - [ ] F35-006 — Tooling: verifier on `feature/v3.50-*` (done 2026-12-26); the Pages site at release (owner approval).
-- [ ] R35-003 — Version identity 3.50.0 (needs owner approval).
-- [ ] R35-004 — Release acceptance.
+- [x] R35-003 — Version identity 3.50.0 (owner approval 2026-12-26): `package.json`, the three page labels, `tests/v350-version-identity.test.js`.
+- [ ] R35-004 — Release acceptance (owner approval 2026-12-26): local verifier 15/15 and CI run 51914105880 (463/463) pass on `b6bfb99`; release PR #138. Merge, tag and GitHub Release need owner approval.
 
 ## v3.40 — unit study (released 2026-12-26)
 
 - [x] Units and How to use tabs merged (PR #136, `dfbc388`).
 - [x] Version identity 3.40.0 (owner approval 2026-12-26).
-- [ ] Owner review of `web/data/unit-kanji-forms.js`.
+- [ ] Owner review of `web/data/unit-kanji-forms.js`: `UNIT-KANJI-SHEET-001` (forms to change or remove) and `-002` (forms to keep) issued 2026-12-26.
 - [x] Tag `v3.40.0` on `0926d46` (PR #137) and GitHub Release (2026-12-26).
 
 ## v3.30 — context drills, completed (released 2026-12-24)
