@@ -4650,3 +4650,9 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Merge (owner "approve"):** PR #140 as `8511c50`, after CI passed on `b282b1e`. Main CI run 51922331937 passes, 464/464.
 - **Tag, release and Pages (owner "approve"):** annotated tag `v3.50.1` on `8511c50`; GitHub Release published with `docs/releases/v3.50.1.md`; `gh-pages` `dafa43b` holds `web/` at the tag plus `.nojekyll`. The live page shows v3.50.1; the page and the eight other files checked are identical to the tag.
 - No owner sheet is open.
+
+## v3.60 — Help pages check: requirements drafted (2026-12-26)
+
+- **Owner request:** "draft the requirements for the Help pages check", 2026-12-26.
+- **Draft:** `docs/requirements/v3.60-requirements.md`, OD-1 to OD-6 open. Nothing is implemented.
+- **Measured in Chrome on `45f1cbb`:** 18 of 127 topics show no examples; 113 linked sentences on 53 topics are never displayed; 234 of 258 examples have no translation available. Of the six collected grammar points, two gaps remain (HT000080, HT000073).
