@@ -408,9 +408,16 @@ Requirements: `docs/requirements/v3.50-requirements.md` (approved 2026-12-24, al
 - [x] R35-003 — Version identity 3.50.0 (owner approval 2026-12-26): `package.json`, the three page labels, `tests/v350-version-identity.test.js`.
 - [x] R35-004 — Release acceptance (owner approval 2026-12-26): local verifier 15/15 and CI run 51914105880 (463/463) pass on `b6bfb99`; merged `a27ff40` (PR #138), tag `v3.50.0`, GitHub Release 2026-12-26.
 
-## v3.60 — Help pages check (requirements drafted, awaiting owner approval)
+## v3.60 — Help pages check (in development)
 
-Requirements: `docs/requirements/v3.60-requirements.md` (drafted 2026-12-26; OD-1 to OD-6 open). Nothing is implemented.
+Requirements: `docs/requirements/v3.60-requirements.md` (approved 2026-12-26, all recommendations, OD-1 to OD-6).
+
+- [x] F36-001 — Help pages show the linked sentences with reading and translation; every topic now shows an example.
+- [x] F36-002 — The 24 examples that are corpus sentences show their translation; 234 stay in Japanese only (OD-2 a).
+- [ ] F36-003, F36-004 — Additions to HT000080, 073, 011, 075 and 093: `V360-HELP-SHEET-001` (10 rows) issued 2026-12-26.
+- [x] F36-005 — Practice statements and overlapping topics checked; no revision needed. Record: `docs/reviews/v360-help-check.md`.
+- [x] F36-006 — Verifier on `feature/v3.60-*`, with the Help browser test.
+- [ ] R36-003 version identity, R36-004 release acceptance (owner approval).
 
 ## v3.50.1 — kanji forms review (released 2026-12-26)
 

@@ -11,7 +11,7 @@ assert(html.indexOf('data/v210-grammar-browser.js')>-1&&html.indexOf('data/v210-
 // v2.20: owner-accepted N5/N4 grammar topics also load before help-topics.js.
 assert(html.indexOf('data/v220-grammar-browser.js')>-1&&html.indexOf('data/v220-grammar-browser.js')<html.indexOf('help-topics.js'),'v2.20 grammar topics must load before Help topics');
 assert(html.includes('help-engine.js?v=0501'),'Help engine module not loaded');
-assert(html.includes('help-ui.js?v=0501'),'Help UI module not loaded');
+assert(html.includes('help-ui.js?v=3600'),'Help UI module not loaded');
 assert(app.includes('data-form-id="${f.id}"'),'CF cards must expose form IDs');
 assert(app.includes('data-grammar-id="${g.grammarPatternId}"'),'GP cards must expose grammar IDs');
 assert(ui.includes('getTopicsForConjugation'),'Help UI must resolve CF references');

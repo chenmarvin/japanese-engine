@@ -4656,3 +4656,11 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Owner request:** "draft the requirements for the Help pages check", 2026-12-26.
 - **Draft:** `docs/requirements/v3.60-requirements.md`, OD-1 to OD-6 open. Nothing is implemented.
 - **Measured in Chrome on `45f1cbb`:** 18 of 127 topics show no examples; 113 linked sentences on 53 topics are never displayed; 234 of 258 examples have no translation available. Of the six collected grammar points, two gaps remain (HT000080, HT000073).
+
+## v3.60 — Help check done, example display built, sheet issued (2026-12-26)
+
+- **Owner approval:** "approve", 2026-12-26, every recommendation OD-1 to OD-6.
+- **Check:** `docs/reviews/v360-help-check.md`. All 113 linked sentences fit; the 13 practice statements are true; no contradiction between overlapping topics.
+- **Display (`web/help-ui.js`):** a topic's examples, then its linked sentences, read from the corpus by ID with kana and translation. 359 examples in total, 125 with a translation; no topic is without one.
+- **Sheet:** `V360-HELP-SHEET-001`, 10 rows (`web/data/v360-help.js`, `scripts/v360-help.js`). Nothing in it is live.
+- **Tests:** `tests/v360-help-browser.test.js` (127 topics, three language views, phone width; also in the local verifier), `tests/v360-help-sheet.test.js`. `tests/help-ui.test.js` follows the new cache number of `help-ui.js`.
