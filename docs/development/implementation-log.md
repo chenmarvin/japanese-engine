@@ -4580,3 +4580,11 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Grammar points:** listed in `docs/reviews/v350-grammar-points.md` for a later Help check.
 - **Sheet:** `V350-USAGE-SHEET-001` (9 rows). Nothing is learner-facing before the owner accepts it. `V350-UI-SHEET-001` is also open.
 - **Tests:** `tests/v350-usage-notes.test.js`.
+
+## v3.50 — Both V350 sheets returned and applied (2026-12-26)
+
+- **`V350-UI-SHEET-001`:** 8 ACCEPT. The owner's texts for the note, the progress line and the guide row are applied verbatim; the bilingual count shows as in Chinese. Decisions: `web/data/v350-owner-ui-decisions.json`.
+- **Row 8, rounds:** the owner asked for the current round to be kept apart from the cumulative counts. The first build opened every visit at question 1 once all items had been practised. The current round is now read from the recorded attempts: a visit opens at the first question not answered in it, Next skips those already answered in it, and a finished round starts again at question 1. A wrong answer counts as answered, a retry of the round's last question does not open the next round, and a question passed over comes back before the round ends. If question 1 is the last one answered, the next round continues with question 2, so the same question is not shown twice in a row; question 1 comes later in that round.
+- **`V350-USAGE-SHEET-001`:** 9 ACCEPT. UN000818, 821, 824 and 825 carry the owner's texts verbatim; the other five notes confirm the drafts. 9 notes live, 825 in total.
+- **Release notes:** drafted, `docs/releases/v3.50.0.md`.
+- **No V350 sheet is open.** The version change to 3.50.0 needs the owner's approval.

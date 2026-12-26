@@ -31,3 +31,13 @@ for(const c of t.slice(1))assert.strictEqual(c[usage.COLUMNS.indexOf('snapshot')
 if(!JSON.parse(fs.readFileSync(usage.STORE,'utf8')).decisions.length){assert.strictEqual(usage.accepted().length,0,'nothing live before the owner decides');
  assert(!/v350-usage/.test(fs.readFileSync(path.join(root,'web/index.html'),'utf8')),'the page does not load the drafts');}
 console.log('PASS: v3.50 usage notes: 9 drafts (UN000817–UN000825) from the 166 v3.30 owner notes (16 drafted, 150 with reasons); V350-USAGE-SHEET-001 issued');
+// 2026-12-26: V350-USAGE-SHEET-001 returned, all 9 ACCEPT with notes; four carry the owner's texts, verbatim.
+{const st=JSON.parse(fs.readFileSync(usage.STORE,'utf8')).decisions;assert.strictEqual(st.length,9);assert(st.every(e=>e.decision==='ACCEPT'&&e.ownerNote));
+ const note=Object.fromEntries(st.map(e=>[e.usageId,e.ownerNote])),live=new Map(usage.accepted().map(n=>[n.usageId,n])),draft=new Map(p.records.map(r=>[r.usageId,r]));
+ assert.deepStrictEqual(usage.REVISIONS.map(r=>r[0]),p.records.map(r=>r.usageId),'every owner note has a disposition');
+ for(const [id,kind,,zh,en] of usage.REVISIONS){const n=live.get(id);assert.strictEqual(n.zhTW,zh||draft.get(id).zhTW);assert.strictEqual(n.en,en||draft.get(id).en);
+  if(kind==='TEXT_REVISED')assert(note[id].includes('usage_zh_tw: '+zh+'; usage_en: '+en),'verbatim '+id);else{assert.strictEqual(kind,'NO_CHANGE');assert(!/usage_(en|zh)/.test(note[id]),id);}}
+ assert.deepStrictEqual(usage.REVISIONS.filter(r=>r[1]==='TEXT_REVISED').map(r=>r[0]),['UN000818','UN000821','UN000824','UN000825']);
+ assert.deepStrictEqual(Object.keys(require('../web/data/v350-usage-notes-browser.js').notes).sort(),[...live.keys()].sort());
+ assert(fs.readFileSync(path.join(root,'web/index.html'),'utf8').includes('data/v330-usage-notes-browser.js?v=3300"></script><script src="data/v350-usage-notes-browser.js?v=3500"></script>'));
+ console.log('PASS: V350-USAGE-SHEET-001 returned: 9 ACCEPT, 4 in the owner\'s wording; 9 notes live');}

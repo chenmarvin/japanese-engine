@@ -86,7 +86,7 @@ const context=vm.createContext({document,localStorage,Date,window:{scrollTo(){}}
 for(const [,src,inline] of html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g))
  vm.runInContext(src?fs.readFileSync(path.join(web,src.split('?')[0]),'utf8'):inline,context,{filename:src||'inline'});
 // The page's usage notes: the 35 accepted v3.00 notes after UN000720 (3 confirmed on V300-USAGE-CONFIRM-SHEET-001).
-const N=context.JapaneseUsageNotes.notes;assert.strictEqual(Object.keys(N).length,755+['v310','v320','v330'].reduce((n,v)=>n+Object.keys(require('../web/data/'+v+'-usage-notes-browser.js').notes).length,0));for(const id of ['UN000725','UN000734','UN000747'])assert(N[id],id);
+const N=context.JapaneseUsageNotes.notes;assert.strictEqual(Object.keys(N).length,755+['v310','v320','v330','v350'].reduce((n,v)=>n+Object.keys(require('../web/data/'+v+'-usage-notes-browser.js').notes).length,0));for(const id of ['UN000725','UN000734','UN000747'])assert(N[id],id);
 assert(/sound length as well as intonation/.test(N.UN000741.en));
 node('#practiceGrammar').onclick();
 const options=[...node('#practice').innerHTML.matchAll(/<option value="(GP\d{6})"/g)].map(m=>m[1]);

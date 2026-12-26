@@ -51,7 +51,7 @@ function prepare(){
   undrafted:0,notDraftedReasons:reasons,records,unresolvedPartners});
  return cache;
 }
-// Owner-note dispositions are added here when V350-USAGE-SHEET-001 returns.
-const REVISIONS=Object.freeze([]);
+// Owner-note dispositions (V350-USAGE-SHEET-001): v350-usage-note-revisions.js.
+const REVISIONS=require('./v350-usage-note-revisions.js').REVISIONS;
 const api=pipeline.create({version:'V350',prepare,store:storeData,revisionTable:REVISIONS,masterEntries,held:()=>new Set()});
 module.exports=Object.freeze({...api,TYPES:pipeline.TYPES,DECISIONS:pipeline.DECISIONS,COLUMNS:pipeline.COLUMNS,snapshot:pipeline.snapshot,FIRST_ID,STORE,REVISIONS,SOURCES,prepare});

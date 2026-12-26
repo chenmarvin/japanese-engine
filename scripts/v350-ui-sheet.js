@@ -1,12 +1,13 @@
 'use strict';
 // v3.50 AC-F35-001-05: V350-UI-SHEET-001, the owner's check of the Context drills interface text, with screenshots.
 // Usage: node scripts/v350-ui-sheet.js sheet | screenshots   (the sheet is never overwritten; screenshots are)
+// The sheet was issued with Claude's drafts and returned 2026-12-26; the texts here are the accepted ones.
 const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..'),dir=path.join(root,'docs/reviews/owner-sheets');
 const c=require('../web/context-drills.js'),ID='V350-UI-SHEET-001';
 const VALUES={count:{n:141},progress:{done:37,total:141,correct:30}};
 const WHERE={choice:'Button: the fourth choice in Practice',scope:'Label of the selector',all:'First entry of the selector (all 390 items)',count:'After each entry of the selector (example: 141 items)',
  note:'Line under the selector',progress:'Progress line (example: 37 of 141 practised, 30 last answered correctly)'};
-const GUIDE=['練習動詞、形容詞變化和文法；「情境練習」用具體情境練習文法句型。配合單元學習最有幫助。','Practise verb and adjective forms and grammar. Context drills practises grammar patterns in a described situation. A good addition to Units.'];
+const GUIDE=['練習動詞與形容詞的變化及文法；「情境練習」透過具體情境練習文法句型。搭配單元學習效果更佳。','Practise verb and adjective forms and grammar. Use Context drills to practise grammar patterns in specific situations. These exercises work best alongside the Units.'];
 const START=['每輪順序固定；進入時從第一題還沒練習過的題目開始，全部練習過後再從第一題開始。','The order of a round is fixed. It opens at the first question not practised yet, and at question 1 once all have been practised.'];
 const COLUMNS=['sheet_id','row','item_id','kind','where','zh_tw','en','bilingual','owner_decision','owner_note'];
 function rows(){

@@ -39,6 +39,31 @@ const next=answer(old,own[0],true);assert.deepStrictEqual(next.attempts[0],old.a
 const bare={attempts:state.attempts.map(({contextItemId,...a})=>a)},same=f=>assert.deepStrictEqual(f(state),f(bare));
 same(x=>pr.summary(x));same(x=>require('../web/learning-analytics.js').summary(x,2));same(x=>require('../web/learning-weakness-analytics.js').summarize(x));
 same(x=>require('../web/mastery-engine.js').summary([...byId.values()],x,2*86400000));
+// Rounds (owner, V350-UI-SHEET-001#8): a later round resumes too, whatever the cumulative counts say.
+{const set=c.round(g,'GP000049');assert.strictEqual(set.length,3);
+ // Runs the page's rule: open, then a list of 'a' (answer), 'w' (wrong answer), 'n' (Next), 'v' (leave and come back).
+ const play=(items,steps)=>{let p=pr.empty(),i=c.startIndex(items,p),answered=false;const seen=[i];
+  for(const x of steps){if(x==='a'||x==='w'){p=answer(p,items[i],x==='a');answered=true;}else{i=x==='n'?c.nextIndex(items,p,i,answered):c.startIndex(items,p);answered=false;seen.push(i);}}
+  return{seen:seen.join(''),progress:c.progressOf(items,p)};};
+ assert.strictEqual(play(set,'anananananan').seen,'0120120','round after round in the same order');
+ assert.strictEqual(play(set,'ananananv').seen,'012011','the second round resumes at its own place');
+ assert.deepStrictEqual(play(set,'anananan').progress,{done:3,correct:3,total:3},'the counts stay cumulative');
+ assert.strictEqual(play(set,'nananan').seen,'01201','a question passed over comes back before the round ends');
+ assert.strictEqual(play(set,'anwanan').seen,'0120','a wrong answer and its retry are one question');
+ assert.strictEqual(play(set,'ananwanan').seen,'01201','a retry of the last question does not open the next round');
+ assert.strictEqual(play(set,'ananav').seen,'0120','coming back after a finished round opens at question 1');
+ assert.strictEqual(play(set,'nnnn').seen,'01201','Next alone still moves on');
+ const two=c.round(g,'GP000029');assert.strictEqual(play(two,'nananananan').seen,'0101010','question 1 answered last is not shown twice in a row, and Next is never stuck');
+ // Two rounds of 15 questions with a new visit after each answer: every question once per round, in order.
+ const all=c.round(g);let p=pr.empty(),order=[];for(let k=0;k<30;k++){const i=c.startIndex(own.slice(0,15),p);order.push(i);p=answer(p,own[i],true);}
+ assert.deepStrictEqual(order,[...Array(15).keys(),...Array(15).keys()]);
+ let i=c.startIndex(all,state);assert.strictEqual(i,0);i=c.nextIndex(all,answer(state,all[0],true),0,true);assert.strictEqual(i,1);
+}
+// The owner's texts, verbatim, from the returned sheet.
+{const d=new Map(require('../web/data/v350-owner-ui-decisions.json').decisions.map(x=>[x.itemId,x])),guide=require('fs').readFileSync(require('path').join(__dirname,'../web/usage-guide.js'),'utf8');
+ assert.strictEqual(d.size,8);assert([...d.values()].every(x=>x.decision==='ACCEPT'));
+ const v={done:37,total:141,correct:30};for(const k of ['note','progress'])for(const [l,f] of [['zh-TW','zh_tw'],['en','en'],['bi','bilingual']])assert(d.get(k).ownerNote.includes(f+': '+c.text(k,l,v)),k+' '+l);
+ const [,zh,en]=/zh_tw: (.*?); en: (.*?); bilingual: /.exec(d.get('guide-practice').ownerNote);assert(guide.includes(zh)&&guide.includes(en));}
 for(const k of Object.keys(c.LABELS))for(const l of ['zh-TW','en','bi'])assert(!/[{}]/.test(c.text(k,l,{n:1,done:1,total:2,correct:1})));
 assert.throws(()=>c.text('progress','en'),/Missing value/);
 console.log('PASS: v3.50 Context drills: 390 items in 17 practice sets, one fixed round each; item-level progress leaves other results unchanged');
