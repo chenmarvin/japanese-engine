@@ -4689,3 +4689,8 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Owner approval:** "yes", 2026-12-27, for release acceptance and the release PR without merging.
 - On `236096d`: local verifier 16/16 (serial suite included; the Help browser test is the added stage); CI run 52073254653 passes, 466/466.
 - Release PR #142. Merge, tag, GitHub Release and the Pages update need owner approval.
+
+## v3.60.0 released (2026-12-27)
+
+- **Merge (owner "yes"):** PR #142 as `08a9b73`; its files are identical to the checked branch head `68a0740`. Main CI run 52075077226 passes, 466/466.
+- **Tag, release and Pages (owner "yes"):** annotated tag `v3.60.0` on `08a9b73`; GitHub Release published with `docs/releases/v3.60.0.md`; `gh-pages` `5f4b621` holds `web/` at the tag plus `.nojekyll`. The seven changed files were fetched from the live site and match.
