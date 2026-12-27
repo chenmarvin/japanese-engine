@@ -4664,3 +4664,10 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Display (`web/help-ui.js`):** a topic's examples, then its linked sentences, read from the corpus by ID with kana and translation. 359 examples in total, 125 with a translation; no topic is without one.
 - **Sheet:** `V360-HELP-SHEET-001`, 10 rows (`web/data/v360-help.js`, `scripts/v360-help.js`). Nothing in it is live.
 - **Tests:** `tests/v360-help-browser.test.js` (127 topics, three language views, phone width; also in the local verifier), `tests/v360-help-sheet.test.js`. `tests/help-ui.test.js` follows the new cache number of `help-ui.js`.
+
+## v3.60 — Help sheet import and wiring built ahead of the return (2026-12-27)
+
+- **State:** `V360-HELP-SHEET-001` is still blank, so no Help text changed. `web/data/v360-help-browser.js` is generated and empty.
+- **Import:** `scripts/v360-help.js import FILE [--date]` records the owner's decisions; `browser` writes the accepted summaries. A row with a note stays pending until its outcome is recorded in `DISPOSITIONS` (`web/data/v360-help.js`). A topic accepted in one language only is refused.
+- **HT000011:** it already has a v2.70 revision, and `help-topics.js` applies only the first revision found for a topic. The v3.60 summary is therefore built on the revised text, so the v2.70 practice note stays.
+- **Tests:** `tests/v360-help-sheet.test.js` simulates a return and checks that only the five summaries change, each by its addition. `tests/v270-help-revisions.test.js` allows the later HT000011 text but requires the practice note. `tests/v320-generators.test.js` no longer pins the cache number of `help-topics.js` (now 3600).

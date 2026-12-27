@@ -20,7 +20,10 @@
   // v3.20 F32-004: the accepted HT000078 revision (V320-HELP-SHEET-001), live with the v3.20 clause items it describes. It is
   // listed first, so it takes the place of the v2.90 revision of the same topic.
   const v320=typeof module==='object'&&module.exports?require('./data/v320-help-browser.js'):root.JapaneseV320HelpRevisions;
-  const api=factory(v210&&Array.isArray(v210.topics)?v210.topics:[],v220&&Array.isArray(v220.topics)?v220.topics:[],v230&&Array.isArray(v230.topics)?v230.topics:[],[...(v320&&Array.isArray(v320.revisions)?v320.revisions:[]),...(v260&&Array.isArray(v260.revisions)?v260.revisions:[]),...(v270&&Array.isArray(v270.revisions)?v270.revisions:[]),...(v280&&Array.isArray(v280.revisions)?v280.revisions:[]),...(v290&&Array.isArray(v290.revisions)?v290.revisions:[]),...(v300&&Array.isArray(v300.revisions)?v300.revisions:[]),...(v310&&Array.isArray(v310.revisions)?v310.revisions:[])]);
+  // v3.60 F36-003/004: accepted additions (V360-HELP-SHEET-001). Listed first: each is the whole summary, and already holds the
+  // topic's earlier revision (v2.70 for HT000011).
+  const v360=typeof module==='object'&&module.exports?require('./data/v360-help-browser.js'):root.JapaneseV360HelpRevisions;
+  const api=factory(v210&&Array.isArray(v210.topics)?v210.topics:[],v220&&Array.isArray(v220.topics)?v220.topics:[],v230&&Array.isArray(v230.topics)?v230.topics:[],[...(v360&&Array.isArray(v360.revisions)?v360.revisions:[]),...(v320&&Array.isArray(v320.revisions)?v320.revisions:[]),...(v260&&Array.isArray(v260.revisions)?v260.revisions:[]),...(v270&&Array.isArray(v270.revisions)?v270.revisions:[]),...(v280&&Array.isArray(v280.revisions)?v280.revisions:[]),...(v290&&Array.isArray(v290.revisions)?v290.revisions:[]),...(v300&&Array.isArray(v300.revisions)?v300.revisions:[]),...(v310&&Array.isArray(v310.revisions)?v310.revisions:[])]);
   if(typeof module==='object'&&module.exports) module.exports=api;
   root.JapaneseHelpTopics=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(v210Topics,v220Topics,v230Topics,v260Revisions){

@@ -31,11 +31,23 @@ const ROWS=Object.freeze([
  ['HT000093','summaryZhTW','更尊敬的說法是「～てくださる」。',
   '接在て形後面的「くれる」「あげる」「もらう」「くださる」「いただく」通常寫成假名（教えていただく），即使動詞本身可以寫成漢字（頂く、下さる）。','Same point in Traditional Chinese.']
 ].map(([topicId,field,from,add,reason])=>Object.freeze({topicId,field,from,to:from+add,reason})));
-function base(){return new Map(require('../help-topics.js').topics.map(t=>[t.id,t]));}
+// The text the drafts were written against: the topic with its earlier accepted revision, if any (HT000011 has one from v2.70),
+// in the order help-topics.js applies them, and without this release's own.
+const EARLIER=Object.freeze(['v320','v260','v270','v280','v290','v300','v310']);
+function base(){const H=require('../help-topics.js'),R=EARLIER.flatMap(v=>require('./'+v+'-help-browser.js').revisions);
+ return new Map(H.topics.map(t=>{const r=R.find(x=>x.id===t.id);
+  return [t.id,{...t,...(H.preRevision[t.id]||{}),...(r?{summaryEn:r.summaryEn,summaryZhTW:r.summaryZhTW}:{})}];}));}
 function rows(){const B=base();for(const r of ROWS){const t=B.get(r.topicId);if(!t||t[r.field].split(r.from).length!==2)throw new Error('Sentence not found once in '+r.topicId+' '+r.field);}return ROWS;}
 // Outcomes of owner notes, by 'SHEET#row' (v280-sheet-table.js); filled when the sheet returns.
 const DISPOSITIONS=Object.freeze({});
 const sheet=table.create({name:'help',schema:'V360-OWNER-HELP-DECISIONS-1',sheetPrefix:'V360-HELP-SHEET',store:path.join(__dirname,'v360-owner-help-decisions.json'),
  key:r=>r.topicId+':'+r.field,snap:r=>[r.from,r.to],rows,dispositions:DISPOSITIONS,
  columns:[['topic_id',r=>r.topicId],['topic',r=>base().get(r.topicId).titleJa],['field',r=>r.field],['current',r=>r.from],['proposed_addition',r=>r.to.slice(r.from.length).trim()],['claude_reason',r=>r.reason]]});
-module.exports=Object.freeze({...sheet,ROWS,DISPOSITIONS,drafter,rows});
+// Accepted additions as whole summaries [{id, summaryEn, summaryZhTW}]; [] until every row is decided. A topic accepted in one
+// language only is refused: both languages must say the same.
+function revisions(source){const eff=sheet.effective(source);if(!eff)return [];const B=base(),out=new Map(),n={};
+ for(const r of eff){const b=B.get(r.topicId),t=out.get(r.topicId)||{id:r.topicId,summaryEn:b.summaryEn,summaryZhTW:b.summaryZhTW};
+  t[r.field]=t[r.field].split(r.from).join(r.to);out.set(r.topicId,t);n[r.topicId]=(n[r.topicId]||0)+1;}
+ for(const id of Object.keys(n))if(n[id]!==2)throw new Error(id+' is accepted in one language only');
+ return [...out.values()];}
+module.exports=Object.freeze({...sheet,ROWS,DISPOSITIONS,drafter,rows,base,revisions});
