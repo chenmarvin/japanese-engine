@@ -11,8 +11,13 @@
   // and translation; an example that is itself a corpus sentence shows them too, and is not repeated below.
   const corpus=(globalThis.JapaneseExampleSentences||{sentences:[]}).sentences,plain=s=>s.replace(/[\s\u3000。、]/g,'');
   const sentenceById=new Map(corpus.map(s=>[s.id,s])),sentenceByText=new Map(corpus.map(s=>[plain(s.japanese),s]));
+  // v3.70 F37-001/002: other examples with an accepted reading and translation, unless the corpus has the sentence: the grammar example
+  // sentences SG000001–SG000091 (v2.10–v2.30) and the Help example items HX… (V370-EXAMPLE-SHEET). `shown` is an accepted new wording.
+  for(const e of [...['JapaneseV210Grammar','JapaneseV220Grammar','JapaneseV230Grammar'].flatMap(k=>(globalThis[k]&&globalThis[k].examples)||[]),...((globalThis.JapaneseV370HelpExamples||{}).items||[])]){
+    const k=plain(e.japanese);if(!sentenceByText.has(k))sentenceByText.set(k,{id:e.id,shown:e.shown,kana:e.kana,translations:{'zh-TW':e.zhTW,en:e.en}});
+  }
   function exampleItems(t){
-    const list=(t.examples||[]).map(x=>({japanese:x,sentence:sentenceByText.get(plain(x))})),seen=new Set(list.map(x=>plain(x.japanese)));
+    const list=(t.examples||[]).map(x=>{const s=sentenceByText.get(plain(x));return {japanese:(s&&s.shown)||x,sentence:s};}),seen=new Set(list.map(x=>plain(x.japanese)));
     for(const id of t.sentenceRefs||[]){const s=sentenceById.get(id);if(s&&!seen.has(plain(s.japanese))){seen.add(plain(s.japanese));list.push({japanese:s.japanese,sentence:s});}}
     return list;
   }

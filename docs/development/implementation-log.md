@@ -4700,3 +4700,12 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Owner request:** "OK", 2026-12-27, to a next version that translates the Help examples still in Japanese only.
 - **Draft:** `docs/requirements/v3.70-requirements.md`, OD-1 to OD-6 open. Nothing is implemented.
 - **Measured:** of the 234 examples, 91 already have an owner-accepted reading and translation (SG000001–SG000091, v2.10–v2.30 grammar sheets) that v3.60 did not use; 118 are sentences without one (117 different); 25 are forms.
+
+## v3.70 — Accepted translations shown, drafts and sheets issued (2026-12-27)
+
+- **Owner approval:** "yes", 2026-12-27, every recommendation OD-1 to OD-6.
+- **Correction:** the draft requirements counted 91 accepted and 117 to draft. Measured on the page: 90 and 118, because SG000003 is also corpus sentence S002240 and was already shown.
+- **Display (`web/help-ui.js`):** an example takes its reading and translation from the corpus, then from the accepted grammar examples (SG…), then from the accepted Help items (HX…). Examples without a translation fall from 234 to 144: 119 sentences and 25 forms.
+- **Drafts:** `web/data/v370-help-examples.js`, HX000001–HX000118. `web/data/v370-reading-check.js` confirms 114 readings from Master Vocabulary; the other four contain 東京, 愛用品 or 萎れる, which Master does not hold in that spelling. One sentence change is proposed (HX000101, adding 日本へ).
+- **Sheets:** `V370-EXAMPLE-SHEET-001` and `-002`, 59 rows each. Nothing in them is live. Accepted rows go live independently of rows still open.
+- **Tests:** `tests/v370-help-examples.test.js`; `tests/v360-help-browser.test.js` now checks every shown SG and HX text in three language views.

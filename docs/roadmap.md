@@ -408,9 +408,15 @@ Requirements: `docs/requirements/v3.50-requirements.md` (approved 2026-12-24, al
 - [x] R35-003 — Version identity 3.50.0 (owner approval 2026-12-26): `package.json`, the three page labels, `tests/v350-version-identity.test.js`.
 - [x] R35-004 — Release acceptance (owner approval 2026-12-26): local verifier 15/15 and CI run 51914105880 (463/463) pass on `b6bfb99`; merged `a27ff40` (PR #138), tag `v3.50.0`, GitHub Release 2026-12-26.
 
-## v3.70 — Help example translations (requirements drafted)
+## v3.70 — Help example translations (in development)
 
-Requirements: `docs/requirements/v3.70-requirements.md` (draft 2026-12-27; OD-1 to OD-6 await the owner). Nothing is implemented.
+Requirements: `docs/requirements/v3.70-requirements.md` (approved 2026-12-27, all recommendations, OD-1 to OD-6).
+
+- [x] F37-001 — 90 more examples show their accepted reading and translation (grammar examples SG…).
+- [ ] F37-002, F37-004 — 118 sentences drafted; `V370-EXAMPLE-SHEET-001` and `-002` (59 rows each) issued 2026-12-27. One sentence change proposed (HX000101).
+- [x] F37-003 — The 25 form examples stay as they are (OD-4 a).
+- [x] F37-005 — Verifier on `feature/v3.70-*`.
+- [ ] R37-003 version identity, R37-004 release acceptance (owner approval).
 
 ## v3.60 — Help pages check (released 2026-12-27)
 
