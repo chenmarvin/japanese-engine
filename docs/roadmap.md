@@ -408,7 +408,7 @@ Requirements: `docs/requirements/v3.50-requirements.md` (approved 2026-12-24, al
 - [x] R35-003 — Version identity 3.50.0 (owner approval 2026-12-26): `package.json`, the three page labels, `tests/v350-version-identity.test.js`.
 - [x] R35-004 — Release acceptance (owner approval 2026-12-26): local verifier 15/15 and CI run 51914105880 (463/463) pass on `b6bfb99`; merged `a27ff40` (PR #138), tag `v3.50.0`, GitHub Release 2026-12-26.
 
-## v3.60 — Help pages check (in development)
+## v3.60 — Help pages check (released 2026-12-27)
 
 Requirements: `docs/requirements/v3.60-requirements.md` (approved 2026-12-26, all recommendations, OD-1 to OD-6).
 
@@ -419,7 +419,7 @@ Requirements: `docs/requirements/v3.60-requirements.md` (approved 2026-12-26, al
 - [x] F36-006 — Verifier on `feature/v3.60-*`, with the Help browser test.
 - [x] R36-003 — Version identity 3.60.0 (owner approval 2026-12-27): `package.json`, the three page labels, `tests/v360-version-identity.test.js`.
 - [x] R36-004 — Release acceptance (owner approval 2026-12-27): verifier 16/16 and CI on `236096d`; PR #142.
-- [ ] Merge, tag, GitHub Release and Pages (owner approval).
+- [x] Merged `08a9b73` (PR #142), tag `v3.60.0`, GitHub Release, and Pages (gh-pages `5f4b621`), each with owner approval 2026-12-27.
 
 ## v3.50.1 — kanji forms review (released 2026-12-26)
 
