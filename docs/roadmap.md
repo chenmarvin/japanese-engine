@@ -418,7 +418,8 @@ Requirements: `docs/requirements/v3.60-requirements.md` (approved 2026-12-26, al
 - [x] F36-005 — Practice statements and overlapping topics checked; no revision needed. Record: `docs/reviews/v360-help-check.md`.
 - [x] F36-006 — Verifier on `feature/v3.60-*`, with the Help browser test.
 - [x] R36-003 — Version identity 3.60.0 (owner approval 2026-12-27): `package.json`, the three page labels, `tests/v360-version-identity.test.js`.
-- [ ] R36-004 release acceptance (owner approval).
+- [x] R36-004 — Release acceptance (owner approval 2026-12-27): verifier 16/16 and CI on `236096d`; PR #142.
+- [ ] Merge, tag, GitHub Release and Pages (owner approval).
 
 ## v3.50.1 — kanji forms review (released 2026-12-26)
 

@@ -4683,3 +4683,9 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 
 - **Owner approval:** "yes", 2026-12-27, for version 3.60.0 only. Release acceptance, merge, tag, release and Pages still need approval.
 - **Changed:** `package.json`, the three page labels, the version test (renamed to `v360-`), release notes `docs/releases/v3.60.0.md`.
+
+## v3.60 — Release acceptance (2026-12-27)
+
+- **Owner approval:** "yes", 2026-12-27, for release acceptance and the release PR without merging.
+- On `236096d`: local verifier 16/16 (serial suite included; the Help browser test is the added stage); CI run 52073254653 passes, 466/466.
+- Release PR #142. Merge, tag, GitHub Release and the Pages update need owner approval.
