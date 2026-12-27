@@ -50,8 +50,11 @@ if(store.decisions.length){
  // HT000010 names こだわる as a kept exception, and the engine does drill こだわってください.
  assert(acc.get('HT000010').summaryEn.includes('such as こだわる (細部にこだわってください)'));assert.strictEqual(acc.get('HT000010').summaryEn,rows[0].afterEn);
  assert(!(require('../web/grammar-engine.js').BASE_CLASS_EXCLUDE[M.find(v=>v.japanese==='こだわる').id]||[]).includes('GP000001'),'こだわる is drilled with ～てください');
- for(const r of hr.accepted())assert.strictEqual(help.getById(r.id).summaryEn,r.summaryEn,r.id+' live');
- for(const r of hr.accepted())assert.strictEqual(help.getById(r.id).summaryZhTW,r.summaryZhTW,r.id+' live');
+ // v3.60 (V360-HELP-SHEET-001) may add a sentence to HT000011; its text is then served, and must keep the v2.70 practice note.
+ const v360=require('../web/data/v360-help-browser.js').revisions;
+ for(const r of hr.accepted())for(const f of ['summaryEn','summaryZhTW']){const later=v360.find(x=>x.id===r.id),live=help.getById(r.id)[f];
+  assert.strictEqual(live,later?later[f]:r[f],r.id+' live');
+  if(later)assert(live.endsWith(f==='summaryEn'?'This is a filter on the default drills, not a categorical grammar rule.':'這只是預設練習的篩選，不是文法上的絕對限制。'),r.id);}
 }
 // Synthetic ACCEPT: the overlay replaces only the six summaries; v2.60 revisions are unaffected.
 const empty={schema:hr.SCHEMA,decisions:[]};

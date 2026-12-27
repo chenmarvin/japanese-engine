@@ -4650,3 +4650,42 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Merge (owner "approve"):** PR #140 as `8511c50`, after CI passed on `b282b1e`. Main CI run 51922331937 passes, 464/464.
 - **Tag, release and Pages (owner "approve"):** annotated tag `v3.50.1` on `8511c50`; GitHub Release published with `docs/releases/v3.50.1.md`; `gh-pages` `dafa43b` holds `web/` at the tag plus `.nojekyll`. The live page shows v3.50.1; the page and the eight other files checked are identical to the tag.
 - No owner sheet is open.
+
+## v3.60 — Help pages check: requirements drafted (2026-12-26)
+
+- **Owner request:** "draft the requirements for the Help pages check", 2026-12-26.
+- **Draft:** `docs/requirements/v3.60-requirements.md`, OD-1 to OD-6 open. Nothing is implemented.
+- **Measured in Chrome on `45f1cbb`:** 18 of 127 topics show no examples; 113 linked sentences on 53 topics are never displayed; 234 of 258 examples have no translation available. Of the six collected grammar points, two gaps remain (HT000080, HT000073).
+
+## v3.60 — Help check done, example display built, sheet issued (2026-12-26)
+
+- **Owner approval:** "approve", 2026-12-26, every recommendation OD-1 to OD-6.
+- **Check:** `docs/reviews/v360-help-check.md`. All 113 linked sentences fit; the 13 practice statements are true; no contradiction between overlapping topics.
+- **Display (`web/help-ui.js`):** a topic's examples, then its linked sentences, read from the corpus by ID with kana and translation. 359 examples in total, 125 with a translation; no topic is without one.
+- **Sheet:** `V360-HELP-SHEET-001`, 10 rows (`web/data/v360-help.js`, `scripts/v360-help.js`). Nothing in it is live.
+- **Tests:** `tests/v360-help-browser.test.js` (127 topics, three language views, phone width; also in the local verifier), `tests/v360-help-sheet.test.js`. `tests/help-ui.test.js` follows the new cache number of `help-ui.js`.
+
+## v3.60 — Help sheet import and wiring built ahead of the return (2026-12-27)
+
+- **State:** `V360-HELP-SHEET-001` is still blank, so no Help text changed. `web/data/v360-help-browser.js` is generated and empty.
+- **Import:** `scripts/v360-help.js import FILE [--date]` records the owner's decisions; `browser` writes the accepted summaries. A row with a note stays pending until its outcome is recorded in `DISPOSITIONS` (`web/data/v360-help.js`). A topic accepted in one language only is refused.
+- **HT000011:** it already has a v2.70 revision, and `help-topics.js` applies only the first revision found for a topic. The v3.60 summary is therefore built on the revised text, so the v2.70 practice note stays.
+- **Tests:** `tests/v360-help-sheet.test.js` simulates a return and checks that only the five summaries change, each by its addition. `tests/v270-help-revisions.test.js` allows the later HT000011 text but requires the practice note. `tests/v320-generators.test.js` no longer pins the cache number of `help-topics.js` (now 3600).
+
+## v3.60 — V360-HELP-SHEET-001 returned and applied (2026-12-27)
+
+- **Owner decisions:** 10 ACCEPT, all with notes. Rows 7 and 8 (HT000075) confirm the draft. The other eight carry a replacement for the addition, applied verbatim (`OWNER_TEXT` in `web/data/v360-help.js`); no confirmation sheet is needed. The owner confirmed くれる in HT000093, which Claude had added.
+- **Live:** HT000080, HT000073, HT000011, HT000075 and HT000093, in both languages. HT000011 keeps its v2.70 practice note.
+- **Tests:** `tests/v360-help-sheet.test.js` checks that each owner text appears word for word in its note and in the live topic.
+- **Next:** R36-003, version 3.60.0, needs owner approval.
+
+## v3.60 — Version identity (2026-12-27)
+
+- **Owner approval:** "yes", 2026-12-27, for version 3.60.0 only. Release acceptance, merge, tag, release and Pages still need approval.
+- **Changed:** `package.json`, the three page labels, the version test (renamed to `v360-`), release notes `docs/releases/v3.60.0.md`.
+
+## v3.60 — Release acceptance (2026-12-27)
+
+- **Owner approval:** "yes", 2026-12-27, for release acceptance and the release PR without merging.
+- On `236096d`: local verifier 16/16 (serial suite included; the Help browser test is the added stage); CI run 52073254653 passes, 466/466.
+- Release PR #142. Merge, tag, GitHub Release and the Pages update need owner approval.
