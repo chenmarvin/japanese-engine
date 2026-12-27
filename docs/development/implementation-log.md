@@ -4671,3 +4671,10 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Import:** `scripts/v360-help.js import FILE [--date]` records the owner's decisions; `browser` writes the accepted summaries. A row with a note stays pending until its outcome is recorded in `DISPOSITIONS` (`web/data/v360-help.js`). A topic accepted in one language only is refused.
 - **HT000011:** it already has a v2.70 revision, and `help-topics.js` applies only the first revision found for a topic. The v3.60 summary is therefore built on the revised text, so the v2.70 practice note stays.
 - **Tests:** `tests/v360-help-sheet.test.js` simulates a return and checks that only the five summaries change, each by its addition. `tests/v270-help-revisions.test.js` allows the later HT000011 text but requires the practice note. `tests/v320-generators.test.js` no longer pins the cache number of `help-topics.js` (now 3600).
+
+## v3.60 — V360-HELP-SHEET-001 returned and applied (2026-12-27)
+
+- **Owner decisions:** 10 ACCEPT, all with notes. Rows 7 and 8 (HT000075) confirm the draft. The other eight carry a replacement for the addition, applied verbatim (`OWNER_TEXT` in `web/data/v360-help.js`); no confirmation sheet is needed. The owner confirmed くれる in HT000093, which Claude had added.
+- **Live:** HT000080, HT000073, HT000011, HT000075 and HT000093, in both languages. HT000011 keeps its v2.70 practice note.
+- **Tests:** `tests/v360-help-sheet.test.js` checks that each owner text appears word for word in its note and in the live topic.
+- **Next:** R36-003, version 3.60.0, needs owner approval.

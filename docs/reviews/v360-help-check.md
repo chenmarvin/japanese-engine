@@ -45,4 +45,4 @@ These groups were compared: HT000017/084, 018/085/086, 019/087, 028/088, 032/097
 
 ## Result
 
-`V360-HELP-SHEET-001`: 10 rows (five topics, two languages).
+`V360-HELP-SHEET-001`: 10 rows (five topics, two languages). Returned 2026-12-27: 10 ACCEPT. Eight additions use the owner's wording; the two for HT000075 are as drafted. All are live.

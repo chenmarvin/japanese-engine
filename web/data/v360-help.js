@@ -38,8 +38,20 @@ function base(){const H=require('../help-topics.js'),R=EARLIER.flatMap(v=>requir
  return new Map(H.topics.map(t=>{const r=R.find(x=>x.id===t.id);
   return [t.id,{...t,...(H.preRevision[t.id]||{}),...(r?{summaryEn:r.summaryEn,summaryZhTW:r.summaryZhTW}:{})}];}));}
 function rows(){const B=base();for(const r of ROWS){const t=B.get(r.topicId);if(!t||t[r.field].split(r.from).length!==2)throw new Error('Sentence not found once in '+r.topicId+' '+r.field);}return ROWS;}
-// Outcomes of owner notes, by 'SHEET#row' (v280-sheet-table.js); filled when the sheet returns.
-const DISPOSITIONS=Object.freeze({});
+// Owner decisions 2026-12-27 on V360-HELP-SHEET-001: 10 ACCEPT, all with notes. Rows 7 and 8 (HT000075) are confirmed as drafted;
+// the other eight carry the owner's replacement for the addition, applied verbatim (the note's explanation is not Help text).
+const OWNER_TEXT=Object.freeze({
+ 'HT000080:summaryEn':" With an event that cannot be controlled directly, such as 目が覚める (to wake up), ～ようにする describes taking steps or arranging conditions to bring about (or prevent) the event; it does not imply direct control or guarantee the result (目覚ましをセットして、五時に目が覚めるようにする: set an alarm so that I wake up at five).",
+ 'HT000080:summaryZhTW':"如果是無法直接控制的事件，例如「目が覚める」（醒來），「～ようにする」表示採取措施或安排條件，促使事件發生（或避免發生），並不表示能直接控制事件或保證結果（目覚ましをセットして、五時に目が覚めるようにする：設定鬧鐘，讓自己五點醒來）。",
+ 'HT000073:summaryEn':" In the affected-person passive, a person's body, belongings or affairs may be affected by someone else's action. The affected person is the subject (often omitted), while the original direct object of the transitive verb remains marked with を: 手を離された (someone let go of my hand), 話題をそらされた (the other person changed the subject on me). Translate the meaning naturally, using an active sentence if appropriate, rather than translating word for word.",
+ 'HT000073:summaryZhTW':"在受影響者的被動句中，別人的動作可能影響到某人的身體、物品或與其相關的事情。受影響的人是主語（常被省略），而原本他動詞的直接受詞仍以「を」標示：手を離された（對方放開了我的手）、話題をそらされた（對方把話題岔開了）。翻譯時應自然傳達意思，必要時可譯成主動句，不必逐字直譯。",
+ 'HT000011:summaryEn':" The auxiliary verb いる in ～ている is normally written in kana. The independent verb いる, meaning to be present or exist (typically for people and animals), may also be written 居る.",
+ 'HT000011:summaryZhTW':"「～ている」中的補助動詞「いる」通常寫成假名。表示存在（通常用於人或動物）的獨立動詞「いる」，也可以寫成「居る」。",
+ 'HT000093:summaryEn':" When used as benefactive auxiliary verbs following a te-form, くれる, あげる, もらう, くださる and いただく are normally written in kana (e.g. 教えていただく), even though their independent verbs may have kanji spellings (e.g. 頂く, 下さる).",
+ 'HT000093:summaryZhTW':"「くれる」「あげる」「もらう」「くださる」「いただく」接在動詞て形後、作為表示授受關係的補助動詞時，通常寫成假名（例如：教えていただく）；即使這些動詞獨立使用時可以寫成漢字（例如：頂く、下さる），補助動詞的用法仍以假名為主。"});
+let DISP=null;
+const DISPOSITIONS=()=>DISP||(DISP=table.inSheetOrder(ROWS,r=>r.topicId+':'+r.field,[['V360-HELP-SHEET-001',0,10]],
+ Object.fromEntries(ROWS.filter(r=>OWNER_TEXT[r.topicId+':'+r.field]).map(r=>[r.topicId+':'+r.field,{kind:'REVISED',row:{to:r.from+OWNER_TEXT[r.topicId+':'+r.field]},note:'Owner wording.'}]))));
 const sheet=table.create({name:'help',schema:'V360-OWNER-HELP-DECISIONS-1',sheetPrefix:'V360-HELP-SHEET',store:path.join(__dirname,'v360-owner-help-decisions.json'),
  key:r=>r.topicId+':'+r.field,snap:r=>[r.from,r.to],rows,dispositions:DISPOSITIONS,
  columns:[['topic_id',r=>r.topicId],['topic',r=>base().get(r.topicId).titleJa],['field',r=>r.field],['current',r=>r.from],['proposed_addition',r=>r.to.slice(r.from.length).trim()],['claude_reason',r=>r.reason]]});
@@ -50,4 +62,4 @@ function revisions(source){const eff=sheet.effective(source);if(!eff)return [];c
   t[r.field]=t[r.field].split(r.from).join(r.to);out.set(r.topicId,t);n[r.topicId]=(n[r.topicId]||0)+1;}
  for(const id of Object.keys(n))if(n[id]!==2)throw new Error(id+' is accepted in one language only');
  return [...out.values()];}
-module.exports=Object.freeze({...sheet,ROWS,DISPOSITIONS,drafter,rows,base,revisions});
+module.exports=Object.freeze({...sheet,ROWS,OWNER_TEXT,DISPOSITIONS,drafter,rows,base,revisions});

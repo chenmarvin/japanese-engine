@@ -8,8 +8,12 @@ for(const f of Object.values(by))assert.deepStrictEqual(f,['summaryEn','summaryZ
 const [head,...rows]=r.parseCsv(fs.readFileSync(path.join(__dirname,'../docs/reviews/owner-sheets/V360-HELP-SHEET-001.csv'),'utf8'));
 assert.deepStrictEqual(head,[...h.COLUMNS]);
 assert.deepStrictEqual(rows.map(x=>x[head.indexOf('snapshot')]),h.ROWS.map(x=>'sha256:'+h.snapshot(x)),'the sheet holds the current drafts');
-// Nothing is live before the owner accepts it.
-if(h.status().pending){const T=require('../web/help-topics.js');for(const x of h.ROWS)assert(!T.getById(x.topicId)[x.field].includes(x.to));}
+// Live (2026-12-27): 10 ACCEPT; eight additions are the owner's own wording, taken verbatim from the notes, two are as drafted.
+assert.deepStrictEqual(h.status(),{rows:10,decided:10,pending:0,kept:10,dropped:0});
+const T=require('../web/help-topics.js');assert.strictEqual(Object.keys(h.OWNER_TEXT).length,8);
+for(const x of h.ROWS){const k=x.topicId+':'+x.field,own=h.OWNER_TEXT[k],live=T.getById(x.topicId)[x.field],note=h.latest().get(k).ownerNote;
+ assert(live.includes(own?x.from+own:x.to),k+' live');
+ if(own){assert(note.includes('proposed_addition: '+own.trim()),k+' verbatim');assert(!live.includes(x.to),k);}else assert(/^Accept;/.test(note),k);}
 // The browser file is current and loads before help-topics.js.
 const cli=require('../scripts/v360-help.js'),root=path.join(__dirname,'..');
 assert.strictEqual(fs.readFileSync(cli.BROWSER_FILE,'utf8'),cli.browserText(),'run node scripts/v360-help.js browser');
@@ -32,7 +36,7 @@ for(const [i,b] of before.topics.entries()){const want={...b};for(const x of h.R
 assert(/leaves out ～ている for a few verbs/.test(after.getById('HT000011').summaryEn)&&/本教材的自動練習/.test(after.getById('HT000011').summaryZhTW));
 // A note waits for its recorded outcome; a rejected pair leaves its topic alone; one language alone is refused.
 const noted=take(i=>({owner_decision:'ACCEPT',owner_note:i===4?'note':''}));
-if(!h.DISPOSITIONS['V360-HELP-SHEET-099#5'])assert.strictEqual(h.revisions(noted).length,0);
+assert.strictEqual(h.revisions(noted).length,0);
 assert.strictEqual(h.revisions(take(i=>({owner_decision:i<2?'REJECT':'ACCEPT'}))).length,4);
 assert.throws(()=>h.revisions(take(i=>({owner_decision:i?'ACCEPT':'REJECT'}))),/one language only/);
 console.log('PASS: v3.60 Help sheet: 10 rows on 5 topics; '+h.status().pending+' pending');
