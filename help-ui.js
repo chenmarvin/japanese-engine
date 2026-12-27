@@ -7,6 +7,20 @@
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function title(t){const l=locale();return l==='en'?t.titleEn:l==='bi'?`${t.titleZhTW} / ${t.titleEn}`:t.titleZhTW;}
   function summary(t){const l=locale();return l==='en'?esc(t.summaryEn):l==='bi'?`${esc(t.summaryZhTW)}<hr>${esc(t.summaryEn)}`:esc(t.summaryZhTW);}
+  // v3.60 F36-001/002: a topic's examples, then its linked corpus sentences. A corpus sentence is read by ID and shows its reading
+  // and translation; an example that is itself a corpus sentence shows them too, and is not repeated below.
+  const corpus=(globalThis.JapaneseExampleSentences||{sentences:[]}).sentences,plain=s=>s.replace(/[\s\u3000。、]/g,'');
+  const sentenceById=new Map(corpus.map(s=>[s.id,s])),sentenceByText=new Map(corpus.map(s=>[plain(s.japanese),s]));
+  function exampleItems(t){
+    const list=(t.examples||[]).map(x=>({japanese:x,sentence:sentenceByText.get(plain(x))})),seen=new Set(list.map(x=>plain(x.japanese)));
+    for(const id of t.sentenceRefs||[]){const s=sentenceById.get(id);if(s&&!seen.has(plain(s.japanese))){seen.add(plain(s.japanese));list.push({japanese:s.japanese,sentence:s});}}
+    return list;
+  }
+  function examplesHtml(t,l){
+    const list=exampleItems(t);if(!list.length)return '';
+    const meaning=s=>l==='en'?s.translations.en:l==='bi'?s.translations['zh-TW']+' / '+s.translations.en:s.translations['zh-TW'];
+    return `<h3>${l==='en'?'Examples':'例 / Examples'}</h3><ul class="help-examples">${list.map(({japanese,sentence:s})=>`<li><span lang="ja">${esc(japanese)}</span>${s?`<small lang="ja">${esc(s.kana)}</small><small>${esc(meaning(s))}</small>`:''}</li>`).join('')}</ul>`;
+  }
   function setActiveTab(view){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));}
   function showHelp(topicId,trigger){
     if(!document.querySelector('#v170Preview')?.hidden){
@@ -41,7 +55,7 @@
     document.querySelector('#helpCount').textContent=`${rows.length} ${l==='en'?'topics':'topics / 主題'}`;
     document.querySelector('#helpList').innerHTML=rows.map(t=>`<button class="help-topic${t.id===selected.id?' selected':''}" data-help-id="${t.id}"><strong>${esc(title(t))}</strong><small>${t.id} · ${t.jlpt} · ${esc(t.category)}</small></button>`).join('')+usageResults(q,l);
     const refs=[...(selected.cfRefs||[]),...(selected.gpRefs||[]),...(selected.spRefs||[]),...(selected.epRefs||[])];
-    document.querySelector('#helpDetail').innerHTML=`<div class="chips"><span class="chip">${selected.id}</span><span class="chip">${selected.jlpt}</span><span class="chip">${esc(selected.category)}</span></div><h2>${esc(title(selected))}</h2><p class="jp help-ja">${esc(selected.titleJa)}</p><div class="help-summary">${summary(selected)}</div>${selected.examples?.length?`<h3>${l==='en'?'Examples':'例 / Examples'}</h3><ul>${selected.examples.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${refs.length?`<h3>${l==='en'?'Related Engine IDs':'相關 Engine IDs'}</h3><div class="chips">${refs.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`:''}`;
+    document.querySelector('#helpDetail').innerHTML=`<div class="chips"><span class="chip">${selected.id}</span><span class="chip">${selected.jlpt}</span><span class="chip">${esc(selected.category)}</span></div><h2>${esc(title(selected))}</h2><p class="jp help-ja">${esc(selected.titleJa)}</p><div class="help-summary">${summary(selected)}</div>${examplesHtml(selected,l)}${refs.length?`<h3>${l==='en'?'Related Engine IDs':'相關 Engine IDs'}</h3><div class="chips">${refs.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`:''}`;
   }
   document.querySelector('#helpSearch').addEventListener('input',renderHelp);
   document.querySelector('#locale').addEventListener('change',()=>{if(!document.querySelector('#helpView').hidden)renderHelp();});
