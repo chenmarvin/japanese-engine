@@ -408,6 +408,10 @@ Requirements: `docs/requirements/v3.50-requirements.md` (approved 2026-12-24, al
 - [x] R35-003 — Version identity 3.50.0 (owner approval 2026-12-26): `package.json`, the three page labels, `tests/v350-version-identity.test.js`.
 - [x] R35-004 — Release acceptance (owner approval 2026-12-26): local verifier 15/15 and CI run 51914105880 (463/463) pass on `b6bfb99`; merged `a27ff40` (PR #138), tag `v3.50.0`, GitHub Release 2026-12-26.
 
+## v3.70 — Help example translations (requirements drafted)
+
+Requirements: `docs/requirements/v3.70-requirements.md` (draft 2026-12-27; OD-1 to OD-6 await the owner). Nothing is implemented.
+
 ## v3.60 — Help pages check (released 2026-12-27)
 
 Requirements: `docs/requirements/v3.60-requirements.md` (approved 2026-12-26, all recommendations, OD-1 to OD-6).

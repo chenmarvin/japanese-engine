@@ -4694,3 +4694,9 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 
 - **Merge (owner "yes"):** PR #142 as `08a9b73`; its files are identical to the checked branch head `68a0740`. Main CI run 52075077226 passes, 466/466.
 - **Tag, release and Pages (owner "yes"):** annotated tag `v3.60.0` on `08a9b73`; GitHub Release published with `docs/releases/v3.60.0.md`; `gh-pages` `5f4b621` holds `web/` at the tag plus `.nojekyll`. The seven changed files were fetched from the live site and match.
+
+## v3.70 — Help example translations: requirements drafted (2026-12-27)
+
+- **Owner request:** "OK", 2026-12-27, to a next version that translates the Help examples still in Japanese only.
+- **Draft:** `docs/requirements/v3.70-requirements.md`, OD-1 to OD-6 open. Nothing is implemented.
+- **Measured:** of the 234 examples, 91 already have an owner-accepted reading and translation (SG000001–SG000091, v2.10–v2.30 grammar sheets) that v3.60 did not use; 118 are sentences without one (117 different); 25 are forms.
