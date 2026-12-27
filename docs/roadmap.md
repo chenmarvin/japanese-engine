@@ -417,7 +417,8 @@ Requirements: `docs/requirements/v3.60-requirements.md` (approved 2026-12-26, al
 - [x] F36-003, F36-004 — Additions to HT000080, 073, 011, 075 and 093: `V360-HELP-SHEET-001` (10 rows) issued 2026-12-26. Live 2026-12-27 (V360-HELP-SHEET-001, 10 ACCEPT).
 - [x] F36-005 — Practice statements and overlapping topics checked; no revision needed. Record: `docs/reviews/v360-help-check.md`.
 - [x] F36-006 — Verifier on `feature/v3.60-*`, with the Help browser test.
-- [ ] R36-003 version identity, R36-004 release acceptance (owner approval).
+- [x] R36-003 — Version identity 3.60.0 (owner approval 2026-12-27): `package.json`, the three page labels, `tests/v360-version-identity.test.js`.
+- [ ] R36-004 release acceptance (owner approval).
 
 ## v3.50.1 — kanji forms review (released 2026-12-26)
 

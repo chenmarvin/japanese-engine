@@ -4678,3 +4678,8 @@ The owner returned the three follow-up sheets ("The sheets are done."): 38 rows,
 - **Live:** HT000080, HT000073, HT000011, HT000075 and HT000093, in both languages. HT000011 keeps its v2.70 practice note.
 - **Tests:** `tests/v360-help-sheet.test.js` checks that each owner text appears word for word in its note and in the live topic.
 - **Next:** R36-003, version 3.60.0, needs owner approval.
+
+## v3.60 — Version identity (2026-12-27)
+
+- **Owner approval:** "yes", 2026-12-27, for version 3.60.0 only. Release acceptance, merge, tag, release and Pages still need approval.
+- **Changed:** `package.json`, the three page labels, the version test (renamed to `v360-`), release notes `docs/releases/v3.60.0.md`.
